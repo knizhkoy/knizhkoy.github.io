@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книга из тетрадей: спуск полос онлайн бесплатно — раскладка PDF для шитья | Книжкой</title>
+<meta name="description" content="Спуск полос онлайн: раскладка PDF книги по тетрадям для шитья или клея. Тетради по 4–32 страницы, таблица листов, сверка своей схемы, пробный лист и памятка для копицентра. Бесплатно, файл не уходит в интернет.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23e8553e'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../vendor/fontkit.es.min.js", "pako": "../vendor/pako-shim.js" } }
+</script>
+<script type="module" src="../js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../broshyura/">Брошюра</a>
+      <a href="../kniga-iz-tetradey/" aria-current="page">Книга из тетрадей</a>
+      <a href="../shablony/">Шаблоны</a>
+      <a href="../stati/">Статьи</a>
+      <a href="../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tool" data-mode="signatures">
+  <h1>Книга из тетрадей — спуск полос онлайн</h1>
+  <p class="lead">Для книги, которую шьют или клеят: страницы раскладываются по тетрадям — в каждой несколько листов, вложенных друг в друга. Как в учебных заданиях по дизайну книги. Вы получаете файл для печати, таблицу листов и памятку для копицентра — платите только за печать.</p>
+
+  <details class="step">
+    <summary>Ещё не сверстали? Подберите формат книги</summary>
+    <p class="hint">Подскажем, на каком листе печатать, сколько выйдет листов и тетрадей и о чём не забыть при вёрстке.</p>
+    <div class="fields">
+      <div class="field"><label for="adv-w">Ширина страницы, мм</label><input type="number" id="adv-w" min="10" max="600" value="148"></div>
+      <div class="field"><label for="adv-h">Высота страницы, мм</label><input type="number" id="adv-h" min="10" max="600" value="210"></div>
+      <div class="field"><label for="adv-pages">Сколько примерно страниц</label><input type="number" id="adv-pages" min="1" max="2000" value="100"></div>
+    </div>
+    <div class="actions"><button class="btn" type="button" data-action="advice">Подобрать</button></div>
+    <div id="advice-result"></div>
+  </details>
+
+  <section class="step">
+    <h2><span class="n">1</span> Файл</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf">
+      <strong>Перетащите PDF книги сюда</strong>
+      или нажмите, чтобы выбрать
+      <small>Файл не загружается в интернет — всё делается на вашем компьютере. Если в PDF есть обрезной формат (TrimBox), страницы ставятся по нему.</small>
+    </label>
+    <p class="hint">Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
+    <p class="info" id="file-info" hidden></p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="info" id="status" hidden></p>
+  </section>
+
+  <section class="step" data-after-file hidden>
+    <h2><span class="n">2</span> Настройки</h2>
+    <div class="fields">
+      <div class="field">
+        <span>Тетради</span>
+        <label class="field inline"><input type="radio" name="sigmode" id="sig-auto" checked> подобрать самим, не толще
+          <select id="sig-max" aria-label="Самая толстая тетрадь, страниц"><option value="8">8</option><option value="12">12</option><option value="16" selected>16</option><option value="20">20</option><option value="24">24</option><option value="32">32</option></select> стр.</label>
+        <label class="field inline"><input type="radio" name="sigmode" id="sig-manual"> свои:
+          <input type="text" id="sig-sizes" placeholder="4×16 + 3×12" style="width:160px" aria-label="Свои тетради"></label>
+      </div>
+      <div class="field"><label for="paper">Лист печати</label>
+        <select id="paper"><option value="A4">А4</option><option value="A3">А3</option></select></div>
+      <div class="field"><label for="blanks">Если страниц не хватает до тетради, пустые</label>
+        <select id="blanks"><option value="end">в конец</option><option value="beforeLast">перед последней страницей</option></select></div>
+      <div class="field"><label for="flip">Переворот при печати с двух сторон</label>
+        <select id="flip"><option value="short">по короткой стороне (обычно)</option><option value="long">по длинной стороне</option></select></div>
+      <label class="field inline"><input type="checkbox" id="color" checked> Цветная печать</label>
+    </div>
+  </section>
+
+  <section class="step" data-after-file hidden>
+    <h2><span class="n">3</span> Результат</h2>
+    <p class="error" id="plan-error" hidden></p>
+    <div id="result-body">
+      <p class="summary" id="summary"></p>
+      <ul class="warnings" id="warnings"></ul>
+      <div class="preview" id="preview"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" data-action="main">Скачать файл для печати</button>
+        <button class="btn" type="button" data-action="test">Пробный лист</button>
+        <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
+      </div>
+      <p class="hint">Сначала напечатайте пробный лист: он покажет, правильно ли принтер переворачивает бумагу. Страницы ставятся 1:1 и прижимаются к линии сгиба.</p>
+      <details open>
+        <summary>Таблица листов — как считают в тетради</summary>
+        <div id="table"></div>
+      </details>
+      <details>
+        <summary>Принтер не печатает с двух сторон сам?</summary>
+        <p>Напечатайте сначала лицевые стороны, переверните стопку, вставьте обратно и напечатайте обороты. Попробуйте сначала на одном листе.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-action="fronts">1. Только лицевые</button>
+          <button class="btn" type="button" data-action="backs">2. Только обороты</button>
+        </div>
+        <label class="field inline"><input type="checkbox" id="reverse-backs"> Обороты в обратном порядке (если листы выходят из принтера лицом вверх)</label>
+      </details>
+      <h3>Памятка для копицентра</h3>
+      <div class="memo"><textarea id="memo" rows="18" readonly></textarea></div>
+      <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
+      <h3>Сколько стоит печать</h3>
+      <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">✓</span> Сверить свою схему</h2>
+    <p class="hint" style="margin-top:0">Посчитали тетради вручную, как в задании? Вставьте схему — найдём ошибки. Можно прямо как в тетради: «1 лист (лицо) — 16/1, 1 лист (оборот) — 2/15…»</p>
+    <div class="fields">
+      <div class="field"><label for="check-pages">Страниц в книге</label><input type="number" id="check-pages" min="1" max="2000"></div>
+      <div class="field"><label for="check-sizes">Тетради (если не задать — подберём сами)</label><input type="text" id="check-sizes" placeholder="4×16 + 3×12"></div>
+    </div>
+    <p><textarea id="check-text" rows="6" placeholder="16/1  2/15  14/3  4/13 …"></textarea></p>
+    <div class="actions"><button class="btn" type="button" data-action="check">Сверить</button></div>
+    <div id="check-result"></div>
+  </section>
+
+  <section class="howto">
+    <h2>Как собрать книгу из тетрадей</h2>
+    <ol>
+      <li>Каждую тетрадь соберите отдельно: её листы — стопкой по порядку, первый снаружи, согнуть пополам.</li>
+      <li>Сложите тетради по порядку, корешками в одну сторону.</li>
+      <li>Прошейте каждую тетрадь по сгибу, сшейте тетради между собой, подклейте корешок и обложку.</li>
+    </ol>
+    <p><a href="../kak-sobrat/#tetradi">Подробно, с картинками →</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../voprosy/">Вопросы</a> · <a href="../stati/">Статьи</a> · <a href="../shablony/">Шаблоны</a> · <a href="../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+</body>
+</html>

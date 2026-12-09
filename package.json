@@ -1,0 +1,16 @@
+{
+  "name": "knizhkoy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Книжкой — сделать книжку из своего файла: из одного листа, брошюрой или книгой из тетрадей. Вся раскладка — в браузере.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "make-test-files": "node scripts/make-test-files.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1"
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книжка-малышка из одного листа А4 — сделать и распечатать бесплатно | Книжкой</title>
+<meta name="description" content="Книжка-малышка из одного листа А4: 8 страниц, печать с одной стороны, один надрез. Из PDF, из фото с телефона или пустой шаблон для рисования. Бесплатно, файл не уходит в интернет.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23e8553e'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../vendor/fontkit.es.min.js", "pako": "../vendor/pako-shim.js" } }
+</script>
+<script type="module" src="../js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../knizhka-iz-lista/" aria-current="page">Книжка из листа</a>
+      <a href="../broshyura/">Брошюра</a>
+      <a href="../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../shablony/">Шаблоны</a>
+      <a href="../stati/">Статьи</a>
+      <a href="../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tool" data-mode="minibook">
+  <h1>Книжка-малышка из одного листа</h1>
+  <p class="lead">8 маленьких страниц на одном листе А4. Печать с одной стороны на любом принтере, сложить, один надрез — и книжка готова. Для школьных заданий («Берегите растения», сказка, правила дорожного движения) и просто для радости.</p>
+
+  <section class="step">
+    <h2><span class="n">★</span> Нет файла? Шаблон для рисования</h2>
+    <p class="hint" style="margin-top:0">Ребёнок нарисует картинки и напишет текст сам, а шаблон подскажет, о чём каждая страница. Название и автора можно впечатать сразу. Все шаблоны — на странице <a href="../shablony/">«Шаблоны»</a>.</p>
+    <div class="fields">
+      <div class="field"><label for="tpl-theme">Тема</label>
+        <select id="tpl-theme">
+          <option value="pustoy">Пустой — любая тема</option>
+          <option value="rasteniya" selected>Берегите растения — 3 класс</option>
+          <option value="zhivotnye">Берегите животных — 3 класс</option>
+          <option value="skazka">Моя сказка — литературное чтение</option>
+          <option value="ptitsy">Зимующие птицы</option>
+          <option value="chisla">Числа в загадках, пословицах и поговорках — 1 класс</option>
+          <option value="pdd">Правила дорожного движения</option>
+        </select></div>
+      <div class="field"><label for="tpl-title">Своё название (необязательно)</label><input type="text" id="tpl-title" maxlength="60" placeholder="как в теме"></div>
+      <div class="field"><label for="tpl-author">Автор</label><input type="text" id="tpl-author" maxlength="40" placeholder="имя и класс"></div>
+    </div>
+    <div class="actions"><button class="btn" type="button" data-action="template">Скачать шаблон</button></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">1</span> Файл или картинки</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf,image/*" multiple>
+      <strong>Перетащите сюда PDF или до 8 картинок</strong>
+      или нажмите, чтобы выбрать (с телефона — фото из галереи)
+      <small>Файлы не загружаются в интернет — всё делается на вашем устройстве.</small>
+    </label>
+    <p class="hint">Первая картинка станет обложкой, последняя — задней обложкой. Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
+    <ul class="images" id="images" hidden></ul>
+    <p class="info" id="file-info" hidden></p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="info" id="status" hidden></p>
+  </section>
+
+  <section class="step" data-after-file hidden>
+    <h2><span class="n">2</span> Настройки</h2>
+    <div class="fields">
+      <label class="field inline"><input type="checkbox" id="guides" checked> Линии сгиба и разреза</label>
+      <label class="field inline"><input type="checkbox" id="color" checked> Цветная печать</label>
+      <div class="field"><label for="blanks">Если страниц меньше 8, пустые</label>
+        <select id="blanks"><option value="end">в конец</option><option value="beforeLast">перед последней (задней обложкой)</option></select></div>
+    </div>
+  </section>
+
+  <section class="step" data-after-file hidden>
+    <h2><span class="n">3</span> Результат</h2>
+    <p class="error" id="plan-error" hidden></p>
+    <div id="result-body">
+      <p class="summary" id="summary"></p>
+      <ul class="warnings" id="warnings"></ul>
+      <div class="preview" id="preview"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" data-action="main">Скачать лист для печати</button>
+        <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
+      </div>
+      <h3>Памятка: как напечатать и сложить</h3>
+      <div class="memo"><textarea id="memo" rows="12" readonly></textarea></div>
+      <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
+      <h3>Сколько стоит печать</h3>
+      <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>
+    </div>
+  </section>
+
+  <section class="howto">
+    <h2>Как сложить книжку</h2>
+    <ol>
+      <li>Сложите лист пополам «верхний край к нижнему», прогладьте, разверните.</li>
+      <li>Сложите «левый край к правому», потом края к середине — получатся 4 столбика. Разверните.</li>
+      <li>Разрежьте по красному пунктиру — только он, середина листа.</li>
+      <li>Сложите лист «верхний край к нижнему» картинками наружу, сдвиньте края к центру — середина раскроется. Сложите страницы в книжку.</li>
+    </ol>
+    <p><a href="../kak-sobrat/#list">Подробно, с картинками →</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../voprosy/">Вопросы</a> · <a href="../stati/">Статьи</a> · <a href="../shablony/">Шаблоны</a> · <a href="../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+</body>
+</html>

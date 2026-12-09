@@ -1,0 +1,314 @@
+// Книжкой — сборка PDF для печати по плану раскладки (библиотека pdf-lib).
+// Работает и в браузере, и в Node. Страницы исходника переносятся как есть:
+// текст остаётся текстом, картинки — в исходном качестве (ничего не растрируется).
+
+import { PDFDocument, degrees, rgb } from 'pdf-lib';
+import { sidesOf } from './layouts.js';
+
+/** Пунктов (pt) в миллиметре. */
+export const MM = 72 / 25.4;
+
+/** Листы бумаги, альбомно, мм. */
+export const PAPER_MM = Object.freeze({ A4: [297, 210], A3: [420, 297] });
+
+/** Размер листа в пунктах (альбомно). */
+export function paperPt(paper = 'A4') {
+  const mm = PAPER_MM[paper];
+  if (!mm) throw new Error(`Неизвестный формат листа: ${paper}. Есть: ${Object.keys(PAPER_MM).join(', ')}.`);
+  return [mm[0] * MM, mm[1] * MM];
+}
+
+/** Открыть PDF исходника с понятной ошибкой. */
+export async function loadSource(bytes) {
+  try {
+    return await PDFDocument.load(bytes, { updateMetadata: false });
+  } catch (e) {
+    if (/encrypt/i.test(String(e && e.message))) {
+      throw new Error('Файл защищён паролем или от изменений. Снимите защиту (или «Печать → Сохранить как PDF») и загрузите снова.');
+    }
+    throw new Error(`Не получилось открыть PDF: ${e && e.message ? e.message : e}`);
+  }
+}
+
+/**
+ * Видимый размер страницы исходника: по обрезному формату (TrimBox, если его нет — CropBox/MediaBox)
+ * и с учётом поворота страницы (/Rotate).
+ */
+function pageGeometry(page) {
+  const b = page.getTrimBox();
+  const rot = (((page.getRotation().angle || 0) % 360) + 360) % 360;
+  const swap = rot === 90 || rot === 270;
+  return {
+    bbox: { left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height },
+    srcW: b.width,
+    srcH: b.height,
+    rot,
+    w: swap ? b.height : b.width, // видимая ширина
+    h: swap ? b.width : b.height, // видимая высота
+  };
+}
+
+/**
+ * Нарисовать встроенную страницу так, чтобы её видимая часть заняла прямоугольник
+ * с левым нижним углом (x, y); turn — поворот по часовой стрелке (0/90/180/270)
+ * с учётом поворота самой страницы.
+ */
+function drawTurned(out, emb, g, x, y, scale, turn) {
+  const t = ((turn % 360) + 360) % 360;
+  const w = g.srcW * scale;
+  const h = g.srcH * scale;
+  let ox = x;
+  let oy = y;
+  let ccw = 0;
+  if (t === 90) { oy = y + w; ccw = -90; }
+  else if (t === 180) { ox = x + w; oy = y + h; ccw = 180; }
+  else if (t === 270) { ox = x + h; ccw = 90; }
+  out.drawPage(emb, { x: ox, y: oy, xScale: scale, yScale: scale, rotate: degrees(ccw) });
+}
+
+/**
+ * Собрать файл для печати книги из тетрадей или брошюры:
+ * каждая сторона листа — две страницы книги рядом, прижатые к линии сгиба посередине,
+ * по вертикали — по центру.
+ *
+ * options:
+ *   paper — 'A4' | 'A3' (лист печати, альбомно);
+ *   flip  — 'short' (переворот по короткой стороне, обороты как есть) |
+ *           'long'  (переворот по длинной стороне — обороты поворачиваются на 180°);
+ *   fit   — 'shrink' (в натуральную величину, уменьшать только если не влезает) |
+ *           'fit'    (растянуть/сжать до половины листа);
+ *   faces — 'all' | 'front' | 'back' (только лица или только обороты — для принтера без двусторонней печати);
+ *   reverseBacks — обороты в обратном порядке (для ручной двусторонней печати на некоторых принтерах).
+ *
+ * Возвращает { bytes, info }.
+ */
+export async function composeSpreads(srcBytes, plan, options = {}) {
+  const { paper = 'A4', flip = 'short', fit = 'shrink', faces = 'all', reverseBacks = false } = options;
+  if (plan.kind !== 'signatures' && plan.kind !== 'booklet') throw new Error('Нужен план книги или брошюры.');
+  const src = await loadSource(srcBytes);
+  const srcPages = src.getPages();
+  if (srcPages.length !== plan.pageCount) {
+    throw new Error(`В файле ${srcPages.length} стр., а план рассчитан на ${plan.pageCount}.`);
+  }
+  const [W, H] = paperPt(paper);
+  const halfW = W / 2;
+  const geo = srcPages.map(pageGeometry);
+  const maxW = Math.max(...geo.map((g) => g.w));
+  const maxH = Math.max(...geo.map((g) => g.h));
+  let scale = Math.min(halfW / maxW, H / maxH);
+  if (fit === 'shrink') scale = Math.min(1, scale);
+  if (scale > 0.998 && scale < 1.002) scale = 1; // доли миллиметра от округлений — печатаем 1:1
+
+  const warnings = [];
+  if (scale < 0.999) {
+    warnings.push(
+      `Страницы книги (${Math.round(maxW / MM)}×${Math.round(maxH / MM)} мм) больше половины листа ${paper} — уменьшены до ${Math.round(scale * 100)}%. ` +
+        `Без уменьшения — печать на листе ${paper === 'A4' ? 'A3' : 'большего формата'}.`,
+    );
+  }
+  if (new Set(geo.map((g) => `${Math.round(g.w)}x${Math.round(g.h)}`)).size > 1) {
+    warnings.push('В файле страницы разного размера — проверьте превью.');
+  }
+
+  const out = await PDFDocument.create();
+  out.setTitle('Книжкой — файл для печати');
+  out.setCreator('Книжкой');
+  out.setProducer('Книжкой (pdf-lib)');
+  let sides = sidesOf(plan);
+  if (faces === 'front') sides = sides.filter((s) => s.face === 'front');
+  if (faces === 'back') {
+    sides = sides.filter((s) => s.face === 'back');
+    if (reverseBacks) sides.reverse();
+  }
+
+  // Встраиваем все нужные страницы одним вызовом: тогда общие шрифты и картинки
+  // исходника попадают в файл один раз, а не для каждой страницы заново.
+  const used = [...new Set(sides.flatMap((s) => s.pages).filter((p) => p !== null))].sort((a, b) => a - b);
+  const embeddedList = await out.embedPages(
+    used.map((p) => srcPages[p - 1]),
+    used.map((p) => geo[p - 1].bbox),
+  );
+  const embedded = new Map(used.map((p, i) => [p, embeddedList[i]]));
+
+  for (const side of sides) {
+    const page = out.addPage([W, H]);
+    const turnSide = side.face === 'back' && flip === 'long' ? 180 : 0;
+    for (let i = 0; i < 2; i++) {
+      const pageNo = side.pages[i];
+      if (pageNo === null) continue;
+      const g = geo[pageNo - 1];
+      const w = g.w * scale;
+      const h = g.h * scale;
+      // левая страница прижата правым краем к сгибу, правая — левым
+      let x = i === 0 ? halfW - w : halfW;
+      let y = (H - h) / 2;
+      if (turnSide === 180) {
+        x = W - x - w;
+        y = H - y - h;
+      }
+      drawTurned(page, embedded.get(pageNo), g, x, y, scale, g.rot + turnSide);
+    }
+  }
+
+  const bytes = await out.save();
+  return {
+    bytes,
+    info: {
+      sides: sides.length,
+      sheets: plan.sheetCount,
+      paper,
+      flip,
+      scale,
+      pageSizeMm: [Math.round(maxW / MM), Math.round(maxH / MM)],
+      warnings: [...plan.warnings, ...warnings],
+    },
+  };
+}
+
+/** Линия пунктиром. */
+function dashed(page, x1, y1, x2, y2, color, dash = [3, 3], thickness = 0.5) {
+  page.drawLine({ start: { x: x1, y: y1 }, end: { x: x2, y: y2 }, thickness, color, dashArray: dash });
+}
+
+/**
+ * Книжка из одного листа: 8 страниц на одной стороне листа (печать с одной стороны).
+ * Каждая страница вписывается в свою клетку целиком, с полем margin (мм) — офисный
+ * принтер не печатает самый край листа.
+ *
+ * options: { paper: 'A4', margin: 4, guides: true }
+ * guides — линии сгиба (серые точки) и разреза (красный пунктир).
+ */
+export async function composeMiniBook8(srcBytes, plan, options = {}) {
+  const { paper = 'A4', margin = 4, guides = true } = options;
+  if (plan.kind !== 'minibook8') throw new Error('Нужен план книжки из одного листа.');
+  const src = await loadSource(srcBytes);
+  const srcPages = src.getPages();
+  if (srcPages.length !== plan.pageCount) {
+    throw new Error(`В файле ${srcPages.length} стр., а план рассчитан на ${plan.pageCount}.`);
+  }
+  const [W, H] = paperPt(paper);
+  const cw = W / plan.cols;
+  const ch = H / plan.rows;
+  const m = margin * MM;
+
+  const out = await PDFDocument.create();
+  out.setTitle('Книжкой — книжка из одного листа');
+  out.setCreator('Книжкой');
+  out.setProducer('Книжкой (pdf-lib)');
+  const page = out.addPage([W, H]);
+  const cells = plan.cells.filter((c) => c.page !== null);
+  const geos = cells.map((c) => pageGeometry(srcPages[c.page - 1]));
+  const embs = await out.embedPages(
+    cells.map((c) => srcPages[c.page - 1]),
+    geos.map((g) => g.bbox),
+  );
+
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i];
+    const g = geos[i];
+    const emb = embs[i];
+    const scale = Math.min((cw - 2 * m) / g.w, (ch - 2 * m) / g.h);
+    const w = g.w * scale;
+    const h = g.h * scale;
+    const cellX = cell.col * cw;
+    const cellY = H - (cell.row + 1) * ch; // ряд 0 — верхний
+    const x = cellX + (cw - w) / 2;
+    const y = cellY + (ch - h) / 2;
+    drawTurned(page, emb, g, x, y, scale, g.rot + cell.rotate);
+  }
+
+  if (guides) {
+    const grey = rgb(0.75, 0.75, 0.75);
+    const red = rgb(0.85, 0.1, 0.1);
+    for (let c = 1; c < plan.cols; c++) dashed(page, c * cw, 0, c * cw, H, grey, [1, 3]);
+    const yc = H * plan.cut.y;
+    dashed(page, 0, yc, W * plan.cut.x1, yc, grey, [1, 3]);
+    dashed(page, W * plan.cut.x2, yc, W, yc, grey, [1, 3]);
+    dashed(page, W * plan.cut.x1, yc, W * plan.cut.x2, yc, red, [6, 3], 1);
+  }
+
+  const bytes = await out.save();
+  return { bytes, info: { sides: 1, sheets: 1, paper, cellMm: [cw / MM, ch / MM], warnings: [...plan.warnings] } };
+}
+
+/**
+ * PDF из картинок (JPG или PNG): по странице на картинку, пропорции сохраняются.
+ * images: [{ bytes, type: 'jpg' | 'png' }]
+ */
+export async function imagesToPdf(images) {
+  const doc = await PDFDocument.create();
+  for (const im of images) {
+    const img = im.type === 'png' ? await doc.embedPng(im.bytes) : await doc.embedJpg(im.bytes);
+    const k = 1000 / Math.max(img.width, img.height); // размер страницы не важен — потом вписываем
+    const w = img.width * k;
+    const h = img.height * k;
+    const p = doc.addPage([w, h]);
+    p.drawImage(img, { x: 0, y: 0, width: w, height: h });
+  }
+  return doc.save();
+}
+
+/**
+ * Документ со встроенным шрифтом (кириллица есть только во встроенных шрифтах).
+ * fontkit (≈0,7 МБ) загружается только здесь, когда нужен шрифт, — сайт открывается быстрее.
+ */
+export async function createDocWithFont(fontBytes, boldBytes) {
+  const { default: fontkit } = await import('@pdf-lib/fontkit');
+  const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(fontBytes, { subset: true });
+  const bold = boldBytes ? await doc.embedFont(boldBytes, { subset: true }) : font;
+  return { doc, font, bold };
+}
+
+/** Текст по центру. */
+function centered(page, text, font, size, cx, y, color = rgb(0, 0, 0)) {
+  const w = font.widthOfTextAtSize(text, size);
+  page.drawText(text, { x: cx - w / 2, y, size, font, color });
+}
+
+/** Стрелка вверх (рисуем линиями — не зависит от шрифта). */
+function arrowUp(page, cx, y, len, color) {
+  page.drawLine({ start: { x: cx, y }, end: { x: cx, y: y + len }, thickness: 3, color });
+  page.drawLine({ start: { x: cx, y: y + len }, end: { x: cx - len * 0.25, y: y + len * 0.7 }, thickness: 3, color });
+  page.drawLine({ start: { x: cx, y: y + len }, end: { x: cx + len * 0.25, y: y + len * 0.7 }, thickness: 3, color });
+}
+
+/**
+ * Пробный лист для двусторонней печати: печатается первым, чтобы проверить,
+ * правильно ли принтер переворачивает бумагу.
+ */
+export async function composeDuplexTestSheet({ fontBytes, paper = 'A4' }) {
+  const { doc, font } = await createDocWithFont(fontBytes);
+  doc.setTitle('Книжкой — пробный лист');
+  const [W, H] = paperPt(paper);
+  const blue = rgb(0.1, 0.3, 0.75);
+  const orange = rgb(0.85, 0.4, 0.05);
+  const grey = rgb(0.4, 0.4, 0.4);
+
+  const sides = [
+    { face: 'ЛИЦО', color: blue, halves: ['лицо — ЛЕВАЯ половина', 'лицо — ПРАВАЯ половина'] },
+    { face: 'ОБОРОТ', color: orange, halves: ['оборот — ЛЕВАЯ половина', 'оборот — ПРАВАЯ половина'] },
+  ];
+  for (const s of sides) {
+    const page = doc.addPage([W, H]);
+    dashed(page, W / 2, 0, W / 2, H, rgb(0.7, 0.7, 0.7), [4, 4]);
+    for (let i = 0; i < 2; i++) {
+      const cx = W / 4 + (i * W) / 2;
+      centered(page, s.face, font, 44, cx, H * 0.62, s.color);
+      centered(page, s.halves[i], font, 13, cx, H * 0.54, s.color);
+      arrowUp(page, cx, H * 0.7, 40, s.color);
+      centered(page, 'ВЕРХ', font, 12, cx, H * 0.7 + 46, s.color);
+    }
+    if (s.face === 'ЛИЦО') {
+      const lines = [
+        'Напечатайте этот лист с двух сторон: «двусторонняя печать», «переворот по короткой стороне», масштаб 100%.',
+        'Правильно, если: 1) на обороте стрелки тоже смотрят вверх (как на лице);',
+        '2) за «лицо — ПРАВАЯ половина» (на просвет) оказалась «оборот — ЛЕВАЯ половина».',
+        'Если оборот вверх ногами — поменяйте в настройках переворот на «по длинной стороне» и напечатайте пробу ещё раз.',
+      ];
+      lines.forEach((t, k) => centered(page, t, font, 9.5, W / 2, H * 0.3 - k * 14, grey));
+    }
+  }
+  return doc.save();
+}

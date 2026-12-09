@@ -1,0 +1,69 @@
+// Проверка сайта: все внутренние ссылки, картинки, скрипты и якоря ведут на существующие файлы.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import { THEMES } from '../site/js/engine/templates.js';
+
+const SITE = join(import.meta.dirname, '..', 'site');
+
+function htmlFiles(dir) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...htmlFiles(p));
+    else if (name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+
+function toFile(urlPath) {
+  let p = decodeURIComponent(urlPath);
+  if (p.endsWith('/')) p += 'index.html';
+  return join(SITE, ...p.split('/').filter(Boolean));
+}
+
+test('все внутренние ссылки и якоря на сайте рабочие', () => {
+  const problems = [];
+  for (const file of htmlFiles(SITE)) {
+    const rel = relative(SITE, file).split(sep).join('/');
+    const html = readFileSync(file, 'utf8');
+    const base = new URL(rel, 'http://site/');
+    const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    refs.push(...[...html.matchAll(/"(\.\.\/vendor\/[^"]+)"/g)].map((m) => m[1])); // карта импорта
+    for (const ref of refs) {
+      if (/^(https?:|mailto:|tel:|data:|blob:|javascript:)/.test(ref)) continue;
+      const url = new URL(ref, base);
+      const target = toFile(url.pathname);
+      if (!existsSync(target)) {
+        problems.push(`${rel}: нет файла для «${ref}»`);
+        continue;
+      }
+      if (url.hash && target.endsWith('.html')) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        if (!readFileSync(target, 'utf8').includes(`id="${id}"`)) problems.push(`${rel}: нет якоря «${ref}»`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('на месте примеры, шрифты и все шаблоны', () => {
+  for (const f of ['primer-knizhka.pdf', 'primer-broshyura.pdf', 'primer-kniga.pdf']) {
+    assert.ok(existsSync(join(SITE, 'primer', f)), f);
+  }
+  for (const f of ['PTSans-Regular.ttf', 'PTSans-Bold.ttf', 'OFL.txt']) assert.ok(existsSync(join(SITE, 'fonts', f)), f);
+  for (const t of Object.values(THEMES)) assert.ok(existsSync(join(SITE, 'shablony', t.file)), t.file);
+});
+
+test('у каждой страницы есть заголовок, описание, шапка и подвал', () => {
+  for (const file of htmlFiles(SITE)) {
+    const rel = relative(SITE, file);
+    const html = readFileSync(file, 'utf8');
+    assert.match(html, /<title>[^<]{10,}<\/title>/, `${rel}: title`);
+    assert.match(html, /<meta name="description" content="[^"]{30,}">/, `${rel}: description`);
+    assert.match(html, /<html lang="ru">/, `${rel}: lang`);
+    assert.match(html, /<nav class="nav" aria-label="Разделы">\s*<a /, `${rel}: меню`);
+    assert.match(html, /<footer class="foot">\s*<div class="wrap">/, `${rel}: подвал`);
+  }
+});

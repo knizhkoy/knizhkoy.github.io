@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Распечатать PDF книжкой (брошюрой) бесплатно — дневник практики, методичка | Книжкой</title>
+<meta name="description" content="Как распечатать PDF книжкой: брошюра на скобе из листов А4 — дневник практики, методичка, отчёт, портфолио. Пробный лист, памятка для копицентра. Бесплатно, файл не уходит в интернет.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23e8553e'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../vendor/fontkit.es.min.js", "pako": "../vendor/pako-shim.js" } }
+</script>
+<script type="module" src="../js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../broshyura/" aria-current="page">Брошюра</a>
+      <a href="../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../shablony/">Шаблоны</a>
+      <a href="../stati/">Статьи</a>
+      <a href="../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tool" data-mode="booklet">
+  <h1>Брошюра из PDF — распечатать книжкой</h1>
+  <p class="lead">Дневник практики, методичка, отчёт, портфолио, журнал — до 64 страниц. Листы А4 печатаются с двух сторон, складываются стопкой пополам и скрепляются скобой. Получается книжка А5.</p>
+
+  <section class="step">
+    <h2><span class="n">1</span> Файл</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf">
+      <strong>Перетащите PDF сюда</strong>
+      или нажмите, чтобы выбрать
+      <small>Файл не загружается в интернет — всё делается на вашем компьютере.</small>
+    </label>
+    <p class="hint">Есть только Word? Откройте документ и выберите «Файл → Сохранить как → PDF». Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
+    <p class="info" id="file-info" hidden></p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="info" id="status" hidden></p>
+  </section>
+
+  <section class="step" data-after-file hidden>
+    <h2><span class="n">2</span> Настройки</h2>
+    <div class="fields">
+      <div class="field"><label for="paper">Лист печати</label>
+        <select id="paper"><option value="A4">А4 → брошюра А5 (обычно)</option><option value="A3">А3 → брошюра А4</option></select></div>
+      <div class="field"><label for="blanks">Если страниц не кратно 4, пустые</label>
+        <select id="blanks"><option value="end">в конец</option><option value="beforeLast">перед последней (задней обложкой)</option></select></div>
+      <div class="field"><label for="flip">Переворот при печати с двух сторон</label>
+        <select id="flip"><option value="short">по короткой стороне (обычно)</option><option value="long">по длинной стороне</option></select></div>
+      <label class="field inline"><input type="checkbox" id="color" checked> Цветная печать</label>
+    </div>
+  </section>
+
+  <section class="step" data-after-file hidden>
+    <h2><span class="n">3</span> Результат</h2>
+    <p class="error" id="plan-error" hidden></p>
+    <div id="result-body">
+      <p class="summary" id="summary"></p>
+      <ul class="warnings" id="warnings"></ul>
+      <div class="preview" id="preview"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" data-action="main">Скачать файл для печати</button>
+        <button class="btn" type="button" data-action="test">Пробный лист</button>
+        <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
+      </div>
+      <p class="hint">Сначала напечатайте пробный лист: он покажет, правильно ли принтер переворачивает бумагу.</p>
+      <details>
+        <summary>Принтер не печатает с двух сторон сам?</summary>
+        <p>Напечатайте сначала лицевые стороны, потом переверните стопку, вставьте её обратно в принтер и напечатайте обороты. Попробуйте сначала на одном листе: у разных принтеров стопку кладут по-разному.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-action="fronts">1. Только лицевые</button>
+          <button class="btn" type="button" data-action="backs">2. Только обороты</button>
+        </div>
+        <label class="field inline"><input type="checkbox" id="reverse-backs"> Обороты в обратном порядке (если листы выходят из принтера лицом вверх)</label>
+      </details>
+      <details>
+        <summary>Все листы по порядку</summary>
+        <div id="table"></div>
+      </details>
+      <h3>Памятка для копицентра</h3>
+      <div class="memo"><textarea id="memo" rows="16" readonly></textarea></div>
+      <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
+      <h3>Сколько стоит печать</h3>
+      <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>
+    </div>
+  </section>
+
+  <section class="howto">
+    <h2>Как собрать брошюру</h2>
+    <ol>
+      <li>Положите листы стопкой: лист со страницей 1 (обложкой) — снаружи, лист с серединой брошюры — внутри.</li>
+      <li>Согните всю стопку пополам, хорошо прогладьте сгиб.</li>
+      <li>Скрепите двумя скобами по сгибу (степлер с длинным плечом) или прошейте нитью в три прокола.</li>
+    </ol>
+    <details>
+      <summary>А можно прямо в Word?</summary>
+      <p>Да: «Макет → Параметры страницы → Несколько страниц: Брошюра», затем печать с двух сторон. «Книжкой» удобнее, когда у вас PDF, когда нужно проверить порядок до печати, отдать файл в копицентр или сделать толстую книгу тетрадями.</p>
+    </details>
+    <p><a href="../kak-sobrat/#broshyura">Подробно, с картинками →</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../voprosy/">Вопросы</a> · <a href="../stati/">Статьи</a> · <a href="../shablony/">Шаблоны</a> · <a href="../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+</body>
+</html>

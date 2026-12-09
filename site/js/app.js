@@ -1,0 +1,523 @@
+// Книжкой — логика страниц-инструментов: книжка из листа, брошюра, книга из тетрадей.
+// Всё делается в браузере: файл человека никуда не отправляется.
+
+import {
+  planBooklet,
+  planSignatures,
+  planMiniBook8,
+  parseSignatureSizes,
+  parseSheetPairs,
+  compareWithPlan,
+} from './engine/layouts.js';
+import { makeMemo } from './memo.js';
+import { firstSheetSvg, miniBookSvg, sheetTableHtml } from './preview.js';
+import { adviseFormat } from './advice.js';
+import { plural, sheetsWord, sidesWord } from './words.js';
+
+const main = document.querySelector('main[data-mode]');
+const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures'
+const $ = (id) => document.getElementById(id);
+const PAPER_MM = { A4: [297, 210], A3: [420, 297] };
+const PAPER_NAME = { A4: 'А4', A3: 'А3' };
+const MAX_IMAGES = 8;
+
+// Сборка PDF (pdf-lib ≈ 0,5 МБ) загружается при первой надобности — страница открывается быстрее.
+let composeModule = null;
+async function engine() {
+  if (!composeModule) composeModule = await import('./engine/compose.js');
+  return composeModule;
+}
+
+// Шрифт PT Sans — только когда нужны русские надписи (пробный лист, шаблон).
+let fontsPromise = null;
+function fonts() {
+  if (!fontsPromise) {
+    const base = new URL('../fonts/', import.meta.url);
+    fontsPromise = Promise.all(
+      ['PTSans-Regular.ttf', 'PTSans-Bold.ttf'].map(async (f) => {
+        const r = await fetch(new URL(f, base));
+        if (!r.ok) throw new Error('Не загрузился шрифт — проверьте интернет и попробуйте ещё раз.');
+        return r.arrayBuffer();
+      }),
+    ).catch((e) => {
+      fontsPromise = null;
+      throw e;
+    });
+  }
+  return fontsPromise;
+}
+
+const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, images: [], plan: null };
+
+/* ---------- сообщения и занятость ---------- */
+
+function showError(msg) {
+  const el = $('error');
+  el.textContent = msg;
+  el.hidden = false;
+}
+function clearError() {
+  $('error').hidden = true;
+}
+let busyCount = 0;
+function setBusy(on, text = '') {
+  busyCount += on ? 1 : -1;
+  const busy = busyCount > 0;
+  document.querySelectorAll('[data-action]').forEach((b) => (b.disabled = busy));
+  const st = $('status');
+  if (st) {
+    st.textContent = busy ? text : '';
+    st.hidden = !busy;
+  }
+}
+
+/* ---------- загрузка файлов ---------- */
+
+function baseName(name) {
+  return (name || 'книжка').replace(/\.[^.]+$/, '').slice(0, 60) || 'книжка';
+}
+const mm = (pt) => Math.round((pt * 25.4) / 72);
+
+async function loadPdf(bytes, name) {
+  clearError();
+  setBusy(true, 'Открываю файл…');
+  try {
+    const { loadSource } = await engine();
+    const doc = await loadSource(bytes);
+    const pages = doc.getPages();
+    if (MODE === 'minibook' && pages.length > 8) {
+      throw new Error(`В книжке из одного листа 8 страниц, а в файле ${pages.length}. Для толстой книжки — «Брошюра».`);
+    }
+    const first = pages[0];
+    const tb = first.getTrimBox();
+    const rot = ((first.getRotation().angle % 360) + 360) % 360;
+    const w = rot % 180 ? tb.height : tb.width;
+    const h = rot % 180 ? tb.width : tb.height;
+    state.srcBytes = bytes;
+    state.fileName = name;
+    state.pageCount = pages.length;
+    state.pageSizeMm = [mm(w), mm(h)];
+    state.images = [];
+    renderImages();
+    if (MODE === 'signatures') autoPaper();
+    $('file-info').textContent = `Файл «${name}»: ${pages.length} стр., страница ${state.pageSizeMm[0]}×${state.pageSizeMm[1]} мм.`;
+    $('file-info').hidden = false;
+    showSteps();
+    render();
+  } finally {
+    setBusy(false);
+  }
+}
+
+/** Фото с телефона: поворот по EXIF, уменьшение до разумного размера, JPEG. */
+async function normalizeImage(file) {
+  let bmp;
+  try {
+    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch {
+    throw new Error(`Не получается открыть «${file.name}». Если это фото с iPhone (HEIC) — сохраните его как JPG или сделайте скриншот.`);
+  }
+  const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bmp.width * k);
+  canvas.height = Math.round(bmp.height * k);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', 0.9));
+  return { name: file.name, bytes: new Uint8Array(await blob.arrayBuffer()), url: URL.createObjectURL(blob) };
+}
+
+async function loadImages(files) {
+  clearError();
+  setBusy(true, 'Готовлю картинки…');
+  try {
+    const list = files.slice(0, MAX_IMAGES);
+    const added = [];
+    for (const f of list) added.push(await normalizeImage(f));
+    state.images = added;
+    if (files.length > MAX_IMAGES) showError(`В книжку помещается ${MAX_IMAGES} картинок — взяты первые ${MAX_IMAGES}.`);
+    await rebuildFromImages();
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function rebuildFromImages() {
+  const { imagesToPdf } = await engine();
+  state.srcBytes = await imagesToPdf(state.images.map((im) => ({ type: 'jpg', bytes: im.bytes })));
+  state.fileName = 'книжка из картинок';
+  state.pageCount = state.images.length;
+  state.pageSizeMm = null;
+  $('file-info').textContent = `Картинок: ${state.images.length}. Порядок можно поменять стрелками — первая будет обложкой.`;
+  $('file-info').hidden = false;
+  renderImages();
+  showSteps();
+  render();
+}
+
+function renderImages() {
+  const ul = $('images');
+  if (!ul) return;
+  ul.innerHTML = '';
+  state.images.forEach((im, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<img alt=""><div class="row"><button type="button" aria-label="Раньше">←</button><span>${i + 1}${i === 0 ? ' · обложка' : ''}</span><button type="button" aria-label="Позже">→</button></div>`;
+    li.querySelector('img').src = im.url;
+    const [prev, next] = li.querySelectorAll('button');
+    prev.disabled = i === 0;
+    next.disabled = i === state.images.length - 1;
+    prev.onclick = () => moveImage(i, -1);
+    next.onclick = () => moveImage(i, 1);
+    ul.append(li);
+  });
+  ul.hidden = state.images.length === 0;
+}
+
+async function moveImage(i, d) {
+  const j = i + d;
+  [state.images[i], state.images[j]] = [state.images[j], state.images[i]];
+  await rebuildFromImages();
+}
+
+async function onFiles(fileList) {
+  clearError();
+  const files = [...fileList];
+  if (!files.length) return;
+  try {
+    const pdf = files.find((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
+    if (pdf) {
+      if (pdf.size > 150 * 1024 * 1024) showError('Файл больше 150 МБ — на слабом компьютере или телефоне может не хватить памяти.');
+      await loadPdf(await pdf.arrayBuffer(), pdf.name);
+    } else if (MODE === 'minibook') {
+      await loadImages(files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)));
+    } else {
+      throw new Error('Нужен файл PDF. Если у вас документ Word — откройте его и выберите «Файл → Сохранить как → PDF».');
+    }
+  } catch (e) {
+    showError(e.message || String(e));
+  }
+}
+
+/* ---------- план и результат ---------- */
+
+function showSteps() {
+  document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = false));
+}
+
+function paper() {
+  return MODE === 'minibook' ? 'A4' : $('paper').value;
+}
+
+/** Книга дизайнера: если разворот не помещается на А4, сразу предлагаем А3. */
+function autoPaper() {
+  if (!state.pageSizeMm) return;
+  const [w, h] = state.pageSizeMm;
+  const fitsA4 = 2 * w <= 297.5 && h <= 210.5;
+  $('paper').value = fitsA4 ? 'A4' : 'A3';
+}
+
+function buildPlan() {
+  const n = state.pageCount;
+  const blanks = $('blanks') ? $('blanks').value : 'end';
+  if (MODE === 'minibook') return planMiniBook8(n, { blanks });
+  if (MODE === 'booklet') return planBooklet(n, { blanks });
+  if ($('sig-manual').checked && $('sig-sizes').value.trim()) {
+    return planSignatures(n, { sizes: parseSignatureSizes($('sig-sizes').value), blanks });
+  }
+  return planSignatures(n, { maxPages: Number($('sig-max').value), blanks });
+}
+
+/** Предупреждение о масштабе — до сборки файла. */
+function scaleWarning() {
+  if (MODE === 'minibook' || !state.pageSizeMm) return null;
+  const [w, h] = state.pageSizeMm;
+  const [W, H] = PAPER_MM[paper()];
+  const k = Math.min(1, W / 2 / w, H / h);
+  if (k > 0.998) return null;
+  const p = paper();
+  return (
+    `Страница ${w}×${h} мм больше половины листа ${PAPER_NAME[p]} — будет уменьшена до ${Math.round(k * 100)}%` +
+    (p === 'A4' ? ' (так и задумано для книжки А5 из документа А4; в натуральную величину — лист А3).' : '.')
+  );
+}
+
+function sidesCount() {
+  return MODE === 'minibook' ? 1 : state.plan.sheetCount * 2;
+}
+
+function render() {
+  if (!state.pageCount) return;
+  const box = $('result-body');
+  try {
+    state.plan = buildPlan();
+  } catch (e) {
+    state.plan = null;
+    box.hidden = true;
+    $('plan-error').textContent = e.message || String(e);
+    $('plan-error').hidden = false;
+    return;
+  }
+  $('plan-error').hidden = true;
+  box.hidden = false;
+  const plan = state.plan;
+  const p = paper();
+
+  let summary;
+  if (MODE === 'minibook') {
+    summary = `Книжка из ${plan.pageCount} стр. на одном листе А4, печать с одной стороны.`;
+  } else if (MODE === 'booklet') {
+    summary = `Брошюра: ${plan.totalPages} стр. — ${sheetsWord(plan.sheetCount)} ${PAPER_NAME[p]}, ${sidesWord(plan.sheetCount * 2)}.`;
+  } else {
+    summary =
+      `Тетрадей: ${plan.signatures.length} (${plan.signatureSizes.join(' + ')} стр.) — ` +
+      `${sheetsWord(plan.sheetCount)} ${PAPER_NAME[p]}, ${sidesWord(plan.sheetCount * 2)}.`;
+  }
+  if (plan.blankPages > 0) summary += ` Добавлено пустых: ${plural(plan.blankPages, 'страница', 'страницы', 'страниц')}.`;
+  $('summary').textContent = summary;
+
+  const warnings = [...plan.warnings];
+  const sw = scaleWarning();
+  if (sw) warnings.push(sw);
+  $('warnings').innerHTML = '';
+  for (const w of warnings) {
+    const li = document.createElement('li');
+    li.textContent = w;
+    $('warnings').append(li);
+  }
+
+  $('preview').innerHTML = MODE === 'minibook' ? miniBookSvg(plan) : firstSheetSvg(plan);
+  if ($('table')) $('table').innerHTML = sheetTableHtml(plan);
+
+  $('memo').value = makeMemo({
+    plan,
+    fileName: outName('main'),
+    paper: p,
+    flip: $('flip') ? $('flip').value : 'short',
+    color: $('color') ? $('color').checked : true,
+  });
+  $('sides').textContent = sidesWord(sidesCount());
+  updatePrice();
+  if ($('check-pages') && !$('check-pages').value) $('check-pages').value = String(state.pageCount);
+}
+
+function updatePrice() {
+  if (!state.plan) return;
+  const price = Math.max(0, Number($('price').value) || 0);
+  const copies = Math.max(1, Math.round(Number($('copies').value) || 1));
+  const total = sidesCount() * price * copies;
+  $('total').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+}
+
+/* ---------- скачивание ---------- */
+
+function outName(kind) {
+  const b = baseName(state.fileName);
+  return {
+    main: `${b}_для_печати.pdf`,
+    fronts: `${b}_1_лицевые.pdf`,
+    backs: `${b}_2_обороты.pdf`,
+  }[kind];
+}
+
+let lastUrl = null;
+function saveBytes(bytes, name, type = 'application/pdf') {
+  const blob = new Blob([bytes], { type });
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = lastUrl;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  const open = $('open-last');
+  if (open) {
+    open.href = lastUrl;
+    open.hidden = type !== 'application/pdf';
+  }
+  return lastUrl;
+}
+
+async function download(kind) {
+  clearError();
+  setBusy(true, 'Собираю файл…');
+  try {
+    const c = await engine();
+    const opts = { paper: paper(), flip: $('flip') ? $('flip').value : 'short' };
+    if (kind === 'test') {
+      const [regular] = await fonts();
+      saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: opts.paper }), 'пробный_лист.pdf');
+      return;
+    }
+    if (kind === 'template') {
+      const [regular, boldFont] = await fonts();
+      const { makeMiniBookTemplate, THEMES } = await import('./engine/templates.js');
+      const theme = $('tpl-theme') ? $('tpl-theme').value : 'pustoy';
+      const tpl = await makeMiniBookTemplate({
+        fontBytes: regular,
+        boldBytes: boldFont,
+        theme,
+        title: $('tpl-title').value.trim() || undefined, // пусто — название темы
+        author: $('tpl-author').value.trim(),
+      });
+      const { bytes } = await c.composeMiniBook8(tpl, planMiniBook8(8), { guides: true });
+      saveBytes(bytes, (THEMES[theme] || THEMES.pustoy).file);
+      return;
+    }
+    if (!state.plan) throw new Error('Сначала загрузите файл.');
+    let result;
+    if (MODE === 'minibook') {
+      result = await c.composeMiniBook8(state.srcBytes, state.plan, { guides: $('guides').checked });
+    } else if (kind === 'fronts') {
+      result = await c.composeSpreads(state.srcBytes, state.plan, { ...opts, faces: 'front' });
+    } else if (kind === 'backs') {
+      result = await c.composeSpreads(state.srcBytes, state.plan, { ...opts, faces: 'back', reverseBacks: $('reverse-backs').checked });
+    } else {
+      result = await c.composeSpreads(state.srcBytes, state.plan, opts);
+    }
+    saveBytes(result.bytes, outName(kind === 'fronts' || kind === 'backs' ? kind : 'main'));
+  } catch (e) {
+    showError(e.message || String(e));
+  } finally {
+    setBusy(false);
+  }
+}
+
+/* ---------- сверка своей схемы и подсказка формата (книга из тетрадей) ---------- */
+
+function runCheck() {
+  const out = $('check-result');
+  out.innerHTML = '';
+  try {
+    const pages = Math.round(Number($('check-pages').value));
+    if (!(pages >= 1)) throw new Error('Укажите, сколько страниц в книге.');
+    const sizesText = $('check-sizes').value.trim();
+    const plan = planSignatures(pages, sizesText ? { sizes: parseSignatureSizes(sizesText) } : {});
+    const pairs = parseSheetPairs($('check-text').value);
+    if (!pairs.length) throw new Error('Не нашёл ни одной пары вида «16/1». Вставьте схему как в тетради: «1 лист (лицо) — 16/1».');
+    const problems = compareWithPlan(plan, pairs);
+    const wrong = problems.filter((p) => p.kind !== 'missing');
+    const missing = problems.length - wrong.length;
+    const total = plan.sheetCount * 2;
+    const head = document.createElement('p');
+    if (!wrong.length) {
+      head.className = 'ok';
+      head.textContent = missing
+        ? `Проверено сторон: ${pairs.length} из ${total} — ошибок нет. Осталось ввести: ${missing}.`
+        : `Схема верная: совпали все стороны (${total}), тетради ${plan.signatureSizes.join(' + ')}.`;
+      out.append(head);
+      return;
+    }
+    head.textContent =
+      `Ошибок: ${wrong.length}${wrong.length > 30 ? ' (показаны первые 30)' : ''}.` +
+      (missing ? ` Ещё не введено сторон: ${missing} из ${total}.` : '');
+    const ul = document.createElement('ul');
+    ul.className = 'warnings';
+    wrong.slice(0, 30).forEach((pr) => {
+      const li = document.createElement('li');
+      li.textContent = pr.text;
+      ul.append(li);
+    });
+    out.append(head, ul);
+  } catch (e) {
+    out.innerHTML = '';
+    const p = document.createElement('p');
+    p.className = 'error';
+    p.textContent = e.message || String(e);
+    out.append(p);
+  }
+}
+
+function runAdvice() {
+  const out = $('advice-result');
+  try {
+    const a = adviseFormat({ wMm: $('adv-w').value, hMm: $('adv-h').value, pages: $('adv-pages').value });
+    const lines = [];
+    lines.push(a.paper ? `Печатать на листах ${PAPER_NAME[a.paper]}: по 2 страницы на сторону.` : 'На листах А4 и А3 разворот не помещается.');
+    lines.push(`Страниц в книге: ${a.totalPages} → листов ${a.sheets}, сторон ${a.sides}.`);
+    if (a.signatureSizes) lines.push(`Тетради: ${a.signatureSizes.join(' + ')} стр.`);
+    out.innerHTML = '';
+    const ul = document.createElement('ul');
+    for (const t of [...lines, ...a.tips]) {
+      const li = document.createElement('li');
+      li.textContent = t;
+      ul.append(li);
+    }
+    out.append(ul);
+  } catch (e) {
+    out.textContent = e.message || String(e);
+  }
+}
+
+/* ---------- пример и подключение кнопок ---------- */
+
+const SAMPLES = {
+  minibook: 'primer-knizhka.pdf',
+  booklet: 'primer-broshyura.pdf',
+  signatures: 'primer-kniga.pdf',
+};
+
+async function loadSample() {
+  clearError();
+  try {
+    const url = new URL(`../primer/${SAMPLES[MODE]}`, import.meta.url);
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('Пример не загрузился.');
+    await loadPdf(await r.arrayBuffer(), 'пример.pdf');
+  } catch (e) {
+    showError(e.message || String(e));
+  }
+}
+
+function wire() {
+  const drop = $('drop');
+  const input = $('file');
+  input.addEventListener('change', () => onFiles(input.files));
+  ['dragenter', 'dragover'].forEach((t) =>
+    drop.addEventListener(t, (e) => {
+      e.preventDefault();
+      drop.classList.add('over');
+    }),
+  );
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    onFiles(e.dataTransfer.files);
+  });
+
+  document.querySelectorAll('[data-action]').forEach((btn) => {
+    const a = btn.dataset.action;
+    btn.addEventListener('click', () => {
+      if (a === 'sample') loadSample();
+      else if (a === 'copy-memo') {
+        navigator.clipboard.writeText($('memo').value).then(
+          () => {
+            btn.textContent = 'Скопировано ✓';
+            setTimeout(() => (btn.textContent = 'Скопировать'), 2000);
+          },
+          () => $('memo').select(),
+        );
+      } else if (a === 'memo-txt') saveBytes(new TextEncoder().encode('﻿' + $('memo').value.replace(/\n/g, '\r\n')), 'памятка.txt', 'text/plain;charset=utf-8');
+      else if (a === 'check') runCheck();
+      else if (a === 'advice') runAdvice();
+      else download(a);
+    });
+  });
+
+  for (const id of ['paper', 'blanks', 'flip', 'color', 'sig-max', 'sig-auto', 'sig-manual', 'guides']) {
+    const el = $(id);
+    if (el) el.addEventListener('change', render);
+  }
+  if ($('sig-sizes')) {
+    $('sig-sizes').addEventListener('input', () => {
+      $('sig-manual').checked = true;
+      render();
+    });
+  }
+  if ($('sig-max')) $('sig-max').addEventListener('change', () => ($('sig-auto').checked = true, render()));
+  for (const id of ['price', 'copies']) $(id).addEventListener('input', updatePrice);
+}
+
+wire();
