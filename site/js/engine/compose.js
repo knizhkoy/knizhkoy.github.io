@@ -20,14 +20,21 @@ export function paperPt(paper = 'A4') {
 
 /** Открыть PDF исходника с понятной ошибкой. */
 export async function loadSource(bytes) {
+  let doc;
   try {
-    return await PDFDocument.load(bytes, { updateMetadata: false });
+    doc = await PDFDocument.load(bytes, { updateMetadata: false });
+    doc.getPages(); // у повреждённого файла ломается именно здесь
   } catch (e) {
     if (/encrypt/i.test(String(e && e.message))) {
       throw new Error('Файл защищён паролем или от изменений. Снимите защиту (или «Печать → Сохранить как PDF») и загрузите снова.');
     }
-    throw new Error(`Не получилось открыть PDF: ${e && e.message ? e.message : e}`);
+    throw new Error(
+      'Не получилось открыть PDF: файл повреждён, недокачан или это не PDF. ' +
+        'Откройте его на компьютере и сохраните заново («Печать → Сохранить как PDF»), потом загрузите снова.',
+    );
   }
+  if (!doc.getPageCount()) throw new Error('В файле PDF нет ни одной страницы.');
+  return doc;
 }
 
 /**

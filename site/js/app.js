@@ -48,7 +48,15 @@ function fonts() {
   return fontsPromise;
 }
 
-const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, images: [], plan: null };
+const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizeNote: '', images: [], plan: null };
+
+/** Забыть загруженный файл: после ошибки на экране не должен остаться прошлый — его скачали бы по ошибке. */
+function resetFile() {
+  Object.assign(state, { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizeNote: '', images: [], plan: null });
+  renderImages();
+  $('file-info').hidden = true;
+  document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = true));
+}
 
 /* ---------- сообщения и занятость ---------- */
 
@@ -90,19 +98,32 @@ async function loadPdf(bytes, name) {
     if (MODE === 'minibook' && pages.length > 8) {
       throw new Error(`В книжке из одного листа 8 страниц, а в файле ${pages.length}. Для толстой книжки — «Брошюра».`);
     }
-    const first = pages[0];
-    const tb = first.getTrimBox();
-    const rot = ((first.getRotation().angle % 360) + 360) % 360;
-    const w = rot % 180 ? tb.height : tb.width;
-    const h = rot % 180 ? tb.width : tb.height;
+    // Видимый размер каждой страницы (обрезной формат, с поворотом). Сборка уменьшает все страницы
+    // одинаково — по самой большой, поэтому и предупреждение считаем по самой большой.
+    const sizes = pages.map((p) => {
+      const tb = p.getTrimBox();
+      const rot = ((p.getRotation().angle % 360) + 360) % 360;
+      return rot % 180 ? [mm(tb.height), mm(tb.width)] : [mm(tb.width), mm(tb.height)];
+    });
+    const maxW = Math.max(...sizes.map((s) => s[0]));
+    const maxH = Math.max(...sizes.map((s) => s[1]));
+    const distinct = [...new Set(sizes.map((s) => `${s[0]}×${s[1]}`))];
     state.srcBytes = bytes;
     state.fileName = name;
     state.pageCount = pages.length;
-    state.pageSizeMm = [mm(w), mm(h)];
+    state.pageSizeMm = [maxW, maxH];
+    state.sizeNote =
+      distinct.length > 1
+        ? `В файле страницы разного размера (${distinct.slice(0, 3).join(', ')}${distinct.length > 3 ? '…' : ''} мм)` +
+          (sizes.some((s) => s[0] > s[1]) && sizes.some((s) => s[0] < s[1]) ? ', есть альбомные' : '') +
+          ' — все уменьшатся одинаково, маленькие и альбомные станут мельче. Лучше сделать все страницы одного размера и поворота.'
+        : '';
     state.images = [];
     renderImages();
     if (MODE === 'signatures') autoPaper();
-    $('file-info').textContent = `Файл «${name}»: ${pages.length} стр., страница ${state.pageSizeMm[0]}×${state.pageSizeMm[1]} мм.`;
+    $('file-info').textContent =
+      `Файл «${name}»: ${pages.length} стр., ` +
+      (distinct.length > 1 ? `страницы разного размера (самая большая ${maxW}×${maxH} мм).` : `страница ${maxW}×${maxH} мм.`);
     $('file-info').hidden = false;
     showSteps();
     render();
@@ -135,12 +156,25 @@ async function loadImages(files) {
   clearError();
   setBusy(true, 'Готовлю картинки…');
   try {
-    const list = files.slice(0, MAX_IMAGES);
+    // Картинки добавляются к уже выбранным: с телефона их часто выбирают по одной.
+    const room = MAX_IMAGES - state.images.length;
+    const list = files.slice(0, Math.max(0, room));
     const added = [];
-    for (const f of list) added.push(await normalizeImage(f));
-    state.images = added;
-    if (files.length > MAX_IMAGES) showError(`В книжку помещается ${MAX_IMAGES} картинок — взяты первые ${MAX_IMAGES}.`);
-    await rebuildFromImages();
+    let failed = null;
+    for (const f of list) {
+      try {
+        added.push(await normalizeImage(f));
+      } catch (e) {
+        failed = failed || e; // остальные картинки всё равно добавляем
+      }
+    }
+    if (!added.length && failed) throw failed; // ни одна новая не открылась — пусть onFiles решит, что убрать
+    state.images = [...state.images, ...added];
+    if (state.images.length) await rebuildFromImages();
+    if (failed) showError(failed.message);
+    else if (files.length > list.length) {
+      showError(`В книжку помещается ${MAX_IMAGES} картинок — лишние не добавлены. Убрать картинку — крестик под ней.`);
+    }
   } finally {
     setBusy(false);
   }
@@ -152,7 +186,10 @@ async function rebuildFromImages() {
   state.fileName = 'книжка из картинок';
   state.pageCount = state.images.length;
   state.pageSizeMm = null;
-  $('file-info').textContent = `Картинок: ${state.images.length}. Порядок можно поменять стрелками — первая будет обложкой.`;
+  $('file-info').textContent =
+    `Картинок: ${state.images.length} из ${MAX_IMAGES}.` +
+    (state.images.length < MAX_IMAGES ? ' Можно добавить ещё.' : '') +
+    ' Порядок — стрелками, первая будет обложкой; ✕ — убрать.';
   $('file-info').hidden = false;
   renderImages();
   showSteps();
@@ -165,16 +202,27 @@ function renderImages() {
   ul.innerHTML = '';
   state.images.forEach((im, i) => {
     const li = document.createElement('li');
-    li.innerHTML = `<img alt=""><div class="row"><button type="button" aria-label="Раньше">←</button><span>${i + 1}${i === 0 ? ' · обложка' : ''}</span><button type="button" aria-label="Позже">→</button></div>`;
+    li.innerHTML =
+      `<img alt=""><div class="row"><button type="button" aria-label="Раньше">←</button><span>${i + 1}${i === 0 ? ' · обложка' : ''}</span>` +
+      `<button type="button" aria-label="Позже">→</button></div><button type="button" class="del" aria-label="Убрать картинку ${i + 1}">✕ убрать</button>`;
     li.querySelector('img').src = im.url;
-    const [prev, next] = li.querySelectorAll('button');
+    const [prev, next, del] = li.querySelectorAll('button');
     prev.disabled = i === 0;
     next.disabled = i === state.images.length - 1;
     prev.onclick = () => moveImage(i, -1);
     next.onclick = () => moveImage(i, 1);
+    del.onclick = () => removeImage(i);
     ul.append(li);
   });
   ul.hidden = state.images.length === 0;
+}
+
+async function removeImage(i) {
+  clearError();
+  const [gone] = state.images.splice(i, 1);
+  if (gone) URL.revokeObjectURL(gone.url);
+  if (state.images.length) await rebuildFromImages();
+  else resetFile();
 }
 
 async function moveImage(i, d) {
@@ -190,16 +238,22 @@ async function onFiles(fileList) {
   try {
     const pdf = files.find((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
     if (pdf) {
-      if (pdf.size > 150 * 1024 * 1024) showError('Файл больше 150 МБ — на слабом компьютере или телефоне может не хватить памяти.');
       await loadPdf(await pdf.arrayBuffer(), pdf.name);
       goal('file', { mode: MODE, type: 'pdf', pages: state.pageCount });
+      if (pdf.size > 150 * 1024 * 1024) showError('Файл больше 150 МБ — на слабом компьютере или телефоне может не хватить памяти.');
     } else if (MODE === 'minibook') {
-      await loadImages(files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)));
+      const images = files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+      if (!images.length) {
+        throw new Error('Нужен PDF или фотографии (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».');
+      }
+      await loadImages(images);
       goal('file', { mode: MODE, type: 'images' });
     } else {
       throw new Error('Нужен файл PDF. Если у вас документ Word — откройте его и выберите «Файл → Сохранить как → PDF».');
     }
   } catch (e) {
+    // Выбранные раньше фото не теряем; прошлый PDF убираем — его скачали бы вместо нового.
+    if (!state.images.length) resetFile();
     showError(e.message || String(e));
   }
 }
@@ -243,7 +297,9 @@ function scaleWarning() {
   const p = paper();
   return (
     `Страница ${w}×${h} мм больше половины листа ${PAPER_NAME[p]} — будет уменьшена до ${Math.round(k * 100)}%` +
-    (p === 'A4' ? ' (так и задумано для книжки А5 из документа А4; в натуральную величину — лист А3).' : '.')
+    (p === 'A4' && Math.abs(w - 210) <= 3 && Math.abs(h - 297) <= 3
+      ? ' (так и задумано для книжки А5 из документа А4; в натуральную величину — лист А3).'
+      : '.')
   );
 }
 
@@ -284,6 +340,7 @@ function render() {
   const warnings = [...plan.warnings];
   const sw = scaleWarning();
   if (sw) warnings.push(sw);
+  if (state.sizeNote && MODE !== 'minibook') warnings.push(state.sizeNote); // в книжке из листа каждая страница вписывается отдельно
   $('warnings').innerHTML = '';
   for (const w of warnings) {
     const li = document.createElement('li');

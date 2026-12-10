@@ -128,6 +128,8 @@ table.sheets th { background: #f6f1e9; }
 .images img { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; display: block; }
 .images .row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
 .images button { font: inherit; border: 1px solid #d6cfc3; background: #fff; border-radius: 6px; padding: 0 7px; cursor: pointer; }
+.images .del { margin-top: 5px; width: 100%; color: var(--muted); font-size: 12.5px; }
+.images .del:hover { color: var(--accent-dark); border-color: var(--accent); }
 
 .howto { background: var(--paper); border-radius: var(--radius); border: 1px solid var(--line); padding: 18px 22px; }
 .howto h2 { margin: 0 0 8px; font-size: 20px; }
@@ -175,5 +177,8 @@ a.btn { display: inline-block; text-decoration: none; }
   .hero { padding-top: 28px; }
   .step { padding: 16px; }
 }
+
+/* hidden сильнее любых display у кнопок и блоков (иначе «Открыть файл» видна раньше времени) */
+[hidden] { display: none !important; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

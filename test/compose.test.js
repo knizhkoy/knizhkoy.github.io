@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { PDFDocument, degrees, rgb } from 'pdf-lib';
 import { planBooklet, planSignatures, planMiniBook8 } from '../site/js/engine/layouts.js';
-import { MM, paperPt, composeSpreads, composeMiniBook8, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
+import { MM, paperPt, loadSource, composeSpreads, composeMiniBook8, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
 import { makeMiniBookTemplate } from '../site/js/engine/templates.js';
 
 const FONT = 'C:\\Windows\\Fonts\\arial.ttf';
@@ -142,4 +142,13 @@ test('пробный лист и шаблон книжки-малышки (шр�
   assert.equal((await pageSizes(tpl)).length, 8);
   const { bytes } = await composeMiniBook8(tpl, planMiniBook8(8));
   assert.equal((await pageSizes(bytes)).length, 1);
+});
+
+test('битый или «не PDF» файл — понятная ошибка по-русски, а не техническая', async () => {
+  const doc = await PDFDocument.create();
+  for (let i = 0; i < 6; i++) doc.addPage([100, 100]);
+  const good = await doc.save();
+  await assert.rejects(loadSource(good.subarray(0, Math.floor(good.length / 3))), /повреждён, недокачан или это не PDF/);
+  await assert.rejects(loadSource(new TextEncoder().encode('PK not a pdf at all')), /повреждён, недокачан или это не PDF/);
+  assert.equal((await loadSource(good)).getPageCount(), 6);
 });
