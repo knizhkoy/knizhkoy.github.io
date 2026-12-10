@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Картинка для превью ссылок (ВК, Telegram): 1200×630. Рисуется в site/og.png командой
+     msedge --headless --screenshot=site\og.png --window-size=1200,630 scripts\og-image.html -->
+<style>
+  @font-face { font-family: 'PT Sans'; src: url('../site/fonts/PTSans-Regular.ttf'); }
+  @font-face { font-family: 'PT Sans'; font-weight: 700; src: url('../site/fonts/PTSans-Bold.ttf'); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: 'PT Sans', sans-serif; background: #faf7f2; color: #1f2328; position: relative; }
+  .logo { position: absolute; left: 80px; top: 70px; display: flex; align-items: center; gap: 22px; font-size: 64px; font-weight: 700; }
+  .logo svg { width: 96px; height: 96px; }
+  h1 { position: absolute; left: 80px; top: 210px; margin: 0; font-size: 64px; line-height: 1.1; max-width: 660px; }
+  h1 span { color: #e8553e; }
+  .chips { position: absolute; left: 80px; top: 430px; display: flex; gap: 12px; }
+  .chip { background: #fff; border: 2px solid #e6e0d6; border-radius: 40px; padding: 8px 20px; font-size: 26px; white-space: nowrap; }
+  .url { position: absolute; left: 80px; bottom: 50px; font-size: 32px; color: #5f6670; }
+  .url b { color: #1f2328; }
+  .sheet { position: absolute; left: 770px; top: 175px; width: 370px; height: 262px; transform: rotate(-5deg); background: #fff; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.14); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; overflow: hidden; }
+  .sheet div { border: 1px dashed #d6cfc3; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; color: #e8553e; }
+  .sheet div.r { transform: rotate(180deg); color: #c9bfae; }
+</style>
+</head>
+<body>
+  <div class="logo">
+    <svg viewBox="0 0 64 64"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>
+    Книжкой
+  </div>
+  <h1>Распечатать PDF <span>книжкой</span> — бесплатно</h1>
+  <div class="chips">
+    <div class="chip">Книжка-малышка</div>
+    <div class="chip">Брошюра</div>
+    <div class="chip">Книга из тетрадей</div>
+  </div>
+  <div class="url"><b>книжкой.рф</b> · файл не уходит в интернет</div>
+  <div class="sheet"><div class="r">5</div><div class="r">4</div><div class="r">3</div><div class="r">2</div><div>6</div><div>7</div><div>8</div><div>1</div></div>
+</body>
+</html>

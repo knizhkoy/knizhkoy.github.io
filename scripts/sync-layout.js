@@ -70,9 +70,18 @@ function pages(dir) {
 }
 
 // Канонический адрес и счётчик (stats.js) — сразу перед </head>, одним блоком.
+// Плюс превью ссылки для ВК и Telegram (Open Graph): заголовок, описание и картинка og.png.
 function headExtras(html, prefix, url) {
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Книжкой';
+  const desc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
+  const ogTitle = title.replace(/\s*\|\s*Книжкой$/, '').replace(/"/g, '&quot;');
   const block =
     `<!-- head-extras -->\n<link rel="canonical" href="${url}">\n` +
+    `<meta property="og:type" content="website">\n<meta property="og:site_name" content="Книжкой">\n` +
+    `<meta property="og:locale" content="ru_RU">\n<meta property="og:url" content="${url}">\n` +
+    `<meta property="og:title" content="${ogTitle}">\n<meta property="og:description" content="${desc}">\n` +
+    `<meta property="og:image" content="${SITE_URL}og.png">\n<meta property="og:image:width" content="1200">\n` +
+    `<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n` +
     `<script type="module" src="${prefix}js/stats.js"></script>\n<!-- /head-extras -->\n`;
   const clean = html.replace(/<!-- head-extras -->[\s\S]*?<!-- \/head-extras -->\n/, '');
   return clean.replace('</head>', `${block}</head>`);
