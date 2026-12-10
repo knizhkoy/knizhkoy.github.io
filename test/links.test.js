@@ -56,8 +56,26 @@ test('на месте примеры, шрифты и все шаблоны', ()
   for (const t of Object.values(THEMES)) assert.ok(existsSync(join(SITE, 'shablony', t.file)), t.file);
 });
 
+// Служебные файлы подтверждения прав (Яндекс Вебмастер) — не страницы сайта.
+const pageFiles = () => htmlFiles(SITE).filter((f) => !/[\\/]yandex_[0-9a-f]+\.html$/.test(f));
+
+test('у каждой страницы есть счётчик со согласием, канонический адрес и место в карте сайта', () => {
+  const sitemap = readFileSync(join(SITE, 'sitemap.xml'), 'utf8');
+  assert.match(readFileSync(join(SITE, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/xn--f1adebcpk\.xn--p1ai\/sitemap\.xml/);
+  for (const file of pageFiles()) {
+    const rel = relative(SITE, file).split(sep).join('/');
+    const html = readFileSync(file, 'utf8');
+    const url = 'https://xn--f1adebcpk.xn--p1ai/' + rel.replace(/index\.html$/, '');
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${rel}: canonical`);
+    assert.match(html, /<script type="module" src="(\.\.\/)*js\/stats\.js"><\/script>/, `${rel}: stats.js`);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${rel}: в карте сайта`);
+    assert.ok(!/mc\.yandex\.ru/.test(html), `${rel}: Метрика только через согласие в stats.js`);
+  }
+  assert.ok(existsSync(join(SITE, 'yandex_09fa21eafb804712.html')), 'файл подтверждения Вебмастера');
+});
+
 test('у каждой страницы есть заголовок, описание, шапка и подвал', () => {
-  for (const file of htmlFiles(SITE)) {
+  for (const file of pageFiles()) {
     const rel = relative(SITE, file);
     const html = readFileSync(file, 'utf8');
     assert.match(html, /<title>[^<]{10,}<\/title>/, `${rel}: title`);

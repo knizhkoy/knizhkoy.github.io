@@ -13,6 +13,7 @@ import { makeMemo } from './memo.js';
 import { firstSheetSvg, miniBookSvg, sheetTableHtml } from './preview.js';
 import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord } from './words.js';
+import { goal } from './stats.js'; // цели Метрики — только если посетитель согласился на cookie
 
 const main = document.querySelector('main[data-mode]');
 const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures'
@@ -55,6 +56,7 @@ function showError(msg) {
   const el = $('error');
   el.textContent = msg;
   el.hidden = false;
+  goal('error', { mode: MODE, text: String(msg).slice(0, 120) });
 }
 function clearError() {
   $('error').hidden = true;
@@ -190,8 +192,10 @@ async function onFiles(fileList) {
     if (pdf) {
       if (pdf.size > 150 * 1024 * 1024) showError('Файл больше 150 МБ — на слабом компьютере или телефоне может не хватить памяти.');
       await loadPdf(await pdf.arrayBuffer(), pdf.name);
+      goal('file', { mode: MODE, type: 'pdf', pages: state.pageCount });
     } else if (MODE === 'minibook') {
       await loadImages(files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)));
+      goal('file', { mode: MODE, type: 'images' });
     } else {
       throw new Error('Нужен файл PDF. Если у вас документ Word — откройте его и выберите «Файл → Сохранить как → PDF».');
     }
@@ -349,6 +353,7 @@ async function download(kind) {
     if (kind === 'test') {
       const [regular] = await fonts();
       saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: opts.paper }), 'пробный_лист.pdf');
+      goal('download', { mode: MODE, kind });
       return;
     }
     if (kind === 'template') {
@@ -364,6 +369,7 @@ async function download(kind) {
       });
       const { bytes } = await c.composeMiniBook8(tpl, planMiniBook8(8), { guides: true });
       saveBytes(bytes, (THEMES[theme] || THEMES.pustoy).file);
+      goal('download', { mode: MODE, kind, theme });
       return;
     }
     if (!state.plan) throw new Error('Сначала загрузите файл.');
@@ -378,6 +384,7 @@ async function download(kind) {
       result = await c.composeSpreads(state.srcBytes, state.plan, opts);
     }
     saveBytes(result.bytes, outName(kind === 'fronts' || kind === 'backs' ? kind : 'main'));
+    goal('download', { mode: MODE, kind, pages: state.pageCount });
   } catch (e) {
     showError(e.message || String(e));
   } finally {
@@ -466,6 +473,7 @@ async function loadSample() {
     const r = await fetch(url);
     if (!r.ok) throw new Error('Пример не загрузился.');
     await loadPdf(await r.arrayBuffer(), 'пример.pdf');
+    goal('sample', { mode: MODE });
   } catch (e) {
     showError(e.message || String(e));
   }
@@ -490,6 +498,7 @@ function wire() {
   document.querySelectorAll('[data-action]').forEach((btn) => {
     const a = btn.dataset.action;
     btn.addEventListener('click', () => {
+      if (['copy-memo', 'memo-txt', 'check', 'advice'].includes(a)) goal(a, { mode: MODE });
       if (a === 'sample') loadSample();
       else if (a === 'copy-memo') {
         navigator.clipboard.writeText($('memo').value).then(

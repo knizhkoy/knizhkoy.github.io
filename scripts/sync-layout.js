@@ -1,5 +1,6 @@
 // Одинаковые шапка и подвал на всех страницах сайта (с правильными относительными путями
-// и подсветкой текущего раздела). Запуск: node scripts/sync-layout.js
+// и подсветкой текущего раздела), счётчик со согласием на cookie, канонический адрес страницы,
+// карта сайта sitemap.xml и robots.txt. Запуск: node scripts/sync-layout.js
 
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
@@ -7,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const SKIP = new Set(['vendor', 'fonts', 'primer', 'css', 'js']);
+
+// Адрес сайта: книжкой.рф латиницей (punycode) — так его понимают поисковики и карта сайта.
+const SITE_URL ='https://xn--f1adebcpk.xn--p1ai/';
 
 // Связь — бот проекта в Telegram (решение владельца 10.12.2026). Имя без @, например 'knizhkoy_bot'.
 // Пока пусто — ссылок нет, вместо них «появится к запуску сайта». Вписать имя и запустить скрипт.
@@ -65,14 +69,26 @@ function pages(dir) {
   return out;
 }
 
+// Канонический адрес и счётчик (stats.js) — сразу перед </head>, одним блоком.
+function headExtras(html, prefix, url) {
+  const block =
+    `<!-- head-extras -->\n<link rel="canonical" href="${url}">\n` +
+    `<script type="module" src="${prefix}js/stats.js"></script>\n<!-- /head-extras -->\n`;
+  const clean = html.replace(/<!-- head-extras -->[\s\S]*?<!-- \/head-extras -->\n/, '');
+  return clean.replace('</head>', `${block}</head>`);
+}
+
+const urls = [];
 let changed = 0;
-for (const file of pages(SITE)) {
+for (const file of pages(SITE).sort()) {
   const rel = relative(SITE, file).split(sep); // ['stati', 'spusk-polos', 'index.html']
   const depth = rel.length - 1;
   const prefix = '../'.repeat(depth);
   const section = depth > 0 ? rel[0] : '';
+  const url = SITE_URL + rel.slice(0, -1).map((p) => `${p}/`).join('');
+  urls.push(url);
   const html = readFileSync(file, 'utf8');
-  const next = html
+  const next = headExtras(html, prefix, url)
     .replace(/<header class="top">[\s\S]*?<\/header>/, header(prefix, section))
     .replace(/<footer class="foot">[\s\S]*?<\/footer>/, footer(prefix))
     .replace(/<!-- contact -->[\s\S]*?<!-- \/contact -->/, `<!-- contact -->${CONTACT}<!-- /contact -->`)
@@ -87,3 +103,12 @@ for (const file of pages(SITE)) {
   console.log(`  ${rel.join('/')}${next !== html ? ' — обновлено' : ''}`);
 }
 console.log(`Готово, обновлено страниц: ${changed}`);
+
+// Карта сайта и robots.txt — для Яндекса и Google.
+const sitemap =
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') +
+  '\n</urlset>\n';
+writeFileSync(join(SITE, 'sitemap.xml'), sitemap, 'utf8');
+writeFileSync(join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
+console.log(`Карта сайта: ${urls.length} страниц`);
