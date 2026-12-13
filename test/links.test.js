@@ -70,8 +70,20 @@ test('у каждой страницы есть счётчик (stats.js), ка�
     assert.match(html, /<script type="module" src="(\.\.\/)*js\/stats\.js"><\/script>/, `${rel}: stats.js`);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${rel}: в карте сайта`);
     assert.ok(!/mc\.yandex\.ru/.test(html), `${rel}: Метрика только через stats.js`);
+    assert.match(html, /<link rel="manifest" href="(\.\.\/)*manifest\.webmanifest">/, `${rel}: manifest`);
+    assert.match(html, /<script type="module" src="(\.\.\/)*js\/pwa\.js"><\/script>/, `${rel}: pwa.js`);
   }
   assert.ok(existsSync(join(SITE, 'yandex_09fa21eafb804712.html')), 'файл подтверждения Вебмастера');
+});
+
+test('сайт можно установить как приложение: manifest, значки, sw.js', () => {
+  const manifest = JSON.parse(readFileSync(join(SITE, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.short_name, 'Книжкой');
+  assert.equal(manifest.display, 'standalone');
+  for (const icon of manifest.icons) assert.ok(existsSync(join(SITE, icon.src)), icon.src);
+  assert.ok(manifest.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'), 'маскируемый значок');
+  assert.ok(existsSync(join(SITE, 'icons', 'apple-touch-icon.png')), 'значок для iPhone');
+  assert.ok(existsSync(join(SITE, 'sw.js')), 'sw.js в корне сайта');
 });
 
 test('у каждой страницы есть заголовок, описание, шапка и подвал', () => {

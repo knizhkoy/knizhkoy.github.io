@@ -69,7 +69,7 @@ function pages(dir) {
   return out;
 }
 
-// Канонический адрес и счётчик (stats.js) — сразу перед </head>, одним блоком.
+// Канонический адрес, счётчик (stats.js) и установка как приложение (pwa.js) — сразу перед </head>, одним блоком.
 // Плюс превью ссылки для ВК и Telegram (Open Graph): заголовок, описание и картинка og.png.
 function headExtras(html, prefix, url) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Книжкой';
@@ -82,7 +82,10 @@ function headExtras(html, prefix, url) {
     `<meta property="og:title" content="${ogTitle}">\n<meta property="og:description" content="${desc}">\n` +
     `<meta property="og:image" content="${SITE_URL}og.png">\n<meta property="og:image:width" content="1200">\n` +
     `<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n` +
-    `<script type="module" src="${prefix}js/stats.js"></script>\n<!-- /head-extras -->\n`;
+    // Установка как приложение: значок на экране телефона, работа без интернета (pwa.js, sw.js).
+    `<link rel="manifest" href="${prefix}manifest.webmanifest">\n<meta name="theme-color" content="#e8553e">\n` +
+    `<link rel="apple-touch-icon" href="${prefix}icons/apple-touch-icon.png">\n` +
+    `<script type="module" src="${prefix}js/stats.js"></script>\n<script type="module" src="${prefix}js/pwa.js"></script>\n<!-- /head-extras -->\n`;
   const clean = html.replace(/<!-- head-extras -->[\s\S]*?<!-- \/head-extras -->\n/, '');
   return clean.replace('</head>', `${block}</head>`);
 }

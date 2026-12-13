@@ -14,6 +14,7 @@ import { firstSheetSvg, miniBookSvg, sheetTableHtml } from './preview.js';
 import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord } from './words.js';
 import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
+import { takeFiles } from './handoff.js';
 
 const main = document.querySelector('main[data-mode]');
 const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures'
@@ -432,6 +433,7 @@ async function download(kind) {
       const { bytes } = await c.composeMiniBook8(tpl, planMiniBook8(8), { guides: true });
       saveBytes(bytes, (THEMES[theme] || THEMES.pustoy).file);
       goal('download', { mode: MODE, kind, theme });
+      showSaveSite(kind);
       return;
     }
     if (!state.plan) throw new Error('Сначала загрузите файл.');
@@ -447,11 +449,63 @@ async function download(kind) {
     }
     saveBytes(result.bytes, outName(kind === 'fronts' || kind === 'backs' ? kind : 'main'));
     goal('download', { mode: MODE, kind, pages: state.pageCount });
+    showSaveSite(kind);
   } catch (e) {
     showError(e.message || String(e));
   } finally {
     setBusy(false);
   }
+}
+
+/* ---------- «Пригодится ещё? Сохраните сайт» — после удачного скачивания ---------- */
+
+const SITE_URL = 'https://книжкой.рф/';
+
+function showSaveSite(kind) {
+  if ($('save-site')) return;
+  const btn = document.querySelector(`[data-action="${kind}"]`);
+  const place = btn && (btn.closest('.actions') || btn.parentElement);
+  if (!place) return;
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua);
+  const parts = [
+    '<p><strong>Пригодится ещё — к следующей сессии или проекту?</strong> Сохраните сайт, чтобы потом не искать.</p>',
+    '<div class="actions">',
+  ];
+  if (navigator.share) parts.push('<button class="btn primary" type="button" data-save="share">Отправить себе или в заметки</button>');
+  if (window.knizhkoyInstall) parts.push('<button class="btn" type="button" data-save="install">Установить как приложение</button>');
+  parts.push('<button class="btn" type="button" data-save="copy">Скопировать ссылку</button>');
+  if (!navigator.share) parts.push(`<small>или в закладки: ${/Mac/.test(ua) ? '⌘' : 'Ctrl'}+D</small>`);
+  if (ios) parts.push('<small>На iPhone: «Поделиться» → «На экран „Домой“» — появится значок.</small>');
+  parts.push('<a href="https://vk.ru/knizhkoy" target="_blank" rel="noopener" data-save="vk">Группа ВКонтакте — напомним перед сессией</a>');
+  parts.push('</div>');
+  const box = document.createElement('div');
+  box.id = 'save-site';
+  box.className = 'save-site';
+  box.innerHTML = parts.join('');
+  box.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-save]');
+    if (!b) return;
+    const how = b.dataset.save;
+    goal('save-site', { how, mode: MODE });
+    if (how === 'share') {
+      try {
+        await navigator.share({ title: 'Книжкой — распечатать книжкой', text: 'Сайт, чтобы распечатать PDF книжкой: книжка-малышка, брошюра, книга', url: SITE_URL });
+      } catch {
+        /* закрыли меню «Поделиться» */
+      }
+    } else if (how === 'copy') {
+      navigator.clipboard.writeText(SITE_URL).then(
+        () => (b.textContent = 'Скопировано ✓'),
+        () => (b.textContent = SITE_URL),
+      );
+    } else if (how === 'install' && window.knizhkoyInstall) {
+      window.knizhkoyInstall.prompt();
+      window.knizhkoyInstall = null;
+      b.hidden = true;
+    }
+  });
+  place.after(box);
 }
 
 /* ---------- сверка своей схемы и подсказка формата (книга из тетрадей) ---------- */
@@ -592,3 +646,13 @@ function wire() {
 }
 
 wire();
+
+// Файл, выбранный на главной, — сразу в работу (он передан внутри браузера, в интернет не уходил).
+takeFiles().then((files) => {
+  if (files.length) onFiles(files);
+});
+if (sessionStorage.getItem('knizhkoy-reselect') && $('status')) {
+  sessionStorage.removeItem('knizhkoy-reselect');
+  $('status').textContent = 'Выберите файл ещё раз — браузер не дал передать его с главной страницы.';
+  $('status').hidden = false;
+}

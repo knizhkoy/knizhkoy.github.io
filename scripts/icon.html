@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Значок сайта для установки как приложение. Рисуется Edge без окна:
+     msedge --headless=new --window-size=512,512 --screenshot=site/icons/icon-512.png "file:///…/scripts/icon.html?pad=0.16"
+     pad — поле вокруг книжки (для «маскируемого» значка Android — 0.26, чтобы книжка не обрезалась кругом). -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  body { background: #fdece8; display: grid; place-items: center; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg id="logo" viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/>
+  <path d="M32 14v40" stroke="#fff" stroke-width="3"/>
+</svg>
+<script>
+  const pad = Number(new URLSearchParams(location.search).get('pad') || 0.16);
+  const side = Math.min(innerWidth, innerHeight) * (1 - 2 * pad);
+  const logo = document.getElementById('logo');
+  logo.setAttribute('width', side);
+  logo.setAttribute('height', side);
+</script>
+</body>
+</html>

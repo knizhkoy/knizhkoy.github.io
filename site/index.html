@@ -6,6 +6,9 @@
 <title>Книжкой — распечатать книжкой бесплатно: книжка-малышка, брошюра, книга из тетрадей</title>
 <meta name="description" content="Сделать книжку из своего PDF бесплатно: книжка-малышка из одного листа А4, брошюра на скобе, книга из тетрадей. Файл не загружается в интернет. Пробный лист и памятка для копицентра.">
 <link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "pdf-lib": "./vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "./vendor/fontkit.es.min.js", "pako": "./vendor/pako-shim.js" } }
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23e8553e'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <!-- head-extras -->
 <link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/">
@@ -19,7 +22,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8553e">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script type="module" src="js/stats.js"></script>
+<script type="module" src="js/pwa.js"></script>
 <!-- /head-extras -->
 </head>
 <body>
@@ -43,8 +50,22 @@
 <main class="wrap">
   <section class="hero">
     <h1>Сделать книжку из своего файла</h1>
-    <p>Загрузите PDF — получите файл, который печатается на обычных листах А4, складывается и становится книжкой. С подсказками, как напечатать и собрать.</p>
-    <span class="badge">Бесплатно · файл не уходит в интернет</span>
+    <p>Загрузите PDF или фото — получите файл для печати на обычных листах А4: распечатать, сложить — и готова книжка.</p>
+    <label class="drop hero-drop" id="home-drop">
+      <input type="file" id="home-file" accept="application/pdf,.pdf,image/*" multiple>
+      <strong>Выбрать PDF или фото</strong>
+      или перетащите сюда — сайт сам предложит, что из него сделать
+      <small>Бесплатно · файл не уходит в интернет — всё делается на вашем устройстве</small>
+    </label>
+    <p class="info" id="home-note" hidden></p>
+    <div class="home-choice" id="home-choice" hidden>
+      <p>В файле <b id="home-pages">8</b> стр. Что из него сделать?</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-to="knizhka-iz-lista/">Книжку-малышку — 8 маленьких страниц на одном листе</button>
+        <button class="btn" type="button" data-to="broshyura/">Брошюру — страницы А5, листы сложить пополам</button>
+      </div>
+    </div>
+    <p class="hero-links">Нет файла? <a href="knizhka-iz-lista/#shablon">Шаблон книжки-малышки — нарисовать самим</a> · <a href="kak-sobrat/">Как сложить и скрепить</a></p>
   </section>
 
   <section class="choices" aria-label="Что вы делаете">
@@ -94,9 +115,9 @@
   </section>
 
   <section class="steps3" aria-label="Как это работает">
-    <div><h3>Выберите, что делаете</h3><p>Книжка из листа, брошюра или книга из тетрадей.</p></div>
-    <div><h3>Загрузите PDF</h3><p>Он обрабатывается прямо в вашем браузере — никуда не отправляется.</p></div>
-    <div><h3>Скачайте и напечатайте</h3><p>Файл для печати, пробный лист и памятка: что сказать в копицентре и как собрать.</p></div>
+    <div><h3>Выберите PDF или фото</h3><p>Сайт сам предложит, что сделать: книжку из листа, брошюру или книгу из тетрадей.</p></div>
+    <div><h3>Скачайте файл для печати</h3><p>Он собирается прямо в вашем браузере — никуда не отправляется.</p></div>
+    <div><h3>Напечатайте и сложите</h3><p>Пробный лист и памятка: что сказать в копицентре и как собрать.</p></div>
   </section>
 
   <section class="note">
@@ -111,5 +132,6 @@
     <span><a href="voprosy/">Вопросы</a> · <a href="stati/">Статьи</a> · <a href="shablony/">Шаблоны</a> · <a href="konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
   </div>
 </footer>
+<script type="module" src="js/home.js"></script>
 </body>
 </html>

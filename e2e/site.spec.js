@@ -115,6 +115,46 @@ test('все страницы из карты сайта открываются 
   }
 });
 
+test.describe('главная: «Выбрать PDF или фото»', () => {
+  test('PDF на 24 страницы — сразу в брошюру, файл уже загружен', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/');
+    await page.setInputFiles('#home-file', await makePdf('home-24.pdf', many(24, A5)));
+    await page.waitForURL(/\/broshyura\/$/);
+    await expect(page.locator('#file-info')).toContainText('24 стр.');
+    expect(errors).toEqual([]);
+  });
+
+  test('короткий PDF — спрашивает, книжка-малышка или брошюра', async ({ page }) => {
+    await page.goto('/');
+    await page.setInputFiles('#home-file', await makePdf('home-6.pdf', many(6, A5)));
+    await expect(page.locator('#home-choice')).toBeVisible();
+    await page.click('#home-choice [data-to="knizhka-iz-lista/"]');
+    await page.waitForURL(/\/knizhka-iz-lista\/$/);
+    await expect(page.locator('#file-info')).toContainText('6 стр.');
+  });
+
+  test('фото — сразу в книжку из листа', async ({ page }) => {
+    await page.goto('/');
+    const photos = [1, 2, 3].map((i) => makePng(`home-foto-${i}.png`, 300, 400, [50 * i, 100, 150]));
+    await page.setInputFiles('#home-file', photos);
+    await page.waitForURL(/\/knizhka-iz-lista\/$/);
+    await expect(page.locator('#file-info')).toContainText('3 из 8');
+  });
+
+  test('на телефоне кнопка выбора файла видна сразу, плашка про cookie её не закрывает', async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem('knizhkoy-cookie')); // как у нового посетителя
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+    const banner = page.locator('.cookie');
+    await expect(banner).toBeVisible();
+    const drop = await page.locator('#home-drop').boundingBox();
+    const bar = await banner.boundingBox();
+    expect(drop.y + drop.height, 'кнопка выше плашки').toBeLessThanOrEqual(bar.y);
+    expect(bar.height, 'плашка невысокая').toBeLessThan(90);
+  });
+});
+
 test.describe('брошюра', () => {
   test('А5 на 24 страницы → 12 сторон А4 альбомно', async ({ page }) => {
     const errors = watchErrors(page);
@@ -128,6 +168,9 @@ test.describe('брошюра', () => {
     expect(Math.round(width / MM)).toBe(297);
     expect(Math.round(height / MM)).toBe(210);
     await expect(page.locator('#error')).toBeHidden();
+    // после удачного скачивания — «Пригодится ещё? Сохраните сайт»
+    await expect(page.locator('#save-site')).toBeVisible();
+    await expect(page.locator('#save-site')).toContainText('Скопировать ссылку');
     expect(errors).toEqual([]);
   });
 

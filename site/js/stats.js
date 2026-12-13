@@ -64,8 +64,7 @@ function showBanner() {
   box.setAttribute('role', 'region');
   box.setAttribute('aria-label', 'Cookie и статистика');
   box.innerHTML =
-    '<p>Мы используем cookie и Яндекс Метрику, чтобы видеть, какие разделы полезны, и находить ошибки. ' +
-    `Ваши файлы при этом никуда не отправляются. <a href="${privacyHref()}">Подробнее и как отключить</a></p>` +
+    `<p>Сайт использует cookie и Яндекс Метрику для статистики. Ваши файлы никуда не отправляются. <a href="${privacyHref()}">Подробнее</a></p>` +
     '<div class="cookie-btns"><button type="button" class="btn primary" data-c="ok">Понятно</button></div>';
   box.addEventListener('click', (e) => {
     if (!e.target.closest('[data-c]')) return;
