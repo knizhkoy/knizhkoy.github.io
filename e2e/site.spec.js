@@ -1,0 +1,212 @@
+// Сайт глазами посетителя, в настоящем браузере: страницы открываются без ошибок и не вылезают
+// за экран телефона, трудные файлы собираются, а скачанный файл для печати — правильный.
+// Запуск: npm run e2e. Перед каждой выкладкой на GitHub — обязательно (см. .github/workflows/pages.yml).
+import { test, expect } from '@playwright/test';
+import { PDFDocument, rgb } from 'pdf-lib';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { deflateSync } from 'node:zlib';
+
+const MM = 72 / 25.4;
+const A4 = [210, 297];
+const A5 = [148, 210];
+const L4 = [297, 210];
+const dir = mkdtempSync(join(tmpdir(), 'knizhkoy-e2e-'));
+const many = (count, size) => Array.from({ length: count }, () => size);
+
+/** PDF: на каждой странице рамка и крупный номер; blank — страницы совсем без содержимого. */
+async function makePdf(name, sizes, { blank = [], form = false } = {}) {
+  const doc = await PDFDocument.create();
+  sizes.forEach(([w, h], i) => {
+    const p = doc.addPage([w * MM, h * MM]);
+    if (blank.includes(i + 1)) return;
+    p.drawRectangle({ x: 10, y: 10, width: w * MM - 20, height: h * MM - 20, borderColor: rgb(0, 0, 0), borderWidth: 2 });
+    p.drawText(String(i + 1), { x: 30, y: h * MM - 70, size: 40 });
+  });
+  if (form) {
+    const field = doc.getForm().createTextField('fio');
+    field.setText('TEST');
+    field.addToPage(doc.getPage(0), { x: 40, y: 40, width: 200, height: 30 });
+  }
+  const file = join(dir, name);
+  writeFileSync(file, await doc.save());
+  return file;
+}
+
+/** PNG одного цвета (фото для книжки-малышки). */
+function makePng(name, w, h, [r, g, b]) {
+  const table = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc = (buf) => {
+    let c = 0xffffffff;
+    for (const x of buf) c = table[(c ^ x) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const sum = Buffer.alloc(4);
+    sum.writeUInt32BE(crc(body));
+    return Buffer.concat([len, body, sum]);
+  };
+  const row = Buffer.alloc(1 + w * 3);
+  for (let x = 0; x < w; x++) row.set([r, g, b], 1 + x * 3);
+  const head = Buffer.alloc(13);
+  head.writeUInt32BE(w, 0);
+  head.writeUInt32BE(h, 4);
+  head[8] = 8;
+  head[9] = 2;
+  const file = join(dir, name);
+  writeFileSync(
+    file,
+    Buffer.concat([
+      Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+      chunk('IHDR', head),
+      chunk('IDAT', deflateSync(Buffer.concat(Array.from({ length: h }, () => row)))),
+      chunk('IEND', Buffer.alloc(0)),
+    ]),
+  );
+  return file;
+}
+
+/** Ошибки JavaScript и консоли на странице (Метрика в проверках не грузится). */
+function watchErrors(page) {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/mc\.yandex/.test(m.text())) errors.push(m.text());
+  });
+  return errors;
+}
+
+test.beforeEach(async ({ page }) => {
+  // Статистика отключена, как по ссылке на странице «Конфиденциальность»: проверки не попадают в Метрику.
+  await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'no'));
+  await page.route(/mc\.yandex\.ru/, (route) => route.abort());
+});
+
+/** Нажать кнопку скачивания и открыть скачанный PDF. */
+async function download(page, action = 'main') {
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click(`[data-action="${action}"]`)]);
+  return PDFDocument.load(readFileSync(await file.path()));
+}
+
+const sideMm = (doc, i = 0) => doc.getPage(i).getSize();
+
+test('все страницы из карты сайта открываются без ошибок и не шире экрана телефона', async ({ page }) => {
+  const sitemap = readFileSync('site/sitemap.xml', 'utf8');
+  const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  expect(paths.length).toBeGreaterThan(10);
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const path of paths) {
+    const errors = watchErrors(page);
+    const res = await page.goto(path);
+    expect(res.status(), path).toBe(200);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `${path}: страница шире экрана телефона`).toBeLessThanOrEqual(1);
+    expect(errors, path).toEqual([]);
+    page.removeAllListeners('console');
+    page.removeAllListeners('pageerror');
+  }
+});
+
+test.describe('брошюра', () => {
+  test('А5 на 24 страницы → 12 сторон А4 альбомно', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('a5-24.pdf', many(24, A5)));
+    await expect(page.locator('#file-info')).toContainText('24 стр.');
+    await expect(page.locator('#summary')).toContainText('6 листов');
+    const out = await download(page);
+    expect(out.getPageCount()).toBe(12);
+    const { width, height } = sideMm(out);
+    expect(Math.round(width / MM)).toBe(297);
+    expect(Math.round(height / MM)).toBe(210);
+    await expect(page.locator('#error')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  test('дневник практики А4: пустые страницы, две альбомные таблицы, заполненное поле', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/broshyura/');
+    const sizes = many(27, A4);
+    sizes[6] = L4;
+    sizes[7] = L4;
+    await page.setInputFiles('#file', await makePdf('dnevnik-27.pdf', sizes, { blank: [3, 15, 22], form: true }));
+    await expect(page.locator('#file-info')).toContainText('27 стр.');
+    await expect(page.locator('#warnings')).toContainText('повёрнуты набок');
+    const out = await download(page);
+    expect(out.getPageCount()).toBe(14); // 27 → 28 стр. → 7 листов → 14 сторон
+    await expect(page.locator('#error')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  test('битый PDF и не PDF — понятная ошибка по-русски', async ({ page }) => {
+    await page.goto('/broshyura/');
+    const good = readFileSync(await makePdf('good.pdf', many(8, A5)));
+    const broken = join(dir, 'broken.pdf');
+    writeFileSync(broken, good.subarray(0, Math.floor(good.length / 3)));
+    await page.setInputFiles('#file', broken);
+    await expect(page.locator('#error')).toContainText('повреждён');
+    const txt = join(dir, 'zametka.txt');
+    writeFileSync(txt, 'просто текст');
+    await page.setInputFiles('#file', txt);
+    await expect(page.locator('#error')).toBeVisible();
+    await expect(page.locator('#error')).toContainText(/[а-яё]/i);
+  });
+
+  test('пробный лист для двусторонней печати — 2 стороны', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('a5-8.pdf', many(8, A5)));
+    await expect(page.locator('#summary')).toBeVisible();
+    const out = await download(page, 'test');
+    expect(out.getPageCount()).toBe(2);
+  });
+});
+
+test.describe('книжка из листа', () => {
+  test('8 фото с телефона (есть горизонтальные) → один лист', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/knizhka-iz-lista/');
+    const photos = Array.from({ length: 8 }, (_, i) =>
+      makePng(`foto-${i + 1}.png`, i % 3 === 0 ? 400 : 300, i % 3 === 0 ? 300 : 400, [40 * i, 120, 200 - 20 * i]),
+    );
+    await page.setInputFiles('#file', photos);
+    await expect(page.locator('#file-info')).toContainText('8 из 8');
+    const out = await download(page);
+    expect(out.getPageCount()).toBe(1);
+    await expect(page.locator('#error')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  test('PDF на 9 страниц — подсказка взять «Брошюру»', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/');
+    await page.setInputFiles('#file', await makePdf('a4-9.pdf', many(9, A4)));
+    await expect(page.locator('#error')).toContainText('Брошюр');
+  });
+
+  test('пустой шаблон для рисования скачивается', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/knizhka-iz-lista/');
+    const out = await download(page, 'template');
+    expect(out.getPageCount()).toBe(1);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('книга из тетрадей', () => {
+  test('120 страниц А5 → тетради на листах А4', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/kniga-iz-tetradey/');
+    await page.setInputFiles('#file', await makePdf('kniga-120.pdf', many(120, A5)));
+    await expect(page.locator('#summary')).toContainText('Тетрадей');
+    const out = await download(page);
+    expect(out.getPageCount()).toBe(60); // 30 листов × 2 стороны
+    expect(errors).toEqual([]);
+  });
+});
