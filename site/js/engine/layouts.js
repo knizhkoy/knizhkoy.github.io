@@ -108,7 +108,7 @@ export function autoSignatureSizes(pageCount, maxPages = 16) {
 export function parseSignatureSizes(text) {
   const tokens = String(text)
     .toLowerCase()
-    .replace(/[×х*]/g, 'x') // латинская x, «×», русская «х», «*»
+    .replace(/\s*[×х*x]\s*/g, 'x') // латинская x, «×», русская «х», «*» — и пробелы вокруг: «6 × 16»
     .split(/[\s,;+]+/)
     .filter(Boolean);
   if (tokens.length === 0) throw new Error('Схема тетрадей пустая.');
@@ -228,13 +228,23 @@ export function formatSheetTable(plan) {
 
 /**
  * Разобрать схему, посчитанную человеком вручную: все пары вида «16/1» по порядку
- * (лицо, оборот, лицо, оборот…). Остальной текст («1 лист (лицо) —») пропускается.
+ * (лицо, оборот, лицо, оборот…). Пустая страница — «—» (как в таблице сайта) или номер позиции.
+ * Остальной текст («1 лист (лицо) —») пропускается; незаконченная запись («9/») — ошибка.
  */
 export function parseSheetPairs(text) {
+  const src = String(text);
   const pairs = [];
-  const re = /(\d+)\s*\/\s*(\d+)/g;
+  const side = '(\\d+|[—–-])';
+  const re = new RegExp(`${side}\\s*\\/\\s*${side}`, 'g');
+  const val = (s) => (/^\d+$/.test(s) ? Number(s) : null);
   let m;
-  while ((m = re.exec(String(text)))) pairs.push([Number(m[1]), Number(m[2])]);
+  while ((m = re.exec(src))) pairs.push([val(m[1]), val(m[2])]);
+  // Что осталось после целых пар: номер с косой чертой без пары («9/», «/12») — незаконченная запись.
+  // Обычные слова через черту («лицо/оборот») не мешают.
+  const rest = src.replace(re, ' ');
+  if (/\d\s*\/|\/\s*\d/.test(rest)) {
+    throw new Error('В схеме есть незаконченная запись (например, «9/» без второй страницы) — допишите её.');
+  }
   return pairs;
 }
 
@@ -246,24 +256,27 @@ export function compareWithPlan(plan, pairs) {
   const expected = [];
   for (const sig of plan.signatures) {
     for (const sh of sig.sheets) {
-      expected.push({ signature: sig.number, sheet: sh.inSignature, face: 'лицо', pair: sh.frontPos });
-      expected.push({ signature: sig.number, sheet: sh.inSignature, face: 'оборот', pair: sh.backPos });
+      expected.push({ signature: sig.number, sheet: sh.inSignature, face: 'лицо', pair: sh.frontPos, pages: sh.front });
+      expected.push({ signature: sig.number, sheet: sh.inSignature, face: 'оборот', pair: sh.backPos, pages: sh.back });
     }
   }
+  // Пустую страницу можно записать номером позиции («8/1») или прочерком, как в таблице сайта («—/1»).
+  const same = (got, pos, page) => got === pos || (got === null && page === null);
+  const show = (v) => (v === null ? '—' : v);
   const problems = [];
   const len = Math.max(expected.length, pairs.length);
   for (let i = 0; i < len; i++) {
     const e = expected[i];
     const g = pairs[i];
     if (!e) {
-      problems.push({ index: i + 1, kind: 'extra', text: `Лишняя запись ${g[0]}/${g[1]} — в книге столько сторон нет.` });
+      problems.push({ index: i + 1, kind: 'extra', text: `Лишняя запись ${show(g[0])}/${show(g[1])} — в книге столько сторон нет.` });
     } else if (!g) {
       problems.push({ index: i + 1, kind: 'missing', text: `Тетрадь ${e.signature}, ${e.sheet} лист (${e.face}): нет записи, должно быть ${e.pair[0]}/${e.pair[1]}.` });
-    } else if (g[0] !== e.pair[0] || g[1] !== e.pair[1]) {
+    } else if (!same(g[0], e.pair[0], e.pages[0]) || !same(g[1], e.pair[1], e.pages[1])) {
       problems.push({
         index: i + 1,
         kind: 'mismatch',
-        text: `Тетрадь ${e.signature}, ${e.sheet} лист (${e.face}): записано ${g[0]}/${g[1]}, должно быть ${e.pair[0]}/${e.pair[1]}.`,
+        text: `Тетрадь ${e.signature}, ${e.sheet} лист (${e.face}): записано ${show(g[0])}/${show(g[1])}, должно быть ${e.pair[0]}/${e.pair[1]}.`,
       });
     }
   }

@@ -25,11 +25,11 @@ async function pdfPages(file) {
   }
 }
 
-async function go(path, files, kind) {
+async function go(path, files, kind, extra = false) {
   goal('home-file', { kind, to: path });
   const id = await putFiles(files);
-  if (!id) sessionStorage.setItem('knizhkoy-reselect', '1'); // раздел попросит выбрать файл ещё раз
-  location.href = id ? `${path}#file=${id}` : path;
+  // Хранилище браузера запрещено — раздел попросит выбрать файл ещё раз (метка в адресе, без хранилищ).
+  location.href = id ? `${path}#file=${id}${extra ? '&extra=1' : ''}` : `${path}#reselect`;
 }
 
 async function onFiles(list) {
@@ -44,6 +44,7 @@ async function onFiles(list) {
     note.textContent = 'Нужен PDF или фото (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».';
     return;
   }
+  const extra = files.length > 1; // выбрали несколько — раздел скажет, что взят один PDF
   const pages = await pdfPages(pdf);
   if (pages !== null && pages <= 8) {
     note.hidden = true;
@@ -51,14 +52,18 @@ async function onFiles(list) {
     $('home-pages').textContent = String(pages);
     choice.onclick = (e) => {
       const to = e.target.closest('[data-to]');
-      if (to) go(to.dataset.to, [pdf], `pdf-${pages}`);
+      if (to) go(to.dataset.to, [pdf], `pdf-${pages}`, extra);
     };
     return;
   }
-  go(pages !== null && pages > 64 ? 'kniga-iz-tetradey/' : 'broshyura/', [pdf], `pdf-${pages ?? 'bad'}`);
+  go(pages !== null && pages > 64 ? 'kniga-iz-tetradey/' : 'broshyura/', [pdf], `pdf-${pages ?? 'bad'}`, extra);
 }
 
-input.addEventListener('change', () => onFiles(input.files));
+input.addEventListener('change', () => {
+  const files = [...input.files];
+  input.value = ''; // тот же файл можно выбрать снова
+  onFiles(files);
+});
 ['dragenter', 'dragover'].forEach((t) =>
   drop.addEventListener(t, (e) => {
     e.preventDefault();

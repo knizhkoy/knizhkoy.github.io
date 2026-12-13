@@ -80,7 +80,7 @@
       или нажмите, чтобы выбрать (с телефона — фото из галереи)
       <small>Файлы не загружаются в интернет — всё делается на вашем устройстве.</small>
     </label>
-    <p class="hint">Фото можно добавлять по одному или сразу несколько — до 8. Первая картинка станет обложкой, последняя — задней обложкой. Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
+    <p class="hint">Фото можно добавлять по одному или сразу несколько — до 8. Первая картинка станет обложкой, последняя — задней обложкой (если картинок меньше 8, пустые страницы встанут перед ней; это можно поменять ниже). Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
     <ul class="images" id="images" hidden></ul>
     <p class="info" id="file-info" hidden></p>
     <p class="error" id="error" role="alert" hidden></p>
@@ -91,9 +91,9 @@
     <h2><span class="n">2</span> Настройки</h2>
     <div class="fields">
       <label class="field inline"><input type="checkbox" id="guides" checked> Линии сгиба и разреза</label>
-      <label class="field inline"><input type="checkbox" id="color" checked> Цветная печать</label>
+      <label class="field inline"><input type="checkbox" id="color" checked> Просить в копицентре цветную печать (для памятки)</label>
       <div class="field"><label for="blanks">Если страниц меньше 8, пустые</label>
-        <select id="blanks"><option value="end">в конец</option><option value="beforeLast">перед последней (задней обложкой)</option></select></div>
+        <select id="blanks"><option value="end">в конец</option><option value="beforeLast" selected>перед последней (задней обложкой)</option></select></div>
     </div>
   </section>
 

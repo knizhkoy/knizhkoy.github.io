@@ -321,6 +321,122 @@ test.describe('книжка из листа', () => {
   });
 });
 
+test.describe('находки проверки ChatGPT', () => {
+  test('убрали фото и выбрали его же снова — оно добавляется', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/');
+    const photo = makePng('odno-foto.png', 300, 400, [10, 120, 200]);
+    await page.setInputFiles('#file', photo);
+    await expect(page.locator('#file-info')).toContainText('1 из 8');
+    await page.click('#images .del');
+    await expect(page.locator('#file-info')).toBeHidden();
+    await page.setInputFiles('#file', photo);
+    await expect(page.locator('#file-info')).toContainText('1 из 8');
+  });
+
+  test('запоздавший пример не заменяет свой файл', async ({ page }) => {
+    await page.route('**/primer/*.pdf', async (route) => {
+      await new Promise((r) => setTimeout(r, 1500));
+      await route.continue();
+    });
+    await page.goto('/broshyura/');
+    await page.click('[data-action="sample"]');
+    await page.setInputFiles('#file', await makePdf('svoy-16.pdf', many(16, A5)));
+    await expect(page.locator('#file-info')).toContainText('svoy-16.pdf');
+    await page.waitForTimeout(2500); // пример догрузился
+    await expect(page.locator('#file-info')).toContainText('svoy-16.pdf');
+  });
+
+  test('выбрали несколько PDF — сайт говорит, какой взят', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/'); // здесь можно выбрать сразу несколько файлов
+    await page.setInputFiles('#file', [await makePdf('pervyy.pdf', many(6, A5)), await makePdf('vtoroy.pdf', many(4, A5))]);
+    await expect(page.locator('#file-info')).toContainText('взят этот PDF');
+    await expect(page.locator('#file-info')).toContainText('pervyy.pdf');
+  });
+
+  test('неоткрывшееся фото (HEIC) не занимает место: из HEIC и 8 фото добавляются все 8', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/');
+    const heic = join(dir, 'snimok.heic');
+    writeFileSync(heic, 'не картинка');
+    const photos = Array.from({ length: 8 }, (_, i) => makePng(`f${i}.png`, 200, 260, [20 * i, 90, 160]));
+    await page.setInputFiles('#file', [heic, ...photos]);
+    await expect(page.locator('#file-info')).toContainText('8 из 8');
+  });
+
+  test('длинное имя файла не раздвигает страницу на телефоне', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.goto('/broshyura/');
+    const name = 'Дневник_производственной_практики_студентки_группы_ТМ-21_по_специальности_технология_машиностроения_2026.pdf';
+    await page.setInputFiles('#file', await makePdf(name, many(8, A5)));
+    await expect(page.locator('#file-info')).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('«Сохраните сайт» — у главной кнопки, даже если сначала скачали лицевые', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('licevye-24.pdf', many(24, A5)));
+    await page.locator('details:has([data-action="fronts"]) > summary').click();
+    await download(page, 'fronts');
+    await download(page, 'main');
+    const box = page.locator('#save-site');
+    await expect(box).toBeVisible();
+    const afterMain = await page.evaluate(() => {
+      const main = document.querySelector('[data-action="main"]');
+      const place = main.closest('.actions') || main.parentElement;
+      return place.nextElementSibling && place.nextElementSibling.id;
+    });
+    expect(afterMain).toBe('save-site');
+  });
+
+  test('статистику отключили в другой вкладке — «Понятно» её не включает, плашка закрывается сама', async ({ page, context }) => {
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('fresh')) {
+        localStorage.removeItem('knizhkoy-cookie');
+        sessionStorage.setItem('fresh', '1');
+      }
+    });
+    await page.goto('/');
+    await expect(page.locator('.cookie')).toBeVisible();
+    const other = await context.newPage();
+    await other.goto('/konfidencialnost/');
+    await other.click('[data-cookie-toggle]'); // отключить статистику на этом устройстве
+    await expect(page.locator('.cookie')).toBeHidden();
+    expect(await page.evaluate(() => localStorage.getItem('knizhkoy-cookie'))).toBe('no');
+  });
+
+  test('хранилище браузера запрещено — раздел честно просит выбрать файл ещё раз', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'indexedDB', { value: undefined });
+    });
+    await page.goto('/');
+    await page.setInputFiles('#home-file', await makePdf('bez-hranilishcha.pdf', many(24, A5)));
+    await page.waitForURL(/\/broshyura\/$/);
+    await expect(page.locator('#status')).toContainText('Выберите файл ещё раз');
+  });
+
+  test('сверка схемы: своя таблица сайта при тетрадях по 12 стр. — «Схема верная»', async ({ page }) => {
+    const { planSignatures, formatSheetTable } = await import('../site/js/engine/layouts.js');
+    await page.goto('/kniga-iz-tetradey/');
+    await page.setInputFiles('#file', await makePdf('kniga-120.pdf', many(120, A5)));
+    await expect(page.locator('#summary')).toContainText('Тетрадей');
+    await page.selectOption('#sig-max', '12');
+    await page.fill('#check-text', formatSheetTable(planSignatures(120, { maxPages: 12 })));
+    await page.click('[data-action="check"]');
+    await expect(page.locator('#check-result')).toContainText('Схема верная');
+    // новый файл — в поле сверки его число страниц
+    await page.setInputFiles('#file', await makePdf('kniga-24.pdf', many(24, A5)));
+    await expect(page.locator('#check-pages')).toHaveValue('24');
+  });
+
+  test('калькулятор: 1,5 экземпляра — в поле становится 2', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('kalk-8.pdf', many(8, A5)));
+    await page.fill('#copies', '1.5');
+    await page.locator('#copies').blur();
+    await expect(page.locator('#copies')).toHaveValue('2');
+  });
+});
+
 test.describe('книга из тетрадей', () => {
   test('120 страниц А5 → тетради на листах А4', async ({ page }) => {
     const errors = watchErrors(page);

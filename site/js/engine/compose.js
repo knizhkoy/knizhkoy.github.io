@@ -493,7 +493,9 @@ function arrowUp(page, cx, y, len, color) {
  * Пробный лист для двусторонней печати: печатается первым, чтобы проверить,
  * правильно ли принтер переворачивает бумагу.
  */
-export async function composeDuplexTestSheet({ fontBytes, paper = 'A4' }) {
+export async function composeDuplexTestSheet({ fontBytes, paper = 'A4', flip = 'short' }) {
+  const edge = flip === 'long' ? 'ДЛИННОЙ' : 'КОРОТКОЙ';
+  const other = flip === 'long' ? 'короткой' : 'длинной';
   const { doc, font } = await createDocWithFont(fontBytes);
   doc.setTitle('Книжкой — пробный лист');
   const [W, H] = paperPt(paper);
@@ -517,12 +519,15 @@ export async function composeDuplexTestSheet({ fontBytes, paper = 'A4' }) {
     }
     if (s.face === 'ЛИЦО') {
       const lines = [
-        'Напечатайте этот лист с двух сторон: «двусторонняя печать», «переворот по короткой стороне», масштаб 100%.',
+        `Напечатайте этот лист с двух сторон: «двусторонняя печать», «переворот по ${edge} стороне», масштаб 100%.`,
         'Правильно, если: 1) на обороте стрелки тоже смотрят вверх (как на лице);',
         '2) за «лицо — ПРАВАЯ половина» (на просвет) оказалась «оборот — ЛЕВАЯ половина».',
-        'Если оборот вверх ногами — поменяйте в настройках переворот на «по длинной стороне» и напечатайте пробу ещё раз.',
+        `Если оборот вверх ногами — поменяйте в настройках переворот на «по ${other} стороне» и на сайте тоже, потом напечатайте пробу ещё раз.`,
       ];
       lines.forEach((t, k) => centered(page, t, font, 9.5, W / 2, H * 0.3 - k * 14, grey));
+    } else if (flip === 'long') {
+      // При перевороте по длинной стороне оборот приходит повёрнутым на 180° — как и обороты в файле книги.
+      page.setRotation(degrees(180));
     }
   }
   return doc.save();

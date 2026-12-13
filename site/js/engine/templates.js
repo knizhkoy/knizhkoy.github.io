@@ -66,8 +66,22 @@ export const THEMES = Object.freeze({
 });
 
 /** Разбить текст на строки по ширине. */
-function wrap(text, font, size, maxWidth) {
-  const words = String(text).split(/\s+/).filter(Boolean);
+export function wrap(text, font, size, maxWidth) {
+  // Слово длиннее строки (например, «Моя_первая_книжка_про_зиму») делим по буквам — иначе края обрежутся.
+  const fit = (w) => {
+    if (font.widthOfTextAtSize(w, size) <= maxWidth) return [w];
+    const parts = [];
+    let cur = '';
+    for (const ch of w) {
+      if (cur && font.widthOfTextAtSize(cur + ch, size) > maxWidth) {
+        parts.push(cur);
+        cur = ch;
+      } else cur += ch;
+    }
+    if (cur) parts.push(cur);
+    return parts;
+  };
+  const words = String(text).split(/\s+/).filter(Boolean).flatMap(fit);
   const lines = [];
   let cur = '';
   for (const w of words) {

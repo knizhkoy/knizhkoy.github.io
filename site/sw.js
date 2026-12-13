@@ -2,9 +2,36 @@
 // (cache: 'no-cache'): иначе 10 минут после выкладки новая страница могла бы работать со старыми
 // скриптами из памяти браузера. Не изменилось — сервер отвечает коротко «304», это почти бесплатно.
 // Сохранённая копия — только если сети нет; сохраняется лишь то, что человек уже открывал.
-const CACHE = 'knizhkoy-v2';
+const CACHE = 'knizhkoy-v3';
 
-self.addEventListener('install', () => self.skipWaiting());
+// Лёгкое ядро (страницы, стили, скрипты — без больших библиотек) сохраняем сразу, чтобы без сети
+// открывались главная и разделы, даже если человек их ещё не открывал после установки.
+// Большие библиотеки (раскладка PDF, шрифты) сохраняются, когда ими впервые воспользовались.
+const CORE = [
+  './',
+  'knizhka-iz-lista/',
+  'broshyura/',
+  'kniga-iz-tetradey/',
+  'css/style.css',
+  'js/app.js',
+  'js/stats.js',
+  'js/pwa.js',
+  'js/handoff.js',
+  'js/home.js',
+  'js/memo.js',
+  'js/preview.js',
+  'js/advice.js',
+  'js/words.js',
+  'js/engine/layouts.js',
+  'manifest.webmanifest',
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(new Request(u, { cache: 'no-cache' })).catch(() => {})))),
+  );
+});
 self.addEventListener('activate', (event) =>
   event.waitUntil(
     caches

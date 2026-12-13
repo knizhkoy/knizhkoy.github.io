@@ -66,12 +66,22 @@ function showBanner() {
   box.innerHTML =
     `<p>Сайт использует cookie и Яндекс Метрику для статистики. Ваши файлы никуда не отправляются. <a href="${privacyHref()}">Подробнее</a></p>` +
     '<div class="cookie-btns"><button type="button" class="btn primary" data-c="ok">Понятно</button></div>';
+  const close = () => {
+    box.remove();
+    document.body.classList.remove('has-cookie');
+  };
   box.addEventListener('click', (e) => {
     if (!e.target.closest('[data-c]')) return;
-    remember('ok');
-    box.remove();
+    // Статистику могли отключить в другой вкладке, пока здесь висела плашка, — «Понятно» её не включает.
+    if (choice() !== 'no') remember('ok');
+    close();
+  });
+  // Отключили или закрыли плашку в другой вкладке — убираем и здесь.
+  addEventListener('storage', (e) => {
+    if (e.key === KEY && e.newValue) close();
   });
   document.body.append(box);
+  document.body.classList.add('has-cookie');
 }
 
 /** Для страницы «Конфиденциальность»: подпись ссылки «отключить / включить статистику». */

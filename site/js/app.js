@@ -66,10 +66,14 @@ function showError(msg) {
   const raw = String(msg);
   const el = $('error');
   // Наши сообщения — по-русски; техническое (из библиотеки, по-английски) — заменяем понятным.
+  // Нет сети, а нужная часть сайта ещё не сохранена на устройстве, — так и говорим.
+  const offline = /failed to fetch|dynamically imported module|importing a module script failed|load failed|networkerror/i.test(raw);
   el.textContent = /[а-яё]/i.test(raw)
     ? raw
-    : 'Не получилось собрать файл — в PDF что-то необычное. Сохраните его заново («Печать → Сохранить как PDF») ' +
-      `и загрузите снова. Не поможет — напишите в Telegram @knizhkoy_bot. (Техническая причина: ${raw})`;
+    : offline
+      ? 'Нет связи с интернетом, а эта часть сайта ещё не сохранена на устройстве. Подключитесь к интернету и попробуйте снова.'
+      : 'Не получилось собрать файл — в PDF что-то необычное. Сохраните его заново («Печать → Сохранить как PDF») ' +
+        `и загрузите снова. Не поможет — напишите в Telegram @knizhkoy_bot. (Техническая причина: ${raw})`;
   el.hidden = false;
   // Имена файлов в Метрику не передаём: в сообщениях они стоят в «кавычках-ёлочках».
   goal('error', { mode: MODE, text: raw.replace(/«[^»]*»/g, '«…»').slice(0, 120) });
@@ -95,12 +99,17 @@ function baseName(name) {
   return (name || 'книжка').replace(/\.[^.]+$/, '').slice(0, 60) || 'книжка';
 }
 
-async function loadPdf(bytes, name) {
+// Номер последнего выбора файла: если пока открывался пример, человек выбрал свой файл,
+// запоздавший пример не должен его заменить (и наоборот).
+let loadSeq = 0;
+
+async function loadPdf(bytes, name, seq) {
   clearError();
   setBusy(true, 'Открываю файл…');
   try {
     const { loadSource, spreadLayout, pageSizeMm } = await engine();
     const doc = await loadSource(bytes);
+    if (seq !== undefined && seq !== loadSeq) return false; // уже выбрали другой файл
     const pages = doc.getPages();
     if (MODE === 'minibook' && pages.length > 8) {
       throw new Error(`В книжке из одного листа 8 страниц, а в файле ${pages.length}. Для толстой книжки — «Брошюра».`);
@@ -111,6 +120,7 @@ async function loadPdf(bytes, name) {
     const base = spreadLayout(sizes, Infinity, Infinity).base;
     const distinct = new Set(sizes.map((s) => `${s[0]}×${s[1]}`)).size;
     forgetDownload();
+    if ($('check-pages')) $('check-pages').value = String(pages.length); // сверка — для нового файла
     state.srcBytes = bytes;
     state.fileName = name;
     state.pageCount = pages.length;
@@ -125,6 +135,7 @@ async function loadPdf(bytes, name) {
     $('file-info').hidden = false;
     showSteps();
     render();
+    return true;
   } finally {
     setBusy(false);
   }
@@ -155,11 +166,14 @@ async function loadImages(files) {
   setBusy(true, 'Готовлю картинки…');
   try {
     // Картинки добавляются к уже выбранным: с телефона их часто выбирают по одной.
-    const room = MAX_IMAGES - state.images.length;
-    const list = files.slice(0, Math.max(0, room));
+    // Неоткрывшаяся (например, HEIC) место не занимает — берём следующие, пока есть место.
+    const room = Math.max(0, MAX_IMAGES - state.images.length);
     const added = [];
     let failed = null;
-    for (const f of list) {
+    let used = 0;
+    for (const f of files) {
+      if (added.length >= room) break;
+      used++;
       try {
         added.push(await normalizeImage(f));
       } catch (e) {
@@ -170,7 +184,7 @@ async function loadImages(files) {
     state.images = [...state.images, ...added];
     if (state.images.length) await rebuildFromImages();
     if (failed) showError(failed.message);
-    else if (files.length > list.length) {
+    else if (files.length > used) {
       showError(`В книжку помещается ${MAX_IMAGES} картинок — лишние не добавлены. Убрать картинку — крестик под ней.`);
     }
   } finally {
@@ -203,8 +217,8 @@ function renderImages() {
   state.images.forEach((im, i) => {
     const li = document.createElement('li');
     li.innerHTML =
-      `<img alt=""><div class="row"><button type="button" aria-label="Раньше">←</button><span>${i + 1}${i === 0 ? ' · обложка' : ''}</span>` +
-      `<button type="button" aria-label="Позже">→</button></div><button type="button" class="del" aria-label="Убрать картинку ${i + 1}">✕ убрать</button>`;
+      `<img alt=""><div class="row"><button type="button" data-dir="-1" aria-label="Картинку ${i + 1} — на место раньше">←</button><span>${i + 1}${i === 0 ? ' · обложка' : ''}</span>` +
+      `<button type="button" data-dir="1" aria-label="Картинку ${i + 1} — на место позже">→</button></div><button type="button" class="del" aria-label="Убрать картинку ${i + 1}">✕ убрать</button>`;
     li.querySelector('img').src = im.url;
     const [prev, next, del] = li.querySelectorAll('button');
     prev.disabled = i === 0;
@@ -229,18 +243,27 @@ async function moveImage(i, d) {
   const j = i + d;
   [state.images[i], state.images[j]] = [state.images[j], state.images[i]];
   await rebuildFromImages();
+  // Фокус остаётся на той же картинке — её можно двигать дальше с клавиатуры.
+  const li = $('images') && $('images').children[j];
+  const again = li && li.querySelector(`[data-dir="${d}"]`);
+  (again && !again.disabled ? again : li && li.querySelector('[data-dir]:not([disabled])'))?.focus();
 }
 
-async function onFiles(fileList) {
+async function onFiles(fileList, { extra = false } = {}) {
   clearError();
   const files = [...fileList];
   if (!files.length) return;
+  const seq = ++loadSeq;
   try {
     const pdf = files.find((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
     if (pdf) {
-      await loadPdf(await pdf.arrayBuffer(), pdf.name);
+      if (!(await loadPdf(await pdf.arrayBuffer(), pdf.name, seq))) return; // пока открывался, выбрали другой
       goal('file', { mode: MODE, type: 'pdf', pages: state.pageCount });
       if (pdf.size > 150 * 1024 * 1024) showError('Файл больше 150 МБ — на слабом компьютере или телефоне может не хватить памяти.');
+      else if (extra || files.length > 1) {
+        // Выбрали несколько файлов — честно говорим, какой взят.
+        $('file-info').textContent += ' Выбрано несколько файлов — взят этот PDF, остальные не используются.';
+      }
     } else if (MODE === 'minibook') {
       const images = files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
       if (!images.length) {
@@ -252,6 +275,7 @@ async function onFiles(fileList) {
       throw new Error('Нужен файл PDF. Если у вас документ Word — откройте его и выберите «Файл → Сохранить как → PDF».');
     }
   } catch (e) {
+    if (seq !== loadSeq) return; // ошибка от уже заменённого выбора — не показываем
     // Выбранные раньше фото не теряем; прошлый PDF убираем — его скачали бы вместо нового.
     if (!state.images.length) resetFile();
     showError(e.message || String(e));
@@ -276,15 +300,19 @@ function autoPaper() {
   $('paper').value = fitsA4 ? 'A4' : 'A3';
 }
 
+/** Настройки тетрадей, выбранные на странице, — одни и те же для раскладки и для сверки схемы. */
+function signatureOptions() {
+  const blanks = $('blanks') ? $('blanks').value : 'end';
+  if ($('sig-manual').checked && $('sig-sizes').value.trim()) return { sizes: parseSignatureSizes($('sig-sizes').value), blanks };
+  return { maxPages: Number($('sig-max').value), blanks };
+}
+
 function buildPlan() {
   const n = state.pageCount;
   const blanks = $('blanks') ? $('blanks').value : 'end';
   if (MODE === 'minibook') return planMiniBook8(n, { blanks });
   if (MODE === 'booklet') return planBooklet(n, { blanks });
-  if ($('sig-manual').checked && $('sig-sizes').value.trim()) {
-    return planSignatures(n, { sizes: parseSignatureSizes($('sig-sizes').value), blanks });
-  }
-  return planSignatures(n, { maxPages: Number($('sig-max').value), blanks });
+  return planSignatures(n, signatureOptions());
 }
 
 /** Предупреждение о масштабе — до сборки файла. */
@@ -362,6 +390,7 @@ function render() {
     paper: p,
     flip: $('flip') ? $('flip').value : 'short',
     color: $('color') ? $('color').checked : true,
+    guides: $('guides') ? $('guides').checked : true,
   });
   $('sides').textContent = sidesWord(sidesCount());
   updatePrice();
@@ -426,7 +455,7 @@ async function download(kind) {
     const opts = { paper: paper(), flip: $('flip') ? $('flip').value : 'short' };
     if (kind === 'test') {
       const [regular] = await fonts();
-      saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: opts.paper }), 'пробный_лист.pdf');
+      saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: opts.paper, flip: opts.flip }), 'пробный_лист.pdf');
       goal('download', { mode: MODE, kind });
       return;
     }
@@ -473,10 +502,16 @@ async function download(kind) {
 const SITE_URL = 'https://книжкой.рф/';
 
 function showSaveSite(kind) {
-  if ($('save-site')) return;
-  const btn = document.querySelector(`[data-action="${kind}"]`);
+  // Ставим у главной кнопки «Скачать файл для печати», если она видна (а не в свёрнутом разделе
+  // «лицевые/обороты»); иначе — у нажатой (например, «Скачать шаблон»).
+  const main = document.querySelector('[data-action="main"]');
+  const btn = main && main.offsetParent !== null ? main : document.querySelector(`[data-action="${kind}"]`);
   const place = btn && (btn.closest('.actions') || btn.parentElement);
   if (!place) return;
+  if ($('save-site')) {
+    if (place.nextElementSibling !== $('save-site')) place.after($('save-site'));
+    return;
+  }
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua);
   const parts = [
@@ -519,6 +554,20 @@ function showSaveSite(kind) {
   place.after(box);
 }
 
+// Браузер может разрешить установку позже (уже после скачивания) — тогда добавляем кнопку в готовый блок.
+addEventListener('beforeinstallprompt', () =>
+  setTimeout(() => {
+    const box = $('save-site');
+    if (!box || !window.knizhkoyInstall || box.querySelector('[data-save="install"]')) return;
+    const b = document.createElement('button');
+    b.className = 'btn';
+    b.type = 'button';
+    b.dataset.save = 'install';
+    b.textContent = 'Установить как приложение';
+    box.querySelector('.actions').prepend(b);
+  }),
+);
+
 /* ---------- сверка своей схемы и подсказка формата (книга из тетрадей) ---------- */
 
 function runCheck() {
@@ -528,7 +577,8 @@ function runCheck() {
     const pages = Math.round(Number($('check-pages').value));
     if (!(pages >= 1)) throw new Error('Укажите, сколько страниц в книге.');
     const sizesText = $('check-sizes').value.trim();
-    const plan = planSignatures(pages, sizesText ? { sizes: parseSignatureSizes(sizesText) } : {});
+    // Своя схема тетрадей в поле сверки — по ней; иначе — как в раскладке выше (те же тетради и пустые страницы).
+    const plan = planSignatures(pages, sizesText ? { sizes: parseSignatureSizes(sizesText), blanks: signatureOptions().blanks } : signatureOptions());
     const pairs = parseSheetPairs($('check-text').value);
     if (!pairs.length) throw new Error('Не нашёл ни одной пары вида «16/1». Вставьте схему как в тетради: «1 лист (лицо) — 16/1».');
     const problems = compareWithPlan(plan, pairs);
@@ -595,21 +645,27 @@ const SAMPLES = {
 
 async function loadSample() {
   clearError();
+  const seq = ++loadSeq;
   try {
     const url = new URL(`../primer/${SAMPLES[MODE]}`, import.meta.url);
     const r = await fetch(url);
     if (!r.ok) throw new Error('Пример не загрузился.');
-    await loadPdf(await r.arrayBuffer(), 'пример.pdf');
-    goal('sample', { mode: MODE });
+    const bytes = await r.arrayBuffer();
+    if (seq !== loadSeq) return; // пока грузился пример, человек выбрал свой файл
+    if (await loadPdf(bytes, 'пример.pdf', seq)) goal('sample', { mode: MODE });
   } catch (e) {
-    showError(e.message || String(e));
+    if (seq === loadSeq) showError(e.message || String(e));
   }
 }
 
 function wire() {
   const drop = $('drop');
   const input = $('file');
-  input.addEventListener('change', () => onFiles(input.files));
+  input.addEventListener('change', () => {
+    const files = [...input.files];
+    input.value = ''; // тот же файл можно выбрать снова (например, после «✕ убрать»)
+    onFiles(files);
+  });
   ['dragenter', 'dragover'].forEach((t) =>
     drop.addEventListener(t, (e) => {
       e.preventDefault();
@@ -654,18 +710,28 @@ function wire() {
   }
   if ($('sig-max')) $('sig-max').addEventListener('change', () => ($('sig-auto').checked = true, render()));
   for (const id of ['price', 'copies']) $(id).addEventListener('input', updatePrice);
+  // После ввода показываем в поле то число, по которому посчитали (0 или 1,5 экземпляра → 1 и 2).
+  $('copies').addEventListener('change', () => {
+    $('copies').value = String(Math.max(1, Math.round(Number(String($('copies').value).replace(',', '.')) || 1)));
+    updatePrice();
+  });
+  $('price').addEventListener('change', () => {
+    $('price').value = String(Math.max(0, Number(String($('price').value).replace(',', '.')) || 0));
+    updatePrice();
+  });
 }
 
 wire();
 
 // Файл, выбранный на главной, — сразу в работу (он передан внутри браузера, в интернет не уходил).
 const handoff = /#file=([\w-]+)/.exec(location.hash);
-if (handoff) history.replaceState(null, '', location.pathname + location.search); // номер одноразовый
+const handoffExtra = /[#&]extra=1/.test(location.hash);
+const reselect = /#reselect/.test(location.hash);
+if (handoff || reselect) history.replaceState(null, '', location.pathname + location.search); // номер одноразовый
 takeFiles(handoff && handoff[1]).then((files) => {
-  if (files.length) onFiles(files);
+  if (files.length) onFiles(files, { extra: handoffExtra });
 });
-if (sessionStorage.getItem('knizhkoy-reselect') && $('status')) {
-  sessionStorage.removeItem('knizhkoy-reselect');
+if (reselect && $('status')) {
   $('status').textContent = 'Выберите файл ещё раз — браузер не дал передать его с главной страницы.';
   $('status').hidden = false;
 }
