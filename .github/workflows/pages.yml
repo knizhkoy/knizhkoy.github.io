@@ -56,3 +56,20 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # После выкладки: сообщить Яндексу (IndexNow) об изменённых страницах, чтобы робот пришёл быстрее.
+  # Не получилось — не страшно: сайт уже выложен, ошибка здесь выкладку не отменяет.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/indexnow.mjs "$BEFORE" "$GITHUB_SHA"
