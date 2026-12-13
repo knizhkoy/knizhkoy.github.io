@@ -454,6 +454,53 @@ test.describe('находки проверки ChatGPT', () => {
   });
 });
 
+test.describe('«Как это работает» и предпросмотр по своему файлу', () => {
+  test('главная: анимация идёт по шагам, вкладки меняют пример', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/');
+    const how = page.locator('#how-anim');
+    await expect(how.locator('.anim-dot')).toHaveCount(5);
+    await expect(how.locator('.anim-title')).toHaveText('Ваш файл');
+    await how.locator('[data-go="1"]').click();
+    await expect(how.locator('.anim-title')).toContainText('раскладывает');
+    await expect(how.locator('svg .a-page')).toHaveCount(8);
+    await page.click('[data-story="minibook"]');
+    await expect(how.locator('.anim-dot')).toHaveCount(6);
+    await page.click('[data-story="book"]');
+    await expect(how.locator('svg .a-page')).toHaveCount(24);
+    expect(errors).toEqual([]);
+  });
+
+  test('брошюра: пример виден до файла; со своим PDF — листы с миниатюрами и готовая книжка', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/broshyura/');
+    await expect(page.locator('#how-anim .anim-stage svg')).toBeVisible();
+    const sizes = many(12, A4);
+    sizes[7] = L4;
+    await page.setInputFiles('#file', await makePdf('prevyu-12.pdf', sizes));
+    await expect(page.locator('#how-anim')).toBeHidden();
+    const preview = page.locator('#preview');
+    await expect(preview.locator('.lp-pos')).toHaveText('Лист 1 из 3');
+    await expect(preview.locator('figcaption').first()).toHaveText('Лист 1 — лицо');
+    await expect(preview.locator('.lp-fig').first().locator('.lp-badge')).toHaveText(['12', '1']);
+    await expect(preview.locator('image.on'), 'pdf.js нарисовал 4 страницы листа').toHaveCount(4, { timeout: 30_000 });
+    await preview.locator('[data-view="book"]').click();
+    await expect(preview.locator('figcaption')).toHaveText('Обложка');
+    await preview.locator('[data-go="1"]').click();
+    await expect(preview.locator('.lp-badge')).toHaveText(['2', '3']);
+    await expect(preview.locator('image.on')).toHaveCount(2, { timeout: 30_000 });
+    expect(errors).toEqual([]);
+  });
+
+  test('книжка-малышка из фото: миниатюры — сами фото, верхний ряд вверх ногами', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/');
+    const photos = Array.from({ length: 5 }, (_, i) => makePng(`lp-${i}.png`, 300, 400, [50 * i, 120, 200]));
+    await page.setInputFiles('#file', photos);
+    await expect(page.locator('#preview image.on')).toHaveCount(5);
+    await expect(page.locator('#preview image[transform^="rotate(180"]'), 'страницы 2, 3, 4 — в верхнем ряду').toHaveCount(3);
+  });
+});
+
 test.describe('книга из тетрадей', () => {
   test('120 страниц А5 → тетради на листах А4', async ({ page }) => {
     const errors = watchErrors(page);

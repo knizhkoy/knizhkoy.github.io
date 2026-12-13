@@ -5,8 +5,23 @@
 
 import { putFiles } from './handoff.js';
 import { goal } from './stats.js';
+import { mountHowAnim } from './anim.js';
 
 const $ = (id) => document.getElementById(id);
+
+// «Как это работает» — анимация на примере; вкладки — книжка-малышка, брошюра, книга.
+const howBox = $('how-anim');
+if (howBox) {
+  let how = mountHowAnim(howBox, howBox.dataset.anim);
+  const tabs = document.querySelectorAll('[data-story]');
+  tabs.forEach((b) =>
+    b.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
+      how.destroy();
+      how = mountHowAnim(howBox, b.dataset.story);
+    }),
+  );
+}
 const drop = $('home-drop');
 const input = $('home-file');
 const choice = $('home-choice');

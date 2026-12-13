@@ -10,7 +10,10 @@ import {
   compareWithPlan,
 } from './engine/layouts.js';
 import { makeMemo } from './memo.js';
-import { firstSheetSvg, miniBookSvg, sheetTableHtml } from './preview.js';
+import { sheetTableHtml } from './preview.js';
+import { mountHowAnim } from './anim.js';
+import { mountLivePreview } from './sheets.js';
+import { pdfThumbs, imageThumbs } from './thumbs.js';
 import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord } from './words.js';
 import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
@@ -49,15 +52,25 @@ function fonts() {
   return fontsPromise;
 }
 
-const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null };
+const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null, thumbs: null };
+
+const live = mountLivePreview($('preview'));
+
+/** Миниатюры страниц для предпросмотра — свои у каждого файла; старые забываем. */
+function setThumbs(next) {
+  if (state.thumbs) state.thumbs.destroy();
+  state.thumbs = next;
+}
 
 /** Забыть загруженный файл: после ошибки на экране не должен остаться прошлый — его скачали бы по ошибке. */
 function resetFile() {
+  setThumbs(null);
   Object.assign(state, { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null });
   forgetDownload();
   renderImages();
   $('file-info').hidden = true;
   document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = true));
+  document.querySelectorAll('[data-before-file]').forEach((el) => (el.hidden = false));
 }
 
 /* ---------- сообщения и занятость ---------- */
@@ -127,6 +140,8 @@ async function loadPdf(bytes, name, seq) {
     state.pageSizeMm = base;
     state.sizesMm = sizes;
     state.images = [];
+    setThumbs(pdfThumbs(bytes)); // миниатюры для предпросмотра — по мере надобности
+    live.reset();
     renderImages();
     if (MODE === 'signatures') autoPaper();
     $('file-info').textContent =
@@ -158,7 +173,7 @@ async function normalizeImage(file) {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
   const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', 0.9));
-  return { name: file.name, bytes: new Uint8Array(await blob.arrayBuffer()), url: URL.createObjectURL(blob) };
+  return { name: file.name, bytes: new Uint8Array(await blob.arrayBuffer()), url: URL.createObjectURL(blob), w: canvas.width, h: canvas.height };
 }
 
 async function loadImages(files) {
@@ -196,6 +211,8 @@ async function rebuildFromImages() {
   const { imagesToPdf } = await engine();
   state.srcBytes = await imagesToPdf(state.images.map((im) => ({ type: 'jpg', bytes: im.bytes })));
   forgetDownload();
+  if (!state.thumbs || state.fileName !== 'книжка из картинок') live.reset(); // до этого был PDF
+  setThumbs(imageThumbs(state.images));
   state.fileName = 'книжка из картинок';
   state.pageCount = state.images.length;
   state.pageSizeMm = null;
@@ -286,6 +303,8 @@ async function onFiles(fileList, { extra = false } = {}) {
 
 function showSteps() {
   document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = false));
+  // Пример-анимация больше не нужна: ниже — предпросмотр по своему файлу.
+  document.querySelectorAll('[data-before-file]').forEach((el) => (el.hidden = true));
 }
 
 function paper() {
@@ -370,9 +389,11 @@ function render() {
   if (sw) warnings.push(sw);
   // Повёрнутые набок, уменьшенные отдельно и маленькие страницы — тем же расчётом, что и сборка.
   // В книжке из листа каждая страница вписывается в свою клетку, там это не нужно.
+  let lay = null;
   if (MODE !== 'minibook' && state.sizesMm && composeModule) {
     const [W, H] = PAPER_MM[p];
-    warnings.push(...composeModule.layoutNotes(composeModule.spreadLayout(state.sizesMm, W / 2, H)));
+    lay = composeModule.spreadLayout(state.sizesMm, W / 2, H);
+    warnings.push(...composeModule.layoutNotes(lay));
   }
   $('warnings').innerHTML = '';
   for (const w of warnings) {
@@ -381,7 +402,15 @@ function render() {
     $('warnings').append(li);
   }
 
-  $('preview').innerHTML = MODE === 'minibook' ? miniBookSvg(plan) : firstSheetSvg(plan);
+  // Предпросмотр по своему файлу: листы для печати и готовая книжка, с миниатюрами страниц.
+  live.update({
+    mode: MODE,
+    plan,
+    paper: p,
+    sizes: state.images.length ? state.images.map((im) => [im.w, im.h]) : state.sizesMm,
+    lay,
+    thumbs: state.thumbs,
+  });
   if ($('table')) $('table').innerHTML = sheetTableHtml(plan);
 
   $('memo').value = makeMemo({
@@ -722,6 +751,10 @@ function wire() {
 }
 
 wire();
+
+// «Как это работает» — анимация на примере (пока не выбран свой файл).
+const howBox = $('how-anim');
+if (howBox) mountHowAnim(howBox, howBox.dataset.anim);
 
 // Файл, выбранный на главной, — сразу в работу (он передан внутри браузера, в интернет не уходил).
 const handoff = /#file=([\w-]+)/.exec(location.hash);
