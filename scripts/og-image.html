@@ -2,38 +2,46 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- Картинка для превью ссылок (ВК, Telegram): 1200×630. Рисуется в site/og.png командой
-     msedge --headless --screenshot=site\og.png --window-size=1200,630 scripts\og-image.html -->
+<!-- Картинка для превью ссылок (ВК, Telegram): 1200×630, стиль «Типографский».
+     Рисуется в site/og.png скриптом scripts/render-images.mjs (Edge без окна). -->
 <style>
-  @font-face { font-family: 'PT Sans'; src: url('../site/fonts/PTSans-Regular.ttf'); }
-  @font-face { font-family: 'PT Sans'; font-weight: 700; src: url('../site/fonts/PTSans-Bold.ttf'); }
+  @font-face { font-family: 'Unbounded'; font-weight: 200 900; src: url('../site/fonts/web/unbounded-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0400-045F; }
+  @font-face { font-family: 'Unbounded'; font-weight: 200 900; src: url('../site/fonts/web/unbounded-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Onest'; font-weight: 100 900; src: url('../site/fonts/web/onest-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0400-045F; }
+  @font-face { font-family: 'Onest'; font-weight: 100 900; src: url('../site/fonts/web/onest-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url('../site/fonts/web/jetbrains-mono-cyrillic-500-normal.woff2') format('woff2'); unicode-range: U+0400-045F; }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url('../site/fonts/web/jetbrains-mono-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { font-family: 'PT Sans', sans-serif; background: #faf7f2; color: #1f2328; position: relative; }
-  .logo { position: absolute; left: 80px; top: 70px; display: flex; align-items: center; gap: 22px; font-size: 64px; font-weight: 700; }
-  .logo svg { width: 96px; height: 96px; }
-  h1 { position: absolute; left: 80px; top: 210px; margin: 0; font-size: 64px; line-height: 1.1; max-width: 660px; }
-  h1 span { color: #e8553e; }
-  .chips { position: absolute; left: 80px; top: 430px; display: flex; gap: 12px; }
-  .chip { background: #fff; border: 2px solid #e6e0d6; border-radius: 40px; padding: 8px 20px; font-size: 26px; white-space: nowrap; }
-  .url { position: absolute; left: 80px; bottom: 50px; font-size: 32px; color: #5f6670; }
-  .url b { color: #1f2328; }
-  .sheet { position: absolute; left: 770px; top: 175px; width: 370px; height: 262px; transform: rotate(-5deg); background: #fff; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.14); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; overflow: hidden; }
-  .sheet div { border: 1px dashed #d6cfc3; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; color: #e8553e; }
-  .sheet div.r { transform: rotate(180deg); color: #c9bfae; }
+  body { font-family: 'Onest', sans-serif; color: #121212; position: relative; background-color: #f5f4ef; background-image: radial-gradient(#d6d3c8 1.5px, transparent 1.5px); background-size: 26px 26px; }
+  .cmyk { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: linear-gradient(90deg, #009fe3 0 25%, #e5007d 25% 50%, #ffd200 50% 75%, #121212 75%); }
+  .logo { position: absolute; left: 80px; top: 72px; display: flex; align-items: center; gap: 20px; font-family: 'Unbounded', sans-serif; font-size: 52px; font-weight: 800; }
+  .logo svg { width: 84px; height: 84px; }
+  h1 { position: absolute; left: 80px; top: 196px; margin: 0; font-family: 'Unbounded', sans-serif; font-size: 58px; font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 680px; }
+  h1 em { font-style: normal; background: #ffd200; padding: 0 10px; }
+  .chips { position: absolute; left: 80px; top: 448px; display: flex; gap: 14px; }
+  .chip { background: #fff; border: 3px solid #121212; border-radius: 4px; padding: 8px 16px; font-family: 'JetBrains Mono', monospace; font-size: 21px; text-transform: uppercase; white-space: nowrap; }
+  .url { position: absolute; left: 80px; bottom: 44px; font-size: 30px; color: #53565c; }
+  .url b { color: #121212; }
+  .sheet { position: absolute; left: 790px; top: 170px; width: 350px; height: 248px; transform: rotate(-5deg); background: #fff; border: 3px solid #121212; border-radius: 4px; box-shadow: 14px 14px 0 #e5007d; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; overflow: hidden; }
+  .sheet div { border: 1px dashed #b9b6ad; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 40px; font-weight: 800; color: #121212; }
+  .sheet div.r { transform: rotate(180deg); color: #b9b6ad; }
+  .sheet div.c { background: #fde4f1; color: #e5007d; }
+  .cut { position: absolute; left: 87px; right: 87px; top: 123px; border-top: 4px dashed #e5007d; }
 </style>
 </head>
 <body>
+  <div class="cmyk"></div>
   <div class="logo">
-    <svg viewBox="0 0 64 64"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>
+    <svg viewBox="0 0 64 64"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
     Книжкой
   </div>
-  <h1>Распечатать PDF <span>книжкой</span> — бесплатно</h1>
+  <h1>Распечатать PDF <em>книжкой</em> — бесплатно</h1>
   <div class="chips">
     <div class="chip">Книжка-малышка</div>
     <div class="chip">Брошюра</div>
-    <div class="chip">Книга из тетрадей</div>
+    <div class="chip">Книга</div>
   </div>
   <div class="url"><b>книжкой.рф</b> · файл не уходит в интернет</div>
-  <div class="sheet"><div class="r">5</div><div class="r">4</div><div class="r">3</div><div class="r">2</div><div>6</div><div>7</div><div>8</div><div>1</div></div>
+  <div class="sheet"><div class="r">5</div><div class="r">4</div><div class="r">3</div><div class="r">2</div><div>6</div><div>7</div><div>8</div><div class="c">1</div><span class="cut"></span></div>
 </body>
 </html>

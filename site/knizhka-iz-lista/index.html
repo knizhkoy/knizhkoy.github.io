@@ -6,7 +6,7 @@
 <title>Книжка-малышка из одного листа А4 — сделать и распечатать бесплатно | Книжкой</title>
 <meta name="description" content="Книжка-малышка из одного листа А4: 8 страниц, печать с одной стороны, один надрез. Из PDF, из фото с телефона или пустой шаблон для рисования. Бесплатно, файл не уходит в интернет.">
 <link rel="stylesheet" href="../css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23e8553e'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <script type="importmap">
 { "imports": { "pdf-lib": "../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../vendor/fontkit.es.min.js", "pako": "../vendor/pako-shim.js" } }
 </script>
@@ -24,7 +24,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#e8553e">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <script type="module" src="../js/stats.js"></script>
 <script type="module" src="../js/pwa.js"></script>
@@ -34,7 +36,7 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../" aria-label="Книжкой — на главную">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
       Книжкой
     </a>
     <nav class="nav" aria-label="Разделы">
@@ -49,6 +51,7 @@
 </header>
 
 <main class="wrap tool" data-mode="minibook">
+  <p class="kicker">Книжка-малышка · 1 лист А4 · 8 страниц</p>
   <h1>Книжка-малышка из одного листа</h1>
   <p class="lead">8 маленьких страниц на одном листе А4. Печать с одной стороны на любом принтере, сложить, один надрез — и книжка готова. Для школьных заданий («Берегите растения», сказка, правила дорожного движения) и просто для радости.</p>
 
@@ -76,8 +79,8 @@
     <h2><span class="n">1</span> Файл или картинки</h2>
     <label class="drop" id="drop">
       <input type="file" id="file" accept="application/pdf,.pdf,image/*" multiple>
-      <strong>Перетащите сюда PDF или до 8 картинок</strong>
-      или нажмите, чтобы выбрать (с телефона — фото из галереи)
+      <strong>Выбрать PDF или фото</strong>
+      или перетащите сюда PDF или до 8 картинок (с телефона — фото из галереи)
       <small>Файлы не загружаются в интернет — всё делается на вашем устройстве.</small>
     </label>
     <p class="hint">Фото можно добавлять по одному или сразу несколько — до 8. Первая картинка станет обложкой, последняя — задней обложкой (если картинок меньше 8, пустые страницы встанут перед ней; это можно поменять ниже). Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>

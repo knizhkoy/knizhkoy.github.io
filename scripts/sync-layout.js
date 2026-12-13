@@ -33,8 +33,9 @@ const NAV = [
   ['stati', 'Статьи'],
   ['kak-sobrat', 'Как собрать'],
 ];
+// Логотип: чёрная раскрытая книжка с маджентовым корешком (стиль «Типографский», 13.12.2026).
 const LOGO =
-  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>';
+  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>';
 
 function header(prefix, section) {
   const links = NAV.map(
@@ -83,7 +84,10 @@ function headExtras(html, prefix, url) {
     `<meta property="og:image" content="${SITE_URL}og.png">\n<meta property="og:image:width" content="1200">\n` +
     `<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n` +
     // Установка как приложение: значок на экране телефона, работа без интернета (pwa.js, sw.js).
-    `<link rel="manifest" href="${prefix}manifest.webmanifest">\n<meta name="theme-color" content="#e8553e">\n` +
+    `<link rel="manifest" href="${prefix}manifest.webmanifest">\n<meta name="theme-color" content="#121212">\n` +
+    // Шрифты заголовков и текста (кириллица) — заранее, чтобы буквы не «прыгали» при загрузке.
+    `<link rel="preload" href="${prefix}fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n` +
+    `<link rel="preload" href="${prefix}fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n` +
     `<link rel="apple-touch-icon" href="${prefix}icons/apple-touch-icon.png">\n` +
     `<script type="module" src="${prefix}js/stats.js"></script>\n<script type="module" src="${prefix}js/pwa.js"></script>\n<!-- /head-extras -->\n`;
   const clean = html.replace(/<!-- head-extras -->[\s\S]*?<!-- \/head-extras -->\n/, '');

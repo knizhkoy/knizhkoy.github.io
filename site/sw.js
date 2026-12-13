@@ -2,7 +2,7 @@
 // (cache: 'no-cache'): иначе 10 минут после выкладки новая страница могла бы работать со старыми
 // скриптами из памяти браузера. Не изменилось — сервер отвечает коротко «304», это почти бесплатно.
 // Сохранённая копия — только если сети нет; сохраняется лишь то, что человек уже открывал.
-const CACHE = 'knizhkoy-v4';
+const CACHE = 'knizhkoy-v5';
 
 // Лёгкое ядро (страницы, стили, скрипты — без больших библиотек) сохраняем сразу, чтобы без сети
 // открывались главная и разделы, даже если человек их ещё не открывал после установки.
@@ -27,6 +27,12 @@ const CORE = [
   'js/words.js',
   'js/engine/layouts.js',
   'manifest.webmanifest',
+  'fonts/web/unbounded-cyrillic-wght-normal.woff2',
+  'fonts/web/unbounded-latin-wght-normal.woff2',
+  'fonts/web/onest-cyrillic-wght-normal.woff2',
+  'fonts/web/onest-latin-wght-normal.woff2',
+  'fonts/web/jetbrains-mono-cyrillic-500-normal.woff2',
+  'fonts/web/jetbrains-mono-latin-500-normal.woff2',
 ];
 
 self.addEventListener('install', (event) => {

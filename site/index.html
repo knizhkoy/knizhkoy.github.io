@@ -9,7 +9,7 @@
 <script type="importmap">
 { "imports": { "pdf-lib": "./vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "./vendor/fontkit.es.min.js", "pako": "./vendor/pako-shim.js" } }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23e8553e'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <!-- head-extras -->
 <link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/">
 <meta property="og:type" content="website">
@@ -23,7 +23,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#e8553e">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script type="module" src="js/stats.js"></script>
 <script type="module" src="js/pwa.js"></script>
@@ -33,7 +35,7 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Книжкой — на главную">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#e8553e"/><path d="M32 14v40" stroke="#fff" stroke-width="3"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
       Книжкой
     </a>
     <nav class="nav" aria-label="Разделы">
@@ -49,13 +51,16 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Сделать книжку из своего файла</h1>
+    <div class="cmyk" aria-hidden="true"></div>
+    <p class="kicker">Книжка-малышка · брошюра · книга из тетрадей</p>
+    <h1>Сделать <em>книжку</em><br>из своего файла</h1>
     <p class="hero-lead">Загрузите PDF или фото — получите файл для печати на обычных листах А4: распечатать, сложить — и готова книжка.</p>
     <label class="drop hero-drop" id="home-drop">
       <input type="file" id="home-file" accept="application/pdf,.pdf,image/*" multiple>
       <strong>Выбрать PDF или фото</strong>
       или перетащите сюда — сайт сам предложит, что из него сделать
       <small>Бесплатно · файл не уходит в интернет — всё делается на вашем устройстве</small>
+      <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
     </label>
     <p class="info" id="home-note" hidden></p>
     <div class="home-choice" id="home-choice" hidden>
@@ -81,10 +86,10 @@
       <svg viewBox="0 0 220 110" aria-hidden="true">
         <rect x="10" y="12" width="120" height="84" rx="3" fill="#fff" stroke="#c9bfb0" stroke-width="2"/>
         <path d="M40 12v84M70 12v84M100 12v84M10 54h120" stroke="#ddd" stroke-dasharray="3 3"/>
-        <path d="M40 54h60" stroke="#e8553e" stroke-width="3" stroke-dasharray="6 4"/>
-        <path d="M150 30h34v54h-34z" fill="#fdece8" stroke="#e8553e" stroke-width="2"/>
-        <path d="M184 30l14 6v54l-14-6" fill="#fff" stroke="#e8553e" stroke-width="2"/>
-        <text x="167" y="64" font-size="20" text-anchor="middle" fill="#c43f2b" font-weight="700">1</text>
+        <path d="M40 54h60" stroke="#e5007d" stroke-width="3" stroke-dasharray="6 4"/>
+        <path d="M150 30h34v54h-34z" fill="#fde4f1" stroke="#e5007d" stroke-width="2"/>
+        <path d="M184 30l14 6v54l-14-6" fill="#fff" stroke="#e5007d" stroke-width="2"/>
+        <text x="167" y="64" font-size="20" text-anchor="middle" fill="#b30062" font-weight="700">1</text>
       </svg>
       <span class="who">Школа · книжка-малышка</span>
       <h2>Книжка из одного листа</h2>
@@ -95,7 +100,7 @@
       <svg viewBox="0 0 220 110" aria-hidden="true">
         <path d="M30 20h76v76H30z" fill="#fff" stroke="#c9bfb0" stroke-width="2"/>
         <path d="M106 20h76v76h-76z" fill="#fff" stroke="#c9bfb0" stroke-width="2"/>
-        <path d="M106 16v84" stroke="#e8553e" stroke-width="3"/>
+        <path d="M106 16v84" stroke="#e5007d" stroke-width="3"/>
         <rect x="102" y="34" width="8" height="12" rx="2" fill="#5f6670"/>
         <rect x="102" y="70" width="8" height="12" rx="2" fill="#5f6670"/>
         <path d="M44 40h48M44 52h48M44 64h36M120 40h48M120 52h48M120 64h40" stroke="#ddd" stroke-width="4"/>
@@ -110,8 +115,8 @@
         <g fill="#fff" stroke="#c9bfb0" stroke-width="2">
           <path d="M60 22h110v14H60z"/><path d="M60 38h110v14H60z"/><path d="M60 54h110v14H60z"/><path d="M60 70h110v14H60z"/>
         </g>
-        <path d="M60 22v62" stroke="#e8553e" stroke-width="4"/>
-        <path d="M52 29h16M52 45h16M52 61h16M52 77h16" stroke="#c43f2b" stroke-width="2" stroke-dasharray="3 3"/>
+        <path d="M60 22v62" stroke="#e5007d" stroke-width="4"/>
+        <path d="M52 29h16M52 45h16M52 61h16M52 77h16" stroke="#b30062" stroke-width="2" stroke-dasharray="3 3"/>
         <text x="120" y="33" font-size="11" text-anchor="middle" fill="#888">тетрадь 1</text>
         <text x="120" y="81" font-size="11" text-anchor="middle" fill="#888">тетрадь 4</text>
       </svg>
