@@ -247,3 +247,16 @@ test('недокачанный PDF (оборван между объектами
   await assert.rejects(loadSource(cut), /скачан не до конца: в нём должно быть 24 стр\./);
   assert.equal((await loadSource(full)).getPageCount(), 24); // целый файл — как обычно
 });
+test('PDF с /UserUnit (чертежи): размер страницы считается в настоящих миллиметрах', async () => {
+  const { PDFName, PDFNumber } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  for (let i = 0; i < 4; i++) {
+    // единица страницы — 2 пункта: в единицах страницы 74×105, на деле — А5 148×210 мм
+    const p = doc.addPage([(148 / 2) * MM, (210 / 2) * MM]);
+    p.node.set(PDFName.of('UserUnit'), PDFNumber.of(2));
+    p.drawRectangle({ x: 5, y: 5, width: 20, height: 20, color: rgb(0, 0, 0) });
+  }
+  const { info } = await composeSpreads(await doc.save(), planBooklet(4));
+  assert.deepEqual(info.pageSizeMm, [148, 210]);
+  assert.equal(info.scale, 1, 'А5 на листе А4 — в натуральную величину, а не вдвое меньше');
+});

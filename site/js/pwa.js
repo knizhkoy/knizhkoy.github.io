@@ -1,6 +1,8 @@
 // Сайт можно установить как приложение: значок на экране телефона или компьютера.
 // Без интернета открывается то, чем уже пользовались (файлы и так обрабатываются на устройстве).
-// Обновления приходят сами: sw.js всегда сначала берёт свежее из сети.
+// Обновления приходят сами: sw.js всегда сверяется с сервером.
+
+import { sweep } from './handoff.js';
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => {
@@ -15,3 +17,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 addEventListener('beforeinstallprompt', (e) => {
   window.knizhkoyInstall = e;
 });
+
+// Файл, выбранный на главной и забытый (закрыли вкладку на полпути), — не храним дольше 2 минут.
+sweep();

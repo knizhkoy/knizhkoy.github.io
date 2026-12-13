@@ -94,13 +94,12 @@ function setBusy(on, text = '') {
 function baseName(name) {
   return (name || 'книжка').replace(/\.[^.]+$/, '').slice(0, 60) || 'книжка';
 }
-const mm = (pt) => Math.round((pt * 25.4) / 72);
 
 async function loadPdf(bytes, name) {
   clearError();
   setBusy(true, 'Открываю файл…');
   try {
-    const { loadSource, spreadLayout } = await engine();
+    const { loadSource, spreadLayout, pageSizeMm } = await engine();
     const doc = await loadSource(bytes);
     const pages = doc.getPages();
     if (MODE === 'minibook' && pages.length > 8) {
@@ -108,11 +107,7 @@ async function loadPdf(bytes, name) {
     }
     // Видимый размер каждой страницы (обрезной формат, с поворотом). Основной размер книги —
     // самый частый (альбомные среди книжных при сборке поворачиваются набок), см. spreadLayout.
-    const sizes = pages.map((p) => {
-      const tb = p.getTrimBox();
-      const rot = ((p.getRotation().angle % 360) + 360) % 360;
-      return rot % 180 ? [mm(tb.height), mm(tb.width)] : [mm(tb.width), mm(tb.height)];
-    });
+    const sizes = pages.map(pageSizeMm);
     const base = spreadLayout(sizes, Infinity, Infinity).base;
     const distinct = new Set(sizes.map((s) => `${s[0]}×${s[1]}`)).size;
     forgetDownload();
@@ -664,7 +659,9 @@ function wire() {
 wire();
 
 // Файл, выбранный на главной, — сразу в работу (он передан внутри браузера, в интернет не уходил).
-takeFiles(location.pathname).then((files) => {
+const handoff = /#file=([\w-]+)/.exec(location.hash);
+if (handoff) history.replaceState(null, '', location.pathname + location.search); // номер одноразовый
+takeFiles(handoff && handoff[1]).then((files) => {
   if (files.length) onFiles(files);
 });
 if (sessionStorage.getItem('knizhkoy-reselect') && $('status')) {

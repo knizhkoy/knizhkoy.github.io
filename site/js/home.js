@@ -27,9 +27,9 @@ async function pdfPages(file) {
 
 async function go(path, files, kind) {
   goal('home-file', { kind, to: path });
-  const ok = await putFiles(files, new URL(path, location.href).pathname);
-  if (!ok) sessionStorage.setItem('knizhkoy-reselect', '1'); // раздел попросит выбрать файл ещё раз
-  location.href = path;
+  const id = await putFiles(files);
+  if (!id) sessionStorage.setItem('knizhkoy-reselect', '1'); // раздел попросит выбрать файл ещё раз
+  location.href = id ? `${path}#file=${id}` : path;
 }
 
 async function onFiles(list) {

@@ -142,19 +142,56 @@ test.describe('главная: «Выбрать PDF или фото»', () => {
     await expect(page.locator('#file-info')).toContainText('3 из 8');
   });
 
-  test('файл с главной открывается только в своём разделе (закрыли вкладку — не всплывёт в другом)', async ({ page }) => {
+  test('две вкладки с главной не путают файлы: у каждой передачи свой номер', async ({ page, context }) => {
+    const bytesA = [...readFileSync(await makePdf('tab-a-24.pdf', many(24, A5)))];
+    const bytesB = [...readFileSync(await makePdf('tab-b-120.pdf', many(120, A5)))];
+    const second = await context.newPage();
+    const put = (p, bytes, name) =>
+      p.evaluate(async ([b, n]) => {
+        const { putFiles } = await import('/js/handoff.js');
+        return putFiles([new File([new Uint8Array(b)], n, { type: 'application/pdf' })]);
+      }, [bytes, name]);
+    await page.goto('/');
+    await second.goto('/');
+    const idA = await put(page, bytesA, 'a.pdf');
+    const idB = await put(second, bytesB, 'b.pdf');
+    await second.goto(`/kniga-iz-tetradey/#file=${idB}`); // вторая вкладка успела первой
+    await page.goto(`/broshyura/#file=${idA}`);
+    await expect(page.locator('#file-info')).toContainText('24 стр.');
+    await expect(second.locator('#file-info')).toContainText('120 стр.');
+    await page.goto('/knizhka-iz-lista/'); // без номера — ничего не подхватывается
+    await page.waitForTimeout(1000);
+    await expect(page.locator('#file-info')).toBeHidden();
+  });
+
+  test('забытый файл (закрыли вкладку на полпути) удаляет любая страница сайта', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(async () => {
       const { putFiles } = await import('/js/handoff.js');
-      await putFiles([new File(['%PDF-1.4'], 'zabytyy.pdf', { type: 'application/pdf' })], '/broshyura/');
+      await putFiles([new File(['x'], 'zabytyy.pdf', { type: 'application/pdf' })]); // создаёт хранилище
+      await new Promise((ok, fail) => {
+        const req = indexedDB.open('knizhkoy', 2);
+        req.onsuccess = () => {
+          const tx = req.result.transaction('handoff', 'readwrite');
+          tx.objectStore('handoff').put({ at: Date.now() - 10 * 60 * 1000, items: [] }, 'staryy');
+          tx.oncomplete = () => (req.result.close(), ok());
+          tx.onerror = () => fail(tx.error);
+        };
+      });
     });
-    await page.goto('/knizhka-iz-lista/');
+    await page.goto('/stati/');
     await page.waitForTimeout(1500);
-    await expect(page.locator('#file-info')).toBeHidden();
-    await expect(page.locator('#error')).toBeHidden();
-    await page.goto('/broshyura/'); // уже удалён при первом чтении
-    await page.waitForTimeout(1500);
-    await expect(page.locator('#file-info')).toBeHidden();
+    const left = await page.evaluate(
+      () =>
+        new Promise((ok) => {
+          const req = indexedDB.open('knizhkoy', 2);
+          req.onsuccess = () => {
+            const r = req.result.transaction('handoff').objectStore('handoff').getAllKeys();
+            r.onsuccess = () => (req.result.close(), ok(r.result));
+          };
+        }),
+    );
+    expect(left, 'старый файл удалён, свежий ещё ждёт свой раздел (2 минуты)').not.toContain('staryy');
   });
 
   test('на телефоне кнопка выбора файла видна сразу, плашка про cookie её не закрывает', async ({ page }) => {

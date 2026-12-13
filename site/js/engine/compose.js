@@ -172,14 +172,26 @@ function pageGeometry(page) {
   const b = page.getTrimBox();
   const rot = (((page.getRotation().angle || 0) % 360) + 360) % 360;
   const swap = rot === 90 || rot === 270;
+  // /UserUnit (PDF 1.6, бывает в чертежах): единица страницы крупнее пункта, например 2 — вдвое.
+  const uu = page.node.lookup(PDFName.of('UserUnit'));
+  const unit = uu instanceof PDFNumber && uu.asNumber() > 0 ? uu.asNumber() : 1;
+  const W = b.width * unit; // настоящий размер в пунктах
+  const H = b.height * unit;
   return {
-    bbox: { left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height },
-    srcW: b.width,
-    srcH: b.height,
+    bbox: { left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height }, // в единицах страницы
+    srcW: W,
+    srcH: H,
+    unit,
     rot,
-    w: swap ? b.height : b.width, // видимая ширина
-    h: swap ? b.width : b.height, // видимая высота
+    w: swap ? H : W, // видимая ширина
+    h: swap ? W : H, // видимая высота
   };
+}
+
+/** Видимый размер страницы в мм (обрезной формат, поворот, /UserUnit) — для предупреждений на сайте. */
+export function pageSizeMm(page) {
+  const g = pageGeometry(page);
+  return [Math.round(g.w / MM), Math.round(g.h / MM)];
 }
 
 /** Номера страниц для сообщения: «7, 8, 12 и ещё 3». */
@@ -260,7 +272,8 @@ function drawTurned(out, emb, g, x, y, scale, turn) {
   if (t === 90) { oy = y + w; ccw = -90; }
   else if (t === 180) { ox = x + w; oy = y + h; ccw = 180; }
   else if (t === 270) { ox = x + h; ccw = 90; }
-  out.drawPage(emb, { x: ox, y: oy, xScale: scale, yScale: scale, rotate: degrees(ccw) });
+  const k = scale * g.unit; // встроенная страница — в своих единицах (/UserUnit), лист — в пунктах
+  out.drawPage(emb, { x: ox, y: oy, xScale: k, yScale: k, rotate: degrees(ccw) });
 }
 
 /**
