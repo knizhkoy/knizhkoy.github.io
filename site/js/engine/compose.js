@@ -51,6 +51,16 @@ export async function loadSource(bytes) {
     );
   }
   if (!doc.getPageCount()) throw new Error('В файле PDF нет ни одной страницы.');
+  // Недокачанный файл: в оглавлении PDF заявлено больше страниц, чем нашлось, и у файла нет конца (%%EOF).
+  // Иначе человек молча получил бы книжку без последних страниц.
+  const declared = doc.catalog.lookup(PDFName.of('Pages'))?.lookup(PDFName.of('Count'));
+  const total = doc.getPageCount();
+  if (declared instanceof PDFNumber && declared.asNumber() > total && !hasEof(bytes)) {
+    throw new Error(
+      `Файл, похоже, скачан не до конца: в нём должно быть ${declared.asNumber()} стр., а открылось только ${total}. ` +
+        'Скачайте его заново и загрузите снова.',
+    );
+  }
   // Пустые страницы некоторые программы сохраняют совсем без содержимого (/Contents нет),
   // а pdf-lib такие страницы встраивать отказывается — даём им пустое содержимое.
   for (const page of doc.getPages()) {
@@ -60,6 +70,13 @@ export async function loadSource(bytes) {
   }
   flattenAnnotations(doc);
   return doc;
+}
+
+/** Есть ли в последних 2 КБ файла метка конца PDF (%%EOF): у недокачанного файла её нет. */
+function hasEof(bytes) {
+  const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const tail = u8.subarray(Math.max(0, u8.length - 2048));
+  return String.fromCharCode.apply(null, tail).includes('%%EOF');
 }
 
 /** Массив чисел PDF (например, /Rect) — или null, если там не числа. */

@@ -238,3 +238,12 @@ test('альбомные страницы среди книжных повора
   assert.deepEqual(spreadLayout([[297, 210], [297, 210]], 210, 297).rotated, []);
   assert.deepEqual(spreadLayout([[148, 210], [150, 150]], 148.5, 210).rotated, []);
 });
+test('недокачанный PDF (оборван между объектами) — понятная ошибка, а не книжка без последних страниц', async () => {
+  const doc = await PDFDocument.create();
+  for (let i = 1; i <= 24; i++) doc.addPage([420, 595]).drawText(String(i), { x: 40, y: 500, size: 40 });
+  const full = Buffer.from(await doc.save({ useObjectStreams: false }));
+  const ends = [...full.toString('latin1').matchAll(/endobj\s*/g)].map((m) => m.index + m[0].length);
+  const cut = full.subarray(0, ends[Math.floor(ends.length / 2)]); // половина объектов, конца файла нет
+  await assert.rejects(loadSource(cut), /скачан не до конца: в нём должно быть 24 стр\./);
+  assert.equal((await loadSource(full)).getPageCount(), 24); // целый файл — как обычно
+});

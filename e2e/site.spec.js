@@ -142,6 +142,21 @@ test.describe('главная: «Выбрать PDF или фото»', () => {
     await expect(page.locator('#file-info')).toContainText('3 из 8');
   });
 
+  test('файл с главной открывается только в своём разделе (закрыли вкладку — не всплывёт в другом)', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(async () => {
+      const { putFiles } = await import('/js/handoff.js');
+      await putFiles([new File(['%PDF-1.4'], 'zabytyy.pdf', { type: 'application/pdf' })], '/broshyura/');
+    });
+    await page.goto('/knizhka-iz-lista/');
+    await page.waitForTimeout(1500);
+    await expect(page.locator('#file-info')).toBeHidden();
+    await expect(page.locator('#error')).toBeHidden();
+    await page.goto('/broshyura/'); // уже удалён при первом чтении
+    await page.waitForTimeout(1500);
+    await expect(page.locator('#file-info')).toBeHidden();
+  });
+
   test('на телефоне кнопка выбора файла видна сразу, плашка про cookie её не закрывает', async ({ page }) => {
     await page.addInitScript(() => localStorage.removeItem('knizhkoy-cookie')); // как у нового посетителя
     await page.setViewportSize({ width: 375, height: 667 });
@@ -201,6 +216,33 @@ test.describe('брошюра', () => {
     await page.setInputFiles('#file', txt);
     await expect(page.locator('#error')).toBeVisible();
     await expect(page.locator('#error')).toContainText(/[а-яё]/i);
+  });
+
+  test('новый файл — «Открыть файл» не отдаёт прошлую брошюру', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('first-24.pdf', many(24, A5)));
+    await download(page);
+    await expect(page.locator('#open-last')).toBeVisible();
+    await page.setInputFiles('#file', await makePdf('second-27.pdf', many(27, A5)));
+    await expect(page.locator('#file-info')).toContainText('27 стр.');
+    await expect(page.locator('#open-last')).toBeHidden();
+  });
+
+  test('в Метрику не уходит имя файла из текста ошибки', async ({ page }) => {
+    // как у посетителя со включённой статистикой; вместо Метрики — запись вызовов
+    await page.addInitScript(() => {
+      localStorage.setItem('knizhkoy-cookie', 'ok');
+      window.ym = (...args) => (window.ymCalls = window.ymCalls || []).push(JSON.stringify(args));
+    });
+    await page.goto('/knizhka-iz-lista/');
+    const heic = join(dir, 'фото_Маши_Ивановой.heic');
+    writeFileSync(heic, 'не картинка');
+    await page.setInputFiles('#file', heic);
+    await expect(page.locator('#error')).toBeVisible();
+    const calls = await page.evaluate(() => window.ymCalls || []);
+    const errorGoal = calls.find((c) => c.includes('"error"'));
+    expect(errorGoal, 'цель «ошибка» отправлена').toBeTruthy();
+    expect(errorGoal).not.toContain('Маши');
   });
 
   test('пробный лист для двусторонней печати — 2 стороны', async ({ page }) => {

@@ -54,6 +54,7 @@ const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, si
 /** Забыть загруженный файл: после ошибки на экране не должен остаться прошлый — его скачали бы по ошибке. */
 function resetFile() {
   Object.assign(state, { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null });
+  forgetDownload();
   renderImages();
   $('file-info').hidden = true;
   document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = true));
@@ -70,7 +71,8 @@ function showError(msg) {
     : 'Не получилось собрать файл — в PDF что-то необычное. Сохраните его заново («Печать → Сохранить как PDF») ' +
       `и загрузите снова. Не поможет — напишите в Telegram @knizhkoy_bot. (Техническая причина: ${raw})`;
   el.hidden = false;
-  goal('error', { mode: MODE, text: raw.slice(0, 120) });
+  // Имена файлов в Метрику не передаём: в сообщениях они стоят в «кавычках-ёлочках».
+  goal('error', { mode: MODE, text: raw.replace(/«[^»]*»/g, '«…»').slice(0, 120) });
 }
 function clearError() {
   $('error').hidden = true;
@@ -113,6 +115,7 @@ async function loadPdf(bytes, name) {
     });
     const base = spreadLayout(sizes, Infinity, Infinity).base;
     const distinct = new Set(sizes.map((s) => `${s[0]}×${s[1]}`)).size;
+    forgetDownload();
     state.srcBytes = bytes;
     state.fileName = name;
     state.pageCount = pages.length;
@@ -183,6 +186,7 @@ async function loadImages(files) {
 async function rebuildFromImages() {
   const { imagesToPdf } = await engine();
   state.srcBytes = await imagesToPdf(state.images.map((im) => ({ type: 'jpg', bytes: im.bytes })));
+  forgetDownload();
   state.fileName = 'книжка из картинок';
   state.pageCount = state.images.length;
   state.pageSizeMm = null;
@@ -389,6 +393,18 @@ function outName(kind) {
 }
 
 let lastUrl = null;
+
+/** Новый файл — прошлый результат забываем: «Открыть файл» не должна отдавать старую брошюру. */
+function forgetDownload() {
+  const open = $('open-last');
+  if (open) {
+    open.hidden = true;
+    open.removeAttribute('href');
+  }
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = null;
+}
+
 function saveBytes(bytes, name, type = 'application/pdf') {
   const blob = new Blob([bytes], { type });
   if (lastUrl) URL.revokeObjectURL(lastUrl);
@@ -648,7 +664,7 @@ function wire() {
 wire();
 
 // Файл, выбранный на главной, — сразу в работу (он передан внутри браузера, в интернет не уходил).
-takeFiles().then((files) => {
+takeFiles(location.pathname).then((files) => {
   if (files.length) onFiles(files);
 });
 if (sessionStorage.getItem('knizhkoy-reselect') && $('status')) {
