@@ -481,15 +481,29 @@ test.describe('«Как это работает» и предпросмотр п
     await page.setInputFiles('#file', await makePdf('prevyu-12.pdf', sizes));
     await expect(page.locator('#how-anim')).toBeHidden();
     const preview = page.locator('#preview');
+    // Сначала — готовая книжка, закрытая: обложка (страница 1).
+    await expect(preview.locator('figcaption')).toHaveText('Обложка');
+    await expect(preview.locator('.lp-pos')).toHaveText('1 из 7');
+    await expect(preview.locator('.lp-badge')).toHaveText(['1']);
+    await expect(preview.locator('image.on'), 'pdf.js нарисовал обложку').toHaveCount(1, { timeout: 30_000 });
+    // Листаем кнопкой, нажатием на правую страницу и стрелкой на клавиатуре.
+    await preview.locator('[data-go="1"]').click();
+    await expect(preview.locator('.fb-leaf'), 'переворот закончился').toHaveCount(0);
+    await expect(preview.locator('figcaption')).toHaveText('Разворот');
+    await expect(preview.locator('.lp-badge')).toHaveText(['2', '3']);
+    await expect(preview.locator('image.on')).toHaveCount(2, { timeout: 30_000 });
+    const book = await preview.locator('.fb-book').boundingBox();
+    await page.mouse.click(book.x + book.width * 0.75, book.y + book.height / 2);
+    await expect(preview.locator('.lp-pos')).toHaveText('3 из 7');
+    await expect(preview.locator('.fb-leaf')).toHaveCount(0);
+    await page.keyboard.press('ArrowLeft');
+    await expect(preview.locator('.lp-pos')).toHaveText('2 из 7');
+    // Листы для печати: лицо первого листа — 12 и 1.
+    await preview.locator('[data-view="sheets"]').click();
     await expect(preview.locator('.lp-pos')).toHaveText('Лист 1 из 3');
     await expect(preview.locator('figcaption').first()).toHaveText('Лист 1 — лицо');
     await expect(preview.locator('.lp-fig').first().locator('.lp-badge')).toHaveText(['12', '1']);
     await expect(preview.locator('image.on'), 'pdf.js нарисовал 4 страницы листа').toHaveCount(4, { timeout: 30_000 });
-    await preview.locator('[data-view="book"]').click();
-    await expect(preview.locator('figcaption')).toHaveText('Обложка');
-    await preview.locator('[data-go="1"]').click();
-    await expect(preview.locator('.lp-badge')).toHaveText(['2', '3']);
-    await expect(preview.locator('image.on')).toHaveCount(2, { timeout: 30_000 });
     expect(errors).toEqual([]);
   });
 
@@ -497,6 +511,8 @@ test.describe('«Как это работает» и предпросмотр п
     await page.goto('/knizhka-iz-lista/');
     const photos = Array.from({ length: 5 }, (_, i) => makePng(`lp-${i}.png`, 300, 400, [50 * i, 120, 200]));
     await page.setInputFiles('#file', photos);
+    await expect(page.locator('#preview .lp-badge'), 'сначала — обложка готовой книжки').toHaveText(['1']);
+    await page.locator('#preview [data-view="sheets"]').click();
     await expect(page.locator('#preview image.on')).toHaveCount(5);
     await expect(page.locator('#preview image[transform^="rotate(180"]'), 'страницы 2, 3, 4 — в верхнем ряду').toHaveCount(3);
   });

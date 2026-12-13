@@ -4,6 +4,8 @@
 // Миниатюры страниц даёт thumbs.js; пока они рисуются (или если не получилось) — на их месте
 // светлые прямоугольники, а номера страниц видны всегда.
 
+import { mountFlipbook } from './flipbook.js';
+
 export const PAPER_MM = { A4: [297, 210], A3: [420, 297] };
 const MARGIN_MM = 4; // поле в клетке книжки-малышки — как в сборке (composeMiniBook8)
 
@@ -100,29 +102,54 @@ const pagesText = (pages) =>
     .filter(Boolean)
     .join(', ');
 
-/** Сторона листа брошюры или книги (или разворот готовой книжки — book: true). */
-function spreadSvg(pages, lay, paperMm, { book = false, label = '' } = {}) {
+/** Сторона листа брошюры или книги для печати: две страницы и линия сгиба. */
+function spreadSvg(pages, lay, paperMm, label = '') {
   const [W, H] = paperMm;
   const halfW = W / 2;
   const fs = W * 0.034;
   const boxes = sideBoxes(pages, lay, paperMm);
   let s = `<svg class="lp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`;
   pages.forEach((p, i) => {
-    if (p === undefined) return; // обложка или задняя обложка: с другой стороны разворота ничего нет
     const x0 = i ? halfW : 0;
-    s += `<rect class="${book ? 'lp-leaf' : 'lp-half'}${p === null ? ' lp-empty' : ''}" x="${r2(x0)}" y="0" width="${r2(halfW)}" height="${H}"/>`;
+    s += `<rect class="lp-half${p === null ? ' lp-empty' : ''}" x="${r2(x0)}" y="0" width="${r2(halfW)}" height="${H}"/>`;
     if (p === null) s += `<text class="lp-blank" x="${r2(x0 + halfW / 2)}" y="${r2(H / 2)}" font-size="${r2(fs)}">пустая</text>`;
     else s += pageSlot(boxes[i]);
   });
-  if (pages[0] !== undefined && pages[1] !== undefined) {
-    s += book
-      ? `<line class="lp-gutter" x1="${halfW}" y1="0" x2="${halfW}" y2="${H}"/>`
-      : `<line class="lp-fold" x1="${halfW}" y1="${r2(-2)}" x2="${halfW}" y2="${r2(H + 2)}"/>`;
-  }
+  s += `<line class="lp-fold" x1="${halfW}" y1="${r2(-2)}" x2="${halfW}" y2="${r2(H + 2)}"/>`;
   pages.forEach((p, i) => {
-    if (p === undefined || p === null) return;
+    if (p === null) return;
     s += badge(i ? W - fs * 1.4 : fs * 1.4, fs * 1.4, fs, p);
   });
+  return s + '</svg>';
+}
+
+/** Размер страницы готовой книжки, мм: половина листа (брошюра, книга) или клетка (книжка-малышка). */
+export function leafSize(mode, paper) {
+  if (mode === 'minibook') return [PAPER_MM.A4[0] / 4, PAPER_MM.A4[1] / 2];
+  return [PAPER_MM[paper][0] / 2, PAPER_MM[paper][1]];
+}
+
+/**
+ * Одна страница готовой книжки (для листания): где стоит страница файла — как при печати:
+ * в брошюре и книге прижата к корешку (повёрнутые набок — набок), в книжке-малышке — по центру клетки.
+ * p — страница файла (null — пустая); side — 'left' | 'right'.
+ */
+function leafSvg(p, side, ctx) {
+  const [W, H] = leafSize(ctx.mode, ctx.paper);
+  const fs = W * 0.068;
+  let s = `<svg class="lp-svg" viewBox="0 0 ${r2(W)} ${r2(H)}" role="img" aria-label="${p === null ? 'пустая страница' : `страница ${p}`}">`;
+  s += `<rect class="lp-leaf${p === null ? ' lp-empty' : ''}" x="0" y="0" width="${r2(W)}" height="${r2(H)}"/>`;
+  if (p === null) return s + `<text class="lp-blank" x="${r2(W / 2)}" y="${r2(H / 2)}" font-size="${r2(fs)}">пустая</text></svg>`;
+  let b;
+  if (ctx.mode === 'minibook') {
+    b = { page: p, ...fitInCell(ctx.sizes[p - 1], W, H), rotate: 0 };
+  } else {
+    const paper = PAPER_MM[ctx.paper];
+    const box = side === 'left' ? sideBoxes([p, null], ctx.lay, paper)[0] : sideBoxes([null, p], ctx.lay, paper)[1];
+    b = { ...box, x: side === 'left' ? box.x : box.x - W };
+  }
+  s += pageSlot(b);
+  s += badge(side === 'left' ? fs * 1.4 : W - fs * 1.4, fs * 1.4, fs, p);
   return s + '</svg>';
 }
 
@@ -164,32 +191,6 @@ function miniSheetSvg(plan, sizes) {
   return s + '</svg>';
 }
 
-/** Разворот готовой книжки-малышки: страницы — в своих клетках, все прямо. */
-function miniSpreadSvg(pages, sizes, label) {
-  const [W, H] = PAPER_MM.A4;
-  const cw = W / 4;
-  const ch = H / 2;
-  const fs = cw * 0.13;
-  let s = `<svg class="lp-svg" viewBox="0 0 ${r2(2 * cw)} ${r2(ch)}" role="img" aria-label="${label}">`;
-  pages.forEach((p, i) => {
-    if (p === undefined) return;
-    const x0 = i * cw;
-    s += `<rect class="lp-leaf${p === null ? ' lp-empty' : ''}" x="${r2(x0)}" y="0" width="${r2(cw)}" height="${r2(ch)}"/>`;
-    if (p === null) {
-      s += `<text class="lp-blank" x="${r2(x0 + cw / 2)}" y="${r2(ch / 2)}" font-size="${r2(fs)}">пустая</text>`;
-      return;
-    }
-    const b = fitInCell(sizes[p - 1], cw, ch);
-    s += pageSlot({ page: p, x: x0 + b.x, y: b.y, w: b.w, h: b.h }, 0);
-  });
-  if (pages[0] !== undefined && pages[1] !== undefined) s += `<line class="lp-gutter" x1="${r2(cw)}" y1="0" x2="${r2(cw)}" y2="${r2(ch)}"/>`;
-  pages.forEach((p, i) => {
-    if (p === undefined || p === null) return;
-    s += badge(i ? 2 * cw - fs * 1.4 : fs * 1.4, fs * 1.4, fs, p);
-  });
-  return s + '</svg>';
-}
-
 /* ---------- показ ---------- */
 
 const faceName = { front: 'лицо', back: 'оборот' };
@@ -205,18 +206,20 @@ function spreadTitle(sp) {
  *   ctx = { mode, plan, paper, sizes, lay, thumbs }
  *   sizes — видимые размеры страниц (важны пропорции), lay — spreadLayout (брошюра и книга),
  *   thumbs — { get(n, urgent) → Promise<адрес | null> } или null.
+ * Сначала показана готовая книжка (листается как настоящая), рядом — листы для печати.
  */
 export function mountLivePreview(box) {
   let ctx = null;
-  let view = 'sheets';
+  let view = 'book';
   let sideIdx = 0; // номер листа (брошюра, книга)
   let spreadIdx = 0;
+  let flip = null; // листаемая книжка
 
   box.innerHTML =
     '<div class="lp">' +
     '<div class="lp-tabs" role="group" aria-label="Что показать">' +
-    '<button type="button" class="pill lp-tab" data-view="sheets" aria-pressed="true">Листы для печати</button>' +
-    '<button type="button" class="pill lp-tab" data-view="book" aria-pressed="false">Готовая книжка</button>' +
+    '<button type="button" class="pill lp-tab" data-view="book" aria-pressed="true">Готовая книжка</button>' +
+    '<button type="button" class="pill lp-tab" data-view="sheets" aria-pressed="false">Листы для печати</button>' +
     '</div>' +
     '<div class="lp-stage"></div>' +
     '<div class="lp-nav">' +
@@ -237,16 +240,17 @@ export function mountLivePreview(box) {
   box.querySelectorAll('.lp-go').forEach((b) =>
     b.addEventListener('click', () => {
       const d = Number(b.dataset.go);
-      if (view === 'book') spreadIdx += d;
-      else sideIdx += d;
-      draw();
+      if (view === 'book' && flip) flip.turn(d);
+      else {
+        sideIdx += d;
+        draw();
+      }
     }),
   );
 
-  function fillImages(prefetch) {
+  function fillImages(root, prefetch = []) {
     if (!ctx.thumbs) return;
-    const stage = $('.lp-stage');
-    for (const im of stage.querySelectorAll('image[data-page]')) {
+    for (const im of root.querySelectorAll('image[data-page]:not([href])')) {
       const n = Number(im.dataset.page);
       ctx.thumbs.get(n, true).then((url) => {
         if (url && im.isConnected) {
@@ -258,42 +262,67 @@ export function mountLivePreview(box) {
     for (const n of prefetch) if (n) ctx.thumbs.get(n, false);
   }
 
+  function setNav(cur, count, pos) {
+    $('.lp-nav').hidden = count < 2;
+    $('.lp-pos').textContent = pos;
+    $('[data-go="-1"]').disabled = cur <= 0;
+    $('[data-go="1"]').disabled = cur >= count - 1;
+  }
+
+  /** Готовая книжка: страницы переворачиваются в объёме (flipbook.js). */
+  function drawBook() {
+    const spreads = spreadsOf(ctx.plan);
+    const where = positionsOf(ctx.plan);
+    spreadIdx = Math.max(0, Math.min(spreads.length - 1, spreadIdx));
+    const stage = $('.lp-stage');
+    stage.innerHTML = '<figure class="lp-fig lp-book"><figcaption></figcaption><div class="fb-host"></div></figure>';
+    const page = (i, side) => {
+      const pos = side === 'left' ? spreads[i].left : spreads[i].right;
+      return pos === undefined ? '' : leafSvg(where[pos], side, ctx);
+    };
+    const show = () => {
+      $('.lp-book figcaption').textContent = spreadTitle(spreads[spreadIdx]);
+      setNav(spreadIdx, spreads.length, `${spreadIdx + 1} из ${spreads.length}`);
+      // следующие два разворота — заранее, чтобы при перелистывании страницы были уже нарисованы
+      const ahead = spreads.slice(spreadIdx + 1, spreadIdx + 3).flatMap((sp) => [where[sp.left], where[sp.right]]);
+      fillImages(stage, ahead);
+    };
+    const [lw, lh] = leafSize(ctx.mode, ctx.paper);
+    flip = mountFlipbook(stage.querySelector('.fb-host'), {
+      count: spreads.length,
+      face: page,
+      ratio: lw / lh,
+      start: spreadIdx,
+      onChange: (i) => {
+        spreadIdx = i;
+        show();
+      },
+      onFaces: (el) => fillImages(el),
+    });
+    show();
+    $('.lp-note').textContent =
+      'Так будет выглядеть книжка после печати и сгиба. Листайте кнопками, нажатием на страницу или пальцем. Цифры в кружках — номера страниц вашего файла.' +
+      (ctx.lay && ctx.lay.rotated.length ? ' Повёрнутые набок страницы читают, повернув книжку.' : '');
+  }
+
   function draw() {
     if (!ctx) return;
     const { mode, plan } = ctx;
     box.querySelectorAll('.lp-tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-    const stage = $('.lp-stage');
-    let pos = '';
-    let note = '';
-    let navCount = 1;
-    let prefetch = [];
-
+    flip = null;
     if (view === 'book') {
-      const spreads = spreadsOf(plan);
-      const where = positionsOf(plan);
-      navCount = spreads.length;
-      spreadIdx = Math.max(0, Math.min(spreads.length - 1, spreadIdx));
-      const sp = spreads[spreadIdx];
-      const pages = [sp.left === undefined ? undefined : where[sp.left], sp.right === undefined ? undefined : where[sp.right]];
-      const title = spreadTitle(sp);
-      const label = `${title}: ${pagesText(pages)}`;
-      stage.innerHTML =
-        `<figure class="lp-fig lp-book"><figcaption>${title}</figcaption>` +
-        (mode === 'minibook' ? miniSpreadSvg(pages, ctx.sizes, label) : spreadSvg(pages, ctx.lay, PAPER_MM[ctx.paper], { book: true, label })) +
-        '</figure>';
-      pos = `${spreadIdx + 1} из ${spreads.length}`;
-      note =
-        'Так страницы будут идти в готовой книжке, после сгиба. Цифры в кружках — номера страниц вашего файла.' +
-        (ctx.lay && ctx.lay.rotated.length ? ' Повёрнутые набок страницы читают, повернув книжку.' : '');
-      const next = spreads[spreadIdx + 1];
-      if (next) prefetch = [where[next.left], where[next.right]];
-    } else if (mode === 'minibook') {
+      drawBook();
+      return;
+    }
+    const stage = $('.lp-stage');
+    let prefetch = [];
+    if (mode === 'minibook') {
       stage.innerHTML = `<figure class="lp-fig"><figcaption>Лист А4 — печать с одной стороны</figcaption>${miniSheetSvg(plan, ctx.sizes)}</figure>`;
-      note = 'Красный пунктир — разрезать. Верхний ряд печатается вверх ногами — так и нужно: после сгиба он встанет прямо.';
+      setNav(0, 1, '');
+      $('.lp-note').textContent = 'Красный пунктир — разрезать. Верхний ряд печатается вверх ногами — так и нужно: после сгиба он встанет прямо.';
     } else {
       const sides = sidesList(plan);
       const sheets = sides.length / 2;
-      navCount = sheets;
       sideIdx = Math.max(0, Math.min(sheets - 1, sideIdx));
       const pair = [sides[sideIdx * 2], sides[sideIdx * 2 + 1]];
       const head = (sd) =>
@@ -304,24 +333,17 @@ export function mountLivePreview(box) {
           .map(
             (sd) =>
               `<figure class="lp-fig"><figcaption>${head(sd)}</figcaption>` +
-              spreadSvg(sd.pages, ctx.lay, PAPER_MM[ctx.paper], { label: `${head(sd)}: ${pagesText(sd.pages)}` }) +
+              spreadSvg(sd.pages, ctx.lay, PAPER_MM[ctx.paper], `${head(sd)}: ${pagesText(sd.pages)}`) +
               '</figure>',
           )
           .join('') +
         '</div>';
-      pos = `Лист ${sideIdx + 1} из ${sheets}`;
-      note = 'Лицо и оборот — две стороны одного и того же листа. Красный пунктир — сгиб. Цифры в кружках — номера страниц вашего файла.';
+      setNav(sideIdx, sheets, `Лист ${sideIdx + 1} из ${sheets}`);
+      $('.lp-note').textContent = 'Лицо и оборот — две стороны одного и того же листа. Красный пунктир — сгиб. Цифры в кружках — номера страниц вашего файла.';
       const next = sides[sideIdx * 2 + 2];
       if (next) prefetch = [...next.pages, ...sides[sideIdx * 2 + 3].pages];
     }
-
-    $('.lp-nav').hidden = navCount < 2;
-    $('.lp-pos').textContent = pos;
-    const cur = view === 'book' ? spreadIdx : sideIdx;
-    $('[data-go="-1"]').disabled = cur <= 0;
-    $('[data-go="1"]').disabled = cur >= navCount - 1;
-    $('.lp-note').textContent = note;
-    fillImages(prefetch);
+    fillImages(stage, prefetch);
   }
 
   return {
@@ -330,7 +352,7 @@ export function mountLivePreview(box) {
       draw();
     },
     reset() {
-      view = 'sheets';
+      view = 'book';
       sideIdx = 0;
       spreadIdx = 0;
     },

@@ -6,7 +6,7 @@ import { makeMemo } from '../site/js/memo.js';
 import { adviseFormat } from '../site/js/advice.js';
 import { sheetTableHtml } from '../site/js/preview.js';
 import { STORIES, VIEW_W, VIEW_H } from '../site/js/anim.js';
-import { positionsOf, spreadsOf, sidesList, sideBoxes, fitInCell } from '../site/js/sheets.js';
+import { positionsOf, spreadsOf, sidesList, sideBoxes, fitInCell, leafSize } from '../site/js/sheets.js';
 import { spreadLayout } from '../site/js/engine/compose.js';
 
 test('памятка брошюры: листы, переворот, проверка первого листа', () => {
@@ -164,6 +164,11 @@ test('предпросмотр: развороты готовой книжки �
   assert.equal(right.rotate, 270);
   assert.ok(right.h > right.w, 'повёрнутая альбомная стоит как книжная');
   assert.deepEqual(sideBoxes([null, 1], lay, A4)[0], null);
+
+  // страница готовой книжки: половина листа (брошюра, книга) или клетка листа (книжка-малышка)
+  assert.deepEqual(leafSize('booklet', 'A4'), [148.5, 210]);
+  assert.deepEqual(leafSize('signatures', 'A3'), [210, 297]);
+  assert.deepEqual(leafSize('minibook', 'A4'), [74.25, 105]);
 
   // картинка в клетке книжки-малышки — с полем 4 мм и по центру
   const box = fitInCell([300, 400], 74.25, 105);

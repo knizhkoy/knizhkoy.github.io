@@ -298,9 +298,33 @@ body.has-cookie { padding-bottom: 96px; }
 .lp-sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
 .lp-fig { margin: 0; }
 .lp-fig figcaption { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #e8f3ec; margin: 0 0 6px; }
-.lp-book { max-width: 640px; margin: 0 auto; }
+.lp-book { max-width: 680px; margin: 0 auto; }
 .lp-svg { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.25); }
-.lp-book .lp-svg { background: none; box-shadow: none; } /* готовая книжка: видны только страницы */
+
+/* Готовая книжка: листается как настоящая — страница переворачивается в объёме (flipbook.js) */
+.lp-stage { overflow: hidden; }
+.fb { padding: 8px 0 12px; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: pointer; }
+.fb:focus { outline: none; }
+.fb:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.fb-book { position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 640px; margin: 0 auto; perspective: 2400px; transition: transform 0.75s cubic-bezier(0.4, 0.1, 0.25, 1); }
+.fb-book[data-pos="start"] { transform: translateX(-25%); } /* закрытая книжка — обложкой по центру */
+.fb-book[data-pos="end"] { transform: translateX(25%); }
+.fb-slot { position: relative; aspect-ratio: var(--ratio); }
+.fb-slot.empty { visibility: hidden; }
+.fb .lp-svg { width: 100%; height: 100%; box-shadow: none; background: #fff; }
+.fb-left { box-shadow: -2px 2px 0 #fff, -3px 3px 0 #8d8a82, -5px 5px 0 #fff, -6px 6px 0 #8d8a82; } /* обрез страниц */
+.fb-right { box-shadow: 2px 2px 0 #fff, 3px 3px 0 #8d8a82, 5px 5px 0 #fff, 6px 6px 0 #8d8a82; }
+.fb-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; z-index: 2; }
+.fb-leaf.go { transition: transform 0.75s cubic-bezier(0.4, 0.1, 0.25, 1); }
+.fb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; }
+.fb-back { transform: rotateY(180deg); }
+.fb-slot::after, .fb-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.fb-left::after, .fb-back::after { background: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 14%); } /* тень у корешка */
+.fb-right::after, .fb-front::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 14%); }
+.fb image { -webkit-user-drag: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fb-book, .fb-leaf.go { transition: none; }
+}
 .lp-half, .lp-leaf { fill: #fff; stroke: var(--ink); stroke-width: 0.6; }
 .lp-empty { fill: #eeece6; }
 .lp-ph { fill: #e9e9e6; }
