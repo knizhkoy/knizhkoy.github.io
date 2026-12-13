@@ -192,6 +192,13 @@ a.btn { display: inline-block; text-decoration: none; }
   .hero { padding-top: 28px; }
   .step { padding: 16px; }
   .cookie { left: 8px; right: 8px; bottom: 8px; font-size: 12.5px; padding: 6px 8px 6px 12px; }
+  /* Телефон: «Выбрать PDF или фото» — на первом экране, над плашкой. Меню шапки — одной строкой с прокруткой. */
+  .top .wrap { min-height: 0; padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 16px; padding-bottom: 2px; max-width: 100%; scrollbar-width: none; }
+  .hero { padding-top: 14px; }
+  .hero h1 { font-size: 28px; margin-bottom: 0; }
+  .hero-lead { display: none; }
+  .hero-drop { margin-top: 14px; padding: 16px 14px; }
 }
 
 /* hidden сильнее любых display у кнопок и блоков (иначе «Открыть файл» видна раньше времени) */

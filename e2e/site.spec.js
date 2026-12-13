@@ -148,9 +148,9 @@ test.describe('главная: «Выбрать PDF или фото»', () => {
     await page.goto('/');
     const banner = page.locator('.cookie');
     await expect(banner).toBeVisible();
-    const drop = await page.locator('#home-drop').boundingBox();
+    const button = await page.locator('#home-drop strong').boundingBox(); // надпись «Выбрать PDF или фото»
     const bar = await banner.boundingBox();
-    expect(drop.y + drop.height, 'кнопка выше плашки').toBeLessThanOrEqual(bar.y);
+    expect(button.y + button.height + 40, `надпись (низ ${Math.round(button.y + button.height)}) с запасом выше плашки (верх ${Math.round(bar.y)})`).toBeLessThanOrEqual(bar.y);
     expect(bar.height, 'плашка невысокая').toBeLessThan(90);
   });
 });
