@@ -2,7 +2,7 @@
 // Работает и в браузере, и в Node. Страницы исходника переносятся как есть:
 // текст остаётся текстом, картинки — в исходном качестве (ничего не растрируется).
 
-import { PDFDocument, degrees, rgb } from 'pdf-lib';
+import { PDFDocument, PDFName, degrees, rgb } from 'pdf-lib';
 import { sidesOf } from './layouts.js';
 
 /** Пунктов (pt) в миллиметре. */
@@ -34,6 +34,13 @@ export async function loadSource(bytes) {
     );
   }
   if (!doc.getPageCount()) throw new Error('В файле PDF нет ни одной страницы.');
+  // Пустые страницы некоторые программы сохраняют совсем без содержимого (/Contents нет),
+  // а pdf-lib такие страницы встраивать отказывается — даём им пустое содержимое.
+  for (const page of doc.getPages()) {
+    if (!page.node.Contents()) {
+      page.node.set(PDFName.of('Contents'), doc.context.register(doc.context.stream('')));
+    }
+  }
   return doc;
 }
 

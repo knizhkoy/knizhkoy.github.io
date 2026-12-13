@@ -61,10 +61,15 @@ function resetFile() {
 /* ---------- сообщения и занятость ---------- */
 
 function showError(msg) {
+  const raw = String(msg);
   const el = $('error');
-  el.textContent = msg;
+  // Наши сообщения — по-русски; техническое (из библиотеки, по-английски) — заменяем понятным.
+  el.textContent = /[а-яё]/i.test(raw)
+    ? raw
+    : 'Не получилось собрать файл — в PDF что-то необычное. Сохраните его заново («Печать → Сохранить как PDF») ' +
+      `и загрузите снова. Не поможет — напишите в Telegram @knizhkoy_bot. (Техническая причина: ${raw})`;
   el.hidden = false;
-  goal('error', { mode: MODE, text: String(msg).slice(0, 120) });
+  goal('error', { mode: MODE, text: raw.slice(0, 120) });
 }
 function clearError() {
   $('error').hidden = true;

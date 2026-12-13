@@ -152,3 +152,16 @@ test('битый или «не PDF» файл — понятная ошибка 
   await assert.rejects(loadSource(new TextEncoder().encode('PK not a pdf at all')), /повреждён, недокачан или это не PDF/);
   assert.equal((await loadSource(good)).getPageCount(), 6);
 });
+
+test('пустые страницы без содержимого (/Contents нет) — сборка не падает', async () => {
+  const doc = await PDFDocument.create();
+  for (let i = 1; i <= 6; i++) {
+    const p = doc.addPage([148 * MM, 210 * MM]);
+    if (i % 2) p.drawRectangle({ x: 10, y: 10, width: 50, height: 50, color: rgb(0, 0, 0) });
+  }
+  const src = await doc.save();
+  const { bytes } = await composeSpreads(src, planBooklet(6));
+  assert.equal((await PDFDocument.load(bytes)).getPageCount(), 4);
+  const mini = await composeMiniBook8(src, planMiniBook8(6));
+  assert.equal((await PDFDocument.load(mini.bytes)).getPageCount(), 1);
+});
