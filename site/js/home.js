@@ -1,6 +1,7 @@
-// Главная: «Выбрать PDF или фото» сразу на первом экране. Сайт сам ведёт в нужный раздел:
-// фото — книжка из листа; PDF до 8 страниц — спросим (книжка-малышка или брошюра);
-// до 64 — брошюра; больше — книга из тетрадей. Файл передаётся в раздел внутри браузера.
+// Главная: «Выбрать PDF или фото» сразу на первом экране. После выбора сайт всегда показывает,
+// что можно сделать из этого файла, — лучший вариант выделен, человек выбирает сам:
+// фото — книжка-малышка; PDF до 8 стр. — книжка-малышка или брошюра; до 64 — брошюра (или книга);
+// больше — книга из тетрадей (или брошюра). Файл передаётся в раздел внутри браузера.
 
 import { putFiles } from './handoff.js';
 import { goal } from './stats.js';
@@ -14,6 +15,10 @@ const note = $('home-note');
 const isPdf = (f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
 const isImage = (f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
 
+const MINI = { to: 'knizhka-iz-lista/', label: 'Книжку-малышку — 8 маленьких страниц на одном листе' };
+const BOOKLET = { to: 'broshyura/', label: 'Брошюру — листы А4 с двух сторон, сложить пополам' };
+const BOOK = { to: 'kniga-iz-tetradey/', label: 'Книгу из тетрадей — для сшивания' };
+
 /** Сколько страниц в PDF (pdf-lib — только когда файл уже выбран). null — не открылся. */
 async function pdfPages(file) {
   try {
@@ -21,7 +26,7 @@ async function pdfPages(file) {
     const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
     return doc.getPageCount();
   } catch {
-    return null; // пусть раздел сам объяснит, что не так с файлом
+    return null; // раздел сам объяснит, что не так с файлом
   }
 }
 
@@ -32,6 +37,26 @@ async function go(path, files, kind, extra = false) {
   location.href = id ? `${path}#file=${id}${extra ? '&extra=1' : ''}` : `${path}#reselect`;
 }
 
+/** Показать выбор: первый вариант — рекомендуемый (выделен). */
+function offer(text, options, files, kind, extra, hint = '') {
+  note.hidden = true;
+  $('home-choice-text').textContent = text;
+  const actions = $('home-choice-actions');
+  actions.innerHTML = '';
+  options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = i === 0 ? 'btn primary' : 'btn';
+    b.textContent = o.label;
+    b.onclick = () => go(o.to, files, kind, extra);
+    actions.append(b);
+  });
+  $('home-choice-note').textContent = hint;
+  $('home-choice-note').hidden = !hint;
+  choice.hidden = false;
+  actions.querySelector('button').focus();
+}
+
 async function onFiles(list) {
   const files = [...list];
   if (!files.length) return;
@@ -40,23 +65,30 @@ async function onFiles(list) {
   note.textContent = 'Открываю файл…';
   const pdf = files.find(isPdf);
   if (!pdf) {
-    if (files.some(isImage)) return go('knizhka-iz-lista/', files.filter(isImage), 'images');
-    note.textContent = 'Нужен PDF или фото (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».';
-    return;
+    const images = files.filter(isImage);
+    if (!images.length) {
+      note.textContent = 'Нужен PDF или фото (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».';
+      return;
+    }
+    return offer(
+      `Выбрано фото: ${images.length}. Из фото получится книжка-малышка (до 8 картинок).`,
+      [{ ...MINI, label: 'Сделать книжку-малышку' }],
+      images,
+      'images',
+      false,
+      'Брошюру и книгу из тетрадей делают из PDF. Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».',
+    );
   }
   const extra = files.length > 1; // выбрали несколько — раздел скажет, что взят один PDF
   const pages = await pdfPages(pdf);
-  if (pages !== null && pages <= 8) {
-    note.hidden = true;
-    choice.hidden = false;
-    $('home-pages').textContent = String(pages);
-    choice.onclick = (e) => {
-      const to = e.target.closest('[data-to]');
-      if (to) go(to.dataset.to, [pdf], `pdf-${pages}`, extra);
-    };
-    return;
+  const kind = `pdf-${pages ?? 'bad'}`;
+  if (pages === null) return offer('Не получилось посчитать страницы. Что сделать из файла?', [BOOKLET, MINI, BOOK], [pdf], kind, extra);
+  if (pages <= 8) return offer(`В файле ${pages} стр. Что из него сделать?`, [MINI, BOOKLET], [pdf], kind, extra);
+  if (pages <= 64) {
+    return offer(`В файле ${pages} стр. Лучше всего подойдёт брошюра.`, [BOOKLET, BOOK], [pdf], kind, extra,
+      'Книжка-малышка — только до 8 страниц.');
   }
-  go(pages !== null && pages > 64 ? 'kniga-iz-tetradey/' : 'broshyura/', [pdf], `pdf-${pages ?? 'bad'}`, extra);
+  return offer(`В файле ${pages} стр. Для такой толстой лучше книга из тетрадей.`, [BOOK, { ...BOOKLET, label: 'Всё-таки брошюру (будет толстовата)' }], [pdf], kind, extra);
 }
 
 input.addEventListener('change', () => {

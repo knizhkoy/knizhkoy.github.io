@@ -116,10 +116,15 @@ test('все страницы из карты сайта открываются 
 });
 
 test.describe('главная: «Выбрать PDF или фото»', () => {
-  test('PDF на 24 страницы — сразу в брошюру, файл уже загружен', async ({ page }) => {
+  test('PDF на 24 страницы — выбор, брошюра выделена; после выбора файл уже загружен', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/');
     await page.setInputFiles('#home-file', await makePdf('home-24.pdf', many(24, A5)));
+    await expect(page.locator('#home-choice')).toContainText('24 стр.');
+    const first = page.locator('#home-choice-actions button').first();
+    await expect(first).toContainText('Брошюру');
+    await expect(first).toHaveClass(/primary/);
+    await first.click();
     await page.waitForURL(/\/broshyura\/$/);
     await expect(page.locator('#file-info')).toContainText('24 стр.');
     expect(errors).toEqual([]);
@@ -129,15 +134,26 @@ test.describe('главная: «Выбрать PDF или фото»', () => {
     await page.goto('/');
     await page.setInputFiles('#home-file', await makePdf('home-6.pdf', many(6, A5)));
     await expect(page.locator('#home-choice')).toBeVisible();
-    await page.click('#home-choice [data-to="knizhka-iz-lista/"]');
+    await expect(page.locator('#home-choice-actions button')).toHaveCount(2);
+    await page.locator('#home-choice-actions button', { hasText: 'Книжку-малышку' }).click();
     await page.waitForURL(/\/knizhka-iz-lista\/$/);
     await expect(page.locator('#file-info')).toContainText('6 стр.');
   });
 
-  test('фото — сразу в книжку из листа', async ({ page }) => {
+  test('толстый PDF — выделена книга из тетрадей, брошюра — запасным вариантом', async ({ page }) => {
+    await page.goto('/');
+    await page.setInputFiles('#home-file', await makePdf('home-90.pdf', many(90, A5)));
+    const first = page.locator('#home-choice-actions button').first();
+    await expect(first).toContainText('Книгу из тетрадей');
+    await expect(page.locator('#home-choice-actions button', { hasText: 'брошюру' })).toBeVisible();
+  });
+
+  test('фото — сайт показывает, что получится, и ведёт в книжку из листа по кнопке', async ({ page }) => {
     await page.goto('/');
     const photos = [1, 2, 3].map((i) => makePng(`home-foto-${i}.png`, 300, 400, [50 * i, 100, 150]));
     await page.setInputFiles('#home-file', photos);
+    await expect(page.locator('#home-choice')).toContainText('Выбрано фото: 3');
+    await page.locator('#home-choice-actions button', { hasText: 'Сделать книжку-малышку' }).click();
     await page.waitForURL(/\/knizhka-iz-lista\/$/);
     await expect(page.locator('#file-info')).toContainText('3 из 8');
   });
@@ -410,6 +426,7 @@ test.describe('находки проверки ChatGPT', () => {
     });
     await page.goto('/');
     await page.setInputFiles('#home-file', await makePdf('bez-hranilishcha.pdf', many(24, A5)));
+    await page.locator('#home-choice-actions button').first().click();
     await page.waitForURL(/\/broshyura\/$/);
     await expect(page.locator('#status')).toContainText('Выберите файл ещё раз');
   });
