@@ -1,6 +1,7 @@
-// Статистика: Яндекс Метрика — только после согласия посетителя (плашка внизу экрана).
-// Без согласия счётчик не загружается вовсе. Файлы и их имена в Метрику не попадают никогда.
-// Выбор хранится в браузере (localStorage); на странице «Конфиденциальность» его можно поменять.
+// Статистика: Яндекс Метрика работает сразу; плашка внизу экрана только сообщает об этом («Понятно»).
+// Отключить статистику на своём устройстве можно на странице «Конфиденциальность» — тогда счётчик
+// не загружается вовсе. Файлы и их имена в Метрику не попадают никогда.
+// Выбор хранится в браузере (localStorage): 'no' — статистика отключена, 'ok'/'yes' — плашку уже видели.
 
 export const COUNTER = 114996342;
 const KEY = 'knizhkoy-cookie';
@@ -61,41 +62,43 @@ function showBanner() {
   const box = document.createElement('div');
   box.className = 'cookie';
   box.setAttribute('role', 'region');
-  box.setAttribute('aria-label', 'Согласие на cookie');
+  box.setAttribute('aria-label', 'Cookie и статистика');
   box.innerHTML =
-    '<p>Мы используем cookie и Яндекс Метрику, чтобы видеть, какие разделы полезны, и улучшать сайт. ' +
-    `Ваши файлы при этом никуда не отправляются. <a href="${privacyHref()}">Подробнее</a></p>` +
-    '<div class="cookie-btns"><button type="button" class="btn primary" data-c="yes">Согласен</button>' +
-    '<button type="button" class="btn" data-c="no">Отказаться</button></div>';
+    '<p>Мы используем cookie и Яндекс Метрику, чтобы видеть, какие разделы полезны, и находить ошибки. ' +
+    `Ваши файлы при этом никуда не отправляются. <a href="${privacyHref()}">Подробнее и как отключить</a></p>` +
+    '<div class="cookie-btns"><button type="button" class="btn primary" data-c="ok">Понятно</button></div>';
   box.addEventListener('click', (e) => {
-    const v = e.target.closest('[data-c]')?.dataset.c;
-    if (!v) return;
-    remember(v);
+    if (!e.target.closest('[data-c]')) return;
+    remember('ok');
     box.remove();
-    if (v === 'yes') loadMetrika();
   });
   document.body.append(box);
 }
 
-/** Для страницы «Конфиденциальность»: показать плашку снова, чтобы изменить выбор. */
-export function askAgain() {
-  try {
-    localStorage.removeItem(KEY);
-  } catch {
-    /* ничего */
+/** Для страницы «Конфиденциальность»: подпись ссылки «отключить / включить статистику». */
+function syncToggle() {
+  const off = choice() === 'no';
+  for (const a of document.querySelectorAll('[data-cookie-toggle]')) {
+    a.textContent = off ? 'Включить статистику обратно' : 'Отключить статистику на этом устройстве';
   }
-  showBanner();
+  for (const s of document.querySelectorAll('[data-cookie-state]')) {
+    s.textContent = off ? 'Сейчас статистика на этом устройстве отключена.' : 'Сейчас статистика включена.';
+  }
 }
 
-if (choice() === 'yes') loadMetrika();
-else if (choice() !== 'no') {
-  if (document.body) showBanner();
-  else document.addEventListener('DOMContentLoaded', showBanner);
+function whenReady(fn) {
+  if (document.body) fn();
+  else document.addEventListener('DOMContentLoaded', fn);
 }
+
+if (choice() !== 'no') loadMetrika();
+if (!choice()) whenReady(showBanner);
+whenReady(syncToggle);
 
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-cookie-again]')) {
+  if (e.target.closest('[data-cookie-toggle]')) {
     e.preventDefault();
-    askAgain();
+    remember(choice() === 'no' ? 'ok' : 'no');
+    location.reload(); // счётчик загружается или перестаёт загружаться с новой страницы
   }
 });
