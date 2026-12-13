@@ -13,7 +13,7 @@ import { makeMemo } from './memo.js';
 import { firstSheetSvg, miniBookSvg, sheetTableHtml } from './preview.js';
 import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord } from './words.js';
-import { goal } from './stats.js'; // цели Метрики — только если посетитель согласился на cookie
+import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
 
 const main = document.querySelector('main[data-mode]');
 const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures'
@@ -48,11 +48,11 @@ function fonts() {
   return fontsPromise;
 }
 
-const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizeNote: '', images: [], plan: null };
+const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null };
 
 /** Забыть загруженный файл: после ошибки на экране не должен остаться прошлый — его скачали бы по ошибке. */
 function resetFile() {
-  Object.assign(state, { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizeNote: '', images: [], plan: null });
+  Object.assign(state, { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null });
   renderImages();
   $('file-info').hidden = true;
   document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = true));
@@ -97,38 +97,32 @@ async function loadPdf(bytes, name) {
   clearError();
   setBusy(true, 'Открываю файл…');
   try {
-    const { loadSource } = await engine();
+    const { loadSource, spreadLayout } = await engine();
     const doc = await loadSource(bytes);
     const pages = doc.getPages();
     if (MODE === 'minibook' && pages.length > 8) {
       throw new Error(`В книжке из одного листа 8 страниц, а в файле ${pages.length}. Для толстой книжки — «Брошюра».`);
     }
-    // Видимый размер каждой страницы (обрезной формат, с поворотом). Сборка уменьшает все страницы
-    // одинаково — по самой большой, поэтому и предупреждение считаем по самой большой.
+    // Видимый размер каждой страницы (обрезной формат, с поворотом). Основной размер книги —
+    // самый частый (альбомные среди книжных при сборке поворачиваются набок), см. spreadLayout.
     const sizes = pages.map((p) => {
       const tb = p.getTrimBox();
       const rot = ((p.getRotation().angle % 360) + 360) % 360;
       return rot % 180 ? [mm(tb.height), mm(tb.width)] : [mm(tb.width), mm(tb.height)];
     });
-    const maxW = Math.max(...sizes.map((s) => s[0]));
-    const maxH = Math.max(...sizes.map((s) => s[1]));
-    const distinct = [...new Set(sizes.map((s) => `${s[0]}×${s[1]}`))];
+    const base = spreadLayout(sizes, Infinity, Infinity).base;
+    const distinct = new Set(sizes.map((s) => `${s[0]}×${s[1]}`)).size;
     state.srcBytes = bytes;
     state.fileName = name;
     state.pageCount = pages.length;
-    state.pageSizeMm = [maxW, maxH];
-    state.sizeNote =
-      distinct.length > 1
-        ? `В файле страницы разного размера (${distinct.slice(0, 3).join(', ')}${distinct.length > 3 ? '…' : ''} мм)` +
-          (sizes.some((s) => s[0] > s[1]) && sizes.some((s) => s[0] < s[1]) ? ', есть альбомные' : '') +
-          ' — все уменьшатся одинаково, маленькие и альбомные станут мельче. Лучше сделать все страницы одного размера и поворота.'
-        : '';
+    state.pageSizeMm = base;
+    state.sizesMm = sizes;
     state.images = [];
     renderImages();
     if (MODE === 'signatures') autoPaper();
     $('file-info').textContent =
       `Файл «${name}»: ${pages.length} стр., ` +
-      (distinct.length > 1 ? `страницы разного размера (самая большая ${maxW}×${maxH} мм).` : `страница ${maxW}×${maxH} мм.`);
+      (distinct > 1 ? `страницы разного размера (основной ${base[0]}×${base[1]} мм).` : `страница ${base[0]}×${base[1]} мм.`);
     $('file-info').hidden = false;
     showSteps();
     render();
@@ -191,6 +185,7 @@ async function rebuildFromImages() {
   state.fileName = 'книжка из картинок';
   state.pageCount = state.images.length;
   state.pageSizeMm = null;
+  state.sizesMm = null;
   $('file-info').textContent =
     `Картинок: ${state.images.length} из ${MAX_IMAGES}.` +
     (state.images.length < MAX_IMAGES ? ' Можно добавить ещё.' : '') +
@@ -345,7 +340,12 @@ function render() {
   const warnings = [...plan.warnings];
   const sw = scaleWarning();
   if (sw) warnings.push(sw);
-  if (state.sizeNote && MODE !== 'minibook') warnings.push(state.sizeNote); // в книжке из листа каждая страница вписывается отдельно
+  // Повёрнутые набок, уменьшенные отдельно и маленькие страницы — тем же расчётом, что и сборка.
+  // В книжке из листа каждая страница вписывается в свою клетку, там это не нужно.
+  if (MODE !== 'minibook' && state.sizesMm && composeModule) {
+    const [W, H] = PAPER_MM[p];
+    warnings.push(...composeModule.layoutNotes(composeModule.spreadLayout(state.sizesMm, W / 2, H)));
+  }
   $('warnings').innerHTML = '';
   for (const w of warnings) {
     const li = document.createElement('li');

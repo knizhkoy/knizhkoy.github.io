@@ -165,3 +165,76 @@ test('пустые страницы без содержимого (/Contents н�
   const mini = await composeMiniBook8(src, planMiniBook8(6));
   assert.equal((await PDFDocument.load(mini.bytes)).getPageCount(), 1);
 });
+test('заполненная PDF-форма (и другие пометки для печати) не пропадает при раскладке', async () => {
+  const { PDFName, PDFDict, PDFRawStream } = await import('pdf-lib');
+  const { inflateSync } = await import('node:zlib');
+  const TEXT = 'FORMTEXT123';
+  const HEX = Buffer.from(TEXT, 'latin1').toString('hex').toUpperCase();
+  const doc = await PDFDocument.create();
+  for (let i = 1; i <= 4; i++) doc.addPage([148 * MM, 210 * MM]);
+  const field = doc.getForm().createTextField('name');
+  field.setText(TEXT);
+  field.addToPage(doc.getPage(0), { x: 50, y: 400, width: 250, height: 30 });
+  const src = await doc.save();
+
+  // всё, что реально рисуется на стороне листа: XObject'ы страницы, вложенные тоже
+  function drawn(out, page) {
+    let text = '';
+    const seen = new Set();
+    const walk = (resources) => {
+      const xo = resources && resources.lookup(PDFName.of('XObject'));
+      if (!(xo instanceof PDFDict)) return;
+      for (const [, ref] of xo.entries()) {
+        if (seen.has(String(ref))) continue;
+        seen.add(String(ref));
+        const s = out.context.lookup(ref);
+        if (!(s instanceof PDFRawStream)) continue;
+        const raw = Buffer.from(s.contents);
+        try {
+          text += inflateSync(raw).toString('latin1');
+        } catch {
+          text += raw.toString('latin1');
+        }
+        walk(s.dict.lookup(PDFName.of('Resources')));
+      }
+    };
+    walk(page.node.Resources());
+    const t = text.toUpperCase();
+    return t.includes(HEX) || t.includes(TEXT);
+  }
+
+  const { bytes } = await composeSpreads(src, planBooklet(4));
+  const out = await PDFDocument.load(bytes);
+  // брошюра из 4 стр.: 1-я сторона листа — 4 | 1, форма на ней
+  assert.ok(drawn(out, out.getPage(0)), 'текст формы есть на 1-й стороне листа');
+  assert.ok(!drawn(out, out.getPage(1)), 'на обороте текста формы нет');
+  const mini = await composeMiniBook8(src, planMiniBook8(4));
+  const outMini = await PDFDocument.load(mini.bytes);
+  assert.ok(drawn(outMini, outMini.getPage(0)), 'и в книжке из листа');
+});
+test('альбомные страницы среди книжных поворачиваются набок, а не уменьшают всю книгу', async () => {
+  const { spreadLayout } = await import('../site/js/engine/compose.js');
+  // дневник практики А4 на 15 стр., стр. 7 и 8 — альбомные таблицы
+  const doc = await PDFDocument.create();
+  for (let i = 1; i <= 15; i++) {
+    const [w, h] = i === 7 || i === 8 ? [297, 210] : [210, 297];
+    doc.addPage([w * MM, h * MM]).drawRectangle({ x: 5, y: 5, width: 20, height: 20, color: rgb(0, 0, 0) });
+  }
+  const { info } = await composeSpreads(await doc.save(), planBooklet(15));
+  assert.ok(Math.abs(info.scale - 0.707) < 0.005, `масштаб как у обычной брошюры А5 из А4, а не 50%: ${info.scale}`);
+  assert.deepEqual(info.rotatedPages, [7, 8]);
+  assert.deepEqual(info.shrunkPages, []);
+  assert.ok(info.warnings.some((w) => /Альбомные страницы \(7, 8\) повёрнуты набок/.test(w)));
+
+  // чертёж А3 в документе А4: поворачивается и уменьшается отдельно, остальные — как обычно
+  const lay = spreadLayout([[210, 297], [210, 297], [420, 297], [210, 297]], 148.5, 210);
+  assert.deepEqual(lay.rotated, [3]);
+  assert.deepEqual(lay.shrunk, [3]);
+  assert.ok(Math.abs(lay.scale - 0.707) < 0.005);
+  assert.ok(Math.abs(lay.pageScale[2] - 0.5) < 0.005);
+
+  // книга целиком из альбомных страниц не крутится; квадратные страницы — тоже
+  assert.deepEqual(spreadLayout([[297, 210], [297, 210], [210, 297]], 210, 297).rotated, [3]);
+  assert.deepEqual(spreadLayout([[297, 210], [297, 210]], 210, 297).rotated, []);
+  assert.deepEqual(spreadLayout([[148, 210], [150, 150]], 148.5, 210).rotated, []);
+});

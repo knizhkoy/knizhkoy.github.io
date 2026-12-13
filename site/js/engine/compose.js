@@ -2,7 +2,21 @@
 // Работает и в браузере, и в Node. Страницы исходника переносятся как есть:
 // текст остаётся текстом, картинки — в исходном качестве (ничего не растрируется).
 
-import { PDFDocument, PDFName, degrees, rgb } from 'pdf-lib';
+import {
+  PDFDocument,
+  PDFName,
+  PDFDict,
+  PDFArray,
+  PDFNumber,
+  PDFRef,
+  PDFStream,
+  degrees,
+  rgb,
+  pushGraphicsState,
+  popGraphicsState,
+  concatTransformationMatrix,
+  drawObject,
+} from 'pdf-lib';
 import { sidesOf } from './layouts.js';
 
 /** Пунктов (pt) в миллиметре. */
@@ -41,7 +55,93 @@ export async function loadSource(bytes) {
       page.node.set(PDFName.of('Contents'), doc.context.register(doc.context.stream('')));
     }
   }
+  flattenAnnotations(doc);
   return doc;
+}
+
+/** Массив чисел PDF (например, /Rect) — или null, если там не числа. */
+function numbersOf(ctx, obj) {
+  const arr = ctx.lookup(obj);
+  if (!(arr instanceof PDFArray)) return null;
+  const v = arr.asArray().map((x) => {
+    const n = ctx.lookup(x);
+    return n instanceof PDFNumber ? n.asNumber() : NaN;
+  });
+  return v.every(Number.isFinite) ? v : null;
+}
+
+/**
+ * Пометки поверх страницы — заполненные поля формы, текст и подпись из «Заполнить и подписать»,
+ * выделения, штампы — хранятся отдельно от содержимого страницы, а при раскладке переносится
+ * только содержимое. Поэтому то, что видно при печати, впечатываем в страницу заранее
+ * (как при печати: только пометки с флагом «печатать» и не скрытые; ссылки не нужны).
+ */
+function flattenAnnotations(doc) {
+  const ctx = doc.context;
+  const N = PDFName.of;
+  for (const page of doc.getPages()) {
+    const annots = ctx.lookup(page.node.get(N('Annots')));
+    if (!(annots instanceof PDFArray)) continue;
+    for (const ref of annots.asArray()) {
+      try {
+        const a = ctx.lookup(ref);
+        if (!(a instanceof PDFDict)) continue;
+        const subtype = a.lookup(N('Subtype'));
+        if (subtype === N('Link') || subtype === N('Popup')) continue;
+        const f = a.lookup(N('F'));
+        const flags = f instanceof PDFNumber ? f.asNumber() : 0;
+        if (!(flags & 4) || flags & 2) continue; // 4 — «печатать», 2 — «скрыта»
+        const ap = a.lookup(N('AP'));
+        if (!(ap instanceof PDFDict)) continue;
+        let apRef = ap.get(N('N'));
+        let stream = ctx.lookup(apRef);
+        if (stream instanceof PDFDict) {
+          // флажок или переключатель: внешний вид по текущему состоянию /AS
+          const state = a.lookup(N('AS'));
+          apRef = state ? stream.get(state) : undefined;
+          stream = apRef && ctx.lookup(apRef);
+        }
+        if (!(stream instanceof PDFStream)) continue;
+        const rect = numbersOf(ctx, a.get(N('Rect')));
+        const bbox = numbersOf(ctx, stream.dict.get(N('BBox')));
+        if (!rect || !bbox) continue;
+        const m = numbersOf(ctx, stream.dict.get(N('Matrix'))) || [1, 0, 0, 1, 0, 0];
+        // Углы BBox после Matrix дают прямоугольник, который вписываем в /Rect пометки.
+        const pts = [
+          [bbox[0], bbox[1]],
+          [bbox[2], bbox[1]],
+          [bbox[0], bbox[3]],
+          [bbox[2], bbox[3]],
+        ].map(([x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]);
+        const xs = pts.map((p) => p[0]);
+        const ys = pts.map((p) => p[1]);
+        const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+        if (maxX - minX < 1e-6 || maxY - minY < 1e-6) continue;
+        const [x1, y1, x2, y2] = [
+          Math.min(rect[0], rect[2]),
+          Math.min(rect[1], rect[3]),
+          Math.max(rect[0], rect[2]),
+          Math.max(rect[1], rect[3]),
+        ];
+        const sx = (x2 - x1) / (maxX - minX);
+        const sy = (y2 - y1) / (maxY - minY);
+        if (!stream.dict.has(N('Subtype'))) {
+          stream.dict.set(N('Type'), N('XObject'));
+          stream.dict.set(N('Subtype'), N('Form'));
+        }
+        const xObject = apRef instanceof PDFRef ? apRef : ctx.register(stream);
+        const name = page.node.newXObject('Annot', xObject);
+        page.pushOperators(
+          pushGraphicsState(),
+          concatTransformationMatrix(sx, 0, 0, sy, x1 - minX * sx, y1 - minY * sy),
+          drawObject(name),
+          popGraphicsState(),
+        );
+      } catch {
+        /* необычная пометка — пропускаем, остальное важнее */
+      }
+    }
+  }
 }
 
 /**
@@ -60,6 +160,69 @@ function pageGeometry(page) {
     w: swap ? b.height : b.width, // видимая ширина
     h: swap ? b.width : b.height, // видимая высота
   };
+}
+
+/** Номера страниц для сообщения: «7, 8, 12 и ещё 3». */
+export function pagesList(nums, max = 8) {
+  return nums.length > max ? `${nums.slice(0, max).join(', ')} и ещё ${nums.length - max}` : nums.join(', ');
+}
+
+/**
+ * Как уложить страницы разного размера и положения на половинки листа (без PDF —
+ * её зовёт и сборка, и страница сайта для предупреждений до сборки).
+ * sizes — видимые [ширина, высота] страниц; halfW, H — половина листа; всё в одних единицах.
+ *
+ * Как делает принтер: страницы «не того» положения — альбомные среди книжных (или книжные
+ * среди альбомных) — поворачиваются набок, верхом влево, чтобы из-за пары широких таблиц
+ * не уменьшать всю книгу. Основной размер — самый частый (если он хотя бы у половины страниц),
+ * иначе — самый большой. Все страницы печатаются в масштабе основного, а те, что крупнее
+ * и не помещаются, — уменьшаются каждая отдельно.
+ */
+export function spreadLayout(sizes, halfW, H, fit = 'shrink') {
+  const same = (a, b) => Math.abs(a - b) <= Math.max(a, b) * 0.01; // 1% — округления
+  const portrait = sizes.filter(([w, h]) => h >= w).length;
+  const landscapeBook = portrait * 2 < sizes.length;
+  const turns = sizes.map(([w, h]) => (same(w, h) || w > h === landscapeBook ? 0 : 270));
+  const eff = sizes.map(([w, h], i) => (turns[i] ? [h, w] : [w, h]));
+  const groups = [];
+  for (const s of eff) {
+    const g = groups.find((x) => same(x.s[0], s[0]) && same(x.s[1], s[1]));
+    if (g) g.n++;
+    else groups.push({ s, n: 1 });
+  }
+  groups.sort((a, b) => b.n - a.n);
+  const base =
+    groups[0].n * 2 >= sizes.length ? groups[0].s : [Math.max(...eff.map((s) => s[0])), Math.max(...eff.map((s) => s[1]))];
+  const round = (k) => (k > 0.998 && k < 1.002 ? 1 : k); // доли миллиметра — печатаем 1:1
+  let scale = Math.min(halfW / base[0], H / base[1]);
+  if (fit === 'shrink') scale = Math.min(1, scale);
+  scale = round(scale);
+  const pageScale = eff.map(([w, h]) => round(Math.min(scale, halfW / w, H / h)));
+  return {
+    turns,
+    eff,
+    base,
+    scale,
+    pageScale,
+    landscapeBook,
+    rotated: turns.flatMap((t, i) => (t ? [i + 1] : [])),
+    shrunk: pageScale.flatMap((k, i) => (k < scale - 0.001 ? [i + 1] : [])),
+    smaller: eff.some(([w, h]) => w < base[0] * 0.99 || h < base[1] * 0.99),
+  };
+}
+
+/** Предупреждения о повёрнутых, уменьшенных отдельно и разных по размеру страницах. */
+export function layoutNotes(lay) {
+  const notes = [];
+  if (lay.rotated.length) {
+    notes.push(
+      `${lay.landscapeBook ? 'Книжные' : 'Альбомные'} страницы (${pagesList(lay.rotated)}) повёрнуты набок, ` +
+        'чтобы из-за них не уменьшать всю книгу: верх страницы — слева.',
+    );
+  }
+  if (lay.shrunk.length) notes.push(`Страницы ${pagesList(lay.shrunk)} больше остальных — уменьшены отдельно, чтобы поместиться на лист.`);
+  if (lay.smaller) notes.push('Часть страниц меньше остальных — они напечатаются в своём размере, проверьте превью.');
+  return notes;
 }
 
 /**
@@ -107,22 +270,23 @@ export async function composeSpreads(srcBytes, plan, options = {}) {
   const [W, H] = paperPt(paper);
   const halfW = W / 2;
   const geo = srcPages.map(pageGeometry);
-  const maxW = Math.max(...geo.map((g) => g.w));
-  const maxH = Math.max(...geo.map((g) => g.h));
-  let scale = Math.min(halfW / maxW, H / maxH);
-  if (fit === 'shrink') scale = Math.min(1, scale);
-  if (scale > 0.998 && scale < 1.002) scale = 1; // доли миллиметра от округлений — печатаем 1:1
+  const lay = spreadLayout(
+    geo.map((g) => [g.w, g.h]),
+    halfW,
+    H,
+    fit,
+  );
+  const [baseW, baseH] = lay.base;
+  const { scale } = lay;
 
   const warnings = [];
   if (scale < 0.999) {
     warnings.push(
-      `Страницы книги (${Math.round(maxW / MM)}×${Math.round(maxH / MM)} мм) больше половины листа ${paper} — уменьшены до ${Math.round(scale * 100)}%. ` +
+      `Страницы книги (${Math.round(baseW / MM)}×${Math.round(baseH / MM)} мм) больше половины листа ${paper} — уменьшены до ${Math.round(scale * 100)}%. ` +
         `Без уменьшения — печать на листе ${paper === 'A4' ? 'A3' : 'большего формата'}.`,
     );
   }
-  if (new Set(geo.map((g) => `${Math.round(g.w)}x${Math.round(g.h)}`)).size > 1) {
-    warnings.push('В файле страницы разного размера — проверьте превью.');
-  }
+  warnings.push(...layoutNotes(lay));
 
   const out = await PDFDocument.create();
   out.setTitle('Книжкой — файл для печати');
@@ -151,8 +315,10 @@ export async function composeSpreads(srcBytes, plan, options = {}) {
       const pageNo = side.pages[i];
       if (pageNo === null) continue;
       const g = geo[pageNo - 1];
-      const w = g.w * scale;
-      const h = g.h * scale;
+      const k = lay.pageScale[pageNo - 1];
+      const [ew, eh] = lay.eff[pageNo - 1]; // видимый размер с учётом поворота набок
+      const w = ew * k;
+      const h = eh * k;
       // левая страница прижата правым краем к сгибу, правая — левым
       let x = i === 0 ? halfW - w : halfW;
       let y = (H - h) / 2;
@@ -160,7 +326,7 @@ export async function composeSpreads(srcBytes, plan, options = {}) {
         x = W - x - w;
         y = H - y - h;
       }
-      drawTurned(page, embedded.get(pageNo), g, x, y, scale, g.rot + turnSide);
+      drawTurned(page, embedded.get(pageNo), g, x, y, k, g.rot + lay.turns[pageNo - 1] + turnSide);
     }
   }
 
@@ -173,7 +339,9 @@ export async function composeSpreads(srcBytes, plan, options = {}) {
       paper,
       flip,
       scale,
-      pageSizeMm: [Math.round(maxW / MM), Math.round(maxH / MM)],
+      pageSizeMm: [Math.round(baseW / MM), Math.round(baseH / MM)],
+      rotatedPages: lay.rotated,
+      shrunkPages: lay.shrunk,
       warnings: [...plan.warnings, ...warnings],
     },
   };
