@@ -460,6 +460,7 @@ test.describe('«Как это работает» и предпросмотр п
     await page.goto('/');
     const how = page.locator('#how-anim');
     await expect(how.locator('.anim-dot')).toHaveCount(5);
+    await how.locator('.anim-dot').first().click(); // шаг 1 и стоп автопрокрутки (на медленной машине она могла уйти дальше)
     await expect(how.locator('.anim-title')).toHaveText('Ваш файл');
     await how.locator('[data-go="1"]').click();
     await expect(how.locator('.anim-title')).toContainText('раскладывает');
