@@ -15,7 +15,7 @@ import { mountHowAnim } from './anim.js';
 import { mountLivePreview } from './sheets.js';
 import { pdfThumbs, imageThumbs } from './thumbs.js';
 import { adviseFormat } from './advice.js';
-import { plural, sheetsWord, sidesWord } from './words.js';
+import { plural, sheetsWord, sidesWord, pagesWord, shortScheme } from './words.js';
 import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
 import { takeFiles } from './handoff.js';
 
@@ -75,7 +75,22 @@ function resetFile() {
 
 /* ---------- сообщения и занятость ---------- */
 
-function showError(msg) {
+/** Сообщение — рядом с тем местом, где человек нажал, и обязательно на экране. */
+function showNear(el, after) {
+  after.after(el);
+  el.hidden = false;
+  el.scrollIntoView({ block: 'nearest' });
+}
+
+const resultHead = () => $('result').querySelector('h2');
+
+/** Книжка готова — сразу показываем её: сама она ниже экрана, и казалось, что сайт не сработал. */
+function reveal() {
+  resultHead().focus({ preventScroll: true });
+  $('result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function showError(msg, after = $('drop')) {
   const raw = String(msg);
   const el = $('error');
   // Наши сообщения — по-русски; техническое (из библиотеки, по-английски) — заменяем понятным.
@@ -87,7 +102,7 @@ function showError(msg) {
       ? 'Нет связи с интернетом, а эта часть сайта ещё не сохранена на устройстве. Подключитесь к интернету и попробуйте снова.'
       : 'Не получилось собрать файл — в PDF что-то необычное. Сохраните его заново («Печать → Сохранить как PDF») ' +
         `и загрузите снова. Не поможет — напишите в Telegram @knizhkoy_bot. (Техническая причина: ${raw})`;
-  el.hidden = false;
+  showNear(el, after);
   // Имена файлов в Метрику не передаём: в сообщениях они стоят в «кавычках-ёлочках».
   goal('error', { mode: MODE, text: raw.replace(/«[^»]*»/g, '«…»').slice(0, 120) });
 }
@@ -95,15 +110,14 @@ function clearError() {
   $('error').hidden = true;
 }
 let busyCount = 0;
-function setBusy(on, text = '') {
+function setBusy(on, text = '', after = $('drop')) {
   busyCount += on ? 1 : -1;
   const busy = busyCount > 0;
   document.querySelectorAll('[data-action]').forEach((b) => (b.disabled = busy));
   const st = $('status');
-  if (st) {
-    st.textContent = busy ? text : '';
-    st.hidden = !busy;
-  }
+  st.textContent = busy ? text : '';
+  if (on) showNear(st, after);
+  else st.hidden = !busy;
 }
 
 /* ---------- загрузка файлов ---------- */
@@ -116,9 +130,9 @@ function baseName(name) {
 // запоздавший пример не должен его заменить (и наоборот).
 let loadSeq = 0;
 
-async function loadPdf(bytes, name, seq) {
+async function loadPdf(bytes, name, seq, near) {
   clearError();
-  setBusy(true, 'Открываю файл…');
+  setBusy(true, 'Открываю файл…', near);
   try {
     const { loadSource, spreadLayout, pageSizeMm } = await engine();
     const doc = await loadSource(bytes);
@@ -143,7 +157,14 @@ async function loadPdf(bytes, name, seq) {
     setThumbs(pdfThumbs(bytes)); // миниатюры для предпросмотра — по мере надобности
     live.reset();
     renderImages();
-    if (MODE === 'signatures') autoPaper();
+    if (MODE === 'signatures') {
+      autoPaper();
+      try {
+        buildPlan();
+      } catch {
+        $('sig-auto').checked = true; // своя схема тетрадей была для прошлого файла
+      }
+    }
     $('file-info').textContent =
       `Файл «${name}»: ${pages.length} стр., ` +
       (distinct > 1 ? `страницы разного размера (основной ${base[0]}×${base[1]} мм).` : `страница ${base[0]}×${base[1]} мм.`);
@@ -176,9 +197,9 @@ async function normalizeImage(file) {
   return { name: file.name, bytes: new Uint8Array(await blob.arrayBuffer()), url: URL.createObjectURL(blob), w: canvas.width, h: canvas.height };
 }
 
-async function loadImages(files) {
+async function loadImages(files, near) {
   clearError();
-  setBusy(true, 'Готовлю картинки…');
+  setBusy(true, 'Готовлю картинки…', near);
   try {
     // Картинки добавляются к уже выбранным: с телефона их часто выбирают по одной.
     // Неоткрывшаяся (например, HEIC) место не занимает — берём следующие, пока есть место.
@@ -198,9 +219,10 @@ async function loadImages(files) {
     if (!added.length && failed) throw failed; // ни одна новая не открылась — пусть onFiles решит, что убрать
     state.images = [...state.images, ...added];
     if (state.images.length) await rebuildFromImages();
-    if (failed) showError(failed.message);
+    const place = near === $('drop') ? resultHead() : near;
+    if (failed) showError(failed.message, place);
     else if (files.length > used) {
-      showError(`В книжку помещается ${MAX_IMAGES} картинок — лишние не добавлены. Убрать картинку — крестик под ней.`);
+      showError(`В книжку помещается ${MAX_IMAGES} картинок — лишние не добавлены. Убрать картинку — крестик под ней.`, place);
     }
   } finally {
     setBusy(false);
@@ -218,9 +240,7 @@ async function rebuildFromImages() {
   state.pageSizeMm = null;
   state.sizesMm = null;
   $('file-info').textContent =
-    `Картинок: ${state.images.length} из ${MAX_IMAGES}.` +
-    (state.images.length < MAX_IMAGES ? ' Можно добавить ещё.' : '') +
-    ' Порядок — стрелками, первая будет обложкой; ✕ — убрать.';
+    `Картинок: ${state.images.length} из ${MAX_IMAGES}. Первая — обложка, порядок меняют стрелки.`;
   $('file-info').hidden = false;
   renderImages();
   showSteps();
@@ -246,6 +266,7 @@ function renderImages() {
     ul.append(li);
   });
   ul.hidden = state.images.length === 0;
+  $('add-photo').hidden = ul.hidden || state.images.length === MAX_IMAGES;
 }
 
 async function removeImage(i) {
@@ -253,7 +274,10 @@ async function removeImage(i) {
   const [gone] = state.images.splice(i, 1);
   if (gone) URL.revokeObjectURL(gone.url);
   if (state.images.length) await rebuildFromImages();
-  else resetFile();
+  else {
+    resetFile();
+    $('drop').scrollIntoView({ block: 'center' });
+  }
 }
 
 async function moveImage(i, d) {
@@ -266,17 +290,25 @@ async function moveImage(i, d) {
   (again && !again.disabled ? again : li && li.querySelector('[data-dir]:not([disabled])'))?.focus();
 }
 
+const onScreen = (el) => {
+  const r = el && el.getBoundingClientRect();
+  return !!r && r.height > 0 && r.top < innerHeight && r.bottom > 0;
+};
+
 async function onFiles(fileList, { extra = false } = {}) {
   clearError();
   const files = [...fileList];
   if (!files.length) return;
   const seq = ++loadSeq;
+  // Добавляют фото из списка под книжкой — он уже перед глазами: сообщения там же, страницу не прокручиваем.
+  const adding = onScreen($('images'));
+  const near = adding ? $('images') : $('drop');
   try {
     const pdf = files.find((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
     if (pdf) {
-      if (!(await loadPdf(await pdf.arrayBuffer(), pdf.name, seq))) return; // пока открывался, выбрали другой
+      if (!(await loadPdf(await pdf.arrayBuffer(), pdf.name, seq, near))) return; // пока открывался, выбрали другой
       goal('file', { mode: MODE, type: 'pdf', pages: state.pageCount });
-      if (pdf.size > 150 * 1024 * 1024) showError('Файл больше 150 МБ — на слабом компьютере или телефоне может не хватить памяти.');
+      if (pdf.size > 150 * 1024 * 1024) showError('Файл больше 150 МБ — на слабом компьютере или телефоне может не хватить памяти.', resultHead());
       else if (extra || files.length > 1) {
         // Выбрали несколько файлов — честно говорим, какой взят.
         $('file-info').textContent += ' Выбрано несколько файлов — взят этот PDF, остальные не используются.';
@@ -286,16 +318,18 @@ async function onFiles(fileList, { extra = false } = {}) {
       if (!images.length) {
         throw new Error('Нужен PDF или фотографии (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».');
       }
-      await loadImages(images);
+      await loadImages(images, near);
       goal('file', { mode: MODE, type: 'images' });
+      if (adding) return;
     } else {
       throw new Error('Нужен файл PDF. Если у вас документ Word — откройте его и выберите «Файл → Сохранить как → PDF».');
     }
+    reveal();
   } catch (e) {
     if (seq !== loadSeq) return; // ошибка от уже заменённого выбора — не показываем
     // Выбранные раньше фото не теряем; прошлый PDF убираем — его скачали бы вместо нового.
     if (!state.images.length) resetFile();
-    showError(e.message || String(e));
+    showError(e.message || String(e), near);
   }
 }
 
@@ -342,12 +376,11 @@ function scaleWarning() {
   const k = Math.min(1, W / 2 / w, H / h);
   if (k > 0.998) return null;
   const p = paper();
-  return (
-    `Страница ${w}×${h} мм больше половины листа ${PAPER_NAME[p]} — будет уменьшена до ${Math.round(k * 100)}%` +
-    (p === 'A4' && Math.abs(w - 210) <= 3 && Math.abs(h - 297) <= 3
-      ? ' (так и задумано для книжки А5 из документа А4; в натуральную величину — лист А3).'
-      : '.')
-  );
+  const pct = Math.round(k * 100);
+  if (p === 'A4' && Math.abs(w - 210) <= 3 && Math.abs(h - 297) <= 3) {
+    return `Страницы А4 уменьшены до А5 (${pct}%) — так и должно быть. Нужна книжка А4 — выберите в настройках бумагу А3.`;
+  }
+  return `Страницы ${w}×${h} мм не помещаются на половину листа ${PAPER_NAME[p]} — уменьшены до ${pct}%.`;
 }
 
 function sidesCount() {
@@ -360,29 +393,27 @@ function render() {
   try {
     state.plan = buildPlan();
   } catch (e) {
+    // Схему тетрадей ещё допечатывают: прошлая раскладка бледнеет, но остаётся на месте — страница не прыгает.
     state.plan = null;
-    box.hidden = true;
+    box.inert = true;
     $('plan-error').textContent = e.message || String(e);
     $('plan-error').hidden = false;
     return;
   }
   $('plan-error').hidden = true;
-  box.hidden = false;
+  box.inert = false;
   const plan = state.plan;
   const p = paper();
 
+  const pages = pagesWord(plan.pageCount);
+  const sheets = `${sheetsWord(plan.sheetCount)} ${PAPER_NAME[p]}`;
   let summary;
-  if (MODE === 'minibook') {
-    summary = `Книжка из ${plan.pageCount} стр. на одном листе А4, печать с одной стороны.`;
-  } else if (MODE === 'booklet') {
-    summary = `Брошюра: ${plan.totalPages} стр. — ${sheetsWord(plan.sheetCount)} ${PAPER_NAME[p]}, ${sidesWord(plan.sheetCount * 2)}.`;
-  } else {
-    summary =
-      `Тетрадей: ${plan.signatures.length} (${plan.signatureSizes.join(' + ')} стр.) — ` +
-      `${sheetsWord(plan.sheetCount)} ${PAPER_NAME[p]}, ${sidesWord(plan.sheetCount * 2)}.`;
-  }
-  if (plan.blankPages > 0) summary += ` Добавлено пустых: ${plural(plan.blankPages, 'страница', 'страницы', 'страниц')}.`;
+  if (MODE === 'minibook') summary = `${pages} на одном листе А4, печать с одной стороны.`;
+  else if (MODE === 'booklet') summary = `${pages}, ${sheets}, печать с двух сторон.`;
+  else summary = `${plural(plan.signatures.length, 'тетрадь', 'тетради', 'тетрадей')} (${shortScheme(plan.signatureSizes)}), ${sheets}.`;
+  if (plan.blankPages > 0) summary += ` Пустых страниц: ${plan.blankPages}.`;
   $('summary').textContent = summary;
+  $('blanks').closest('.field').hidden = !plan.blankPages; // нет пустых страниц — нечего и спрашивать
 
   const warnings = [...plan.warnings];
   const sw = scaleWarning();
@@ -476,9 +507,10 @@ function saveBytes(bytes, name, type = 'application/pdf') {
   return lastUrl;
 }
 
-async function download(kind) {
+async function download(kind, btn) {
+  const near = btn.closest('.actions');
   clearError();
-  setBusy(true, 'Собираю файл…');
+  setBusy(true, 'Собираю файл…', near);
   try {
     const c = await engine();
     const opts = { paper: paper(), flip: $('flip') ? $('flip').value : 'short' };
@@ -505,7 +537,7 @@ async function download(kind) {
       showSaveSite(kind);
       return;
     }
-    if (!state.plan) throw new Error('Сначала загрузите файл.');
+    if (!state.plan) throw new Error('Схема тетрадей с ошибкой — поправьте её в настройках.');
     let result;
     if (MODE === 'minibook') {
       result = await c.composeMiniBook8(state.srcBytes, state.plan, { guides: $('guides').checked });
@@ -520,7 +552,7 @@ async function download(kind) {
     goal('download', { mode: MODE, kind, pages: state.pageCount });
     showSaveSite(kind);
   } catch (e) {
-    showError(e.message || String(e));
+    showError(e.message || String(e), near);
   } finally {
     setBusy(false);
   }
@@ -681,7 +713,9 @@ async function loadSample() {
     if (!r.ok) throw new Error('Пример не загрузился.');
     const bytes = await r.arrayBuffer();
     if (seq !== loadSeq) return; // пока грузился пример, человек выбрал свой файл
-    if (await loadPdf(bytes, 'пример.pdf', seq)) goal('sample', { mode: MODE });
+    if (!(await loadPdf(bytes, 'пример.pdf', seq, $('drop')))) return;
+    goal('sample', { mode: MODE });
+    reveal();
   } catch (e) {
     if (seq === loadSeq) showError(e.message || String(e));
   }
@@ -706,6 +740,7 @@ function wire() {
     e.preventDefault();
     onFiles(e.dataTransfer.files);
   });
+  if ($('add-photo')) $('add-photo').addEventListener('click', () => input.click());
 
   document.querySelectorAll('[data-action]').forEach((btn) => {
     const a = btn.dataset.action;
@@ -723,7 +758,7 @@ function wire() {
       } else if (a === 'memo-txt') saveBytes(new TextEncoder().encode('﻿' + $('memo').value.replace(/\n/g, '\r\n')), 'памятка.txt', 'text/plain;charset=utf-8');
       else if (a === 'check') runCheck();
       else if (a === 'advice') runAdvice();
-      else download(a);
+      else download(a, btn);
     });
   });
 

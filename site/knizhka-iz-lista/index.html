@@ -53,7 +53,57 @@
 <main class="wrap tool" data-mode="minibook">
   <p class="kicker">Книжка-малышка · 1 лист А4 · 8 страниц</p>
   <h1>Книжка-малышка из одного листа</h1>
-  <p class="lead">8 маленьких страниц на одном листе А4. Печать с одной стороны на любом принтере, сложить, один надрез — и книжка готова. Для школьных заданий («Берегите растения», сказка, правила дорожного движения) и просто для радости.</p>
+  <p class="lead">8 маленьких страниц на одном листе А4: напечатать, сложить, сделать один надрез. Для школьных заданий и просто для радости.</p>
+
+  <section class="step">
+    <h2><span class="n">1</span> Файл или картинки</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf,image/*" multiple>
+      <strong>Выбрать PDF или фото</strong>
+      <span class="mouse">или перетащите сюда:</span> один PDF или до 8 картинок
+      <small>Файлы не загружаются в интернет — всё делается на вашем устройстве.</small>
+    </label>
+    <p class="info" id="status" role="status" hidden></p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="hint">Нет картинок? <a href="#shablon">Возьмите готовый шаблон — нарисовать самим</a> или <button class="link" type="button" data-action="sample">посмотрите на примере</button>.</p>
+    <div class="how-inline" data-before-file>
+      <h3>Как это получится — на примере</h3>
+      <div id="how-anim" data-anim="minibook"></div>
+    </div>
+  </section>
+
+  <section class="step" id="result" data-after-file hidden>
+    <h2 tabindex="-1"><span class="n">2</span> Готово</h2>
+    <div id="result-body">
+      <p class="summary" id="summary"></p>
+      <div class="preview" id="preview"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" data-action="main">Скачать лист для печати</button>
+        <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
+      </div>
+      <p class="hint">Напечатали? Дальше — <a href="#sborka">как сложить, в картинках</a>.</p>
+      <p class="hint" id="file-info" hidden></p>
+      <ul class="images" id="images" hidden></ul>
+      <button class="btn" type="button" id="add-photo" hidden>Добавить фото</button>
+      <ul class="notes" id="warnings"></ul>
+    </div>
+    <details id="settings">
+      <summary>Настройки печати</summary>
+      <div class="fields">
+        <label class="field inline"><input type="checkbox" id="guides" checked> Напечатать линии сгиба и разреза</label>
+        <div class="field"><label for="blanks">Куда поставить пустые страницы</label>
+          <select id="blanks"><option value="end">в конец</option><option value="beforeLast" selected>перед задней обложкой</option></select></div>
+      </div>
+      <p class="error" id="plan-error" hidden></p>
+    </details>
+    <details>
+      <summary>Памятка для копицентра: что сказать и сколько стоит</summary>
+      <label class="field inline"><input type="checkbox" id="color" checked> Печать в цвете</label>
+      <div class="memo"><textarea id="memo" rows="12" readonly aria-label="Памятка"></textarea></div>
+      <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
+      <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>
+    </details>
+  </section>
 
   <section class="step" id="shablon">
     <h2><span class="n">★</span> Нет файла? Шаблон для рисования</h2>
@@ -75,55 +125,7 @@
     <div class="actions"><button class="btn" type="button" data-action="template">Скачать шаблон</button></div>
   </section>
 
-  <section class="step">
-    <h2><span class="n">1</span> Файл или картинки</h2>
-    <label class="drop" id="drop">
-      <input type="file" id="file" accept="application/pdf,.pdf,image/*" multiple>
-      <strong>Выбрать PDF или фото</strong>
-      или перетащите сюда PDF или до 8 картинок (с телефона — фото из галереи)
-      <small>Файлы не загружаются в интернет — всё делается на вашем устройстве.</small>
-    </label>
-    <p class="hint">Фото можно добавлять по одному или сразу несколько — до 8. Первая картинка станет обложкой, последняя — задней обложкой (если картинок меньше 8, пустые страницы встанут перед ней; это можно поменять ниже). Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
-    <ul class="images" id="images" hidden></ul>
-    <p class="info" id="file-info" hidden></p>
-    <p class="error" id="error" role="alert" hidden></p>
-    <p class="info" id="status" hidden></p>
-    <div class="how-inline" data-before-file>
-      <h3>Как это получится — на примере</h3>
-      <div id="how-anim" data-anim="minibook"></div>
-    </div>
-  </section>
-
-  <section class="step" data-after-file hidden>
-    <h2><span class="n">2</span> Настройки</h2>
-    <div class="fields">
-      <label class="field inline"><input type="checkbox" id="guides" checked> Линии сгиба и разреза</label>
-      <label class="field inline"><input type="checkbox" id="color" checked> Просить в копицентре цветную печать (для памятки)</label>
-      <div class="field"><label for="blanks">Если страниц меньше 8, пустые</label>
-        <select id="blanks"><option value="end">в конец</option><option value="beforeLast" selected>перед последней (задней обложкой)</option></select></div>
-    </div>
-  </section>
-
-  <section class="step" data-after-file hidden>
-    <h2><span class="n">3</span> Результат</h2>
-    <p class="error" id="plan-error" hidden></p>
-    <div id="result-body">
-      <p class="summary" id="summary"></p>
-      <ul class="warnings" id="warnings"></ul>
-      <div class="preview" id="preview"></div>
-      <div class="actions">
-        <button class="btn primary" type="button" data-action="main">Скачать лист для печати</button>
-        <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
-      </div>
-      <h3>Памятка: как напечатать и сложить</h3>
-      <div class="memo"><textarea id="memo" rows="12" readonly></textarea></div>
-      <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
-      <h3>Сколько стоит печать</h3>
-      <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>
-    </div>
-  </section>
-
-  <section class="howto">
+  <section class="howto" id="sborka">
     <h2>Как сложить книжку</h2>
     <!-- steps:defs -->
 <svg class="hs-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="hs-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e5007d"/></marker><marker id="hs-ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009fe3"/></marker></defs></svg>

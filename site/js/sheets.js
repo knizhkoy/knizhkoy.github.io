@@ -300,9 +300,7 @@ export function mountLivePreview(box) {
       onFaces: (el) => fillImages(el),
     });
     show();
-    $('.lp-note').textContent =
-      'Так будет выглядеть книжка после печати и сгиба. Листайте кнопками, нажатием на страницу или пальцем. Цифры в кружках — номера страниц вашего файла.' +
-      (ctx.lay && ctx.lay.rotated.length ? ' Повёрнутые набок страницы читают, повернув книжку.' : '');
+    $('.lp-note').textContent = '';
   }
 
   function draw() {

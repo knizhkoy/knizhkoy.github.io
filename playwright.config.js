@@ -4,6 +4,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const CI = !!process.env.CI;
+const PORT = process.env.PORT || 8765; // занят другой программой — задайте свой
 
 export default defineConfig({
   testDir: 'e2e',
@@ -12,12 +13,12 @@ export default defineConfig({
   retries: CI ? 1 : 0,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:8765',
+    baseURL: `http://127.0.0.1:${PORT}`,
     acceptDownloads: true,
   },
   webServer: {
-    command: 'node scripts/serve.js 8765 site',
-    url: 'http://127.0.0.1:8765/',
+    command: `node scripts/serve.js ${PORT} site`,
+    url: `http://127.0.0.1:${PORT}/`,
     reuseExistingServer: !CI,
   },
   projects: CI

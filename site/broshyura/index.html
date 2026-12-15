@@ -53,74 +53,74 @@
 <main class="wrap tool" data-mode="booklet">
   <p class="kicker">Брошюра · листы А4 → книжка А5 · до 64 страниц</p>
   <h1>Брошюра из PDF — распечатать книжкой</h1>
-  <p class="lead">Дневник практики, методичка, отчёт, портфолио, журнал — до 64 страниц. Листы А4 печатаются с двух сторон, складываются стопкой пополам и скрепляются скобой. Получается книжка А5.</p>
+  <p class="lead">Дневник практики, методичка, отчёт — до 64 страниц. Печать на А4 с двух сторон, сложить пополам, скрепить скобой.</p>
 
   <section class="step">
     <h2><span class="n">1</span> Файл</h2>
     <label class="drop" id="drop">
       <input type="file" id="file" accept="application/pdf,.pdf">
       <strong>Выбрать PDF</strong>
-      или перетащите его сюда
-      <small>Файл не загружается в интернет — всё делается на вашем компьютере.</small>
+      <span class="mouse">или перетащите его сюда</span>
+      <small>Файл не загружается в интернет — всё делается на вашем устройстве.</small>
     </label>
-    <p class="hint">Есть только Word? Откройте документ и выберите «Файл → Сохранить как → PDF». Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
-    <p class="info" id="file-info" hidden></p>
+    <p class="info" id="status" role="status" hidden></p>
     <p class="error" id="error" role="alert" hidden></p>
-    <p class="info" id="status" hidden></p>
+    <p class="hint">Есть только Word? Откройте документ и выберите «Файл → Сохранить как → PDF». Нет файла под рукой? <button class="link" type="button" data-action="sample">Попробовать на примере</button></p>
     <div class="how-inline" data-before-file>
       <h3>Как это получится — на примере 8 страниц</h3>
       <div id="how-anim" data-anim="booklet"></div>
     </div>
   </section>
 
-  <section class="step" data-after-file hidden>
-    <h2><span class="n">2</span> Настройки</h2>
-    <div class="fields">
-      <div class="field"><label for="paper">Лист печати</label>
-        <select id="paper"><option value="A4">А4 → брошюра А5 (обычно)</option><option value="A3">А3 → брошюра А4</option></select></div>
-      <div class="field"><label for="blanks">Если страниц не кратно 4, пустые</label>
-        <select id="blanks"><option value="end">в конец</option><option value="beforeLast">перед последней (задней обложкой)</option></select></div>
-      <div class="field"><label for="flip">Переворот при печати с двух сторон</label>
-        <select id="flip"><option value="short">по короткой стороне (обычно)</option><option value="long">по длинной стороне</option></select></div>
-      <label class="field inline"><input type="checkbox" id="color" checked> Просить в копицентре цветную печать (для памятки)</label>
-    </div>
-  </section>
-
-  <section class="step" data-after-file hidden>
-    <h2><span class="n">3</span> Результат</h2>
-    <p class="error" id="plan-error" hidden></p>
+  <section class="step" id="result" data-after-file hidden>
+    <h2 tabindex="-1"><span class="n">2</span> Готово</h2>
     <div id="result-body">
       <p class="summary" id="summary"></p>
-      <ul class="warnings" id="warnings"></ul>
       <div class="preview" id="preview"></div>
       <div class="actions">
         <button class="btn primary" type="button" data-action="main">Скачать файл для печати</button>
         <button class="btn" type="button" data-action="test">Пробный лист</button>
         <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
       </div>
-      <p class="hint">Сначала напечатайте пробный лист: он покажет, правильно ли принтер переворачивает бумагу.</p>
-      <details>
-        <summary>Принтер не печатает с двух сторон сам?</summary>
-        <p>Напечатайте сначала лицевые стороны, потом переверните стопку, вставьте её обратно в принтер и напечатайте обороты. Попробуйте сначала на одном листе: у разных принтеров стопку кладут по-разному.</p>
-        <div class="actions">
-          <button class="btn" type="button" data-action="fronts">1. Только лицевые</button>
-          <button class="btn" type="button" data-action="backs">2. Только обороты</button>
-        </div>
-        <label class="field inline"><input type="checkbox" id="reverse-backs"> Обороты в обратном порядке (если листы выходят из принтера лицом вверх)</label>
-      </details>
-      <details>
-        <summary>Все листы по порядку</summary>
-        <div id="table"></div>
-      </details>
-      <h3>Памятка для копицентра</h3>
-      <div class="memo"><textarea id="memo" rows="16" readonly></textarea></div>
+      <p class="hint">Печатаете дома? Начните с пробного листа: он покажет, правильно ли принтер переворачивает бумагу. Потом — <a href="#sborka">как собрать, в картинках</a>.</p>
+      <p class="hint" id="file-info" hidden></p>
+      <ul class="notes" id="warnings"></ul>
+    </div>    <details id="settings">
+      <summary>Настройки печати</summary>
+      <p class="hint">Можно ничего не менять: обычно всё уже стоит как надо.</p>
+      <div class="fields">
+        <div class="field"><label for="paper">Бумага</label>
+          <select id="paper"><option value="A4">А4 — книжка А5 (обычно)</option><option value="A3">А3 — книжка А4</option></select></div>
+        <div class="field"><label for="blanks">Куда поставить пустые страницы</label>
+          <select id="blanks"><option value="end">в конец</option><option value="beforeLast">перед задней обложкой</option></select></div>
+        <div class="field"><label for="flip">Как принтер переворачивает лист</label>
+          <select id="flip"><option value="short">по короткой стороне (обычно)</option><option value="long">по длинной стороне</option></select></div>
+      </div>
+      <p class="error" id="plan-error" hidden></p>
+    </details>
+    <details>
+      <summary>Принтер не печатает с двух сторон сам?</summary>
+      <p>Напечатайте сначала лицевые стороны, потом переверните стопку, вставьте её обратно в принтер и напечатайте обороты. Попробуйте сначала на одном листе: у разных принтеров стопку кладут по-разному.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-action="fronts">1. Только лицевые</button>
+        <button class="btn" type="button" data-action="backs">2. Только обороты</button>
+      </div>
+      <label class="field inline"><input type="checkbox" id="reverse-backs"> Обороты в обратном порядке (если листы выходят из принтера лицом вверх)</label>
+    </details>
+    <details>
+      <summary>Памятка для копицентра: что сказать и сколько стоит</summary>
+      <label class="field inline"><input type="checkbox" id="color" checked> Печать в цвете</label>
+      <div class="memo"><textarea id="memo" rows="16" readonly aria-label="Памятка"></textarea></div>
       <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
-      <h3>Сколько стоит печать</h3>
       <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>
-    </div>
+    </details>
+    <details>
+      <summary>Все листы по порядку</summary>
+      <div id="table"></div>
+    </details>
   </section>
 
-  <section class="howto">
+  <section class="howto" id="sborka">
     <h2>Как собрать брошюру</h2>
     <!-- steps:defs -->
 <svg class="hs-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="hs-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e5007d"/></marker><marker id="hs-ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009fe3"/></marker></defs></svg>

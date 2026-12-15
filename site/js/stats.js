@@ -1,4 +1,4 @@
-// Статистика: Яндекс Метрика работает сразу; плашка внизу экрана только сообщает об этом («Понятно»).
+// Статистика: Яндекс Метрика работает сразу; строка внизу страницы только сообщает об этом («Понятно»).
 // Отключить статистику на своём устройстве можно на странице «Конфиденциальность» — тогда счётчик
 // не загружается вовсе. Файлы и их имена в Метрику не попадают никогда.
 // Выбор хранится в браузере (localStorage): 'no' — статистика отключена, 'ok'/'yes' — плашку уже видели.
@@ -66,10 +66,7 @@ function showBanner() {
   box.innerHTML =
     `<p>Сайт использует cookie и Яндекс Метрику для статистики. Ваши файлы никуда не отправляются. <a href="${privacyHref()}">Подробнее</a></p>` +
     '<div class="cookie-btns"><button type="button" class="btn primary" data-c="ok">Понятно</button></div>';
-  const close = () => {
-    box.remove();
-    document.body.classList.remove('has-cookie');
-  };
+  const close = () => box.remove();
   box.addEventListener('click', (e) => {
     if (!e.target.closest('[data-c]')) return;
     // Статистику могли отключить в другой вкладке, пока здесь висела плашка, — «Понятно» её не включает.
@@ -80,8 +77,7 @@ function showBanner() {
   addEventListener('storage', (e) => {
     if (e.key === KEY && e.newValue) close();
   });
-  document.body.append(box);
-  document.body.classList.add('has-cookie');
+  document.querySelector('.foot').before(box); // в потоке страницы: поверх кнопок не ложится
 }
 
 /** Для страницы «Конфиденциальность»: подпись ссылки «отключить / включить статистику». */

@@ -77,7 +77,7 @@ a:hover { color: var(--accent-dark); }
 .hero p { color: var(--muted); font-size: 19px; margin: 0 auto; max-width: 640px; }
 .hero .kicker { margin: 0 auto 14px; }
 .drop.hero-drop { position: relative; max-width: 580px; margin: 30px auto 0; padding: 24px 20px; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 9px 9px 0 var(--ink); transition: transform 0.15s, box-shadow 0.15s; }
-.drop.hero-drop:hover, .drop.hero-drop.over { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 var(--accent); background: var(--paper); border-color: var(--ink); }
+.drop.hero-drop.over { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 var(--accent); background: var(--paper); border-color: var(--ink); }
 .drop.hero-drop strong { display: table; margin: 0 auto 12px; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 700; font-size: 18px; padding: 14px 26px; border-radius: 4px; }
 .drop.hero-drop small { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; font-size: 12px; }
 .crop { position: absolute; width: 18px; height: 18px; pointer-events: none; }
@@ -127,17 +127,29 @@ a:hover { color: var(--accent-dark); }
 .step { background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 7px 7px 0 var(--ink); padding: 22px 24px; margin: 0 0 26px; }
 .step h2 { display: flex; align-items: center; gap: 12px; font-size: 20px; margin: 0 0 16px; }
 .step h2 .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 16px; font-weight: 500; flex: none; }
-.step h3 { font-size: 17px; margin: 20px 0 8px; }
+.step h2:focus { outline: none; } /* фокус ставит сайт — для чтения с экрана, рамка не нужна */
+#result, .info, .error { scroll-margin: 12px; }
+[inert] { opacity: 0.4; }
 details.step > summary { font-family: var(--display); font-weight: 700; font-size: 17px; }
 
 .drop { display: block; position: relative; border: 2px dashed var(--ink); border-radius: var(--radius); padding: 28px 20px; text-align: center; cursor: pointer; background: #fbfaf6; transition: background 0.15s, border-color 0.15s; }
-.drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
 .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .drop strong { display: table; margin: 0 auto 10px; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; padding: 12px 22px; border-radius: 4px; }
-.drop:hover strong, .drop.over strong { background: var(--accent); }
+.drop.over strong { background: var(--accent); }
+/* Только для мыши: на телефоне «наведение» залипало после нажатия, и кнопка оставалась розовой */
+@media (hover: hover) {
+  .drop:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .drop:hover strong { background: var(--accent); }
+  .drop.hero-drop:hover { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 var(--accent); background: var(--paper); border-color: var(--ink); }
+}
+@media (hover: none) {
+  .mouse { display: none; }
+}
 .drop small { display: block; color: var(--muted); margin-top: 8px; font-size: 14px; }
 
 .hint { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+.hint + .fields { margin-top: 14px; }
 .info { margin: 12px 0 0; padding: 10px 14px; background: var(--cyan-soft); border-left: 4px solid var(--cyan); font-size: 15.5px; }
 .error { margin: 12px 0 0; padding: 10px 14px; background: var(--accent-soft); border-left: 4px solid var(--accent); color: #7d0044; font-size: 15.5px; }
 
@@ -165,6 +177,8 @@ input[type="number"] { width: 110px; }
 .summary { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
 .warnings { list-style: none; padding: 0; margin: 8px 0; }
 .warnings li { background: var(--warn-soft); color: var(--warn); border-left: 4px solid var(--ink); padding: 8px 12px; margin: 0 0 6px; font-size: 15.5px; }
+.notes { list-style: none; padding: 0; margin: 12px 0; }
+.notes li { background: var(--cyan-soft); border-left: 4px solid var(--cyan); padding: 8px 12px; margin: 0 0 6px; font-size: 15px; }
 .ok { color: var(--ok); font-weight: 700; }
 
 .preview { margin: 12px 0; }
@@ -177,6 +191,7 @@ table.sheets { border-collapse: collapse; font-size: 15px; font-variant-numeric:
 table.sheets th, table.sheets td { border: 1px solid var(--soft-line); padding: 4px 10px; text-align: center; }
 table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font-family: var(--mono); font-weight: 500; font-size: 13px; text-transform: uppercase; }
 
+.memo { margin-top: 10px; }
 .memo textarea { font-family: var(--mono); font-size: 13.5px; line-height: 1.5; background: #fbfaf6; }
 .price { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
 .price strong { font-family: var(--display); font-size: 20px; }
@@ -263,14 +278,11 @@ a.btn { display: inline-block; text-decoration: none; }
 .foot a { color: var(--ink); }
 
 /* Длинные имена файлов и ссылки не раздвигают страницу на телефоне */
-.info, .error, .hint, .ok, .warnings li, .images li { overflow-wrap: anywhere; }
+.info, .error, .hint, .ok, .notes li, .warnings li, .images li { overflow-wrap: anywhere; }
 h1, h2 { overflow-wrap: break-word; }
 
-/* Пока видна плашка, внизу страницы есть место — последние кнопки можно прокрутить выше неё */
-body.has-cookie { padding-bottom: 96px; }
-
-/* Плашка про cookie — одна строка внизу, кнопки сайта не закрывает */
-.cookie { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; max-width: 640px; margin: 0 auto; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--ink); padding: 8px 10px 8px 14px; display: flex; align-items: center; gap: 12px; font-size: 13.5px; line-height: 1.35; }
+/* Сообщение про cookie — строкой внизу страницы: ничего не закрывает */
+.cookie { max-width: 1060px; margin: 24px auto 0; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.4; }
 .cookie p { margin: 0; flex: 1 1 auto; color: var(--muted); }
 .cookie-btns { display: flex; gap: 8px; flex: none; }
 .cookie .btn { font-size: 14px; padding: 6px 14px; box-shadow: none; }
@@ -331,7 +343,7 @@ body.has-cookie { padding-bottom: 96px; }
 .lp-sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
 .lp-fig { margin: 0; }
 .lp-fig figcaption { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #e8f3ec; margin: 0 0 6px; }
-.lp-book { max-width: 680px; margin: 0 auto; }
+.lp-book { max-width: min(680px, 56vh); margin: 0 auto; } /* книжка и «Скачать» под ней — на одном экране */
 .lp-svg { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.25); }
 
 /* Готовая книжка: листается как настоящая — страница переворачивается в объёме (flipbook.js) */
@@ -361,6 +373,7 @@ body.has-cookie { padding-bottom: 96px; }
 .lp-half, .lp-leaf { fill: #fff; stroke: var(--ink); stroke-width: 0.6; }
 .lp-empty { fill: #eeece6; }
 .lp-ph { fill: #e9e9e6; }
+.fb image.on ~ .lp-badge { display: none; } /* номер виден, пока страница рисуется; готовая книжка — без наших пометок */
 .lp-svg image { opacity: 0; transition: opacity 0.25s; }
 .lp-svg image.on { opacity: 1; }
 .lp-blank { fill: #8d8a82; text-anchor: middle; dominant-baseline: central; font-family: var(--mono); }
@@ -371,21 +384,22 @@ body.has-cookie { padding-bottom: 96px; }
 .lp-cut { stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 4 2; }
 .lp-badge circle { fill: var(--accent); }
 .lp-badge text { fill: #fff; font-family: var(--display); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-.lp-nav { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; }
+.lp-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 0; }
 .lp-go { padding: 6px 16px; font-size: 20px; line-height: 1; }
 .lp-go:disabled { cursor: default; }
 .lp-pos { font-family: var(--mono); font-size: 13.5px; text-transform: uppercase; color: var(--muted); min-width: 120px; text-align: center; }
 .lp-note { color: var(--muted); font-size: 14.5px; margin: 10px 0 0; }
+.lp-note:empty { display: none; }
 
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .choices, .lp-sides { grid-template-columns: 1fr; }
   .how { padding: 16px; box-shadow: 6px 6px 0 var(--cyan); }
   .step { padding: 16px; box-shadow: 5px 5px 0 var(--ink); }
-  .cookie { left: 8px; right: 8px; bottom: 8px; font-size: 12.5px; padding: 6px 8px 6px 12px; }
-  /* Телефон: «Выбрать PDF или фото» — на первом экране, над плашкой. Меню шапки — одной строкой с прокруткой. */
+  /* Телефон: кнопка выбора файла — на первом экране; меню — все шесть пунктов в две строки. */
   .top .wrap { min-height: 0; padding-top: 8px; padding-bottom: 8px; gap: 6px; }
-  .nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 16px; padding-bottom: 2px; max-width: 100%; scrollbar-width: none; }
+  .nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 10px; width: 100%; font-size: clamp(10.5px, 3.25vw, 13px); letter-spacing: 0.02em; white-space: nowrap; }
+  .nav a { padding: 5px 0 3px; justify-self: start; }
   .hero { padding-top: 18px; }
   .cmyk { width: 160px; height: 8px; margin-bottom: 14px; }
   .hero h1 { font-size: 29px; margin-bottom: 0; }
@@ -394,8 +408,19 @@ body.has-cookie { padding-bottom: 96px; }
   .drop.hero-drop strong { font-size: 16px; padding: 12px 18px; }
   .crop { display: none; }
   .hero .hero-links { margin-top: 22px; }
+  .tool { padding-top: 20px; }
+  .tool > .kicker { display: none; }
   .tool > h1 { font-size: 26px; }
-  .tool > .kicker { font-size: 12px; }
+  .lead { font-size: 16.5px; margin-bottom: 18px; }
+  .step h2 { margin-bottom: 10px; }
+  .lp-tabs { gap: 6px; margin-bottom: 10px; }
+  .lp-tab { font-size: 12px; padding: 7px 9px; letter-spacing: 0; }
+  .lp-stage { padding: 10px 12px; }
+  .lp-nav { margin-top: 8px; }
+  .fb { padding: 2px 0 8px; }
+  #result .actions { gap: 10px; margin-top: 12px; }
+  #result .actions .btn { flex: 1 1 auto; text-align: center; }
+  #result .actions .primary { flex-basis: 100%; }
   .choice { box-shadow: 6px 6px 0 var(--cyan); }
   .choice:nth-child(2) { box-shadow: 6px 6px 0 var(--accent); }
   .choice:nth-child(3) { box-shadow: 6px 6px 0 var(--yellow); }

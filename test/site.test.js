@@ -54,7 +54,9 @@ test('шаблоны книжки-малышки: все темы собираю
 });
 
 test('слова в нужной форме', async () => {
-  const { plural, sheetsWord } = await import('../site/js/words.js');
+  const { plural, sheetsWord, shortScheme } = await import('../site/js/words.js');
+  assert.equal(shortScheme([16, 16, 12]), '2×16 + 12');
+  assert.equal(shortScheme([8]), '8');
   assert.equal(sheetsWord(1), '1 лист');
   assert.equal(sheetsWord(3), '3 листа');
   assert.equal(sheetsWord(11), '11 листов');

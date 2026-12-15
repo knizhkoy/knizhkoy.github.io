@@ -210,16 +210,93 @@ test.describe('главная: «Выбрать PDF или фото»', () => {
     expect(left, 'старый файл удалён, свежий ещё ждёт свой раздел (2 минуты)').not.toContain('staryy');
   });
 
-  test('на телефоне кнопка выбора файла видна сразу, плашка про cookie её не закрывает', async ({ page }) => {
+});
+
+test.describe('на телефоне всё нужное — на экране, без прокрутки', () => {
+  test.beforeEach(({ page }) => page.setViewportSize({ width: 390, height: 664 })); // айфон с панелями браузера
+
+  test('кнопка выбора файла — на первом экране, и её ничто не закрывает', async ({ page }) => {
     await page.addInitScript(() => localStorage.removeItem('knizhkoy-cookie')); // как у нового посетителя
-    await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/');
-    const banner = page.locator('.cookie');
-    await expect(banner).toBeVisible();
-    const button = await page.locator('#home-drop strong').boundingBox(); // надпись «Выбрать PDF или фото»
-    const bar = await banner.boundingBox();
-    expect(button.y + button.height + 40, `надпись (низ ${Math.round(button.y + button.height)}) с запасом выше плашки (верх ${Math.round(bar.y)})`).toBeLessThanOrEqual(bar.y);
-    expect(bar.height, 'плашка невысокая').toBeLessThan(90);
+    await page.setViewportSize({ width: 375, height: 600 });
+    for (const [path, drop] of [['/', '#home-drop'], ['/knizhka-iz-lista/', '#drop'], ['/broshyura/', '#drop'], ['/kniga-iz-tetradey/', '#drop']]) {
+      await page.goto(path);
+      await expect(page.locator('.cookie'), path).toBeVisible();
+      const button = page.locator(`${drop} strong`);
+      await expect(button, path).toBeInViewport({ ratio: 1 });
+      const free = await button.evaluate((b) => {
+        const r = b.getBoundingClientRect();
+        return [r.top + 2, r.bottom - 2].every((y) => b.closest('label').contains(document.elementFromPoint(r.x + r.width / 2, y)));
+      });
+      expect(free, `${path}: на кнопке лежит что-то чужое`).toBe(true);
+    }
+  });
+
+  test('меню видно целиком', async ({ page }) => {
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 664 });
+      await page.goto('/broshyura/');
+      const links = page.locator('.nav a');
+      await expect(links).toHaveCount(6);
+      for (const link of await links.all()) await expect(link, `${width}: ${await link.textContent()}`).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+  const photos = () => Array.from({ length: 8 }, (_, i) => makePng(`tel-${i}.png`, 300, 400, [30 * i, 120, 200]));
+  for (const [path, files] of [
+    ['/knizhka-iz-lista/', async () => photos()],
+    ['/broshyura/', () => makePdf('tel-12.pdf', many(12, A4))],
+    ['/kniga-iz-tetradey/', () => makePdf('tel-130.pdf', many(130, A5))],
+  ]) {
+    test(`${path} — выбрал файл и сразу видишь книжку и «Скачать»`, async ({ page }) => {
+      await page.goto(path);
+      await page.setInputFiles('#file', await files());
+      await expect(page.locator('#result h2')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('#preview .lp-stage')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('[data-action="main"]')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('#settings')).not.toHaveAttribute('open');
+    });
+  }
+
+  test('плохой файл — ошибка видна сразу, рядом с кнопкой выбора', async ({ page }) => {
+    await page.goto('/broshyura/');
+    const broken = join(dir, 'tel-broken.pdf');
+    writeFileSync(broken, '%PDF-1.4 оборван');
+    await page.setInputFiles('#file', broken);
+    await expect(page.locator('#error')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#drop + #error')).toBeVisible();
+  });
+
+  test('не собрался файл для скачивания — ошибка под нажатой кнопкой', async ({ page }) => {
+    await page.route('**/PTSans-*.ttf', (route) => route.abort());
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('tel-8.pdf', many(8, A5)));
+    await page.click('[data-action="test"]');
+    await expect(page.locator('#error')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.actions:has([data-action="test"]) + #error')).toBeVisible();
+  });
+
+  test('фото по одному: первое — сразу книжка; «Добавить фото» не уводит от списка', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/');
+    const [one, two] = photos();
+    await page.setInputFiles('#file', one);
+    await expect(page.locator('#result h2')).toBeInViewport({ ratio: 1 });
+    await page.locator('#add-photo').scrollIntoViewIfNeeded();
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('#add-photo')]);
+    await chooser.setFiles(two);
+    await expect(page.locator('#file-info')).toContainText('2 из 8');
+    await page.waitForTimeout(800);
+    await expect(page.locator('#images')).toBeInViewport();
+    await expect(page.locator('#result h2')).not.toBeInViewport();
+  });
+
+  test('про пустые страницы спрашиваем, только когда они есть', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('rovno-12.pdf', many(12, A5)));
+    await page.click('#settings > summary');
+    await expect(page.locator('#paper')).toBeVisible();
+    await expect(page.locator('#blanks')).toBeHidden();
+    await page.setInputFiles('#file', await makePdf('nerovno-11.pdf', many(11, A5)));
+    await expect(page.locator('#blanks')).toBeVisible();
   });
 });
 
@@ -435,8 +512,17 @@ test.describe('находки проверки ChatGPT', () => {
     const { planSignatures, formatSheetTable } = await import('../site/js/engine/layouts.js');
     await page.goto('/kniga-iz-tetradey/');
     await page.setInputFiles('#file', await makePdf('kniga-120.pdf', many(120, A5)));
-    await expect(page.locator('#summary')).toContainText('Тетрадей');
+    await expect(page.locator('#summary')).toContainText('тетрад');
+    await page.click('#settings > summary');
     await page.selectOption('#sig-max', '12');
+    await expect(page.locator('#summary')).toContainText('10 тетрадей (10×12)');
+    // схему дописывают — прошлая раскладка на месте, но скачать её нельзя; дописали — снова можно
+    await page.fill('#sig-sizes', '10×');
+    await expect(page.locator('#plan-error')).toBeVisible();
+    await expect(page.locator('#result-body')).toHaveAttribute('inert', '');
+    await page.fill('#sig-sizes', '10×12');
+    await expect(page.locator('#plan-error')).toBeHidden();
+    await expect(page.locator('#result-body')).not.toHaveAttribute('inert');
     await page.fill('#check-text', formatSheetTable(planSignatures(120, { maxPages: 12 })));
     await page.click('[data-action="check"]');
     await expect(page.locator('#check-result')).toContainText('Схема верная');
@@ -448,6 +534,7 @@ test.describe('находки проверки ChatGPT', () => {
   test('калькулятор: 1,5 экземпляра — в поле становится 2', async ({ page }) => {
     await page.goto('/broshyura/');
     await page.setInputFiles('#file', await makePdf('kalk-8.pdf', many(8, A5)));
+    await page.click('details:has(#copies) > summary');
     await page.fill('#copies', '1.5');
     await page.locator('#copies').blur();
     await expect(page.locator('#copies')).toHaveValue('2');
@@ -492,8 +579,7 @@ test.describe('«Как это работает» и предпросмотр п
     await expect(preview.locator('figcaption')).toHaveText('Разворот');
     await expect(preview.locator('.lp-badge')).toHaveText(['2', '3']);
     await expect(preview.locator('image.on')).toHaveCount(2, { timeout: 30_000 });
-    const book = await preview.locator('.fb-book').boundingBox();
-    await page.mouse.click(book.x + book.width * 0.75, book.y + book.height / 2);
+    await preview.locator('.fb-right').click();
     await expect(preview.locator('.lp-pos')).toHaveText('3 из 7');
     await expect(preview.locator('.fb-leaf')).toHaveCount(0);
     await page.keyboard.press('ArrowLeft');
@@ -523,7 +609,7 @@ test.describe('книга из тетрадей', () => {
     const errors = watchErrors(page);
     await page.goto('/kniga-iz-tetradey/');
     await page.setInputFiles('#file', await makePdf('kniga-120.pdf', many(120, A5)));
-    await expect(page.locator('#summary')).toContainText('Тетрадей');
+    await expect(page.locator('#summary')).toContainText('тетрад');
     const out = await download(page);
     expect(out.getPageCount()).toBe(60); // 30 листов × 2 стороны
     expect(errors).toEqual([]);

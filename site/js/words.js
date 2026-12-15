@@ -15,3 +15,14 @@ export function plural(n, one, few, many) {
 export const sheetsWord = (n) => plural(n, 'лист', 'листа', 'листов');
 export const sidesWord = (n) => plural(n, 'сторона', 'стороны', 'сторон');
 export const pagesWord = (n) => plural(n, 'страница', 'страницы', 'страниц');
+
+/** Тетради коротко, как их вводят в настройках: [16, 16, 12] → «2×16 + 12». */
+export function shortScheme(sizes) {
+  const runs = [];
+  for (const s of sizes) {
+    const last = runs[runs.length - 1];
+    if (last && last[1] === s) last[0]++;
+    else runs.push([1, s]);
+  }
+  return runs.map(([n, s]) => (n > 1 ? `${n}×${s}` : s)).join(' + ');
+}
