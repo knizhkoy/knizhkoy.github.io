@@ -511,6 +511,16 @@ function saveBytes(bytes, name, type = 'application/pdf') {
 async function download(kind, btn) {
   const near = btn.closest('.actions');
   clearError();
+  if (kind === 'template' && !$('tpl-title').value.trim() && !$('tpl-author').value.trim()) {
+    // Ничего не вписали — отдаём готовый файл (30 КБ): сборка на месте тянет больше мегабайта, на телефоне это 7 секунд.
+    const a = document.createElement('a');
+    a.href = `../shablony/${$('tpl-theme').selectedOptions[0].dataset.file}`;
+    a.download = '';
+    a.click();
+    goal('download', { mode: MODE, kind, theme: $('tpl-theme').value });
+    showSaveSite(kind);
+    return;
+  }
   setBusy(true, 'Собираю файл…', near);
   try {
     const c = await engine();
@@ -725,6 +735,7 @@ async function loadSample() {
 function wire() {
   const drop = $('drop');
   const input = $('file');
+  input.addEventListener('click', () => engine().catch(() => {})); // пока человек выбирает файл, сборка PDF уже грузится
   input.addEventListener('change', () => {
     const files = [...input.files];
     input.value = ''; // тот же файл можно выбрать снова (например, после «✕ убрать»)

@@ -106,6 +106,7 @@ async function onFiles(list) {
   return offer(`В файле ${pages} стр. Для такой толстой лучше книга из тетрадей.`, [BOOK, { ...BOOKLET, label: 'Всё-таки брошюру (будет толстовата)' }], [pdf], kind, extra);
 }
 
+input.addEventListener('click', () => import('pdf-lib').catch(() => {})); // грузится, пока человек выбирает файл
 input.addEventListener('change', () => {
   const files = [...input.files];
   input.value = ''; // тот же файл можно выбрать снова

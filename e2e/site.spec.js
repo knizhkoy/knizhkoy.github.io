@@ -415,6 +415,18 @@ test.describe('книжка из листа', () => {
     await expect(page.locator('#error')).toContainText('Брошюр');
   });
 
+  test('шаблон со своим именем собирается на месте', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/');
+    await page.fill('#tpl-author', 'Маша, 3 «Б»');
+    expect((await download(page, 'template')).getPageCount()).toBe(1);
+    await expect(page.locator('#error')).toBeHidden();
+  });
+
+  test('сборка PDF грузится заранее — пока человек выбирает файл', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await Promise.all([page.waitForRequest('**/pdf-lib.esm.min.js'), page.waitForEvent('filechooser'), page.locator('#file').click()]);
+  });
+
   test('пустой шаблон для рисования скачивается', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/knizhka-iz-lista/');

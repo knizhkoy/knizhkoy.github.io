@@ -8,6 +8,8 @@ import { sheetTableHtml } from '../site/js/preview.js';
 import { STORIES, VIEW_W, VIEW_H } from '../site/js/anim.js';
 import { positionsOf, spreadsOf, sidesList, sideBoxes, fitInCell, leafSize } from '../site/js/sheets.js';
 import { spreadLayout } from '../site/js/engine/compose.js';
+import { THEMES } from '../site/js/engine/templates.js';
+import { readFileSync, existsSync } from 'node:fs';
 
 test('памятка брошюры: листы, переворот, проверка первого листа', () => {
   const memo = makeMemo({ plan: planBooklet(24), fileName: 'дневник.pdf' });
@@ -38,7 +40,6 @@ test('памятка: пустые страницы упомянуты', () => {
 });
 
 test('шаблоны книжки-малышки: все темы собираются, длинное название переносится', async () => {
-  const { readFileSync } = await import('node:fs');
   const { join } = await import('node:path');
   const { PDFDocument } = await import('pdf-lib');
   const { THEMES, makeMiniBookTemplate } = await import('../site/js/engine/templates.js');
@@ -176,4 +177,11 @@ test('предпросмотр: развороты готовой книжки �
   const box = fitInCell([300, 400], 74.25, 105);
   assert.ok(box.w <= 74.25 - 8 + 1e-9 && box.h <= 105 - 8 + 1e-9);
   assert.ok(Math.abs(box.x * 2 + box.w - 74.25) < 1e-9);
+});
+
+test('«Готовый шаблон»: у каждой темы в списке — её готовый файл из папки shablony', () => {
+  const html = readFileSync(new URL('../site/knizhka-iz-lista/index.html', import.meta.url), 'utf8');
+  const options = [...html.matchAll(/<option value="(\w+)"(?: selected)? data-file="([^"]+)">/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(Object.fromEntries(options), Object.fromEntries(Object.entries(THEMES).map(([key, t]) => [key, t.file])));
+  for (const [, file] of options) assert.ok(existsSync(new URL(`../site/shablony/${file}`, import.meta.url)), file);
 });
