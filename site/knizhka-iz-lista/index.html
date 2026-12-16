@@ -53,19 +53,26 @@
 <main class="wrap tool" data-mode="minibook">
   <p class="kicker">Книжка-малышка · 1 лист А4 · 8 страниц</p>
   <h1>Книжка-малышка из одного листа</h1>
-  <p class="lead">8 маленьких страниц на одном листе А4: напечатать, сложить, сделать один надрез. Для школьных заданий и просто для радости.</p>
+  <p class="lead">8 страниц на одном листе А4: напечатать, сложить, сделать один надрез.</p>
 
   <section class="step">
-    <h2><span class="n">1</span> Файл или картинки</h2>
+    <h2><span class="n">1</span> С чего начать</h2>
+    <div class="start">
     <label class="drop" id="drop">
       <input type="file" id="file" accept="application/pdf,.pdf,image/*" multiple>
       <strong>Выбрать PDF или фото</strong>
       <span class="mouse">или перетащите сюда:</span> один PDF или до 8 картинок
-      <small>Файлы не загружаются в интернет — всё делается на вашем устройстве.</small>
+      <small>Файлы не уходят в интернет.</small>
     </label>
+    <a class="drop alt" href="#shablon">
+      <strong>Готовый шаблон</strong>
+      ребёнок рисует и пишет сам
+      <small>«Берегите растения», «Зимующие птицы», сказка, правила дорожного движения…</small>
+    </a>
+    </div>
     <p class="info" id="status" role="status" hidden></p>
     <p class="error" id="error" role="alert" hidden></p>
-    <p class="hint">Нет картинок? <a href="#shablon">Возьмите готовый шаблон — нарисовать самим</a> или <button class="link" type="button" data-action="sample">посмотрите на примере</button>.</p>
+    <p class="hint"><button class="link" type="button" data-action="sample">Посмотреть на готовом примере</button></p>
     <div class="how-inline" data-before-file>
       <h3>Как это получится — на примере</h3>
       <div id="how-anim" data-anim="minibook"></div>
@@ -106,7 +113,7 @@
   </section>
 
   <section class="step" id="shablon">
-    <h2><span class="n">★</span> Нет файла? Шаблон для рисования</h2>
+    <h2><span class="n">★</span> Готовый шаблон</h2>
     <p class="hint" style="margin-top:0">Ребёнок нарисует картинки и напишет текст сам, а шаблон подскажет, о чём каждая страница. Название и автора можно впечатать сразу. Все шаблоны — на странице <a href="../shablony/">«Шаблоны»</a>.</p>
     <div class="fields">
       <div class="field"><label for="tpl-theme">Тема</label>
@@ -122,7 +129,7 @@
       <div class="field"><label for="tpl-title">Своё название (необязательно)</label><input type="text" id="tpl-title" maxlength="60" placeholder="как в теме"></div>
       <div class="field"><label for="tpl-author">Автор</label><input type="text" id="tpl-author" maxlength="40" placeholder="имя и класс"></div>
     </div>
-    <div class="actions"><button class="btn" type="button" data-action="template">Скачать шаблон</button></div>
+    <div class="actions"><button class="btn primary" type="button" data-action="template">Скачать шаблон</button></div>
   </section>
 
   <section class="howto" id="sborka">

@@ -25,6 +25,7 @@ const $ = (id) => document.getElementById(id);
 const PAPER_MM = { A4: [297, 210], A3: [420, 297] };
 const PAPER_NAME = { A4: 'А4', A3: 'А3' };
 const MAX_IMAGES = 8;
+const upload = $('drop').closest('.start') || $('drop'); // под этим местом — сообщения о загрузке файла
 
 // Сборка PDF (pdf-lib ≈ 0,5 МБ) загружается при первой надобности — страница открывается быстрее.
 let composeModule = null;
@@ -90,7 +91,7 @@ function reveal() {
   $('result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
-function showError(msg, after = $('drop')) {
+function showError(msg, after = upload) {
   const raw = String(msg);
   const el = $('error');
   // Наши сообщения — по-русски; техническое (из библиотеки, по-английски) — заменяем понятным.
@@ -110,7 +111,7 @@ function clearError() {
   $('error').hidden = true;
 }
 let busyCount = 0;
-function setBusy(on, text = '', after = $('drop')) {
+function setBusy(on, text = '', after = upload) {
   busyCount += on ? 1 : -1;
   const busy = busyCount > 0;
   document.querySelectorAll('[data-action]').forEach((b) => (b.disabled = busy));
@@ -219,7 +220,7 @@ async function loadImages(files, near) {
     if (!added.length && failed) throw failed; // ни одна новая не открылась — пусть onFiles решит, что убрать
     state.images = [...state.images, ...added];
     if (state.images.length) await rebuildFromImages();
-    const place = near === $('drop') ? resultHead() : near;
+    const place = near === upload ? resultHead() : near;
     if (failed) showError(failed.message, place);
     else if (files.length > used) {
       showError(`В книжку помещается ${MAX_IMAGES} картинок — лишние не добавлены. Убрать картинку — крестик под ней.`, place);
@@ -302,7 +303,7 @@ async function onFiles(fileList, { extra = false } = {}) {
   const seq = ++loadSeq;
   // Добавляют фото из списка под книжкой — он уже перед глазами: сообщения там же, страницу не прокручиваем.
   const adding = onScreen($('images'));
-  const near = adding ? $('images') : $('drop');
+  const near = adding ? $('images') : upload;
   try {
     const pdf = files.find((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
     if (pdf) {
@@ -713,7 +714,7 @@ async function loadSample() {
     if (!r.ok) throw new Error('Пример не загрузился.');
     const bytes = await r.arrayBuffer();
     if (seq !== loadSeq) return; // пока грузился пример, человек выбрал свой файл
-    if (!(await loadPdf(bytes, 'пример.pdf', seq, $('drop')))) return;
+    if (!(await loadPdf(bytes, 'пример.pdf', seq, upload))) return;
     goal('sample', { mode: MODE });
     reveal();
   } catch (e) {

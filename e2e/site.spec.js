@@ -231,6 +231,16 @@ test.describe('на телефоне всё нужное — на экране, 
     }
   });
 
+  test('книжка из листа: «Готовый шаблон» — на первом экране, дальше одно нажатие до файла', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 600 });
+    await page.goto('/knizhka-iz-lista/');
+    await expect(page.locator('.start .alt strong')).toBeInViewport({ ratio: 1 });
+    await page.click('.start .alt');
+    await expect(page.locator('#tpl-theme')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('[data-action="template"]')).toBeInViewport({ ratio: 1 });
+    expect((await download(page, 'template')).getPageCount()).toBe(1);
+  });
+
   test('меню видно целиком', async ({ page }) => {
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 664 });

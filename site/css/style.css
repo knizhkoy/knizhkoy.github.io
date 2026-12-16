@@ -148,6 +148,12 @@ details.step > summary { font-family: var(--display); font-weight: 700; font-siz
 }
 .drop small { display: block; color: var(--muted); margin-top: 8px; font-size: 14px; }
 
+/* «Книжка из листа»: свои картинки или готовый шаблон — на равных (за шаблоном приходят чаще) */
+.start { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.start .alt { border-style: solid; color: var(--ink); text-decoration: none; }
+.start .alt strong, .start .alt:hover strong { background: var(--yellow); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+#shablon { scroll-margin: 12px; }
+
 .hint { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
 .hint + .fields { margin-top: 14px; }
 .info { margin: 12px 0 0; padding: 10px 14px; background: var(--cyan-soft); border-left: 4px solid var(--cyan); font-size: 15.5px; }
@@ -408,11 +414,16 @@ h1, h2 { overflow-wrap: break-word; }
   .drop.hero-drop strong { font-size: 16px; padding: 12px 18px; }
   .crop { display: none; }
   .hero .hero-links { margin-top: 22px; }
-  .tool { padding-top: 20px; }
+  .tool { padding-top: 16px; }
   .tool > .kicker { display: none; }
   .tool > h1 { font-size: 26px; }
-  .lead { font-size: 16.5px; margin-bottom: 18px; }
+  .lead { font-size: 16.5px; margin-bottom: 14px; }
   .step h2 { margin-bottom: 10px; }
+  .drop { padding: 14px; }
+  .drop strong { font-size: clamp(13.5px, 4vw, 16px); padding: 12px; } /* «Выбрать PDF или фото» — в одну строку */
+  .start { grid-template-columns: 1fr; gap: 12px; }
+  .start .alt { padding: 14px; }
+  .start .alt small { display: none; }
   .lp-tabs { gap: 6px; margin-bottom: 10px; }
   .lp-tab { font-size: 12px; padding: 7px 9px; letter-spacing: 0; }
   .lp-stage { padding: 10px 12px; }
