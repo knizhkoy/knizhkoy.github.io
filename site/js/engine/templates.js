@@ -11,11 +11,69 @@ export const MINIBOOK_PAGE_MM = Object.freeze([297 / 4, 210 / 2]);
  * Темы шаблонов. Выбраны по Яндекс Вордстату (ноябрь 2026): чаще всего ищут книжку-малышку
  * «Берегите растения» и «Берегите животных» (3 класс, окружающий мир), сказку, птиц,
  * «Числа в загадках, пословицах и поговорках» (1 класс), правила дорожного движения.
- * pages — подсказки для страниц 2–7; back — надпись на задней обложке.
+ * pages — подсказки для страниц 2–7; back — надпись на задней обложке; group — раздел каталога (GROUPS).
+ * Зимние темы и «Моя семья», «Кем я хочу стать» — с Dot и Grok Bot, 17.12.2026.
  */
+export const GROUPS = Object.freeze({ zima: 'Зима и каникулы', urok: 'К урокам', lyubaya: 'Любая тема' });
+
 export const THEMES = Object.freeze({
-  pustoy: { file: 'knizhka-malyshka-pustoy-shablon.pdf', name: 'Пустой шаблон', where: 'любая тема', title: '', pages: [], back: 'Конец' },
+  pustoy: { group: 'lyubaya', file: 'knizhka-malyshka-pustoy-shablon.pdf', name: 'Пустой шаблон', where: 'любая тема', title: '', pages: [], back: 'Конец' },
+  novyygod: {
+    group: 'zima',
+    file: 'knizhka-malyshka-novyy-god-v-moey-seme.pdf',
+    name: 'Новый год в моей семье',
+    where: '1–4 класс',
+    title: 'Новый год в моей семье',
+    pages: ['Как мы готовимся', 'Что украшаем', 'Что готовим', 'Кого поздравляем', 'Наша традиция', 'Моё пожелание'],
+    back: 'С Новым годом!',
+  },
+  kanikuly: {
+    group: 'zima',
+    file: 'knizhka-malyshka-zimnie-kanikuly.pdf',
+    name: 'Зимние каникулы',
+    where: '1–4 класс',
+    title: 'Мои зимние каникулы',
+    pages: ['Мой план', 'На улице', 'Дома', 'С кем я увиделся', 'Самый смешной день', 'Что я запомню'],
+    back: 'Конец',
+  },
+  zima: {
+    group: 'zima',
+    file: 'knizhka-malyshka-bezopasnaya-zima.pdf',
+    name: 'Безопасная зима',
+    where: 'окружающий мир, классный час',
+    title: 'Безопасная зима',
+    pages: ['Гололёд', 'Горка', 'Тонкий лёд', 'Сосульки', 'Темно на улице', 'Кого позвать на помощь'],
+    back: 'Береги себя зимой!',
+  },
+  kniga: {
+    group: 'zima',
+    file: 'knizhka-malyshka-kniga-na-kanikuly.pdf',
+    name: 'Книга на каникулы',
+    where: 'литературное чтение',
+    title: 'Книга, которую я прочитал',
+    pages: ['Название и автор', 'Главный герой', 'Где всё происходит', 'Что случилось', 'Любимый момент', 'Кому посоветую'],
+    back: 'Конец',
+  },
+  semya: {
+    group: 'urok',
+    file: 'knizhka-malyshka-moya-semya.pdf',
+    name: 'Моя семья',
+    where: '1–2 класс, окружающий мир',
+    title: 'Моя семья',
+    pages: ['Кто в нашей семье', 'Мама и папа', 'Бабушки и дедушки', 'Любимый праздник', 'Что мы делаем вместе', 'Герб нашей семьи'],
+    back: 'Конец',
+  },
+  professiya: {
+    group: 'urok',
+    file: 'knizhka-malyshka-kem-ya-hochu-stat.pdf',
+    name: 'Кем я хочу стать',
+    where: '2–4 класс, окружающий мир',
+    title: 'Кем я хочу стать',
+    pages: ['Моя профессия', 'Что делает этот человек', 'Инструменты и форма', 'Где он работает', 'Кому помогает', 'Почему мне нравится'],
+    back: 'Конец',
+  },
   rasteniya: {
+    group: 'urok',
     file: 'knizhka-malyshka-beregite-rasteniya.pdf',
     name: 'Берегите растения',
     where: '3 класс, окружающий мир',
@@ -24,6 +82,7 @@ export const THEMES = Object.freeze({
     back: 'Берегите природу!',
   },
   zhivotnye: {
+    group: 'urok',
     file: 'knizhka-malyshka-beregite-zhivotnyh.pdf',
     name: 'Берегите животных',
     where: '3 класс, окружающий мир',
@@ -32,6 +91,7 @@ export const THEMES = Object.freeze({
     back: 'Берегите природу!',
   },
   skazka: {
+    group: 'urok',
     file: 'knizhka-malyshka-moya-skazka.pdf',
     name: 'Моя сказка',
     where: 'литературное чтение',
@@ -40,6 +100,7 @@ export const THEMES = Object.freeze({
     back: 'Конец',
   },
   ptitsy: {
+    group: 'zima',
     file: 'knizhka-malyshka-zimuyushchie-pticy.pdf',
     name: 'Зимующие птицы',
     where: 'окружающий мир',
@@ -48,6 +109,7 @@ export const THEMES = Object.freeze({
     back: 'Покормите птиц зимой!',
   },
   chisla: {
+    group: 'urok',
     file: 'knizhka-malyshka-chisla-v-zagadkah.pdf',
     name: 'Числа в загадках, пословицах и поговорках',
     where: '1 класс, математика',
@@ -56,6 +118,7 @@ export const THEMES = Object.freeze({
     back: 'Конец',
   },
   pdd: {
+    group: 'urok',
     file: 'knizhka-malyshka-pdd.pdf',
     name: 'Правила дорожного движения',
     where: 'школа и детский сад',

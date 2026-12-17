@@ -305,6 +305,7 @@ async function onFiles(fileList, { extra = false } = {}) {
   const adding = onScreen($('images'));
   const near = adding ? $('images') : upload;
   try {
+    if (state.fileName === SAMPLES.signatures[1]) $('sig-max').value = '16'; // после примера — обычная толщина тетрадей
     const pdf = files.find((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
     if (pdf) {
       if (!(await loadPdf(await pdf.arrayBuffer(), pdf.name, seq, near))) return; // пока открывался, выбрали другой
@@ -390,6 +391,7 @@ function sidesCount() {
 
 function render() {
   if (!state.pageCount) return;
+  shareFile = null; // настройки или файл другие — для «Поделиться» соберём заново
   const box = $('result-body');
   try {
     state.plan = buildPlan();
@@ -450,7 +452,7 @@ function render() {
     fileName: outName('main'),
     paper: p,
     flip: $('flip') ? $('flip').value : 'short',
-    color: $('color') ? $('color').checked : true,
+    color: $('color').value === 'color',
     guides: $('guides') ? $('guides').checked : true,
   });
   $('sides').textContent = sidesWord(sidesCount());
@@ -478,6 +480,7 @@ function outName(kind) {
 }
 
 let lastUrl = null;
+let shareFile = null; // собранный PDF для «Поделиться»
 
 /** Новый файл — прошлый результат забываем: «Открыть файл» не должна отдавать старую брошюру. */
 function forgetDownload() {
@@ -508,6 +511,43 @@ function saveBytes(bytes, name, type = 'application/pdf') {
   return lastUrl;
 }
 
+/** PDF для печати: main — целиком, fronts и backs — отдельно лицевые и обороты. */
+async function build(kind) {
+  const c = await engine();
+  if (!state.plan) throw new Error('Схема тетрадей с ошибкой — поправьте её в настройках.');
+  if (MODE === 'minibook') return (await c.composeMiniBook8(state.srcBytes, state.plan, { guides: $('guides').checked })).bytes;
+  const opts = { paper: paper(), flip: $('flip').value };
+  if (kind === 'fronts') opts.faces = 'front';
+  if (kind === 'backs') Object.assign(opts, { faces: 'back', reverseBacks: $('reverse-backs').checked });
+  return (await c.composeSpreads(state.srcBytes, state.plan, opts)).bytes;
+}
+
+/** Отправить готовый PDF через меню телефона: себе в мессенджер, в копицентр, на принтер. */
+async function sharePdf(btn) {
+  const near = btn.closest('.actions');
+  clearError();
+  try {
+    if (!shareFile) {
+      setBusy(true, 'Собираю файл…', near);
+      try {
+        shareFile = new File([await build('main')], outName('main'), { type: 'application/pdf' });
+      } finally {
+        setBusy(false);
+      }
+    }
+    await navigator.share({ files: [shareFile] });
+    goal('download', { mode: MODE, kind: 'share', pages: state.pageCount });
+    showSaveSite('main');
+  } catch (e) {
+    if (e.name === 'AbortError') return; // меню закрыли
+    if (e.name === 'NotAllowedError') {
+      // Большой файл собирался долго, и браузер просит нажать ещё раз — файл уже готов.
+      $('status').textContent = 'Файл готов. Нажмите «Поделиться PDF» ещё раз.';
+      showNear($('status'), near);
+    } else showError(e.message || String(e), near);
+  }
+}
+
 async function download(kind, btn) {
   const near = btn.closest('.actions');
   clearError();
@@ -524,10 +564,9 @@ async function download(kind, btn) {
   setBusy(true, 'Собираю файл…', near);
   try {
     const c = await engine();
-    const opts = { paper: paper(), flip: $('flip') ? $('flip').value : 'short' };
     if (kind === 'test') {
       const [regular] = await fonts();
-      saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: opts.paper, flip: opts.flip }), 'пробный_лист.pdf');
+      saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: paper(), flip: $('flip').value }), 'пробный_лист.pdf');
       goal('download', { mode: MODE, kind });
       return;
     }
@@ -548,18 +587,7 @@ async function download(kind, btn) {
       showSaveSite(kind);
       return;
     }
-    if (!state.plan) throw new Error('Схема тетрадей с ошибкой — поправьте её в настройках.');
-    let result;
-    if (MODE === 'minibook') {
-      result = await c.composeMiniBook8(state.srcBytes, state.plan, { guides: $('guides').checked });
-    } else if (kind === 'fronts') {
-      result = await c.composeSpreads(state.srcBytes, state.plan, { ...opts, faces: 'front' });
-    } else if (kind === 'backs') {
-      result = await c.composeSpreads(state.srcBytes, state.plan, { ...opts, faces: 'back', reverseBacks: $('reverse-backs').checked });
-    } else {
-      result = await c.composeSpreads(state.srcBytes, state.plan, opts);
-    }
-    saveBytes(result.bytes, outName(kind === 'fronts' || kind === 'backs' ? kind : 'main'));
+    saveBytes(await build(kind), outName(kind === 'fronts' || kind === 'backs' ? kind : 'main'));
     goal('download', { mode: MODE, kind, pages: state.pageCount });
     showSaveSite(kind);
   } catch (e) {
@@ -593,7 +621,7 @@ function showSaveSite(kind) {
   if (navigator.share) parts.push('<button class="btn primary" type="button" data-save="share">Отправить себе или в заметки</button>');
   if (window.knizhkoyInstall) parts.push('<button class="btn" type="button" data-save="install">Установить как приложение</button>');
   parts.push('<button class="btn" type="button" data-save="copy">Скопировать ссылку</button>');
-  if (!navigator.share) parts.push(`<small>или в закладки: ${/Mac/.test(ua) ? '⌘' : 'Ctrl'}+D</small>`);
+  if (!navigator.share && matchMedia('(hover: hover)').matches) parts.push(`<small>или в закладки: ${/Mac/.test(ua) ? '⌘' : 'Ctrl'}+D</small>`);
   if (ios) parts.push('<small>На iPhone: «Поделиться» → «На экран „Домой“» — появится значок.</small>');
   parts.push('<a href="https://vk.ru/knizhkoy" target="_blank" rel="noopener" data-save="vk">Группа ВКонтакте — напомним перед сессией</a>');
   parts.push('</div>');
@@ -710,21 +738,22 @@ function runAdvice() {
 /* ---------- пример и подключение кнопок ---------- */
 
 const SAMPLES = {
-  minibook: 'primer-knizhka.pdf',
-  booklet: 'primer-broshyura.pdf',
-  signatures: 'primer-kniga.pdf',
+  minibook: ['primer-knizhka.pdf', 'пример книжки-малышки.pdf'],
+  booklet: ['primer-broshyura.pdf', 'пример брошюры.pdf'],
+  signatures: ['primer-kniga.pdf', 'пример книги.pdf'],
 };
 
 async function loadSample() {
   clearError();
   const seq = ++loadSeq;
   try {
-    const url = new URL(`../primer/${SAMPLES[MODE]}`, import.meta.url);
+    const url = new URL(`../primer/${SAMPLES[MODE][0]}`, import.meta.url);
     const r = await fetch(url);
     if (!r.ok) throw new Error('Пример не загрузился.');
     const bytes = await r.arrayBuffer();
     if (seq !== loadSeq) return; // пока грузился пример, человек выбрал свой файл
-    if (!(await loadPdf(bytes, 'пример.pdf', seq, upload))) return;
+    if (MODE === 'signatures') $('sig-max').value = '8'; // как в анимации: 3 тетради по 8 страниц
+    if (!(await loadPdf(bytes, SAMPLES[MODE][1], seq, upload))) return;
     goal('sample', { mode: MODE });
     reveal();
   } catch (e) {
@@ -770,6 +799,7 @@ function wire() {
       } else if (a === 'memo-txt') saveBytes(new TextEncoder().encode('﻿' + $('memo').value.replace(/\n/g, '\r\n')), 'памятка.txt', 'text/plain;charset=utf-8');
       else if (a === 'check') runCheck();
       else if (a === 'advice') runAdvice();
+      else if (a === 'share') sharePdf(btn);
       else download(a, btn);
     });
   });
@@ -798,6 +828,10 @@ function wire() {
 }
 
 wire();
+
+// «Поделиться PDF» — только на телефонах и планшетах, где браузер умеет передать сам файл.
+const probe = new File([''], 'proba.pdf', { type: 'application/pdf' });
+document.querySelector('[data-action="share"]').hidden = !(navigator.maxTouchPoints > 0 && navigator.canShare?.({ files: [probe] }));
 
 // «Как это работает» — анимация на примере (пока не выбран свой файл).
 const howBox = $('how-anim');

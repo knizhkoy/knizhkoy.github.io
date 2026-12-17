@@ -79,6 +79,7 @@
       <div class="preview" id="preview"></div>
       <div class="actions">
         <button class="btn primary" type="button" data-action="main">Скачать файл для печати</button>
+        <button class="btn" type="button" data-action="share" hidden>Поделиться PDF</button>
         <button class="btn" type="button" data-action="test">Пробный лист</button>
         <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
       </div>
@@ -120,7 +121,8 @@
     </details>
     <details>
       <summary>Памятка для копицентра: что сказать и сколько стоит</summary>
-      <label class="field inline"><input type="checkbox" id="color" checked> Печать в цвете</label>
+      <div class="field"><label for="color">Какая печать нужна</label>
+        <select id="color"><option value="bw">чёрно-белая, дешевле</option><option value="color">цветная</option></select></div>
       <div class="memo"><textarea id="memo" rows="18" readonly aria-label="Памятка"></textarea></div>
       <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
       <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>

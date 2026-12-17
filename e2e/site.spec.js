@@ -241,6 +241,61 @@ test.describe('на телефоне всё нужное — на экране, 
     expect((await download(page, 'template')).getPageCount()).toBe(1);
   });
 
+  test('главная: сразу ясно, что делает сайт, и виден «Готовый шаблон» — он ведёт в каталог', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 600 });
+    await page.goto('/');
+    await expect(page.locator('.hero-lead')).toBeInViewport({ ratio: 1 });
+    const tpl = page.locator('.hero-tpl .btn');
+    await expect(tpl).toBeInViewport({ ratio: 1 });
+    await tpl.click();
+    await page.waitForURL(/\/shablony\/$/);
+    const pics = page.locator('.tpl img');
+    await expect(pics).toHaveCount(13);
+    await pics.last().scrollIntoViewIfNeeded();
+    await expect.poll(() => pics.last().evaluate((i) => i.naturalWidth)).toBe(640);
+  });
+
+  for (const [path, words] of [['/broshyura/', '8 страниц, 2 листа'], ['/kniga-iz-tetradey/', '3 тетради (3×8), 6 листов']]) {
+    test(`${path}: пример — тот же, что в анимации`, async ({ page }) => {
+      await page.goto(path);
+      await page.click('[data-action="sample"]');
+      await expect(page.locator('#summary')).toContainText(words);
+    });
+  }
+
+  test('«Поделиться PDF»: отдаёт меню телефона готовый файл; где браузер не умеет — кнопки нет', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('net-share.pdf', many(8, A5)));
+    await expect(page.locator('#result')).toBeVisible();
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'maxTouchPoints', { value: 5 });
+      Object.defineProperty(navigator, 'canShare', { value: () => true });
+      Object.defineProperty(navigator, 'share', {
+        value: async ({ files }) => {
+          window.tries = (window.tries || 0) + 1;
+          if (window.tries === 1) throw new DOMException('долго собирали', 'NotAllowedError');
+          window.shared = [files[0].name, files[0].type, files[0].size];
+        },
+      });
+    });
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('share-12.pdf', many(12, A5)));
+    const share = page.locator('[data-action="share"]');
+    await expect(share).toBeInViewport({ ratio: 1 });
+    await share.click();
+    await expect(page.locator('#status')).toContainText('ещё раз');
+    await share.click();
+    await expect.poll(() => page.evaluate(() => window.shared)).toEqual(['share-12_для_печати.pdf', 'application/pdf', expect.any(Number)]);
+  });
+
+  test('памятка копицентру: печать по умолчанию чёрно-белая, цвет — по выбору', async ({ page }) => {
+    await page.goto('/broshyura/');
+    await page.setInputFiles('#file', await makePdf('cvet-8.pdf', many(8, A5)));
+    await page.click('details:has(#memo) > summary');
+    await expect(page.locator('#memo')).toHaveValue(/чёрно-белым/);
+    await page.selectOption('#color', 'color');
+    await expect(page.locator('#memo')).toHaveValue(/в цвете/);
+  });
   test('меню видно целиком', async ({ page }) => {
     for (const width of [320, 360, 390]) {
       await page.setViewportSize({ width, height: 664 });

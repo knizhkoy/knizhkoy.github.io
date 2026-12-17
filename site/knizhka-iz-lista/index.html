@@ -67,7 +67,7 @@
     <a class="drop alt" href="#shablon">
       <strong>Готовый шаблон</strong>
       ребёнок рисует и пишет сам
-      <small>«Берегите растения», «Зимующие птицы», сказка, правила дорожного движения…</small>
+      <small>Новый год, «Берегите растения», моя семья, сказка, правила дорожного движения…</small>
     </a>
     </div>
     <p class="info" id="status" role="status" hidden></p>
@@ -86,6 +86,7 @@
       <div class="preview" id="preview"></div>
       <div class="actions">
         <button class="btn primary" type="button" data-action="main">Скачать лист для печати</button>
+        <button class="btn" type="button" data-action="share" hidden>Поделиться PDF</button>
         <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
       </div>
       <p class="hint">Напечатали? Дальше — <a href="#sborka">как сложить, в картинках</a>.</p>
@@ -105,7 +106,8 @@
     </details>
     <details>
       <summary>Памятка для копицентра: что сказать и сколько стоит</summary>
-      <label class="field inline"><input type="checkbox" id="color" checked> Печать в цвете</label>
+      <div class="field"><label for="color">Какая печать нужна</label>
+        <select id="color"><option value="bw">чёрно-белая, дешевле</option><option value="color" selected>цветная</option></select></div>
       <div class="memo"><textarea id="memo" rows="12" readonly aria-label="Памятка"></textarea></div>
       <div class="actions"><button class="btn" type="button" data-action="copy-memo">Скопировать</button><button class="btn" type="button" data-action="memo-txt">Скачать памятку</button></div>
       <p class="price">Цена одной стороны листа <input type="number" id="price" min="0" step="1" value="15" aria-label="Цена одной стороны, рублей"> ₽ × <span id="sides"></span> × <input type="number" id="copies" min="1" step="1" value="1" aria-label="Сколько экземпляров"> экз. = <strong id="total"></strong></p>
@@ -119,12 +121,22 @@
       <div class="field"><label for="tpl-theme">Тема</label>
         <select id="tpl-theme">
           <option value="pustoy" data-file="knizhka-malyshka-pustoy-shablon.pdf">Пустой — любая тема</option>
-          <option value="rasteniya" selected data-file="knizhka-malyshka-beregite-rasteniya.pdf">Берегите растения — 3 класс</option>
-          <option value="zhivotnye" data-file="knizhka-malyshka-beregite-zhivotnyh.pdf">Берегите животных — 3 класс</option>
-          <option value="skazka" data-file="knizhka-malyshka-moya-skazka.pdf">Моя сказка — литературное чтение</option>
-          <option value="ptitsy" data-file="knizhka-malyshka-zimuyushchie-pticy.pdf">Зимующие птицы</option>
-          <option value="chisla" data-file="knizhka-malyshka-chisla-v-zagadkah.pdf">Числа в загадках, пословицах и поговорках — 1 класс</option>
-          <option value="pdd" data-file="knizhka-malyshka-pdd.pdf">Правила дорожного движения</option>
+          <optgroup label="Зима и каникулы">
+            <option value="novyygod" data-file="knizhka-malyshka-novyy-god-v-moey-seme.pdf">Новый год в моей семье</option>
+            <option value="kanikuly" data-file="knizhka-malyshka-zimnie-kanikuly.pdf">Зимние каникулы</option>
+            <option value="zima" data-file="knizhka-malyshka-bezopasnaya-zima.pdf">Безопасная зима</option>
+            <option value="kniga" data-file="knizhka-malyshka-kniga-na-kanikuly.pdf">Книга на каникулы</option>
+            <option value="ptitsy" data-file="knizhka-malyshka-zimuyushchie-pticy.pdf">Зимующие птицы</option>
+          </optgroup>
+          <optgroup label="К урокам">
+            <option value="rasteniya" selected data-file="knizhka-malyshka-beregite-rasteniya.pdf">Берегите растения — 3 класс</option>
+            <option value="zhivotnye" data-file="knizhka-malyshka-beregite-zhivotnyh.pdf">Берегите животных — 3 класс</option>
+            <option value="semya" data-file="knizhka-malyshka-moya-semya.pdf">Моя семья — 1–2 класс</option>
+            <option value="professiya" data-file="knizhka-malyshka-kem-ya-hochu-stat.pdf">Кем я хочу стать — 2–4 класс</option>
+            <option value="skazka" data-file="knizhka-malyshka-moya-skazka.pdf">Моя сказка — литературное чтение</option>
+            <option value="chisla" data-file="knizhka-malyshka-chisla-v-zagadkah.pdf">Числа в загадках, пословицах и поговорках — 1 класс</option>
+            <option value="pdd" data-file="knizhka-malyshka-pdd.pdf">Правила дорожного движения</option>
+          </optgroup>
         </select></div>
       <div class="field"><label for="tpl-title">Своё название (необязательно)</label><input type="text" id="tpl-title" maxlength="60" placeholder="как в теме"></div>
       <div class="field"><label for="tpl-author">Автор</label><input type="text" id="tpl-author" maxlength="40" placeholder="имя и класс"></div>

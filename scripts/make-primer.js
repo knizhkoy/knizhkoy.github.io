@@ -14,10 +14,11 @@ mkdirSync(OUT, { recursive: true });
 const fontBytes = readFileSync(join(ROOT, 'site', 'fonts', 'PTSans-Regular.ttf'));
 
 const [mw, mh] = MINIBOOK_PAGE_MM;
+// Столько же страниц, сколько в анимации «Как это получится» на той же странице.
 const files = [
   ['primer-knizhka.pdf', { count: 8, wMm: mw, hMm: mh, title: 'Пример книжки', labels: { 1: 'ОБЛОЖКА', 8: 'КОНЕЦ' } }],
-  ['primer-broshyura.pdf', { count: 24, wMm: 210, hMm: 297, title: 'Пример: документ А4 на 24 страницы', labels: { 1: 'ОБЛОЖКА', 24: 'ЗАДНЯЯ ОБЛОЖКА' } }],
-  ['primer-kniga.pdf', { count: 40, wMm: 140, hMm: 210, title: 'Пример книги 140×210 мм', labels: { 1: 'ТИТУЛ' } }],
+  ['primer-broshyura.pdf', { count: 8, wMm: 210, hMm: 297, title: 'Пример: документ А4 на 8 страниц', labels: { 1: 'ОБЛОЖКА', 8: 'ЗАДНЯЯ ОБЛОЖКА' } }],
+  ['primer-kniga.pdf', { count: 24, wMm: 140, hMm: 210, title: 'Пример книги 140×210 мм', labels: { 1: 'ТИТУЛ' } }],
 ];
 for (const [name, opts] of files) {
   writeFileSync(join(OUT, name), await makeNumberedPages({ fontBytes, ...opts }));
