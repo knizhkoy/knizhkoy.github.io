@@ -25,6 +25,7 @@ function lib() {
 export function pdfThumbs(bytes, { size = 380 } = {}) {
   const px = Math.round(size * Math.min(2, globalThis.devicePixelRatio || 1));
   let docPromise = null;
+  let task = null; // загрузка pdf.js: её destroy() закрывает и документ
   let dead = false;
   const jobs = new Map(); // страница → { promise, resolve, urgent }
   const queue = [];
@@ -35,11 +36,11 @@ export function pdfThumbs(bytes, { size = 380 } = {}) {
     if (!docPromise) {
       docPromise = lib().then(
         (m) =>
-          m.getDocument({
+          (task = m.getDocument({
             data: new Uint8Array(bytes.slice(0)), // копия: pdf.js забирает массив себе
             wasmUrl: new URL('wasm/', LIB).href,
             enableXfa: false,
-          }).promise,
+          })).promise,
       );
       docPromise.catch(() => {});
     }
@@ -98,7 +99,7 @@ export function pdfThumbs(bytes, { size = 380 } = {}) {
       for (const job of queue) job.resolve(null);
       queue.length = 0;
       urls.forEach((u) => URL.revokeObjectURL(u));
-      if (docPromise) docPromise.then((d) => d.destroy(), () => {});
+      if (docPromise) docPromise.finally(() => task?.destroy()).catch(() => {});
     },
   };
 }

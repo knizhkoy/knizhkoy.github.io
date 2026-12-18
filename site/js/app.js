@@ -1,4 +1,4 @@
-// Книжкой — логика страниц-инструментов: книжка из листа, брошюра, книга из тетрадей, плакат из листов А4, фото в PDF.
+// Книжкой — логика страниц-инструментов: книжка из листа, брошюра, книга из тетрадей, плакат из листов А4, фото в PDF, календарь.
 // Всё делается в браузере: файл человека никуда не отправляется.
 
 import {
@@ -13,7 +13,7 @@ import {
 import { makeMemo } from './memo.js';
 import { sheetTableHtml } from './preview.js';
 import { mountHowAnim } from './anim.js';
-import { mountLivePreview, mountPosterPreview } from './sheets.js';
+import { mountLivePreview, mountPosterPreview, mountPagesPreview } from './sheets.js';
 import { pdfThumbs, imageThumbs } from './thumbs.js';
 import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord, pagesWord, shortScheme } from './words.js';
@@ -21,11 +21,11 @@ import { goal } from './stats.js'; // цели Метрики (если стат
 import { takeFiles } from './handoff.js';
 
 const main = document.querySelector('main[data-mode]');
-const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures' | 'poster' | 'merge'
+const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures' | 'poster' | 'merge' | 'calendar'
 const $ = (id) => document.getElementById(id);
 const PAPER_MM = { A4: [297, 210], A3: [420, 297] };
 const PAPER_NAME = { A4: 'А4', A3: 'А3' };
-const MAX_IMAGES = { poster: 1, merge: 60 }[MODE] || 8;
+const MAX_IMAGES = { poster: 1, merge: 60, calendar: 12 }[MODE] || 8;
 const isPdf = (f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
 const upload = $('drop').closest('.start') || $('drop'); // под этим местом — сообщения о загрузке файла
 
@@ -58,7 +58,7 @@ function fonts() {
 const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null, thumbs: null };
 
 // «Фото в PDF» — без предпросмотра: порядок виден в списке файлов.
-const live = MODE === 'merge' ? { update() {}, reset() {} } : (MODE === 'poster' ? mountPosterPreview : mountLivePreview)($('preview'));
+const live = MODE === 'merge' ? { update() {}, reset() {} } : ({ poster: mountPosterPreview, calendar: mountPagesPreview }[MODE] || mountLivePreview)($('preview'));
 
 /** Миниатюры страниц для предпросмотра — свои у каждого файла; старые забываем. */
 function setThumbs(next) {
@@ -75,6 +75,7 @@ function resetFile() {
   $('file-info').hidden = true;
   document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = true));
   document.querySelectorAll('[data-before-file]').forEach((el) => (el.hidden = false));
+  if (MODE === 'calendar') render(); // календарь без фото — тоже календарь
 }
 
 /* ---------- сообщения и занятость ---------- */
@@ -192,7 +193,7 @@ async function normalizeImage(file) {
   }
   // Плакат крупный — картинку бережём: 16 млн точек, больше браузер айфона не рисует.
   // «Фото в PDF»: 2000 точек — текст документа читается, а файл не тяжёлый.
-  const long = MODE === 'merge' ? 2000 : 1800;
+  const long = MODE === 'merge' || MODE === 'calendar' ? 2000 : 1800;
   const k = Math.min(1, MODE === 'poster' ? Math.sqrt(16e6 / (bmp.width * bmp.height)) : long / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bmp.width * k);
@@ -251,6 +252,13 @@ async function loadImages(files, near) {
 }
 
 async function rebuildFromImages() {
+  if (MODE === 'calendar') {
+    $('file-info').textContent = `Фото: ${state.images.length} из 12. Первое — на календарь на год и на январь, дальше — по месяцам. Порядок меняют стрелки.`;
+    $('file-info').hidden = false;
+    renderImages();
+    render();
+    return;
+  }
   if (MODE === 'merge') {
     // Файл собирается по кнопке «Скачать»: из 30 фото — это секунды, не на каждое движение стрелкой.
     forgetDownload();
@@ -351,7 +359,7 @@ async function onFiles(fileList, { extra = false } = {}) {
       return;
     }
     if (state.fileName === SAMPLES.signatures[1]) $('sig-max').value = '16'; // после примера — обычная толщина тетрадей
-    const pdf = files.find((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
+    const pdf = MODE === 'calendar' ? null : files.find(isPdf); // в календарь — только фото
     if (pdf) {
       if (!(await loadPdf(await pdf.arrayBuffer(), pdf.name, seq, near))) return; // пока открывался, выбрали другой
       goal('file', { mode: MODE, type: 'pdf', pages: state.pageCount });
@@ -360,9 +368,10 @@ async function onFiles(fileList, { extra = false } = {}) {
         // Выбрали несколько файлов — честно говорим, какой взят.
         $('file-info').textContent += ' Выбрано несколько файлов — взят этот PDF, остальные не используются.';
       }
-    } else if (MODE === 'minibook' || MODE === 'poster') {
+    } else if (MODE === 'minibook' || MODE === 'poster' || MODE === 'calendar') {
       const images = files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
       if (!images.length) {
+        if (MODE === 'calendar') throw new Error('Для календаря нужны фото (JPG, PNG).');
         throw new Error('Нужен PDF или фотографии (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».');
       }
       await loadImages(images, near);
@@ -455,8 +464,36 @@ function renderPoster() {
   updatePrice();
 }
 
+/** Календарь: собирается сразу (и без фото); на экране — его листы. */
+let calSeq = 0;
+async function buildCalendar() {
+  const [regular, bold] = await fonts();
+  const { makeCalendar } = await import('./engine/calendar.js');
+  return makeCalendar({ fontBytes: regular, boldBytes: bold, year: 2027, kind: $('cal-kind').value, photos: state.images.map((im) => im.bytes) });
+}
+async function renderCalendar() {
+  const seq = ++calSeq;
+  const year = $('cal-kind').value === 'year';
+  state.plan = { kind: 'calendar', sheetCount: year ? 1 : 12 };
+  state.srcBytes = null;
+  forgetDownload();
+  $('summary').textContent = year ? 'Календарь на 2027 год — один лист А4.' : 'Календарь на 2027 год — 12 листов А4, по месяцу на лист.';
+  try {
+    const bytes = await buildCalendar();
+    if (seq !== calSeq) return; // пока собирался, поменяли фото или вид
+    state.srcBytes = bytes;
+    setThumbs(pdfThumbs(bytes, { size: 760 }));
+    live.update({ count: state.plan.sheetCount, thumbs: state.thumbs });
+  } catch (e) {
+    if (seq === calSeq) showError(e.message || String(e), resultHead());
+  }
+}
+
 function render() {
-  if (!state.pageCount) return;
+  if (MODE === 'calendar') {
+    shareFile = null;
+    return renderCalendar();
+  }  if (!state.pageCount) return;
   shareFile = null; // настройки или файл другие — для «Поделиться» соберём заново
   if (MODE === 'poster') return renderPoster();
   if (MODE === 'merge') {
@@ -545,6 +582,7 @@ function updatePrice() {
 
 function outName(kind) {
   const b = baseName(state.fileName);
+  if (MODE === 'calendar') return `календарь_2027${$('cal-kind').value === 'year' ? '' : '_по_месяцам'}.pdf`;
   if (MODE === 'merge') return state.images.length > 1 ? `документ_${state.pageCount}_стр.pdf` : `${b}.pdf`;
   return {
     main: `${b}_для_печати.pdf`,
@@ -589,6 +627,7 @@ function saveBytes(bytes, name, type = 'application/pdf') {
 async function build(kind) {
   const c = await engine();
   if (!state.plan) throw new Error('Схема тетрадей с ошибкой — поправьте её в настройках.');
+  if (MODE === 'calendar') return state.srcBytes || buildCalendar();
   if (MODE === 'merge') return c.mergeToPdf(state.images, { page: $('page-size').value });
   if (MODE === 'poster') return (await c.composePoster(state.srcBytes, state.plan)).bytes;
   if (MODE === 'minibook') return (await c.composeMiniBook8(state.srcBytes, state.plan, { guides: $('guides').checked })).bytes;
@@ -881,7 +920,7 @@ function wire() {
     });
   });
 
-  for (const id of ['paper', 'blanks', 'flip', 'color', 'sig-max', 'sig-auto', 'sig-manual', 'guides', 'poster-size', 'page-size']) {
+  for (const id of ['paper', 'blanks', 'flip', 'color', 'sig-max', 'sig-auto', 'sig-manual', 'guides', 'poster-size', 'page-size', 'cal-kind']) {
     const el = $(id);
     if (el) el.addEventListener('change', render);
   }
@@ -927,3 +966,5 @@ if (reselect && $('status')) {
   $('status').textContent = 'Выберите файл ещё раз — браузер не дал передать его с главной страницы.';
   $('status').hidden = false;
 }
+
+if (MODE === 'calendar') render(); // календарь виден сразу, ещё без фото

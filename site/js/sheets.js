@@ -384,3 +384,36 @@ export function mountPosterPreview(box) {
     reset() {},
   };
 }
+
+/** Готовый PDF по листам (календарь): картинка листа и «‹ ›». update({ count, thumbs }). */
+export function mountPagesPreview(box) {
+  let i = 0;
+  let ctx = null;
+  box.innerHTML =
+    '<div class="lp-stage"><div class="lp-page"><img alt="Лист календаря"></div></div>' +
+    '<div class="lp-nav"><button type="button" class="btn lp-go" data-go="-1" aria-label="Назад">‹</button>' +
+    '<span class="lp-pos" aria-live="polite"></span><button type="button" class="btn lp-go" data-go="1" aria-label="Дальше">›</button></div>';
+  const img = box.querySelector('img');
+  const draw = () => {
+    const { count, thumbs } = ctx;
+    i = Math.max(0, Math.min(count - 1, i));
+    box.querySelector('.lp-nav').hidden = count < 2;
+    box.querySelector('.lp-pos').textContent = `Лист ${i + 1} из ${count}`;
+    box.querySelector('[data-go="-1"]').disabled = i === 0;
+    box.querySelector('[data-go="1"]').disabled = i === count - 1;
+    const want = i;
+    img.classList.remove('on');
+    thumbs.get(i + 1).then((url) => url && want === i && ctx.thumbs === thumbs && (img.src = url, img.classList.add('on')));
+    if (i + 2 <= count) thumbs.get(i + 2, false);
+  };
+  box.querySelectorAll('.lp-go').forEach((b) => b.addEventListener('click', () => ((i += Number(b.dataset.go)), draw())));
+  return {
+    update(next) {
+      ctx = next;
+      draw();
+    },
+    reset() {
+      i = 0;
+    },
+  };
+}

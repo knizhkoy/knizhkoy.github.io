@@ -831,3 +831,39 @@ test.describe('фото в PDF', () => {
     await expect(page.locator('#summary')).toContainText('1 страница');
   });
 });
+
+test.describe('календарь 2027', () => {
+  test('виден сразу без фото; на год — 1 лист, по месяцам — 12; с фото и после «убрать»', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto('/kalendar-2027/');
+    await expect(page.locator('#preview img.on')).toBeVisible();
+    let doc = await download(page);
+    expect(doc.getPageCount()).toBe(1);
+    const bare = (await doc.save()).length;
+    await page.selectOption('#cal-kind', 'months');
+    await expect(page.locator('.lp-pos')).toHaveText('Лист 1 из 12');
+    await page.click('.lp-go[data-go="1"]');
+    await expect(page.locator('.lp-pos')).toHaveText('Лист 2 из 12');
+    await expect(page.locator('#preview img.on')).toBeVisible();
+    expect((await download(page)).getPageCount()).toBe(12);
+    await page.selectOption('#cal-kind', 'year');
+    await page.setInputFiles('#file', [makePng('kal-1.png', 800, 500, [200, 60, 60]), makePng('kal-2.png', 500, 800, [60, 60, 200])]);
+    await expect(page.locator('#file-info')).toContainText('Фото: 2 из 12');
+    await expect(page.locator('[data-action="main"]')).toBeInViewport();
+    doc = await download(page);
+    expect((await doc.save()).length).toBeGreaterThan(bare + 2000); // фото внутри
+    await page.locator('#images .del').first().click();
+    await page.locator('#images .del').first().click();
+    await expect(page.locator('#result')).toBeVisible();
+    await expect(page.locator('#images')).toBeHidden();
+    expect((await download(page)).getPageCount()).toBe(1);
+    expect(errors).toEqual([]);
+  });
+
+  test('PDF в календарь не берётся — понятная ошибка', async ({ page }) => {
+    await page.goto('/kalendar-2027/');
+    await page.setInputFiles('#file', await makePdf('ne-foto.pdf', many(2, A4)));
+    await expect(page.locator('#error')).toContainText('нужны фото');
+  });
+});
