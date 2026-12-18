@@ -325,3 +325,37 @@ export function planMiniBook8(pageCount, { blanks = 'end' } = {}) {
     warnings: [],
   };
 }
+
+/** Плакат: белое поле листа (его не печатает принтер, по нему клеят) и запас картинки под стык, мм. */
+export const POSTER = Object.freeze({ margin: 10, bleed: 3, maxSheets: 30 });
+
+/**
+ * Плакат из листов А4: в каких размерах можно напечатать картинку w×h (важны только пропорции).
+ * Для каждого числа листов — самая крупная картинка; варианты, где листов больше, а картинка
+ * почти не крупнее, не предлагаем. Всё в мм; x, y — отступ картинки от левого верхнего угла сетки.
+ */
+export function posterPlans(w, h) {
+  if (!(w > 0 && h > 0)) throw new Error('Не получилось узнать размер картинки.');
+  const best = new Map();
+  for (const sheetMm of [[210, 297], [297, 210]]) {
+    const cell = sheetMm.map((s) => s - 2 * POSTER.margin);
+    for (let cols = 1; cols <= POSTER.maxSheets; cols++) {
+      for (let rows = 1; cols * rows <= POSTER.maxSheets; rows++) {
+        const n = cols * rows;
+        if (n < 2) continue;
+        const k = Math.min((cols * cell[0]) / w, (rows * cell[1]) / h);
+        if (best.has(n) && best.get(n).w >= w * k * 0.999) continue;
+        const [pw, ph] = [w * k, h * k];
+        best.set(n, {
+          kind: 'poster', cols, rows, sheetCount: n, sheetMm, cell, w: pw, h: ph,
+          x: (cols * cell[0] - pw) / 2, y: (rows * cell[1] - ph) / 2,
+        });
+      }
+    }
+  }
+  const plans = [];
+  for (const p of [...best.values()].sort((a, b) => a.sheetCount - b.sheetCount)) {
+    if (!plans.length || p.w > plans[plans.length - 1].w * 1.08) plans.push(p);
+  }
+  return plans;
+}

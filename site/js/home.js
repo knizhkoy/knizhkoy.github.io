@@ -1,6 +1,6 @@
 // Главная: «Выбрать PDF или фото» сразу на первом экране. После выбора сайт всегда показывает,
 // что можно сделать из этого файла, — лучший вариант выделен, человек выбирает сам:
-// фото — книжка-малышка; PDF до 8 стр. — книжка-малышка или брошюра; до 64 — брошюра (или книга);
+// фото — книжка-малышка (одно фото — ещё и плакат); PDF до 8 стр. — книжка-малышка или брошюра; до 64 — брошюра (или книга);
 // больше — книга из тетрадей (или брошюра). Файл передаётся в раздел внутри браузера.
 
 import { putFiles } from './handoff.js';
@@ -33,6 +33,8 @@ const isImage = (f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|he
 const MINI = { to: 'knizhka-iz-lista/', label: 'Книжку-малышку — 8 маленьких страниц на одном листе' };
 const BOOKLET = { to: 'broshyura/', label: 'Брошюру — листы А4 с двух сторон, сложить пополам' };
 const BOOK = { to: 'kniga-iz-tetradey/', label: 'Книгу из тетрадей — для сшивания' };
+
+const POSTER = { to: 'kartinka-na-neskolko-listov-a4/', label: 'Плакат — на несколько листов А4, склеить' };
 
 /** Сколько страниц в PDF (pdf-lib — только когда файл уже выбран). null — не открылся. */
 async function pdfPages(file) {
@@ -85,9 +87,10 @@ async function onFiles(list) {
       note.textContent = 'Нужен PDF или фото (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».';
       return;
     }
+    const one = images.length === 1;
     return offer(
-      `Выбрано фото: ${images.length}. Из фото получится книжка-малышка (до 8 картинок).`,
-      [{ ...MINI, label: 'Сделать книжку-малышку' }],
+      one ? 'Выбрано одно фото. Что из него сделать?' : `Выбрано фото: ${images.length}. Из фото получится книжка-малышка (до 8 картинок).`,
+      one ? [POSTER, MINI] : [{ ...MINI, label: 'Сделать книжку-малышку' }],
       images,
       'images',
       false,
@@ -98,7 +101,7 @@ async function onFiles(list) {
   const pages = await pdfPages(pdf);
   const kind = `pdf-${pages ?? 'bad'}`;
   if (pages === null) return offer('Не получилось посчитать страницы. Что сделать из файла?', [BOOKLET, MINI, BOOK], [pdf], kind, extra);
-  if (pages <= 8) return offer(`В файле ${pages} стр. Что из него сделать?`, [MINI, BOOKLET], [pdf], kind, extra);
+  if (pages <= 8) return offer(`В файле ${pages} стр. Что из него сделать?`, pages === 1 ? [POSTER, MINI] : [MINI, BOOKLET], [pdf], kind, extra);
   if (pages <= 64) {
     return offer(`В файле ${pages} стр. Лучше всего подойдёт брошюра.`, [BOOKLET, BOOK], [pdf], kind, extra,
       'Книжка-малышка — только до 8 страниц.');

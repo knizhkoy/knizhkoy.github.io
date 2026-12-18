@@ -5,6 +5,7 @@
 // светлые прямоугольники, а номера страниц видны всегда.
 
 import { mountFlipbook } from './flipbook.js';
+import { POSTER } from './engine/layouts.js';
 
 export const PAPER_MM = { A4: [297, 210], A3: [420, 297] };
 const MARGIN_MM = 4; // поле в клетке книжки-малышки — как в сборке (composeMiniBook8)
@@ -354,5 +355,32 @@ export function mountLivePreview(box) {
       sideIdx = 0;
       spreadIdx = 0;
     },
+  };
+}
+
+/** Предпросмотр плаката: картинка целиком, красный пунктир — стыки, цифры — номера листов. */
+export function mountPosterPreview(box) {
+  return {
+    update({ plan, thumbs }) {
+      const m = POSTER.margin;
+      const [cw, ch] = plan.cell;
+      const [W, H] = [plan.cols * cw, plan.rows * ch];
+      const fs = Math.max(W, H) * 0.028;
+      let s = `<svg class="lp-svg" viewBox="${-m} ${-m} ${r2(W + 2 * m)} ${r2(H + 2 * m)}" role="img" aria-label="Плакат из листов А4: ${plan.cols} в ширину, ${plan.rows} в высоту">`;
+      s += pageSlot({ page: 1, x: plan.x, y: plan.y, w: plan.w, h: plan.h });
+      for (let c = 1; c < plan.cols; c++) s += `<line class="lp-join" x1="${r2(c * cw)}" y1="${-m}" x2="${r2(c * cw)}" y2="${r2(H + m)}"/>`;
+      for (let r = 1; r < plan.rows; r++) s += `<line class="lp-join" x1="${-m}" y1="${r2(r * ch)}" x2="${r2(W + m)}" y2="${r2(r * ch)}"/>`;
+      for (let i = 0; i < plan.sheetCount; i++) {
+        s += badge((i % plan.cols) * cw + fs * 1.3, Math.floor(i / plan.cols) * ch + fs * 1.3, fs, i + 1);
+      }
+      box.innerHTML = `<div class="lp-stage"><div class="lp-poster" style="--ratio:${r2((W + 2 * m) / (H + 2 * m))}">${s}</svg></div></div>`;
+      const im = box.querySelector('image');
+      thumbs.get(1).then((url) => {
+        if (!url || !im.isConnected) return;
+        im.setAttribute('href', url);
+        im.classList.add('on');
+      });
+    },
+    reset() {},
   };
 }

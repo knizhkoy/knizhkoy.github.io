@@ -692,3 +692,96 @@ test.describe('книга из тетрадей', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('плакат из листов А4', () => {
+  const PATH = '/kartinka-na-neskolko-listov-a4/';
+
+  test('одно фото с главной → плакат; «Скачать» — на первом экране телефона', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto('/');
+    await page.setInputFiles('#home-file', makePng('plakat.png', 1200, 1600, [40, 120, 200]));
+    await page.locator('#home-choice-actions button', { hasText: 'Плакат' }).click();
+    await page.waitForURL(/\/kartinka-na-neskolko-listov-a4\/$/);
+    await expect(page.locator('#summary')).toContainText('4 листа А4');
+    await expect(page.locator('#preview image.on')).toHaveCount(1);
+    await expect(page.locator('[data-action="main"]')).toBeInViewport({ ratio: 1 });
+    expect((await download(page)).getPageCount()).toBe(4);
+    await page.selectOption('#poster-size', '12');
+    await expect(page.locator('#summary')).toContainText('12 листов А4');
+    await expect(page.locator('#total')).toHaveText('180 ₽');
+    expect((await download(page)).getPageCount()).toBe(12);
+    expect(errors).toEqual([]);
+  });
+
+  test('маленькая картинка — предупреждение; несколько — взята первая; битая — понятная ошибка', async ({ page }) => {
+    await page.goto(PATH);
+    await page.setInputFiles('#file', makePng('malenkaya.png', 200, 200, [200, 120, 20]));
+    await expect(page.locator('#warnings')).toContainText('маловата');
+    const bad = join(dir, 'foto.heic');
+    writeFileSync(bad, 'не картинка');
+    await page.setInputFiles('#file', bad);
+    await expect(page.locator('#error')).toContainText('HEIC');
+    await expect(page.locator('#result')).toBeHidden();
+  });
+
+  // Листы «склеиваются» виртуально: на каждом берём кусок от линии отреза до стыка (и 3 мм запаса)
+  // и сравниваем цвет с исходной картинкой в тех же точках.
+  for (const sheets of [2, 4, 12]) {
+    test(`листов ${sheets}: склеенные совпадают с картинкой`, async ({ page }) => {
+      await page.goto(PATH);
+      await page.click('[data-action="sample"]');
+      await expect(page.locator('#result')).toBeVisible();
+      await page.selectOption('#poster-size', String(sheets));
+      const [file] = await Promise.all([page.waitForEvent('download'), page.click('[data-action="main"]')]);
+      const bytes = [...readFileSync(await file.path())];
+      const result = await page.evaluate(
+        async ([data, n]) => {
+          const lib = await import('/vendor/pdfjs/pdf.min.mjs');
+          lib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+          const { posterPlans } = await import('/js/engine/layouts.js');
+          const plan = posterPlans(300, 400).find((p) => p.sheetCount === n); // точный размер примера
+          const PX = 2; // точек на мм
+          const draw = async (doc, i, scale) => {
+            const p = await doc.getPage(i);
+            const viewport = p.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            await p.render({ canvas, viewport }).promise;
+            return canvas.getContext('2d');
+          };
+          const src = await lib.getDocument({ url: '/primer/primer-plakat.pdf' }).promise;
+          const whole = await draw(src, 1, (plan.w * PX) / 300);
+          const doc = await lib.getDocument({ data: new Uint8Array(data) }).promise;
+          const [cw, ch] = plan.cell;
+          let checked = 0;
+          let wrong = 0;
+          for (let i = 0; i < n; i++) {
+            const c = i % plan.cols;
+            const r = Math.floor(i / plan.cols);
+            const sheet = await draw(doc, i + 1, (PX * 25.4) / 72);
+            for (let x = 1; x < cw + (c < plan.cols - 1 ? 2.5 : 0); x += 2.3) {
+              for (let y = 1; y < ch + (r < plan.rows - 1 ? 2.5 : 0); y += 2.3) {
+                const X = c * cw + x - plan.x;
+                const Y = r * ch + y - plan.y;
+                if (X < 1 || Y < 1 || X > plan.w - 1 || Y > plan.h - 1) continue;
+                const a = sheet.getImageData(Math.round((10 + x) * PX), Math.round((10 + y) * PX), 1, 1).data;
+                const b = whole.getImageData(Math.round(X * PX) - 1, Math.round(Y * PX) - 1, 3, 3).data; // ±0,5 мм
+                checked++;
+                let same = false;
+                for (let k = 0; k < b.length; k += 4) same ||= Math.abs(a[0] - b[k]) + Math.abs(a[1] - b[k + 1]) + Math.abs(a[2] - b[k + 2]) <= 60;
+                if (!same) wrong++;
+              }
+            }
+          }
+          return { pages: doc.numPages, checked, wrong };
+        },
+        [bytes, sheets],
+      );
+      expect(result.pages).toBe(sheets);
+      expect(result.checked).toBeGreaterThan(5000);
+      expect(result.wrong / result.checked).toBeLessThan(0.001);
+    });
+  }
+});

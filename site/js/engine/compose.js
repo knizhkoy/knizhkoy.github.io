@@ -16,8 +16,11 @@ import {
   popGraphicsState,
   concatTransformationMatrix,
   drawObject,
+  rectangle,
+  clip,
+  endPath,
 } from 'pdf-lib';
-import { sidesOf } from './layouts.js';
+import { sidesOf, POSTER } from './layouts.js';
 
 /** Пунктов (pt) в миллиметре. */
 export const MM = 72 / 25.4;
@@ -444,6 +447,52 @@ export async function composeMiniBook8(srcBytes, plan, options = {}) {
 
   const bytes = await out.save();
   return { bytes, info: { sides: 1, sheets: 1, paper, cellMm: [cw / MM, ch / MM], warnings: [...plan.warnings] } };
+}
+
+/**
+ * Плакат из листов А4 по плану posterPlans: первая страница файла во всю сетку, на каждом листе — свой кусок.
+ * Справа и снизу, где есть сосед, картинка заходит на 3 мм дальше стыка — щели не будет. Слева и сверху —
+ * серый пунктир: по нему отрезают поле и кладут лист на белое поле соседа. Картинка в файле одна на все листы.
+ */
+export async function composePoster(srcBytes, plan) {
+  const src = await loadSource(srcBytes);
+  const g = pageGeometry(src.getPage(0));
+  const out = await PDFDocument.create();
+  out.setTitle('Книжкой — плакат из листов А4');
+  out.setCreator('Книжкой');
+  out.setProducer('Книжкой (pdf-lib)');
+  const font = await out.embedFont('Helvetica');
+  const emb = await out.embedPage(src.getPage(0), g.bbox);
+  const { cols, rows } = plan;
+  const [W, H] = plan.sheetMm.map((s) => s * MM);
+  const [cw, ch] = plan.cell.map((s) => s * MM);
+  const m = POSTER.margin * MM;
+  const bleed = POSTER.bleed * MM;
+  // По точному размеру страницы: в плане он округлён до миллиметра, на метровом плакате это заметный сдвиг.
+  const scale = Math.min((cols * cw) / g.w, (rows * ch) / g.h);
+  const left = (cols * cw - g.w * scale) / 2;
+  const bottom = (rows * ch + g.h * scale) / 2; // от верха сетки до низа картинки
+  const grey = rgb(0.6, 0.6, 0.6);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const page = out.addPage([W, H]);
+      const toRight = c < cols - 1;
+      const toBottom = r < rows - 1;
+      const under = toBottom ? bleed : 0;
+      page.pushOperators(pushGraphicsState(), rectangle(m, m - under, cw + (toRight ? bleed : 0), ch + under), clip(), endPath());
+      // Левый нижний угол всей картинки — в координатах этого листа (PDF считает снизу вверх).
+      drawTurned(page, emb, g, m + left - c * cw, H - m + r * ch - bottom, scale, g.rot);
+      page.pushOperators(popGraphicsState());
+      if (c > 0) dashed(page, m, 0, m, H, grey, [4, 4]);
+      if (r > 0) dashed(page, 0, H - m, W, H - m, grey, [4, 4]);
+      // Номер — на поле, которое окажется под соседом; у последнего листа — на поле, которое отрежут.
+      // На боковых полях номер лежит на боку: поле узкое, а у самого края принтер не печатает.
+      const side = toRight || (!toBottom && c > 0);
+      const at = toRight ? [W - m + bleed + 9, H / 2] : toBottom ? [W / 2, m - bleed - 9] : c > 0 ? [m - 4, H / 2] : [W / 2, H - m + 4];
+      page.drawText(String(r * cols + c + 1), { x: at[0], y: at[1], size: 10, font, color: rgb(0.2, 0.2, 0.2), rotate: degrees(side ? 90 : 0) });
+    }
+  }
+  return { bytes: await out.save(), info: { sides: plan.sheetCount, sheets: plan.sheetCount } };
 }
 
 /**

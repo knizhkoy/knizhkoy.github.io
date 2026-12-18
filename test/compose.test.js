@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { PDFDocument, degrees, rgb } from 'pdf-lib';
-import { planBooklet, planSignatures, planMiniBook8 } from '../site/js/engine/layouts.js';
-import { MM, paperPt, loadSource, composeSpreads, composeMiniBook8, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
+import { planBooklet, planSignatures, planMiniBook8, posterPlans } from '../site/js/engine/layouts.js';
+import { MM, paperPt, loadSource, composeSpreads, composeMiniBook8, composePoster, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
 import { makeMiniBookTemplate } from '../site/js/engine/templates.js';
 
 const FONT = 'C:\\Windows\\Fonts\\arial.ttf';
@@ -259,4 +259,31 @@ test('PDF с /UserUnit (чертежи): размер страницы счит�
   const { info } = await composeSpreads(await doc.save(), planBooklet(4));
   assert.deepEqual(info.pageSizeMm, [148, 210]);
   assert.equal(info.scale, 1, 'А5 на листе А4 — в натуральную величину, а не вдвое меньше');
+});
+
+test('плакат: картинка помещается в сетку, больше листов — крупнее картинка', () => {
+  for (const [w, h] of [[300, 400], [400, 300], [1000, 1000], [3000, 400], [210, 297]]) {
+    const plans = posterPlans(w, h);
+    assert.ok(plans.length >= 4, `${w}×${h}: есть из чего выбрать`);
+    plans.forEach((p, i) => {
+      assert.equal(p.sheetCount, p.cols * p.rows);
+      assert.ok(p.sheetCount >= 2 && p.sheetCount <= 30);
+      assert.ok(Math.abs(p.w / p.h - w / h) < 1e-6, 'пропорции сохранены');
+      assert.ok(p.x >= -1e-9 && p.y >= -1e-9 && p.x + p.w <= p.cols * p.cell[0] + 1e-6 && p.y + p.h <= p.rows * p.cell[1] + 1e-6);
+      if (i) assert.ok(p.w > plans[i - 1].w && p.sheetCount > plans[i - 1].sheetCount);
+    });
+  }
+  assert.throws(() => posterPlans(0, 10));
+});
+
+test('плакат: по странице А4 на лист, картинка в файле одна на все листы', async () => {
+  const pdf = await imagesToPdf([{ type: 'png', bytes: makePng(300, 400, [200, 30, 30]) }]);
+  for (const plan of posterPlans(300, 400)) {
+    const { bytes } = await composePoster(pdf, plan);
+    const doc = await PDFDocument.load(bytes);
+    assert.equal(doc.getPageCount(), plan.sheetCount);
+    const { width, height } = doc.getPage(0).getSize();
+    assert.deepEqual([Math.round(width / MM), Math.round(height / MM)], plan.sheetMm);
+    assert.ok(bytes.length < pdf.length + 3000 + plan.sheetCount * 1500, `${plan.sheetCount} листов: ${bytes.length} байт`);
+  }
 });

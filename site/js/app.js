@@ -1,10 +1,11 @@
-// Книжкой — логика страниц-инструментов: книжка из листа, брошюра, книга из тетрадей.
+// Книжкой — логика страниц-инструментов: книжка из листа, брошюра, книга из тетрадей, плакат из листов А4.
 // Всё делается в браузере: файл человека никуда не отправляется.
 
 import {
   planBooklet,
   planSignatures,
   planMiniBook8,
+  posterPlans,
   parseSignatureSizes,
   parseSheetPairs,
   compareWithPlan,
@@ -12,7 +13,7 @@ import {
 import { makeMemo } from './memo.js';
 import { sheetTableHtml } from './preview.js';
 import { mountHowAnim } from './anim.js';
-import { mountLivePreview } from './sheets.js';
+import { mountLivePreview, mountPosterPreview } from './sheets.js';
 import { pdfThumbs, imageThumbs } from './thumbs.js';
 import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord, pagesWord, shortScheme } from './words.js';
@@ -20,11 +21,11 @@ import { goal } from './stats.js'; // цели Метрики (если стат
 import { takeFiles } from './handoff.js';
 
 const main = document.querySelector('main[data-mode]');
-const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures'
+const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures' | 'poster'
 const $ = (id) => document.getElementById(id);
 const PAPER_MM = { A4: [297, 210], A3: [420, 297] };
 const PAPER_NAME = { A4: 'А4', A3: 'А3' };
-const MAX_IMAGES = 8;
+const MAX_IMAGES = MODE === 'poster' ? 1 : 8;
 const upload = $('drop').closest('.start') || $('drop'); // под этим местом — сообщения о загрузке файла
 
 // Сборка PDF (pdf-lib ≈ 0,5 МБ) загружается при первой надобности — страница открывается быстрее.
@@ -55,7 +56,7 @@ function fonts() {
 
 const state = { srcBytes: null, fileName: '', pageCount: 0, pageSizeMm: null, sizesMm: null, images: [], plan: null, thumbs: null };
 
-const live = mountLivePreview($('preview'));
+const live = (MODE === 'poster' ? mountPosterPreview : mountLivePreview)($('preview'));
 
 /** Миниатюры страниц для предпросмотра — свои у каждого файла; старые забываем. */
 function setThumbs(next) {
@@ -155,7 +156,7 @@ async function loadPdf(bytes, name, seq, near) {
     state.pageSizeMm = base;
     state.sizesMm = sizes;
     state.images = [];
-    setThumbs(pdfThumbs(bytes)); // миниатюры для предпросмотра — по мере надобности
+    setThumbs(pdfThumbs(bytes, MODE === 'poster' ? { size: 900 } : {})); // миниатюры для предпросмотра — по мере надобности
     live.reset();
     renderImages();
     if (MODE === 'signatures') {
@@ -169,6 +170,7 @@ async function loadPdf(bytes, name, seq, near) {
     $('file-info').textContent =
       `Файл «${name}»: ${pages.length} стр., ` +
       (distinct > 1 ? `страницы разного размера (основной ${base[0]}×${base[1]} мм).` : `страница ${base[0]}×${base[1]} мм.`);
+    if (MODE === 'poster' && pages.length > 1) $('file-info').textContent += ' Для плаката взята первая страница.';
     $('file-info').hidden = false;
     showSteps();
     render();
@@ -186,7 +188,8 @@ async function normalizeImage(file) {
   } catch {
     throw new Error(`Не получается открыть «${file.name}». Если это фото с iPhone (HEIC) — сохраните его как JPG или сделайте скриншот.`);
   }
-  const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+  // Плакат крупный — картинку бережём: 16 млн точек, больше браузер айфона не рисует.
+  const k = Math.min(1, MODE === 'poster' ? Math.sqrt(16e6 / (bmp.width * bmp.height)) : 1800 / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bmp.width * k);
   canvas.height = Math.round(bmp.height * k);
@@ -204,6 +207,7 @@ async function loadImages(files, near) {
   try {
     // Картинки добавляются к уже выбранным: с телефона их часто выбирают по одной.
     // Неоткрывшаяся (например, HEIC) место не занимает — берём следующие, пока есть место.
+    if (MODE === 'poster') state.images.splice(0).forEach((im) => URL.revokeObjectURL(im.url)); // новая картинка вместо прошлой
     const room = Math.max(0, MAX_IMAGES - state.images.length);
     const added = [];
     let failed = null;
@@ -223,7 +227,7 @@ async function loadImages(files, near) {
     const place = near === upload ? resultHead() : near;
     if (failed) showError(failed.message, place);
     else if (files.length > used) {
-      showError(`В книжку помещается ${MAX_IMAGES} картинок — лишние не добавлены. Убрать картинку — крестик под ней.`, place);
+      showError(MODE === 'poster' ? 'Плакат делается из одной картинки — взята первая.' : `В книжку помещается ${MAX_IMAGES} картинок — лишние не добавлены. Убрать картинку — крестик под ней.`, place);
     }
   } finally {
     setBusy(false);
@@ -234,14 +238,16 @@ async function rebuildFromImages() {
   const { imagesToPdf } = await engine();
   state.srcBytes = await imagesToPdf(state.images.map((im) => ({ type: 'jpg', bytes: im.bytes })));
   forgetDownload();
-  if (!state.thumbs || state.fileName !== 'книжка из картинок') live.reset(); // до этого был PDF
+  const name = MODE === 'poster' ? state.images[0].name : 'книжка из картинок';
+  if (!state.thumbs || state.fileName !== name) live.reset(); // до этого был PDF
   setThumbs(imageThumbs(state.images));
-  state.fileName = 'книжка из картинок';
+  state.fileName = name;
   state.pageCount = state.images.length;
   state.pageSizeMm = null;
   state.sizesMm = null;
-  $('file-info').textContent =
-    `Картинок: ${state.images.length} из ${MAX_IMAGES}. Первая — обложка, порядок меняют стрелки.`;
+  $('file-info').textContent = MODE === 'poster'
+    ? `Картинка «${name}»: ${state.images[0].w}×${state.images[0].h} точек.`
+    : `Картинок: ${state.images.length} из ${MAX_IMAGES}. Первая — обложка, порядок меняют стрелки.`;
   $('file-info').hidden = false;
   renderImages();
   showSteps();
@@ -315,7 +321,7 @@ async function onFiles(fileList, { extra = false } = {}) {
         // Выбрали несколько файлов — честно говорим, какой взят.
         $('file-info').textContent += ' Выбрано несколько файлов — взят этот PDF, остальные не используются.';
       }
-    } else if (MODE === 'minibook') {
+    } else if (MODE === 'minibook' || MODE === 'poster') {
       const images = files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
       if (!images.length) {
         throw new Error('Нужен PDF или фотографии (JPG, PNG). Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».');
@@ -386,12 +392,34 @@ function scaleWarning() {
 }
 
 function sidesCount() {
-  return MODE === 'minibook' ? 1 : state.plan.sheetCount * 2;
+  if (MODE === 'minibook') return 1;
+  return MODE === 'poster' ? state.plan.sheetCount : state.plan.sheetCount * 2;
+}
+
+/** Плакат: размеры на выбор — под пропорции своей картинки; сначала около четырёх листов. */
+function renderPoster() {
+  const im = state.images[0];
+  const plans = posterPlans(...(im ? [im.w, im.h] : state.sizesMm[0]));
+  const cm = (p) => `${Math.round(p.w / 10)}×${Math.round(p.h / 10)} см`;
+  const select = $('poster-size');
+  const wanted = Number(select.value) || 4;
+  select.replaceChildren(...plans.map((p) => new Option(`${cm(p)} — ${sheetsWord(p.sheetCount)}`, p.sheetCount)));
+  const plan = (state.plan = plans.find((p) => p.sheetCount >= wanted) || plans[plans.length - 1]);
+  select.value = plan.sheetCount;
+  $('summary').textContent = `Плакат ${cm(plan)}: ${sheetsWord(plan.sheetCount)} А4, печать с одной стороны.`;
+  // Меньше 60 точек на дюйм — вблизи видно квадратики. PDF обычно чёткий в любом размере.
+  $('warnings').innerHTML = im && im.w / (plan.w / 25.4) < 60
+    ? '<li>Картинка маловата для такого плаката: вблизи будет размыто. Возьмите картинку крупнее или меньше листов.</li>'
+    : '';
+  live.update({ plan, thumbs: state.thumbs });
+  $('sides').textContent = sheetsWord(plan.sheetCount);
+  updatePrice();
 }
 
 function render() {
   if (!state.pageCount) return;
   shareFile = null; // настройки или файл другие — для «Поделиться» соберём заново
+  if (MODE === 'poster') return renderPoster();
   const box = $('result-body');
   try {
     state.plan = buildPlan();
@@ -515,6 +543,7 @@ function saveBytes(bytes, name, type = 'application/pdf') {
 async function build(kind) {
   const c = await engine();
   if (!state.plan) throw new Error('Схема тетрадей с ошибкой — поправьте её в настройках.');
+  if (MODE === 'poster') return (await c.composePoster(state.srcBytes, state.plan)).bytes;
   if (MODE === 'minibook') return (await c.composeMiniBook8(state.srcBytes, state.plan, { guides: $('guides').checked })).bytes;
   const opts = { paper: paper(), flip: $('flip').value };
   if (kind === 'fronts') opts.faces = 'front';
@@ -741,6 +770,7 @@ const SAMPLES = {
   minibook: ['primer-knizhka.pdf', 'пример книжки-малышки.pdf'],
   booklet: ['primer-broshyura.pdf', 'пример брошюры.pdf'],
   signatures: ['primer-kniga.pdf', 'пример книги.pdf'],
+  poster: ['primer-plakat.pdf', 'пример плаката.pdf'],
 };
 
 async function loadSample() {
@@ -804,7 +834,7 @@ function wire() {
     });
   });
 
-  for (const id of ['paper', 'blanks', 'flip', 'color', 'sig-max', 'sig-auto', 'sig-manual', 'guides']) {
+  for (const id of ['paper', 'blanks', 'flip', 'color', 'sig-max', 'sig-auto', 'sig-manual', 'guides', 'poster-size']) {
     const el = $(id);
     if (el) el.addEventListener('change', render);
   }
