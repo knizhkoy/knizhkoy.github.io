@@ -785,3 +785,49 @@ test.describe('плакат из листов А4', () => {
     });
   }
 });
+
+test.describe('фото в PDF', () => {
+  test('фото и PDF в один файл: порядок, убрать, А4 или по размеру фото', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto('/foto-v-pdf/');
+    await page.setInputFiles('#file', [
+      makePng('stoit.png', 600, 900, [200, 40, 40]),
+      makePng('lezhit.png', 900, 600, [40, 200, 40]),
+      await makePdf('tri.pdf', many(3, A5)),
+    ]);
+    await expect(page.locator('#summary')).toContainText('5 страниц в одном PDF');
+    await expect(page.locator('#images li')).toHaveCount(3);
+    await expect(page.locator('#images li').nth(2)).toContainText('PDF, 3 стр.');
+    await expect(page.locator('#images li img').nth(2)).toHaveJSProperty('complete', true);
+    await expect(page.locator('[data-action="main"]')).toBeInViewport();
+    let doc = await download(page);
+    expect(doc.getPages().map((p) => Math.round(p.getSize().width / MM))).toEqual([210, 297, 148, 148, 148]);
+    await page.locator('#images li').nth(2).locator('[data-dir="-1"]').click(); // PDF — вторым
+    await page.locator('#images li').nth(0).locator('.del').click(); // первое фото — убрать
+    await expect(page.locator('#summary')).toContainText('4 страницы');
+    await page.selectOption('#page-size', 'photo');
+    doc = await download(page);
+    expect(doc.getPages().map((p) => Math.round(p.getSize().width / MM))).toEqual([148, 148, 148, 152]); // 900 точек на 150 на дюйм
+    expect(errors).toEqual([]);
+  });
+
+  test('с главной: больше 8 фото — первым предложен один PDF', async ({ page }) => {
+    await page.goto('/');
+    await page.setInputFiles('#home-file', Array.from({ length: 10 }, (_, i) => makePng(`mnogo-${i}.png`, 200, 300, [20 * i, 90, 160])));
+    const first = page.locator('#home-choice-actions button').first();
+    await expect(first).toContainText('Один PDF');
+    await first.click();
+    await page.waitForURL(/\/foto-v-pdf\/$/);
+    await expect(page.locator('#summary')).toContainText('10 страниц');
+  });
+
+  test('битый PDF в списке — ошибка с именем файла, остальные на месте', async ({ page }) => {
+    await page.goto('/foto-v-pdf/');
+    const bad = join(dir, 'slomannyy.pdf');
+    writeFileSync(bad, '%PDF-1.4 сломано');
+    await page.setInputFiles('#file', [makePng('ok.png', 300, 300, [1, 2, 3]), bad]);
+    await expect(page.locator('#error')).toContainText('«slomannyy.pdf»');
+    await expect(page.locator('#summary')).toContainText('1 страница');
+  });
+});

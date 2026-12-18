@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { PDFDocument, degrees, rgb } from 'pdf-lib';
 import { planBooklet, planSignatures, planMiniBook8, posterPlans } from '../site/js/engine/layouts.js';
-import { MM, paperPt, loadSource, composeSpreads, composeMiniBook8, composePoster, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
+import { MM, paperPt, loadSource, composeSpreads, composeMiniBook8, composePoster, mergeToPdf, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
 import { makeMiniBookTemplate } from '../site/js/engine/templates.js';
 
 const FONT = 'C:\\Windows\\Fonts\\arial.ttf';
@@ -286,4 +286,12 @@ test('плакат: по странице А4 на лист, картинка в
     assert.deepEqual([Math.round(width / MM), Math.round(height / MM)], plan.sheetMm);
     assert.ok(bytes.length < pdf.length + 3000 + plan.sheetCount * 1500, `${plan.sheetCount} листов: ${bytes.length} байт`);
   }
+});
+
+// Фото сайт отдаёт как JPG, а JPG в Node не сделать — фото проверяются в браузере (e2e «фото в PDF»).
+test('фото в PDF: страницы нескольких PDF — подряд и в своём размере', async () => {
+  const pdf = await makeSource(3, 148, 210);
+  const out = await PDFDocument.load(await mergeToPdf([{ pdf }, { pdf: await makeSource(1, 297, 210) }]));
+  assert.equal(out.getPageCount(), 4);
+  assert.deepEqual(out.getPages().map((p) => Math.round(p.getSize().width / MM)), [148, 148, 148, 297]);
 });

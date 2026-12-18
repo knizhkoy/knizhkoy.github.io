@@ -496,6 +496,35 @@ export async function composePoster(srcBytes, plan) {
 }
 
 /**
+ * Фото и PDF — в один файл, по порядку. items: [{ bytes (JPG) } | { pdf (байты PDF) }].
+ * page: 'a4' — фото на лист А4 (альбомное — на альбомный) с полем 6 мм, для печати;
+ *       'photo' — страница по размеру фото (150 точек на дюйм). Страницы PDF переносятся как есть.
+ */
+export async function mergeToPdf(items, { page = 'a4' } = {}) {
+  const out = await PDFDocument.create();
+  out.setTitle('Книжкой — фото в PDF');
+  out.setCreator('Книжкой');
+  out.setProducer('Книжкой (pdf-lib)');
+  const m = 6 * MM;
+  for (const it of items) {
+    if (it.pdf) {
+      const src = await loadSource(it.pdf);
+      for (const p of await out.copyPages(src, src.getPageIndices())) out.addPage(p);
+      continue;
+    }
+    const img = await out.embedJpg(it.bytes);
+    const [W, H] =
+      page === 'photo'
+        ? [img.width * 0.48, img.height * 0.48] // 72 / 150
+        : img.width > img.height ? [297 * MM, 210 * MM] : [210 * MM, 297 * MM];
+    const k = page === 'photo' ? 0.48 : Math.min((W - 2 * m) / img.width, (H - 2 * m) / img.height);
+    const [w, h] = [img.width * k, img.height * k];
+    out.addPage([W, H]).drawImage(img, { x: (W - w) / 2, y: (H - h) / 2, width: w, height: h });
+  }
+  return out.save();
+}
+
+/**
  * PDF из картинок (JPG или PNG): по странице на картинку, пропорции сохраняются.
  * images: [{ bytes, type: 'jpg' | 'png' }]
  */

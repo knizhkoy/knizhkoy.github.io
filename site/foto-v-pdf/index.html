@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фото в PDF онлайн бесплатно — объединить фото и PDF в один файл | Книжкой</title>
+<meta name="description" content="Перевести фото в PDF и объединить несколько фото и PDF в один файл: сканы документов, справки, домашнее задание. С телефона и компьютера, бесплатно. Файлы не уходят в интернет.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../vendor/fontkit.es.min.js", "pako": "../vendor/pako-shim.js" } }
+</script>
+<script type="module" src="../js/app.js"></script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/foto-v-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/foto-v-pdf/">
+<meta property="og:title" content="Фото в PDF онлайн бесплатно — объединить фото и PDF в один файл">
+<meta property="og:description" content="Перевести фото в PDF и объединить несколько фото и PDF в один файл: сканы документов, справки, домашнее задание. С телефона и компьютера, бесплатно. Файлы не уходят в интернет.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<script type="module" src="../js/stats.js"></script>
+<script type="module" src="../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../broshyura/">Брошюра</a>
+      <a href="../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../shablony/">Шаблоны</a>
+      <a href="../stati/">Статьи</a>
+      <a href="../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tool" data-mode="merge">
+  <p class="kicker">Фото и PDF · в один файл</p>
+  <h1>Фото в PDF — один файл из&nbsp;фото и&nbsp;PDF</h1>
+  <p class="lead">Сканы документов, справки, домашнее задание: выберите фото и PDF, расставьте по порядку, скачайте один файл. Файлы не уходят в интернет — спокойно и для паспорта.</p>
+
+  <section class="step">
+    <h2><span class="n">1</span> Фото и PDF</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*,application/pdf,.pdf" multiple>
+      <strong>Выбрать фото или PDF</strong>
+      <span class="mouse">или перетащите сюда</span>
+      <small>Можно сразу несколько, до 60. Файлы не уходят в интернет.</small>
+    </label>
+    <p class="info" id="status" role="status" hidden></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section class="step" id="result" data-after-file hidden>
+    <h2 tabindex="-1"><span class="n">2</span> Готово</h2>
+    <div id="result-body">
+      <p class="summary" id="summary"></p>
+      <ul class="images" id="images" hidden></ul>
+      <button class="btn" type="button" id="add-photo" hidden>Добавить ещё</button>
+      <div class="field poster-size"><label for="page-size">Страницы</label> <select id="page-size"><option value="a4">А4 — для печати</option><option value="photo">по размеру фото</option></select></div>
+      <div class="actions">
+        <button class="btn primary" type="button" data-action="main">Скачать PDF</button>
+        <button class="btn" type="button" data-action="share" hidden>Поделиться PDF</button>
+        <a class="btn" id="open-last" target="_blank" rel="noopener" hidden>Открыть файл</a>
+      </div>
+      <p class="hint" id="file-info" hidden></p>
+    </div>
+  </section>
+
+  <section class="howto">
+    <h2>Частые вопросы</h2>
+    <dl class="faq">
+      <dt>Как перевести фото в PDF с телефона?</dt>
+      <dd>Нажмите «Выбрать фото или PDF» и отметьте фото в галерее, можно сразу несколько. Порядок поменяйте стрелками, потом «Скачать PDF» или «Поделиться PDF» — например, сразу в мессенджер.</dd>
+      <dt>Как объединить несколько PDF в один?</dt>
+      <dd>Выберите все PDF вместе или добавляйте по одному кнопкой «Добавить ещё». Страницы каждого PDF встанут подряд, в том порядке, что в списке. Фото и PDF можно смешивать.</dd>
+      <dt>Безопасно ли для паспорта и документов?</dt>
+      <dd>Файлы не отправляются на сайт: всё делается в вашем браузере, на телефоне или компьютере. Закрыли страницу — ничего не осталось.</dd>
+      <dt>Какой размер страниц выбрать?</dt>
+      <dd>«А4 — для печати»: каждое фото на свой лист А4, с полями, альбомное — на альбомный лист. «По размеру фото» — страница точно как фото, без полей: удобно, чтобы отправить.</dd>
+      <dt>Фото с iPhone не открывается</dt>
+      <dd>Если фото в формате HEIC, браузер на компьютере может его не открыть. Выберите фото прямо с iPhone на этом сайте — он сам отдаст JPG — или сохраните фото как JPG.</dd>
+    </dl>
+    <p>Нужна книжка из фото? <a href="../knizhka-iz-lista/">Книжка-малышка из 8 фото</a> на одном листе. Плакат — <a href="../kartinka-na-neskolko-listov-a4/">картинка на несколько листов А4</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../voprosy/">Вопросы</a> · <a href="../stati/">Статьи</a> · <a href="../shablony/">Шаблоны</a> · <a href="../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../foto-v-pdf/">Фото в PDF</a> · <a href="../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+</body>
+</html>

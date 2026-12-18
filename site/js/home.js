@@ -36,6 +36,8 @@ const BOOK = { to: 'kniga-iz-tetradey/', label: 'Книгу из тетраде�
 
 const POSTER = { to: 'kartinka-na-neskolko-listov-a4/', label: 'Плакат — на несколько листов А4, склеить' };
 
+const MERGE = { to: 'foto-v-pdf/', label: 'Один PDF из этих фото' };
+
 /** Сколько страниц в PDF (pdf-lib — только когда файл уже выбран). null — не открылся. */
 async function pdfPages(file) {
   try {
@@ -89,12 +91,12 @@ async function onFiles(list) {
     }
     const one = images.length === 1;
     return offer(
-      one ? 'Выбрано одно фото. Что из него сделать?' : `Выбрано фото: ${images.length}. Из фото получится книжка-малышка (до 8 картинок).`,
-      one ? [POSTER, MINI] : [{ ...MINI, label: 'Сделать книжку-малышку' }],
+      one ? 'Выбрано одно фото. Что из него сделать?' : `Выбрано фото: ${images.length}. Что из них сделать?`,
+      one ? [POSTER, MINI, { ...MERGE, label: 'PDF из этого фото' }] : images.length > 8 ? [MERGE, { ...MINI, label: 'Книжку-малышку из первых 8' }] : [{ ...MINI, label: 'Сделать книжку-малышку' }, MERGE],
       images,
       'images',
       false,
-      'Брошюру и книгу из тетрадей делают из PDF. Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».',
+      one ? '' : 'В книжку-малышку помещается 8 фото. Брошюру и книгу из тетрадей делают из PDF. Документ Word сохраните как PDF: «Файл → Сохранить как → PDF».',
     );
   }
   const extra = files.length > 1; // выбрали несколько — раздел скажет, что взят один PDF
