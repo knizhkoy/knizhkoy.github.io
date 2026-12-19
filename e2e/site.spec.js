@@ -631,7 +631,7 @@ test.describe('«Как это работает» и предпросмотр п
     await expect(how.locator('.fold-page')).toHaveCount(8);
     await page.click('[data-story="book"]');
     await expect(how.locator('.fold-page')).toHaveCount(12);
-    await expect(how.locator('.on .anim-count')).toHaveText('Шаг 1 из 6');
+    await expect(how.locator('.on .anim-count')).toHaveText('Шаг 1 из 9');
     expect(errors).toEqual([]);
   });
 
@@ -968,17 +968,24 @@ test('живой показ сборки: все шаги, назад, с нач
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/kak-sobrat/');
-  for (const key of ['minibook', 'booklet', 'book']) {
+  for (const [key, last] of [['minibook', 6], ['booklet', 6], ['book', 9]]) {
     const fold = page.locator(`.fold[data-fold="${key}"]`);
     const next = fold.locator('[data-fold-go="next"]');
-    for (const n of [2, 3, 4, 5, 6]) {
+    for (let n = 2; n <= last; n++) {
       await next.click();
       await expect(fold).toHaveAttribute('data-step', String(n));
     }
     await expect(next).toHaveText('Сначала');
     await fold.locator('[data-fold-go="prev"]').click();
-    await expect(fold).toHaveAttribute('data-step', '5');
+    await expect(fold).toHaveAttribute('data-step', String(last - 1));
   }
+  // «Показать всё» можно остановить
+  const all = page.locator('.fold[data-fold="booklet"] [data-fold-go="all"]');
+  await expect(all).toHaveText('Показать дальше');
+  await all.click();
+  await expect(all).toHaveText('Пауза');
+  await all.click();
+  await expect(all).toHaveText('Показать дальше');
   await page.setViewportSize({ width: 360, height: 740 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   expect(errors).toEqual([]);

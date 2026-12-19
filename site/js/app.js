@@ -435,6 +435,9 @@ function scaleWarning() {
   const [w, h] = state.pageSizeMm;
   const [W, H] = PAPER_MM[paper()];
   const k = Math.min(1, W / 2 / w, H / h);
+  if (MODE === 'signatures' && paper() === 'A3') {
+    return 'Файл — для бумаги А3: так страницы останутся в своём размере. Принтер только А4? Выберите в «Настройках печати» бумагу А4 — страницы уменьшатся.';
+  }
   if (k > 0.998) return null;
   const p = paper();
   const pct = Math.round(k * 100);

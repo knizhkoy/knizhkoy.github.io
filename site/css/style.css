@@ -298,6 +298,10 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .ft-out { stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
 .ft-in { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 2.4; }
 .ft-needle { fill: var(--accent); }
+.ft-knot { fill: var(--yellow); stroke: var(--accent); stroke-width: 1.6; }
+.ft-num { font-family: var(--font); font-size: 10px; font-weight: 700; text-anchor: middle; fill: var(--ink); }
+.fold-page.sewing b { opacity: 0.12; }
+.fold-finger { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); border: 1.5px solid var(--ink); box-sizing: border-box; transition: opacity 0.2s; }
 .fold-glue { height: 105px; background: var(--yellow); opacity: 0; }
 .fold-cover { height: 119px; background: var(--accent); color: #fff; text-align: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
 .fold-cover b { display: block; margin-top: 40px; font-size: 15px; line-height: 20px; }

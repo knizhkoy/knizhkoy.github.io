@@ -102,10 +102,17 @@ test('таблица листов книги из тетрадей', () => {
 test('живой показ книги: тетради по порядку — страницы 1–24 подряд; нитка идёт без разрывов', () => {
   const order = bookHalves(2).sort((a, b) => b.z - a.z);
   assert.deepEqual(order.flatMap((h) => (h.right ? [h.front, h.back] : [h.back, h.front])), Array.from({ length: 24 }, (_, i) => i + 1));
-  STITCHES.slice(1).forEach((s, i) => assert.deepEqual(s.from, STITCHES[i].to));
+  const path = STITCHES.filter((s) => !s.tie);
+  path.slice(1).forEach((s, i) => assert.deepEqual(s.from, path[i].to));
   // Внутрь и наружу — по очереди; между тетрадями нитка идёт только снаружи.
-  STITCHES.slice(1).forEach((s, i) => assert.notEqual(s.inside, STITCHES[i].inside));
+  path.slice(1).forEach((s, i) => assert.notEqual(s.inside, path[i].inside));
   assert.ok(STITCHES.every((s) => s.from[0] === s.to[0] || !s.inside));
+  // Узел — в конце второй и третьей тетради, там, где нитка вышла наружу.
+  for (const j of [1, 2]) {
+    const mine = STITCHES.filter((s) => s.step === j);
+    assert.ok(mine.at(-1).tie);
+    assert.deepEqual(mine.at(-1).from, mine.at(-2).to);
+  }
 });
 
 test('предпросмотр: развороты готовой книжки и место страниц на листе', () => {

@@ -24,6 +24,7 @@ export function mountFold(root, key) {
   const scene = root.querySelector('.fold-scene');
   const texts = root.querySelector('.fold-texts').children;
   const next = root.querySelector('[data-fold-go="next"]');
+  const all = root.querySelector('[data-fold-go="all"]');
   const drawScene = build((cls, html) => {
     const el = document.createElement('div');
     el.className = cls;
@@ -37,6 +38,7 @@ export function mountFold(root, key) {
   let cur = 0;
   let run = 0;
   let timer = 0;
+  let playing = false;
 
   function draw() {
     const c = drawScene(pos);
@@ -47,6 +49,7 @@ export function mountFold(root, key) {
     root.dataset.step = cur + 1;
     [...texts].forEach((el, i) => el.classList.toggle('on', i === cur));
     next.textContent = cur === last ? 'Сначала' : 'Дальше';
+    all.textContent = playing ? 'Пауза' : cur > 0 && cur < last ? 'Показать дальше' : 'Показать всё';
   }
 
   function go(to, done) {
@@ -68,16 +71,22 @@ export function mountFold(root, key) {
   }
 
   function playAll() {
-    timer = setTimeout(() => cur < last && go(cur + 1, playAll), 1600);
+    if (!playing) return;
+    if (cur === last) playing = false;
+    else timer = setTimeout(() => go(cur + 1, playAll), Math.max(1600, steps[cur][1].length * 40)); // дочитать
+    label();
   }
 
   root.addEventListener('click', (e) => {
     const act = e.target.closest('[data-fold-go]')?.dataset.foldGo;
     if (!act) return;
     clearTimeout(timer);
+    playing = act === 'all' && !playing;
     if (act === 'next') go(cur === last ? 0 : cur + 1);
     else if (act === 'prev') go(Math.max(0, cur - 1));
-    else go(0, playAll);
+    else if (!playing) label();
+    else if (cur === last) go(0, playAll);
+    else playAll();
   });
 
   new ResizeObserver(() => {

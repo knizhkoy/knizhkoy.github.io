@@ -26,7 +26,7 @@ for (const [key, t] of Object.entries(THEMES)) {
     : '<p class="pages">Рамки для рисунков и строчки — тема любая.</p>';
   cards[t.group].push(
     `  <div class="tpl" id="${key}">\n` +
-      `    <a href="${t.file}" download tabindex="-1" aria-hidden="true"><img src="${t.file.replace('.pdf', '.webp')}" width="640" height="453" alt="" loading="lazy"></a>\n` +
+      `    <a href="${t.file}" download tabindex="-1" aria-hidden="true"><img src="${t.file.replace('.pdf', '.webp')}" width="640" height="453" alt="Шаблон книжки-малышки «${t.title}» на листе А4" loading="lazy"></a>\n` +
       `    <h3>${esc(t.name)}</h3>\n` +
       `    <p class="who">${esc(t.where)}</p>\n` +
       `    ${pages}\n` +
