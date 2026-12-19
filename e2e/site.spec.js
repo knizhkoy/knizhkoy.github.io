@@ -898,3 +898,10 @@ test.describe('телефон: PDF и фото выбираются отдель
     expect(lines).toBe(1);
   });
 });
+
+test('фото из галереи Android (имя — номер): файл называется понятно', async ({ page }) => {
+  await page.goto('/foto-v-pdf/');
+  await page.setInputFiles('#file', makePng('1000000999.png', 300, 400, [90, 140, 60]));
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click('[data-action="main"]')]);
+  expect(file.suggestedFilename()).toBe('фото.pdf');
+});
