@@ -30,7 +30,7 @@ export const GLYPHS = {
   Ц: [70, 'M0 0 V100 H70 V118 M58 0 V100'],
   Ч: [56, 'M0 0 V34 C0 50 10 56 26 56 C38 56 48 53 56 48 M56 0 V100'],
   Ш: [84, 'M0 0 V100 H84 V0 M42 0 V100'],
-  Щ: [96, 'M0 0 V100 H96 V118 M42 0 V100 M84 0 V100'],
+  Щ: [92, 'M0 0 V100 H92 V118 M42 0 V100 M84 0 V100'],
   Ъ: [70, 'M0 0 H20 V100 H44 C60 100 70 88 70 73 C70 57 60 46 44 46 H20'],
   Ы: [80, 'M0 0 V100 H26 C42 100 50 88 50 73 C50 57 42 46 26 46 H0 M80 0 V100'],
   Ь: [52, 'M0 0 V100 H26 C42 100 52 88 52 73 C52 57 42 46 26 46 H0'],
@@ -73,7 +73,7 @@ export function placeWord(word) {
 export function nameSheet(word) {
   const left = 15;
   const width = 180;
-  const size = (max) => Math.min(max, (width * 100) / wordWidth(word));
+  const size = (max) => Math.min(max, ((width - 10) * 100) / wordWidth(word));
   const rows = [];
   const big = size(40);
   let y = 25;
