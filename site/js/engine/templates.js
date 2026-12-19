@@ -76,6 +76,7 @@ export const THEMES = Object.freeze({
     group: 'urok',
     file: 'knizhka-malyshka-beregite-rasteniya.pdf',
     name: 'Берегите растения',
+    page: 'beregite-rasteniya/', // своя страница: что писать, пример
     where: '3 класс, окружающий мир',
     title: 'Берегите растения',
     pages: ['Зачем нужны растения', 'Растения моего края', 'Красная книга', 'Чем люди вредят растениям', 'Как беречь растения', 'Что могу сделать я'],
