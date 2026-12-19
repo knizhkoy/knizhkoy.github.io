@@ -943,7 +943,7 @@ test.describe('айфон: PDF сохраняется через меню тел
     expect(errors).toEqual([]);
   });
 
-  test('шаблон и календарь — тоже через меню; в каталоге PDF открывается новой вкладкой', async ({ page }) => {
+  test('шаблон и календарь — тоже через меню; в каталоге — и по кнопке, и по картинке', async ({ page }) => {
     await page.goto('/knizhka-iz-lista/');
     await page.click('[data-action="template"]');
     await expect.poll(() => shared(page)).toEqual(['knizhka-malyshka-beregite-rasteniya.pdf']);
@@ -952,7 +952,11 @@ test.describe('айфон: PDF сохраняется через меню тел
     await page.click('[data-action="main"]');
     await expect.poll(() => shared(page)).toEqual(['календарь_2027.pdf']);
     await page.goto('/shablony/');
-    await expect(page.locator('.tpl a.btn').first()).toHaveAttribute('target', '_blank');
-    await expect(page.locator('a[download]')).toHaveCount(0);
+    for (const part of ['a.btn', 'a:has(img)']) {
+      await page.locator('.tpl').first().locator(part).click();
+      await expect(page.locator('.tpl').first().locator('#ios-file button')).toBeInViewport({ ratio: 1 });
+    }
+    expect(await shared(page)).toEqual(Array(2).fill('knizhka-malyshka-novyy-god-v-moey-seme.pdf'));
+    await expect(page).toHaveURL(/\/shablony\/$/);
   });
 });

@@ -3,16 +3,31 @@
 // Обновления приходят сами: sw.js всегда сверяется с сервером.
 
 import { sweep } from './handoff.js';
-import { IOS } from './pick.js';
+import { IOS, saveOnIphone } from './pick.js';
+import { goal } from './stats.js';
 
-// Айфон открывает PDF вместо страницы. Готовые шаблоны — в новой вкладке: каталог остаётся на месте.
+// Готовые шаблоны на айфоне — через то же меню «Сохранить в Файлах», что и на остальных страницах.
+// Меню недоступно или файл не загрузился — PDF открывается новой вкладкой, каталог остаётся на месте.
 if (IOS) {
   for (const a of document.querySelectorAll('a[download]')) {
     a.removeAttribute('download');
     a.target = '_blank';
+    a.addEventListener('click', async (e) => {
+      const name = a.href.split('/').pop();
+      if (!navigator.canShare?.({ files: [new File([''], name, { type: 'application/pdf' })] })) return;
+      e.preventDefault();
+      const near = (a.closest('.tpl')?.querySelector('.btn') || a).closest('p') || a;
+      try {
+        const r = await fetch(a.href);
+        if (!r.ok) throw new Error(r.status);
+        saveOnIphone(new File([await r.arrayBuffer()], name, { type: 'application/pdf' }), near);
+        goal('download', { kind: 'catalog' });
+      } catch {
+        location.href = a.href;
+      }
+    });
   }
 }
-
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => {
     const logo = document.querySelector('.logo');

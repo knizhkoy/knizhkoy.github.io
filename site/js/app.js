@@ -19,7 +19,7 @@ import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord, pagesWord, shortScheme } from './words.js';
 import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
 import { takeFiles } from './handoff.js';
-import { splitPick, pickBy, PDF, IMAGES, IOS } from './pick.js';
+import { splitPick, pickBy, saveOnIphone, PDF, IMAGES, IOS } from './pick.js';
 
 const main = document.querySelector('main[data-mode]');
 const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures' | 'poster' | 'merge' | 'calendar'
@@ -607,23 +607,6 @@ function forgetDownload() {
   if (lastUrl) URL.revokeObjectURL(lastUrl);
   lastUrl = null;
   $('ios-file')?.remove();
-}
-
-/**
- * Айфон не скачивает PDF, а открывает его вместо страницы — сайт с книжкой пропадает (проверено 19.12.2026).
- * Поэтому открываем меню айфона: там «Сохранить в Файлах» и «Напечатать». Меню закрыли или файл собирался
- * долго и Safari ждёт нового нажатия — остаётся кнопка.
- */
-function saveOnIphone(file, near) {
-  $('ios-file')?.remove();
-  const box = document.createElement('p');
-  box.id = 'ios-file';
-  box.className = 'info';
-  box.innerHTML = '<strong>Файл готов.</strong> В меню айфона выберите «Сохранить в Файлах» или «Напечатать».<button class="btn" type="button">Открыть меню ещё раз</button>';
-  const open = () => navigator.share({ files: [file] }).catch(() => {});
-  box.querySelector('button').onclick = open;
-  showNear(box, near);
-  open();
 }
 
 function saveBytes(bytes, name, near, type = 'application/pdf') {
