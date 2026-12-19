@@ -24,7 +24,7 @@ export const sheet = (o, inner, foot = true) =>
 export const fit = (t, max, width) => Math.min(max, width / (0.6 * t.length));
 
 /** Пишет <имя>.pdf и картинку <имя>.webp (первые листы рядом) для каждого набора листов. */
-export async function publish(dir, sets, only) {
+export async function publish(dir, sets, only, special = {}) {
   mkdirSync(dir, { recursive: true });
   const browser = await chromium.launch({ channel: 'msedge' });
   const page = await browser.newPage({ viewport: { width: 640, height: 448 } });
@@ -39,13 +39,14 @@ export async function publish(dir, sets, only) {
       const one = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
       doc.addPage((await doc.copyPages(one, [0]))[0]);
     }
-    const bytes = await doc.save();
+    const own = special[name];
+    const bytes = own ? await own.pdf(await doc.save()) : await doc.save();
     writeFileSync(`${dir}${name}.pdf`, bytes);
     // Картинка: альбомный лист — один, книжные — до двух рядом
     const tall = sheets[0].includes('height="297mm"');
     const show = tall ? sheets.slice(0, 2) : sheets.slice(0, 1);
     const size = tall ? 'width="290" height="410"' : 'width="600" height="424"';
-    await page.setContent(`<style>${CSS}body{background:#e9e6dc;display:flex;gap:14px;justify-content:center;align-items:center;height:448px}</style>${show.map((s) => s.replace(/width="[\d.]+mm" height="[\d.]+mm"/, size)).join('')}`);
+    await page.setContent(`<style>${CSS}body{background:#e9e6dc;display:flex;gap:14px;justify-content:center;align-items:center;height:448px}</style>${own ? own.show(sheets) : show.map((s) => s.replace(/width="[\d.]+mm" height="[\d.]+mm"/, size)).join('')}`);
     await page.evaluate(() => document.fonts.ready);
     const png = (await page.screenshot()).toString('base64');
     const data = await page.evaluate(async (b64) => {

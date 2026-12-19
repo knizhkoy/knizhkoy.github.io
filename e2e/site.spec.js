@@ -1004,3 +1004,18 @@ test('прописи: лист с именем ребёнка собираетс
   const { width, height } = doc.getPage(0).getSize();
   expect([Math.round(width / MM), Math.round(height / MM)]).toEqual(A4);
 });
+
+test('таблица умножения: тренажёр даёт лист с примерами и ответы', async ({ page }) => {
+  await page.goto('shablony/tablica-umnozheniya/');
+  await expect(page.locator('#drill-view svg')).toHaveAttribute('aria-label', 'Лист с примерами, 48 штук');
+  const first = await page.locator('#drill-view').innerHTML();
+  await page.click('#drill-new');
+  expect(await page.locator('#drill-view').innerHTML()).not.toBe(first);
+  await page.check('#drill input[value="div"]');
+  await expect(page.locator('#drill-view')).toContainText(' : ');
+  const wait = page.waitForEvent('download');
+  await page.click('#drill button[type="submit"]');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(2);
+  for (const box of await page.locator('#drill input[type="checkbox"]').all()) await box.uncheck();
+  await expect(page.locator('#drill-note')).toContainText('хотя бы одно число');
+});

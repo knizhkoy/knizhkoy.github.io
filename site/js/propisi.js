@@ -1,6 +1,6 @@
 // Прописи со своим именем: предпросмотр на странице и лист PDF, всё в браузере.
 import { cleanWord, placeWord, nameSheet } from './propisi-bukvy.js';
-import { IOS, saveOnIphone } from './pick.js';
+import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
 
 const form = document.getElementById('name-form');
@@ -48,7 +48,6 @@ async function build(word) {
   return doc.save();
 }
 
-let lastUrl = null;
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const word = draw();
@@ -60,17 +59,8 @@ form.addEventListener('submit', async (e) => {
   const button = form.querySelector('button');
   button.disabled = true;
   try {
-    const name = `Пропись — ${word}.pdf`;
-    const type = 'application/pdf';
-    const file = new File([await build(word)], name, { type });
+    savePdf(await build(word), `Пропись — ${word}.pdf`, form);
     goal('download', { mode: 'propisi', kind: 'name' }); // само имя в статистику не передаём
-    if (IOS && navigator.canShare?.({ files: [file] })) return saveOnIphone(file, form);
-    if (lastUrl) URL.revokeObjectURL(lastUrl);
-    lastUrl = URL.createObjectURL(file);
-    const a = Object.assign(document.createElement('a'), { href: lastUrl, download: name });
-    document.body.append(a);
-    a.click();
-    a.remove();
   } catch {
     note.textContent = 'Не получилось собрать файл. Проверьте интернет и попробуйте ещё раз.';
   } finally {
