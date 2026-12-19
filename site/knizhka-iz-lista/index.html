@@ -74,8 +74,7 @@
     <p class="error" id="error" role="alert" hidden></p>
     <p class="hint"><button class="link" type="button" data-action="sample">Посмотреть на готовом примере</button></p>
     <div class="how-inline" data-before-file>
-      <h3>Как это получится — на примере</h3>
-      <div id="how-anim" data-anim="minibook"></div>
+      <div class="fold" id="fold" data-fold="minibook"></div>
     </div>
   </section>
 
@@ -146,6 +145,7 @@
 
   <section class="howto" id="sborka">
     <h2>Как сложить книжку</h2>
+    <div id="fold-slot"></div>
     <!-- steps:defs -->
 <svg class="hs-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="hs-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e5007d"/></marker><marker id="hs-ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009fe3"/></marker></defs></svg>
 <!-- /steps:defs -->
@@ -162,10 +162,6 @@
   <li><svg viewBox="0 0 240 170" role="img" aria-label="Готовая книжка: обложка — страница 1"><rect class="hs-paper" x="98" y="38" width="64" height="112"/><rect class="hs-paper" x="94" y="34" width="64" height="112"/><rect class="hs-cover" x="88" y="28" width="66" height="114"/><text class="hs-big" x="121" y="85">1</text></svg><p>Обложку (страница 1) держите спереди, остальные лепестки заверните за неё. Книжка готова.</p></li>
 </ol>
 <!-- /steps:mini -->
-<!-- steps:fold -->
-<div class="fold" data-fold></div>
-<script type="module" src="../js/fold.js"></script>
-<!-- /steps:fold -->
     <p><a href="../kak-sobrat/#list">Все три способа — на странице «Как собрать» →</a></p>
   </section>
 </main>

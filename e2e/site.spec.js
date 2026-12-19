@@ -619,31 +619,31 @@ test.describe('находки проверки ChatGPT', () => {
 });
 
 test.describe('«Как это работает» и предпросмотр по своему файлу', () => {
-  test('главная: анимация идёт по шагам, вкладки меняют пример', async ({ page }) => {
+  test('главная: показ сборки по шагам, вкладки меняют пример', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/');
-    const how = page.locator('#how-anim');
-    await expect(how.locator('.anim-dot')).toHaveCount(5);
-    await how.locator('.anim-dot').first().click(); // шаг 1 и стоп автопрокрутки (на медленной машине она могла уйти дальше)
-    await expect(how.locator('.anim-title')).toHaveText('Ваш файл');
-    await how.locator('[data-go="1"]').click();
-    await expect(how.locator('.anim-title')).toContainText('раскладывает');
-    await expect(how.locator('svg .a-page')).toHaveCount(8);
+    const how = page.locator('#how-fold');
+    await expect(how.locator('.fold-page')).toHaveCount(4); // 2 листа, у каждого две половинки
+    await expect(how.locator('.on .anim-title')).toHaveText('Напечатайте первую сторону');
+    await how.locator('[data-fold-go="next"]').click();
+    await expect(how.locator('.on .anim-title')).toContainText('Переверните');
     await page.click('[data-story="minibook"]');
-    await expect(how.locator('.anim-dot')).toHaveCount(6);
+    await expect(how.locator('.fold-page')).toHaveCount(8);
     await page.click('[data-story="book"]');
-    await expect(how.locator('svg .a-page')).toHaveCount(24);
+    await expect(how.locator('.fold-page')).toHaveCount(12);
+    await expect(how.locator('.on .anim-count')).toHaveText('Шаг 1 из 6');
     expect(errors).toEqual([]);
   });
 
   test('брошюра: пример виден до файла; со своим PDF — листы с миниатюрами и готовая книжка', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/broshyura/');
-    await expect(page.locator('#how-anim .anim-stage svg')).toBeVisible();
+    await expect(page.locator('.how-inline #fold .fold-stage')).toBeVisible();
     const sizes = many(12, A4);
     sizes[7] = L4;
     await page.setInputFiles('#file', await makePdf('prevyu-12.pdf', sizes));
-    await expect(page.locator('#how-anim')).toBeHidden();
+    await expect(page.locator('.how-inline')).toBeHidden();
+    await expect(page.locator('#sborka #fold .fold-stage')).toBeVisible(); // показ переехал к «Как собрать»
     const preview = page.locator('#preview');
     // Сначала — готовая книжка, закрытая: обложка (страница 1).
     await expect(preview.locator('figcaption')).toHaveText('Обложка');
@@ -960,23 +960,26 @@ test.describe('айфон: PDF сохраняется через меню тел
     await expect(page).toHaveURL(/\/shablony\/$/);
   });
 });
-test('живой показ сборки: пять шагов, назад, с начала; на четырёх страницах', async ({ page }) => {
-  for (const path of ['/kak-sobrat/', '/knizhka-iz-lista/', '/shablony/', '/stati/kak-sdelat-knizhku-malyshku/']) {
+test('живой показ сборки: все шаги, назад, с начала; на всех страницах', async ({ page }) => {
+  const errors = watchErrors(page);
+  for (const path of ['/knizhka-iz-lista/', '/shablony/', '/stati/kak-sdelat-knizhku-malyshku/']) {
     await page.goto(path);
     await expect(page.locator('.fold .fold-page')).toHaveCount(8);
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/kak-sobrat/');
-  const fold = page.locator('.fold');
-  const next = fold.locator('[data-fold-go="next"]');
-  for (const n of [2, 3, 4, 5]) {
-    await next.click();
-    await expect(fold).toHaveAttribute('data-step', String(n));
+  for (const key of ['minibook', 'booklet', 'book']) {
+    const fold = page.locator(`.fold[data-fold="${key}"]`);
+    const next = fold.locator('[data-fold-go="next"]');
+    for (const n of [2, 3, 4, 5, 6]) {
+      await next.click();
+      await expect(fold).toHaveAttribute('data-step', String(n));
+    }
+    await expect(next).toHaveText('Сначала');
+    await fold.locator('[data-fold-go="prev"]').click();
+    await expect(fold).toHaveAttribute('data-step', '5');
   }
-  await expect(fold.locator('.anim-text')).toContainText('Книжка готова');
-  await expect(next).toHaveText('Сначала');
-  await fold.locator('[data-fold-go="prev"]').click();
-  await expect(fold).toHaveAttribute('data-step', '4');
   await page.setViewportSize({ width: 360, height: 740 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  expect(errors).toEqual([]);
 });

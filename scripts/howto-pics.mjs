@@ -220,9 +220,18 @@ const DEFS =
   '<marker id="hs-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e5007d"/></marker>' +
   '<marker id="hs-ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009fe3"/></marker>' +
   '</defs></svg>';
-// Живой показ последних движений (site/js/fold.js); путь к скрипту — от папки страницы.
-const fold = (file) => `\n<div class="fold" data-fold></div>\n<script type="module" src="${'../'.repeat(file.split('/').length - 2)}js/fold.js"></script>\n`;
-const BLOCKS = { defs: () => '\n' + DEFS + '\n', mini: () => list(MINI), fold, brosh: () => list(BROSH), kniga: () => list(KNIGA) };
+// Живой показ сборки (site/js/fold.js); путь к скрипту — от папки страницы.
+// В разделах (книжка, брошюра, книга) показ стоит в самой странице: его переставляет app.js.
+const fold = (key) => (file) => `\n<div class="fold" data-fold="${key}"></div>\n<script type="module" src="${'../'.repeat(file.split('/').length - 2)}js/fold.js"></script>\n`;
+const BLOCKS = {
+  defs: () => '\n' + DEFS + '\n',
+  mini: () => list(MINI),
+  fold: fold('minibook'),
+  brosh: () => list(BROSH),
+  'fold-brosh': fold('booklet'),
+  kniga: () => list(KNIGA),
+  'fold-kniga': fold('book'),
+};
 
 const FILES = [
   'site/kak-sobrat/index.html',

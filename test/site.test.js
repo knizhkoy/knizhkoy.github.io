@@ -5,8 +5,9 @@ import { planBooklet, planSignatures, planMiniBook8 } from '../site/js/engine/la
 import { makeMemo } from '../site/js/memo.js';
 import { adviseFormat } from '../site/js/advice.js';
 import { sheetTableHtml } from '../site/js/preview.js';
-import { STORIES, VIEW_W, VIEW_H } from '../site/js/anim.js';
-import { foldPoints } from '../site/js/fold.js';
+import { foldPoints } from '../site/js/fold-mini.js';
+import { bookletHalves } from '../site/js/fold-booklet.js';
+import { bookHalves, STITCHES } from '../site/js/fold-book.js';
 import { positionsOf, spreadsOf, sidesList, sideBoxes, fitInCell, leafSize } from '../site/js/sheets.js';
 import { spreadLayout } from '../site/js/engine/compose.js';
 import { THEMES } from '../site/js/engine/templates.js';
@@ -98,49 +99,13 @@ test('таблица листов книги из тетрадей', () => {
   assert.equal((table.match(/<tr>/g) || []).length, 26); // заголовок + 25 листов
 });
 
-test('анимация «Как это работает»: все сцены собраны, страницы не вылезают за картинку', () => {
-  for (const [key, make] of Object.entries(STORIES)) {
-    const { els, scenes } = make();
-    const ids = new Set(els.map((e) => e.id));
-    assert.equal(ids.size, els.length, `${key}: имена элементов не повторяются`);
-    assert.ok(scenes.length >= 5, key);
-    for (const sc of scenes) {
-      assert.ok(sc.title && sc.text, `${key}: у шага есть заголовок и пояснение`);
-      assert.equal(sc.frames[0].at, 0);
-      for (const f of sc.frames) {
-        for (const [id, s] of Object.entries(f.set)) {
-          assert.ok(ids.has(id), `${key} «${sc.title}»: нет элемента ${id}`);
-          if ((s.o ?? 1) === 0 || !id.startsWith('p')) continue;
-          const kx = Math.abs(s.sx ?? s.s ?? 1);
-          const ky = Math.abs(s.sy ?? s.s ?? 1);
-          const turned = s.r === 90 || s.r === 270;
-          const hw = ((turned ? 56 : 40) * kx) / 2;
-          const hh = ((turned ? 40 : 56) * ky) / 2;
-          assert.ok(s.x - hw >= 0 && s.x + hw <= VIEW_W && s.y - hh >= 0 && s.y + hh <= VIEW_H, `${key} «${sc.title}»: ${id} за краем (${s.x}, ${s.y})`);
-        }
-      }
-    }
-  }
-});
-
-test('анимация показывает ту же раскладку, что делает сайт', () => {
-  // брошюра: на листах — как в planBooklet(8)
-  const b = STORIES.booklet();
-  const grid = b.scenes[1].frames[0].set;
-  for (const sh of planBooklet(8).signatures[0].sheets) {
-    assert.ok(grid[`p${sh.front[0]}`].x < grid[`p${sh.front[1]}`].x, 'левая и правая страницы лица');
-    assert.equal(grid[`p${sh.front[0]}`].y, grid[`p${sh.front[1]}`].y);
-    assert.equal(grid[`p${sh.back[0]}`].y, grid[`p${sh.front[0]}`].y, 'оборот — в одном ряду с лицом своего листа');
-  }
-  assert.match(b.scenes[2].text, /8 и 1.*2 и 7/);
-  // книжка-малышка: верхний ряд вверх ногами — как в planMiniBook8
-  const m = STORIES.minibook();
-  const sheet = m.scenes[1].frames[0].set;
-  for (const c of planMiniBook8(8).cells) assert.equal(sheet[`p${c.page}`].r, c.rotate, `страница ${c.page}`);
-  // книга: 3 тетради по 8 страниц
-  const k = STORIES.book();
-  assert.equal(k.els.filter((e) => e.type === 'page').length, 24);
-  assert.equal(k.els.filter((e) => e.id.startsWith('sig-')).length, 3);
+test('живой показ книги: тетради по порядку — страницы 1–24 подряд; нитка идёт без разрывов', () => {
+  const order = bookHalves(2).sort((a, b) => b.z - a.z);
+  assert.deepEqual(order.flatMap((h) => (h.right ? [h.front, h.back] : [h.back, h.front])), Array.from({ length: 24 }, (_, i) => i + 1));
+  STITCHES.slice(1).forEach((s, i) => assert.deepEqual(s.from, STITCHES[i].to));
+  // Внутрь и наружу — по очереди; между тетрадями нитка идёт только снаружи.
+  STITCHES.slice(1).forEach((s, i) => assert.notEqual(s.inside, STITCHES[i].inside));
+  assert.ok(STITCHES.every((s) => s.from[0] === s.to[0] || !s.inside));
 });
 
 test('предпросмотр: развороты готовой книжки и место страниц на листе', () => {
@@ -195,4 +160,11 @@ test('живой показ сборки: клетки не растягиваю
   }
   const tips = foldPoints(4).filter((_, i) => i % 2); // лепестки 1/2, 3/4, 5/6, 7/8
   for (let i = 1; i < 4; i++) assert.ok(tips[i][1] < tips[i - 1][1], 'каждый следующий лепесток — позади предыдущего');
+});
+test('живой показ брошюры: в согнутой пачке страницы идут подряд, раскрыта на середине', () => {
+  const order = bookletHalves(3).sort((a, b) => b.z - a.z); // от обложки к задней стороне
+  // У правой половинки к зрителю лицо; левая загнута назад — к зрителю её оборот.
+  assert.deepEqual(order.flatMap((h) => (h.right ? [h.front, h.back] : [h.back, h.front])), [1, 2, 3, 4, 5, 6, 7, 8]);
+  const left = bookletHalves(5).filter((h) => h.right).sort((a, b) => b.z - a.z);
+  assert.equal(left[0].back, 4); // слева сверху — 4, справа — 5
 });

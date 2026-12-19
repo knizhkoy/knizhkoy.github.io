@@ -274,17 +274,39 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .fold { margin: 26px 0 18px; }
 .fold h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
 .fold-lead { margin: 0 0 14px; }
-.fold .anim-text { min-height: 6.2em; } /* кнопки не прыгают от шага к шагу */
+.fold-texts { display: grid; }
+.fold-texts > div { grid-area: 1 / 1; visibility: hidden; }
+.fold-texts > .on { visibility: visible; }
 .fold-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .fold-stage { position: relative; width: 100%; aspect-ratio: 59 / 40; perspective: 1300px; }
 .fold-scene { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
 .fold-page { position: absolute; left: 0; top: 0; width: 80px; height: 113px; transform-origin: 0 0; transform-style: preserve-3d; }
 .fold-front, .fold-back { position: absolute; inset: 0; background: #fff; border: 1px solid #8d8a82; -webkit-backface-visibility: hidden; backface-visibility: hidden; text-align: center; color: var(--ink); }
-.fold-back { transform: rotateY(180deg); background: #dcdad3; }
-.fold-page.cover .fold-front { background: var(--accent-soft); }
-.fold-page.cut > div { border-top: 3px solid var(--accent); }
-.fold-front b { display: block; margin-top: 32px; font-size: 34px; line-height: 40px; }
-.fold-front span { display: block; font-size: 13px; line-height: 16px; }
+.fold-back { transform: rotateY(180deg); }
+.fold-back:empty { background: #dcdad3; }
+.tint-1 > div, .fold-spine.tint-1 { background: var(--yellow-soft); } /* листы и тетради — разного цвета, чтобы следить глазами */
+.tint-2 > div, .fold-spine.tint-2 { background: var(--cyan-soft); }
+.fold-page > .cover { background: var(--accent-soft); }
+.fold-label { position: absolute; left: 0; top: 0; width: 160px; text-align: center; font-size: 14px; line-height: 18px; color: #e8f3ec; }
+.fold-label.big { font-size: 22px; line-height: 26px; } /* сцена с тремя тетрадями мельче */
+.fold-spine { position: absolute; left: 0; top: 0; height: 113px; transform-origin: 0 0; background-color: #fff; box-shadow: inset 0 0 2px #8d8a82; }
+.fold-spine i { display: block; margin-top: 1px; text-align: center; font-style: normal; font-size: 8px; font-weight: 700; line-height: 10px; }
+.fold-thread, .fold-glue, .fold-cover { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fold-thread { width: 120px; }
+.fold-thread svg { overflow: visible; }
+.ft-hole { fill: var(--ink); }
+.ft-out { stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.ft-in { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 2.4; }
+.ft-needle { fill: var(--accent); }
+.fold-glue { height: 105px; background: var(--yellow); opacity: 0; }
+.fold-cover { height: 119px; background: var(--accent); color: #fff; text-align: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.fold-cover b { display: block; margin-top: 40px; font-size: 15px; line-height: 20px; }
+.fold-staple { position: absolute; left: 0; top: 0; width: 4px; height: 18px; transform-origin: 0 0; background: var(--ink); border-radius: 1px; }
+.fold-page.cut > div { border-top: 2px dashed var(--accent); }
+.fold-page.cut.slit > div { border-top: 3px solid var(--accent); }
+.fold-slit { position: absolute; left: 0; top: 0; height: 4px; background: var(--accent); }
+.fold-page b { display: block; margin-top: 32px; font-size: 34px; line-height: 40px; }
+.fold-page span { display: block; font-size: 13px; line-height: 16px; }
 .fold-hand { position: absolute; left: 0; top: 0; width: 40px; font-size: 40px; line-height: 40px; text-align: center; color: var(--yellow); transition: opacity 0.2s; }
 
 /* Шаблоны и статьи: карточки */
@@ -326,48 +348,18 @@ h1, h2 { overflow-wrap: break-word; }
 .save-site .actions { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 8px 0 0; }
 .save-site small { color: var(--muted); font-size: 14px; }
 
-/* Анимация на примере: страницы — элементы SVG, перелёты делает CSS; сцена — на «режущем коврике» */
+/* Показ на примере: слева сцена на «режущем коврике», справа пояснение к шагу */
 .anim { display: grid; gap: 14px 26px; align-items: center; }
 .anim-stage { background-color: var(--mat); background-image: linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px); background-size: 18px 18px; border-radius: 4px; overflow: hidden; }
 .anim-stage svg { display: block; width: 100%; height: auto; }
 .anim-count { margin: 0; color: var(--accent-dark); font-size: 14.5px; font-weight: 600; }
 .anim-title { margin: 4px 0 6px; font-family: var(--display); font-size: 19px; font-weight: 700; line-height: 1.3; }
-.anim-text { margin: 0; color: var(--muted); font-size: 15.5px; min-height: 4.6em; }
-.anim-nav { display: flex; align-items: center; gap: 4px; margin-top: 12px; flex-wrap: wrap; }
-.anim-btn { font: inherit; font-size: 18px; line-height: 1; min-width: 40px; min-height: 36px; border-radius: 4px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
-.anim-btn:hover { background: var(--yellow-soft); }
-.anim-play { font-size: 13px; margin-left: 6px; }
-.anim-dots { display: inline-flex; }
-.anim-dot { width: 26px; height: 36px; border: 0; background: none; padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
-.anim-dot::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: #cfccc2; transition: background 0.2s, transform 0.2s; }
-.anim-dot.on::before { background: var(--accent); transform: scale(1.2); }
-.a-el { transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1), opacity 0.55s ease; }
-.a-instant .a-el { transition: none !important; }
-.a-page .a-bg { fill: #fff; stroke: var(--ink); stroke-width: 1.2; transition: fill 0.6s; }
-.a-page.a-cover .a-bg { fill: var(--accent-soft); stroke: var(--accent); }
-.a-page[data-t="1"] .a-bg { fill: #c9ebfb; }
-.a-page[data-t="2"] .a-bg { fill: #fcd3e8; }
-.a-page[data-t="3"] .a-bg { fill: #fff0a6; }
-.a-bar { fill: var(--accent); }
-.a-line { fill: #dcdad3; }
-.a-num { font-family: var(--display); font-size: 19px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
-.a-num.a-big { font-size: 24px; }
-.a-label text { font-family: var(--mono); font-size: 10.5px; fill: #e8f3ec; text-anchor: middle; dominant-baseline: central; }
-.a-fold line { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 3; }
-.a-guide line { stroke: #cfe5d9; stroke-width: 1; stroke-dasharray: 1.5 3; }
-.a-cut line { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 6 3; }
-.a-sew line { stroke: var(--yellow); stroke-width: 2.2; stroke-dasharray: 5 4; animation: a-sew 1s linear infinite; }
-@keyframes a-sew { to { stroke-dashoffset: -18; } }
-.a-staple rect { fill: var(--ink); }
-.a-spine rect { fill: var(--ink); }
-.a-scissors { transition: transform 1.3s linear, opacity 0.4s ease; }
-.a-scissors text { font-size: 17px; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.anim-text { margin: 0; color: var(--muted); font-size: 15.5px; }
 @media (min-width: 761px) {
   .anim { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .a-el, .a-scissors, .anim-dot::before, .choice, .hero-drop, .btn { transition: none; }
-  .a-sew line { animation: none; }
+  .choice, .hero-drop, .btn { transition: none; }
 }
 
 /* Предпросмотр по своему файлу: листы на «режущем коврике» и готовая книжка */

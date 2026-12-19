@@ -12,7 +12,7 @@ import {
 } from './engine/layouts.js';
 import { makeMemo } from './memo.js';
 import { sheetTableHtml } from './preview.js';
-import { mountHowAnim } from './anim.js';
+import './fold.js';
 import { mountLivePreview, mountPosterPreview, mountPagesPreview } from './sheets.js';
 import { pdfThumbs, imageThumbs } from './thumbs.js';
 import { adviseFormat } from './advice.js';
@@ -76,6 +76,7 @@ function resetFile() {
   $('file-info').hidden = true;
   document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = true));
   document.querySelectorAll('[data-before-file]').forEach((el) => (el.hidden = false));
+  if ($('fold')) document.querySelector('.how-inline').append($('fold'));
   if (MODE === 'calendar') render(); // календарь без фото — тоже календарь
 }
 
@@ -396,8 +397,9 @@ async function onFiles(fileList, { extra = false } = {}) {
 
 function showSteps() {
   document.querySelectorAll('[data-after-file]').forEach((el) => (el.hidden = false));
-  // Пример-анимация больше не нужна: ниже — предпросмотр по своему файлу.
+  // Вместо показа на примере — предпросмотр по своему файлу; сам показ — внизу, где «Как собрать».
   document.querySelectorAll('[data-before-file]').forEach((el) => (el.hidden = true));
+  if ($('fold')) $('fold-slot').append($('fold'));
 }
 
 function paper() {
@@ -969,10 +971,6 @@ wire();
 // «Поделиться PDF» — только на телефонах и планшетах, где браузер умеет передать сам файл.
 const probe = new File([''], 'proba.pdf', { type: 'application/pdf' });
 document.querySelector('[data-action="share"]').hidden = !(navigator.maxTouchPoints > 0 && navigator.canShare?.({ files: [probe] }));
-
-// «Как это работает» — анимация на примере (пока не выбран свой файл).
-const howBox = $('how-anim');
-if (howBox) mountHowAnim(howBox, howBox.dataset.anim);
 
 // Файл, выбранный на главной, — сразу в работу (он передан внутри браузера, в интернет не уходил).
 const handoff = /#file=([\w-]+)/.exec(location.hash);
