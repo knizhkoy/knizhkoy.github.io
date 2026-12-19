@@ -57,7 +57,8 @@ test('на месте примеры, шрифты и все шаблоны', ()
 });
 
 // Служебные файлы подтверждения прав (Яндекс Вебмастер) — не страницы сайта.
-const pageFiles = () => htmlFiles(SITE).filter((f) => !/[\\/]yandex_[0-9a-f]+\.html$/.test(f));
+// 404.html — без адреса и не для поиска.
+const pageFiles = () => htmlFiles(SITE).filter((f) => !/[\\/](yandex_[0-9a-f]+|404)\.html$/.test(f));
 
 test('у каждой страницы есть счётчик (stats.js), канонический адрес и место в карте сайта', () => {
   const sitemap = readFileSync(join(SITE, 'sitemap.xml'), 'utf8');

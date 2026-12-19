@@ -144,6 +144,7 @@ details.step > summary { font-family: var(--display); font-weight: 700; font-siz
   .drop.hero-drop:hover { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 var(--accent); background: var(--paper); border-color: var(--ink); }
 }
 @media (hover: none) {
+  .btn:not(.primary):not(.yellow):hover { background: var(--paper); } /* после нажатия кнопка не остаётся жёлтой */
   .mouse { display: none; }
 }
 .drop small { display: block; text-wrap: balance; color: var(--muted); margin-top: 8px; font-size: 14px; }
@@ -208,8 +209,10 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .images li { background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; padding: 6px; text-align: center; font-size: 13px; }
 .images img { width: 100%; height: 90px; object-fit: cover; border-radius: 2px; display: block; }
 .images .cap { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; }
+#add-photo { margin-top: 12px; }
+.actions #add-photo { margin-top: 0; }
 .images .row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-family: var(--mono); font-size: 12px; }
-.images button { font: inherit; border: 2px solid var(--ink); background: var(--paper); border-radius: 4px; padding: 0 7px; cursor: pointer; }
+.images button { font: inherit; color: var(--ink); border: 2px solid var(--ink); background: var(--paper); border-radius: 4px; padding: 0 7px; cursor: pointer; }
 .images .row button { min-width: 36px; min-height: 32px; font-size: 16px; } /* стрелки — чтобы попасть пальцем */
 .images .del { margin-top: 5px; width: 100%; color: var(--muted); font-size: 12.5px; }
 .images .del:hover { color: var(--accent-dark); border-color: var(--accent); }

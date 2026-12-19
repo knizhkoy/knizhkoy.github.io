@@ -932,7 +932,7 @@ test.describe('айфон: PDF сохраняется через меню тел
     await page.setInputFiles('#file', makePng('ios.png', 600, 900, [120, 40, 160]));
     await page.evaluate(() => (window.refuse = true));
     await page.click('[data-action="main"]');
-    await expect(page.locator('#ios-file')).toContainText('Сохранить в Файлы');
+    await expect(page.locator('#ios-file')).toContainText('Сохранить в Файлах');
     await expect(page.locator('#ios-file button')).toBeInViewport({ ratio: 1 });
     await page.evaluate(() => (window.refuse = false));
     await page.click('#ios-file button');

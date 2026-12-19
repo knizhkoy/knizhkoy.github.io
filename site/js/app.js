@@ -299,7 +299,7 @@ function renderImages() {
   state.images.forEach((im, i) => {
     const li = document.createElement('li');
     li.innerHTML =
-      `<img alt="">${im.pdf ? `<small class="cap">PDF, ${im.pages} стр.</small>` : ''}<div class="row"><button type="button" data-dir="-1" aria-label="Картинку ${i + 1} — на место раньше">←</button><span>${i + 1}${MODE !== 'merge' && i === 0 ? ' · обложка' : ''}</span>` +
+      `<img alt="">${im.pdf ? `<small class="cap">PDF, ${im.pages} стр.</small>` : MODE === 'minibook' && i === 0 ? '<small class="cap">обложка</small>' : ''}<div class="row"><button type="button" data-dir="-1" aria-label="Картинку ${i + 1} — на место раньше">←</button><span>${i + 1}</span>` +
       `<button type="button" data-dir="1" aria-label="Картинку ${i + 1} — на место позже">→</button></div><button type="button" class="del" aria-label="Убрать картинку ${i + 1}">✕ убрать</button>`;
     const img = li.querySelector('img');
     if (im.url) img.src = im.url;
@@ -611,7 +611,7 @@ function forgetDownload() {
 
 /**
  * Айфон не скачивает PDF, а открывает его вместо страницы — сайт с книжкой пропадает (проверено 19.12.2026).
- * Поэтому открываем меню айфона: там «Сохранить в Файлы» и «Напечатать». Меню закрыли или файл собирался
+ * Поэтому открываем меню айфона: там «Сохранить в Файлах» и «Напечатать». Меню закрыли или файл собирался
  * долго и Safari ждёт нового нажатия — остаётся кнопка.
  */
 function saveOnIphone(file, near) {
@@ -619,7 +619,7 @@ function saveOnIphone(file, near) {
   const box = document.createElement('p');
   box.id = 'ios-file';
   box.className = 'info';
-  box.innerHTML = '<strong>Файл готов.</strong> В меню айфона выберите «Сохранить в Файлы» или «Напечатать».<button class="btn" type="button">Открыть меню ещё раз</button>';
+  box.innerHTML = '<strong>Файл готов.</strong> В меню айфона выберите «Сохранить в Файлах» или «Напечатать».<button class="btn" type="button">Открыть меню ещё раз</button>';
   const open = () => navigator.share({ files: [file] }).catch(() => {});
   box.querySelector('button').onclick = open;
   showNear(box, near);
