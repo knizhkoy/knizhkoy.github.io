@@ -5,6 +5,9 @@
 export const PDF = 'application/pdf,.pdf';
 export const IMAGES = 'image/*';
 
+// iPhone и iPad (iPad называет себя Mac, но у него сенсорный экран).
+export const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
 /** Открыть выбор файлов только одного вида. */
 export function pickBy(input, accept) {
   const all = input.accept;

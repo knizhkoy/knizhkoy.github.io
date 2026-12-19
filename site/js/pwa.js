@@ -3,6 +3,15 @@
 // Обновления приходят сами: sw.js всегда сверяется с сервером.
 
 import { sweep } from './handoff.js';
+import { IOS } from './pick.js';
+
+// Айфон открывает PDF вместо страницы. Готовые шаблоны — в новой вкладке: каталог остаётся на месте.
+if (IOS) {
+  for (const a of document.querySelectorAll('a[download]')) {
+    a.removeAttribute('download');
+    a.target = '_blank';
+  }
+}
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => {

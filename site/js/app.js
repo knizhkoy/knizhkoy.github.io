@@ -19,7 +19,7 @@ import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord, pagesWord, shortScheme } from './words.js';
 import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
 import { takeFiles } from './handoff.js';
-import { splitPick, pickBy, PDF, IMAGES } from './pick.js';
+import { splitPick, pickBy, PDF, IMAGES, IOS } from './pick.js';
 
 const main = document.querySelector('main[data-mode]');
 const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures' | 'poster' | 'merge' | 'calendar'
@@ -606,18 +606,42 @@ function forgetDownload() {
   }
   if (lastUrl) URL.revokeObjectURL(lastUrl);
   lastUrl = null;
+  $('ios-file')?.remove();
 }
 
-function saveBytes(bytes, name, type = 'application/pdf') {
+/**
+ * Айфон не скачивает PDF, а открывает его вместо страницы — сайт с книжкой пропадает (проверено 19.12.2026).
+ * Поэтому открываем меню айфона: там «Сохранить в Файлы» и «Напечатать». Меню закрыли или файл собирался
+ * долго и Safari ждёт нового нажатия — остаётся кнопка.
+ */
+function saveOnIphone(file, near) {
+  $('ios-file')?.remove();
+  const box = document.createElement('p');
+  box.id = 'ios-file';
+  box.className = 'info';
+  box.innerHTML = '<strong>Файл готов.</strong> В меню айфона выберите «Сохранить в Файлы» или «Напечатать».<button class="btn" type="button">Открыть меню ещё раз</button>';
+  const open = () => navigator.share({ files: [file] }).catch(() => {});
+  box.querySelector('button').onclick = open;
+  showNear(box, near);
+  open();
+}
+
+function saveBytes(bytes, name, near, type = 'application/pdf') {
   const blob = new Blob([bytes], { type });
   if (lastUrl) URL.revokeObjectURL(lastUrl);
   lastUrl = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = lastUrl;
-  a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
+  const file = new File([blob], name, { type });
+  if (IOS && navigator.canShare?.({ files: [file] })) {
+    saveOnIphone(file, near);
+    return lastUrl; // «Открыть файл» не нужна: просмотр есть в меню айфона
+  } else {
+    const a = document.createElement('a');
+    a.href = lastUrl;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
   const open = $('open-last');
   if (open) {
     open.href = lastUrl;
@@ -671,10 +695,18 @@ async function download(kind, btn) {
   clearError();
   if (kind === 'template' && !$('tpl-title').value.trim() && !$('tpl-author').value.trim()) {
     // Ничего не вписали — отдаём готовый файл (30 КБ): сборка на месте тянет больше мегабайта, на телефоне это 7 секунд.
-    const a = document.createElement('a');
-    a.href = `../shablony/${$('tpl-theme').selectedOptions[0].dataset.file}`;
-    a.download = '';
-    a.click();
+    const file = $('tpl-theme').selectedOptions[0].dataset.file;
+    const url = `../shablony/${file}`;
+    if (IOS) {
+      const r = await fetch(url).catch(() => null);
+      if (!r?.ok) return showError('Шаблон не загрузился — проверьте интернет и попробуйте ещё раз.', near);
+      saveBytes(await r.arrayBuffer(), file, near);
+    } else {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '';
+      a.click();
+    }
     goal('download', { mode: MODE, kind, theme: $('tpl-theme').value });
     showSaveSite(kind);
     return;
@@ -684,7 +716,7 @@ async function download(kind, btn) {
     const c = await engine();
     if (kind === 'test') {
       const [regular] = await fonts();
-      saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: paper(), flip: $('flip').value }), 'пробный_лист.pdf');
+      saveBytes(await c.composeDuplexTestSheet({ fontBytes: regular, paper: paper(), flip: $('flip').value }), 'пробный_лист.pdf', near);
       goal('download', { mode: MODE, kind });
       return;
     }
@@ -700,12 +732,12 @@ async function download(kind, btn) {
         author: $('tpl-author').value.trim(),
       });
       const { bytes } = await c.composeMiniBook8(tpl, planMiniBook8(8), { guides: true });
-      saveBytes(bytes, (THEMES[theme] || THEMES.pustoy).file);
+      saveBytes(bytes, (THEMES[theme] || THEMES.pustoy).file, near);
       goal('download', { mode: MODE, kind, theme });
       showSaveSite(kind);
       return;
     }
-    saveBytes(await build(kind), outName(kind === 'fronts' || kind === 'backs' ? kind : 'main'));
+    saveBytes(await build(kind), outName(kind === 'fronts' || kind === 'backs' ? kind : 'main'), near);
     goal('download', { mode: MODE, kind, pages: state.pageCount });
     showSaveSite(kind);
   } catch (e) {
@@ -724,7 +756,7 @@ function showSaveSite(kind) {
   // «лицевые/обороты»); иначе — у нажатой (например, «Скачать шаблон»).
   const main = document.querySelector('[data-action="main"]');
   const btn = main && main.offsetParent !== null ? main : document.querySelector(`[data-action="${kind}"]`);
-  const place = btn && (btn.closest('.actions') || btn.parentElement);
+  const place = $('ios-file') || (btn && (btn.closest('.actions') || btn.parentElement)); // айфон: сначала — «Файл готов»
   if (!place) return;
   if ($('save-site')) {
     if (place.nextElementSibling !== $('save-site')) place.after($('save-site'));
@@ -917,7 +949,7 @@ function wire() {
           },
           () => $('memo').select(),
         );
-      } else if (a === 'memo-txt') saveBytes(new TextEncoder().encode('﻿' + $('memo').value.replace(/\n/g, '\r\n')), 'памятка.txt', 'text/plain;charset=utf-8');
+      } else if (a === 'memo-txt') saveBytes(new TextEncoder().encode('﻿' + $('memo').value.replace(/\n/g, '\r\n')), 'памятка.txt', btn.closest('.actions'), 'text/plain;charset=utf-8');
       else if (a === 'check') runCheck();
       else if (a === 'advice') runAdvice();
       else if (a === 'share') sharePdf(btn);

@@ -905,3 +905,54 @@ test('фото из галереи Android (имя — номер): файл н�
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('[data-action="main"]')]);
   expect(file.suggestedFilename()).toBe('фото.pdf');
 });
+
+test.describe('айфон: PDF сохраняется через меню телефона, страница остаётся на месте', () => {
+  test.use({
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1',
+    hasTouch: true, isMobile: true, viewport: { width: 393, height: 660 },
+  });
+  test.beforeEach(({ page }) =>
+    page.addInitScript(() => {
+      window.shared = [];
+      Object.defineProperty(navigator, 'canShare', { value: () => true });
+      Object.defineProperty(navigator, 'share', {
+        value: async ({ files }) => {
+          window.shared.push(files[0].name);
+          if (window.refuse) throw new DOMException('нужно нажатие', 'NotAllowedError');
+        },
+      });
+    }));
+  const shared = (page) => page.evaluate(() => window.shared);
+
+  test('книжка: «Скачать» открывает меню; не открылось — рядом кнопка', async ({ page }) => {
+    const errors = watchErrors(page);
+    let downloads = 0;
+    page.on('download', () => downloads++);
+    await page.goto('/knizhka-iz-lista/');
+    await page.setInputFiles('#file', makePng('ios.png', 600, 900, [120, 40, 160]));
+    await page.evaluate(() => (window.refuse = true));
+    await page.click('[data-action="main"]');
+    await expect(page.locator('#ios-file')).toContainText('Сохранить в Файлы');
+    await expect(page.locator('#ios-file button')).toBeInViewport({ ratio: 1 });
+    await page.evaluate(() => (window.refuse = false));
+    await page.click('#ios-file button');
+    expect(await shared(page)).toEqual(['книжка из картинок_для_печати.pdf', 'книжка из картинок_для_печати.pdf']);
+    await page.setInputFiles('#file', makePng('ios2.png', 600, 900, [10, 40, 160]));
+    await expect(page.locator('#ios-file'), 'книжка изменилась — старый файл не предлагаем').toHaveCount(0);
+    expect(downloads).toBe(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('шаблон и календарь — тоже через меню; в каталоге PDF открывается новой вкладкой', async ({ page }) => {
+    await page.goto('/knizhka-iz-lista/');
+    await page.click('[data-action="template"]');
+    await expect.poll(() => shared(page)).toEqual(['knizhka-malyshka-beregite-rasteniya.pdf']);
+    await page.goto('/kalendar-2027/');
+    await expect(page.locator('#preview img.on')).toBeVisible();
+    await page.click('[data-action="main"]');
+    await expect.poll(() => shared(page)).toEqual(['календарь_2027.pdf']);
+    await page.goto('/shablony/');
+    await expect(page.locator('.tpl a.btn').first()).toHaveAttribute('target', '_blank');
+    await expect(page.locator('a[download]')).toHaveCount(0);
+  });
+});
