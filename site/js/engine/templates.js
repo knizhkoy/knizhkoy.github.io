@@ -86,6 +86,7 @@ export const THEMES = Object.freeze({
     group: 'urok',
     file: 'knizhka-malyshka-beregite-zhivotnyh.pdf',
     name: 'Берегите животных',
+    page: 'beregite-zhivotnyh/',
     where: '3 класс, окружающий мир',
     title: 'Берегите животных',
     pages: ['Зачем нужны животные', 'Животные моего края', 'Красная книга', 'Чем люди вредят животным', 'Как беречь животных', 'Что могу сделать я'],
