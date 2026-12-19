@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const SKIP = new Set(['vendor', 'fonts', 'primer', 'css', 'js']);
@@ -72,7 +73,28 @@ function pages(dir) {
 
 // Канонический адрес, счётчик (stats.js) и установка как приложение (pwa.js) — сразу перед </head>, одним блоком.
 // Плюс превью ссылки для ВК и Telegram (Open Graph): заголовок, описание и картинка og.png.
-function headExtras(html, prefix, url) {
+const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const h1Of = (html) => plain((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+
+/** Хлебные крошки для поисковиков: главная › раздел › страница (названия — из H1). */
+function crumbs(html, rel) {
+  const dirs = rel.slice(0, -1);
+  if (!dirs.length) return '';
+  const items = [{ name: 'Книжкой', item: SITE_URL }];
+  dirs.forEach((_, i) => {
+    const last = i === dirs.length - 1;
+    const path = dirs.slice(0, i + 1);
+    items.push({ name: last ? h1Of(html) : h1Of(readFileSync(join(SITE, ...path, 'index.html'), 'utf8')), item: SITE_URL + path.map((p) => `${p}/`).join('') });
+  });
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data)}</script>\n`;
+}
+
+function headExtras(html, prefix, url, rel) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Книжкой';
   const desc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
   const ogTitle = title.replace(/\s*\|\s*Книжкой$/, '').replace(/"/g, '&quot;');
@@ -89,9 +111,27 @@ function headExtras(html, prefix, url) {
     `<link rel="preload" href="${prefix}fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n` +
     `<link rel="preload" href="${prefix}fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n` +
     `<link rel="apple-touch-icon" href="${prefix}icons/apple-touch-icon.png">\n` +
+    crumbs(html, rel) +
     `<script type="module" src="${prefix}js/stats.js"></script>\n<script type="module" src="${prefix}js/pwa.js"></script>\n<!-- /head-extras -->\n`;
   const clean = html.replace(/<!-- head-extras -->[\s\S]*?<!-- \/head-extras -->\n/, '');
   return clean.replace('</head>', `${block}</head>`);
+}
+
+// Дата в карте сайта — когда менялось содержание (заголовок, описание, текст), а не шапка или подвал.
+const git = (...args) => {
+  try {
+    return execFileSync(process.env.GIT || 'git', args, { cwd: SITE, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return '';
+  }
+};
+const oldMap = readFileSync(join(SITE, 'sitemap.xml'), 'utf8');
+const content = (html) => [/<title>[^<]*/, /name="description" content="[^"]*/, /<main[\s\S]*<\/main>/].map((re) => (html.match(re) || [''])[0]).join('\n').replace(/\r/g, '');
+function changedOn(html, rel, url) {
+  const path = rel.join('/');
+  const today = new Date().toLocaleDateString('sv'); // ГГГГ-ММ-ДД
+  if (content(git('show', `HEAD:./${path}`)) !== content(html)) return today;
+  return (oldMap.match(new RegExp(`<loc>${url}</loc><lastmod>([\\d-]+)`)) || [])[1] || git('log', '-1', '--format=%cs', '--', path).trim() || today;
 }
 
 const urls = [];
@@ -102,9 +142,9 @@ for (const file of pages(SITE).sort()) {
   const prefix = '../'.repeat(depth);
   const section = depth > 0 ? rel[0] : '';
   const url = SITE_URL + rel.slice(0, -1).map((p) => `${p}/`).join('');
-  urls.push(url);
   const html = readFileSync(file, 'utf8');
-  const next = headExtras(html, prefix, url)
+  urls.push([url, changedOn(html, rel, url)]);
+  const next = headExtras(html, prefix, url, rel)
     .replace(/<header class="top">[\s\S]*?<\/header>/, header(prefix, section))
     .replace(/<footer class="foot">[\s\S]*?<\/footer>/, footer(prefix))
     .replace(/<!-- contact -->[\s\S]*?<!-- \/contact -->/, `<!-- contact -->${CONTACT}<!-- /contact -->`)
@@ -123,7 +163,7 @@ console.log(`Готово, обновлено страниц: ${changed}`);
 // Карта сайта и robots.txt — для Яндекса и Google.
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') +
+  urls.map(([u, date]) => `  <url><loc>${u}</loc><lastmod>${date}</lastmod></url>`).join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(SITE, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
