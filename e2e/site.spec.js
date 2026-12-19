@@ -250,7 +250,7 @@ test.describe('на телефоне всё нужное — на экране, 
     await tpl.click();
     await page.waitForURL(/\/shablony\/$/);
     const pics = page.locator('.tpl img');
-    await expect(pics).toHaveCount(13);
+    await expect(pics).toHaveCount(17);
     await pics.last().scrollIntoViewIfNeeded();
     await expect.poll(() => pics.last().evaluate((i) => i.naturalWidth)).toBe(640);
   });

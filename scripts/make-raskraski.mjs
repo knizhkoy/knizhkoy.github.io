@@ -69,6 +69,7 @@ for (const book of BOOKS) {
   console.log(`  ${file}.pdf — ${Math.round(bytes.length / 1024)} КБ`);
 }
 await webp(spread(pages(BOOKS[0], 'color'), 300, 20), 1300, 908, 'primer.webp');
+await webp(spread(pages(BOOKS.find((b) => b.id === 'krasnaya-kniga'), 'color'), 300, 20), 1300, 908, '../krasnaya-kniga/primer.webp');
 await browser.close();
 
 // Карточки на странице — из того же списка.
