@@ -30,12 +30,12 @@ function pages(book, mode) {
   const words = book.title.split(' ');
   const lines = book.title.length > 14 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [book.title];
   const cover = lines.map((t, i) => `<text class="b" x="${W / 2}" y="${(lines.length > 1 ? 14 : 18) + i * 8}" font-size="7">${t}</text>`).join('') + pic(book.cover, 10.5, 27, 53, mode) + `<text class="s" x="9" y="94" font-size="3.6" style="text-anchor:start">Раскрасил(а)</text><path d="M32 94.6 H66" stroke="#888" stroke-width=".3"/>`;
-  const inner = book.pages.map(([name, w], i) => {
+  const inner = book.pages.map(([name, w, shape], i) => {
     const digit = /^\d$/.test(w);
     const frame = `<rect x="9" y="11" width="56.25" height="60" fill="none" stroke="#888" stroke-width=".4" stroke-dasharray="1.6 1.2"/>`;
-    return (name ? pic(name, digit ? 11 : 8, 9, digit ? 52 : 58, mode) : frame) + (digit ? `<text class="w" x="${W / 2}" y="90" font-size="30">${w}</text>` : word(w, 86)) + `<text class="s" x="${W / 2}" y="101" font-size="3">${i + 2}</text>`;
+    return (name ? pic(name, shape ? 17 : digit ? 11 : 8, shape ? 17 : 9, shape ? 50 : digit ? 52 : 58, mode) : frame) + (shape ? pic(shape, 5, 5, 17, mode) : '') + (digit ? `<text class="w" x="${W / 2}" y="90" font-size="30">${w}</text>` : word(w, 86)) + `<text class="s" x="${W / 2}" y="101" font-size="3">${i + 2}</text>`;
   });
-  const back = pic('molodec', 17, 24, 40, mode) + `<text class="b" x="${W / 2}" y="76" font-size="8">Молодец!</text><text class="s" x="${W / 2}" y="98" font-size="2.8">Ещё книжки — книжкой.рф</text>`;
+  const back = `<text class="s" x="${W / 2}" y="4.6" font-size="2.6">щель прорезает взрослый</text>` + pic('molodec', 17, 24, 40, mode) + `<text class="b" x="${W / 2}" y="76" font-size="8">Молодец!</text><text class="s" x="${W / 2}" y="98" font-size="2.8">Ещё книжки — книжкой.рф</text>`;
   return [cover, ...inner, back].map(svg);
 }
 

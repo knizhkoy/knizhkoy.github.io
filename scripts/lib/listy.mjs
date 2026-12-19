@@ -20,7 +20,7 @@ export const pic = (name, x, y, size, mode = 'color') => `<svg class="pic ${mode
 export const text = (t, x, y, size, cls = 'b', extra = '') => `<text class="${cls}" x="${x}" y="${y}" font-size="${size}"${extra}>${t}</text>`;
 export const rule = (x1, x2, y) => `<path class="rule" d="M${x1} ${y} H${x2}"/>`;
 export const sheet = (o, inner, foot = true) =>
-  `<svg class="sheet" width="${o.w}mm" height="${o.h}mm" viewBox="0 0 ${o.w} ${o.h}"><rect width="${o.w}" height="${o.h}" fill="#fff"/>${inner}${foot ? text('книжкой.рф', o.w - 18, o.h - 4, 3, 's') : ''}</svg>`;
+  `<svg class="sheet" width="${o.w}mm" height="${o.h}mm" viewBox="0 0 ${o.w} ${o.h}"><rect width="${o.w}" height="${o.h}" fill="#fff"/>${inner}${foot ? text('книжкой.рф', o.w - 20, o.h - 7.4, 3, 's') : ''}</svg>`;
 export const fit = (t, max, width) => Math.min(max, width / (0.6 * t.length));
 
 /** Пишет <имя>.pdf и картинку <имя>.webp (первые листы рядом) для каждого набора листов. */

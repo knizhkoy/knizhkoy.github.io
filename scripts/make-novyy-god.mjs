@@ -10,14 +10,14 @@ const lines = (x1, x2, from, to, step) => {
 };
 
 /* ---------- письма ---------- */
-const frame = (color) => `<rect x="8" y="8" width="194" height="281" rx="7" fill="none" stroke="${color ? '#e0334c' : '#222'}" stroke-width="1.6"/><rect x="12" y="12" width="186" height="273" rx="5" fill="none" stroke="${color ? '#4ea35c' : '#222'}" stroke-width=".7" stroke-dasharray="4 3"/>`;
+const frame = (color) => `<rect x="8" y="8" width="194" height="276" rx="7" fill="none" stroke="${color ? '#e0334c' : '#222'}" stroke-width="1.6"/><rect x="12" y="12" width="186" height="268" rx="5" fill="none" stroke="${color ? '#4ea35c' : '#222'}" stroke-width=".7" stroke-dasharray="4 3"/>`;
 
 const letter = (mode) =>
   sheet(P, frame(mode === 'color') + pic('dedmoroz', 17, 17, 42, mode) + pic('elka', 151, 17, 42, mode) +
     text('Письмо', 105, 34, 14) + text('Деду Морозу', 105, 49, 14) +
     text('Здравствуй, Дедушка Мороз!', 20, 78, 9, 'b', left) + lines(20, 190, 92, 214, 11) +
     text('Меня зовут', 20, 230, 6, 'r', left) + rule(52, 124, 231) + text('мне', 128, 230, 6, 'r', left) + rule(140, 158, 231) + text('лет', 161, 230, 6, 'r', left) +
-    text('Мой адрес', 20, 243, 6, 'r', left) + rule(50, 190, 244) + pic('podarok', 24, 251, 28, mode) + pic('snegovik', 91, 250, 30, mode) + pic('varezhka', 158, 251, 28, mode));
+    text('Мой адрес', 20, 243, 6, 'r', left) + rule(50, 190, 244) + pic('podarok', 24, 249, 27, mode) + pic('snegovik', 91, 248, 28, mode) + pic('varezhka', 158, 249, 27, mode));
 
 const smile = (d, f) => `<circle cx="100" cy="100" r="84" fill="${f}"/><circle class="k" cx="70" cy="84" r="8"/><circle class="k" cx="130" cy="84" r="8"/><path d="${d}" fill="none"/>`;
 const small = () =>
@@ -26,7 +26,7 @@ const small = () =>
     text('Как я себя вёл или вела? Обведи', 20, 90, 7, 'b', left) +
     pic(smile('M60 118 Q100 162 140 118', '#ffd23c'), 34, 95, 32) + pic(smile('M66 130 H134', '#ffe9a8'), 89, 95, 32) + pic(smile('M62 140 Q100 108 138 140', '#cfe0f2'), 144, 95, 32) +
     text('Я мечтаю о подарке. Нарисуй или приклей картинку', 20, 141, 7, 'b', left) + '<rect x="20" y="147" width="170" height="92" rx="4" fill="none" stroke="#e0334c" stroke-width=".8" stroke-dasharray="3 2.4"/>' +
-    text('А тебе, Дедушка Мороз, я желаю', 20, 253, 7, 'b', left) + rule(20, 152, 267) + rule(20, 152, 278) + pic('podarok', 160, 256, 24));
+    text('А тебе, Дедушка Мороз, я желаю', 20, 253, 7, 'b', left) + rule(20, 152, 264) + rule(20, 152, 275) + pic('podarok', 160, 252, 24));
 
 const stamp = (x, y) =>
   `<g transform="rotate(-14 ${x} ${y})"><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#2f6fb5" stroke-width="1.1"/><circle cx="${x}" cy="${y}" r="14.5" fill="none" stroke="#2f6fb5" stroke-width=".5"/><text x="${x}" y="${y - 1}" font-size="5" style="font-weight:700;fill:#2f6fb5">ПОЧТА</text><text x="${x}" y="${y + 5}" font-size="3.7" style="font-weight:700;fill:#2f6fb5">ДЕДА МОРОЗА</text></g>`;
@@ -48,7 +48,7 @@ const fromFrost = (filled) =>
   sheet(P, frame(true) + pic('elka', 17, 17, 40) + pic('snegovik', 153, 17, 40) + text('Письмо', 105, 34, 14) + text('от Деда Мороза', 105, 49, 14) +
     text('Здравствуй,', 22, 80, 9.5, 'b', left) + rule(76, 186, 82) +
     (filled ? FROM.map((t, i) => text(t, 22, 98 + i * 10.6, 6.7, 'r', left)).join('') : lines(22, 188, 98, 218, 11)) +
-    text('Твой Дедушка Мороз', 22, 240, 9, 'b', left) + stamp(160, 238) + pic('podarok', 24, 250, 30) + pic('shar', 90, 250, 30) + pic('varezhka', 156, 250, 30));
+    text('Твой Дедушка Мороз', 22, 240, 9, 'b', left) + stamp(160, 238) + pic('podarok', 24, 248, 28) + pic('shar', 91, 248, 28) + pic('varezhka', 156, 248, 28));
 
 /* ---------- конверт: лист А4 складывается в конверт 162 × 114 мм ---------- */
 const envelope = () => {

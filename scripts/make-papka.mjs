@@ -21,7 +21,7 @@ const text = (t, x, y, size, cls = 'b', extra = '') => `<text class="${cls}" x="
 const P = { w: 210, h: 297 };
 const L = { w: 297, h: 210 };
 const FOOT = 'книжкой.рф';
-const sheet = (o, inner) => `<svg class="sheet" width="${o.w}mm" height="${o.h}mm" viewBox="0 0 ${o.w} ${o.h}"><rect width="${o.w}" height="${o.h}" fill="#fff"/>${inner}${text(FOOT, o.w - 18, o.h - 4, 3, 's')}</svg>`;
+const sheet = (o, inner) => `<svg class="sheet" width="${o.w}mm" height="${o.h}mm" viewBox="0 0 ${o.w} ${o.h}"><rect width="${o.w}" height="${o.h}" fill="#fff"/>${inner}${text(FOOT, o.w - 20, o.h - 7.4, 3, 's')}</svg>`;
 const fit = (t, max, width) => Math.min(max, width / (0.6 * t.length));
 
 /* ---------- содержание листов ---------- */
@@ -29,11 +29,11 @@ const set = (id) => BOOKS.find((b) => b.id === id).pages.filter(([n]) => n);
 
 /** Карточки: картинка и слово, 2 × 3 на листе, режутся по пунктиру. */
 const cards = (list) =>
-  sheet(P, list.map(([name, word], i) => {
+  sheet(P, list.map(([name, word, figure], i) => {
     const x = 8 + (i % 2) * 97;
-    const y = 8 + Math.floor(i / 2) * 93.5;
+    const y = 8 + Math.floor(i / 2) * 91.5;
     const w = word[0].toUpperCase() + word.slice(1);
-    return `<rect class="cut" x="${x}" y="${y}" width="97" height="93.5"/>${pic(name, x + 16, y + 5, 65)}${text(w, x + 48.5, y + 86, fit(w, 11, 84))}`;
+    return `<rect class="cut" x="${x}" y="${y}" width="97" height="91.5"/>${pic(name, figure ? x + 30 : x + 16, y + (figure ? 9 : 5), figure ? 60 : 65)}${figure ? pic(figure, x + 5, y + 5, 24) : ''}${text(w, x + 48.5, y + 86, fit(w, 11, 84))}`;
   }).join(''));
 
 const LOTO = ['elka', 'koshka', 'morkov', 'mashina', 'filin', 'podarok', 'sobaka', 'yabloko', 'svetofor', 'tigr', 'snegovik', 'korova', 'tykva', 'avtobus', 'medved', 'varezhka', 'kurica', 'grusha', 'velosiped', 'sterh', 'shar', 'krolik', 'limon', 'svinya'];
@@ -56,8 +56,8 @@ const lockers = () =>
   [0, 1, 2].map((s) =>
     sheet(P, LOCKERS.slice(s * 12, s * 12 + 12).map((n, i) => {
       const x = 10.5 + (i % 3) * 63;
-      const y = 8 + Math.floor(i / 3) * 70;
-      return `<rect class="cut" x="${x}" y="${y}" width="63" height="70"/>${pic(n, x + 8, y + 3, 47)}<path d="M${x + 8} ${y + 63} H${x + 55}" stroke="#888" stroke-width=".4"/>`;
+      const y = 8 + Math.floor(i / 3) * 68.5;
+      return `<rect class="cut" x="${x}" y="${y}" width="63" height="68.5"/>${pic(n, x + 8, y + 3, 47)}<path d="M${x + 8} ${y + 63} H${x + 55}" stroke="#888" stroke-width=".4"/>`;
     }).join('')),
   );
 
@@ -77,15 +77,15 @@ const weather = () => {
   const icons = [[sun, 'солнце'], [ICON.oblako, 'облака'], [ICON.dozhd, 'дождь'], [ICON.sneg, 'снег'], [ICON.veter, 'ветер']];
   return [
     sheet(L, text('Календарь погоды на неделю', 148.5, 20, 11) + days.map((d, i) => cell(12 + i * 54.8, 32, 52, 110) + text(d, 38 + i * 54.8, 42, 6.4) + `<rect class="cut" x="${18 + i * 54.8}" y="50" width="40" height="40"/>` + text('Сколько градусов?', 38 + i * 54.8, 104, 4, 's') + `<path d="M${22 + i * 54.8} 120 H${54 + i * 54.8}" stroke="#888" stroke-width=".4"/>`).join('') + text('Мы заметили:', 12, 162, 6, 'b', ' style="text-anchor:start"') + '<path d="M54 163 H285 M12 178 H285 M12 193 H262" stroke="#888" stroke-width=".4"/>'),
-    sheet(P, text('Значки для календаря: разрежьте, хватит на неделю', 105, 14, 5, 's') + [0, 1, 2, 3, 4].flatMap((row) => [0, 1, 2, 3].map((col) => `<rect class="cut" x="${25 + col * 40}" y="${24 + row * 48}" width="40" height="40"/>${pic(icons[row][0], 28 + col * 40, 25 + row * 48, 33)}`)).join('')),
+    sheet(P, text('Значки для календаря: разрежьте, хватит на неделю', 105, 14, 5, 's') + [0, 1, 2, 3, 4].flatMap((row) => [0, 1, 2, 3, 4].map((col) => `<rect class="cut" x="${10 + col * 38}" y="${24 + row * 48}" width="38" height="38"/>${pic(icons[row][0], 13 + col * 38, 25.5 + row * 48, 32)}`)).join('')),
   ];
 };
 
 const duty = () => {
-  const rows = [[ICON.posuda, 'Столовая'], [ICON.leyka, 'Цветы'], [ICON.knigi, 'Занятия']];
-  return [sheet(L, text('Мы дежурим', 148.5, 24, 14) + rows.map(([ic, t], i) => {
+  const rows = [[ICON.posuda, 'Столовая', 'разложить салфетки'], [ICON.leyka, 'Цветы', 'полить вместе со взрослым'], [ICON.knigi, 'Занятия', 'раздать карандаши']];
+  return [sheet(L, text('Мы дежурим', 148.5, 24, 14) + rows.map(([ic, t, job], i) => {
     const y = 36 + i * 54;
-    return `<rect class="box" x="14" y="${y}" width="268" height="48" rx="3"/>${pic(ic, 20, y + 4, 40)}${text(t, 92, y + 28, 10)}` + [0, 1].map((k) => `<rect class="cut" x="${134 + k * 74}" y="${y + 6}" width="66" height="36"/>` + text('имя или фото', 167 + k * 74, y + 25.5, 4, 's')).join('');
+    return `<rect class="box" x="14" y="${y}" width="268" height="48" rx="3"/>${pic(ic, 20, y + 4, 40)}${text(t, 95, y + 24, 10)}${text(job, 95, y + 33, 4.4, 's')}` + [0, 1].map((k) => `<rect class="cut" x="${134 + k * 74}" y="${y + 6}" width="66" height="36"/>` + text('имя или фото', 167 + k * 74, y + 25.5, 4, 's')).join('');
   }).join(''))];
 };
 
@@ -125,7 +125,7 @@ const garland = () => {
   const flag = (it, x) => `<path d="M${x} 12 H${x + 130} V150 L${x + 65} 196 L${x} 150 Z" fill="#fff" stroke="#222" stroke-width="1"/><path d="M${x} 24 H${x + 130}" class="cut"/><circle cx="${x + 14}" cy="18" r="2" fill="none" stroke="#777" stroke-width=".4"/><circle cx="${x + 116}" cy="18" r="2" fill="none" stroke="#777" stroke-width=".4"/>` +
     (it[0] === '*' ? pic(it.slice(1), x + 15, 34, 100, 'line') : `<text x="${x + 65}" y="138" font-size="128" style="font-weight:700;fill:#fff;stroke:#222;stroke-width:1.4">${it}</text>`);
   const out = [];
-  for (let i = 0; i < items.length; i += 2) out.push(sheet(L, flag(items[i], 12) + (items[i + 1] ? flag(items[i + 1], 155) : '')));
+  for (let i = 0; i < items.length; i += 2) out.push(sheet(L, flag(items[i], 12) + (items[i + 1] ? flag(items[i + 1], 155) : '') + (i + 2 >= items.length ? text('Порядок: С, пропуск, НОВЫМ, ёлка, ГОДОМ, Дед Мороз, снеговик. Прокалывает дырочки и вешает гирлянду взрослый.', 120, 203, 4.2, 's') : '')));
   return out;
 };
 
@@ -137,6 +137,14 @@ const steps = (title, list, cols) => {
     const y = 30 + Math.floor(i / cols) * 86;
     return `<rect class="box" x="${x + 2}" y="${y}" width="${w - 4}" height="82" rx="3"/>${pic(n, x + (w - 54) / 2, y + 8, 54)}<circle cx="${x + 10}" cy="${y + 8.5}" r="5.5" fill="#ffd200" stroke="#333" stroke-width=".4"/>${text(i + 1, x + 10, y + 10.8, 6.4)}${text(t, x + w / 2, y + 75, fit(t, 8, w - 10))}`;
   }).join(''));
+};
+const WASH = [['kran', 'Открой воду'], ['voda', 'Намочи руки'], ['mylo', 'Возьми мыло'], ['ladoni', 'Потри ладошки'], ['voda', 'Смой пену'], ['polotence', 'Вытри руки']];
+const nowThen = () => {
+  const list = [['myach', 'Игра'], ['zavtrak', 'Завтрак'], ['zanyatie', 'Занятие'], ['progulka', 'Прогулка'], ['obed', 'Обед'], ['son', 'Сон']];
+  return [
+    sheet(L, text('Сейчас — потом', 148.5, 24, 13) + [['Сейчас', 16], ['Потом', 153]].map(([t, x]) => `<rect class="box" x="${x}" y="36" width="128" height="152" rx="5"/>${text(t, x + 64, 54, 12)}<rect class="cut" x="${x + 14}" y="66" width="100" height="108"/>${text('сюда кладём карточку', x + 64, 122, 5, 's')}`).join('') + '<path d="M144 112 h8 m-3 -3 l3 3 l-3 3" stroke="#333" stroke-width="1" fill="none"/>'),
+    cards(list),
+  ];
 };
 const DRESS = [['kolgotki', 'Колготки'], ['shtany', 'Штаны'], ['kofta', 'Кофта'], ['botinki', 'Ботинки'], ['shapka', 'Шапка'], ['kurtka', 'Куртка']];
 const DAY = [['myach', 'Зарядка'], ['zavtrak', 'Завтрак'], ['zanyatie', 'Занятие'], ['progulka', 'Прогулка'], ['obed', 'Обед'], ['son', 'Сон'], ['yabloko', 'Полдник'], ['domoy', 'Домой']];
@@ -155,10 +163,10 @@ const medals = () => {
 };
 
 const diploma = () => {
-  const one = (y) => `<rect x="10" y="${y + 8}" width="190" height="132" rx="5" fill="#fffdf4" stroke="#b30062" stroke-width="1.6"/><rect x="14" y="${y + 12}" width="182" height="124" rx="3" fill="none" stroke="#ffd200" stroke-width="1.6"/>` +
+  const one = (y) => `<rect x="10" y="${y + 8}" width="190" height="128" rx="5" fill="#fffdf4" stroke="#b30062" stroke-width="1.6"/><rect x="14" y="${y + 12}" width="182" height="120" rx="3" fill="none" stroke="#ffd200" stroke-width="1.6"/>` +
     pic('zvezda', 20, y + 17, 30) + pic('zvezda', 160, y + 17, 30) + text('ГРАМОТА', 105, y + 42, 17) + text('награждается', 105, y + 54, 6, 's') +
     [68, 88, 102].map((dy) => `<path d="M34 ${y + dy} H176" stroke="#666" stroke-width=".4"/>`).join('') + text('за', 27, y + 88, 7) +
-    `<path d="M34 ${y + 124} H84 M126 ${y + 124} H176" stroke="#666" stroke-width=".4"/>` + text('дата', 59, y + 130, 4, 's') + text('воспитатель', 151, y + 130, 4, 's');
+    `<path d="M34 ${y + 121} H84 M126 ${y + 121} H176" stroke="#666" stroke-width=".4"/>` + text('дата', 59, y + 127, 4, 's') + text('воспитатель', 151, y + 127, 4, 's');
   return [sheet(P, one(0) + '<path class="cut" d="M0 148.5 H210"/>' + one(148.5))];
 };
 
@@ -173,6 +181,8 @@ const invite = () => {
 const SHEETS = {
   'odevaemsya-na-progulku': [steps('Одеваемся на прогулку', DRESS, 3)],
   'rasporyadok-dnya': [steps('Наш день', DAY, 4)],
+  'moem-ruki': [steps('Моем руки', WASH, 3)],
+  'seychas-potom': nowThen(),
   medalki: medals(),
   gramota: diploma(),
   'priglashenie-na-utrennik': invite(),
@@ -241,8 +251,8 @@ const META = {
   kartochki: [
     ['kartochki-domashnie-zhivotnye', 'Домашние животные', '3–6 лет', 'Кошка, собака, корова, свинья, курица, кролик.'],
     ['kartochki-ovoshchi-i-frukty', 'Овощи и фрукты', '3–6 лет', 'Морковь, огурец, тыква, яблоко, груша, лимон.'],
-    ['kartochki-figury', 'Фигуры', '3–6 лет', 'Круг, квадрат, треугольник, прямоугольник, овал, звезда — на знакомых предметах.'],
-    ['kartochki-doroga', 'Дорога и транспорт', '4–7 лет', 'Светофор, переход, знак, машина, автобус, велосипед.'],
+    ['kartochki-figury', 'Фигуры', '3–6 лет', 'Фигура и похожий предмет рядом: круг и часы, квадрат и окно, овал и яйцо.'],
+    ['kartochki-doroga', 'Дорога и транспорт', '4–7 лет', 'Светофор, зебра, знак перехода, машина, автобус, велосипед. Правило: остановись, посмотри, переходи со взрослым, когда машины остановились.'],
     ['kartochki-krasnaya-kniga', 'Животные Красной книги', '5–8 лет', 'Тигр, белый медведь, филин, зубр, стерх, выхухоль.'],
     ['kartochki-emocii', 'Эмоции', '3–7 лет', 'Радость, грусть, злость, удивление, страх, спокойствие. Покажи, какое у тебя сейчас настроение.'],
   ],
@@ -253,12 +263,14 @@ const META = {
   ],
   gruppa: [
     ['kartinki-na-shkafchiki', 'Картинки на шкафчики', '36 штук, 3 листа', 'Звери, овощи, игрушки, машины. Под каждой — место для имени.'],
-    ['kalendar-pogody', 'Календарь погоды', '2 листа', 'Неделя с понедельника по пятницу и значки: солнце, облака, дождь, снег, ветер.'],
+    ['kalendar-pogody', 'Календарь погоды', '2 листа', 'Неделя с понедельника по пятницу и 25 значков: солнце, облака, дождь, снег, ветер.'],
     ['rasporyadok-dnya', 'Распорядок дня', '3–5 лет', 'Восемь картинок по порядку: от зарядки до «домой». Ребёнок видит, что будет дальше.'],
+    ['seychas-potom', 'Сейчас — потом', '3–5 лет, 2 листа', 'Доска на две карточки и шесть карточек: игра, завтрак, занятие, прогулка, обед, сон. Помогает ребёнку понять, что будет дальше.'],
+    ['moem-ruki', 'Моем руки', '3–5 лет', 'Шесть картинок по порядку. Повесить над раковиной.'],
     ['odevaemsya-na-progulku', 'Одеваемся на прогулку', '3–5 лет', 'Шесть картинок с номерами: колготки, штаны, кофта, ботинки, шапка, куртка. Повесить у шкафчиков.'],
     ['medalki', 'Медальки', '6 штук на листе', 'За доброту, за улыбку, за любознательность, лучший художник, за помощь, молодец. Внизу место для имени.'],
     ['gramota', 'Грамота', '2 штуки на листе', 'Пустые строки: кого награждаем и за что. Размер каждой — половина листа А4.'],
-    ['ugolok-dezhurstva', 'Мы дежурим', 'уголок дежурства', 'Столовая, цветы, занятия. По два места для имени или фото.'],
+    ['ugolok-dezhurstva', 'Мы дежурим', 'уголок дежурства', 'Столовая, цветы, занятия: что сделать и по два места для имени или фото.'],
   ],
 };
 let html = readFileSync(`${DIR}index.html`, 'utf8');
