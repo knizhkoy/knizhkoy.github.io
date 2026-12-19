@@ -1,13 +1,11 @@
 // Прописи для дошкольников — site/shablony/propisi/. Запуск: node scripts/make-propisi.mjs (нужен Edge).
 // Буквы одной линией — site/js/propisi-bukvy.js (те же, что в прописи со своим именем на странице).
-import { P, pic, text, sheet, publish, fillCards } from './lib/listy.mjs';
-import { GLYPHS, placeWord, wordWidth } from '../site/js/propisi-bukvy.js';
+import { P, pic, text, sheet, trace as word, publish, fillCards } from './lib/listy.mjs';
+import { GLYPHS, wordWidth } from '../site/js/propisi-bukvy.js';
 
 const LEFT = 15;
 const WIDTH = 180;
 const guides = (y, h) => `<path d="M${LEFT} ${y} h${WIDTH} M${LEFT} ${y + h} h${WIDTH}" stroke="#9fc3dd" stroke-width=".3" fill="none"/>`;
-const word = (w, x, y, h, dash = true, weight = dash ? 0.7 : 1.8) =>
-  placeWord(w).map((g) => `<path transform="translate(${(x + (g.x * h) / 100).toFixed(2)} ${y}) scale(${h / 100})" d="${g.d}" fill="none" stroke="${dash ? '#777' : '#222'}" stroke-width="${(weight * 100) / h}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${160 / h} ${200 / h}"` : ''}/>`).join('');
 /** Строчка одинаковых букв; part — какую часть строки занять, дальше ребёнок пишет сам. */
 const row = (ch, y, h, part = 1) => {
   const w = (GLYPHS[ch][0] * h) / 100;

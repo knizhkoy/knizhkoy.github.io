@@ -1,7 +1,5 @@
 // Таблица умножения — site/shablony/tablica-umnozheniya/. Запуск: node scripts/make-tablica.mjs (нужен Edge).
-import { P, L, pic, text, sheet, publish, fillCards } from './lib/listy.mjs';
-import { composeMiniBook8 } from '../site/js/engine/compose.js';
-import { planMiniBook8 } from '../site/js/engine/layouts.js';
+import { P, L, pic, text, sheet, minibook, publish, fillCards } from './lib/listy.mjs';
 
 const DIR = 'site/shablony/tablica-umnozheniya/';
 const COLOR = { 2: '#ffd9dd', 3: '#ffe3b8', 4: '#fff3ae', 5: '#dff0c8', 6: '#c9ecdd', 7: '#cfe9f7', 8: '#d9dcf7', 9: '#eed8f3' };
@@ -43,15 +41,13 @@ const square = (filled) => {
 
 /* ---------- книжка из одного листа ---------- */
 const W = 74.25;
-const H = 105;
-const pg = (inner) => `<svg class="sheet" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
-const colPage = (n, no) => pg(`<rect x="7" y="7" width="${W - 14}" height="13" rx="3" fill="${COLOR[n]}" stroke="#333" stroke-width=".4"/>` + text(`Умножаем на ${n}`, W / 2, 15.8, 6.4) + TEN.map((k, j) => text(`${n} × ${k} =`, W / 2 + 6, 29 + j * 7.4, 6.2, 'r', right) + text(n * k, W / 2 + 9, 29 + j * 7.4, 6.2, 'b', left)).join('') + text(no, W / 2, 101, 3, 's'));
-const two = (no) => pg([2, 3].map((n, i) => {
+const colPage = (n, no) => (`<rect x="7" y="7" width="${W - 14}" height="13" rx="3" fill="${COLOR[n]}" stroke="#333" stroke-width=".4"/>` + text(`Умножаем на ${n}`, W / 2, 15.8, 6.4) + TEN.map((k, j) => text(`${n} × ${k} =`, W / 2 + 6, 29 + j * 7.4, 6.2, 'r', right) + text(n * k, W / 2 + 9, 29 + j * 7.4, 6.2, 'b', left)).join('') + text(no, W / 2, 101, 3, 's'));
+const two = (no) => ([2, 3].map((n, i) => {
   const x = 6 + i * 32;
   return `<rect x="${x}" y="7" width="30" height="13" rx="3" fill="${COLOR[n]}" stroke="#333" stroke-width=".4"/>` + text(`на ${n}`, x + 15, 15.8, 6.4) + TEN.map((k, j) => text(`${n} × ${k} = <tspan font-weight="700">${n * k}</tspan>`, x + 1.5, 29 + j * 7.4, 4.9, 'r', left)).join('');
 }).join('') + text(no, W / 2, 101, 3, 's'));
-const cover = pg(text('Таблица', W / 2, 18, 9) + text('умножения', W / 2, 27, 9) + pic('filin', 12, 32, 50) + text('Имя', 9, 95, 3.6, 's', left) + '<path class="rule" d="M18 95.6 H66"/>');
-const book = [cover, two(2), ...[4, 5, 6, 7, 8, 9].map((n, i) => colPage(n, i + 3))];
+const cover = (text('Таблица', W / 2, 18, 9) + text('умножения', W / 2, 27, 9) + pic('filin', 12, 32, 50) + text('Имя', 9, 95, 3.6, 's', left) + '<path class="rule" d="M18 95.6 H66"/>');
+const book = minibook([cover, two(2), ...[4, 5, 6, 7, 8, 9].map((n, i) => colPage(n, i + 3))]);
 
 const KNIZHKA = 'knizhka-tablica-umnozheniya';
 await publish(DIR, {
@@ -59,14 +55,8 @@ await publish(DIR, {
   'tablica-umnozheniya-i-deleniya': [both],
   'tablica-pifagora': [square(true)],
   'tablica-umnozheniya-pustaya': [empty, square(false)],
-  [KNIZHKA]: book,
-}, process.argv[2], {
-  // Восемь страниц книжки раскладываем на один лист А4, а на картинке показываем все по порядку.
-  [KNIZHKA]: {
-    pdf: async (bytes) => (await composeMiniBook8(bytes, planMiniBook8(8), { guides: true })).bytes,
-    show: (list) => `<div style="display:grid;grid-template-columns:repeat(4,150px);gap:8px">${list.map((s) => s.replace(/width="[\d.]+mm" height="[\d.]+mm"/, 'width="150" height="212"')).join('')}</div>`,
-  },
-});
+  [KNIZHKA]: book.sheets,
+}, process.argv[2], { [KNIZHKA]: book });
 fillCards(`${DIR}index.html`, {
   listy: [
     [KNIZHKA, 'Книжка-малышка «Таблица умножения»', 'один лист А4', 'Складывается в маленькую книжку на 8 страниц: помещается в карман и в пенал. Столбцы от 2 до 9.'],
