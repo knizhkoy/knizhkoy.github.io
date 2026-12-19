@@ -276,7 +276,7 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .fold-lead { margin: 0 0 14px; }
 .fold .anim-text { min-height: 6.2em; } /* кнопки не прыгают от шага к шагу */
 .fold-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.fold-stage { position: relative; height: 400px; perspective: 1300px; }
+.fold-stage { position: relative; width: 100%; aspect-ratio: 59 / 40; perspective: 1300px; }
 .fold-scene { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
 .fold-page { position: absolute; left: 0; top: 0; width: 80px; height: 113px; transform-origin: 0 0; transform-style: preserve-3d; }
 .fold-front, .fold-back { position: absolute; inset: 0; background: #fff; border: 1px solid #8d8a82; -webkit-backface-visibility: hidden; backface-visibility: hidden; text-align: center; color: var(--ink); }

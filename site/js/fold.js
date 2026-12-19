@@ -137,7 +137,6 @@ function mount(root) {
 
   new ResizeObserver(() => {
     size = Math.min(1, stage.clientWidth / VIEW);
-    stage.style.height = `${Math.round(400 * size)}px`;
     draw(pos);
   }).observe(stage);
   label();
