@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прописи распечатать бесплатно: буквы, цифры, своё имя | Книжкой</title>
+<meta name="description" content="Прописи для детей 4–7 лет: печатные буквы, цифры, линии. Скачать PDF и распечатать на А4 бесплатно. Можно вписать имя ребёнка и обводить его по пунктиру.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/propisi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/propisi/">
+<meta property="og:title" content="Прописи распечатать бесплатно: буквы, цифры, своё имя">
+<meta property="og:description" content="Прописи для детей 4–7 лет: печатные буквы, цифры, линии. Скачать PDF и распечатать на А4 бесплатно. Можно вписать имя ребёнка и обводить его по пунктиру.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны книжки-малышки для печати","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Прописи для детей: распечатать буквы, цифры и имя","item":"https://xn--f1adebcpk.xn--p1ai/shablony/propisi/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Прописи для детей: распечатать буквы, цифры и имя</h1>
+  <p>Печатные буквы и цифры, которые ребёнок обводит по пунктиру. Листы А4, чёрно-белые: подойдёт любой принтер. Бесплатно и без регистрации.</p>
+
+  <h2>Пропись с именем ребёнка</h2>
+  <form id="name-form" class="name-form">
+    <label for="name">Имя или слово</label>
+    <input id="name" value="МАША" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="name-note">
+    <button class="btn primary" type="submit">Скачать лист</button>
+    <p id="name-note" class="name-note" role="status"></p>
+  </form>
+  <div id="name-view" class="name-view"></div>
+  <p>Имя остаётся на вашем устройстве: лист собирается прямо в браузере.</p>
+
+  <h2>Готовые листы</h2>
+  <!-- papka:listy -->
+  <div class="tpls">
+  <div class="tpl">
+    <a href="propisi-bukvy.pdf" download tabindex="-1" aria-hidden="true"><img src="propisi-bukvy.webp" width="640" height="448" alt="Прописи: весь алфавит: распечатать бесплатно" loading="lazy"></a>
+    <h3>Прописи: весь алфавит</h3>
+    <p class="who">5–7 лет, 11 листов</p>
+    <p class="pages">Все 33 печатные буквы, по три на листе. К каждой букве картинка-раскраска и слово.</p>
+    <p><a class="btn primary" href="propisi-bukvy.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="propisi-cifry.pdf" download tabindex="-1" aria-hidden="true"><img src="propisi-cifry.webp" width="640" height="448" alt="Прописи: цифры от 0 до 9: распечатать бесплатно" loading="lazy"></a>
+    <h3>Прописи: цифры от 0 до 9</h3>
+    <p class="who">4–7 лет, 2 листа</p>
+    <p class="pages">Цифра, кружочки для счёта и строчка, где цифру обводят по пунктиру.</p>
+    <p><a class="btn primary" href="propisi-cifry.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="propisi-linii.pdf" download tabindex="-1" aria-hidden="true"><img src="propisi-linii.webp" width="640" height="448" alt="Линии и узоры: распечатать бесплатно" loading="lazy"></a>
+    <h3>Линии и узоры</h3>
+    <p class="who">3–5 лет, 2 листа</p>
+    <p class="pages">Палочки, заборчики, волны, круги, петли и сердечки. Подготовка руки к письму.</p>
+    <p><a class="btn primary" href="propisi-linii.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="propisi-pustye-strochki.pdf" download tabindex="-1" aria-hidden="true"><img src="propisi-pustye-strochki.webp" width="640" height="448" alt="Пустые строчки: распечатать бесплатно" loading="lazy"></a>
+    <h3>Пустые строчки</h3>
+    <p class="who">один лист</p>
+    <p class="pages">Строчки высотой 14 мм: писать буквы, цифры и слова без пунктира.</p>
+    <p><a class="btn primary" href="propisi-pustye-strochki.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="../detskiy-sad/dorozhki-dlya-ruki.pdf" download tabindex="-1" aria-hidden="true"><img src="../detskiy-sad/dorozhki-dlya-ruki.webp" width="640" height="448" alt="Дорожки для руки: распечатать бесплатно" loading="lazy"></a>
+    <h3>Дорожки для руки</h3>
+    <p class="who">4–6 лет, один лист</p>
+    <p class="pages">Проведи зайку к морковке: прямая, волна, зигзаг и петли.</p>
+    <p><a class="btn primary" href="../detskiy-sad/dorozhki-dlya-ruki.pdf" download>Скачать PDF</a></p>
+  </div>
+  </div>
+  <!-- /papka:listy -->
+
+  <h2>Как заниматься, чтобы не надоело</h2>
+  <ul>
+    <li>Начните с линий, потом цифры и буквы. Первой хорошо идёт буква своего имени.</li>
+    <li>Занимайтесь недолго: для пяти лет хватит одной-двух строчек за раз.</li>
+    <li>Покажите пальцем, откуда вести линию, а потом дайте карандаш.</li>
+    <li>Мягкий карандаш или фломастер пишет легче ручки.</li>
+    <li>Чтобы лист служил долго, вложите его в прозрачный файл и пишите маркером для доски: он стирается салфеткой.</li>
+  </ul>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Это письменные буквы, как в школе?</dt>
+    <dd>Нет, печатные. С них обычно начинают до школы: такие буквы ребёнок видит в книгах и на вывесках. Письменные буквы в первом классе учат по прописям, которые выбрала школа.</dd>
+
+    <dt>Как распечатать только одну букву?</dt>
+    <dd>Откройте файл с алфавитом и в окне печати укажите номер страницы. Буквы идут по порядку, по три на листе: А, Б, В на первом, Г, Д, Е на втором.</dd>
+
+    <dt>Можно вписать фамилию или слово?</dt>
+    <dd>Да, до 14 русских букв и цифр. Чем короче слово, тем крупнее буквы.</dd>
+
+    <dt>Буквы напечатались мелко</dt>
+    <dd>В окне печати выберите «Реальный размер» или масштаб 100 %.</dd>
+  </dl>
+
+  <div class="cta">
+    <p>Ещё для дошкольников: раскраски-книжки, карточки, лото, «найди пару», календарь погоды.</p>
+    <p><a class="btn primary" href="../detskiy-sad/">Папка воспитателя</a> <button class="btn" type="button" data-share>Отправить страницу</button></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/propisi.js"></script>
+</body>
+</html>

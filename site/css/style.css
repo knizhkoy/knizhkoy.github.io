@@ -483,3 +483,12 @@ h1, h2 { overflow-wrap: break-word; }
 [hidden] { display: none !important; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Пропись со своим именем */
+.name-form { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.name-form label { flex-basis: 100%; font-weight: 600; }
+.name-form input { flex: 1 1 200px; max-width: 340px; min-height: 48px; padding: 8px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-size: 20px; text-transform: uppercase; }
+.name-note { flex-basis: 100%; margin: 0; color: #b30062; }
+.name-note:empty { display: none; }
+.name-view { margin: 18px 0; }
+.name-view svg { display: block; width: 100%; max-width: 340px; border: 1px solid #c9c5b8; }

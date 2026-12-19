@@ -990,3 +990,17 @@ test('живой показ сборки: все шаги, назад, с нач
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   expect(errors).toEqual([]);
 });
+
+test('прописи: лист с именем ребёнка собирается и скачивается', async ({ page }) => {
+  await page.goto('shablony/propisi/');
+  await page.fill('#name', 'hello');
+  await expect(page.locator('#name-note')).toContainText('русскими буквами');
+  await page.fill('#name', 'Анна-Мария');
+  await expect(page.locator('#name-view svg')).toHaveAttribute('aria-label', 'Пропись: АННА-МАРИЯ');
+  const wait = page.waitForEvent('download');
+  await page.click('#name-form button');
+  const doc = await PDFDocument.load(readFileSync(await (await wait).path()));
+  expect(doc.getPageCount()).toBe(1);
+  const { width, height } = doc.getPage(0).getSize();
+  expect([Math.round(width / MM), Math.round(height / MM)]).toEqual(A4);
+});

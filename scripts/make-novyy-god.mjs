@@ -23,7 +23,7 @@ const smile = (d, f) => `<circle cx="100" cy="100" r="84" fill="${f}"/><circle c
 const small = () =>
   sheet(P, frame(true) + pic('dedmoroz', 17, 17, 38) + pic('elka', 155, 17, 38) + text('Письмо', 105, 33, 13) + text('Деду Морозу', 105, 47, 13) +
     text('Меня зовут', 20, 72, 8, 'b', left) + rule(66, 132, 73) + text('Мне', 137, 72, 8, 'b', left) + rule(155, 172, 73) + text('лет', 176, 72, 8, 'b', left) +
-    text('Как я себя вёл или вела? Обведи', 20, 90, 7, 'b', left) +
+    text('Какое у меня сегодня настроение? Обведи', 20, 90, 7, 'b', left) +
     pic(smile('M60 118 Q100 162 140 118', '#ffd23c'), 34, 95, 32) + pic(smile('M66 130 H134', '#ffe9a8'), 89, 95, 32) + pic(smile('M62 140 Q100 108 138 140', '#cfe0f2'), 144, 95, 32) +
     text('Я мечтаю о подарке. Нарисуй или приклей картинку', 20, 141, 7, 'b', left) + '<rect x="20" y="147" width="170" height="92" rx="4" fill="none" stroke="#e0334c" stroke-width=".8" stroke-dasharray="3 2.4"/>' +
     text('А тебе, Дедушка Мороз, я желаю', 20, 253, 7, 'b', left) + rule(20, 152, 264) + rule(20, 152, 275) + pic('podarok', 160, 252, 24));
@@ -80,6 +80,22 @@ const starPath = (x, y, R, q = 0.45, n = 5) => `M${Array.from({ length: 2 * n },
   return `${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}`;
 }).join(' L')} Z`;
 const note = text('Вырежьте фигуру по контуру, потом вырежьте всё серое внутри', 105, 288, 4.6, 's');
+/** Месяц — круг R86 без круга R70; вырезы ставим по середине полосы, до края остаётся не меньше 6 мм. */
+const moon = () => {
+  const [cx, cy, R, ix, iy, r] = [98, 142, 86, 140, 126, 70];
+  const axis = Math.atan2(cy - iy, cx - ix);
+  const holes = [0, 33, -33, 60, -60, 82, -82].map((deg, i) => {
+    const a = axis + (deg * Math.PI) / 180;
+    const [vx, vy] = [Math.cos(a), Math.sin(a)];
+    const [dx, dy] = [cx - ix, cy - iy];
+    const b = dx * vx + dy * vy;
+    const inner = -b + Math.sqrt(b * b - dx * dx - dy * dy + r * r);
+    const mid = (Math.max(inner, 0) + R) / 2;
+    const size = Math.min(17, (R - Math.max(inner, 0)) / 2 - 6);
+    return i < 3 ? hole(starPath(cx + mid * vx, cy + mid * vy, size)) : dot(cx + mid * vx, cy + mid * vy, Math.min(9, size));
+  });
+  return shape('M120 58.8 A86 86 0 1 0 169.8 189.4 A70 70 0 1 1 120 58.8 Z') + holes.join('') + shape(starPath(148, 122, 32, 0.48)) + hole(starPath(148, 122, 13, 0.48)) + text('звезда — отдельно', 150, 160, 4.4, 's');
+};
 const windows = [
   shape('M105 16 L150 88 H128 L172 160 H144 L192 240 H120 V274 H90 V240 H18 L66 160 H38 L82 88 H60 Z') + hole(starPath(105, 62, 15)) + dot(88, 116, 9) + dot(122, 116, 9) + hole(starPath(105, 144, 13)) + dot(64, 218, 10) + dot(105, 190, 11) + dot(146, 218, 10) + hole(starPath(84, 200, 8)) + hole(starPath(126, 200, 8)),
   shape(starPath(105, 140, 102, 0.5)) + hole(starPath(105, 140, 34, 0.5)) + [0, 1, 2, 3, 4].map((i) => {
@@ -88,8 +104,8 @@ const windows = [
   }).join(''),
   shape('M90 24 H120 V46 A92 92 0 1 1 90 46 Z') + hole('M32 106 L52 92 L72 106 L92 92 L112 106 L132 92 L152 106 L172 94 L178 104 L152 122 L132 108 L112 122 L92 108 L72 122 L52 108 L34 118 Z') + [0, 1, 2, 3, 4].map((i) => hole(starPath(45 + i * 30, 146, 11))).join('') + hole('M32 176 L52 162 L72 176 L92 162 L112 176 L132 162 L152 176 L174 164 L170 180 L152 192 L132 178 L112 192 L92 178 L72 192 L52 178 L40 186 Z') + dot(105, 34, 5),
   shape('M105 22 L196 118 H176 V252 H34 V118 H14 Z') + hole('M84 70 H126 V104 H84 Z') + hole('M50 134 H92 V176 H50 Z') + hole('M118 134 H160 V176 H118 Z') + hole('M84 196 H126 V244 H84 Z') + hole(starPath(58, 218, 12)) + hole(starPath(152, 218, 12)),
-  shape('M105 20 A18 18 0 0 1 118 50 Q168 70 168 160 Q170 206 190 224 H20 Q40 206 42 160 Q42 70 92 50 A18 18 0 0 1 105 20 Z') + shape('M82 224 A23 23 0 0 0 128 224 Z') + dot(105, 38, 7) + [62, 90, 120, 148].map((x) => hole(starPath(x, 128, 11))).join('') + hole('M58 158 H152 L154 170 H56 Z') + dot(64, 194, 8) + dot(91, 194, 8) + dot(119, 194, 8) + dot(146, 194, 8),
-  shape('M130 24 A118 118 0 1 0 182 226 A92 92 0 0 1 130 24 Z') + hole(starPath(70, 86, 16)) + hole(starPath(50, 140, 12)) + dot(62, 184, 9) + hole(starPath(92, 218, 14)) + dot(88, 52, 6) + dot(36, 168, 5) + dot(130, 236, 8) + shape(starPath(160, 104, 34, 0.48)) + hole(starPath(160, 104, 13, 0.48)),
+  shape('M105 20 A18 18 0 0 1 118 50 Q168 70 168 160 Q170 206 190 224 H128 A23 23 0 0 1 82 224 H20 Q40 206 42 160 Q42 70 92 50 A18 18 0 0 1 105 20 Z') + dot(105, 38, 7) + [62, 90, 120, 148].map((x) => hole(starPath(x, 128, 11))).join('') + hole('M58 158 H152 L154 170 H56 Z') + dot(64, 194, 8) + dot(91, 194, 8) + dot(119, 194, 8) + dot(146, 194, 8),
+  moon(),
 ].map((inner) => sheet(P, inner + note));
 
 const tags = () => {
@@ -119,12 +135,12 @@ fillCards('site/shablony/pismo-dedu-morozu/index.html', {
   pisma: [
     ['pismo-dedu-morozu', 'Письмо с рисунками', 'для тех, кто пишет сам', 'Цветной бланк со строчками: имя, возраст, адрес и место для желания.'],
     ['pismo-dedu-morozu-raskraska', 'Письмо-раскраска', 'чёрно-белое', 'Те же строчки, а рисунки ребёнок раскрасит сам.'],
-    ['pismo-dedu-morozu-dlya-malyshey', 'Письмо для малышей', '3–6 лет', 'Обвести улыбку и нарисовать подарок. Писать почти не нужно.'],
+    ['pismo-dedu-morozu-dlya-malyshey', 'Письмо для малышей', '3–6 лет', 'Обвести настроение и нарисовать подарок. Писать почти не нужно.'],
   ],
   otvet: [
     ['pismo-ot-deda-moroza', 'Письмо от Деда Мороза, с текстом', 'для родителей', 'Осталось вписать имя. Текст подходит и мальчику, и девочке.'],
     ['pismo-ot-deda-moroza-pustoe', 'Письмо от Деда Мороза, пустое', 'для родителей', 'Те же рисунки и печать, а текст ваш.'],
-    ['konvert-dedu-morozu', 'Конверт Деду Морозу', 'сложить из листа А4', 'Адрес уже напечатан. Готовый размер 162 × 114 мм, письмо входит сложенным вчетверо.'],
+    ['konvert-dedu-morozu', 'Конверт Деду Морозу', 'сложить из листа А4', 'Адрес уже напечатан. Печатайте в масштабе 100 %, без подгонки: между сгибами будет 162 × 114 мм, письмо входит сложенным вчетверо.'],
   ],
 }, 'шаблон распечатать бесплатно');
 const SAD = '../detskiy-sad/';
