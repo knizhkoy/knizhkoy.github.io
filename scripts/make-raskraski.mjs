@@ -2,6 +2,7 @@
 // Рисунки и состав книжек — scripts/lib/risunki.mjs. Запуск: node scripts/make-raskraski.mjs (нужен установленный Edge).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { PDFDocument } from 'pdf-lib';
 import { composeMiniBook8 } from '../site/js/engine/compose.js';
 import { planMiniBook8 } from '../site/js/engine/layouts.js';
 import { PIC, BOOKS } from './lib/risunki.mjs';
@@ -58,6 +59,8 @@ async function webp(html, w, h, file) {
 /** Восемь страниц книжки по порядку чтения, 4 × 2. */
 const spread = (list, w, gap, cls = '') => `<div class="${cls}" style="display:grid;grid-template-columns:repeat(4,${w}px);gap:${gap}px;padding:${gap}px;background:#e9e6dc">${list.map((s) => s.replace('class="page" width="74.25mm" height="105mm"', `width="${w}" height="${Math.round((w * H) / W)}"`)).join('')}</div>`;
 
+const all = await PDFDocument.create();
+all.setTitle('Книжкой — восемь книжек-раскрасок');
 for (const book of BOOKS) {
   await page.setContent(`<style>${CSS}</style>${pages(book, 'line').join('')}`);
   await page.evaluate(() => document.fonts.ready);
@@ -65,9 +68,11 @@ for (const book of BOOKS) {
   const { bytes } = await composeMiniBook8(src, planMiniBook8(8), { guides: true });
   const file = `raskraska-${book.id}`;
   writeFileSync(`${DIR}${file}.pdf`, bytes);
+  all.addPage((await all.copyPages(await PDFDocument.load(bytes), [0]))[0]);
   await webp(spread(pages(book, 'line'), 150, 8), 640, 448, `${file}.webp`);
   console.log(`  ${file}.pdf — ${Math.round(bytes.length / 1024)} КБ`);
 }
+writeFileSync(`${DIR}vse-raskraski.pdf`, await all.save());
 await webp(spread(pages(BOOKS[0], 'color'), 300, 20), 1300, 908, 'primer.webp');
 await webp(spread(pages(BOOKS.find((b) => b.id === 'krasnaya-kniga'), 'color'), 300, 20), 1300, 908, '../krasnaya-kniga/primer.webp');
 await browser.close();

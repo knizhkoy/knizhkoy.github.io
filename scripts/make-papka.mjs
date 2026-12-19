@@ -129,7 +129,53 @@ const garland = () => {
   return out;
 };
 
+/** Шаги по порядку: шесть или восемь картинок с номерами. */
+const steps = (title, list, cols) => {
+  const w = 270 / cols;
+  return sheet(L, text(title, 148.5, 20, 11) + list.map(([n, t], i) => {
+    const x = 13.5 + (i % cols) * w;
+    const y = 30 + Math.floor(i / cols) * 86;
+    return `<rect class="box" x="${x + 2}" y="${y}" width="${w - 4}" height="82" rx="3"/>${pic(n, x + (w - 54) / 2, y + 8, 54)}<circle cx="${x + 10}" cy="${y + 8.5}" r="5.5" fill="#ffd200" stroke="#333" stroke-width=".4"/>${text(i + 1, x + 10, y + 10.8, 6.4)}${text(t, x + w / 2, y + 75, fit(t, 8, w - 10))}`;
+  }).join(''));
+};
+const DRESS = [['kolgotki', 'Колготки'], ['shtany', 'Штаны'], ['kofta', 'Кофта'], ['botinki', 'Ботинки'], ['shapka', 'Шапка'], ['kurtka', 'Куртка']];
+const DAY = [['myach', 'Зарядка'], ['zavtrak', 'Завтрак'], ['zanyatie', 'Занятие'], ['progulka', 'Прогулка'], ['obed', 'Обед'], ['son', 'Сон'], ['yabloko', 'Полдник'], ['domoy', 'Домой']];
+
+const medals = () => {
+  const list = [['n6', 'За доброту'], ['leto', 'За улыбку'], ['filin', 'За любознательность'], ['zanyatie', 'Лучший художник'], ['yabloko', 'За помощь'], ['zvezda', 'Молодец!']];
+  return [sheet(P, list.map(([n, t], i) => {
+    const cx = 55 + (i % 2) * 100;
+    const cy = 50 + Math.floor(i / 2) * 94;
+    const rays = Array.from({ length: 24 }, (_, j) => {
+      const a = (Math.PI * 2 * j) / 24;
+      return `<circle cx="${(cx + 41 * Math.cos(a)).toFixed(1)}" cy="${(cy + 41 * Math.sin(a)).toFixed(1)}" r="5.6" fill="#ffd200" stroke="#333" stroke-width=".4"/>`;
+    }).join('');
+    return `${rays}<circle cx="${cx}" cy="${cy}" r="41" fill="#ffd200"/><circle cx="${cx}" cy="${cy}" r="37" fill="#fff" stroke="#333" stroke-width=".5"/>${pic(n, cx - 22, cy - 32, 44)}${text(t, cx, cy + 21, fit(t, 8, 60))}<path d="M${cx - 22} ${cy + 28} H${cx + 22}" stroke="#888" stroke-width=".3"/>`;
+  }).join(''))];
+};
+
+const diploma = () => {
+  const one = (y) => `<rect x="10" y="${y + 8}" width="190" height="132" rx="5" fill="#fffdf4" stroke="#b30062" stroke-width="1.6"/><rect x="14" y="${y + 12}" width="182" height="124" rx="3" fill="none" stroke="#ffd200" stroke-width="1.6"/>` +
+    pic('zvezda', 20, y + 17, 30) + pic('zvezda', 160, y + 17, 30) + text('ГРАМОТА', 105, y + 42, 17) + text('награждается', 105, y + 54, 6, 's') +
+    [68, 88, 102].map((dy) => `<path d="M34 ${y + dy} H176" stroke="#666" stroke-width=".4"/>`).join('') + text('за', 27, y + 88, 7) +
+    `<path d="M34 ${y + 124} H84 M126 ${y + 124} H176" stroke="#666" stroke-width=".4"/>` + text('дата', 59, y + 130, 4, 's') + text('воспитатель', 151, y + 130, 4, 's');
+  return [sheet(P, one(0) + '<path class="cut" d="M0 148.5 H210"/>' + one(148.5))];
+};
+
+const invite = () => {
+  const one = (x, y) => `<rect x="${x + 5}" y="${y + 5}" width="95" height="134" rx="4" fill="#fff" stroke="#4ea35c" stroke-width="1.4"/>` + pic('elka', x + 31, y + 9, 43) +
+    text('Дорогие мама и папа!', x + 52.5, y + 62, 6.6) + text('Приглашаю вас', x + 52.5, y + 72, 5.4, 'r') + text('на новогодний утренник', x + 52.5, y + 79.5, 5.4, 'r') +
+    ['Когда', 'Во сколько', 'Где'].map((t, i) => text(t, x + 12, y + 94 + i * 12, 5, 's', ' style="text-anchor:start"') + `<path d="M${x + 38} ${y + 94.6 + i * 12} H${x + 93}" stroke="#888" stroke-width=".3"/>`).join('') +
+    pic('snegovik', x + 12, y + 120, 16) + pic('podarok', x + 77, y + 120, 16) + `<path d="M${x + 32} ${y + 132} H${x + 73}" stroke="#888" stroke-width=".3"/>`;
+  return [sheet(P, one(0, 0) + one(105, 0) + one(0, 145) + one(105, 145) + '<path class="cut" d="M105 0 V290 M0 145 H210"/>')];
+};
+
 const SHEETS = {
+  'odevaemsya-na-progulku': [steps('Одеваемся на прогулку', DRESS, 3)],
+  'rasporyadok-dnya': [steps('Наш день', DAY, 4)],
+  medalki: medals(),
+  gramota: diploma(),
+  'priglashenie-na-utrennik': invite(),
   'kartochki-domashnie-zhivotnye': [cards(set('domashnie-zhivotnye'))],
   'kartochki-ovoshchi-i-frukty': [cards(set('ovoshchi-i-frukty'))],
   'kartochki-krasnaya-kniga': [cards(set('krasnaya-kniga'))],
@@ -188,6 +234,7 @@ await browser.close();
 const META = {
   prazdnik: [
     ['girlyanda-s-novym-godom', 'Гирлянда «С Новым годом»', 'раскраска, 7 листов', 'Флажки с буквами и картинками. Раскрасить, вырезать, загнуть верх по пунктиру и надеть на верёвку.'],
+    ['priglashenie-na-utrennik', 'Приглашение на утренник', '4 штуки на листе', 'Вписать день, время и место, разрезать и раздать родителям.'],
     ['raskraska-novyy-god', 'Книжка-раскраска «С Новым годом!»', '3–6 лет', 'Ёлка, снеговик, подарок, шар, варежка, Дед Мороз. Можно подарить родителям на утреннике.'],
     ['kartochki-novyy-god', 'Новогодние карточки', '3–6 лет', 'Шесть цветных карточек со словами.'],
   ],
@@ -207,6 +254,10 @@ const META = {
   gruppa: [
     ['kartinki-na-shkafchiki', 'Картинки на шкафчики', '36 штук, 3 листа', 'Звери, овощи, игрушки, машины. Под каждой — место для имени.'],
     ['kalendar-pogody', 'Календарь погоды', '2 листа', 'Неделя с понедельника по пятницу и значки: солнце, облака, дождь, снег, ветер.'],
+    ['rasporyadok-dnya', 'Распорядок дня', '3–5 лет', 'Восемь картинок по порядку: от зарядки до «домой». Ребёнок видит, что будет дальше.'],
+    ['odevaemsya-na-progulku', 'Одеваемся на прогулку', '3–5 лет', 'Шесть картинок с номерами: колготки, штаны, кофта, ботинки, шапка, куртка. Повесить у шкафчиков.'],
+    ['medalki', 'Медальки', '6 штук на листе', 'За доброту, за улыбку, за любознательность, лучший художник, за помощь, молодец. Внизу место для имени.'],
+    ['gramota', 'Грамота', '2 штуки на листе', 'Пустые строки: кого награждаем и за что. Размер каждой — половина листа А4.'],
     ['ugolok-dezhurstva', 'Мы дежурим', 'уголок дежурства', 'Столовая, цветы, занятия. По два места для имени или фото.'],
   ],
 };

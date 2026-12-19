@@ -476,6 +476,7 @@ h1, h2 { overflow-wrap: break-word; }
   .tpl:nth-child(3n + 2), .card:nth-child(3n + 2) { box-shadow: 3px 3px 0 var(--accent); }
   .tpl:nth-child(3n), .card:nth-child(3n) { box-shadow: 3px 3px 0 var(--yellow); }
   .note, .cta, .home-choice, .steps-pics li { box-shadow: 3px 3px 0 var(--ink); }
+  .wide-pic + figcaption::before { content: 'Картинку можно листать вбок. '; }
 }
 
 /* hidden сильнее любых display у кнопок и блоков (иначе «Открыть файл» видна раньше времени) */
