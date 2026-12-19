@@ -19,6 +19,7 @@ import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord, pagesWord, shortScheme } from './words.js';
 import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
 import { takeFiles } from './handoff.js';
+import { splitPick, pickBy, PDF, IMAGES } from './pick.js';
 
 const main = document.querySelector('main[data-mode]');
 const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures' | 'poster' | 'merge' | 'calendar'
@@ -312,6 +313,7 @@ function renderImages() {
   });
   ul.hidden = state.images.length === 0;
   $('add-photo').hidden = ul.hidden || state.images.length === MAX_IMAGES;
+  if ($('add-pdf')) $('add-pdf').hidden = $('add-photo').hidden;
 }
 
 async function removeImage(i) {
@@ -897,7 +899,9 @@ function wire() {
     e.preventDefault();
     onFiles(e.dataTransfer.files);
   });
-  if ($('add-photo')) $('add-photo').addEventListener('click', () => input.click());
+  splitPick(input);
+  if ($('add-photo')) $('add-photo').addEventListener('click', () => pickBy(input, IMAGES));
+  if ($('add-pdf')) $('add-pdf').addEventListener('click', () => pickBy(input, PDF));
 
   document.querySelectorAll('[data-action]').forEach((btn) => {
     const a = btn.dataset.action;

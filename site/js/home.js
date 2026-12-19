@@ -5,6 +5,7 @@
 
 import { putFiles } from './handoff.js';
 import { goal } from './stats.js';
+import { splitPick } from './pick.js';
 import { mountHowAnim } from './anim.js';
 
 const $ = (id) => document.getElementById(id);
@@ -111,6 +112,7 @@ async function onFiles(list) {
   return offer(`В файле ${pages} стр. Для такой толстой лучше книга из тетрадей.`, [BOOK, { ...BOOKLET, label: 'Всё-таки брошюру (будет толстовата)' }], [pdf], kind, extra);
 }
 
+splitPick(input);
 input.addEventListener('click', () => import('pdf-lib').catch(() => {})); // грузится, пока человек выбирает файл
 input.addEventListener('change', () => {
   const files = [...input.files];

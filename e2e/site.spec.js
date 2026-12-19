@@ -221,7 +221,7 @@ test.describe('на телефоне всё нужное — на экране, 
     for (const [path, drop] of [['/', '#home-drop'], ['/knizhka-iz-lista/', '#drop'], ['/broshyura/', '#drop'], ['/kniga-iz-tetradey/', '#drop']]) {
       await page.goto(path);
       await expect(page.locator('.cookie'), path).toBeVisible();
-      const button = page.locator(`${drop} strong`);
+      const button = page.locator(`${drop} strong, ${drop} .pick button`).first();
       await expect(button, path).toBeInViewport({ ratio: 1 });
       const free = await button.evaluate((b) => {
         const r = b.getBoundingClientRect();
@@ -865,5 +865,36 @@ test.describe('календарь 2027', () => {
     await page.goto('/kalendar-2027/');
     await page.setInputFiles('#file', await makePdf('ne-foto.pdf', many(2, A4)));
     await expect(page.locator('#error')).toContainText('нужны фото');
+  });
+});
+
+test.describe('телефон: PDF и фото выбираются отдельными кнопками', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 664 } });
+
+  for (const [path, first] of [['/', 'Выбрать PDF'], ['/knizhka-iz-lista/', null], ['/kartinka-na-neskolko-listov-a4/', 'Выбрать фото'], ['/foto-v-pdf/', 'Выбрать фото']]) {
+    test(path, async ({ page }) => {
+      await page.goto(path);
+      const buttons = page.locator('.pick button');
+      await expect(buttons).toHaveCount(2);
+      if (first) await expect(buttons.first()).toHaveText(first);
+      await page.evaluate(() => {
+        window.asked = [];
+        HTMLInputElement.prototype.click = function () { window.asked.push(this.accept); };
+      });
+      for (const label of ['Выбрать PDF', 'Выбрать фото']) {
+        const b = buttons.filter({ hasText: label });
+        await expect(b).toBeInViewport({ ratio: 1 });
+        expect(await b.evaluate((x) => x.scrollWidth <= x.clientWidth), `${label}: текст помещается`).toBe(true);
+        await b.tap();
+      }
+      expect(await page.evaluate(() => window.asked)).toEqual(['application/pdf,.pdf', 'image/*']);
+      expect(await page.evaluate(() => document.querySelector('input[type=file]').accept)).toContain('image');
+    });
+  }
+
+  test('заголовок «Конфиденциальность» — в одну строку', async ({ page }) => {
+    await page.goto('/konfidencialnost/');
+    const lines = await page.locator('h1').evaluate((h) => { const r = document.createRange(); r.selectNodeContents(h); return new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size; });
+    expect(lines).toBe(1);
   });
 });
