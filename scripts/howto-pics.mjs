@@ -34,6 +34,11 @@ const grid = () => path('hs-crease', `M78 ${Y0}V${Y1}M120 ${Y0}V${Y1}M162 ${Y0}V
 const scissors = (x, y) =>
   `<g class="hs-scissors" transform="translate(${x} ${y})"><circle cx="-9" cy="-5" r="4.5"/><circle cx="-9" cy="5" r="4.5"/><path d="M-5 -3 L12 4 M-5 3 L12 -4"/></g>`;
 
+// Последние движения — в объёме: клетка стоит от точки (x, y) по верхнему краю вдоль (dx, dy), высота 50.
+const wall = (cls, x, y, dx, dy, n) =>
+  `<polygon class="${cls}" points="${x},${y} ${x + dx},${y + dy} ${x + dx},${y + dy + 50} ${x},${y + 50}"/>` +
+  (n ? `<text class="hs-num hs-wall" transform="matrix(${(dx / 42).toFixed(3)} ${(dy / 42).toFixed(3)} 0 0.85 ${x + dx / 2} ${y + dy / 2 + 25})">${n}</text>` : '');
+
 const MINI = [
   {
     svg: svg('Лист с восемью страницами: верхний ряд вверх ногами, посередине — красный пунктир', sheet() + grid() + path('hs-cut', `M78 ${YM}H162`) + cells()),
@@ -56,7 +61,7 @@ const MINI = [
   },
   {
     svg: svg('Надрез ножницами по красному пунктиру между средними клетками', sheet() + grid() + path('hs-cut', `M78 ${YM}H162`) + scissors(66, YM) + cells()),
-    text: 'Разрежьте по красному пунктиру — только середину, между 2-й и 3-й клеткой. Края не трогайте.',
+    text: 'Прорежьте щель по красному пунктиру (на чёрно-белой печати он тёмный). До краёв не режьте: лист остаётся целым.',
   },
   {
     svg: svg(
@@ -70,25 +75,42 @@ const MINI = [
         cells({ rows: [1] }) +
         path('hs-arrow', 'M212 36 C234 50 234 74 212 84'),
     ),
-    text: 'Снова сложите пополам: верхний край к нижнему, картинками наружу. Надрез — на сгибе.',
+    text: 'Верхнюю половину отогните назад, картинками наружу. Вышла полоска, щель у неё сверху.',
   },
   {
     svg: svg(
-      'Края сдвигаются к середине, надрез раскрывается ромбом',
-      rect('hs-paper', 40, 70, 56, 59) +
-        rect('hs-paper', 144, 70, 56, 59) +
-        `<polygon class="hs-cover" points="120,34 146,99.5 120,165 94,99.5"/>` +
-        path('hs-arrow', 'M8 99.5 H32') +
-        path('hs-arrow', 'M232 99.5 H208'),
+      'Края полоски сдвигаются навстречу, щель раскрывается окошком',
+      wall('hs-paper2', 92, 66, 28, -20) +
+        wall('hs-paper2', 120, 46, 28, 20) +
+        wall('hs-paper', 50, 66, 42, 0, 6) +
+        wall('hs-cover', 148, 66, 42, 0, 1) +
+        wall('hs-paper', 92, 66, 28, 20, 7) +
+        wall('hs-paper', 120, 86, 28, -20, 8) +
+        path('hs-slit', 'M92 66 L120 46 L148 66 L120 86 Z') +
+        path('hs-arrow', 'M12 91 H40') +
+        path('hs-arrow', 'M228 91 H200'),
     ),
-    text: 'Возьмите за левый и правый края и сдвиньте их к центру — середина раскроется ромбом.',
+    text: 'Возьмите полоску за левый и правый край и двигайте руки навстречу. Щель раскроется окошком.',
+  },
+  {
+    svg: svg(
+      'Окошко закрылось, сверху виден крест из четырёх лепестков',
+      wall('hs-paper', 120, 66, -17, -25) +
+        wall('hs-cover', 120, 66, 38, -11, 1) +
+        wall('hs-paper', 82, 77, 38, -11, 6) +
+        wall('hs-paper', 120, 66, 17, 25, 7) +
+        path('hs-slit', 'M103 41 L137 91') +
+        path('hs-arrow', 'M34 112 L66 103') +
+        path('hs-arrow', 'M206 70 L174 79'),
+    ),
+    text: 'Двигайте до конца, пока окошко не закроется. Сверху получится крест.',
   },
   {
     svg: svg(
       'Готовая книжка: обложка — страница 1',
       rect('hs-paper', 98, 38, 64, 112) + rect('hs-paper', 94, 34, 64, 112) + rect('hs-cover', 88, 28, 66, 114) + text('hs-big', 121, 85, '1'),
     ),
-    text: 'Прижмите страницы друг к другу — книжка готова. Обложка (страница 1) — снаружи.',
+    text: 'Обложку (страница 1) держите спереди, остальные лепестки заверните за неё. Книжка готова.',
   },
 ];
 
@@ -198,12 +220,15 @@ const DEFS =
   '<marker id="hs-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e5007d"/></marker>' +
   '<marker id="hs-ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009fe3"/></marker>' +
   '</defs></svg>';
-const BLOCKS = { defs: '\n' + DEFS + '\n', mini: list(MINI), brosh: list(BROSH), kniga: list(KNIGA) };
+// Живой показ последних движений (site/js/fold.js); путь к скрипту — от папки страницы.
+const fold = (file) => `\n<div class="fold" data-fold></div>\n<script type="module" src="${'../'.repeat(file.split('/').length - 2)}js/fold.js"></script>\n`;
+const BLOCKS = { defs: () => '\n' + DEFS + '\n', mini: () => list(MINI), fold, brosh: () => list(BROSH), kniga: () => list(KNIGA) };
 
 const FILES = [
   'site/kak-sobrat/index.html',
   'site/stati/kak-sdelat-knizhku-malyshku/index.html',
   'site/knizhka-iz-lista/index.html', // «Как сложить» внизу разделов — те же шаги
+  'site/shablony/index.html', // шаги коротким списком и живой показ
   'site/broshyura/index.html',
   'site/kniga-iz-tetradey/index.html',
 ];
@@ -211,7 +236,7 @@ for (const file of FILES) {
   let html = readFileSync(file, 'utf8');
   const before = html;
   for (const [key, block] of Object.entries(BLOCKS)) {
-    html = html.replace(new RegExp(`<!-- steps:${key} -->[\\s\\S]*?<!-- /steps:${key} -->`), `<!-- steps:${key} -->${block}<!-- /steps:${key} -->`);
+    html = html.replace(new RegExp(`<!-- steps:${key} -->[\\s\\S]*?<!-- /steps:${key} -->`), `<!-- steps:${key} -->${block(file)}<!-- /steps:${key} -->`);
   }
   if (html !== before) writeFileSync(file, html, 'utf8');
   console.log(`  ${file}${html !== before ? ' — обновлено' : ''}`);

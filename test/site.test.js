@@ -6,6 +6,7 @@ import { makeMemo } from '../site/js/memo.js';
 import { adviseFormat } from '../site/js/advice.js';
 import { sheetTableHtml } from '../site/js/preview.js';
 import { STORIES, VIEW_W, VIEW_H } from '../site/js/anim.js';
+import { foldPoints } from '../site/js/fold.js';
 import { positionsOf, spreadsOf, sidesList, sideBoxes, fitInCell, leafSize } from '../site/js/sheets.js';
 import { spreadLayout } from '../site/js/engine/compose.js';
 import { THEMES } from '../site/js/engine/templates.js';
@@ -184,4 +185,14 @@ test('«Готовый шаблон»: у каждой темы в списке 
   const options = [...html.matchAll(/<option value="(\w+)"(?: selected)? data-file="([^"]+)">/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(Object.fromEntries(options), Object.fromEntries(Object.entries(THEMES).map(([key, t]) => [key, t.file])));
   for (const [, file] of options) assert.ok(existsSync(new URL(`../site/shablony/${file}`, import.meta.url)), file);
+});
+test('живой показ сборки: клетки не растягиваются, книжка закрывается обложкой вперёд', () => {
+  const len = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  for (let t = 0; t <= 4.0001; t += 0.05) {
+    const p = foldPoints(t);
+    assert.equal(p.length, 8);
+    p.forEach((a, i) => assert.ok(Math.abs(len([a, p[(i + 1) % 8]]) - 80) < 1e-6, `t=${t.toFixed(2)}, страница ${i + 1}`));
+  }
+  const tips = foldPoints(4).filter((_, i) => i % 2); // лепестки 1/2, 3/4, 5/6, 7/8
+  for (let i = 1; i < 4; i++) assert.ok(tips[i][1] < tips[i - 1][1], 'каждый следующий лепесток — позади предыдущего');
 });

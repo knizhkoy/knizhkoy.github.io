@@ -267,6 +267,25 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .hs-thread { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 9 5; fill: none; }
 .hs-hole { fill: var(--ink); }
 .hs-glue { fill: var(--yellow); stroke: var(--ink); stroke-width: 1.6; }
+.hs-wall { font-family: var(--font); font-size: 19px; } /* на косой клетке широкая «7» похожа на стрелку */
+.hs-slit { stroke: var(--accent); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+
+/* Живой показ сборки книжки-малышки (js/fold.js): лист складывается в объёме */
+.fold { margin: 26px 0 18px; }
+.fold h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+.fold-lead { margin: 0 0 14px; }
+.fold .anim-text { min-height: 6.2em; } /* кнопки не прыгают от шага к шагу */
+.fold-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.fold-stage { position: relative; height: 400px; perspective: 1300px; }
+.fold-scene { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+.fold-page { position: absolute; left: 0; top: 0; width: 80px; height: 113px; transform-origin: 0 0; transform-style: preserve-3d; }
+.fold-front, .fold-back { position: absolute; inset: 0; background: #fff; border: 1px solid #8d8a82; -webkit-backface-visibility: hidden; backface-visibility: hidden; text-align: center; color: var(--ink); }
+.fold-back { transform: rotateY(180deg); background: #dcdad3; }
+.fold-page.cover .fold-front { background: var(--accent-soft); }
+.fold-page.cut > div { border-top: 3px solid var(--accent); }
+.fold-front b { display: block; margin-top: 32px; font-size: 34px; line-height: 40px; }
+.fold-front span { display: block; font-size: 13px; line-height: 16px; }
+.fold-hand { position: absolute; left: 0; top: 0; width: 40px; font-size: 40px; line-height: 40px; text-align: center; color: var(--yellow); transition: opacity 0.2s; }
 
 /* Шаблоны и статьи: карточки */
 .tpls, .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; margin: 20px 0; }
