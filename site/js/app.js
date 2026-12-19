@@ -975,6 +975,10 @@ wire();
 const probe = new File([''], 'proba.pdf', { type: 'application/pdf' });
 document.querySelector('[data-action="share"]').hidden = !(navigator.maxTouchPoints > 0 && navigator.canShare?.({ files: [probe] }));
 
+// Ссылка со страницы темы («Вписать имя и название») сразу выбирает нужный шаблон.
+const tema = new URLSearchParams(location.search).get('tema');
+if (tema && $('tpl-theme')?.querySelector(`option[value="${CSS.escape(tema)}"]`)) $('tpl-theme').value = tema;
+
 // Файл, выбранный на главной, — сразу в работу (он передан внутри браузера, в интернет не уходил).
 const handoff = /#file=([\w-]+)/.exec(location.hash);
 const handoffExtra = /[#&]extra=1/.test(location.hash);

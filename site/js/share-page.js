@@ -1,0 +1,16 @@
+// «Отправить страницу коллеге»: меню телефона, а где его нет — ссылка копируется.
+document.querySelectorAll('[data-share]').forEach((button) => {
+  const label = button.textContent;
+  button.addEventListener('click', async () => {
+    const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+    try {
+      if (navigator.share) return await navigator.share({ title: document.title, url });
+      await navigator.clipboard.writeText(url);
+      button.textContent = 'Ссылка скопирована';
+    } catch (e) {
+      if (e.name === 'AbortError') return; // человек закрыл меню
+      button.textContent = url;
+    }
+    setTimeout(() => (button.textContent = label), 4000);
+  });
+});

@@ -226,6 +226,7 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .article { padding-top: 30px; padding-bottom: 40px; max-width: 840px; }
 /* Подписи в схемах статей — узким системным шрифтом: широкий заголовочный в них не помещается */
 .article figure svg text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+.article.wide { max-width: 1060px; }
 .article h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 0 0 14px; }
 .article h2 { font-size: 21px; line-height: 1.25; margin: 32px 0 10px; }
 .article figure { margin: 16px 0; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 12px; }
