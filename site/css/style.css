@@ -329,7 +329,7 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .tpl .pages, .card p { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
 a.btn { display: inline-block; text-decoration: none; }
 .links { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px 24px; }
-.article p > a.btn { margin: 0 6px 8px 0; } /* две кнопки подряд на телефоне не слипаются */
+.article p > .btn { margin: 0 10px 12px 0; } /* две кнопки подряд на телефоне не слипаются */
 .cta { background: var(--yellow); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 7px 7px 0 var(--ink); padding: 18px 22px; margin: 28px 0; }
 .cta p { margin: 0 0 10px; }
 .article ol li, .article ul li { margin-bottom: 6px; }
