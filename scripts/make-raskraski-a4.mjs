@@ -1,5 +1,5 @@
 // Раскраски на весь лист А4 — site/shablony/raskraski/. Запуск: node scripts/make-raskraski-a4.mjs [имя раскраски] (нужен Edge).
-// Рисунки — scripts/risunki/raskraski и scripts/risunki/mesyacy: нарисованы Grok 20.12.2026 по нашим описаниям, просмотрены и обведены в вектор.
+// Рисунки — scripts/risunki/raskraski и scripts/risunki/mesyacy: нарисованы Grok и Dot (ChatGPT) 20.12.2026 по нашим описаниям, просмотрены и обведены в вектор.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
@@ -11,15 +11,18 @@ const plain = readFileSync('site/fonts/PTSans-Regular.ttf').toString('base64');
 // Тема: [папка страницы или '', заголовок, список [файл, название]]
 export const THEMES = {
   lesnye: ['Лесные звери', [['ezhik', 'Ёжик с яблоком'], ['lisa', 'Лиса спит'], ['medved', 'Медведь и мёд'], ['zayac', 'Заяц на грядке'], ['belka', 'Белка с желудями'], ['sova', 'Сова'], ['volk', 'Волк']]],
-  ferma: ['На ферме', [['korova', 'Корова'], ['porosenok', 'Поросёнок'], ['kurica', 'Курица и цыплята'], ['petuh', 'Петух']]],
-  pitomcy: ['Домашние питомцы', [['kotenok', 'Котёнок с клубком'], ['kotyata', 'Котята в корзине'], ['homyak', 'Хомяк'], ['popugay', 'Попугай'], ['akvarium', 'Аквариум']]],
+  ferma: ['На ферме', [['korova', 'Корова'], ['porosenok', 'Поросёнок'], ['kurica', 'Курица и цыплята'], ['petuh', 'Петух'], ['loshad', 'Лошадка'], ['koza', 'Коза']]],
+  pitomcy: ['Домашние питомцы', [['kotenok', 'Котёнок с клубком'], ['kotyata', 'Котята в корзине'], ['homyak', 'Хомяк'], ['popugay', 'Попугай'], ['akvarium', 'Аквариум'], ['shchenok', 'Щенок с косточкой']]],
   dikie: ['Звери жарких стран', [['lev', 'Лев'], ['slon', 'Слон'], ['zhiraf', 'Жираф'], ['krokodil', 'Крокодил'], ['obezyana', 'Обезьянка'], ['zebra', 'Зебра']]],
-  more: ['Море', [['delfin', 'Дельфин'], ['kit', 'Кит'], ['cherepaha', 'Черепаха'], ['morskoy-konek', 'Морской конёк']]],
+  more: ['Море', [['delfin', 'Дельфин'], ['kit', 'Кит'], ['cherepaha', 'Черепаха'], ['morskoy-konek', 'Морской конёк'], ['osminog', 'Осьминог']]],
   dinozavry: ['Динозавры', [['tirannozavr', 'Тираннозавр'], ['triceratops', 'Трицератопс'], ['brahiozavr', 'Брахиозавр'], ['stegozavr', 'Стегозавр и вулкан'], ['pterodaktil', 'Птеродактиль'], ['dinozavrik', 'Динозаврик в яйце']]],
-  mashiny: ['Машины и техника', [['pozharnaya-mashina', 'Пожарная машина'], ['policeyskaya-mashina', 'Полицейская машина'], ['gonochnaya-mashina', 'Гоночная машина'], ['ekskavator', 'Экскаватор'], ['traktor', 'Трактор'], ['parovoz', 'Паровоз'], ['samolet', 'Самолёт'], ['vertolet', 'Вертолёт'], ['korabl', 'Корабль'], ['raketa', 'Ракета']]],
-  skazki: ['Сказки и волшебство', [['kolobok', 'Колобок'], ['teremok', 'Теремок'], ['tri-medvedya', 'Три медведя'], ['kurochka-ryaba', 'Курочка Ряба'], ['volk-i-kozlyata', 'Волк и козлята'], ['princessa', 'Принцесса'], ['edinorog', 'Единорог'], ['drakon', 'Дракончик'], ['rycar', 'Рыцарь']]],
-  professii: ['Профессии', [['pozharnyy', 'Пожарный'], ['povar', 'Повар'], ['stroitel', 'Строитель'], ['uchitel', 'Учительница'], ['kosmonavt', 'Космонавт']]],
+  mashiny: ['Машины и техника', [['pozharnaya-mashina', 'Пожарная машина'], ['policeyskaya-mashina', 'Полицейская машина'], ['gonochnaya-mashina', 'Гоночная машина'], ['ekskavator', 'Экскаватор'], ['traktor', 'Трактор'], ['parovoz', 'Паровоз'], ['samolet', 'Самолёт'], ['vertolet', 'Вертолёт'], ['korabl', 'Корабль'], ['raketa', 'Ракета'], ['skorostnoy-poezd', 'Скоростной поезд'], ['samosval', 'Самосвал'], ['betonomeshalka', 'Бетономешалка'], ['musorovoz', 'Мусоровоз'], ['kran', 'Подъёмный кран'], ['motocikl', 'Мотоцикл'], ['podvodnaya-lodka', 'Подводная лодка'], ['tank', 'Танк'], ['robot', 'Робот']]],
+  skazki: ['Сказки и волшебство', [['kolobok', 'Колобок'], ['repka', 'Репка'], ['teremok', 'Теремок'], ['tri-medvedya', 'Три медведя'], ['kurochka-ryaba', 'Курочка Ряба'], ['volk-i-kozlyata', 'Волк и козлята'], ['princessa', 'Принцесса'], ['edinorog', 'Единорог'], ['drakon', 'Дракончик'], ['rycar', 'Рыцарь'], ['rusalochka', 'Русалочка'], ['feya', 'Фея'], ['zamok', 'Замок на облаке'], ['poni', 'Пони с бантом']]],
+  professii: ['Профессии', [['pozharnyy', 'Пожарный'], ['povar', 'Повар'], ['stroitel', 'Строитель'], ['uchitel', 'Учительница'], ['kosmonavt', 'Космонавт'], ['vrach', 'Врач и мишка'], ['moryak', 'Моряк'], ['balerina', 'Балерина'], ['futbolist', 'Футболист']]],
   novyygod: ['Новый год', [['ded-moroz', 'Дед Мороз'], ['snegurochka', 'Снегурочка'], ['elka', 'Ёлка'], ['horovod', 'Хоровод'], ['snegovik', 'Снеговик']]],
+  prazdniki: ['Праздники', [['buket-mame', 'Букет маме'], ['mimoza', 'Мимоза'], ['papa-i-syn', 'Папа и сын'], ['bliny', 'Блины и самовар'], ['kulich', 'Кулич и яйца'], ['golub-i-salyut', 'Голубь и салют'], ['pervoklassnica', 'Первоклассница'], ['tort', 'Торт со свечками']]],
+  pticy: ['Птицы', [['snegir', 'Снегирь'], ['sinica', 'Синица'], ['dyatel', 'Дятел'], ['aist', 'Аист в гнезде'], ['lebed', 'Лебеди'], ['pavlin', 'Павлин']]],
+  sever: ['Звери севера и юга', [['pingvin', 'Пингвин с птенцом'], ['belyy-medved', 'Белая медведица'], ['tyulen', 'Тюлень'], ['olen', 'Северный олень']]],
   malysham: ['Малышам 2–3 лет', [['myach', 'Мяч'], ['mishka', 'Мишка'], ['utenok', 'Утёнок'], ['domik', 'Домик'], ['mashinka', 'Машинка'], ['morozhenoe', 'Мороженое']]],
   cvety: ['Цветы и букашки', [['babochka', 'Бабочка'], ['buket', 'Букет'], ['bozhya-korovka', 'Божья коровка'], ['ulitka', 'Улитка под грибом'], ['pchela', 'Пчела'], ['korzina-fruktov', 'Корзина фруктов']]],
   goda: ['Времена года', [['m01', 'Январь: лепим снеговика'], ['m02', 'Февраль: на санках'], ['m03', 'Март: подснежники'], ['m04', 'Апрель: скворцы'], ['m05', 'Май: яблоня цветёт'], ['m06', 'Июнь: воздушный змей'], ['m07', 'Июль: на море'], ['m08', 'Август: урожай'], ['m09', 'Сентябрь: в школу'], ['m10', 'Октябрь: дождик'], ['m11', 'Ноябрь: кормушка'], ['m12', 'Декабрь: ёлка']]],
@@ -27,7 +30,7 @@ export const THEMES = {
 };
 // Отдельные страницы: папка, темы
 export const PAGES = {
-  zhivotnye: ['lesnye', 'pitomcy', 'ferma', 'dikie', 'more'],
+  zhivotnye: ['lesnye', 'pitomcy', 'ferma', 'dikie', 'more', 'pticy', 'sever'],
   mashiny: ['mashiny'],
   dinozavry: ['dinozavry'],
   malysham: ['malysham'],
