@@ -78,6 +78,8 @@ function draw([name, , level, wide = 1], { cx, top, w, h, ears = false, holes = 
   return (ears ? ear(fl, -1) + ear(fr, 1) : '') + `<g transform="translate(${x} ${y}) scale(${s})"><path d="${head.d}" fill="#fff"/><path d="${d}" fill="#111" fill-rule="evenodd"/></g>` + (holes ? hole(cl + 6) + hole(cr - 6) : '');
 }
 const how = (ears) => `Плотная бумага 120–160 г/м² или картон. ${ears ? 'Вырезать вместе с ушками, прорезать глаза.' : 'Прорезать глаза, проколоть кружки или взять ободок.'}`;
+/** Подпись в две-три строки на сером крае. */
+const join3 = (x, y, size) => ['клей', 'или', 'степлер'].map((w, n) => text(w, x, y + (n - 1) * size * 1.25 + size * 0.35, size, 's')).join('');
 const site = (y) => text('книжкой.рф', 196, y, 3, 's', ' style="text-anchor:end"');
 /** Половина листа: маска шириной до 160 мм (владелец: «можно чуть-чуть больше», было 150) и подпись. */
 const half = (m, ears) => sheet({ w: 210, h: 148.5 }, draw(m, { cx: 105, top: 7, w: 160, h: 128, ears, holes: !ears }) + text(`${m[1]}. ${how(ears)}`, 14, 143, 3.5, 's', left) + site(143), false);
@@ -88,12 +90,12 @@ function kit(m) {
   const [top, H] = [196, 22];
   const strips = [0, 1, 2].map((r) => {
     const y = top + r * H;
-    return `<rect x="8" y="${y}" width="194" height="${H}" fill="#fff" stroke="#222" stroke-width=".6"/>` + (r < 2 ? `<rect x="187" y="${y}" width="15" height="${H}" fill="#ececec" stroke="#222" stroke-width=".4"/>` + text('клей', 194.5, y + H / 2 + 1.4, 4, 's') : '') +
+    return `<rect x="8" y="${y}" width="194" height="${H}" fill="#fff" stroke="#222" stroke-width=".6"/>` + (r < 2 ? `<rect x="187" y="${y}" width="15" height="${H}" fill="#ececec" stroke="#222" stroke-width=".4"/>` + join3(194.5, y + H / 2, 3.6) : '') +
       (r === 1 ? `<rect x="68" y="${y + 4}" width="66" height="14" rx="2" fill="none" stroke="#999" stroke-width=".4"/>` + text('сюда прикрепить маску', 101, y + 12.6, 4.4, 's') : text(`ободок, полоска ${r + 1}`, 101, y + 12.6, 4.4, 's'));
   }).join('');
   const y = top + 3 * H + 4;
-  const tabs = [8, 52].map((x) => `<path d="M${x} ${y} H${x + 33} Q${x + 40} ${y} ${x + 40} ${y + 9} Q${x + 40} ${y + 18} ${x + 33} ${y + 18} H${x} Z" fill="#fff" stroke="#222" stroke-width=".7"/><path d="M${x} ${y} h15 v18 h-15 Z" fill="#ececec" stroke="#222" stroke-width=".4"/>` + text('клей', x + 7.5, y + 10.4, 4, 's') + `<circle cx="${x + 32}" cy="${y + 9}" r="2.2" fill="#fff" stroke="#111" stroke-width=".6"/>`).join('');
-  const tips = ['На ободке: склеить полоски по размеру головы,', 'маску прикрепить нижним краем, надо лбом.', 'На резинке: приклеить ушки сзади по бокам маски.', 'Бумага плотная, 120–160 г/м², или картон.'];
+  const tabs = [8, 52].map((x) => `<path d="M${x} ${y} H${x + 33} Q${x + 40} ${y} ${x + 40} ${y + 9} Q${x + 40} ${y + 18} ${x + 33} ${y + 18} H${x} Z" fill="#fff" stroke="#222" stroke-width=".7"/><path d="M${x} ${y} h15 v18 h-15 Z" fill="#ececec" stroke="#222" stroke-width=".4"/>` + join3(x + 7.5, y + 9, 3.4) + `<circle cx="${x + 32}" cy="${y + 9}" r="2.2" fill="#fff" stroke="#111" stroke-width=".6"/>`).join('');
+  const tips = ['На ободке: скрепить полоски по размеру головы,', 'маску прикрепить нижним краем, надо лбом.', 'На резинке: прикрепить ушки сзади по бокам маски.', 'Бумага плотная, 120–160 г/м², или картон.', 'Степлер — для взрослых: концы скоб наружу, сверху скотч.'];
   return sheet(P, draw(m, { cx: 105, top: 6, w: 192, h: 185 }) + strips + tabs + tips.map((l, n) => text(l, 98, y + 4 + n * 4.9, 3.8, 'r', left)).join('') + site(y + 18.7).replace('x="196"', 'x="202"'), false);
 }
 // Ободок: две полоски склеиваются в одну, 54 см; складываются вдоль, чтобы не мялись
@@ -101,8 +103,8 @@ const band = sheet(L, text('Ободок для маски', 148.5, 15, 8) + [0,
   const y = 20 + r * 41;
   const no = `${Math.floor(r / 2) + 1}-й ободок, полоска ${(r % 2) + 1}`;
   return `<rect x="8" y="${y}" width="281" height="38" fill="#fff" stroke="#222" stroke-width=".6"/><path class="cut" d="M8 ${y + 19} H289" style="stroke:#555;stroke-width:.4"/>` +
-    (r % 2 ? text(no, 148.5, y + 11.5, 4.4, 's') : `<rect x="267" y="${y}" width="22" height="38" fill="#ececec" stroke="#222" stroke-width=".4"/>` + text('клей', 278, y + 11.5, 4.4, 's') + `<rect x="118" y="${y + 2.5}" width="61" height="14" rx="2" fill="none" stroke="#888" stroke-width=".4"/>` + text('сюда прикрепить маску', 148.5, y + 11, 4.4, 's') + text(no, 48, y + 11.5, 4.4, 's'));
-}).join('') + ['1. Вырезать полоски, согнуть вдоль по пунктиру и склеить: так ободок крепче. Полоску 2 приклеить к серому краю полоски 1.', '2. Примерить на голову и закрепить концы. 3. Маску прикрепить нижним краем: она встанет надо лбом, лицо открыто.', 'Степлером скрепляет взрослый: концы скоб наружу, от головы, и сверху заклеить скотчем.'].map((l, n) => text(l, 10, 189 + n * 5.6, 4, 'r', left)).join(''));
+    (r % 2 ? text(no, 148.5, y + 11.5, 4.4, 's') : `<rect x="267" y="${y}" width="22" height="38" fill="#ececec" stroke="#222" stroke-width=".4"/>` + join3(278, y + 10, 4) + `<rect x="118" y="${y + 2.5}" width="61" height="14" rx="2" fill="none" stroke="#888" stroke-width=".4"/>` + text('сюда прикрепить маску', 148.5, y + 11, 4.4, 's') + text(no, 48, y + 11.5, 4.4, 's'));
+}).join('') + ['1. Вырезать полоски, согнуть вдоль по пунктиру: так ободок крепче. Полоску 2 прикрепить к серому краю полоски 1.', '2. Примерить на голову и закрепить концы. 3. Маску прикрепить нижним краем: она встанет надо лбом, лицо открыто.', 'Степлером скрепляет взрослый: концы скоб наружу, от головы, и сверху заклеить скотчем.'].map((l, n) => text(l, 10, 189 + n * 5.6, 4, 'r', left)).join(''));
 
 const only = process.argv[2];
 const all = Object.values(GROUPS).flatMap(([, l]) => l);
