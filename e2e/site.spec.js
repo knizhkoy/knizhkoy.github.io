@@ -1064,6 +1064,6 @@ test('грамота с именем собирается и скачивает�
   const wait = page.waitForEvent('download');
   await page.click('#gramota button');
   const file = await wait;
-  expect(file.suggestedFilename().replace(/_/g, ' ')).toMatch(/^(Благодарность — Петров Иван\.pdf)?$/); // Safari меняет пробелы на «_», а в тестовом движке имя иногда пустое
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Благодарность — Петров Иван.pdf'); // Safari на Linux меняет пробелы на «_»
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
 });

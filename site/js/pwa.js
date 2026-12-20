@@ -11,7 +11,7 @@ import { goal } from './stats.js';
 // Слушаем всю страницу: карточки из поиска появляются уже после загрузки.
 if (IOS) {
   document.addEventListener('click', async (e) => {
-    const a = e.target.closest?.('a[download], a[data-pdf]');
+    const a = e.target.closest?.('a[download][href$=".pdf"], a[data-pdf]'); // только готовые файлы: собранные на месте (blob:) сохраняет savePdf
     if (!a) return;
     a.removeAttribute('download');
     a.dataset.pdf = '';
