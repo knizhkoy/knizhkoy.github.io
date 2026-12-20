@@ -1,5 +1,5 @@
-// Раскраски на весь лист А4 — site/shablony/raskraski/. Запуск: node scripts/make-raskraski-a4.mjs [имя раскраски] (нужен Edge).
-// Рисунки — scripts/risunki/raskraski и scripts/risunki/mesyacy: нарисованы Grok и Dot (ChatGPT) 20.12.2026 по нашим описаниям, просмотрены и обведены в вектор.
+// Раскраски на весь лист А4 — site/shablony/raskraski/. Запуск: node scripts/make-raskraski-a4.mjs [имена раскрасок] (нужен Edge).
+// Рисунки — scripts/risunki/raskraski и scripts/risunki/mesyacy: нарисованы Grok, Dot (ChatGPT) и Gemini 20.12.2026 по нашим описаниям, просмотрены и обведены в вектор.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
@@ -24,6 +24,7 @@ export const THEMES = {
   pticy: ['Птицы', [['snegir', 'Снегирь'], ['sinica', 'Синица'], ['dyatel', 'Дятел'], ['aist', 'Аист в гнезде'], ['lebed', 'Лебеди'], ['pavlin', 'Павлин']]],
   sever: ['Звери севера и юга', [['pingvin', 'Пингвин с птенцом'], ['belyy-medved', 'Белая медведица'], ['tyulen', 'Тюлень'], ['olen', 'Северный олень']]],
   malysham: ['Малышам 2–3 лет', [['myach', 'Мяч'], ['mishka', 'Мишка'], ['utenok', 'Утёнок'], ['domik', 'Домик'], ['mashinka', 'Машинка'], ['morozhenoe', 'Мороженое']]],
+  starshim: ['Детям 5–7 лет', [['na-lune', 'Космонавт на Луне'], ['inoplanetyanin', 'Инопланетянин в тарелке'], ['pirat', 'Пират и сундук'], ['nyryalshchik', 'Подводный мир'], ['hokkeist', 'Хоккеист'], ['figuristka', 'Фигуристка'], ['gimnastka', 'Гимнастка с лентой'], ['naezdnica', 'Девочка на лошади'], ['velosipedist', 'На велосипеде с собакой'], ['chaepitie', 'Чаепитие с мишкой'], ['vorona-i-lisica', 'Ворона и лисица'], ['kot-v-sapogah', 'Кот в сапогах']]],
   cvety: ['Цветы и букашки', [['babochka', 'Бабочка'], ['buket', 'Букет'], ['bozhya-korovka', 'Божья коровка'], ['ulitka', 'Улитка под грибом'], ['pchela', 'Пчела'], ['korzina-fruktov', 'Корзина фруктов']]],
   goda: ['Времена года', [['m01', 'Январь: лепим снеговика'], ['m02', 'Февраль: на санках'], ['m03', 'Март: подснежники'], ['m04', 'Апрель: скворцы'], ['m05', 'Май: яблоня цветёт'], ['m06', 'Июнь: воздушный змей'], ['m07', 'Июль: на море'], ['m08', 'Август: урожай'], ['m09', 'Сентябрь: в школу'], ['m10', 'Октябрь: дождик'], ['m11', 'Ноябрь: кормушка'], ['m12', 'Декабрь: ёлка']]],
   uzory: ['С узорами, от 9 лет и взрослым', [['kot-v-uzorah', 'Кот'], ['sova-v-uzorah', 'Сова'], ['slon-v-uzorah', 'Слон'], ['rybka-v-uzorah', 'Рыбка'], ['mandala', 'Мандала'], ['zimnyaya-derevnya', 'Зимняя деревня']]],
@@ -34,6 +35,7 @@ export const PAGES = {
   mashiny: ['mashiny'],
   dinozavry: ['dinozavry'],
   malysham: ['malysham'],
+  '5-7-let': ['starshim'],
 };
 const src = (n) => (/^m\d\d$/.test(n) ? `scripts/risunki/mesyacy/${n.slice(1)}.svg` : `scripts/risunki/raskraski/${n}.svg`);
 const label = (t) => t.replace(/^[А-Яа-я]+: /, '');
@@ -52,7 +54,7 @@ function sheet(name, title) {
 const CSS = `@font-face{font-family:PT;font-weight:700;src:url(data:font/ttf;base64,${font})}@font-face{font-family:PT;font-weight:400;src:url(data:font/ttf;base64,${plain})}
 body{margin:0;background:#fff}.sheet{display:block}.t{font-family:PT;font-weight:700;text-anchor:middle;fill:#fff;stroke:#222;stroke-width:.45;letter-spacing:.06em}.s{font-family:PT;text-anchor:end;fill:#888}`;
 
-const only = process.argv[2];
+const only = process.argv.slice(2);
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge' });
 const pdfs = {};
@@ -86,12 +88,12 @@ async function worker(queue) {
   }
   await page.close();
 }
-const queue = Object.values(THEMES).flatMap(([, list]) => list).filter(([n]) => !only || n === only);
+const queue = Object.values(THEMES).flatMap(([, list]) => list).filter(([n]) => !only.length || only.includes(n));
 await Promise.all(Array.from({ length: 4 }, () => worker(queue)));
 await browser.close();
 // Вся тема одним файлом
 for (const [key, [title, list]] of Object.entries(THEMES)) {
-  if (only && !list.some(([n]) => n === only)) continue;
+  if (only.length && !list.some(([n]) => only.includes(n))) continue;
   const doc = await PDFDocument.create();
   doc.setTitle(`Раскраски: ${title}`);
   for (const [n] of list) doc.addPage((await doc.copyPages(await PDFDocument.load(pdfs[n] ?? readFileSync(`${OUT}raskraska-${n}.pdf`)), [0]))[0]);
