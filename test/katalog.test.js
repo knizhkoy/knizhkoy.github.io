@@ -1,7 +1,7 @@
 // Библиотека листов: каталог совпадает со страницами, файлы на месте, поиск находит то, что пишут люди.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { buildCatalog } from '../scripts/make-katalog.mjs';
 import { find } from '../site/js/katalog-poisk.js';
 
@@ -21,11 +21,20 @@ test('у каждой записи есть название, файл и кар
   }
 });
 
+test('на страницах раскрасок нет пустых серий', () => {
+  const dir = new URL('raskraski/', SHABLONY);
+  for (const p of ['', ...readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${d.name}/`)]) {
+    const blocks = [...readFileSync(new URL(`${p}index.html`, dir), 'utf8').matchAll(/<!-- raskraski:(\w+)(?: \d+)? -->([\s\S]*?)<!-- \/raskraski/g)];
+    assert.ok(blocks.length, `${p}: нет ни одной серии`);
+    for (const [, theme, html] of blocks) assert.ok(html.split('raskraska-').length > 8, `${p} ${theme}: пусто, запустите node scripts/make-raskraski-a4.mjs`);
+  }
+});
+
 test('поиск находит по обычным словам', () => {
   for (const [q, word] of [
     ['раскраска кот', 'Кот'], ['раскраски с машинами', 'машина'], ['календарь на январь 2027', 'Январь'], ['производственный календарь', 'Производственный'],
     ['снежинки из бумаги', 'нежинк'], ['грамоту ребёнку школа', 'рамота'], ['папка передвижка зима', 'зима'], ['ёлка', 'лка'], ['елка', 'лка'], ['таблица умножения', 'множен'],
-    ['динозавры', 'завр'], ['маски зверей', 'Маски'], ['маска медведя', 'медведь'], ['теремок маски', 'Маски'], ['письмо деду морозу', ''], ['8 марта', ''], ['малышам', ''], ['воспитателю', ''],
+    ['динозавры', 'завр'], ['раскраски космос', 'акета'], ['раскраска пираты', 'ират'], ['раскраски спорт', 'утболист'], ['маски зверей', 'Маски'], ['маска медведя', 'медведь'], ['теремок маски', 'Маски'], ['письмо деду морозу', ''], ['8 марта', ''], ['малышам', ''], ['воспитателю', ''],
   ]) {
     const r = find(list, q);
     assert.ok(r.length, `«${q}» — пусто`);
