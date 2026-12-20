@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Шаблоны книжки-малышки распечатать бесплатно, А4 | Книжкой</title>
-<meta name="description" content="Шаблоны книжки-малышки на одном листе А4: Новый год, «Берегите растения» и «Берегите животных» для 3 класса, семья, сказка, ПДД. Скачать PDF бесплатно.">
+<title>Шаблоны распечатать бесплатно, А4: раскраски, календари, книжки | Книжкой</title>
+<meta name="description" content="Библиотека шаблонов для печати на А4: раскраски, календари 2027, грамоты, прописи, папки-передвижки, книжки-малышки. Найти, скачать PDF и распечатать бесплатно.">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <!-- head-extras -->
@@ -13,8 +13,8 @@
 <meta property="og:site_name" content="Книжкой">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/">
-<meta property="og:title" content="Шаблоны книжки-малышки распечатать бесплатно, А4">
-<meta property="og:description" content="Шаблоны книжки-малышки на одном листе А4: Новый год, «Берегите растения» и «Берегите животных» для 3 класса, семья, сказка, ПДД. Скачать PDF бесплатно.">
+<meta property="og:title" content="Шаблоны распечатать бесплатно, А4: раскраски, календари, книжки">
+<meta property="og:description" content="Библиотека шаблонов для печати на А4: раскраски, календари 2027, грамоты, прописи, папки-передвижки, книжки-малышки. Найти, скачать PDF и распечатать бесплатно.">
 <meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <link rel="preload" href="../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны книжки-малышки для печати","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"}]}</script>
 <script type="module" src="../js/stats.js"></script>
 <script type="module" src="../js/pwa.js"></script>
 <!-- /head-extras -->
@@ -48,21 +48,49 @@
 </header>
 
 <main class="wrap article">
-  <h1>Шаблоны книжки-малышки для печати</h1>
-  <p>Распечатать один лист А4, сложить, сделать один надрез — и готова книжка на 8 страниц. Ребёнок рисует и пишет сам, шаблон подсказывает, о чём каждая страница. Верхний ряд на листе вверх ногами: так и нужно.</p>
-  <p>Своё название и имя на обложке — <a href="../knizhka-iz-lista/#shablon">впишите здесь</a>.</p>
+  <h1>Шаблоны для печати: скачать и распечатать</h1>
+  <p>Библиотека листов А4 для дома, детского сада и школы. Найдите нужное, нажмите на картинку и печатайте. Бесплатно и без регистрации.</p>
 
-  <nav class="picks" aria-label="Другие листы для печати">
-    <a href="detskiy-sad/"><img src="detskiy-sad/loto.webp" width="640" height="448" alt="" loading="lazy"><b>Папка воспитателя</b><span>раскраски, карточки, лото</span></a>
+  <form id="katalog" class="katalog" role="search">
+    <label for="katalog-q">Что нужно распечатать?</label>
+    <input id="katalog-q" type="search" placeholder="например: зима, кот, календарь" autocomplete="off">
+    <div class="chips">
+      <button type="button" data-q="раскраска">Раскраски</button>
+      <button type="button" data-q="календарь">Календари</button>
+      <button type="button" data-q="новый год">Новый год</button>
+      <button type="button" data-q="детский сад">Детский сад</button>
+      <button type="button" data-q="школа">Школа</button>
+      <button type="button" data-q="малышам">Малышам</button>
+      <button type="button" data-q="животные">Животные</button>
+      <button type="button" data-q="вырезать">Вырезать</button>
+      <button type="button" data-q="грамота">Грамоты</button>
+      <button type="button" data-q="зима">Зима</button>
+    </div>
+    <p id="katalog-note" role="status"></p>
+  </form>
+  <div id="katalog-out" class="picks"></div>
+
+  <h2>Разделы</h2>
+  <nav class="picks" aria-label="Разделы">
+    <a href="raskraski/"><img src="raskraski/raskraska-lev.webp" width="320" height="320" alt="" loading="lazy"><b>Раскраски</b><span>94 листа: звери, машины, сказки</span></a>
+    <a href="kalendari-2027/"><img src="kalendari-2027/kalendar-2027-detskiy.webp" width="640" height="448" alt="" loading="lazy"><b>Календари 2027</b><span>на год, по месяцам, карманные</span></a>
+    <a href="gramoty/"><img src="gramoty/gramota-klassicheskaya.webp" width="640" height="448" alt="" loading="lazy"><b>Грамоты и дипломы</b><span>вписать имя или пустой бланк</span></a>
+    <a href="papki-peredvizhki/"><img src="papki-peredvizhki/papka-peredvizhka-zima.webp" width="640" height="448" alt="" loading="lazy"><b>Папки-передвижки</b><span>для родительского уголка</span></a>
+    <a href="detskiy-sad/"><img src="detskiy-sad/loto.webp" width="640" height="448" alt="" loading="lazy"><b>Папка воспитателя</b><span>карточки, лото, шкафчики</span></a>
+    <a href="vyrezalki/"><img src="vyrezalki/snezhinki-trafarety.webp" width="640" height="448" alt="" loading="lazy"><b>Вырезать из бумаги</b><span>снежинки, маски, коробочка</span></a>
     <a href="propisi/"><img src="propisi/propisi-bukvy.webp" width="640" height="448" alt="" loading="lazy"><b>Прописи</b><span>буквы, цифры, имя ребёнка</span></a>
     <a href="tablica-umnozheniya/"><img src="tablica-umnozheniya/tablica-umnozheniya.webp" width="640" height="448" alt="" loading="lazy"><b>Таблица умножения</b><span>и тренажёр с ответами</span></a>
     <a href="raspisanie-urokov/"><img src="raspisanie-urokov/raspisanie-urokov-zveri.webp" width="640" height="448" alt="" loading="lazy"><b>Расписание уроков</b><span>шесть бланков</span></a>
+    <a href="novyy-god/"><img src="novyy-god/novogodnie-raskraski.webp" width="640" height="448" alt="" loading="lazy"><b>К Новому году</b><span>гирлянда, окна, карточки</span></a>
     <a href="pismo-dedu-morozu/"><img src="pismo-dedu-morozu/pismo-dedu-morozu.webp" width="640" height="448" alt="" loading="lazy"><b>Письмо Деду Морозу</b><span>ответ и конверт</span></a>
-    <a href="novyy-god/"><img src="novyy-god/novogodnie-raskraski.webp" width="640" height="448" alt="" loading="lazy"><b>К Новому году</b><span>раскраски, флажки, окна</span></a>
     <a href="otkrytka-23-fevralya/"><img src="otkrytka-23-fevralya/otkrytka-23-fevralya-korabl.webp" width="640" height="448" alt="" loading="lazy"><b>Открытки на 23 Февраля</b><span>из одного листа</span></a>
     <a href="otkrytka-8-marta/"><img src="otkrytka-8-marta/otkrytka-8-marta-tyulpany.webp" width="640" height="448" alt="" loading="lazy"><b>Открытки на 8 Марта</b><span>из одного листа</span></a>
+    <a href="#malyshki"><img src="knizhka-malyshka-novyy-god-v-moey-seme.webp" width="640" height="453" alt="" loading="lazy"><b>Книжки-малышки</b><span>шаблоны для школы, ниже</span></a>
   </nav>
-  <p>Ниже — книжки-малышки по темам: для школы, сада и каникул.</p>
+
+  <h2 id="malyshki">Книжки-малышки из одного листа</h2>
+  <p>Распечатать один лист А4, сложить, сделать один надрез — и готова книжка на 8 страниц. Ребёнок рисует и пишет сам, шаблон подсказывает, о чём каждая страница. Верхний ряд на листе вверх ногами: так и нужно.</p>
+  <p>Своё название и имя на обложке — <a href="../knizhka-iz-lista/#shablon">впишите здесь</a>.</p>
 
   <!-- templates:start -->
   <h2>Зима и каникулы</h2>
@@ -217,8 +245,9 @@
 <footer class="foot">
   <div class="wrap">
     <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
-    <span><a href="../voprosy/">Вопросы</a> · <a href="../stati/">Статьи</a> · <a href="../shablony/">Шаблоны</a> · <a href="../shablony/detskiy-sad/">Детский сад</a> · <a href="../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../foto-v-pdf/">Фото в PDF</a> · <a href="../kalendar-2027/">Календарь 2027</a> · <a href="../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+    <span><a href="../voprosy/">Вопросы</a> · <a href="../stati/">Статьи</a> · <a href="../shablony/">Шаблоны</a> · <a href="../shablony/raskraski/">Раскраски</a> · <a href="../shablony/detskiy-sad/">Детский сад</a> · <a href="../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../foto-v-pdf/">Фото в PDF</a> · <a href="../kalendar-2027/">Календарь 2027</a> · <a href="../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
   </div>
 </footer>
+<script type="module" src="../js/katalog.js"></script>
 </body>
 </html>

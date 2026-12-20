@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаблоны грамот: вписать имя и распечатать бесплатно, А4 | Книжкой</title>
+<meta name="description" content="Шаблон грамоты, диплома, благодарности: впишите имя, выберите рамку, скачайте PDF и распечатайте. Бесплатно. Есть пустые бланки для школы, сада и спорта.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js", "pako": "../../vendor/pako-shim.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/gramoty/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/gramoty/">
+<meta property="og:title" content="Шаблоны грамот: вписать имя и распечатать бесплатно, А4">
+<meta property="og:description" content="Шаблон грамоты, диплома, благодарности: впишите имя, выберите рамку, скачайте PDF и распечатайте. Бесплатно. Есть пустые бланки для школы, сада и спорта.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Шаблоны грамот и дипломов: вписать имя и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/gramoty/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Шаблоны грамот и дипломов: вписать имя и распечатать</h1>
+  <p>Впишите имя и за что награждаете, выберите рамку и скачайте готовый лист А4. Или возьмите пустой бланк и заполните от руки. Бесплатно и без регистрации.</p>
+
+  <h2>Грамота с именем</h2>
+  <form id="gramota" class="gramota">
+    <label>Рамка
+      <select name="frame">
+        <option value="klassika">Классика с золотом</option>
+        <option value="strogaya">Строгая синяя</option>
+        <option value="zvezdy">Звёзды, детская</option>
+        <option value="shkola">Школьная с совой</option>
+        <option value="sport">Спортивная с кубком</option>
+        <option value="novyygod">Новогодняя</option>
+        <option value="vypusk">Выпускной в детском саду</option>
+        <option value="raskraska">Чёрно-белая раскраска</option>
+      </select></label>
+    <label>Заголовок <input name="title" list="titles" value="Грамота" maxlength="40" autocomplete="off"></label>
+    <datalist id="titles"><option>Грамота</option><option>Почётная грамота</option><option>Похвальная грамота</option><option>Диплом</option><option>Благодарность</option><option>Сертификат</option></datalist>
+    <label>Строка под заголовком <input name="kind" value="Награждается" maxlength="60" autocomplete="off"></label>
+    <label>Кому <input name="who" value="Иванова Маша" maxlength="90" autocomplete="off"></label>
+    <label class="full">За что <textarea name="why" rows="3" maxlength="220">за доброе сердце и лучший рисунок в группе</textarea></label>
+    <label>Кто вручает <input name="from" value="Воспитатель Петрова А. В." maxlength="80" autocomplete="off"></label>
+    <label>Дата <input name="date" value="2027 год" maxlength="26" autocomplete="off"></label>
+    <p class="full"><button class="btn primary" type="submit">Скачать PDF</button></p>
+    <p id="gramota-note" class="full" role="status"></p>
+  </form>
+  <div id="gramota-view" class="gramota-view"></div>
+  <p>Имена остаются на вашем устройстве: лист собирается прямо в браузере.</p>
+
+  <h2>Пустые бланки</h2>
+  <p>Напечатайте и заполните ручкой.</p>
+  <!-- papka:blanki -->
+  <div class="tpls">
+  <div class="tpl">
+    <a href="gramota-klassicheskaya.pdf" download tabindex="-1" aria-hidden="true"><img src="gramota-klassicheskaya.webp" width="640" height="448" alt="Грамота классическая: шаблон распечатать" loading="lazy"></a>
+    <h3>Грамота классическая</h3>
+    <p class="who">цветная, лист А4</p>
+    <p class="pages">Золотая рамка. Для школы, работы и конкурса.</p>
+    <p><a class="btn primary" href="gramota-klassicheskaya.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="pochetnaya-gramota.pdf" download tabindex="-1" aria-hidden="true"><img src="pochetnaya-gramota.webp" width="640" height="448" alt="Почётная грамота: шаблон распечатать" loading="lazy"></a>
+    <h3>Почётная грамота</h3>
+    <p class="who">цветная, лист А4</p>
+    <p class="pages">Строгая, синяя с золотом.</p>
+    <p><a class="btn primary" href="pochetnaya-gramota.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="pohvalnaya-gramota.pdf" download tabindex="-1" aria-hidden="true"><img src="pohvalnaya-gramota.webp" width="640" height="448" alt="Похвальная грамота: шаблон распечатать" loading="lazy"></a>
+    <h3>Похвальная грамота</h3>
+    <p class="who">для школы</p>
+    <p class="pages">С совой и книжкой.</p>
+    <p><a class="btn primary" href="pohvalnaya-gramota.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="gramota-detskaya.pdf" download tabindex="-1" aria-hidden="true"><img src="gramota-detskaya.webp" width="640" height="448" alt="Детская грамота: шаблон распечатать" loading="lazy"></a>
+    <h3>Детская грамота</h3>
+    <p class="who">для детского сада</p>
+    <p class="pages">Яркая рамка со звёздами.</p>
+    <p><a class="btn primary" href="gramota-detskaya.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="gramota-sport.pdf" download tabindex="-1" aria-hidden="true"><img src="gramota-sport.webp" width="640" height="448" alt="Спортивная грамота: шаблон распечатать" loading="lazy"></a>
+    <h3>Спортивная грамота</h3>
+    <p class="who">для соревнований</p>
+    <p class="pages">С кубком. Место и вид спорта вписать от руки.</p>
+    <p><a class="btn primary" href="gramota-sport.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="gramota-novogodnyaya.pdf" download tabindex="-1" aria-hidden="true"><img src="gramota-novogodnyaya.webp" width="640" height="448" alt="Новогодняя грамота: шаблон распечатать" loading="lazy"></a>
+    <h3>Новогодняя грамота</h3>
+    <p class="who">для утренника</p>
+    <p class="pages">С Дедом Морозом, ёлкой и снеговиком.</p>
+    <p><a class="btn primary" href="gramota-novogodnyaya.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="diplom.pdf" download tabindex="-1" aria-hidden="true"><img src="diplom.webp" width="640" height="448" alt="Диплом: шаблон распечатать" loading="lazy"></a>
+    <h3>Диплом</h3>
+    <p class="who">цветной, лист А4</p>
+    <p class="pages">Для конкурса, олимпиады, юбилея.</p>
+    <p><a class="btn primary" href="diplom.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="diplom-sport.pdf" download tabindex="-1" aria-hidden="true"><img src="diplom-sport.webp" width="640" height="448" alt="Диплом спортивный: шаблон распечатать" loading="lazy"></a>
+    <h3>Диплом спортивный</h3>
+    <p class="who">для соревнований</p>
+    <p class="pages">С кубком и лавровой веткой.</p>
+    <p><a class="btn primary" href="diplom-sport.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="diplom-vypusknika.pdf" download tabindex="-1" aria-hidden="true"><img src="diplom-vypusknika.webp" width="640" height="448" alt="Диплом выпускника: шаблон распечатать" loading="lazy"></a>
+    <h3>Диплом выпускника</h3>
+    <p class="who">для детского сада</p>
+    <p class="pages">С ракетой и шариками.</p>
+    <p><a class="btn primary" href="diplom-vypusknika.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="blagodarnost.pdf" download tabindex="-1" aria-hidden="true"><img src="blagodarnost.webp" width="640" height="448" alt="Благодарность: шаблон распечатать" loading="lazy"></a>
+    <h3>Благодарность</h3>
+    <p class="who">для работы</p>
+    <p class="pages">Строгая, синяя с золотом.</p>
+    <p><a class="btn primary" href="blagodarnost.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="blagodarnost-roditelyam.pdf" download tabindex="-1" aria-hidden="true"><img src="blagodarnost-roditelyam.webp" width="640" height="448" alt="Благодарность родителям: шаблон распечатать" loading="lazy"></a>
+    <h3>Благодарность родителям</h3>
+    <p class="who">для школы и сада</p>
+    <p class="pages">С совой. Подойдёт и учителю, и помощникам.</p>
+    <p><a class="btn primary" href="blagodarnost-roditelyam.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="sertifikat-uchastnika.pdf" download tabindex="-1" aria-hidden="true"><img src="sertifikat-uchastnika.webp" width="640" height="448" alt="Сертификат участника: шаблон распечатать" loading="lazy"></a>
+    <h3>Сертификат участника</h3>
+    <p class="who">для конкурса и кружка</p>
+    <p class="pages">Чтобы никто не ушёл без награды.</p>
+    <p><a class="btn primary" href="sertifikat-uchastnika.pdf" download>Скачать PDF</a></p>
+  </div>
+  <div class="tpl">
+    <a href="gramota-raskraska.pdf" download tabindex="-1" aria-hidden="true"><img src="gramota-raskraska.webp" width="640" height="448" alt="Грамота-раскраска: шаблон распечатать" loading="lazy"></a>
+    <h3>Грамота-раскраска</h3>
+    <p class="who">чёрно-белая, лист А4</p>
+    <p class="pages">Напечатать на любом принтере, дети раскрасят сами.</p>
+    <p><a class="btn primary" href="gramota-raskraska.pdf" download>Скачать PDF</a></p>
+  </div>
+  </div>
+  <!-- /papka:blanki -->
+
+  <h2>Что написать: готовые слова</h2>
+  <ul>
+    <li><b>Ребёнку в саду:</b> за доброту и помощь друзьям; за лучший рисунок; за старание и любознательность; за звонкий голос на утреннике.</li>
+    <li><b>Школьнику:</b> за отличную учёбу; за активное участие в жизни класса; за победу в олимпиаде по математике; за любовь к чтению.</li>
+    <li><b>Спортсмену:</b> за первое место; за волю к победе; за честную игру.</li>
+    <li><b>Родителям:</b> за помощь в подготовке праздника; за воспитание сына; за участие в жизни группы.</li>
+    <li><b>Коллеге:</b> за добросовестный труд; за помощь новичкам; за много лет работы.</li>
+  </ul>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>На какой бумаге печатать?</dt>
+    <dd>Обычная офисная подойдёт, но плотная выглядит солиднее: 160–200 г/м². Проверьте, берёт ли её ваш принтер.</dd>
+
+    <dt>Как сделать грамоты на всю группу?</dt>
+    <dd>Впишите первое имя и скачайте, потом поменяйте имя и скачайте снова. Остальные слова останутся на месте.</dd>
+
+    <dt>Есть ли грамоты в Word?</dt>
+    <dd>Нет, здесь PDF. Зато ничего не съедет: на любом компьютере и телефоне лист напечатается одинаково.</dd>
+
+    <dt>Что выдать, если детям не хватило призовых мест?</dt>
+    <dd>Сертификат участника или <a href="../detskiy-sad/">медальки</a>: их вырезают и раскрашивают.</dd>
+  </dl>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу коллегам: грамоты нужны в каждой группе и в каждом классе.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/gramoty.js"></script>
+</body>
+</html>

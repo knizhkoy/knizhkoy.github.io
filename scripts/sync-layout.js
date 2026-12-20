@@ -53,7 +53,7 @@ function footer(prefix) {
   return (
     '<footer class="foot">\n  <div class="wrap">\n' +
     '    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>\n' +
-    `    <span><a href="${prefix}voprosy/">Вопросы</a> · <a href="${prefix}stati/">Статьи</a> · <a href="${prefix}shablony/">Шаблоны</a> · <a href="${prefix}shablony/detskiy-sad/">Детский сад</a> · <a href="${prefix}kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="${prefix}foto-v-pdf/">Фото в PDF</a> · <a href="${prefix}kalendar-2027/">Календарь 2027</a> · <a href="${prefix}konfidencialnost/">Конфиденциальность</a>` +
+    `    <span><a href="${prefix}voprosy/">Вопросы</a> · <a href="${prefix}stati/">Статьи</a> · <a href="${prefix}shablony/">Шаблоны</a> · <a href="${prefix}shablony/raskraski/">Раскраски</a> · <a href="${prefix}shablony/detskiy-sad/">Детский сад</a> · <a href="${prefix}kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="${prefix}foto-v-pdf/">Фото в PDF</a> · <a href="${prefix}kalendar-2027/">Календарь 2027</a> · <a href="${prefix}konfidencialnost/">Конфиденциальность</a>` +
     (TG_URL ? ` · <a href="${TG_URL}" rel="noopener">Написать в Telegram</a>` : '') +
     '</span>\n' +
     '  </div>\n</footer>'

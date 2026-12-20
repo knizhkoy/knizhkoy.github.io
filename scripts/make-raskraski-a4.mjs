@@ -1,0 +1,112 @@
+// Раскраски на весь лист А4 — site/shablony/raskraski/. Запуск: node scripts/make-raskraski-a4.mjs [имя раскраски] (нужен Edge).
+// Рисунки — scripts/risunki/raskraski и scripts/risunki/mesyacy: нарисованы Grok 20.12.2026 по нашим описаниям, просмотрены и обведены в вектор.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { chromium } from '@playwright/test';
+import { PDFDocument } from 'pdf-lib';
+
+const OUT = 'site/shablony/raskraski/';
+const font = readFileSync('site/fonts/PTSans-Bold.ttf').toString('base64');
+const plain = readFileSync('site/fonts/PTSans-Regular.ttf').toString('base64');
+
+// Тема: [папка страницы или '', заголовок, список [файл, название]]
+export const THEMES = {
+  lesnye: ['Лесные звери', [['ezhik', 'Ёжик с яблоком'], ['lisa', 'Лиса спит'], ['medved', 'Медведь и мёд'], ['zayac', 'Заяц на грядке'], ['belka', 'Белка с желудями'], ['sova', 'Сова'], ['volk', 'Волк']]],
+  ferma: ['На ферме', [['korova', 'Корова'], ['porosenok', 'Поросёнок'], ['loshad', 'Лошадь'], ['kurica', 'Курица и цыплята'], ['petuh', 'Петух']]],
+  pitomcy: ['Домашние питомцы', [['kotenok', 'Котёнок с клубком'], ['shchenok', 'Щенок с косточкой'], ['kotyata', 'Котята в корзине'], ['homyak', 'Хомяк'], ['popugay', 'Попугай'], ['akvarium', 'Аквариум']]],
+  dikie: ['Звери жарких стран', [['lev', 'Лев'], ['slon', 'Слон'], ['zhiraf', 'Жираф'], ['krokodil', 'Крокодил'], ['obezyana', 'Обезьянка'], ['zebra', 'Зебра']]],
+  more: ['Море', [['delfin', 'Дельфин'], ['kit', 'Кит'], ['osminog', 'Осьминог'], ['cherepaha', 'Черепаха'], ['morskoy-konek', 'Морской конёк']]],
+  dinozavry: ['Динозавры', [['tirannozavr', 'Тираннозавр'], ['triceratops', 'Трицератопс'], ['brahiozavr', 'Брахиозавр'], ['stegozavr', 'Стегозавр и вулкан'], ['pterodaktil', 'Птеродактиль'], ['dinozavrik', 'Динозаврик в яйце']]],
+  mashiny: ['Машины и техника', [['pozharnaya-mashina', 'Пожарная машина'], ['policeyskaya-mashina', 'Полицейская машина'], ['gonochnaya-mashina', 'Гоночная машина'], ['ekskavator', 'Экскаватор'], ['traktor', 'Трактор'], ['parovoz', 'Паровоз'], ['samolet', 'Самолёт'], ['vertolet', 'Вертолёт'], ['korabl', 'Корабль'], ['raketa', 'Ракета']]],
+  skazki: ['Сказки и волшебство', [['kolobok', 'Колобок'], ['teremok', 'Теремок'], ['tri-medvedya', 'Три медведя'], ['kurochka-ryaba', 'Курочка Ряба'], ['volk-i-kozlyata', 'Волк и козлята'], ['princessa', 'Принцесса'], ['edinorog', 'Единорог'], ['drakon', 'Дракончик'], ['rycar', 'Рыцарь']]],
+  professii: ['Профессии', [['pozharnyy', 'Пожарный'], ['povar', 'Повар'], ['stroitel', 'Строитель'], ['uchitel', 'Учительница'], ['kosmonavt', 'Космонавт']]],
+  novyygod: ['Новый год', [['ded-moroz', 'Дед Мороз'], ['snegurochka', 'Снегурочка'], ['elka', 'Ёлка'], ['horovod', 'Хоровод'], ['snegovik', 'Снеговик']]],
+  malysham: ['Малышам 2–3 лет', [['myach', 'Мяч'], ['mishka', 'Мишка'], ['utenok', 'Утёнок'], ['domik', 'Домик'], ['mashinka', 'Машинка'], ['morozhenoe', 'Мороженое']]],
+  cvety: ['Цветы и букашки', [['babochka', 'Бабочка'], ['buket', 'Букет'], ['bozhya-korovka', 'Божья коровка'], ['ulitka', 'Улитка под грибом'], ['pchela', 'Пчела'], ['korzina-fruktov', 'Корзина фруктов']]],
+  goda: ['Времена года', [['m01', 'Январь: лепим снеговика'], ['m02', 'Февраль: на санках'], ['m03', 'Март: подснежники'], ['m04', 'Апрель: скворцы'], ['m05', 'Май: яблоня цветёт'], ['m06', 'Июнь: воздушный змей'], ['m07', 'Июль: на море'], ['m08', 'Август: урожай'], ['m09', 'Сентябрь: в школу'], ['m10', 'Октябрь: дождик'], ['m11', 'Ноябрь: кормушка'], ['m12', 'Декабрь: ёлка']]],
+  uzory: ['С узорами, от 9 лет и взрослым', [['kot-v-uzorah', 'Кот'], ['sova-v-uzorah', 'Сова'], ['slon-v-uzorah', 'Слон'], ['rybka-v-uzorah', 'Рыбка'], ['mandala', 'Мандала'], ['zimnyaya-derevnya', 'Зимняя деревня']]],
+};
+// Отдельные страницы: папка, темы
+export const PAGES = {
+  zhivotnye: ['lesnye', 'pitomcy', 'ferma', 'dikie', 'more'],
+  mashiny: ['mashiny'],
+  dinozavry: ['dinozavry'],
+  malysham: ['malysham'],
+};
+const src = (n) => (/^m\d\d$/.test(n) ? `scripts/risunki/mesyacy/${n.slice(1)}.svg` : `scripts/risunki/raskraski/${n}.svg`);
+const label = (t) => t.replace(/^[А-Яа-я]+: /, '');
+
+function sheet(name, title) {
+  const svg = readFileSync(src(name), 'utf8');
+  const [, , vw, vh] = svg.match(/viewBox="([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
+  const wide = vw > vh * 1.1;
+  const [w, h] = wide ? [297, 210] : [210, 297];
+  const t = label(title).toUpperCase();
+  const size = Math.min(13, (w - 60) / (0.66 * t.length));
+  const boxH = h - 10 - 27;
+  const inner = svg.replace(/<svg[^>]*>/, `<svg x="10" y="10" width="${w - 20}" height="${boxH}" viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet">`);
+  return { w, h, html: `<svg class="sheet" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/>${inner}<text x="${w / 2}" y="${h - 12}" font-size="${size.toFixed(2)}" class="t">${t}</text><text x="${w - 8}" y="${h - 5}" font-size="3" class="s">книжкой.рф</text></svg>` };
+}
+const CSS = `@font-face{font-family:PT;font-weight:700;src:url(data:font/ttf;base64,${font})}@font-face{font-family:PT;font-weight:400;src:url(data:font/ttf;base64,${plain})}
+body{margin:0;background:#fff}.sheet{display:block}.t{font-family:PT;font-weight:700;text-anchor:middle;fill:#fff;stroke:#222;stroke-width:.45;letter-spacing:.06em}.s{font-family:PT;text-anchor:end;fill:#888}`;
+
+const only = process.argv[2];
+mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch({ channel: 'msedge' });
+const pdfs = {};
+let total = 0;
+async function worker(queue) {
+  const page = await browser.newPage({ viewport: { width: 420, height: 420 } });
+  for (let job = queue.shift(); job; job = queue.shift()) {
+    const [name, title] = job;
+    const s = sheet(name, title);
+    await page.setContent(`<style>${CSS}@page{size:${s.w}mm ${s.h}mm;margin:0}</style>${s.html}`);
+    await page.evaluate(() => document.fonts.ready);
+    const doc = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
+    doc.setTitle(`Раскраска: ${label(title)}`);
+    pdfs[name] = await doc.save();
+    writeFileSync(`${OUT}raskraska-${name}.pdf`, pdfs[name]);
+    total += pdfs[name].length;
+    // Картинка для страницы: сам рисунок на белом, 320 × 320
+    const pic = readFileSync(src(name), 'utf8').replace(/<svg /, '<svg width="300" height="300" ');
+    await page.setViewportSize({ width: 320, height: 320 });
+    await page.setContent(`<style>body{margin:0;background:#fff;display:grid;place-items:center;height:320px}</style>${pic}`);
+    const png = (await page.screenshot()).toString('base64');
+    const data = await page.evaluate(async (b64) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${b64}`;
+      await img.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c.toDataURL('image/webp', 0.72).split(',')[1];
+    }, png);
+    writeFileSync(`${OUT}raskraska-${name}.webp`, Buffer.from(data, 'base64'));
+  }
+  await page.close();
+}
+const queue = Object.values(THEMES).flatMap(([, list]) => list).filter(([n]) => !only || n === only);
+await Promise.all(Array.from({ length: 4 }, () => worker(queue)));
+await browser.close();
+// Вся тема одним файлом
+for (const [key, [title, list]] of Object.entries(THEMES)) {
+  if (only && !list.some(([n]) => n === only)) continue;
+  const doc = await PDFDocument.create();
+  doc.setTitle(`Раскраски: ${title}`);
+  for (const [n] of list) doc.addPage((await doc.copyPages(await PDFDocument.load(pdfs[n] ?? readFileSync(`${OUT}raskraska-${n}.pdf`)), [0]))[0]);
+  const bytes = await doc.save();
+  writeFileSync(`${OUT}raskraski-${key}.pdf`, bytes);
+  console.log(`  ${title}: ${list.length} л., ${Math.round(bytes.length / 1024)} КБ`);
+}
+console.log('  листов по одному:', Object.values(THEMES).reduce((a, [, l]) => a + l.length, 0), Math.round(total / 1024), 'КБ');
+
+// Карточки на страницах: между метками <!-- raskraski:тема --> … <!-- /raskraski:тема -->
+for (const file of ['index.html', ...Object.keys(PAGES).map((p) => `${p}/index.html`)]) {
+  if (!existsSync(OUT + file)) continue;
+  const up = file === 'index.html' ? '' : '../';
+  const html = readFileSync(OUT + file, 'utf8').replace(/<!-- raskraski:(\w+)( \d+)? -->[\s\S]*?<!-- \/raskraski:\1 -->/g, (_, key, max = '') => {
+    const [title, list] = THEMES[key];
+    const items = (max ? list.slice(0, Number(max)) : list).map(([n, t]) => `    <li><a href="${up}raskraska-${n}.pdf" download><img src="${up}raskraska-${n}.webp" width="320" height="320" alt="Раскраска ${label(t)}" loading="lazy"><span>${t}</span></a><label><input type="checkbox" value="${n}"> в альбом</label></li>`).join('\n');
+    return `<!-- raskraski:${key}${max} -->\n  <ul class="pics">\n${items}\n  </ul>\n  <p><a class="btn" href="${up}raskraski-${key}.pdf" download>Скачать все ${list.length} одним файлом</a></p>\n  <!-- /raskraski:${key} -->`;
+  });
+  writeFileSync(OUT + file, html);
+  console.log('  страница', file);
+}

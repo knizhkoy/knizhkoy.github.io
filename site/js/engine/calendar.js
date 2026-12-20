@@ -43,7 +43,31 @@ export function daysOff(year) {
   return out;
 }
 
-/** Недели месяца: строки по 7 клеток, в клетке число или null. */
+/**
+ * Норма рабочего времени при пятидневке (приказ Минздравсоцразвития № 588н): work, off — дни, short — дни короче на час,
+ * hours(40) — часы за год, months — [рабочих, нерабочих, часов при 40-часовой неделе] по месяцам.
+ */
+export function yearNorm(year) {
+  const off = daysOff(year);
+  const t = TRANSFERS[year] || { off: [], work: [] };
+  const months = [];
+  const short = [];
+  for (let m = 0; m < 12; m++) {
+    const days = Array.from({ length: daysIn(year, m) }, (_, i) => key(m, i + 1));
+    const worked = days.filter((k) => !off.has(k));
+    // Короче на час: накануне праздника и рабочая суббота, которую поменяли на предпраздничный день.
+    const cut = worked.filter((k) => {
+      const next = new Date(Date.UTC(year, m, Number(k.slice(3)) + 1));
+      return t.work.includes(k) || HOLIDAYS.includes(key(next.getUTCMonth(), next.getUTCDate()));
+    });
+    short.push(...cut);
+    months.push([worked.length, days.length - worked.length, worked.length * 8 - cut.length]);
+  }
+  const work = months.reduce((a, b) => a + b[0], 0);
+  return { months, short, work, off: off.size, hours: (week) => Math.round(((work * week) / 5 - short.length) * 10) / 10 };
+}
+
+/** Недели месяца:строки по 7 клеток, в клетке число или null. */
 export function monthWeeks(year, m) {
   const cells = Array(weekday(year, m, 1)).fill(null);
   for (let d = 1; d <= daysIn(year, m); d++) cells.push(d);

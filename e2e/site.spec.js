@@ -1019,3 +1019,43 @@ test('таблица умножения: тренажёр даёт лист с �
   for (const box of await page.locator('#drill input[type="checkbox"]').all()) await box.uncheck();
   await expect(page.locator('#drill-note')).toContainText('хотя бы одно число');
 });
+
+test('библиотека: поиск и кнопки тем находят листы, файл скачивается', async ({ page }) => {
+  await page.goto('shablony/');
+  await page.click('[data-q="грамота"]');
+  await expect(page.locator('#katalog-note')).toContainText('Нашлось');
+  await expect(page.locator('#katalog-out a b').first()).toContainText('рамота');
+  await page.fill('#katalog-q', 'маски зверей');
+  await expect(page.locator('#katalog-out a b').first()).toHaveText('Маски зверей');
+  const wait = page.waitForEvent('download');
+  await page.locator('#katalog-out a').first().click();
+  expect((await wait).suggestedFilename()).toBe('maski-zverey.pdf');
+  await page.fill('#katalog-q', 'абракадабра');
+  await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
+});
+
+test('раскраски: выбранные листы скачиваются одним альбомом', async ({ page }) => {
+  await page.goto('shablony/raskraski/mashiny/');
+  await expect(page.locator('#albom')).toBeHidden();
+  for (const n of ['raketa', 'traktor']) await page.check(`.pics input[value="${n}"]`);
+  await expect(page.locator('#albom b')).toHaveText('2 листа');
+  const wait = page.waitForEvent('download');
+  await page.click('#albom .primary');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(2);
+  await page.locator('#albom button').nth(1).click();
+  await expect(page.locator('#albom')).toBeHidden();
+});
+
+test('грамота с именем собирается и скачивается', async ({ page }) => {
+  await page.goto('shablony/gramoty/');
+  await page.selectOption('[name="frame"]', 'sport');
+  await page.fill('[name="title"]', 'Благодарность');
+  await expect(page.locator('[name="kind"]')).toHaveValue('Объявляется');
+  await page.fill('[name="who"]', 'Петров Иван');
+  await expect(page.locator('#gramota-view')).toContainText('Петров Иван');
+  const wait = page.waitForEvent('download');
+  await page.click('#gramota button');
+  const file = await wait;
+  expect(file.suggestedFilename()).toBe('Благодарность — Петров Иван.pdf');
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
+});

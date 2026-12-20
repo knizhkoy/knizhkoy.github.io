@@ -1,0 +1,63 @@
+// Каталог всех листов для поиска на /shablony/: site/shablony/katalog.json. Запуск: node scripts/make-katalog.mjs после правки карточек.
+// Берёт карточки прямо со страниц, поэтому вручную ничего вписывать не надо.
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+
+const ROOT = new URL('../site/shablony/', import.meta.url);
+// Слова, по которым лист должен находиться, хотя на карточке их нет
+const TAGS = {
+  '': 'книжка-малышка шаблон школа школьнику сложить из одного листа',
+  'beregite-rasteniya/': 'книжка-малышка школа 3 класс окружающий мир',
+  'beregite-zhivotnyh/': 'книжка-малышка школа 3 класс окружающий мир',
+  'krasnaya-kniga/': 'книжка-малышка школа окружающий мир животные',
+  'detskiy-sad/': 'детский сад воспитателю дошкольнику группа малышам',
+  'gramoty/': 'грамота диплом награда конкурс школа детский сад',
+  'kalendari-2027/': 'календарь 2027 год праздники выходные',
+  'novyy-god/': 'новый год зима праздник ёлка дед мороз снежинка окно утренник',
+  'otkrytka-23-fevralya/': 'открытка праздник папе дедушке 23 февраля подарок',
+  'otkrytka-8-marta/': 'открытка праздник маме бабушке 8 марта весна подарок',
+  'papki-peredvizhki/': 'папка-передвижка детский сад воспитателю родителям уголок стенд',
+  'pismo-dedu-morozu/': 'новый год зима праздник письмо дед мороз конверт',
+  'propisi/': 'прописи буквы цифры азбука обводить пунктир дошкольнику подготовка к школе',
+  'raskraski/': 'раскраска раскрасить картинка детям детский сад',
+  'raspisanie-urokov/': 'расписание уроков школа школьнику',
+  'tablica-umnozheniya/': 'таблица умножения математика примеры школа школьнику 2 класс 3 класс',
+  'vyrezalki/': 'вырезать вырезалки ножницы из бумаги поделка шаблон',
+};
+// Не файлы, а страницы, где лист делают под себя
+const TOOLS = [
+  ['propisi/', 'Пропись с именем ребёнка', 'впишите имя', 'propisi/propisi-bukvy.webp', 'прописи буквы имя обводить дошкольнику'],
+  ['gramoty/', 'Грамота с именем', 'впишите имя и за что', 'gramoty/gramota-klassicheskaya.webp', 'грамота диплом благодарность сертификат награда'],
+  ['tablica-umnozheniya/', 'Примеры на умножение и деление', 'каждый раз новые, с ответами', 'tablica-umnozheniya/tablica-umnozheniya.webp', 'математика тренажёр школа'],
+  ['../kalendar-2027/', 'Календарь со своими фото', 'на год или по месяцам', 'kalendari-2027/kalendar-2027-s-kartinkami.webp', 'календарь 2027 фото фотографии'],
+  ['../knizhka-iz-lista/', 'Книжка-малышка из своих картинок', 'своё название и имя', 'knizhka-malyshka-novyy-god-v-moey-seme.webp', 'книжка фото рисунки'],
+  ['../kartinka-na-neskolko-listov-a4/', 'Плакат из листов А4', 'любая картинка крупно', 'raskraski/raskraska-lev.webp', 'плакат большой на стену'],
+];
+const THEME = { novyygod: 'новый год зима праздник', goda: 'времена года', malysham: 'малышам 2 года 3 года простая крупная', uzory: 'взрослым антистресс мандала узор сложная', lesnye: 'животные звери лес', ferma: 'животные ферма домашние', pitomcy: 'животные питомцы', dikie: 'животные звери африка зоопарк', more: 'животные море морские рыба', dinozavry: 'динозавр', mashiny: 'машина техника транспорт мальчикам', skazki: 'сказка девочкам', professii: 'профессии', cvety: 'цветы насекомые весна лето' };
+const KIND = { '': 'книжка-малышка', 'papki-peredvizhki/': 'папка-передвижка' }; // иначе «Безопасная зима» встречается дважды без различия
+const plain = (s = '') => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const pick = (s, re) => (s.match(re) || [])[1];
+
+export function buildCatalog() {
+  const out = TOOLS.map(([u, t, w, i, g]) => ({ u, t, w, i, g, p: 1 }));
+  const dirs = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(new URL(`${d.name}/index.html`, ROOT))).map((d) => `${d.name}/`)].sort();
+  for (const dir of dirs) {
+    if (!(dir in TAGS)) throw new Error(`впишите слова для поиска: TAGS['${dir}'] в scripts/make-katalog.mjs`);
+    const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
+    const add = (u, t, w, i, g) => !out.some((x) => x.u === dir + u) && out.push({ u: dir + u, t, w, i: i && dir + i, g });
+    for (const card of html.split('<div class="tpl"').slice(1)) {
+      const u = pick(card, /href="([^"]+\.pdf)"/);
+      if (u) add(u, plain(pick(card, /<h3>([\s\S]*?)<\/h3>/)), [KIND[dir], plain(pick(card, /class="who">([\s\S]*?)<\/p>/))].filter(Boolean).join(', '), pick(card, /<img src="([^"]+)"/), `${TAGS[dir]} ${plain(pick(card, /class="pages">([\s\S]*?)<\/p>/))}`);
+    }
+    for (const [, theme, block] of html.matchAll(/<!-- raskraski:(\w+)(?: \d+)? -->([\s\S]*?)<!-- \/raskraski/g)) {
+      for (const [, u, i, t] of block.matchAll(/<a href="([^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, t, 'раскраска', i, `${TAGS[dir]} ${THEME[theme]}`);
+    }
+    for (const [, u, t] of html.matchAll(/<li><a href="(kalendar-[a-z]+-2027\.pdf)" download>([^<]+)</g)) add(u, t, 'один месяц, лист А4', u.replace('.pdf', '.webp'), `${TAGS[dir]} месяц`);
+  }
+  return out;
+}
+
+if (process.argv[1]?.endsWith('make-katalog.mjs')) {
+  const list = buildCatalog();
+  writeFileSync(new URL('katalog.json', ROOT), `[\n${list.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
+  console.log('В каталоге', list.length, 'листов и страниц');
+}

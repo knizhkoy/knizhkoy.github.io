@@ -1,0 +1,37 @@
+// Библиотека листов: каталог совпадает со страницами, файлы на месте, поиск находит то, что пишут люди.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { buildCatalog } from '../scripts/make-katalog.mjs';
+import { find } from '../site/js/katalog-poisk.js';
+
+const SHABLONY = new URL('../site/shablony/', import.meta.url);
+const list = JSON.parse(readFileSync(new URL('katalog.json', SHABLONY), 'utf8'));
+
+test('каталог свежий: совпадает с карточками на страницах', () => {
+  assert.deepEqual(list, JSON.parse(JSON.stringify(buildCatalog())), 'запустите node scripts/make-katalog.mjs');
+});
+
+test('у каждой записи есть название, файл и картинка', () => {
+  assert.ok(list.length > 200);
+  assert.equal(new Set(list.filter((x) => !x.p).map((x) => x.u)).size, list.filter((x) => !x.p).length, 'без повторов');
+  for (const x of list) {
+    assert.ok(x.t && x.w && x.i, JSON.stringify(x));
+    for (const f of [x.u.endsWith('/') ? `${x.u}index.html` : x.u, x.i]) assert.ok(existsSync(new URL(f, SHABLONY)), f);
+  }
+});
+
+test('поиск находит по обычным словам', () => {
+  for (const [q, word] of [
+    ['раскраска кот', 'Кот'], ['раскраски с машинами', 'машина'], ['календарь на январь 2027', 'Январь'], ['производственный календарь', 'Производственный'],
+    ['снежинки из бумаги', 'нежинк'], ['грамоту ребёнку школа', 'рамота'], ['папка передвижка зима', 'зима'], ['ёлка', 'лка'], ['елка', 'лка'], ['таблица умножения', 'множен'],
+    ['динозавры', 'завр'], ['маски зверей', 'Маски'], ['письмо деду морозу', ''], ['8 марта', ''], ['малышам', ''], ['воспитателю', ''],
+  ]) {
+    const r = find(list, q);
+    assert.ok(r.length, `«${q}» — пусто`);
+    assert.ok(r.slice(0, 6).some((x) => x.t.includes(word)), `«${q}»: ${r.slice(0, 4).map((x) => x.t).join(', ')}`);
+  }
+  assert.deepEqual(find(list, ''), []);
+  assert.deepEqual(find(list, 'абракадабра'), []);
+  assert.equal(find(list, 'шаблоны').length, list.length);
+});
