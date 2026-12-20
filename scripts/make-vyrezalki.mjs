@@ -112,9 +112,70 @@ const squishy = sheet(P, text('Бумажные сквиши', 105, 20, 10) + SQ
 
 // ——— Маски: рисунки в scripts/risunki/maski/
 const MASKS = [['lisa', 'Лиса'], ['zayac', 'Заяц'], ['medved', 'Медведь'], ['volk', 'Волк'], ['kot', 'Кот'], ['sova', 'Сова']].filter(([k]) => existsSync(`scripts/risunki/maski/${k}.svg`));
-// Ширина до 165 мм (20.12 владелец: «можно чуть-чуть больше», была 150). По две маски на листе.
-const mask = ([k], i) => readFileSync(`scripts/risunki/maski/${k}.svg`, 'utf8').replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, `<svg x="22.5" y="${7 + i * 137}" width="165" height="134" viewBox="$1" preserveAspectRatio="xMidYMid meet">`);
-const maskSheet = (two) => sheet(P, two.map(mask).join('') + text('Печатать на плотной бумаге, 120–160 г/м², или наклеить лист на картон.', 14, 285.5, 3.8, 'r', left) + text('Вырезать голову и глаза, по бокам сделать дырочки для резинки.', 14, 290.5, 3.8, 's', left));
+// Ширина до 160 мм (20.12 владелец: «можно чуть-чуть больше», была 150). По две маски на листе.
+// По бокам ушки с дырочкой под тесёмку: подложены под маску, поэтому голову сначала закрашиваем белым по внешнему контуру.
+const EAR = { lisa: 0.55, zayac: 0.66, medved: 0.52, volk: 0.52, kot: 0.46, sova: 0.5 }; // высота ушка, доля высоты рисунка
+/** Внешний контур рисунка и его левый и правый край на уровне y (в единицах рисунка). */
+function outline(d) {
+  let best = { size: -1 };
+  for (const part of d.split(/(?=M)/)) {
+    const nums = (part.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+    const pts = [];
+    for (let n = 0; n < nums.length; n += 2) pts.push([nums[n], nums[n + 1]]);
+    const xs = pts.map((p) => p[0]);
+    const size = Math.max(...xs) - Math.min(...xs);
+    if (size > best.size) best = { size, part };
+  }
+  // Точки вдоль контура: у кривых берём промежуточные
+  const pts = [];
+  let cur = [0, 0];
+  for (const [, c, args] of best.part.matchAll(/([MLC])([^MLCZ]*)/g)) {
+    const n = args.trim().split(/[ ,]+/).map(Number);
+    if (c === 'C') {
+      for (let q = 0; q < n.length; q += 6) {
+        const p = [cur, [n[q], n[q + 1]], [n[q + 2], n[q + 3]], [n[q + 4], n[q + 5]]];
+        for (let s = 1; s <= 12; s++) {
+          const u = s / 12;
+          const w = [(1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3];
+          pts.push([0, 1].map((a) => p.reduce((sum, v, m) => sum + v[a] * w[m], 0)));
+        }
+        cur = p[3];
+      }
+    } else {
+      for (let q = 0; q < n.length; q += 2) {
+        const to = [n[q], n[q + 1]];
+        for (let s = 1; s <= 12; s++) pts.push([0, 1].map((a) => cur[a] + ((to[a] - cur[a]) * s) / 12));
+        cur = to;
+      }
+    }
+  }
+  return { d: best.part, edge: (y, band) => { const xs = pts.filter((p) => Math.abs(p[1] - y) < band).map((p) => p[0]); return [Math.min(...xs), Math.max(...xs)]; } };
+}
+const mask = ([name], i) => {
+  const src = readFileSync(`scripts/risunki/maski/${name}.svg`, 'utf8');
+  const [vw, vh] = src.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
+  const d = src.match(/ d="([^"]+)"/)[1];
+  const s = Math.min(160 / vw, 134 / vh);
+  const [x, y] = [105 - (vw * s) / 2, 7 + i * 137 + (134 - vh * s) / 2];
+  const head = outline(d);
+  const at = vh * EAR[name];
+  const [l, r] = head.edge(at, 5 / s).map((v) => x + v * s);
+  const cy = y + at * s;
+  const ear = (edge, side) => {
+    const out = edge + side * 17;
+    const inn = edge - side * 14;
+    return `<path d="M${inn} ${cy - 9} H${out - side * 7} Q${out} ${cy - 9} ${out} ${cy} Q${out} ${cy + 9} ${out - side * 7} ${cy + 9} H${inn} Z" fill="#fff" stroke="#111" stroke-width="1"/><circle cx="${out - side * 7}" cy="${cy}" r="2.2" fill="#fff" stroke="#111" stroke-width=".6"/>`;
+  };
+  return ear(l, -1) + ear(r, 1) + `<g transform="translate(${x} ${y}) scale(${s})"><path d="${head.d}" fill="#fff"/><path d="${d}" fill="#111" fill-rule="evenodd"/></g>`;
+};
+const maskSheet = (two) => sheet(P, two.map(mask).join('') + text('Печатать на плотной бумаге, 120–160 г/м², или наклеить лист на картон.', 14, 285.5, 3.8, 'r', left) + text('Вырезать вместе с ушками, прорезать глаза. В дырочки вдеть резинку или тесёмку.', 14, 290.5, 3.8, 's', left));
+// Ободок: две полоски склеиваются в одну, 54 см; складываются вдоль, чтобы не мялись
+const band = sheet(L, text('Ободок для маски', 148.5, 15, 8) + [0, 1, 2, 3].map((r) => {
+  const y = 20 + r * 41;
+  const second = r % 2;
+  return `<rect x="8" y="${y}" width="281" height="38" fill="#fff" stroke="#222" stroke-width=".6"/><path class="cut" d="M8 ${y + 19} H289" style="stroke:#555;stroke-width:.4"/>` +
+    (second ? text(`${Math.floor(r / 2) + 1}-й ободок, полоска 2`, 148.5, y + 11.5, 4.4, 's') : `<rect x="267" y="${y}" width="22" height="38" fill="#ececec" stroke="#222" stroke-width=".4"/>` + text('клей', 278, y + 11.5, 4.4, 's') + `<rect x="118" y="${y + 2.5}" width="61" height="14" rx="2" fill="none" stroke="#888" stroke-width=".4"/>` + text('сюда прикрепить маску', 148.5, y + 11, 4.4, 's') + text(`${Math.floor(r / 2) + 1}-й ободок, полоска 1`, 48, y + 11.5, 4.4, 's'));
+}).join('') + ['1. Вырезать полоски, согнуть вдоль по пунктиру и склеить: так ободок крепче. Полоску 2 приклеить к серому краю полоски 1.', '2. Примерить на голову и закрепить концы. 3. Маску прикрепить нижним краем: она встанет надо лбом, лицо открыто.', 'Степлером скрепляет взрослый: концы скоб наружу, от головы, и сверху заклеить скотчем. Ушки у маски тогда отрезать.'].map((l, n) => text(l, 10, 189 + n * 5.6, 4, 'r', left)).join(''));
 
 // ——— Вырежи и собери: простые фигуры без внутренних прорезей, слева образец
 const part = (d, fill) => `<path d="${d}" fill="${fill}" stroke="#222" stroke-width=".7" stroke-linejoin="round"/>`;
@@ -135,7 +196,7 @@ const sets = {
   'zakladki-dlya-knig': [marks(['filin', 'krolik', 'koshka', 'babochka', 'raketa'], 'color')],
   'zakladki-raskraska': [marks(['sobaka', 'korablik', 'matreshka', 'n6', 'planeta'], 'line')],
 };
-if (MASKS.length) sets['maski-zverey'] = [0, 2, 4].map((i) => maskSheet(MASKS.slice(i, i + 2)));
+if (MASKS.length) sets['maski-zverey'] = [...[0, 2, 4].map((i) => maskSheet(MASKS.slice(i, i + 2))), band];
 await publish('site/shablony/vyrezalki/', sets, process.argv[2]);
 const page = 'site/shablony/vyrezalki/index.html';
 if (existsSync(page)) {
@@ -146,7 +207,7 @@ if (existsSync(page)) {
     ],
     podelki: [
       ['vyrezhi-i-soberi', 'Вырежи и собери', 'лист А4, с 3–4 лет', 'Домик, ёлочка и машинка из простых фигур. Без внутренних прорезей.'],
-      ...(MASKS.length ? [['maski-zverey', 'Маски зверей', '6 масок на 3 листах А4', `${MASKS.map(([, n]) => n).join(', ')}. Раскрасить, вырезать и надеть на утренник. Нужна плотная бумага или картон.`]] : []),
+      ...(MASKS.length ? [['maski-zverey', 'Маски зверей', '6 масок и ободок, 4 листа А4', `${MASKS.map(([, n]) => n).join(', ')}. По бокам ушки для резинки, отдельно ободок на голову. Нужна плотная бумага или картон.`]] : []),
       ['korobochka-s-kryshkoy', 'Коробочка с крышкой', '2 листа А4', 'Для маленького подарка: 10 × 10 см, высота 4 см. Нужна плотная бумага.'],
       ['bumazhnye-skvishi', 'Бумажные сквиши', 'лист А4', 'Арбуз, мороженое, пончик и авокадо. Нужны скотч и вата.'],
       ['kubik-igralnyy', 'Игральный кубик', 'лист А4', 'Крупный, 5,6 см. Для настольных игр и счёта. Нужна плотная бумага.'],
