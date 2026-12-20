@@ -11,7 +11,7 @@ export default defineConfig({
   timeout: 90_000,
   fullyParallel: true,
   retries: CI ? 1 : 0,
-  reporter: 'list',
+  reporter: CI ? [['list'], ['github']] : 'list', // github — причина сбоя видна в отчёте без входа
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     acceptDownloads: true,
