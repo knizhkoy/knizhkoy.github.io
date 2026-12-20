@@ -34,10 +34,10 @@ const ribbon = (cx, cy, k, main, dark) => `<g transform="translate(${cx} ${cy}) 
 // Рамки: цвет заголовка, рисунок по краям. Середина (x 32–178, y 78–255) всегда свободна под текст.
 const DESIGNS = {
   klassika: { name: 'Классика', ink: '#8a6414', svg: () => frame(9, '#b8892b', 2.2) + frame(13, '#b8892b', 0.5) + edge(16.5, 22, 32, (x, y, i) => `<path d="M${x} ${y - 2} L${x + 2} ${y} L${x} ${y + 2} L${x - 2} ${y} Z" fill="${i % 2 ? '#d9b45c' : '#b8892b'}"/>`) + frame(20, '#b8892b', 0.5) + laurel(105, 48, 0.95, '#e6c878', '#8a6414') + star(105, 48, 10, '#d9b45c', '#8a6414') },
-  strogaya: { name: 'Строгая синяя', ink: '#1d3f72', svg: () => `<path d="M0 0 H70 L0 70 Z M210 297 H140 L210 227 Z" fill="#1d3f72"/><path d="M76 0 H82 L0 82 V76 Z M134 297 H128 L210 215 V221 Z" fill="#c9a24a"/>` + frame(10, '#1d3f72', 0.8) + ribbon(105, 44, 1, '#c9a24a', '#1d3f72') },
+  strogaya: { name: 'Строгая синяя', ink: '#1d3f72', svg: () => `<g transform="translate(8 8)"><path d="M0 0 H62 L0 62 Z M194 281 H132 L194 219 Z" fill="#1d3f72"/><path d="M67 0 H73 L0 73 V67 Z M127 281 H121 L194 208 V214 Z" fill="#c9a24a"/></g>` + frame(15, '#1d3f72', 0.8) + ribbon(105, 44, 1, '#c9a24a', '#1d3f72') },
   zvezdy: { name: 'Звёзды', ink: '#b3134f', svg: () => frame(8, '#ffd23c', 3, 8) + edge(8, 8, 12, (x, y, i) => star(x, y, 5.6, ['#ff8fa3', '#7cc7f0', '#ffd23c', '#9ad67a'][i % 4], '#333')) + pic('molodec', 83, 22, 44) },
   shkola: { name: 'Школьная', ink: '#1f6b45', svg: () => frame(8, '#1f6b45', 1.6, 5) + frame(11, '#9ccfb2', 0.6, 4) + pic('filin', 82, 18, 46) + pic('zanyatie', 18, 22, 30) + pic('yabloko', 162, 22, 30) + pic('osen', 16, 256, 26) + pic('osen', 168, 256, 26) },
-  sport: { name: 'Спортивная', ink: '#b0341c', svg: () => range(5, (i) => `<rect x="${i * 4}" y="0" width="2" height="297" fill="${i % 2 ? '#f0a23a' : '#d8472b'}"/><rect x="${208 - i * 4}" y="0" width="2" height="297" fill="${i % 2 ? '#f0a23a' : '#d8472b'}"/>`) + laurel(105, 46, 1.05, '#9ad67a', '#2f6b34') + cup(105, 46, 0.95, '#ffd23c', '#8a6414') + pic('myach', 26, 258, 22) + pic('velosiped', 162, 258, 22) },
+  sport: { name: 'Спортивная', ink: '#b0341c', svg: () => range(5, (i) => `<rect x="${8 + i * 3.6}" y="8" width="1.9" height="281" fill="${i % 2 ? '#f0a23a' : '#d8472b'}"/><rect x="${200.1 - i * 3.6}" y="8" width="1.9" height="281" fill="${i % 2 ? '#f0a23a' : '#d8472b'}"/>`) + laurel(105, 46, 1.05, '#9ad67a', '#2f6b34') + cup(105, 46, 0.95, '#ffd23c', '#8a6414') + pic('myach', 26, 258, 22) + pic('velosiped', 162, 258, 22) },
   novyygod: { name: 'Новогодняя', ink: '#1f6b45', svg: () => frame(8, '#2f8a57', 1.8, 8) + frame(11, '#d0103a', 0.6, 6) + pic('dedmoroz', 82, 16, 46) + pic('elka', 16, 18, 34) + pic('snegovik', 160, 18, 34) + pic('podarok', 16, 254, 26) + pic('shar', 168, 254, 26) },
   vypusk: { name: 'Выпускной в саду', ink: '#7a3fa0', svg: () => frame(8, '#c9a6e8', 2.4, 10) + pic('raketa', 82, 16, 46) + pic('n5', 14, 16, 42) + pic('n5', 154, 16, 42) + pic('babochka', 18, 256, 24) + pic('zvezda', 168, 256, 24) },
   raskraska: { name: 'Раскраска', ink: '#222', svg: () => frame(8, '#222', 0.8, 8) + edge(8, 8, 12, (x, y) => star(x, y, 5.6, '#fff', '#222')) + pic('n6', 82, 20, 46, 'line') },
@@ -45,9 +45,9 @@ const DESIGNS = {
 const left = ' style="text-anchor:start"';
 const FOOT = text('книжкой.рф', 105, 273.5, 3, 's');
 /** Готовый бланк: заголовок и строчки, чтобы заполнить ручкой. */
-const blank = (key, title, kind = 'Награждается') => {
+const blank = (key, title, kind = 'Награждается', why = 'за') => {
   const d = DESIGNS[key];
-  return sheet(P, d.svg() + text(title, 105, 101, Math.min(21, 150 / (0.62 * title.length)), 'b', ` style="fill:${d.ink}"`) + text(kind, 105, 122, 8, 'r') + rule(38, 172, 142) + rule(38, 172, 156) + text('за', 38, 173, 8, 'r', left) + rule(50, 172, 174) + rule(38, 172, 188) + rule(38, 172, 202) + text('Дата', 38, 240, 5.4, 'r', left) + rule(52, 92, 241) + text('Подпись', 112, 240, 5.4, 'r', left) + rule(135, 172, 241) + FOOT, false);
+  return sheet(P, d.svg() + text(title, 105, 101, Math.min(21, 150 / (0.62 * title.length)), 'b', ` style="fill:${d.ink}"`) + text(kind, 105, 122, 8, 'r') + rule(38, 172, 142) + rule(38, 172, 156) + text(why, 38, 173, why.length > 4 ? 7 : 8, 'r', left) + (why.length > 4 ? '' : rule(50, 172, 174)) + rule(38, 172, 188) + rule(38, 172, 202) + text('Дата', 38, 240, 5.4, 'r', left) + rule(52, 92, 241) + text('Подпись', 112, 240, 5.4, 'r', left) + rule(135, 172, 241) + FOOT, false);
 };
 
 const backs = Object.fromEntries(Object.entries(DESIGNS).map(([k, d]) => [`fon-${k}`, [sheet(P, d.svg() + FOOT, false)]]));
@@ -60,7 +60,7 @@ await publish('site/shablony/gramoty/', {
   'gramota-sport': [blank('sport', 'ГРАМОТА')],
   'gramota-novogodnyaya': [blank('novyygod', 'НОВОГОДНЯЯ ГРАМОТА')],
   'diplom': [blank('klassika', 'ДИПЛОМ')],
-  'diplom-vypusknika': [blank('vypusk', 'ДИПЛОМ ВЫПУСКНИКА')],
+  'diplom-vypusknika': [blank('vypusk', 'ДИПЛОМ ВЫПУСКНИКА', 'Вручается', 'в связи с окончанием детского сада')],
   'diplom-sport': [blank('sport', 'ДИПЛОМ')],
   'blagodarnost': [blank('strogaya', 'БЛАГОДАРНОСТЬ', 'Объявляется')],
   'blagodarnost-roditelyam': [blank('shkola', 'БЛАГОДАРНОСТЬ', 'Объявляется')],

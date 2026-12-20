@@ -46,11 +46,11 @@ const foldStep = (x, n, shape, t) => `<g transform="translate(${x} 46)">${shape}
 const sq = (d, extra = '') => `<path d="${d}" fill="#eaf4fb" stroke="#222" stroke-width=".6" stroke-linejoin="round"/>${extra}`;
 const dash = (d) => `<path d="${d}" fill="none" stroke="#1b5d8c" stroke-width=".5" stroke-dasharray="1.6 1.2"/>`;
 const howto = sheet(P, text('Как вырезать снежинку', 105, 24, 11) +
-  foldStep(30, 1, sq('M-16 -16 H16 V16 H-16 Z', dash('M-16 16 L16 -16')), ['Квадрат бумаги', '20 × 20 см']) +
-  foldStep(80, 2, sq('M-18 10 H18 L0 -8 Z', dash('M0 -8 V10')), ['Сложите пополам', 'уголком']) +
-  foldStep(130, 3, sq('M-10 12 L-10 -10 L12 12 Z', dash('M-10 12 L-2.5 -2.5 M-10 12 L4.8 4')), ['Ещё раз пополам,', 'потом на три части']) +
-  foldStep(180, 4, sq('M0 14 L-5 -16 L5 -12 Z'), ['Вышел узкий клин,', '12 слоёв']) +
-  ['Бумагу берите тонкую. Трафарет вырежьте, приложите к клину углом к углу и обведите.', 'Вырежьте всё серое: верхний край и прорези по бокам.', 'Осторожно разверните и прогладьте тёплым утюгом через бумагу.'].map((t, i) => text(`${i + 5}. ${t}`, 16, 100 + i * 8, 4.4, 'r', left)).join('') +
+  foldStep(30, 1, sq('M-16 -16 H16 V16 H-16 Z', dash('M-16 16 L16 -16')), ['Квадрат 20 × 20 см', 'сложите по линии']) +
+  foldStep(80, 2, sq('M-18 10 H18 L0 -8 Z', dash('M0 -8 V10')), ['Ещё раз пополам', 'по линии']) +
+  foldStep(130, 3, sq('M-10 12 L-10 -10 L12 12 Z', dash('M-10 12 L-2.5 -2.5 M-10 12 L4.8 4')), ['Прямой угол сложите', 'втрое, как веер']) +
+  foldStep(180, 4, sq('M0 14 L-5 -16 L5 -12 Z'), ['Узкий клин, 12 слоёв.', 'Кончик не срезайте']) +
+  ['Бумагу берите тонкую. Трафарет вырежьте, приложите к клину углом к углу и обведите.', 'Вырежьте всё серое: верхний край и прорези по бокам.', 'Осторожно разверните и расправьте под тяжёлой книгой.'].map((t, i) => text(`${i + 5}. ${t}`, 16, 100 + i * 8, 4.4, 'r', left)).join('') +
   text('Что получится', 105, 138, 8) + FLAKES.map((f, i) => open(f, 12 + (i % 4) * 48, 146 + Math.floor(i / 4) * 62, 44) + text(`№ ${i + 1}`, 34 + (i % 4) * 48, 196 + Math.floor(i / 4) * 62, 4.6)).join(''));
 const flakes = [howto, ...[0, 1].map((p) => sheet(P, text('Трафареты снежинок: серое вырезать', 105, 17, 7) + FLAKES.slice(p * 4, p * 4 + 4).map((f, i) => {
   const [x, y] = [55 + (i % 2) * 100, 142 + Math.floor(i / 2) * 128];
@@ -116,7 +116,16 @@ const MASKS = [['lisa', 'Лиса'], ['zayac', 'Заяц'], ['medved', 'Медв
 const mask = ([k], i) => readFileSync(`scripts/risunki/maski/${k}.svg`, 'utf8').replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, `<svg x="30" y="${8 + i * 136}" width="150" height="130" viewBox="$1" preserveAspectRatio="xMidYMid meet">`);
 const maskSheet = (two) => sheet(P, two.map(mask).join('') + text('Раскрасить, вырезать голову и глаза. По бокам сделать дырочки и вдеть резинку.', 14, 286, 4, 's', left));
 
+// ——— Вырежи и собери: простые фигуры без внутренних прорезей, слева образец
+const part = (d, fill) => `<path d="${d}" fill="${fill}" stroke="#222" stroke-width=".7" stroke-linejoin="round"/>`;
+const easy = sheet(P, text('Вырежи и собери', 105, 22, 12) + text('Слева образец. Вырежи части справа и приклей на лист, как на образце.', 105, 31, 4.6, 's') +
+  [['Домик', part('M18 70 h30 v26 h-30 Z', '#fff1b8') + part('M14 70 L33 50 L52 70 Z', '#ff8fa3') + part('M28 80 h10 v16 h-10 Z', '#b98a5b'), part('M74 52 h52 v45 h-52 Z', '#fff1b8') + part('M134 74 L167 40 L200 74 Z', '#ff8fa3') + part('M158 80 h17 v28 h-17 Z', '#b98a5b')],
+    ['Ёлочка', part('M15 174 L33 152 L51 174 Z', '#5cb85c') + part('M18 160 L33 141 L48 160 Z', '#5cb85c') + part('M21 148 L33 131 L45 148 Z', '#5cb85c') + part('M29 174 h8 v10 h-8 Z', '#b98a5b'), part('M70 186 L101 148 L132 186 Z', '#5cb85c') + part('M112 152 L138 122 L164 152 Z', '#5cb85c') + part('M150 186 L171 158 L192 186 Z', '#5cb85c') + part('M74 124 h14 v17 h-14 Z', '#b98a5b')],
+    ['Машинка', part('M14 238 h38 v14 h-38 Z', '#7cc7f0') + part('M22 238 V226 h22 V238 Z', '#cfe9f7') + '<circle cx="23" cy="253" r="5.4" fill="#4a5560" stroke="#222" stroke-width=".7"/><circle cx="43" cy="253" r="5.4" fill="#4a5560" stroke="#222" stroke-width=".7"/>', part('M74 238 h66 v24 h-66 Z', '#7cc7f0') + part('M86 210 h38 v21 h-38 Z', '#cfe9f7') + '<circle cx="162" cy="222" r="9.4" fill="#4a5560" stroke="#222" stroke-width=".7"/><circle cx="162" cy="250" r="9.4" fill="#4a5560" stroke="#222" stroke-width=".7"/>'],
+  ].map(([t, a, b], i) => `<rect x="8" y="${36 + i * 84}" width="50" height="78" rx="3" fill="none" stroke="#bbb" stroke-width=".4"/>` + text(t, 33, 43 + i * 84, 5) + a + b).join(''));
+
 const sets = {
+  'vyrezhi-i-soberi': [easy],
   'snezhinki-trafarety': flakes,
   'snezhinki-po-konturu': ready,
   'korobochka-s-kryshkoy': box,
@@ -136,6 +145,7 @@ if (existsSync(page)) {
       ['snezhinki-po-konturu', 'Готовые снежинки', '2 листа А4', 'Складывать не надо: вырезать по линии. Для ровных снежинок на окно.'],
     ],
     podelki: [
+      ['vyrezhi-i-soberi', 'Вырежи и собери', 'лист А4, с 3–4 лет', 'Домик, ёлочка и машинка из простых фигур. Без внутренних прорезей.'],
       ...(MASKS.length ? [['maski-zverey', 'Маски зверей', '6 масок на 3 листах А4', `${MASKS.map(([, n]) => n).join(', ')}. Раскрасить, вырезать и надеть на утренник.`]] : []),
       ['korobochka-s-kryshkoy', 'Коробочка с крышкой', '2 листа А4', 'Для маленького подарка: 10 × 10 см, высота 4 см.'],
       ['bumazhnye-skvishi', 'Бумажные сквиши', 'лист А4', 'Арбуз, мороженое, пончик и авокадо. Нужны скотч и вата.'],

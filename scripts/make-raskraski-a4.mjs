@@ -11,10 +11,10 @@ const plain = readFileSync('site/fonts/PTSans-Regular.ttf').toString('base64');
 // Тема: [папка страницы или '', заголовок, список [файл, название]]
 export const THEMES = {
   lesnye: ['Лесные звери', [['ezhik', 'Ёжик с яблоком'], ['lisa', 'Лиса спит'], ['medved', 'Медведь и мёд'], ['zayac', 'Заяц на грядке'], ['belka', 'Белка с желудями'], ['sova', 'Сова'], ['volk', 'Волк']]],
-  ferma: ['На ферме', [['korova', 'Корова'], ['porosenok', 'Поросёнок'], ['loshad', 'Лошадь'], ['kurica', 'Курица и цыплята'], ['petuh', 'Петух']]],
-  pitomcy: ['Домашние питомцы', [['kotenok', 'Котёнок с клубком'], ['shchenok', 'Щенок с косточкой'], ['kotyata', 'Котята в корзине'], ['homyak', 'Хомяк'], ['popugay', 'Попугай'], ['akvarium', 'Аквариум']]],
+  ferma: ['На ферме', [['korova', 'Корова'], ['porosenok', 'Поросёнок'], ['kurica', 'Курица и цыплята'], ['petuh', 'Петух']]],
+  pitomcy: ['Домашние питомцы', [['kotenok', 'Котёнок с клубком'], ['kotyata', 'Котята в корзине'], ['homyak', 'Хомяк'], ['popugay', 'Попугай'], ['akvarium', 'Аквариум']]],
   dikie: ['Звери жарких стран', [['lev', 'Лев'], ['slon', 'Слон'], ['zhiraf', 'Жираф'], ['krokodil', 'Крокодил'], ['obezyana', 'Обезьянка'], ['zebra', 'Зебра']]],
-  more: ['Море', [['delfin', 'Дельфин'], ['kit', 'Кит'], ['osminog', 'Осьминог'], ['cherepaha', 'Черепаха'], ['morskoy-konek', 'Морской конёк']]],
+  more: ['Море', [['delfin', 'Дельфин'], ['kit', 'Кит'], ['cherepaha', 'Черепаха'], ['morskoy-konek', 'Морской конёк']]],
   dinozavry: ['Динозавры', [['tirannozavr', 'Тираннозавр'], ['triceratops', 'Трицератопс'], ['brahiozavr', 'Брахиозавр'], ['stegozavr', 'Стегозавр и вулкан'], ['pterodaktil', 'Птеродактиль'], ['dinozavrik', 'Динозаврик в яйце']]],
   mashiny: ['Машины и техника', [['pozharnaya-mashina', 'Пожарная машина'], ['policeyskaya-mashina', 'Полицейская машина'], ['gonochnaya-mashina', 'Гоночная машина'], ['ekskavator', 'Экскаватор'], ['traktor', 'Трактор'], ['parovoz', 'Паровоз'], ['samolet', 'Самолёт'], ['vertolet', 'Вертолёт'], ['korabl', 'Корабль'], ['raketa', 'Ракета']]],
   skazki: ['Сказки и волшебство', [['kolobok', 'Колобок'], ['teremok', 'Теремок'], ['tri-medvedya', 'Три медведя'], ['kurochka-ryaba', 'Курочка Ряба'], ['volk-i-kozlyata', 'Волк и козлята'], ['princessa', 'Принцесса'], ['edinorog', 'Единорог'], ['drakon', 'Дракончик'], ['rycar', 'Рыцарь']]],
