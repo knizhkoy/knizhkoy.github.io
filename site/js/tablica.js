@@ -60,7 +60,7 @@ form.addEventListener('submit', async (e) => {
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   try {
-    savePdf(await build(), `Таблица умножения — примеры на ${chosen().join(', ')}.pdf`, form);
+    savePdf(await build(), `${{ mul: 'Умножение', div: 'Деление', mix: 'Умножение и деление' }[kind()]} — ${chosen().join(', ')}.pdf`, form);
     goal('download', { mode: 'tablica', kind: kind() });
   } catch {
     note.textContent = 'Не получилось собрать файл. Проверьте интернет и попробуйте ещё раз.';

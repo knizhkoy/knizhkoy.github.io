@@ -56,7 +56,7 @@ export const GLYPHS = {
 const GAP = 24;
 
 /** Оставить только то, что умеем писать: русские буквы, цифры, пробел и дефис. */
-export const cleanWord = (s) => [...s.toUpperCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim()].filter((ch) => GLYPHS[ch]).join('').slice(0, 14);
+export const cleanWord = (s, max = 14) => [...s.toUpperCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim()].filter((ch) => GLYPHS[ch]).join('').slice(0, max);
 
 /** Ширина слова при высоте букв 100. */
 export const wordWidth = (word) => [...word].reduce((sum, ch) => sum + GLYPHS[ch][0] + GAP, -GAP);

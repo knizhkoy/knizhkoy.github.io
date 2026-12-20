@@ -52,7 +52,7 @@ const letterBlock = ([ch, w, art1], y) => {
   const inside = w[0] !== ch;
   const at = x + ((wordWidth(w.slice(0, w.indexOf(ch))) + 24) * h) / 100;
   return word(ch, LEFT + 2, y + 6, 30, false) + art(art1, 56, y, 38) + word(w, x, y + 21 - h / 2, h) +
-    (inside ? word(ch, at, y + 21 - h / 2, h, false, 1.2) + text(`буква ${ch} внутри слова`, x, y + 38, 4.4, 's', ' style="text-anchor:start"') : '') +
+    (inside ? word(ch, at, y + 21 - h / 2, h, false, 1.2) + text(`буква ${ch} ${w.endsWith(ch) ? 'в конце' : 'внутри'} слова`, x, y + 38, 4.4, 's', ' style="text-anchor:start"') : '') +
     row(ch, y + 46, 12, 0.58) + row(ch, y + 66, 12, 0.2);
 };
 const letters = Array.from({ length: 11 }, (_, i) => sheet(P, WORDS.slice(i * 3, i * 3 + 3).map((w, j) => letterBlock(w, 13 + j * 90)).join('')));
@@ -101,7 +101,7 @@ fillCards('site/shablony/propisi/index.html', {
     ['propisi-bukvy', 'Прописи: весь алфавит', '5–7 лет, 11 листов', 'Все 33 печатные буквы, по три на листе. К каждой букве картинка-раскраска и слово.'],
     ['propisi-cifry', 'Прописи: цифры от 0 до 9', '4–7 лет, 2 листа', 'Цифра, кружочки для счёта и строчка, где цифру обводят по пунктиру.'],
     ['propisi-linii', 'Линии и узоры', '3–5 лет, 2 листа', 'Палочки, заборчики, волны, круги, петли и сердечки. Подготовка руки к письму.'],
-    ['propisi-pustye-strochki', 'Пустые строчки', '2 листа', 'Строчки высотой 14 мм: просто две линии и с бледной линией посередине.'],
+    ['propisi-pustye-strochki', 'Пустые строчки', '2 листа', 'Строчки высотой 14 мм: на одном листе две линии, на другом ещё и бледная посередине.'],
     ['../detskiy-sad/dorozhki-dlya-ruki', 'Дорожки для руки', '4–6 лет, один лист', 'Проведи зайку к морковке: прямая, волна, зигзаг и петли.'],
   ],
 }, 'распечатать бесплатно');

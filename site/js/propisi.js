@@ -11,7 +11,8 @@ const note = document.getElementById('name-note');
 function draw() {
   const word = cleanWord(input.value);
   const lost = [...input.value.trim()].length > [...word].length;
-  note.textContent = !input.value.trim() ? '' : !word ? 'Напишите русскими буквами или цифрами.' : lost ? 'Вошли только русские буквы, цифры и дефис, не больше 14 знаков.' : '';
+  const long = cleanWord(input.value, 99).length > [...word].length;
+  note.textContent = !input.value.trim() ? '' : !word ? 'Напишите русскими буквами или цифрами.' : long ? 'Слишком длинно: на лист вошли первые 14 знаков.' : lost ? 'Вошли только русские буквы, цифры и дефис.' : '';
   if (!word) {
     view.innerHTML = '';
     return '';
