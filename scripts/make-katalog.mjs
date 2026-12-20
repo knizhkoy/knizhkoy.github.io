@@ -1,6 +1,8 @@
 // Каталог всех листов для поиска на /shablony/: site/shablony/katalog.json. Запуск: node scripts/make-katalog.mjs после правки карточек.
 // Берёт карточки прямо со страниц, поэтому вручную ничего вписывать не надо.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { posix } from 'node:path';
+import { DIKTANTY } from './lib/kletochki.mjs';
 
 const ROOT = new URL('../site/shablony/', import.meta.url);
 // Слова, по которым лист должен находиться, хотя на карточке их нет
@@ -51,10 +53,11 @@ export function buildCatalog() {
   for (const dir of dirs) {
     if (!(dir in TAGS)) throw new Error(`впишите слова для поиска: TAGS['${dir}'] в scripts/make-katalog.mjs`);
     const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
-    const add = (u, t, w, i, g) => {
-      const old = out.find((x) => x.u === dir + u);
+    const add = (u0, t, w, i, g) => {
+      const u = posix.normalize(dir + u0); // «novyy-god/../detskiy-sad/x.pdf» — тот же лист, что «detskiy-sad/x.pdf»
+      const old = out.find((x) => x.u === u);
       if (old) old.g = [...new Set(`${old.g} ${g}`.split(' '))].join(' ');
-      else out.push({ u: dir + u, t, w, i: i && dir + i, g });
+      else out.push({ u, t, w, i: i && posix.normalize(dir + i), g });
     };
     for (const card of html.split('<div class="tpl"').slice(1)) {
       const u = pick(card, /href="([^"]+\.pdf)"/);
@@ -76,7 +79,7 @@ export function buildCatalog() {
     for (const [, u, kind, rest, i, alt, t] of html.matchAll(/<li><a href="((diktant|kletochki|primery|list)-([^"]+)\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"[^>]*><span>([^<]+)</g)) {
       if (kind === 'list' && dir === 'risunki-po-kletochkam/') continue; // те же листы есть на своей странице
       const level = LEVEL[rest.replace(/-[a-z]+$/, '')] ?? '';
-      const [name, about] = { diktant: [`Графический диктант: ${t.toLowerCase()}`, 'лист ребёнку и ответ'], kletochki: [`По клеточкам: ${t.toLowerCase()}`, rest.startsWith('mini-') ? 'маленький рисунок' : rest.startsWith('ng-') ? 'новогодний рисунок' : 'образец и лист с номерами'], primery: [`Реши и раскрась: ${t.toLowerCase()}`, level], list: [alt, 'чистый лист А4'] }[kind];
+      const [name, about] = { diktant: [`Графический диктант: ${t.toLowerCase()}`, DIKTANTY.naiskosok.some((d) => d.id === rest) ? 'посложнее, есть ходы наискосок' : 'простой: вправо, влево, вверх, вниз'], kletochki: [`По клеточкам: ${t.toLowerCase()}`, rest.startsWith('mini-') ? 'маленький рисунок' : rest.startsWith('ng-') ? 'новогодний рисунок' : 'образец и лист с номерами'], primery: [`Реши и раскрась: ${t.toLowerCase()}`, level], list: [alt, 'чистый лист А4'] }[kind];
       add(u, name, about, i, `${TAGS[dir]} ${level === 'таблица умножения' ? '2 класс 3 класс' : kind === 'primery' ? '1 класс сложение вычитание' : ''}`.replace(/\s+/g, ' ').trim());
     }
     for (const [, u, t] of html.matchAll(/<li><a href="(kalendar-[a-z]+-2027\.pdf)" download>([^<]+)</g)) add(u, t, 'один месяц, лист А4', u.replace('.pdf', '.webp'), `${TAGS[dir]} месяц`);
