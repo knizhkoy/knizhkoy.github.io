@@ -27,6 +27,10 @@ test('раскраски с примерами: ответ каждого при
       const k = KARTINKI.find((x) => x.id === id);
       const { answers, tasks } = primery(k, level);
       const all = Object.values(answers).flat();
+      const seen = {};
+      tasks.flat().filter(Boolean).forEach((t) => { const [, a, op, b] = t.match(/^(\d+)([+−×])(\d+)$/); const v = op === '+' ? +a + +b : op === '−' ? a - b : a * b; seen[v] = (seen[v] ?? 0) + 1; });
+      const most = Math.max(...Object.values(seen)) / tasks.flat().filter(Boolean).length;
+      assert.ok(most <= 0.35, `${level} ${id}: один ответ у ${Math.round(most * 100)} % клеток — раскрасят, не считая`);
       assert.equal(new Set(all).size, all.length, `${level} ${id}: ответ у двух цветов`);
       k.cells.forEach((r, j) =>
         [...r].forEach((c, i) => {

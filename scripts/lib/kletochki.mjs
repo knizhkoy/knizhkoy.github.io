@@ -668,20 +668,28 @@ export const MALENKIE = load(MINI);
 /* ---------- раскраски с примерами ---------- */
 export const MATEMATIKA = ['rybka', 'serdechko', 'yabloko', 'arbuz', 'kit', 'mashinka', 'morozhenoe', 'raketa'];
 export const UROVNI = {
-  'do-10': ['Сложение и вычитание до 10', [3, 4, 5, 6, 7, 8, 9, 10], 1],
-  'do-20': ['Сложение и вычитание до 20', [6, 7, 8, 9, 11, 12, 13, 14, 15, 16], 2],
-  umnozhenie: ['Таблица умножения', [12, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 42, 45, 48, 54, 56, 63, 72], 3],
+  'do-10': ['Сложение и вычитание до 10', [2, 3, 4, 5, 6, 7, 8, 9, 10]],
+  'do-20': ['Сложение и вычитание до 20', [5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18]],
+  umnozhenie: ['Таблица умножения', [12, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 42, 45, 48, 54, 56, 63, 72]],
 };
-/** Примеры для каждой клетки: у цвета свои ответы, один ответ — один цвет. Каждый раз одинаково, чтобы файлы не менялись без причины. */
+/** Примеры для каждой клетки: у цвета свои ответы, один ответ — один цвет. Чем больше у цвета клеток, тем больше у него разных ответов:
+ * иначе почти вся картинка решается одним числом и её красят, не считая. Каждый раз одинаково, чтобы файлы не менялись без причины. */
 export function primery(k, level) {
-  const [, pool, per] = UROVNI[level];
+  const [, pool] = UROVNI[level];
   let seed = [...(k.id + level)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7);
   const rnd = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
   const free = [...pool];
   const colors = Object.keys(COLORS).filter((c) => c !== 'w' && k.cells.some((r) => r.includes(c)));
   if (colors.length > pool.length) throw new Error(k.id + ': цветов больше, чем ответов');
-  const each = Math.min(per, Math.floor(pool.length / colors.length));
-  const answers = Object.fromEntries(colors.map((c) => [c, Array.from({ length: each }, () => free.splice(rnd(free.length), 1)[0]).sort((a, b) => a - b)]));
+  const cells = Object.fromEntries(colors.map((c) => [c, k.cells.join('').split(c).length - 1]));
+  const total = colors.reduce((s, c) => s + cells[c], 0);
+  const spare = Math.min(pool.length, colors.length * 4) - colors.length;
+  const size = Object.fromEntries(colors.map((c) => [c, 1 + Math.floor((spare * cells[c]) / total)]));
+  for (let left = Math.min(pool.length, colors.length * 4) - Object.values(size).reduce((a, b) => a + b, 0); left > 0; left--) {
+    const c = colors.reduce((a, b) => (cells[b] / size[b] > cells[a] / size[a] ? b : a));
+    size[c] += 1;
+  }
+  const answers = Object.fromEntries(colors.map((c) => [c, Array.from({ length: size[c] }, () => free.splice(rnd(free.length), 1)[0]).sort((a, b) => a - b)]));
   const one = (n) => {
     if (level === 'umnozhenie') {
       const a = [2, 3, 4, 5, 6, 7, 8, 9].filter((x) => n % x === 0 && n / x >= 2 && n / x <= 9);
@@ -693,5 +701,5 @@ export function primery(k, level) {
     const b = level === 'do-10' || n < 11 ? 1 + rnd(n - 1) : n - 9 + rnd(19 - n);
     return `${n - b}+${b}`;
   };
-  return { answers, tasks: k.cells.map((r) => [...r].map((c) => (answers[c] ? one(answers[c][rnd(each)]) : ''))) };
+  return { answers, tasks: k.cells.map((r) => [...r].map((c) => (answers[c] ? one(answers[c][rnd(answers[c].length)]) : ''))) };
 }

@@ -118,16 +118,16 @@ export const kartinkaSheets = (k) => {
 /* ---------- раскраска с примерами: те же картинки, вместо номера — пример ---------- */
 export const primerSheets = (k, level) => {
   const { answers, tasks } = primery(k, level);
-  const a = pixels(k, { x: 12, y: 36, w: 186, h: 205 }, 'task', false, tasks);
+  const n = Object.keys(answers).length;
+  // Подпись цветов: по строке на цвет, у большого цвета ответов много
   const key = (y) => Object.entries(answers).map(([c, list], i) => {
-    const cols = list.length > 2 ? 2 : 3; // три ответа у цвета — строка длинная
-    const x = 20 + (i % cols) * (180 / cols);
-    const top = y + Math.floor(i / cols) * 12;
-    return `<rect x="${x}" y="${top}" width="8" height="8" rx="1" fill="${COLORS[c][1]}" stroke="#555" stroke-width=".3"/>${text(`${list.join(', ')} — ${COLORS[c][0]}`, x + 11, top + 6, 5, 'b l')}`;
+    const top = y + i * 10;
+    return `<rect x="20" y="${top}" width="8" height="8" rx="1" fill="${COLORS[c][1]}" stroke="#555" stroke-width=".3"/>${text(`${COLORS[c][0]}: ${list.join(', ')}`, 31, top + 6, 5, 'b l')}`;
   }).join('');
+  const a = pixels(k, { x: 12, y: 36, w: 186, h: 297 - 36 - 22 - n * 10 }, 'task', false, tasks);
   const b = pixels(k, { x: 40, y: 40, w: 130, h: 150 }, 'color');
   return [
-    sheet(P, text('РЕШИ И РАСКРАСЬ', 105, 17, 9) + text('Реши пример, найди ответ внизу и закрась клетку этим цветом. Пустые не трогай.', 105, 26, 4.8, '') + a.svg + key(a.bottom + 8)),
+    sheet(P, text('РЕШИ И РАСКРАСЬ', 105, 17, 9) + text('Реши пример, найди ответ внизу и закрась клетку этим цветом. Пустые не трогай.', 105, 26, 4.8, '') + a.svg + key(a.bottom + 7)),
     sheet(P, text(`Ответ: ${k.title.toLowerCase()}`, 105, 18, 9) + text(`Лист взрослому. ${UROVNI[level][0]}.`, 105, 27, 5, 's') + b.svg + key(b.bottom + 10)),
   ];
 };
