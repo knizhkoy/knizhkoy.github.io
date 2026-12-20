@@ -60,7 +60,7 @@ async function webp(html, w, h, file) {
 const spread = (list, w, gap, cls = '') => `<div class="${cls}" style="display:grid;grid-template-columns:repeat(4,${w}px);gap:${gap}px;padding:${gap}px;background:#e9e6dc">${list.map((s) => s.replace('class="page" width="74.25mm" height="105mm"', `width="${w}" height="${Math.round((w * H) / W)}"`)).join('')}</div>`;
 
 const all = await PDFDocument.create();
-all.setTitle('Книжкой — восемь книжек-раскрасок');
+all.setTitle('Книжкой — все книжки-раскраски');
 for (const book of BOOKS) {
   await page.setContent(`<style>${CSS}</style>${pages(book, 'line').join('')}`);
   await page.evaluate(() => document.fonts.ready);
