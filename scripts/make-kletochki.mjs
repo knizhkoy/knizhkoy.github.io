@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 import { CSS, P, sheet, text } from './lib/listy.mjs';
-import { DIKTANTY, KARTINKI, COLORS, moves, UROVNI, MATEMATIKA, primery } from './lib/kletochki.mjs';
+import { DIKTANTY, KARTINKI, NOVOGODNIE, MALENKIE, COLORS, moves, UROVNI, MATEMATIKA, primery } from './lib/kletochki.mjs';
 
 const DIR = 'site/shablony/';
 const n2 = (v) => Number(v.toFixed(2));
@@ -226,16 +226,17 @@ for (const [key, list] of Object.entries(DIKTANTY)) {
   }
   jobs.push((p) => writePdf(p, `${D}diktanty-${key}.pdf`, 'Графические диктанты', [...sets[key][0], ...sets[key][1]]));
 }
-for (const k of KARTINKI) {
+const NABORY = { '': KARTINKI, 'ng-': NOVOGODNIE, 'mini-': MALENKIE };
+for (const [pre, list] of Object.entries(NABORY)) for (const k of list) {
   const pair = kartinkaSheets(k);
   jobs.push(async (p) => {
-    await writePdf(p, `${K}kletochki-${k.id}.pdf`, `Рисунок по клеточкам: ${k.title}`, pair);
+    await writePdf(p, `${K}kletochki-${pre}${k.id}.pdf`, `Рисунок по клеточкам: ${k.title}`, pair);
     const [w, h] = [k.cells[0].length, k.cells.length];
     const s = 92 / Math.max(w, h);
-    await writeWebp(p, `${K}kletochki-${k.id}.webp`, k.cells.map((r, j) => [...r].map((c, i) => (c === '.' ? '' : `<rect x="${n2(50 + (i - w / 2) * s)}" y="${n2(50 + (j - h / 2) * s)}" width="${n2(s)}" height="${n2(s)}" fill="${COLORS[c][1]}" stroke="#7d8d99" stroke-width=".3"/>`)).join('')).join(''));
+    await writeWebp(p, `${K}kletochki-${pre}${k.id}.webp`, k.cells.map((r, j) => [...r].map((c, i) => (c === '.' ? '' : `<rect x="${n2(50 + (i - w / 2) * s)}" y="${n2(50 + (j - h / 2) * s)}" width="${n2(s)}" height="${n2(s)}" fill="${COLORS[c][1]}" stroke="#7d8d99" stroke-width=".3"/>`)).join('')).join(''));
   });
 }
-jobs.push((p) => writePdf(p, `${K}kletochki-vse.pdf`, 'Рисунки по клеточкам', KARTINKI.flatMap(kartinkaSheets)));
+for (const [pre, list] of Object.entries(NABORY)) jobs.push((p) => writePdf(p, `${K}kletochki-${pre}vse.pdf`, 'Рисунки по клеточкам', list.flatMap(kartinkaSheets)));
 for (const level of Object.keys(UROVNI)) {
   const list = MATEMATIKA.map((id) => KARTINKI.find((k) => k.id === id));
   for (const k of list) {
@@ -274,7 +275,7 @@ console.log('листов', total.listov, Math.round(total.kb), 'КБ');
 const card = (f, t, alt) => `    <li><a href="${f}.pdf" download><img src="${f}.webp" width="320" height="320" alt="${alt}" loading="lazy"><span>${t}</span></a></li>`;
 const cards = {
   ...Object.fromEntries(Object.entries(DIKTANTY).map(([key, list]) => [key, list.map((d) => card(`diktant-${d.id}`, d.title, `Графический диктант: ${d.title.toLowerCase()}`))])),
-  kartinki: KARTINKI.map((k) => card(`kletochki-${k.id}`, k.title, `Рисунок по клеточкам: ${k.title.toLowerCase()}`)),
+  ...Object.fromEntries([['kartinki', ''], ['novogodnie', 'ng-'], ['malenkie', 'mini-']].map(([key, pre]) => [key, NABORY[pre].map((k) => card(`kletochki-${pre}${k.id}`, k.title, `Рисунок по клеточкам: ${k.title.toLowerCase()}`))])),
   ...Object.fromEntries(Object.keys(UROVNI).map((level) => [level, MATEMATIKA.map((id) => KARTINKI.find((k) => k.id === id)).map((k) => card(`primery-${level}-${k.id}`, k.title, `Раскраска с примерами: ${k.title.toLowerCase()}`))])),
   ...Object.fromEntries(['list-v-lineyku', 'list-v-kletku'].map((dir) => [dir, CHISTYE.filter((x) => x[0] === dir).map(([, f, t, full]) => card(f, t, full))])),
   pusto: [5, 7, 10].map((s) => card(`list-v-kletku-${s}-mm`, `Клетка ${s} мм`, `Лист в клетку ${s} мм`)),

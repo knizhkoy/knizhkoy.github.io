@@ -498,12 +498,172 @@ r.rrr
 ...oy
 ....o`],
 ];
-export const KARTINKI = RAW.map(([id, title, half, s]) => {
+const NG = [
+  ['ded-moroz', 'Дед Мороз', 1, `
+......c
+.....rr
+....rrr
+...rrrr
+..ccccc
+..ccccc
+...tttt
+..ttktt
+..wtttr
+..wwwww
+..wwwwr
+..wwwww
+...wwww
+....www`],
+  ['podarok', 'Подарок', 1, `
+..rr.r
+.r..rr
+..rrrr
+bbbbrr
+bbbbrr
+.cccrr
+.cccrr
+.cccrr
+.cccrr
+.cccrr`],
+  ['shar', 'Ёлочный шар', 1, `
+....ss
+....ss
+...rrr
+..rrrr
+.rrrrr
+.yyyyy
+.wrwrw
+.yyyyy
+.rrrrr
+..rrrr
+...rrr`],
+  ['snezhinka', 'Снежинка', 1, `
+.....b
+.b..bb
+..b..b
+...b.b
+.b..bb
+bbbbbc
+.b..bb
+...b.b
+..b..b
+.b..bb
+.....b`],
+  ['varezhka', 'Варежка', 0, `
+...rrrr.
+..rrrrrr
+..rwrrwr
+..rrrrrr
+r.rwrrwr
+rrrrrrrr
+rrrwrrwr
+.rrrrrrr
+..rrrrrr
+..cccccc
+..cwcwcw`],
+  ['ledenec', 'Леденец', 0, `
+..rrww..
+.rrwwrr.
+rr....ww
+ww....rr
+......rr
+......ww
+......ww
+......rr
+......rr
+......ww
+......ww
+......rr`],
+];
+const MINI = [
+  ['zvezda', 'Звёздочка', 1, `
+....y
+....y
+...yy
+yyyyy
+.yyyy
+..yyy
+..yyy
+.yy..
+.y...`],
+  ['smaylik', 'Смайлик', 1, `
+..yyy
+.yyyy
+yykyy
+yykyy
+yyyyy
+ykyyy
+yykkk
+.yyyy
+..yyy`],
+  ['vishnya', 'Вишенка', 0, `
+.....ggg.
+....ngg..
+...n.n...
+..n...n..
+.rr...rr.
+rrrr.rrrr
+rwrr.rwrr
+.rr...rr.`],
+  ['domik', 'Домик', 1, `
+....r
+...rr
+..rrr
+.rrrr
+rrrrr
+.yyyy
+.ycyy
+.ycyn
+.yyyn`],
+  ['cyplenok', 'Цыплёнок', 0, `
+..yyy...
+.yyyyy..
+.ykyyy..
+oyyyyy..
+.yyyyyy.
+.yyoyyyy
+.yyyyyy.
+..yyyy..
+..o..o..`],
+  ['mishka', 'Мишка', 1, `
+.nn..
+nttnn
+nnnnn
+nnknn
+nnntt
+nnttk
+nnttt
+.nnnn`],
+  ['tyulpan', 'Тюльпан', 1, `
+r..r
+rrrr
+rrrr
+.rrr
+...g
+g..g
+gg.g
+.ggg
+...g`],
+  ['zayka', 'Зайка', 1, `
+.ss..
+.sp..
+.sp..
+.ssss
+sssss
+sskss
+ssssp
+.ssss
+..sss`],
+];
+const load = (list) => list.map(([id, title, half, s]) => {
   const r = rows(s);
   const lens = new Set(s.trim().split(/\r?\n/).map((x) => x.length));
   if (lens.size > 1) throw new Error(`${id}: строки разной длины ${[...lens]}`);
   return { id, title, cells: half ? r.map((x) => x + [...x.slice(0, -1)].reverse().join('')) : r };
 });
+export const KARTINKI = load(RAW);
+export const NOVOGODNIE = load(NG);
+export const MALENKIE = load(MINI);
 
 /* ---------- раскраски с примерами ---------- */
 export const MATEMATIKA = ['rybka', 'serdechko', 'yabloko', 'arbuz', 'kit', 'mashinka', 'morozhenoe', 'raketa'];

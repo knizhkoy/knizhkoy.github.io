@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DIKTANTY, KARTINKI, COLORS, UROVNI, MATEMATIKA, moves, primery } from '../scripts/lib/kletochki.mjs';
+import { DIKTANTY, KARTINKI, NOVOGODNIE, MALENKIE, COLORS, UROVNI, MATEMATIKA, moves, primery } from '../scripts/lib/kletochki.mjs';
 
 test('графические диктанты: ходы возвращают в начало, у простых нет «наискосок»', () => {
   for (const [key, list] of Object.entries(DIKTANTY)) {
@@ -15,7 +15,7 @@ test('графические диктанты: ходы возвращают в 
 });
 
 test('рисунки по клеточкам: ровные строки и знакомые цвета', () => {
-  for (const k of KARTINKI) {
+  for (const k of [...KARTINKI, ...NOVOGODNIE, ...MALENKIE]) {
     assert.equal(new Set(k.cells.map((r) => r.length)).size, 1, k.id);
     for (const c of k.cells.join('').replaceAll('.', '')) assert.ok(COLORS[c], `${k.id}: ${c}`);
   }
