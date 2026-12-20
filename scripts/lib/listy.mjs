@@ -8,7 +8,7 @@ import { composeMiniBook8 } from '../../site/js/engine/compose.js';
 import { planMiniBook8 } from '../../site/js/engine/layouts.js';
 
 const font = (f) => readFileSync(`site/fonts/${f}`).toString('base64');
-const CSS = `@font-face{font-family:PT;font-weight:400;src:url(data:font/ttf;base64,${font('PTSans-Regular.ttf')})}
+export const CSS = `@font-face{font-family:PT;font-weight:400;src:url(data:font/ttf;base64,${font('PTSans-Regular.ttf')})}
 @font-face{font-family:PT;font-weight:700;src:url(data:font/ttf;base64,${font('PTSans-Bold.ttf')})}
 body{margin:0;background:#fff}.sheet{display:block;page-break-after:always}
 .pic *{stroke:#222;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}.pic .k{fill:#222}.pic .z{stroke-width:11}
