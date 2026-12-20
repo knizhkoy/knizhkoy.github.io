@@ -13,6 +13,8 @@ const TAGS = {
   'gramoty/': 'грамота диплом награда конкурс школа детский сад',
   'graficheskiy-diktant/': 'графический диктант по клеточкам под диктовку стрелки дошкольнику 5 лет 6 лет 7 лет подготовка к школе детский сад школа 1 класс',
   'risunki-po-kletochkam/': 'рисунок рисунки по клеточкам клетка тетрадь схема по номерам пиксель школа',
+  'list-v-lineyku/': 'лист в линейку разлинованный тетрадный линованный бумага пустой бланк школа',
+  'list-v-kletku/': 'лист в клетку тетрадный разлинованный клетчатый бумага пустой бланк школа',
   'matematicheskie-raskraski/': 'раскраска математическая математика с примерами реши и раскрась школа школьнику',
   'kalendari-2027/': 'календарь 2027 год праздники выходные',
   'maski/': 'маска зверя карнавал утренник сказка театр вырезать детский сад',
@@ -71,10 +73,11 @@ export function buildCatalog() {
       }
     }
     for (const [, u, i, t] of html.matchAll(/<li><a href="(maska-[^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, `Маска: ${t.toLowerCase()}`, 'большая, с ободком и ушками', i, TAGS[dir]);
-    for (const [, u, kind, rest, i, t] of html.matchAll(/<li><a href="((diktant|kletochki|primery|list-v-kletku)-([^"]+)\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) {
+    for (const [, u, kind, rest, i, alt, t] of html.matchAll(/<li><a href="((diktant|kletochki|primery|list)-([^"]+)\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"[^>]*><span>([^<]+)</g)) {
+      if (kind === 'list' && dir === 'risunki-po-kletochkam/') continue; // те же листы есть на своей странице
       const level = LEVEL[rest.replace(/-[a-z]+$/, '')] ?? '';
-      const [name, about] = { diktant: [`Графический диктант: ${t.toLowerCase()}`, 'лист ребёнку и ответ'], kletochki: [`По клеточкам: ${t.toLowerCase()}`, 'образец и лист с номерами'], primery: [`Реши и раскрась: ${t.toLowerCase()}`, level], 'list-v-kletku': [`Лист в клетку ${t.replace(/\D/g, '')} мм`, 'пустой, А4'] }[kind];
-      add(u, name, about, i, `${TAGS[dir]} ${kind === 'list-v-kletku' ? 'пустой лист в клетку бумага' : ''} ${level === 'таблица умножения' ? '2 класс 3 класс' : kind === 'primery' ? '1 класс сложение вычитание' : ''}`.replace(/\s+/g, ' ').trim());
+      const [name, about] = { diktant: [`Графический диктант: ${t.toLowerCase()}`, 'лист ребёнку и ответ'], kletochki: [`По клеточкам: ${t.toLowerCase()}`, 'образец и лист с номерами'], primery: [`Реши и раскрась: ${t.toLowerCase()}`, level], list: [alt, 'чистый лист А4'] }[kind];
+      add(u, name, about, i, `${TAGS[dir]} ${level === 'таблица умножения' ? '2 класс 3 класс' : kind === 'primery' ? '1 класс сложение вычитание' : ''}`.replace(/\s+/g, ' ').trim());
     }
     for (const [, u, t] of html.matchAll(/<li><a href="(kalendar-[a-z]+-2027\.pdf)" download>([^<]+)</g)) add(u, t, 'один месяц, лист А4', u.replace('.pdf', '.webp'), `${TAGS[dir]} месяц`);
   }

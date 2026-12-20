@@ -1,4 +1,4 @@
-// Графические диктанты, рисунки по клеточкам и раскраски с примерами — site/shablony/graficheskiy-diktant/, /risunki-po-kletochkam/, /matematicheskie-raskraski/.
+// Графические диктанты, рисунки по клеточкам и раскраски с примерами — site/shablony/graficheskiy-diktant/, /risunki-po-kletochkam/, /matematicheskie-raskraski/; чистые листы — /list-v-lineyku/ и /list-v-kletku/.
 // Запуск: node scripts/make-kletochki.mjs (нужен Edge). Сами рисунки — в lib/kletochki.mjs.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -9,7 +9,7 @@ import { DIKTANTY, KARTINKI, COLORS, moves, UROVNI, MATEMATIKA, primery } from '
 const DIR = 'site/shablony/';
 const n2 = (v) => Number(v.toFixed(2));
 const kletok = (n) => (n === 1 ? 'клетка' : n < 5 ? 'клетки' : 'клеток');
-const grid = (x, y, cols, rows, s, color = '#9db9cc', width = 0.25) =>
+const grid = (x, y, cols, rows, s, color = '#000', width = 0.1) => // чёрная тонкая: цветную лазерный принтер рассыпает в точки
   `<path d="${Array.from({ length: cols + 1 }, (_, i) => `M${n2(x + i * s)} ${n2(y)}v${n2(rows * s)}`).join('')}${Array.from({ length: rows + 1 }, (_, i) => `M${n2(x)} ${n2(y + i * s)}h${n2(cols * s)}`).join('')}" fill="none" stroke="${color}" stroke-width="${width}"/>`;
 
 /* ---------- графический диктант: лист ребёнку и лист взрослому ---------- */
@@ -134,8 +134,36 @@ export const primerSheets = (k, level) => {
 const pusto = (s) => {
   const cols = Math.floor(200 / s);
   const rows = Math.floor(283 / s);
-  return [sheet(P, grid((210 - cols * s) / 2, 5, cols, rows, s, '#8fb0c6', 0.25))];
+  return [sheet(P, grid((210 - cols * s) / 2, 5, cols, rows, s))];
 };
+
+/* ---------- чистые листы в линейку и в клетку ---------- */
+const W = 0.12;
+const hor = (ys, x1 = 5, x2 = 205, w = W, color = '#000') => `<path d="${ys.map((y) => `M${x1} ${n2(y)}H${x2}`).join('')}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
+const every = (from, to, step) => Array.from({ length: Math.floor((to - from) / step + 0.001) + 1 }, (_, i) => from + i * step);
+const polya = (x) => `<path d="M${x} 5V292" stroke="#d32f2f" stroke-width=".3"/>`;
+const uzkaya = () => hor(every(17, 282, 12).flatMap((y) => [y, y + 4])); // строчка 4 мм, между строчками 8 мм
+const kosye = (step) => {
+  const dx = 287 / Math.tan((65 * Math.PI) / 180);
+  return `<clipPath id="k"><rect x="5" y="5" width="200" height="287"/></clipPath><path clip-path="url(#k)" d="${every(5 - dx, 205, step).map((x) => `M${n2(x)} 292L${n2(x + dx)} 5`).join('')}" fill="none" stroke="#000" stroke-width="${W}"/>`;
+};
+// [папка, файл, подпись, полное название, рисунок]
+const CHISTYE = [
+  ['list-v-lineyku', 'list-v-lineyku-8-mm', 'Линейка 8 мм', 'Лист в линейку 8 мм', hor(every(13, 287, 8))],
+  ['list-v-lineyku', 'list-v-lineyku-8-mm-s-polyami', 'Линейка 8 мм с полями', 'Лист в линейку 8 мм с полями', hor(every(13, 287, 8)) + polya(183)],
+  ['list-v-lineyku', 'list-v-lineyku-10-mm', 'Широкая, 10 мм', 'Лист в широкую линейку 10 мм', hor(every(15, 287, 10))],
+  ['list-v-lineyku', 'list-v-uzkuyu-lineyku', 'Узкая, 1–2 класс', 'Лист в узкую линейку', uzkaya()],
+  ['list-v-lineyku', 'list-v-kosuyu-lineyku', 'Косая линейка', 'Лист в косую линейку', uzkaya() + kosye(25)],
+  ['list-v-lineyku', 'list-v-chastuyu-kosuyu-lineyku', 'Частая косая, 1 класс', 'Лист в частую косую линейку', uzkaya() + kosye(5)],
+  ['list-v-lineyku', 'list-podlozhka-pod-list', 'Подложка под лист', 'Подложка с жирными линиями', hor(every(13, 287, 8), 5, 205, 0.9)],
+  ['list-v-lineyku', 'list-notnyy', 'Нотный лист', 'Нотный лист, 12 станов', hor(every(17, 260, 22).flatMap((y) => [0, 2, 4, 6, 8].map((d) => y + d)), 10, 200)],
+  ['list-v-kletku', 'list-v-kletku-5-mm', 'Клетка 5 мм', 'Лист в клетку 5 мм', grid(5, 6, 40, 57, 5, '#000', W)],
+  ['list-v-kletku', 'list-v-kletku-5-mm-s-polyami', 'Клетка 5 мм с полями', 'Лист в клетку 5 мм с полями', grid(5, 6, 40, 57, 5, '#000', W) + polya(185)],
+  ['list-v-kletku', 'list-v-kletku-7-mm', 'Клетка 7 мм', 'Лист в клетку 7 мм', grid(7, 5, 28, 41, 7, '#000', W)],
+  ['list-v-kletku', 'list-v-kletku-10-mm', 'Крупная, 10 мм', 'Лист в крупную клетку 10 мм', grid(5, 8.5, 20, 28, 10, '#000', W)],
+  ['list-v-kletku', 'list-millimetrovka', 'Миллиметровка', 'Миллиметровка А4', grid(10, 8.5, 190, 280, 1, '#000', 0.05) + grid(10, 8.5, 38, 56, 5, '#000', 0.12) + grid(10, 8.5, 19, 28, 10, '#000', 0.25)],
+  ['list-v-kletku', 'list-v-tochku-5-mm', 'В точку, 5 мм', 'Лист в точку 5 мм', `<path d="${every(6, 291, 5).flatMap((y) => every(5, 205, 5).map((x) => `M${x} ${y}h0`)).join('')}" stroke="#000" stroke-width=".4" stroke-linecap="round"/>`],
+];
 
 /* ---------- запись ---------- */
 const browser = await chromium.launch({ channel: 'msedge' });
@@ -226,6 +254,14 @@ for (const s of [5, 7, 10]) {
     await writeWebp(p, `${K}list-v-kletku-${s}-mm.webp`, grid(5, 5, Math.floor(90 / s), Math.floor(90 / s), s, '#6d96b1', 0.4));
   });
 }
+for (const [dir, f, , title, svg] of CHISTYE) {
+  mkdirSync(`${DIR}${dir}`, { recursive: true });
+  jobs.push(async (p) => {
+    await writePdf(p, `${DIR}${dir}/${f}.pdf`, title, [sheet(P, svg, false)]);
+    const far = f.includes('polyami') ? 115 : 5; // поля справа — показываем правый край
+    await writeWebp(p, `${DIR}${dir}/${f}.webp`, `<svg x="0" y="0" width="100" height="100" viewBox="${far} 0 90 90">${svg.replace(/stroke-width="0\.(05|12)"/g, (_, v) => `stroke-width="${v === '05' ? 0.12 : 0.35}"`).replaceAll('#000', '#4f7590').replace('stroke-width=".4"', 'stroke-width="1"')}</svg>`);
+  });
+}
 await Promise.all(Array.from({ length: 4 }, async () => {
   const p = await browser.newPage();
   for (let j = jobs.shift(); j; j = jobs.shift()) await j(p);
@@ -240,9 +276,10 @@ const cards = {
   ...Object.fromEntries(Object.entries(DIKTANTY).map(([key, list]) => [key, list.map((d) => card(`diktant-${d.id}`, d.title, `Графический диктант: ${d.title.toLowerCase()}`))])),
   kartinki: KARTINKI.map((k) => card(`kletochki-${k.id}`, k.title, `Рисунок по клеточкам: ${k.title.toLowerCase()}`)),
   ...Object.fromEntries(Object.keys(UROVNI).map((level) => [level, MATEMATIKA.map((id) => KARTINKI.find((k) => k.id === id)).map((k) => card(`primery-${level}-${k.id}`, k.title, `Раскраска с примерами: ${k.title.toLowerCase()}`))])),
+  ...Object.fromEntries(['list-v-lineyku', 'list-v-kletku'].map((dir) => [dir, CHISTYE.filter((x) => x[0] === dir).map(([, f, t, full]) => card(f, t, full))])),
   pusto: [5, 7, 10].map((s) => card(`list-v-kletku-${s}-mm`, `Клетка ${s} мм`, `Лист в клетку ${s} мм`)),
 };
-for (const dir of [D, K, M]) {
+for (const dir of [D, K, M, `${DIR}list-v-lineyku/`, `${DIR}list-v-kletku/`]) {
   const file = `${dir}index.html`;
   if (!existsSync(file)) continue;
   const html = readFileSync(file, 'utf8').replace(/<!-- kletki:([\w-]+) -->[\s\S]*?<!-- \/kletki:\1 -->/g, (_, key) => `<!-- kletki:${key} -->\n  <ul class="pics">\n${cards[key].join('\n')}\n  </ul>\n  <!-- /kletki:${key} -->`);
