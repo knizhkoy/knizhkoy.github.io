@@ -47,9 +47,12 @@ function sheet(name, title) {
   const [w, h] = wide ? [297, 210] : [210, 297];
   const t = label(title).toUpperCase();
   const size = Math.min(13, (w - 60) / (0.66 * t.length));
-  const boxH = h - 10 - 27;
-  const inner = svg.replace(/<svg[^>]*>/, `<svg x="10" y="10" width="${w - 20}" height="${boxH}" viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet">`);
-  return { w, h, html: `<svg class="sheet" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/>${inner}<text x="${w / 2}" y="${h - 12}" font-size="${size.toFixed(2)}" class="t">${t}</text><text x="${w - 8}" y="${h - 5}" font-size="3" class="s">книжкой.рф</text></svg>` };
+  // Сценки в рамке — почти во весь лист, у остальных вокруг рисунка воздух
+  const scene = THEMES.starshim[1].some(([n]) => n === name);
+  const m = scene ? 7 : 10;
+  const boxH = h - m - (scene ? 22 : 27);
+  const inner = svg.replace(/<svg[^>]*>/, `<svg x="${m}" y="${m}" width="${w - 2 * m}" height="${boxH}" viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet">`);
+  return { w, h, html: `<svg class="sheet" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/>${inner}<text x="${w / 2}" y="${h - (scene ? 9 : 12)}" font-size="${size.toFixed(2)}" class="t">${t}</text><text x="${w - 8}" y="${h - (scene ? 4.5 : 5)}" font-size="3" class="s">книжкой.рф</text></svg>` };
 }
 const CSS = `@font-face{font-family:PT;font-weight:700;src:url(data:font/ttf;base64,${font})}@font-face{font-family:PT;font-weight:400;src:url(data:font/ttf;base64,${plain})}
 body{margin:0;background:#fff}.sheet{display:block}.t{font-family:PT;font-weight:700;text-anchor:middle;fill:#fff;stroke:#222;stroke-width:.45;letter-spacing:.06em}.s{font-family:PT;text-anchor:end;fill:#888}`;
