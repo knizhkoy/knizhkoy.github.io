@@ -544,3 +544,15 @@ h1, h2 { overflow-wrap: break-word; }
 #katalog-out img { aspect-ratio: 10 / 7; object-fit: contain; }
 #katalog-out .btn { align-self: center; justify-self: center; }
 .picks img { aspect-ratio: 10 / 7; object-fit: contain; }
+
+/* Набор масок */
+.nabor { margin: 18px 0; padding: 14px 18px; border: 3px solid #121212; border-radius: 4px; background: #fff; }
+.nabor h2 { margin-top: 0; }
+.nabor p { margin: 8px 0; }
+.nabor-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 14px 0; }
+.nabor-row label { display: grid; gap: 4px; font-weight: 600; }
+.nabor-row .check { display: flex; align-items: center; gap: 10px; min-height: 46px; cursor: pointer; }
+.nabor select { min-height: 46px; padding: 6px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+.nabor-row input { width: 22px; height: 22px; accent-color: #b30062; }
+.nabor-itog { font-weight: 600; }
+.nabor [role="status"]:empty { display: none; }

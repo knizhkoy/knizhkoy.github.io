@@ -959,9 +959,9 @@ test.describe('айфон: PDF сохраняется через меню тел
     expect(await shared(page)).toEqual(Array(2).fill('knizhka-malyshka-novyy-god-v-moey-seme.pdf'));
     await expect(page).toHaveURL(/\/shablony\/$/);
     // Карточка из поиска появилась после загрузки страницы — меню открывается и от неё
-    await page.fill('#katalog-q', 'маски зверей');
+    await page.fill('#katalog-q', 'маска лиса');
     await page.locator('#katalog-out a').first().click();
-    await expect.poll(async () => (await shared(page)).at(-1)).toBe('maski-zverey.pdf');
+    await expect.poll(async () => (await shared(page)).at(-1)).toBe('maska-lisa.pdf');
     await page.goto('/shablony/raskraski/dinozavry/');
     await page.locator('.pics a').first().click();
     await expect.poll(() => shared(page)).toEqual(['raskraska-tirannozavr.pdf']);
@@ -1033,11 +1033,11 @@ test('библиотека: поиск и кнопки тем находят л�
   await page.click('[data-q="грамота"]');
   await expect(page.locator('#katalog-note')).toContainText('Нашлось');
   await expect(page.locator('#katalog-out a b').first()).toContainText('рамота');
-  await page.fill('#katalog-q', 'маски зверей');
-  await expect(page.locator('#katalog-out a b').first()).toHaveText('Маски зверей');
+  await page.fill('#katalog-q', 'маска лиса');
+  await expect(page.locator('#katalog-out a b').first()).toHaveText('Маска: лиса');
   const wait = page.waitForEvent('download');
   await page.locator('#katalog-out a').first().click();
-  expect((await wait).suggestedFilename()).toBe('maski-zverey.pdf');
+  expect((await wait).suggestedFilename()).toBe('maska-lisa.pdf');
   await page.fill('#katalog-q', 'абракадабра');
   await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
 });
@@ -1066,4 +1066,23 @@ test('грамота с именем собирается и скачивает�
   const file = await wait;
   expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Благодарность — Петров Иван.pdf'); // Safari на Linux меняет пробелы на «_»
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
+});
+
+test('маски: набор для сказки собирается по две на лист, к ободку ушки убираются', async ({ page }) => {
+  await page.goto('shablony/maski/');
+  await expect(page.locator('#nabor [type="submit"]')).toBeDisabled();
+  await page.click('[data-tale="teremok"]');
+  await expect(page.locator('#nabor-itog')).toHaveText('6 масок, 3 листа А4');
+  await page.uncheck('.pics input[value="volk"]');
+  await expect(page.locator('#nabor-itog')).toHaveText('5 масок, 3 листа А4');
+  await expect(page.locator('[data-tale="teremok"]')).toHaveAttribute('aria-pressed', 'false');
+  await page.check('[name="band"]');
+  await expect(page.locator('[name="ears"]')).toHaveValue('no');
+  await page.selectOption('[name="copies"]', '2');
+  await expect(page.locator('#nabor-itog')).toHaveText('10 масок, 10 листов А4');
+  const wait = page.waitForEvent('download');
+  await page.click('#nabor [type="submit"]');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(10);
+  await page.click('#nabor [type="reset"]');
+  await expect(page.locator('#nabor-itog')).toContainText('Отметьте зверей');
 });

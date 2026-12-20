@@ -12,6 +12,7 @@ const TAGS = {
   'detskiy-sad/': 'детский сад воспитателю дошкольнику группа малышам',
   'gramoty/': 'грамота диплом награда конкурс школа детский сад',
   'kalendari-2027/': 'календарь 2027 год праздники выходные',
+  'maski/': 'маска зверя карнавал утренник сказка театр вырезать детский сад',
   'novyy-god/': 'новый год зима праздник ёлка дед мороз снежинка окно утренник',
   'otkrytka-23-fevralya/': 'открытка праздник папе дедушке 23 февраля подарок',
   'otkrytka-8-marta/': 'открытка праздник маме бабушке 8 марта весна подарок',
@@ -26,6 +27,7 @@ const TAGS = {
 // Не файлы, а страницы, где лист делают под себя
 const TOOLS = [
   ['propisi/', 'Пропись с именем ребёнка', 'впишите имя', 'propisi/propisi-bukvy.webp', 'прописи буквы имя обводить дошкольнику'],
+  ['maski/', 'Маски зверей: набор для группы', 'выберите зверей и крепление', 'maski/maska-lisa.webp', 'маска утренник сказка теремок колобок репка вырезать детский сад'],
   ['gramoty/', 'Грамота с именем', 'впишите имя и за что', 'gramoty/gramota-klassicheskaya.webp', 'грамота диплом благодарность сертификат награда'],
   ['tablica-umnozheniya/', 'Примеры на умножение и деление', 'каждый раз новые, с ответами', 'tablica-umnozheniya/tablica-umnozheniya.webp', 'математика тренажёр школа'],
   ['../kalendar-2027/', 'Календарь со своими фото', 'на год или по месяцам', 'kalendari-2027/kalendar-2027-s-kartinkami.webp', 'календарь 2027 фото фотографии'],
@@ -51,6 +53,7 @@ export function buildCatalog() {
     for (const [, theme, block] of html.matchAll(/<!-- raskraski:(\w+)(?: \d+)? -->([\s\S]*?)<!-- \/raskraski/g)) {
       for (const [, u, i, t] of block.matchAll(/<a href="([^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, t, 'раскраска', i, `${TAGS[dir]} ${THEME[theme]}`);
     }
+    for (const [, u, i, t] of html.matchAll(/<li><a href="(maska-[^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, `Маска: ${t.toLowerCase()}`, '2 штуки на листе А4', i, TAGS[dir]);
     for (const [, u, t] of html.matchAll(/<li><a href="(kalendar-[a-z]+-2027\.pdf)" download>([^<]+)</g)) add(u, t, 'один месяц, лист А4', u.replace('.pdf', '.webp'), `${TAGS[dir]} месяц`);
   }
   return out;
