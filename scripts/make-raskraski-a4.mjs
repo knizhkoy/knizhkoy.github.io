@@ -35,6 +35,18 @@ export const THEMES = {
   goda: ['Времена года', [['m01', 'Январь: лепим снеговика'], ['m02', 'Февраль: на санках'], ['m03', 'Март: подснежники'], ['m04', 'Апрель: скворцы'], ['m05', 'Май: яблоня цветёт'], ['m06', 'Июнь: воздушный змей'], ['m07', 'Июль: на море'], ['m08', 'Август: урожай'], ['m09', 'Сентябрь: в школу'], ['m10', 'Октябрь: дождик'], ['m11', 'Ноябрь: кормушка'], ['m12', 'Декабрь: ёлка']]],
   uzory: ['С узорами, от 9 лет и взрослым', [['kot-v-uzorah', 'Кот'], ['sova-v-uzorah', 'Сова'], ['slon-v-uzorah', 'Слон'], ['rybka-v-uzorah', 'Рыбка'], ['mandala', 'Мандала'], ['zimnyaya-derevnya', 'Зимняя деревня']]],
 };
+// Подборки из рисунков выше: по возрасту и «для кого». Названия берутся из тем
+const name = new Map(Object.values(THEMES).flatMap(([, list]) => list));
+const pick = (s) => s.split(' ').map((n) => {
+  if (!name.has(n)) throw new Error('нет рисунка: ' + n);
+  return [n, name.get(n)];
+});
+THEMES.starshim[1].push(...pick('planety lunohod teleskop shlyupka kot-pirat snezhki na-katke lyzhnik meduzy akula skeytbord parazavrolof'));
+THEMES.goda34 = ['Детям 3–4 лет', pick('kotenok shchenok homyak medved lev kit pingvin osminog snegir bozhya-korovka snegovik korzina-fruktov robot samosval musorovoz betonomeshalka podvodnaya-lodka zamok')];
+THEMES.goda45 = ['Детям 4–5 лет', pick('lisa zayac belka sova petuh kurica korova porosenok slon zhiraf obezyana delfin cherepaha dinozavrik triceratops tirannozavr pozharnaya-mashina traktor parovoz raketa babochka edinorog kolobok teremok')];
+THEMES.goda78 = ['Детям 7–8 лет', pick('popugay-pirat kapitan yunga osminog-pirat karta-sokrovishch ostrov-sokrovishch kosmicheskaya-stanciya nevesomost start-rakety ankilozavr diplodok velociraptor medved-v-berloge izbushka kot-u-okna kormushka-dlya-ptic vorona-i-lisica kot-v-sapogah nyryalshchik velosipedist basketbolist tennisistka morskoy-konek zebra')];
+THEMES.devochkam = ['Для девочек', pick('princessa feya rusalochka edinorog poni zamok balerina gimnastka figuristka chaepitie naezdnica kotenok kotyata shchenok babochka buket lebed pavlin piratka snegurochka pervoklassnica vrach morozhenoe tort')];
+THEMES.malchikam = ['Для мальчиков', pick('pozharnaya-mashina policeyskaya-mashina gonochnaya-mashina motocikl traktor ekskavator samosval parovoz samolet vertolet tank robot raketa na-lune lunohod pirat kapitan rycar drakon tirannozavr spinozavr futbolist hokkeist skeytbord')];
 // Отдельные страницы: папка, темы
 export const PAGES = {
   zhivotnye: ['lesnye', 'pitomcy', 'ferma', 'dikie', 'more', 'pticy', 'sever'],
@@ -47,6 +59,11 @@ export const PAGES = {
   piraty: ['piraty'],
   sport: ['sport'],
   zima: ['zima'],
+  '3-4-goda': ['goda34'],
+  '4-5-let': ['goda45'],
+  '7-8-let': ['goda78'],
+  'dlya-devochek': ['devochkam'],
+  'dlya-malchikov': ['malchikam'],
 };
 const src = (n) => (/^m\d\d$/.test(n) ? `scripts/risunki/mesyacy/${n.slice(1)}.svg` : `scripts/risunki/raskraski/${n}.svg`);
 const label = (t) => t.replace(/^[А-Яа-я]+: /, '');
