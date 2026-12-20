@@ -34,7 +34,7 @@ const TOOLS = [
   ['../knizhka-iz-lista/', 'Книжка-малышка из своих картинок', 'своё название и имя', 'knizhka-malyshka-novyy-god-v-moey-seme.webp', 'книжка фото рисунки'],
   ['../kartinka-na-neskolko-listov-a4/', 'Плакат из листов А4', 'любая картинка крупно', 'raskraski/raskraska-lev.webp', 'плакат большой на стену'],
 ];
-const THEME = { novyygod: 'новый год зима праздник', goda: 'времена года', malysham: 'малышам 2 года 3 года простая крупная', starshim: '5 лет 6 лет 7 лет дошкольникам старшая подготовительная группа космос спорт басня крылов приключения', uzory: 'взрослым антистресс мандала узор сложная', lesnye: 'животные звери лес', ferma: 'животные ферма домашние', pitomcy: 'животные питомцы', dikie: 'животные звери африка зоопарк', more: 'животные море морские рыба', dinozavry: 'динозавр', mashiny: 'машина техника транспорт мальчикам', skazki: 'сказка девочкам', professii: 'профессии', prazdniki: 'праздник открытка 8 марта 23 февраля день рождения 9 мая 1 сентября масленица пасха маме папе', pticy: 'животные птицы зимующие', sever: 'животные звери север антарктида', cvety: 'цветы насекомые весна лето' };
+const THEME = { kosmos: 'космос тема недели день космонавтики 12 апреля', podvodnyy: 'море морские жители рыба тема недели лето', piraty: 'пираты тема недели праздник море сокровища', novyygod: 'новый год зима праздник', goda: 'времена года', malysham: 'малышам 2 года 3 года простая крупная', starshim: '5 лет 6 лет 7 лет дошкольникам старшая подготовительная группа космос спорт басня крылов приключения', uzory: 'взрослым антистресс мандала узор сложная', lesnye: 'животные звери лес', ferma: 'животные ферма домашние', pitomcy: 'животные питомцы', dikie: 'животные звери африка зоопарк', more: 'животные море морские рыба', dinozavry: 'динозавр', mashiny: 'машина техника транспорт мальчикам', skazki: 'сказка девочкам', professii: 'профессии', prazdniki: 'праздник открытка 8 марта 23 февраля день рождения 9 мая 1 сентября масленица пасха маме папе', pticy: 'животные птицы зимующие', sever: 'животные звери север антарктида', cvety: 'цветы насекомые весна лето' };
 const KIND = { '': 'книжка-малышка', 'papki-peredvizhki/': 'папка-передвижка' }; // иначе «Безопасная зима» встречается дважды без различия
 const plain = (s = '') => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const pick = (s, re) => (s.match(re) || [])[1];
@@ -45,7 +45,11 @@ export function buildCatalog() {
   for (const dir of dirs) {
     if (!(dir in TAGS)) throw new Error(`впишите слова для поиска: TAGS['${dir}'] в scripts/make-katalog.mjs`);
     const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
-    const add = (u, t, w, i, g) => !out.some((x) => x.u === dir + u) && out.push({ u: dir + u, t, w, i: i && dir + i, g });
+    const add = (u, t, w, i, g) => {
+      const old = out.find((x) => x.u === dir + u);
+      if (old) old.g = [...new Set(`${old.g} ${g}`.split(' '))].join(' ');
+      else out.push({ u: dir + u, t, w, i: i && dir + i, g });
+    };
     for (const card of html.split('<div class="tpl"').slice(1)) {
       const u = pick(card, /href="([^"]+\.pdf)"/);
       if (u) add(u, plain(pick(card, /<h3>([\s\S]*?)<\/h3>/)), [KIND[dir], plain(pick(card, /class="who">([\s\S]*?)<\/p>/))].filter(Boolean).join(', '), pick(card, /<img src="([^"]+)"/), `${TAGS[dir]} ${plain(pick(card, /class="pages">([\s\S]*?)<\/p>/))}`);
