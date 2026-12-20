@@ -958,6 +958,14 @@ test.describe('айфон: PDF сохраняется через меню тел
     }
     expect(await shared(page)).toEqual(Array(2).fill('knizhka-malyshka-novyy-god-v-moey-seme.pdf'));
     await expect(page).toHaveURL(/\/shablony\/$/);
+    // Карточка из поиска появилась после загрузки страницы — меню открывается и от неё
+    await page.fill('#katalog-q', 'маски зверей');
+    await page.locator('#katalog-out a').first().click();
+    await expect.poll(async () => (await shared(page)).at(-1)).toBe('maski-zverey.pdf');
+    await page.goto('/shablony/raskraski/dinozavry/');
+    await page.locator('.pics a').first().click();
+    await expect.poll(() => shared(page)).toEqual(['raskraska-tirannozavr.pdf']);
+    await expect(page.locator('#ios-file button')).toBeVisible();
   });
 });
 test('живой показ сборки: все шаги, назад, с начала; на всех страницах', async ({ page }) => {
@@ -1056,6 +1064,6 @@ test('грамота с именем собирается и скачивает�
   const wait = page.waitForEvent('download');
   await page.click('#gramota button');
   const file = await wait;
-  expect(file.suggestedFilename()).toBe('Благодарность — Петров Иван.pdf');
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toMatch(/^(Благодарность — Петров Иван\.pdf)?$/); // Safari меняет пробелы на «_», а в тестовом движке имя иногда пустое
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
 });

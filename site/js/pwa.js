@@ -8,25 +8,27 @@ import { goal } from './stats.js';
 
 // Готовые шаблоны на айфоне — через то же меню «Сохранить в Файлах», что и на остальных страницах.
 // Меню недоступно или файл не загрузился — PDF открывается новой вкладкой, каталог остаётся на месте.
+// Слушаем всю страницу: карточки из поиска появляются уже после загрузки.
 if (IOS) {
-  for (const a of document.querySelectorAll('a[download]')) {
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest?.('a[download], a[data-pdf]');
+    if (!a) return;
     a.removeAttribute('download');
+    a.dataset.pdf = '';
     a.target = '_blank';
-    a.addEventListener('click', async (e) => {
-      const name = a.href.split('/').pop();
-      if (!navigator.canShare?.({ files: [new File([''], name, { type: 'application/pdf' })] })) return;
-      e.preventDefault();
-      const near = (a.closest('.tpl')?.querySelector('.btn') || a).closest('p') || a;
-      try {
-        const r = await fetch(a.href);
-        if (!r.ok) throw new Error(r.status);
-        saveOnIphone(new File([await r.arrayBuffer()], name, { type: 'application/pdf' }), near);
-        goal('download', { kind: 'catalog' });
-      } catch {
-        location.href = a.href;
-      }
-    });
-  }
+    const name = a.href.split('/').pop();
+    if (!navigator.canShare?.({ files: [new File([''], name, { type: 'application/pdf' })] })) return;
+    e.preventDefault();
+    const near = (a.closest('.tpl')?.querySelector('.btn') || a).closest('p, .pics li') || a;
+    try {
+      const r = await fetch(a.href);
+      if (!r.ok) throw new Error(r.status);
+      saveOnIphone(new File([await r.arrayBuffer()], name, { type: 'application/pdf' }), near);
+      goal('download', { kind: 'catalog' });
+    } catch {
+      location.href = a.href;
+    }
+  });
 }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => {
