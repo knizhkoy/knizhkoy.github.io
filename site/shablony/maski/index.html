@@ -66,20 +66,26 @@
       <button type="button" data-tale="zimovye">Зимовье зверей</button>
     </div>
     <div class="nabor-row">
+      <label>Размер
+        <select name="size">
+          <option value="big">большая, одна на листе</option>
+          <option value="half">поменьше, две на листе</option>
+        </select></label>
       <label>Крепление
         <select name="ears">
+          <option value="set">на выбор: ободок и ушки рядом</option>
           <option value="yes">с ушками под резинку</option>
           <option value="no">без ушек</option>
         </select></label>
       <label>Каждой маски
         <select name="copies"><option value="1">по 1 штуке</option><option value="2">по 2</option><option value="3">по 3</option><option value="4">по 4</option></select></label>
-      <label class="check"><input type="checkbox" name="band"> добавить ободки на голову</label>
+      <label class="check" id="nabor-band" hidden><input type="checkbox" name="band"> добавить ободки на голову</label>
     </div>
     <p id="nabor-itog" class="nabor-itog" role="status"></p>
     <p><button class="btn primary" type="submit">Скачать набор</button> <button class="btn" type="reset">Очистить</button></p>
     <p id="nabor-note" role="status"></p>
   </form>
-  <p>Нужна одна маска? Нажмите на картинку: скачается лист с двумя одинаковыми, без ушек.</p>
+  <p>Нужна одна маска? Нажмите на картинку: скачается большая маска на весь лист А4, а под ней ободок и ушки. Чем крепить, решите на месте.</p>
 
   <h2>Лесные звери</h2>
   <!-- maski:les -->
@@ -135,10 +141,12 @@
   </ul>
   <!-- /maski:skazka -->
 
-  <p>Всё сразу: <a href="maski-zverey.pdf" download>все маски без ушек</a>, <a href="maski-zverey-s-ushkami.pdf" download>все маски с ушками</a>, <a href="obodok-dlya-maski.pdf" download>лист с двумя ободками</a>.</p>
+  <p>Всё сразу: <a href="maski-bolshie.pdf" download>30 больших масок с ободком и ушками</a>. По две на листе: <a href="maski-zverey.pdf" download>без ушек</a> и <a href="maski-zverey-s-ushkami.pdf" download>с ушками</a>. Отдельно <a href="obodok-dlya-maski.pdf" download>лист с двумя ободками</a>.</p>
 
-  <h2>Какое крепление выбрать</h2>
+  <h2>Какой размер и крепление выбрать</h2>
   <ul>
+    <li><b>Большая</b> — на весь лист А4, её видно из зала. <b>Поменьше</b> — две на листе: бумаги уходит вдвое меньше, малышам удобнее.</li>
+    <li><b>На выбор</b> — под большой маской на том же листе лежат ободок и ушки. Возьмите что нужно, остальное выбросьте.</li>
     <li><b>С ушками</b> — если бумага обычная: ушки проще укрепить скотчем, и рисунок останется целым.</li>
     <li><b>Без ушек</b> — если бумага плотная или маска наклеена на картон. Кружки на щеках показывают, где проколоть.</li>
     <li><b>На ободке</b> — если ребёнок будет выступать: маска стоит надо лбом и не закрывает лицо. Берите маски без ушек.</li>

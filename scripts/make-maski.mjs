@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
-import { L, text, sheet, publish } from './lib/listy.mjs';
+import { L, P, text, sheet, publish } from './lib/listy.mjs';
 
 const OUT = 'site/shablony/maski/';
 const MM = 72 / 25.4;
@@ -56,14 +56,14 @@ function outline(d) {
     close: (y, band, mid) => { const xs = near(y, band); return [Math.max(...xs.filter((v) => v < mid)), Math.min(...xs.filter((v) => v > mid))]; },
   };
 }
-/** Половина листа: маска шириной до 160 мм (владелец: «можно чуть-чуть больше», было 150) и подпись. */
-export function half([name, title, level, wide = 1], ears) {
+/** Маска в рамке w × h мм с центром cx и верхом top. ears — ушки по бокам, holes — кружки на щеках. */
+function draw([name, , level, wide = 1], { cx, top, w, h, ears = false, holes = false }) {
   // wide — растянуть вширь: у лошадки глаза слишком близко, ребёнок бы не смотрел в прорези
   const src = readFileSync(svg(name), 'utf8');
-  const [vw, vh] = src.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map((v, i) => v * (i ? 1 : wide));
+  const [vw, vh] = src.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map((v, n) => v * (n ? 1 : wide));
   const d = src.match(/ d="([^"]+)"/)[1].replace(/(-?[\d.]+) (-?[\d.]+)/g, (a, p, q) => (wide === 1 ? a : `${Math.round(p * wide)} ${q}`));
-  const s = Math.min(160 / vw, 128 / vh);
-  const [x, y] = [105 - (vw * s) / 2, 7 + (128 - vh * s) / 2];
+  const s = Math.min(w / vw, h / vh);
+  const [x, y] = [cx - (vw * s) / 2, top + (h - vh * s) / 2];
   const head = outline(d);
   const at = vh * level;
   const cy = y + at * s;
@@ -75,8 +75,26 @@ export function half([name, title, level, wide = 1], ears) {
     return `<path d="M${inn} ${cy - 9} H${out - side * 7} Q${out} ${cy - 9} ${out} ${cy} Q${out} ${cy + 9} ${out - side * 7} ${cy + 9} H${inn} Z" fill="#fff" stroke="#111" stroke-width="1"/><circle cx="${out - side * 7}" cy="${cy}" r="2.2" fill="#fff" stroke="#111" stroke-width=".6"/>`;
   };
   const hole = (px) => `<circle cx="${px}" cy="${cy}" r="2" fill="#fff" stroke="#777" stroke-width=".5" stroke-dasharray="1 .8"/>`;
-  return sheet({ w: 210, h: 148.5 }, (ears ? ear(fl, -1) + ear(fr, 1) : '') + `<g transform="translate(${x} ${y}) scale(${s})"><path d="${head.d}" fill="#fff"/><path d="${d}" fill="#111" fill-rule="evenodd"/></g>` + (ears ? '' : hole(cl + 6) + hole(cr - 6)) +
-    text(`${title}. Плотная бумага 120–160 г/м² или картон. ${ears ? 'Вырезать вместе с ушками, прорезать глаза.' : 'Прорезать глаза, проколоть кружки или взять ободок.'}`, 14, 143, 3.5, 's', left) + text('книжкой.рф', 196, 143, 3, 's', ' style="text-anchor:end"'), false);
+  return (ears ? ear(fl, -1) + ear(fr, 1) : '') + `<g transform="translate(${x} ${y}) scale(${s})"><path d="${head.d}" fill="#fff"/><path d="${d}" fill="#111" fill-rule="evenodd"/></g>` + (holes ? hole(cl + 6) + hole(cr - 6) : '');
+}
+const how = (ears) => `Плотная бумага 120–160 г/м² или картон. ${ears ? 'Вырезать вместе с ушками, прорезать глаза.' : 'Прорезать глаза, проколоть кружки или взять ободок.'}`;
+const site = (y) => text('книжкой.рф', 196, y, 3, 's', ' style="text-anchor:end"');
+/** Половина листа: маска шириной до 160 мм (владелец: «можно чуть-чуть больше», было 150) и подпись. */
+const half = (m, ears) => sheet({ w: 210, h: 148.5 }, draw(m, { cx: 105, top: 7, w: 160, h: 128, ears, holes: !ears }) + text(`${m[1]}. ${how(ears)}`, 14, 143, 3.5, 's', left) + site(143), false);
+/** Одна маска на весь лист. */
+const large = (m, ears) => sheet(P, draw(m, { cx: 105, top: 10, w: ears ? 164 : 194, h: 262, ears, holes: !ears }) + text(`${m[1]}. ${how(ears)}`, 14, 288, 3.5, 's', left) + site(288), false);
+/** Большая маска, а на свободном месте — ободок из трёх полосок и ушки, которые можно приклеить. */
+function kit(m) {
+  const [top, H] = [196, 22];
+  const strips = [0, 1, 2].map((r) => {
+    const y = top + r * H;
+    return `<rect x="8" y="${y}" width="194" height="${H}" fill="#fff" stroke="#222" stroke-width=".6"/>` + (r < 2 ? `<rect x="187" y="${y}" width="15" height="${H}" fill="#ececec" stroke="#222" stroke-width=".4"/>` + text('клей', 194.5, y + H / 2 + 1.4, 4, 's') : '') +
+      (r === 1 ? `<rect x="68" y="${y + 4}" width="66" height="14" rx="2" fill="none" stroke="#999" stroke-width=".4"/>` + text('сюда прикрепить маску', 101, y + 12.6, 4.4, 's') : text(`ободок, полоска ${r + 1}`, 101, y + 12.6, 4.4, 's'));
+  }).join('');
+  const y = top + 3 * H + 4;
+  const tabs = [8, 52].map((x) => `<path d="M${x} ${y} H${x + 33} Q${x + 40} ${y} ${x + 40} ${y + 9} Q${x + 40} ${y + 18} ${x + 33} ${y + 18} H${x} Z" fill="#fff" stroke="#222" stroke-width=".7"/><path d="M${x} ${y} h15 v18 h-15 Z" fill="#ececec" stroke="#222" stroke-width=".4"/>` + text('клей', x + 7.5, y + 10.4, 4, 's') + `<circle cx="${x + 32}" cy="${y + 9}" r="2.2" fill="#fff" stroke="#111" stroke-width=".6"/>`).join('');
+  const tips = ['На ободке: склеить полоски по размеру головы,', 'маску прикрепить нижним краем, надо лбом.', 'На резинке: приклеить ушки сзади по бокам маски.', 'Бумага плотная, 120–160 г/м², или картон.'];
+  return sheet(P, draw(m, { cx: 105, top: 6, w: 192, h: 185 }) + strips + tabs + tips.map((l, n) => text(l, 98, y + 4 + n * 4.9, 3.8, 'r', left)).join('') + site(y + 18.7).replace('x="196"', 'x="202"'), false);
 }
 // Ободок: две полоски склеиваются в одну, 54 см; складываются вдоль, чтобы не мялись
 const band = sheet(L, text('Ободок для маски', 148.5, 15, 8) + [0, 1, 2, 3].map((r) => {
@@ -92,7 +110,11 @@ const ready = all.filter(([n]) => existsSync(svg(n)) || console.log('  нет р
 mkdirSync(`${OUT}polovinki/`, { recursive: true });
 const list = ready.filter(([n]) => !only || n === only);
 await publish(`${OUT}polovinki/`, Object.fromEntries(list.flatMap((m) => [[m[0], [half(m, false)]], [`${m[0]}-ushki`, [half(m, true)]]])));
-for (const [n] of list) for (const e of ['', '-ushki']) rmSync(`${OUT}polovinki/${n}${e}.webp`, { force: true }); // картинки половинок не нужны
+// Большие: bolshie/<имя>.pdf, <имя>-ushki.pdf и с набором — maska-<имя>.pdf, он же открывается по картинке
+mkdirSync(`${OUT}bolshie/`, { recursive: true });
+await publish(`${OUT}bolshie/`, Object.fromEntries(list.flatMap((m) => [[m[0], [large(m, false)]], [`${m[0]}-ushki`, [large(m, true)]]])));
+await publish(OUT, Object.fromEntries(list.map((m) => [`maska-${m[0]}`, [kit(m)]])));
+for (const [n] of list) for (const e of ['', '-ushki']) for (const d of ['polovinki', 'bolshie']) rmSync(`${OUT}${d}/${n}${e}.webp`, { force: true }); // картинки нужны только карточкам
 if (!only || only === 'obodok') await publish(OUT, { 'obodok-dlya-maski': [band] });
 
 /** Половинки по две на лист А4. */
@@ -107,7 +129,10 @@ async function join(names) {
   }
   return doc.save();
 }
-for (const [n] of list) writeFileSync(`${OUT}maska-${n}.pdf`, await join([n, n]));
+const whole = await PDFDocument.create();
+whole.setTitle('Маски зверей, большие, с ободком');
+for (const [n] of ready) whole.addPage((await whole.copyPages(await PDFDocument.load(readFileSync(`${OUT}maska-${n}.pdf`)), [0]))[0]);
+writeFileSync(`${OUT}maski-bolshie.pdf`, await whole.save());
 writeFileSync(`${OUT}maski-zverey.pdf`, await join(ready.map(([n]) => n)));
 writeFileSync(`${OUT}maski-zverey-s-ushkami.pdf`, await join(ready.map(([n]) => `${n}-ushki`)));
 // Картинки для страницы: сам рисунок, 320 × 224

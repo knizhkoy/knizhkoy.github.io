@@ -53,7 +53,7 @@ export function buildCatalog() {
     for (const [, theme, block] of html.matchAll(/<!-- raskraski:(\w+)(?: \d+)? -->([\s\S]*?)<!-- \/raskraski/g)) {
       for (const [, u, i, t] of block.matchAll(/<a href="([^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, t, 'раскраска', i, `${TAGS[dir]} ${THEME[theme]}`);
     }
-    for (const [, u, i, t] of html.matchAll(/<li><a href="(maska-[^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, `Маска: ${t.toLowerCase()}`, '2 штуки на листе А4', i, TAGS[dir]);
+    for (const [, u, i, t] of html.matchAll(/<li><a href="(maska-[^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, `Маска: ${t.toLowerCase()}`, 'большая, с ободком и ушками', i, TAGS[dir]);
     for (const [, u, t] of html.matchAll(/<li><a href="(kalendar-[a-z]+-2027\.pdf)" download>([^<]+)</g)) add(u, t, 'один месяц, лист А4', u.replace('.pdf', '.webp'), `${TAGS[dir]} месяц`);
   }
   return out;

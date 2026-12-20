@@ -1068,10 +1068,17 @@ test('грамота с именем собирается и скачивает�
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
 });
 
-test('маски: набор для сказки собирается по две на лист, к ободку ушки убираются', async ({ page }) => {
+test('маски: большие — по одной на лист, поменьше — по две; к ободку ушки убираются', async ({ page }) => {
   await page.goto('shablony/maski/');
   await expect(page.locator('#nabor [type="submit"]')).toBeDisabled();
   await page.click('[data-tale="teremok"]');
+  await expect(page.locator('#nabor-itog')).toHaveText('6 масок, 6 листов А4');
+  await expect(page.locator('#nabor-band')).toBeHidden();
+  const first = page.waitForEvent('download');
+  await page.click('#nabor [type="submit"]');
+  expect((await PDFDocument.load(readFileSync(await (await first).path()))).getPageCount()).toBe(6);
+  await page.selectOption('[name="size"]', 'half');
+  await expect(page.locator('[name="ears"]')).toHaveValue('yes');
   await expect(page.locator('#nabor-itog')).toHaveText('6 масок, 3 листа А4');
   await page.uncheck('.pics input[value="volk"]');
   await expect(page.locator('#nabor-itog')).toHaveText('5 масок, 3 листа А4');
