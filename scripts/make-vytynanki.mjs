@@ -10,10 +10,10 @@ const DIR = 'site/shablony/vytynanki/';
 const LIST = {
   geroi: [
     ['ded-moroz', 'Дед Мороз', ['ded-moroz']], ['snegurochka', 'Снегурочка', ['snegurochka']], ['snegovik', 'Снеговик', ['snegovik']],
-    ['koza', 'Коза, символ 2027 года', ['koza']], ['kozlenok', 'Козлёнок, простой', ['kozlenok']], ['sani', 'Дед Мороз в санях', ['sani']], ['olen', 'Олень', ['olen']], ['snegir', 'Снегирь', ['snegir']], ['angel', 'Ангел', ['angel']],
+    ['koza', 'Коза, символ 2027 года', ['koza']], ['kozlenok', 'Козлёнок, простой', ['kozlenok']], ['sani', 'Дед Мороз в санях', ['sani']], ['olen', 'Олень', ['olen']], ['kozochka-i-elka', 'Козочка и ёлка', ['kozochka-i-elka']], ['balerina', 'Балерина-снежинка', ['balerina']], ['sova', 'Сова в шапке', ['sova']], ['snegir', 'Снегирь', ['snegir']], ['angel', 'Ангел', ['angel']],
   ],
   ukrasheniya: [
-    ['elka', 'Новогодняя ёлка', ['elka']], ['shar', 'Ёлочный шар', ['shar']], ['izbushka', 'Избушка и ёлки', ['izbushka']], ['kolokolchiki', 'Колокольчики', ['kolokolchiki']], ['svecha', 'Свеча', ['svecha']],
+    ['elka', 'Новогодняя ёлка', ['elka']], ['shar', 'Ёлочный шар', ['shar']], ['izbushka', 'Избушка и ёлки', ['izbushka']], ['domiki', 'Зимняя улица', ['domiki']], ['kolokolchiki', 'Колокольчики', ['kolokolchiki']], ['svecha', 'Свеча', ['svecha']],
     ['2027-nabor', 'Цифры 2027: 4 листа', ['cifra-2', 'cifra-0', 'cifra-2', 'cifra-7']],
   ],
   snezhinki: [1, 2, 3, 4, 5, 6].map((n) => [`snezhinka-${n}`, `Снежинка ${n}`, [`snezhinka-${n}`]]),
