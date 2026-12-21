@@ -36,7 +36,8 @@ export const THEMES = {
   professii: ['Профессии', [['pozharnyy', 'Пожарный'], ['povar', 'Повар'], ['stroitel', 'Строитель'], ['uchitel', 'Учительница'], ['kosmonavt', 'Космонавт'], ['vrach', 'Врач и мишка'], ['moryak', 'Моряк'], ['balerina', 'Балерина'], ['futbolist', 'Футболист']]],
   novyygod: ['Новый год', [['ng-ded-moroz', 'Дед Мороз в лесу'], ['ng-kozochka', 'Козочка, символ 2027 года'], ['ng-naryazhaem-elku', 'Наряжаем ёлку'], ['ng-podarok', 'Подарок от Деда Мороза'], ['ng-kotenok-i-shchenok', 'Котёнок и щенок у ёлки'], ['ng-elochka-na-sankah', 'Ёлочка на санках'], ['ng-igrushki', 'Ёлочные игрушки'], ['ng-pryanichnyy-domik', 'Пряничный домик'], ['ded-moroz', 'Дед Мороз'], ['snegurochka', 'Снегурочка'], ['elka', 'Ёлка'], ['horovod', 'Хоровод']]],
   prazdniki: ['Праздники', [['buket-mame', 'Букет маме'], ['mimoza', 'Мимоза'], ['papa-i-syn', 'Папа и сын'], ['bliny', 'Блины и самовар'], ['kulich', 'Кулич и яйца'], ['golub-i-salyut', 'Голубь и салют'], ['pervoklassnica', 'Первоклассница'], ['tort', 'Торт со свечками']]],
-  pticy: ['Птицы', [['snegir', 'Снегирь'], ['sinica', 'Синица'], ['dyatel', 'Дятел'], ['aist', 'Аист в гнезде'], ['lebed', 'Лебеди'], ['pavlin', 'Павлин']]],
+  zimptitsy: ['Зимующие птицы', [['snegir', 'Снегирь'], ['sinica', 'Синица'], ['vorobey', 'Воробей'], ['vorona', 'Ворона'], ['soroka', 'Сорока'], ['golub', 'Голубь'], ['dyatel', 'Дятел'], ['klyost', 'Клёст'], ['sviristel', 'Свиристель'], ['sova', 'Сова'], ['kormushka-dlya-ptic', 'Кормим птиц']]],
+  pticy: ['Птицы', [['lastochka', 'Ласточка у гнезда'], ['skvorets', 'Скворец у скворечника'], ['aist', 'Аист в гнезде'], ['lebed', 'Лебеди'], ['pavlin', 'Павлин'], ['popugay', 'Попугай'], ['ptency', 'Птенцы в гнезде'], ['petuh', 'Петушок'], ['kurica', 'Курица с цыплятами'], ['pingvin', 'Пингвин с птенцом']]],
   sever: ['Звери севера и юга', [['pingvin', 'Пингвин с птенцом'], ['belyy-medved', 'Белая медведица'], ['tyulen', 'Тюлень'], ['olen', 'Северный олень']]],
   malysham: ['Малышам 2–3 лет', [['myach', 'Мяч'], ['mishka', 'Мишка'], ['utenok', 'Утёнок'], ['domik', 'Домик'], ['mashinka', 'Машинка'], ['morozhenoe', 'Мороженое']]],
   starshim: ['Детям 5–7 лет', [['na-lune', 'Космонавт на Луне'], ['inoplanetyanin', 'Инопланетянин в тарелке'], ['pirat', 'Пират и сундук'], ['nyryalshchik', 'Подводный мир'], ['hokkeist', 'Хоккеист'], ['figuristka', 'Фигуристка'], ['gimnastka', 'Гимнастка с лентой'], ['naezdnica', 'Девочка на лошади'], ['velosipedist', 'На велосипеде с собакой'], ['chaepitie', 'Чаепитие с мишкой'], ['vorona-i-lisica', 'Ворона и лисица'], ['kot-v-sapogah', 'Кот в сапогах']]],
@@ -58,7 +59,8 @@ THEMES.devochkam = ['Для девочек', pick('princessa feya rusalochka edi
 THEMES.malchikam = ['Для мальчиков', pick('pozharnaya-mashina policeyskaya-mashina gonochnaya-mashina motocikl traktor ekskavator samosval parovoz samolet vertolet tank robot raketa na-lune lunohod pirat kapitan rycar drakon tirannozavr spinozavr futbolist hokkeist skeytbord')];
 // Отдельные страницы: папка, темы
 export const PAGES = {
-  zhivotnye: ['lesnye', 'pitomcy', 'ferma', 'dikie', 'more', 'pticy', 'sever'],
+  zhivotnye: ['lesnye', 'pitomcy', 'ferma', 'dikie', 'more', 'zimptitsy', 'pticy', 'sever'],
+  ptitsy: ['zimptitsy', 'pticy'],
   mashiny: ['mashiny'],
   dinozavry: ['dinozavry'],
   malysham: ['malysham'],

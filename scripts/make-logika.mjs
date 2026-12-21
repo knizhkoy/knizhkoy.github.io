@@ -40,7 +40,7 @@ const readSheets = EASY.map((letters, k) => {
   const pool = letters.flatMap(syllables).filter((s) => k || 'АОУЫИ'.includes(s[1]));
   const list = [];
   while (list.length < 50) for (const s of shuffled(pool, rnd)) if (list.at(-1) !== s && list.length < 50) list.push(s);
-  return sheet(P, title('ЧИТАЕМ СЛОГИ', ['Первые буквы: М, С, Л, Р, Н', 'Больше букв: К, Т, П, Б, В, Д, З, Г', 'Все буквы вперемешку'][k]) + list.map((s, i) => syl(s, 30 + (i % 5) * 37.5, 48 + Math.floor(i / 5) * 25, 15)).join(''));
+  return sheet(P, title('ЧИТАЕМ СЛОГИ', ['Первые буквы: М, С, Л, Р, Н', 'Больше букв: К, Т, П, Б, В, Д, З, Г', 'Слоги посложнее, вперемешку'][k]) + list.map((s, i) => syl(s, 30 + (i % 5) * 37.5, 48 + Math.floor(i / 5) * 25, 15)).join(''));
 });
 add('obshchie', S, 'slogi-chitaem', 'Читаем слоги: 3 листа', 'Читаем слоги: от лёгких к трудным', readSheets);
 
@@ -69,7 +69,7 @@ const letterSheets = ORDER.map((c, k) => {
   const mixed = [...shuffled(list, rnd), ...shuffled(list, rnd), ...shuffled(list, rnd)].slice(0, 15);
   const back = ['А', 'О', 'У', 'И', 'Е'].map((v) => v + c);
   const head = (t, y) => text(t, 18, y, 5, 's l');
-  return sheet(P, title(`СЛОГИ С БУКВОЙ ${c}`) + head('Читай и тяни красную букву', 32) + list.map((s, i) => syl(s, 28 + (i % 5) * 38.5, 48 + Math.floor(i / 5) * 19, 15)).join('') +
+  return sheet(P, title(`СЛОГИ С БУКВОЙ ${c}`) + head('Читай слоги', 32) + list.map((s, i) => syl(s, 28 + (i % 5) * 38.5, 48 + Math.floor(i / 5) * 19, 15)).join('') +
     head('Теперь наоборот', 86) + back.map((s, i) => syl(s, 28 + i * 38.5, 102, 15)).join('') +
     head('Вперемешку', 120) + mixed.map((s, i) => syl(s, 28 + (i % 5) * 38.5, 136 + Math.floor(i / 5) * 18, 13)).join('') +
     head('Прочитай слова', 192) + WORDS[c].map((w, i) => syl(w, 57 + (i % 2) * 96, 212 + Math.floor(i / 2) * 26, Math.min(14, 84 / (w.length * 0.66)).toFixed(1))).join('') +
