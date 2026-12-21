@@ -20,6 +20,8 @@ if (/bumazhnaya-kukla/.test(location.pathname)) {
   HINT[4] = 'Кукла высотой 7,5 см, весь набор на одном листе. Большие куклы ниже не меняются.';
 }
 if (/otkrytki-raskraski/.test(location.pathname)) delete WAYS.big; // плакат вчетверо не сложить
+// Там, где ответов нет, про них и не говорим
+if (/\/(raskraski|vytynanki)\//.test(location.pathname)) HINT.big = HINT.big.replace(' Ответы и образцы берите обычным размером.', '');
 let way = '1';
 let note;
 

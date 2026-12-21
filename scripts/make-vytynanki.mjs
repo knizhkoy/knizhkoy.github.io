@@ -8,12 +8,17 @@ import { writePdf, writeWebp, run, card, fillPics } from './lib/pechat.mjs';
 const DIR = 'site/shablony/vytynanki/';
 /** Раздел: [файл, подпись, рисунки по листам]. Набор на нескольких листах — имя на «-nabor» (так его понимает razmer.js). */
 const LIST = {
+  prostye: [
+    ['varezhka', 'Варежка, без прорезей', ['varezhka']], ['valenki', 'Валенки, без прорезей', ['valenki']], ['snegovik', 'Снеговик', ['snegovik']], ['zayac', 'Зайчик', ['zayac']], ['belka', 'Белочка', ['belka']], ['kozlenok', 'Козлёнок', ['kozlenok']],
+    ['elochka', 'Ёлочка', ['elochka']], ['shar-prostoy', 'Шар со звездой', ['shar-prostoy']], ['domik', 'Домик', ['domik']], ['kolokolchiki', 'Колокольчики', ['kolokolchiki']], ['sova', 'Сова в шапке', ['sova']], ['domiki', 'Зимняя улица', ['domiki']],
+  ],
   geroi: [
-    ['ded-moroz', 'Дед Мороз', ['ded-moroz']], ['snegurochka', 'Снегурочка', ['snegurochka']], ['snegovik', 'Снеговик', ['snegovik']],
-    ['koza', 'Коза, символ 2027 года', ['koza']], ['kozlenok', 'Козлёнок, простой', ['kozlenok']], ['sani', 'Дед Мороз в санях', ['sani']], ['olen', 'Олень', ['olen']], ['kozochka-i-elka', 'Козочка и ёлка', ['kozochka-i-elka']], ['balerina', 'Балерина-снежинка', ['balerina']], ['sova', 'Сова в шапке', ['sova']], ['snegir', 'Снегирь', ['snegir']], ['angel', 'Ангел', ['angel']],
+    ['ded-moroz', 'Дед Мороз', ['ded-moroz']], ['snegurochka', 'Снегурочка', ['snegurochka']],
+    ['koza', 'Коза, символ 2027 года', ['koza']], ['sani', 'Дед Мороз в санях', ['sani']], ['olen', 'Олень', ['olen']], ['kozochka-i-elka', 'Козочка и ёлка', ['kozochka-i-elka']], ['balerina', 'Балерина-снежинка', ['balerina']], ['snegir', 'Снегирь', ['snegir']], ['angel', 'Ангел', ['angel']],
   ],
   ukrasheniya: [
-    ['elka', 'Новогодняя ёлка', ['elka']], ['shar', 'Ёлочный шар', ['shar']], ['izbushka', 'Избушка и ёлки', ['izbushka']], ['domiki', 'Зимняя улица', ['domiki']], ['kolokolchiki', 'Колокольчики', ['kolokolchiki']], ['svecha', 'Свеча', ['svecha']],
+    ['elka', 'Новогодняя ёлка', ['elka']], ['shar', 'Ёлочный шар', ['shar']], ['izbushka', 'Избушка и ёлки', ['izbushka']], ['svecha', 'Свеча', ['svecha']],
+    ['sugroby-nabor', 'Сугробы на нижний край: 2 листа', ['sugrob-1', 'sugrob-2']],
     ['2027-nabor', 'Цифры 2027: 4 листа', ['cifra-2', 'cifra-0', 'cifra-2', 'cifra-7']],
   ],
   snezhinki: [1, 2, 3, 4, 5, 6].map((n) => [`snezhinka-${n}`, `Снежинка ${n}`, [`snezhinka-${n}`]]),
@@ -30,7 +35,9 @@ const figure = (name, x, y, w, h) => {
 };
 /** Широкая фигура ложится на лист боком — так она крупнее. */
 const wide = (name) => { const [vw, vh] = readFileSync(`scripts/risunki/vytynanki/${name}.svg`, 'utf8').match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number); return vw > vh * 1.2; };
-const list = (name) => sheet(P, (wide(name) ? `<g transform="translate(200 10) rotate(90)">${figure(name, 0, 0, 262, 190)}</g>` : figure(name, 10, 10, 190, 262)) + text('Сначала вырежьте всё серое, потом фигуру по контуру. Серое вырезает взрослый: ножом на доске.', 14, 283, 3.9, 's l'));
+/** Образец: как выглядит готовая фигура. */
+const gotovo = (n) => readFileSync(`scripts/risunki/vytynanki/${n}.svg`, 'utf8').replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, (_, v) => `<svg x="12" y="268" width="19" height="19" viewBox="${v}">`).replace('#111', '#777');
+const list = (name) => sheet(P, (wide(name) ? `<g transform="translate(200 10) rotate(90)">${figure(name, 0, 0, 255, 190)}</g>` : figure(name, 10, 10, 190, 255)) + gotovo(name) + (/M.*M/.test(readFileSync(`scripts/risunki/vytynanki/${name}.svg`, 'utf8')) ? ['Серое внутри вырежьте. Белое внутри контура оставьте.', 'Белое поле снаружи отрежьте последним, по внешней линии.', 'Слева — что должно получиться. Ножом режет взрослый.'] : ['Вырежьте по линии. Прорезей внутри нет,', 'справится и ребёнок. А узор можно нарисовать.', 'Слева — что должно получиться.']).map((t, i) => text(t, 34, 273.5 + i * 5, 3.8, 's l')).join(''));
 
 if (process.argv[2] === 'obzor') {
   const { chromium } = await import('@playwright/test');
@@ -52,7 +59,7 @@ for (const [g, items] of Object.entries(LIST)) {
       await writePdf(p, `${DIR}vytynanka-${f}.pdf`, alt, names.map(list));
       // На картинке — чёрный силуэт: так видно, как это смотрится на окне
       const pic = (n, x, y, w, h) => readFileSync(`scripts/risunki/vytynanki/${n}.svg`, 'utf8').replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, (_, v) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${v}">`);
-      await writeWebp(p, `${DIR}vytynanka-${f}.webp`, names.length > 1 ? names.map((n, i) => pic(n, 3 + i * 24, 26, 22, 48)).join('') : pic(names[0], 4, 4, 92, 92));
+      await writeWebp(p, `${DIR}vytynanka-${f}.webp`, names.length > 1 ? names.map((n, i) => (names.length > 2 ? pic(n, 3 + i * 24, 26, 22, 48) : pic(n, 4, 12 + i * 42, 92, 36))).join('') : pic(names[0], 4, 4, 92, 92));
     });
     (cards[g] ??= []).push(card(`vytynanka-${f}`, label, alt));
   }
