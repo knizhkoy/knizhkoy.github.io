@@ -1113,16 +1113,17 @@ test('размер рисунка: 4 на листе, большой; «все»
     const d = await wait;
     return [d.suggestedFilename(), (await PDFDocument.load(readFileSync(await d.path()))).getPageCount()];
   };
-  const card = page.locator('.pics a').first();
+  const card = page.locator('.pics a[href$="raskraska-pozharnaya-mashina.pdf"]').first();
+  const vse = page.locator('main > p a.btn[download][href$="raskraski-mashiny.pdf"]');
   expect((await get(card))[0]).toBe('raskraska-pozharnaya-mashina.pdf');
   await page.getByLabel('4 на листе').check();
   expect(await get(card)).toEqual(['raskraska-pozharnaya-mashina-4-na-liste.pdf', 1]);
-  expect(await get(page.locator('main > p a.btn[download]').first())).toEqual(['raskraski-mashiny-4-na-liste.pdf', 5]); // 19 рисунков
+  expect(await get(vse)).toEqual(['raskraski-mashiny-4-na-liste.pdf', 5]); // 19 рисунков раздела «Техника»
   for (const n of ['raketa', 'traktor']) await page.check(`.pics input[value="${n}"]`);
   expect((await get(page.locator('#albom .primary')))[1]).toBe(1);
   await page.getByLabel('большой, из 4 листов').check();
   expect(await get(card)).toEqual(['raskraska-pozharnaya-mashina-bolshaya.pdf', 4]);
-  await expect(page.locator('main > p a.btn[download]').first()).toBeHidden(); // 19 рисунков по 4 листа — это 76 листов
+  await expect(vse).toBeHidden(); // 19 рисунков по 4 листа — это 76 листов
   await page.goto('shablony/naydi-lishnee/');
   await page.getByLabel('4 на листе').check();
   expect((await get(page.locator('.pics a').first()))[1]).toBe(2); // задания отдельно, ответы отдельно
