@@ -62,6 +62,8 @@ export const THEMES = {
   elka: ['Ёлка и ёлочные игрушки', [['elka', 'Ёлка'], ['ng-elka-pustaya', 'Наряди ёлку сам'], ['ng-naryazhaem-elku', 'Наряжаем ёлку'], ['ng-elka-i-zveri', 'Ёлка в лесу'], ['ng-belka-i-shar', 'Белочка вешает шарик'], ['ng-kotik-i-shar', 'Котик и ёлочный шар'], ['ng-elochka-na-sankah', 'Ёлочка на санках'], ['ng-kotenok-i-shchenok', 'Котёнок и щенок у ёлки'], ['horovod', 'Хоровод'], ['ng-igrushki', 'Ёлочные игрушки'], ['ng-shar-zvezdy', 'Шар со звёздами'], ['ng-shar-serdechki', 'Шар с сердечками'], ['ng-shar-snezhinki', 'Шар со снежинками'], ['ng-shar-elochki', 'Шар с ёлочками'], ['ng-shchenok-v-podarke', 'Щенок в подарке'], ['m12', 'Декабрь: ёлка']]],
   kozochki: ['Козочка, символ 2027 года', [['ng-koza-prostaya', 'Козочка для малышей'], ['ng-kozochka', 'Новогодняя козочка'], ['ng-koza-s-podarkom', 'Козочка несёт подарок'], ['ng-kozlyata-na-sankah', 'Козлята на санках'], ['ng-kozlyata-pyut-chay', 'Козье семейство у ёлки'], ['koza', 'Коза'], ['volk-i-kozlyata', 'Волк и козлята']]],
   snegoviki: ['Снеговик', [['ng-snegovik-prostoy', 'Снеговик для малышей'], ['snegovik', 'Снеговик с метлой'], ['ng-snegovik-zaychiki', 'Снеговик и зайчики'], ['ng-snegovik-semya', 'Семья снеговиков'], ['ng-snegovik-lyzhi', 'Снеговик на лыжах'], ['m01', 'Лепим снеговика']]],
+  igrushki: ['Игрушки', [['myach', 'Мяч'], ['mishka', 'Мишка'], ['mashinka', 'Машинка'], ['igr-mishka', 'Мишка, пирамидка и кубики'], ['igr-kukla', 'Кукла и коляска'], ['igr-polka', 'Полка с игрушками'], ['igr-yula', 'Юла, матрёшка и лошадка'], ['loshadka-kachalka', 'Лошадка-качалка'], ['yula', 'Юла'], ['robot-prostoy', 'Простой робот']]],
+  traktory: ['Тракторы', [['traktor-prostoy', 'Трактор для малышей'], ['traktor', 'Трактор'], ['traktor-s-senom', 'Трактор везёт сено'], ['traktor-zimoy', 'Трактор чистит снег'], ['traktor-pashet', 'Трактор пашет поле'], ['traktor-na-ferme', 'Трактор на ферме'], ['kombayn', 'Комбайн'], ['ekskavator', 'Экскаватор']]],
   mandaly: ['Мандалы', [['mandala-romashka', 'Мандала-ромашка'], ['mandala-solnce', 'Мандала-солнце'], ['mandala-serdechki', 'Мандала с сердечками'], ['mandala-snezhnaya', 'Мандала-снежинка'], ['mandala-cvetok', 'Большой цветок'], ['mandala-pavlin', 'Павлиньи перья'], ['mandala-zvezda', 'Мандала-звезда'], ['mandala-kruzhevo', 'Кружево'], ['mandala-listya', 'Мандала из листьев'], ['mandala-georgin', 'Георгин'], ['mandala-vitrazh', 'Витраж'], ['mandala-vostochnaya', 'Восточный узор'], ['mandala', 'Мандала']]],
   uzory: ['Антистресс', [['antistress-lisa', 'Спящая лиса'], ['antistress-olen', 'Олень с цветущими рогами'], ['antistress-pavlin', 'Узорный павлин'], ['antistress-cherepaha', 'Морская черепаха'], ['antistress-chashka', 'Чашка чая'], ['antistress-piony', 'Пионы в вазе'], ['antistress-vozdushnyy-shar', 'Воздушный шар'], ['antistress-gorod', 'Старый город'], ['kot-v-uzorah', 'Кот в узорах'], ['sova-v-uzorah', 'Сова в узорах'], ['slon-v-uzorah', 'Слон в узорах'], ['rybka-v-uzorah', 'Рыбка в узорах'], ['mandala', 'Мандала'], ['zimnyaya-derevnya', 'Зимняя деревня']]],
 };
@@ -119,6 +121,8 @@ export const PAGES = {
   fei: ['fei'],
   derevya: ['derevya'],
   mandaly: ['mandaly'],
+  igrushki: ['igrushki'],
+  traktor: ['traktory'],
   'ded-moroz': ['dedmoroz'],
   elka: ['elka'],
   snegovik: ['snegoviki'],
