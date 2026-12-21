@@ -17,11 +17,11 @@ export const ZANIMALKI = [
     odd: [['planeta luna sputnik', 'avtobus', 'автобус'], ['zvezda luna planeta', 'tykva', 'тыква'], ['f_krug f_oval f_treugolnik', 'raketa', 'ракета']],
     count: [['zvezda', 6], ['planeta', 4], ['sputnik', 5]], lines: [['raketa', 'luna'], ['sputnik', 'planeta'], ['kosmonavt', 'zvezda']],
     rows: [['ABC', 'zvezda luna planeta'], ['AAB', 'raketa sputnik'], ['ABB', 'luna zvezda']], color: ['kosmonavt', 'КОСМОНАВТ'] },
-  { id: 'ogorod', title: 'Сад и огород', age: '6–7 лет', about: 'Лабиринт посложнее, сложение до 8, слова печатными буквами, ряды и яблоко-раскраска.', cover: 'tykva', maze: [9, 9, 6.6], way: ['pchela', 'n6'],
+  { id: 'ogorod', title: 'Сад и огород', age: '6–7 лет', about: 'Лабиринт посложнее, сложение до 8, обвести и прочитать три слова, ряды и яблоко-раскраска.', cover: 'tykva', maze: [9, 9, 6.6], way: ['pchela', 'n6'],
     odd: [['morkov ogurec tykva', 'grusha', 'груша (фрукт)'], ['yabloko grusha limon', 'ogurec', 'огурец (овощ)'], ['pchela babochka filin', 'svinya', 'свинья (не летает)']],
     sums: [['yabloko', 3, 2], ['morkov', 4, 3], ['grusha', 2, 6]], words: [['ГРУША', 'grusha'], ['ЛИМОН', 'limon'], ['ТЫКВА', 'tykva']],
     rows: [['ABC', 'yabloko grusha limon'], ['AAB', 'morkov ogurec'], ['ABB', 'tykva morkov']], color: ['yabloko', 'ЯБЛОКО'] },
-  { id: 'les', title: 'Дикие и домашние', age: '6–7 лет', about: 'Лабиринт посложнее, сложение до 8, слова печатными буквами, ряды и тигр-раскраска.', cover: 'filin', maze: [9, 9, 6.6], way: ['sobaka', 'domoy'],
+  { id: 'les', title: 'Дикие и домашние', age: '6–7 лет', about: 'Лабиринт посложнее, сложение до 8, обвести и прочитать названия трёх животных, ряды и тигр-раскраска.', cover: 'filin', maze: [9, 9, 6.6], way: ['sobaka', 'domoy'],
     odd: [['tigr medved zubr', 'korova', 'корова (домашняя)'], ['filin sterh kurica', 'krolik', 'кролик (не птица)'], ['svinya korova sobaka', 'tigr', 'тигр (дикий)']],
     sums: [['koshka', 2, 4], ['kurica', 5, 3], ['krolik', 3, 4]], words: [['ФИЛИН', 'filin'], ['ЗУБР', 'zubr'], ['МЕДВЕДЬ', 'medved']],
     rows: [['ABC', 'tigr medved filin'], ['AAB', 'zubr sterh'], ['ABB', 'krolik kurica']], color: ['tigr', 'ТИГР'] },
@@ -29,9 +29,9 @@ export const ZANIMALKI = [
 
 /** Комплект: [файл без .pdf, страницы с заданием, страницы с ответом]. Первые шесть с картинками идут на обложку карточки. */
 export const KOMPLEKTY = [
-  { id: 'zadaniya-4-5-let', age: '4–5 лет', about: 'Лабиринты, найди лишнее, продолжи ряд, первый диктант по клеточкам, рисунки по клеточкам и раскраски. Читать не нужно.', list: [
+  { id: 'zadaniya-4-5-let', age: '4–5 лет', about: 'Лабиринты, найди лишнее, продолжи ряд, соедини по точкам, рисунок по клеточкам и раскраски. Ребёнку читать не нужно: задание объясняет взрослый.', list: [
     ['labirinty/labirint-prostye-1', [1], [2]], ['naydi-lishnee/lishnee-1', [1], [2]], ['raskraski/raskraska-yabloko', [1]], ['naydi-lishnee/ryad-1', [1], [2]], ['risunki-po-kletochkam/kletochki-mini-domik', [1]], ['raskraski/raskraska-zherebenok', [1]],
-    ['labirinty/labirint-prostye-4', [1], [2]], ['graficheskiy-diktant/diktant-klyuch', [1], [2]], ['labirinty/labirint-figura-serdechko', [1], [2]], ['raskraski/raskraska-shchenok-s-myachikom', [1]]] },
+    ['labirinty/labirint-prostye-4', [1], [2]], ['soedini-po-tochkam/tochki-mashinka', [1], [2]], ['labirinty/labirint-figura-serdechko', [1], [2]], ['raskraski/raskraska-shchenok-s-myachikom', [1]]] },
   { id: 'zadaniya-5-6-let', age: '5–6 лет', about: 'Лабиринты, логика, графический диктант, первые слоги, состав числа 5, рисунок по клеточкам и раскраски.', list: [
     ['labirinty/labirint-srednie-1', [1], [2]], ['naydi-lishnee/lishnee-2', [1], [2]], ['graficheskiy-diktant/diktant-kotik', [1], [2]], ['sostav-chisla/sostav-chisla-5', [1], [2]], ['slogi/slogi-chitaem', [1]], ['raskraski/raskraska-korgi', [1]],
     ['naydi-lishnee/ryad-2', [1], [2]], ['risunki-po-kletochkam/kletochki-gribok', [1]], ['slogi/slogi-soedini-1', [1], [2]], ['labirinty/labirint-srednie-4', [1], [2]], ['raskraski/raskraska-skazka-tri-porosenka', [1]]] },

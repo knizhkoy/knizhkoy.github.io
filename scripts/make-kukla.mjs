@@ -65,7 +65,7 @@ const dollSheet = (doll, name) => {
   return sheet(P, text(name, 105, 17, 8) + `<g transform="translate(${x} 12)"><path transform="scale(${s})" d="${j.cut}" fill="none" stroke="#999" stroke-width="${0.35 / s}" stroke-dasharray="${2 / s} ${1.5 / s}"/><g transform="scale(${s})">${ink(j.d)}</g></g>` +
     `<path d="M105 ${slot + 2}v-9" stroke="#999" stroke-width=".35" stroke-dasharray="2 1.5"/>` +
     `<g transform="translate(60 228)"><path d="M6 20Q0 20 0 14Q0 0 45 0T90 14Q90 20 84 20Z" fill="none" stroke="#999" stroke-width=".35" stroke-dasharray="2 1.5"/><path d="M45 0v10" stroke="#999" stroke-width=".35" stroke-dasharray="2 1.5"/></g>` + text('подставка', 105, 244, 3.4, 's') +
-    ['1. Раскрась куклу и одежду. Плотная бумага или картон лучше всего.', '2. Вырежи куклу по пунктиру, а одежду — по контуру вместе с белыми клапанами.', '3. Прорежь две щёлки и вставь куклу в подставку крест-накрест.', '4. Надень наряд и загни клапаны назад.'].map((t, i) => text(t, 22, 260 + i * 6.4, 4.4, 'l')).join(''));
+    ['1. Раскрась куклу и одежду. Плотная бумага или картон лучше всего.', '2. Куклу вырежи по внешнему пунктиру, а одежду — по контуру вместе с белыми клапанами.', '3. Взрослый делает две короткие прорези, и кукла встаёт в подставку крест-накрест.', '4. Надень наряд и загни клапаны назад.'].map((t, i) => text(t, 22, 260 + i * 6.4, 4.4, 'l')).join(''));
 };
 /** Ряды нарядов: [[id, x, y], …]. */
 const clothes = (list) => sheet(P, list.map(([id, x, y]) => item(id, x, y)).join(''));

@@ -9,9 +9,9 @@ const N = 'site/shablony/raskraski-po-nomeram/';
 mkdirSync(N, { recursive: true });
 /** [файл, название, раздел] */
 export const NOMERA = [
-  ['rybka', 'Рыбка', 'malysham'], ['shar', 'Воздушный шар', 'malysham'], ['utenok', 'Утёнок', 'malysham'], ['morozhenoe', 'Мороженое', 'malysham'],
-  ['ded-moroz', 'Дед Мороз', 'prostye'], ['parusnik', 'Парусник', 'prostye'], ['domik', 'Домик с садом', 'prostye'], ['raketa', 'Ракета', 'prostye'], ['edinorog', 'Единорог и радуга', 'prostye'], ['sova', 'Сова ночью', 'prostye'], ['tyulpany', 'Букет тюльпанов', 'prostye'], ['cherepaha', 'Черепаха на пляже', 'prostye'], ['snegovik', 'Снеговик и птицы', 'prostye'], ['korgi', 'Корги с мячом', 'prostye'],
-  ['kot', 'Кот в цветах', 'podrobnye'], ['princessa', 'Принцесса у замка', 'podrobnye'], ['dinozavr', 'Динозавр', 'podrobnye'], ['babochka', 'Бабочка', 'podrobnye'], ['rybki', 'Рыбки и кораллы', 'podrobnye'], ['popugay', 'Попугай', 'podrobnye'], ['lisa', 'Лиса в осеннем лесу', 'podrobnye'], ['pozharnaya', 'Пожарная машина', 'podrobnye'], ['traktor', 'Трактор на ферме', 'podrobnye'], ['parovozik', 'Паровозик на мосту', 'podrobnye'],
+  ['shar', 'Воздушный шар', 'malysham'], ['utenok', 'Утёнок', 'malysham'], ['morozhenoe', 'Мороженое', 'malysham'],
+  ['ded-moroz', 'Дед Мороз', 'prostye'], ['parusnik', 'Парусник', 'prostye'], ['raketa', 'Ракета', 'prostye'], ['edinorog', 'Единорог и радуга', 'prostye'], ['sova', 'Сова ночью', 'prostye'], ['tyulpany', 'Букет тюльпанов', 'prostye'], ['cherepaha', 'Черепаха на пляже', 'prostye'], ['snegovik', 'Снеговик и птицы', 'prostye'], ['korgi', 'Корги с мячом', 'prostye'], ['rybka', 'Рыбка', 'prostye'],
+  ['kot', 'Кот в цветах', 'podrobnye'], ['domik', 'Домик с садом', 'podrobnye'], ['princessa', 'Принцесса у замка', 'podrobnye'], ['dinozavr', 'Динозавр', 'podrobnye'], ['babochka', 'Бабочка', 'podrobnye'], ['rybki', 'Рыбки и кораллы', 'podrobnye'], ['popugay', 'Попугай', 'podrobnye'], ['lisa', 'Лиса в осеннем лесу', 'podrobnye'], ['pozharnaya', 'Пожарная машина', 'podrobnye'], ['traktor', 'Трактор на ферме', 'podrobnye'], ['parovozik', 'Паровозик на мосту', 'podrobnye'],
 ];
 const read = (n) => JSON.parse(readFileSync(new URL(`./risunki/nomera/nomera-${n}.json`, import.meta.url), 'utf8'));
 const dark = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return r * 0.3 + g * 0.59 + b * 0.11 < 135; };
@@ -24,7 +24,7 @@ function list(j, name, sample) {
   const h = 272;
   const s = Math.min(h / j.h, 172 / j.w);
   const [x, y] = [6, 9];
-  const art = (sample ? j.colors.map((c) => `<path d="${c.d}" fill="${c.hex}" fill-rule="evenodd"/>`).join('') : '') + `<path d="${j.ink}" fill="${sample ? '#111' : '#666'}" fill-rule="evenodd"/>`;
+  const art = (sample ? j.colors.map((c) => `<path d="${c.d}" fill="${c.hex}" fill-rule="evenodd"/>`).join('') : (j.fill ?? []).map(([n, d]) => `<path d="${d}" fill="${j.colors[n - 1].hex}" fill-rule="evenodd"/>`).join('')) + `<path d="${j.ink}" fill="${sample ? '#111' : '#666'}" fill-rule="evenodd"/>`;
   const nums = sample ? '' : j.nums.map(([a, b, size, n]) => text(n, a, b + size * 0.36, size, '')).join('');
   const step = Math.min(24, 252 / j.colors.length);
   const key = j.colors.map((c, i) => {

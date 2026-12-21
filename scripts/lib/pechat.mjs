@@ -1,5 +1,5 @@
 // Запись листов А4 через Edge: много PDF и картинок 320 × 320 в несколько вкладок сразу, плюс карточки на страницах.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 import { CSS } from './listy.mjs';
@@ -55,6 +55,7 @@ export const card = (f, t, alt) => `    <li><a href="${f}.pdf" download><img src
 /** Карточки между метками <!-- kletki:раздел -->. */
 export function fillPics(file, cards) {
   const html = readFileSync(file, 'utf8').replace(/<!-- kletki:([\w-]+) -->[\s\S]*?<!-- \/kletki:\1 -->/g, (_, key) => `<!-- kletki:${key} -->\n  <ul class="pics">\n${cards[key].join('\n')}\n  </ul>\n  <!-- /kletki:${key} -->`);
-  writeFileSync(file, html);
+  writeFileSync(`${file}.tmp`, html); // оборвётся посередине — прежняя страница останется целой
+  renameSync(`${file}.tmp`, file);
   console.log('страница', file);
 }

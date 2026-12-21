@@ -106,6 +106,10 @@ form.elements.file.addEventListener('change', async (e) => {
   const [file] = e.target.files;
   if (!file) return;
   note.textContent = '';
+  // Новое фото не открылось — прежний рисунок под ним не оставляем
+  bitmap = null;
+  art = null;
+  more.hidden = true;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
   } catch {

@@ -1135,6 +1135,11 @@ test('рисунок по клеточкам из фото: образец и л
   await expect(page.locator('#foto-legend li')).toHaveCount(2);
   await expect(page.locator('#foto-legend')).toContainText('красный');
   await expect(page.locator('#foto-view canvas')).toHaveAttribute('aria-label', /30 на 20/);
+  await page.setInputFiles('#foto [name="file"]', { name: 'bitaya.png', mimeType: 'image/png', buffer: Buffer.from('не картинка') });
+  await expect(page.locator('#foto-note')).toContainText('Не получилось открыть');
+  await expect(page.locator('#foto-more')).toBeHidden();
+  await page.setInputFiles('#foto [name="file"]', { name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  await expect(page.locator('#foto-more')).toBeVisible();
   await page.check('[name="level"][value="prosto"]');
   await page.check('[name="square"]');
   await expect(page.locator('#foto-view canvas')).toHaveAttribute('aria-label', /20 на 20/);
