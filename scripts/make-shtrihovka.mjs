@@ -72,7 +72,7 @@ const head = (a, b) => text(a, 105, 19, 8.5) + text(b, 105, 28, 4.8, '');
 const all = { obvodi: [], prodolzhi: [], sam: [] };
 for (const [f, name, angle, figs] of OBVODI) all.obvodi.push([`shtrih-${f}`, name, `Штриховка по пунктиру: ${name.toLowerCase()}`, sheet(P, head('ОБВЕДИ ШТРИХИ', `${name}. Начинай с розовой точки.`) + (await four(figs, 'obvodi', angle)))]);
 for (const [f, name, figs] of PRODOLZHI) all.prodolzhi.push([`shtrih-${f}`, name, `Штриховка: продолжи, ${name.toLowerCase()}`, sheet(P, head('ПРОДОЛЖИ ШТРИХОВКУ', 'Смотри на первые линии и веди так же, от точки.') + (await four(figs, 'prodolzhi')))]);
-for (const [f, name] of SAM) all.sam.push([`shtrih-${f}`, name, `Штриховка по стрелкам: ${name.toLowerCase()}`, sheet(P, head('ЗАШТРИХУЙ САМ', 'Стрелка показывает, куда вести линию. Не вылезай за край.') + (await figure(f, 20, 62, 170, 'sam')))]);
+for (const [f, name] of SAM) all.sam.push([`shtrih-${f}`, name, `Штриховка по стрелкам: ${name.toLowerCase()}`, sheet(P, head('ЗАШТРИХУЙ САМ', 'Штрихуй части со стрелкой, в ту же сторону. Остальные оставь белыми.') + (await figure(f, 20, 62, 170, 'sam')))]);
 await browser.close();
 
 if (process.argv[2] === 'obzor') {

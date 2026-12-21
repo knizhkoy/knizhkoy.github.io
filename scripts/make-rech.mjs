@@ -3,7 +3,7 @@
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { P, sheet, text, pic, fit } from './lib/listy.mjs';
 import { writePdf, writeWebp, topOf, run, card, fillPics } from './lib/pechat.mjs';
-import { MNOGO, LASKOVO, SCHET, DELO, ZVUKI, RISUNOK } from './lib/rech.mjs';
+import { MNOGO, LASKOVO, SCHET, DELO, ZVUKI, ISTORII, RISUNOK } from './lib/rech.mjs';
 
 const DIR = 'site/shablony/razvitie-rechi/';
 mkdirSync(DIR, { recursive: true });
@@ -27,6 +27,8 @@ const add = (group, id, label, name, sheets) => {
   vse.push(sheets);
 };
 const vse = [];
+/** По словам на строки не длиннее max знаков. */
+const wrap = (t, max) => t.split(' ').reduce((a, w) => (a.length && `${a.at(-1)} ${w}`.length <= max ? [...a.slice(0, -1), `${a.at(-1)} ${w}`] : [...a, w]), []);
 const HINT = 'Ответы для взрослого';
 /** Пять рядов: слева один предмет, справа — остальное. */
 const rows = (list, one) => list.map((r, i) => { const y = 32 + i * 50; return box(12, y, 186, 46) + one(r, y); }).join('');
@@ -69,6 +71,24 @@ DELO.forEach(([id, name, list]) => {
   }).join('') + ['А', 'О', 'У'].map((v, i) => korzina(v, 17 + i * 63, 238)).join(''));
   add('zvuki', 'zvuki-a-o-u', 'Какой звук в начале: А, О, У', 'Какой звук в начале слова: А, О, У', [make(false), make(true)]);
 }
+// Рассказ по картинкам: 1 — кадры по порядку, 2 — те же вперемешку под разрезание, 3 — примерный рассказ
+ISTORII.forEach(([id, name, frazy, vopros, order]) => {
+  const kadr = (n, x, y, w, h) => {
+    const svg = readFileSync(`scripts/risunki/istorii/${id}-${n + 1}.svg`, 'utf8');
+    return svg.replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, (_, v) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${v}">`);
+  };
+  const at = (i, W, H, y0) => [12 + (i % 2) * (W + 6), y0 + Math.floor(i / 2) * (H + 6)];
+  const po = sheet(P, title('СОСТАВЬ РАССКАЗ', 'Что случилось сначала? А потом? Чем всё закончилось?') + frazy.map((_, i) => {
+    const [x, y] = at(i, 90, 118, 32);
+    return `<rect x="${x}" y="${y}" width="90" height="118" rx="3" fill="none" stroke="#222" stroke-width=".6"/>` + kadr(i, x + 3, y + 3, 84, 112) + `<circle cx="${x + 9}" cy="${y + 9}" r="5.5" fill="#fff" stroke="#222" stroke-width=".5"/>` + text(i + 1, x + 9, y + 11.6, 7);
+  }).join(''));
+  const vr = sheet(P, title('ЧТО СНАЧАЛА, ЧТО ПОТОМ?', 'Разрежь по пунктиру, разложи картинки по порядку и расскажи историю.') + `<rect class="cut" x="10" y="31" width="190" height="244"/><path class="cut" d="M105 31V275M10 153H200"/>` + order.map((n, i) => kadr(n, 13 + (i % 2) * 95, 34 + Math.floor(i / 2) * 122, 89, 116)).join(''));
+  const otv = sheet(P, title(`${name.toUpperCase()}: ПРИМЕРНЫЙ РАССКАЗ`, 'Для взрослого. Ребёнок может рассказать по-своему.') + frazy.map((f, i) => {
+    const y = 34 + i * 52;
+    return kadr(i, 14, y, 36, 48) + text(i + 1, 62, y + 27, 10) + wrap(f, 34).map((v, j, all) => text(v, 72, y + 27 + (j - (all.length - 1) / 2) * 8.5, 6.2, 'l')).join('');
+  }).join('') + text('Спросите ещё:', 14, 254, 5, 's l') + text(vopros, 14, 263, fit(vopros, 6.4, 182), 'l'));
+  add('istorii', `istoriya-${id}`, `Рассказ «${name}»`, `Составь рассказ по картинкам: ${name.toLowerCase()}`, [po, vr, otv]);
+});
 if (process.argv[2] === 'obzor') {
   const { chromium } = await import('@playwright/test');
   const { CSS } = await import('./lib/listy.mjs');
@@ -79,6 +99,6 @@ if (process.argv[2] === 'obzor') {
   await b.close();
   process.exit(0);
 }
-jobs.push((p) => writePdf(p, `${DIR}rech-vse.pdf`, 'Развитие речи: задания в картинках', [...vse.map((s) => s[0]), ...vse.map((s) => s[1])]));
+jobs.push((p) => writePdf(p, `${DIR}rech-vse.pdf`, 'Развитие речи: задания в картинках', [...vse.flatMap((s) => (s.length > 2 ? s.slice(0, 2) : [s[0]])), ...vse.map((s) => s.at(-1))]));
 await run(jobs);
 if (existsSync(`${DIR}index.html`)) fillPics(`${DIR}index.html`, cards);
