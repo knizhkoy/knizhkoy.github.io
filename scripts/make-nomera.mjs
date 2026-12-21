@@ -9,25 +9,28 @@ const N = 'site/shablony/raskraski-po-nomeram/';
 mkdirSync(N, { recursive: true });
 /** [файл, название, раздел] */
 export const NOMERA = [
-  ['parusnik', 'Парусник', 'prostye'], ['domik', 'Домик с садом', 'prostye'], ['raketa', 'Ракета', 'prostye'], ['dinozavr', 'Динозавр', 'prostye'], ['babochka', 'Бабочка', 'prostye'],
-  ['ded-moroz', 'Дед Мороз', 'podrobnye'], ['kot', 'Кот в цветах', 'podrobnye'], ['edinorog', 'Единорог и радуга', 'podrobnye'], ['rybki', 'Рыбки и кораллы', 'podrobnye'], ['popugay', 'Попугай', 'podrobnye'], ['traktor', 'Трактор на ферме', 'podrobnye'], ['lisa', 'Лиса в осеннем лесу', 'podrobnye'],
+  ['ded-moroz', 'Дед Мороз', 'prostye'], ['parusnik', 'Парусник', 'prostye'], ['domik', 'Домик с садом', 'prostye'], ['raketa', 'Ракета', 'prostye'], ['edinorog', 'Единорог и радуга', 'prostye'],
+  ['kot', 'Кот в цветах', 'podrobnye'], ['dinozavr', 'Динозавр', 'podrobnye'], ['babochka', 'Бабочка', 'podrobnye'], ['rybki', 'Рыбки и кораллы', 'podrobnye'], ['popugay', 'Попугай', 'podrobnye'], ['traktor', 'Трактор на ферме', 'podrobnye'], ['lisa', 'Лиса в осеннем лесу', 'podrobnye'],
 ];
 const read = (n) => JSON.parse(readFileSync(new URL(`./risunki/nomera/nomera-${n}.json`, import.meta.url), 'utf8'));
 const dark = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return r * 0.3 + g * 0.59 + b * 0.11 < 135; };
 
+// Середина столбика цветов: до края листа больше сантиметра, иначе принтер срезает слова
+const KEY = 190;
+
 /** Рисунок слева во весь лист, справа столбик цветов. */
 function list(j, name, sample) {
   const h = 272;
-  const s = Math.min(h / j.h, 178 / j.w);
+  const s = Math.min(h / j.h, 172 / j.w);
   const [x, y] = [6, 9];
   const art = (sample ? j.colors.map((c) => `<path d="${c.d}" fill="${c.hex}" fill-rule="evenodd"/>`).join('') : '') + `<path d="${j.ink}" fill="${sample ? '#111' : '#666'}" fill-rule="evenodd"/>`;
   const nums = sample ? '' : j.nums.map(([a, b, size, n]) => text(n, a, b + size * 0.36, size, '')).join('');
   const key = j.colors.map((c, i) => {
     const top = 14 + i * 24;
     const words = c.name.split('-');
-    return `<circle cx="197" cy="${top + 5}" r="6" fill="${c.hex}" stroke="#444" stroke-width=".3"/>${text(i + 1, 197, top + 7.1, 6, 'b', ` style="fill:${dark(c.hex) ? '#fff' : '#222'}"`)}` + words.map((w, k) => text(w + (k < words.length - 1 ? '-' : ''), 197, top + 14.6 + k * 3.3, 3.1, '')).join('');
+    return `<circle cx="${KEY}" cy="${top + 5}" r="6" fill="${c.hex}" stroke="#444" stroke-width=".3"/>${text(i + 1, KEY, top + 7.1, 6, 'b', ` style="fill:${dark(c.hex) ? '#fff' : '#222'}"`)}` + words.map((w, k) => text(w + (k < words.length - 1 ? '-' : ''), KEY, top + 14.6 + k * 3.3, 3.1, '')).join('');
   }).join('');
-  return sheet(P, `<g transform="translate(${x} ${y}) scale(${s})"><g transform="scale(${1 / j.k})">${art}</g>${nums}</g>` + key + text('без номера —', 197, 14 + j.colors.length * 24 + 4, 3, '') + text('белое', 197, 14 + j.colors.length * 24 + 7.6, 3, '') + text(sample ? `${name}: образец` : name, x + (j.w * s) / 2, y + j.h * s + 7.5, 5.4) + text('книжкой.рф', 197, 291, 2.8, 's'), false);
+  return sheet(P, `<g transform="translate(${x} ${y}) scale(${s})"><g transform="scale(${1 / j.k})">${art}</g>${nums}</g>` + key + text('без номера —', KEY, 14 + j.colors.length * 24 + 4, 3, '') + text('белое', KEY, 14 + j.colors.length * 24 + 7.6, 3, '') + text(sample ? `${name}: образец` : name, x + (j.w * s) / 2, y + j.h * s + 7.5, 5.4) + text('книжкой.рф', KEY, 290, 2.8, 's'), false);
 }
 const jobs = [];
 const cards = {};
