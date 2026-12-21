@@ -51,7 +51,7 @@ export const THEMES = {
   starshim: ['Детям 5–7 лет', [['na-lune', 'Космонавт на Луне'], ['inoplanetyanin', 'Инопланетянин в тарелке'], ['pirat', 'Пират и сундук'], ['nyryalshchik', 'Подводный мир'], ['hokkeist', 'Хоккеист'], ['figuristka', 'Фигуристка'], ['gimnastka', 'Гимнастка с лентой'], ['naezdnica', 'Девочка на лошади'], ['velosipedist', 'На велосипеде с собакой'], ['chaepitie', 'Чаепитие с мишкой'], ['vorona-i-lisica', 'Ворона и лисица'], ['kot-v-sapogah', 'Кот в сапогах']]],
   cvety: ['Цветы и букашки', [['babochka', 'Бабочка'], ['buket', 'Букет'], ['bozhya-korovka', 'Божья коровка'], ['ulitka', 'Улитка под грибом'], ['pchela', 'Пчела'], ['korzina-fruktov', 'Корзина фруктов']]],
   goda: ['Времена года', [['m01', 'Январь: лепим снеговика'], ['m02', 'Февраль: на санках'], ['m03', 'Март: подснежники'], ['m04', 'Апрель: скворцы'], ['m05', 'Май: яблоня цветёт'], ['m06', 'Июнь: воздушный змей'], ['m07', 'Июль: на море'], ['m08', 'Август: урожай'], ['m09', 'Сентябрь: в школу'], ['m10', 'Октябрь: дождик'], ['m11', 'Ноябрь: кормушка'], ['m12', 'Декабрь: ёлка']]],
-  uzory: ['С узорами, от 9 лет и взрослым', [['kot-v-uzorah', 'Кот'], ['sova-v-uzorah', 'Сова'], ['slon-v-uzorah', 'Слон'], ['rybka-v-uzorah', 'Рыбка'], ['mandala', 'Мандала'], ['zimnyaya-derevnya', 'Зимняя деревня']]],
+  uzory: ['Антистресс', [['antistress-lisa', 'Спящая лиса'], ['antistress-olen', 'Олень с цветущими рогами'], ['antistress-pavlin', 'Узорный павлин'], ['antistress-cherepaha', 'Морская черепаха'], ['antistress-chashka', 'Чашка чая'], ['antistress-piony', 'Пионы в вазе'], ['antistress-vozdushnyy-shar', 'Воздушный шар'], ['antistress-gorod', 'Старый город'], ['kot-v-uzorah', 'Кот в узорах'], ['sova-v-uzorah', 'Сова в узорах'], ['slon-v-uzorah', 'Слон в узорах'], ['rybka-v-uzorah', 'Рыбка в узорах'], ['mandala', 'Мандала'], ['zimnyaya-derevnya', 'Зимняя деревня']]],
 };
 // Подборки из рисунков выше: по возрасту и «для кого». Названия берутся из тем
 const name = new Map(Object.values(THEMES).flatMap(([, list]) => list));
@@ -88,6 +88,7 @@ export const PAGES = {
   loshadi: ['loshadi'],
   rusalki: ['rusalki'],
   nasekomye: ['nasekomye'],
+  antistress: ['uzory'],
   edinorogi: ['edinorogi'],
   sobaki: ['sobaki'],
   princessy: ['princessy'],
