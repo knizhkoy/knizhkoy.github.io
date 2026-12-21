@@ -83,6 +83,8 @@ THEMES.goda45 = ['Детям 4–5 лет', pick('lisa zayac belka sova petuh ku
 THEMES.goda67 = ['Детям 6–7 лет', pick('robot-s-cvetkom robot-kosmonavt robot-sobaka robot-sadovnik dom-na-dereve dom-terem dom-mayak rusalochka-i-delfin loshad-pryzhok loshad-skachet dalmatinec haski dr-medvezhonok dr-podarki edinorog-na-raduge spinozavr brahiozavr poezd-na-mostu samolet-nad-gorami samoletik-s-mishkoy koshka-s-kotyatami princessa-s-kotenkom sobaki-kosmonavty skazka-tri-porosenka')];
 THEMES.goda78 = ['Детям 7–8 лет', [['zimniy-gorodok', 'Зимний городок'], ['sobachya-upryazhka', 'Собачья упряжка'], ['zatonuvshiy-korabl', 'Затонувший корабль'], ['vozdushnyy-shar-i-zamok', 'Воздушный шар над замком'], ...pick('popugay-pirat kapitan yunga osminog-pirat karta-sokrovishch ostrov-sokrovishch kosmicheskaya-stanciya nevesomost start-rakety ankilozavr diplodok velociraptor medved-v-berloge izbushka kot-u-okna kormushka-dlya-ptic vorona-i-lisica kot-v-sapogah nyryalshchik velosipedist basketbolist tennisistka morskoy-konek zebra')]];
 THEMES.goda89 = ['Детям 8–9 лет', [['park-attrakcionov', 'Парк аттракционов'], ['cherdak', 'Комната на чердаке'], ['dzhungli', 'Тигр в джунглях'], ['russkiy-gorod', 'Ярмарка в старинном городе'], ...THEMES.goda78[1].slice(0, 4), ...pick('kosmicheskaya-stanciya velociraptor zimnyaya-derevnya antistress-gorod antistress-vozdushnyy-shar antistress-cherepaha kot-v-uzorah sova-v-uzorah mandala-kruzhevo mandala-vitrazh')]];
+THEMES.goda10d = ['Девочкам 10 лет', [['l10-devochka', 'Девочка в цветах'], ['l10-koshka', 'Кошка на подоконнике'], ['l10-loshad', 'Лошадь в венке'], ['l10-komnata', 'Уютная комната'], ['l10-skechbuk', 'Девочка рисует'], ['l10-roliki', 'На роликах в парке'], ...pick('kot-v-uzorah mandala-kruzhevo')]];
+THEMES.goda10m = ['Мальчикам 10 лет', [['l10-gonka', 'Гоночная машина'], ['l10-robot', 'Робот-изобретатель'], ['l10-kosmos', 'Астронавт у планеты'], ['l10-skeyt', 'Скейт-парк'], ['l10-volk', 'Волк и луна'], ['l10-futbol', 'Футболист'], ...pick('kosmicheskaya-stanciya velociraptor')]];
 THEMES.devochkam = ['Для девочек', pick('princessa feya rusalochka edinorog poni zamok balerina gimnastka figuristka chaepitie naezdnica kotenok kotyata shchenok babochka buket lebed pavlin piratka snegurochka pervoklassnica vrach morozhenoe tort')];
 THEMES.malchikam = ['Для мальчиков', pick('pozharnaya-mashina policeyskaya-mashina gonochnaya-mashina motocikl traktor ekskavator samosval parovoz samolet vertolet tank robot raketa na-lune lunohod pirat kapitan rycar drakon tirannozavr spinozavr futbolist hokkeist skeytbord')];
 // Отдельные страницы: папка, темы
@@ -124,6 +126,7 @@ export const PAGES = {
   '6-7-let': ['goda67'],
   '7-8-let': ['goda78'],
   '8-9-let': ['goda89'],
+  '10-let': ['goda10d', 'goda10m'],
   fei: ['fei'],
   derevya: ['derevya'],
   mandaly: ['mandaly'],
