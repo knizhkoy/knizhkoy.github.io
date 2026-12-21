@@ -90,6 +90,11 @@ THEMES.medvedi = ['Медведи', [['medv-malysham', 'Медвежонок д�
 THEMES.lisy = ['Лисы', [['lisa-malysham', 'Лисёнок для малышей'], ...pick('lisa'), ['lisa-zima', 'Лиса в зимнем лесу'], ['lisa-myshkuet', 'Лиса мышкует'], ['lisa-lisyata', 'Лиса и лисята'], ['lisa-zayushkina', 'Заюшкина избушка'], ...pick('vorona-i-lisica antistress-lisa')]];
 THEMES.volki = ['Волки', [['volk-malysham', 'Волчонок для малышей'], ...pick('volk'), ['volk-opushka', 'Волк на опушке'], ['volk-volchata', 'Волчица и волчата'], ['l10-volk', 'Волк и луна'], ...pick('volk-i-kozlyata skazka-ivan-i-volk')]];
 THEMES.rozhdestvo = ['Рождество', [['rozh-venok', 'Рождественский венок'], ['rozh-pryaniki', 'Пряничный домик'], ['rozh-svecha', 'Свеча на окне'], ['rozh-kolyadki', 'Колядки'], ['rozh-angel', 'Ангел со звездой'], ['rozh-vertep', 'Рождественский вертеп'], ['rozh-dikanka', 'Ночь перед Рождеством'], ['rozh-vakula', 'Сапожки в подарок']]];
+THEMES.drakony = ['Драконы', [['drakon-yaico', 'Дракончик из яйца'], ['drakon', 'Дракончик'], ['princessa-i-drakon', 'Чай с дракончиком'], ['drakon-gory', 'Дракон над горами'], ['drakon-mama', 'Мама-дракониха'], ['drakon-i-knigi', 'Дракон стережёт книги'], ['drakon-vostochnyy', 'Восточный дракон']]];
+THEMES.babochki = ['Бабочки', [['babochka-malysham', 'Бабочка для малышей'], ['babochka', 'Бабочка'], ['babochki-klumba', 'Бабочки над клумбой'], ['babochki-sachok', 'Девочка с сачком'], ['prevrashchenie-babochki', 'Как появляется бабочка'], ['feya-na-babochke', 'Фея на бабочке'], ['babochka-mandala', 'Бабочка-мандала']]];
+THEMES.zaycy = ['Зайцы', [['zayac-malysham', 'Зайчик с морковкой'], ['zayac', 'Заяц на грядке'], ['dr-zaychik', 'Зайчик с кексом'], ['pasha-zaychik', 'Зайчик с корзинкой'], ['zayac-lug', 'Заяц на лугу'], ['zayac-zima', 'Белый заяц зимой'], ['zayac-zayata', 'Зайчиха и зайчата'], ['ng-snegovik-zaychiki', 'Снеговик и зайчики'], ['lisa-zayushkina', 'Заюшкина избушка'], ['kukla-zayka', 'Зайка с одеждой']]];
+THEMES.frukty = ['Фрукты и ягоды', [['frukt-grusha', 'Груша и яблоко'], ['frukt-banan', 'Бананы и ананас'], ['frukt-yagody', 'Клубника, вишня, малина'], ['frukt-arbuz', 'Арбуз и виноград'], ['yabloko', 'Яблоко'], ['frukty', 'Ваза с фруктами'], ['korzina-fruktov', 'Корзина фруктов']]];
+THEMES.ovoshchi = ['Овощи', [['ovosh-tykva', 'Тыква и кабачок'], ['ovosh-pomidor', 'Помидор и огурец'], ['ovosh-kapusta', 'Капуста и морковка'], ['ovosh-perec', 'Перец, лук, картошка'], ['morkovka', 'Морковка'], ['ovoshchi', 'Корзина овощей'], ['repka', 'Репка']]];
 THEMES.devochkam = ['Для девочек', pick('princessa feya rusalochka edinorog poni zamok balerina gimnastka figuristka chaepitie naezdnica kotenok kotyata shchenok babochka buket lebed pavlin piratka snegurochka pervoklassnica vrach morozhenoe tort')];
 THEMES.malchikam = ['Для мальчиков', pick('pozharnaya-mashina policeyskaya-mashina gonochnaya-mashina motocikl traktor ekskavator samosval parovoz samolet vertolet tank robot raketa na-lune lunohod pirat kapitan rycar drakon tirannozavr spinozavr futbolist hokkeist skeytbord')];
 // Отдельные страницы: папка, темы
@@ -140,6 +145,10 @@ export const PAGES = {
   odezhda: ['odezhda'],
   medved: ['medvedi'],
   lisa: ['lisy'],
+  'frukty-ovoshchi': ['frukty', 'ovoshchi'],
+  drakon: ['drakony'],
+  babochka: ['babochki'],
+  zayac: ['zaycy'],
   rozhdestvo: ['rozhdestvo'],
   volk: ['volki'],
   anime: ['anime'],
