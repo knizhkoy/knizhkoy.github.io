@@ -78,7 +78,7 @@ DELO.forEach(([id, name, list]) => {
   const korobka = (x, y, w = 40, h = 32) => `<g ${O}><path d="M${x} ${y}h${w}v${h}h${-w}z"/><path d="M${x} ${y + h * 0.3}h${w}" stroke-width="1"/></g>`;
   const myach = (x, y, s = 24) => pic('myach', x, y, s);
   const SCENA = {
-    na: stol + myach(38, 9.5), pod: stol + myach(38, 61),
+    na: stol + myach(38, 11.9), pod: stol + myach(38, 61),
     v: `<g ${O}><path d="M26 44L34 34H74L66 44Z"/></g>` + myach(36, 24, 28) + korobka(26, 44) + `<path d="M26 44L16 38M66 44L74 34" ${O}/>`,
     za: myach(52, 26, 30) + korobka(24, 44), mezhdu: korobka(4, 48, 30, 28) + myach(37, 51, 26) + korobka(66, 48, 30, 28), pered: korobka(30, 34) + myach(38, 56, 26),
   };
@@ -89,7 +89,7 @@ DELO.forEach(([id, name, list]) => {
   const gde = (ans) => sheet(P, title('ГДЕ МЯЧ?', ans ? HINT : 'На столе? Под столом? Отвечай целиком: «Мяч на столе».') + setka(ans, (k) => SCENA[k]));
   add('gde', 'gde-myach', 'Где мяч?', 'Где мяч: на, под, в, за, между, перед', [gde(false), gde(true)]);
   // Обратное задание: взрослый говорит, ребёнок рисует. Те же места, но без мяча
-  const pusto = { na: stol, pod: stol, v: `<g ${O}><path d="M26 44L34 34H74L66 44Z"/></g>` + korobka(26, 44) + `<path d="M26 44L16 38M66 44L74 34" ${O}/>`, za: korobka(24, 44), mezhdu: korobka(4, 48, 30, 28) + korobka(66, 48, 30, 28), pered: korobka(30, 34) };
+  const pusto = { na: stol, pod: stol, v: `<g ${O}><path d="M26 44L34 34H74L66 44Z"/></g>` + korobka(26, 44) + `<path d="M26 44L16 38M66 44L74 34" ${O}/>`, za: '<circle cx="67" cy="41" r="11.5" fill="none" stroke="#aaa" stroke-width=".9" stroke-dasharray="2.4 2.4"/>' + korobka(24, 44), mezhdu: korobka(4, 48, 30, 28) + korobka(66, 48, 30, 28), pered: korobka(30, 34) };
   const ris = (ans) => (ans ? gde(true).replace('ГДЕ МЯЧ?', 'НАРИСУЙ МЯЧ') : sheet(P, title('НАРИСУЙ МЯЧ', 'Взрослый читает, ребёнок рисует мяч на нужном месте.') + setka(false, (k) => pusto[k]) + GDE.map(([, t], i) => text(['На столе', 'Под столом', 'В коробке', 'За коробкой', 'Между коробками', 'Перед коробкой'][i], 57.5 + (i % 2) * 95, 106 + Math.floor(i / 2) * 83, 4.6, 's')).join('')));
   add('gde', 'gde-narisuy', 'Нарисуй мяч', 'Нарисуй мяч: на, под, в, за, между, перед', [ris(false), ris(true)]);
 }
@@ -97,11 +97,11 @@ DELO.forEach(([id, name, list]) => {
 {
   const g = (s) => `<g fill="#fff" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${s}</g>`;
   const sharf = (w) => g(`<path d="M${50 - w} 40H${50 + w}V60H${50 - w}Z" fill="#e53950"/>${Array.from({ length: Math.floor(w / 7) }, (_, i) => `<path d="M${50 - w + 7 + i * 14} 40v20" stroke="#fff" stroke-width="4"/>`).join('')}<path d="M${50 - w} 40H${50 + w}V60H${50 - w}Z" fill="none"/>${[-1, 1].map((q) => [42, 47, 53, 58].map((y) => `<path d="M${50 + q * w} ${y}h${q * 6}"/>`).join('')).join('')}`);
-  const stakan = (v) => g(`${v ? '<path d="M29 32H71L66 86H34Z" fill="#8fd0f5" stroke="none"/>' : ''}<path d="M26 16H74L67 88H33Z" fill="none"/>${v ? '<path d="M28 32H72"/>' : ''}`);
+  const stakan = (v) => g(`${v ? '<path d="M27 21H73L67 87H33Z" fill="#8fd0f5" stroke="none"/>' : ''}<path d="M26 16H74L67 88H33Z" fill="none"/>${v ? '<path d="M27 21H73"/>' : ''}`);
   const lico = (v) => g(`<circle cx="50" cy="52" r="36" fill="#ffe0bd"/><path d="M16 42C18 8 82 8 84 42C70 30 34 30 16 42Z" fill="#8d5a2b"/><circle cx="37" cy="50" r="3" fill="#222"/><circle cx="63" cy="50" r="3" fill="#222"/><path d="${v ? 'M34 64C40 78 60 78 66 64' : 'M36 74C42 64 58 64 64 74'}" fill="none" stroke-width="3"/>${v ? '' : '<path d="M31 42L41 39M69 42L59 39" fill="none"/><path d="M65 56c4 5 4 9 0 9s-4 -4 0 -9z" fill="#8fd0f5" stroke-width="1"/>'}`);
   const karandash = (h) => g(`<path d="M18 ${50 - h}H72L92 50L72 ${50 + h}H18Z" fill="#ffd95a"/><path d="M8 ${50 - h}H20V${50 + h}H8Z" fill="#f48fb1"/><path d="M72 ${50 - h}L92 50L72 ${50 + h}Z" fill="#ffe9c7"/><path d="M85 ${50 - h * 0.35}L92 50L85 ${50 + h * 0.35}Z" fill="#222"/>`);
   const doroga = (w) => g(`<path d="M4 90V44H96V90Z" fill="#a8d98a" stroke="none"/><path d="M${50 - w} 90L${50 - w * 0.35} 44H${50 + w * 0.35}L${50 + w} 90Z" fill="#c9c9c9"/><path d="M50 88V80M50 73V66M50 60V55" stroke="#fff" stroke-width="${w > 20 ? 3 : 1.5}"/><path d="M4 44H96"/>`);
-  const dver = (v) => g(v ? '<path d="M26 10H74V90H26Z" fill="#5b5b5b"/><path d="M26 10L52 20V98L26 90Z" fill="#c98f56"/><circle cx="46" cy="60" r="2.4" fill="#ffd95a"/>' : '<path d="M22 6H78V90H22Z" fill="#fff"/><path d="M26 10H74V90H26Z" fill="#c98f56"/><path d="M34 18H66V44H34ZM34 54H66V82H34Z" fill="none"/><circle cx="69" cy="50" r="2.4" fill="#ffd95a"/>');
+  const dver = (v) => g(v ? '<path d="M22 6H78V90H22Z" fill="#fff"/><path d="M26 10H74V90H26Z" fill="#5b5b5b"/><path d="M26 10L54 17V97L26 90Z" fill="#c98f56"/><path d="M31 19L49 23.5V48L31 44ZM31 54L49 58V88L31 83Z" fill="none"/><circle cx="50.5" cy="54" r="2.2" fill="#ffd95a"/>' : '<path d="M22 6H78V90H22Z" fill="#fff"/><path d="M26 10H74V90H26Z" fill="#c98f56"/><path d="M34 18H66V44H34ZM34 54H66V82H34Z" fill="none"/><circle cx="69" cy="50" r="2.4" fill="#ffd95a"/>');
   const futbolka = (v) => g(`<path d="M34 16L10 32L20 50L30 44V88H70V44L80 50L90 32L66 16C60 26 40 26 34 16Z" fill="#8fd0f5"/>${v ? '' : '<g fill="#7a5230" stroke="none"><path d="M40 46c8 -6 14 2 10 8s-14 4 -10 -8z"/><path d="M56 66c8 -4 12 4 6 9s-12 -2 -6 -9z"/><circle cx="38" cy="74" r="4"/><circle cx="60" cy="50" r="2.6"/><circle cx="20" cy="38" r="3"/></g>'}`);
   const PARA = {
     myach: [pic('myach', 5, 5, 90), pic('myach', 32, 52, 36)], elka: [pic('elka', 0, 0, 100), pic('elka', 26, 52, 48)],
@@ -117,7 +117,7 @@ DELO.forEach(([id, name, list]) => {
   });
 }
 // Рассказ по картинкам: 1 — кадры по порядку, 2 — те же вперемешку под разрезание, 3 — примерный рассказ
-ISTORII.forEach(([id, name, frazy, vopros, order]) => {
+ISTORII.forEach(([id, name, frazy, vopros, order, zametka = '']) => {
   const kadr = (n, x, y, w, h) => {
     const svg = readFileSync(`scripts/risunki/istorii/${id}-${n + 1}.svg`, 'utf8');
     return svg.replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, (_, v) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${v}">`);
@@ -131,7 +131,7 @@ ISTORII.forEach(([id, name, frazy, vopros, order]) => {
   const otv = sheet(P, title(`${name.toUpperCase()}: ПРИМЕРНЫЙ РАССКАЗ`, 'Для взрослого. Ребёнок может рассказать по-своему.') + frazy.map((f, i) => {
     const y = 34 + i * 52;
     return kadr(i, 14, y, 36, 48) + text(i + 1, 62, y + 27, 10) + wrap(f, 34).map((v, j, all) => text(v, 72, y + 27 + (j - (all.length - 1) / 2) * 8.5, 6.2, 'l')).join('');
-  }).join('') + text('Спросите ещё:', 14, 254, 5, 's l') + text(vopros, 14, 263, fit(vopros, 6.4, 182), 'l'));
+  }).join('') + text('Спросите ещё:', 14, 254, 5, 's l') + text(vopros, 14, 263, fit(vopros, 6.4, 182), 'l') + (zametka ? text(zametka, 14, 273, fit(zametka, 5, 182), 's l') : ''));
   add('istorii', `istoriya-${id}`, `Рассказ «${name}»`, `Составь рассказ по картинкам: ${name.toLowerCase()}`, [po, vr, otv]);
 });
 if (process.argv[2] === 'obzor') {

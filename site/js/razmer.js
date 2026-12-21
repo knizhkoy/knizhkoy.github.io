@@ -46,7 +46,7 @@ if (first) {
       const r = await fetch(a.href);
       if (!r.ok) throw new Error(a.href);
       const name = a.href.split('/').pop().replace('.pdf', way === 'big' ? '-bolshaya.pdf' : `-${way}-na-liste.pdf`);
-      savePdf(await resize(await r.arrayBuffer(), !nabor && !!a.closest('.pics, dialog')), name, a.closest('p, .pics li') || a);
+      savePdf(await resize(await r.arrayBuffer(), !nabor && !a.href.includes('-nabor') && !!a.closest('.pics, dialog')), name, a.closest('p, .pics li') || a);
       goal('download', { mode: 'razmer', kind: way });
     } catch (err) {
       note.textContent = err.many ? err.message : 'Не получилось. Проверьте интернет и попробуйте ещё раз.';

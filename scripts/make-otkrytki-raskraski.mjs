@@ -11,7 +11,7 @@ const NG = 'С Новым годом!';
 const LIST = {
   'novyy-god': [
     ['ded-moroz', 'Дед Мороз', NG, 'ng-ded-moroz', 'Желаю тебе'],
-    ['kozochka', 'Козочка, символ 2027 года', NG, 'ng-kozochka', 'Желаю тебе'],
+    ['kozochka', 'Новогодняя козочка', NG, 'ng-kozochka', 'Желаю тебе'],
     ['snegovik', 'Снеговик', NG, 'snegovik', 'Желаю тебе'],
     ['elka', 'Ёлка', NG, 'elka', 'Желаю тебе'],
     ['kotenok-i-shchenok', 'Котёнок и щенок', NG, 'ng-kotenok-i-shchenok', 'Желаю тебе'],
