@@ -41,7 +41,7 @@ export const THEMES = {
   lesnye: ['Лесные звери', [['ezhik', 'Ёжик с яблоком'], ['lisa', 'Лиса спит'], ['medved', 'Медведь и мёд'], ['zayac', 'Заяц на грядке'], ['belka', 'Белка с желудями'], ['sova', 'Сова'], ['volk', 'Волк']]],
   ferma: ['На ферме', [['korova', 'Корова'], ['porosenok', 'Поросёнок'], ['kurica', 'Курица и цыплята'], ['petuh', 'Петух'], ['loshad', 'Лошадка'], ['koza', 'Коза']]],
   pitomcy: ['Домашние питомцы', [['kotenok', 'Котёнок с клубком'], ['kotyata', 'Котята в корзине'], ['homyak', 'Хомяк'], ['popugay', 'Попугай'], ['akvarium', 'Аквариум'], ['shchenok', 'Щенок с косточкой']]],
-  dikie: ['Звери жарких стран', [['lev', 'Лев'], ['slon', 'Слон'], ['zhiraf', 'Жираф'], ['krokodil', 'Крокодил'], ['obezyana', 'Обезьянка'], ['zebra', 'Зебра']]],
+  dikie: ['Звери дальних стран', [['lev', 'Лев'], ['slon', 'Слон'], ['zhiraf', 'Жираф'], ['krokodil', 'Крокодил'], ['obezyana', 'Обезьянка'], ['zebra', 'Зебра'], ['tigr', 'Тигр'], ['tigrenok', 'Тигрёнок и бабочка'], ['panda', 'Панда'], ['begemot', 'Бегемот'], ['nosorog', 'Носорог'], ['kenguru', 'Кенгуру с малышом'], ['koala', 'Коала'], ['verblyud', 'Верблюд']]],
   more: ['Морские животные', [['delfin', 'Дельфин'], ['kit', 'Кит'], ['cherepaha', 'Черепаха'], ['morskoy-konek', 'Морской конёк'], ['osminog', 'Осьминог'], ['akula', 'Акула'], ['krab', 'Краб на пляже'], ['meduzy', 'Медузы'], ['skat', 'Скат']]],
   dinozavry: ['Динозавры', [['tirannozavr', 'Тираннозавр'], ['triceratops', 'Трицератопс'], ['brahiozavr', 'Брахиозавр'], ['stegozavr', 'Стегозавр и вулкан'], ['pterodaktil', 'Птеранодон'], ['dinozavrik', 'Динозаврик в яйце'], ['ankilozavr', 'Анкилозавр'], ['spinozavr', 'Спинозавр'], ['parazavrolof', 'Паразауролоф'], ['diplodok', 'Диплодок с малышом'], ['velociraptor', 'Велоцираптор'], ['pleziozavr', 'Плезиозавр']]],
   mashiny: ['Машины и техника', [['pozharnaya-mashina', 'Пожарная машина'], ['policeyskaya-mashina', 'Полицейская машина'], ['gonochnaya-mashina', 'Гоночная машина'], ['ekskavator', 'Экскаватор'], ['traktor', 'Трактор'], ['parovoz', 'Паровоз'], ['samolet', 'Самолёт'], ['vertolet', 'Вертолёт'], ['korabl', 'Корабль'], ['raketa', 'Ракета'], ['skorostnoy-poezd', 'Скоростной поезд'], ['samosval', 'Самосвал'], ['betonomeshalka', 'Бетономешалка'], ['musorovoz', 'Мусоровоз'], ['kran', 'Подъёмный кран'], ['motocikl', 'Мотоцикл'], ['podvodnaya-lodka', 'Подводная лодка'], ['tank', 'Танк'], ['robot', 'Робот']]],
@@ -58,6 +58,7 @@ export const THEMES = {
   starshim: ['Детям 5–7 лет', [['na-lune', 'Космонавт на Луне'], ['inoplanetyanin', 'Инопланетянин в тарелке'], ['pirat', 'Пират и сундук'], ['nyryalshchik', 'Подводный мир'], ['hokkeist', 'Хоккеист'], ['figuristka', 'Фигуристка'], ['gimnastka', 'Гимнастка с лентой'], ['naezdnica', 'Девочка на лошади'], ['velosipedist', 'На велосипеде с собакой'], ['chaepitie', 'Чаепитие с мишкой'], ['vorona-i-lisica', 'Ворона и лисица'], ['kot-v-sapogah', 'Кот в сапогах']]],
   cvety: ['Цветы и букашки', [['babochka', 'Бабочка'], ['buket', 'Букет'], ['bozhya-korovka', 'Божья коровка'], ['ulitka', 'Улитка под грибом'], ['pchela', 'Пчела'], ['korzina-fruktov', 'Корзина фруктов']]],
   goda: ['Времена года', [['m01', 'Январь: лепим снеговика'], ['m02', 'Февраль: на санках'], ['m03', 'Март: подснежники'], ['m04', 'Апрель: скворцы'], ['m05', 'Май: яблоня цветёт'], ['m06', 'Июнь: воздушный змей'], ['m07', 'Июль: на море'], ['m08', 'Август: урожай'], ['m09', 'Сентябрь: в школу'], ['m10', 'Октябрь: дождик'], ['m11', 'Ноябрь: кормушка'], ['m12', 'Декабрь: ёлка']]],
+  mandaly: ['Мандалы', [['mandala-romashka', 'Мандала-ромашка'], ['mandala-solnce', 'Мандала-солнце'], ['mandala-serdechki', 'Мандала с сердечками'], ['mandala-snezhnaya', 'Мандала-снежинка'], ['mandala-cvetok', 'Большой цветок'], ['mandala-pavlin', 'Павлиньи перья'], ['mandala-zvezda', 'Мандала-звезда'], ['mandala-kruzhevo', 'Кружево'], ['mandala-listya', 'Мандала из листьев'], ['mandala-georgin', 'Георгин'], ['mandala-vitrazh', 'Витраж'], ['mandala-vostochnaya', 'Восточный узор'], ['mandala', 'Мандала']]],
   uzory: ['Антистресс', [['antistress-lisa', 'Спящая лиса'], ['antistress-olen', 'Олень с цветущими рогами'], ['antistress-pavlin', 'Узорный павлин'], ['antistress-cherepaha', 'Морская черепаха'], ['antistress-chashka', 'Чашка чая'], ['antistress-piony', 'Пионы в вазе'], ['antistress-vozdushnyy-shar', 'Воздушный шар'], ['antistress-gorod', 'Старый город'], ['kot-v-uzorah', 'Кот в узорах'], ['sova-v-uzorah', 'Сова в узорах'], ['slon-v-uzorah', 'Слон в узорах'], ['rybka-v-uzorah', 'Рыбка в узорах'], ['mandala', 'Мандала'], ['zimnyaya-derevnya', 'Зимняя деревня']]],
 };
 // Подборки из рисунков выше: по возрасту и «для кого». Названия берутся из тем
@@ -113,6 +114,8 @@ export const PAGES = {
   '7-8-let': ['goda78'],
   fei: ['fei'],
   derevya: ['derevya'],
+  mandaly: ['mandaly'],
+  'dikie-zhivotnye': ['dikie', 'lesnye'],
   poezda: ['poezda'],
   samolety: ['samolety'],
   'dlya-devochek': ['devochkam'],

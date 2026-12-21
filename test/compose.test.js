@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { PDFDocument, degrees, rgb } from 'pdf-lib';
 import { planBooklet, planSignatures, planMiniBook8, posterPlans } from '../site/js/engine/layouts.js';
-import { MM, paperPt, loadSource, composeSpreads, composeMiniBook8, composePoster, mergeToPdf, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
+import { MM, paperPt, loadSource, composeSpreads, composeMiniBook8, composePoster, composePerSheet, composeBig, mergeToPdf, imagesToPdf, composeDuplexTestSheet } from '../site/js/engine/compose.js';
 import { makeMiniBookTemplate } from '../site/js/engine/templates.js';
 
 const FONT = 'C:\\Windows\\Fonts\\arial.ttf';
@@ -294,4 +294,22 @@ test('фото в PDF: страницы нескольких PDF — подря�
   const out = await PDFDocument.load(await mergeToPdf([{ pdf }, { pdf: await makeSource(1, 297, 210) }]));
   assert.equal(out.getPageCount(), 4);
   assert.deepEqual(out.getPages().map((p) => Math.round(p.getSize().width / MM)), [148, 148, 148, 297]);
+});
+
+test('размер рисунка: 2 и 4 на листе, большой из 4 листов', async () => {
+  const mm = (doc) => doc.getPages().map((p) => { const { width, height } = p.getSize(); return [Math.round(width / MM), Math.round(height / MM)].join('x'); });
+  const open = async (bytes) => mm(await PDFDocument.load(bytes));
+  const [tall, wide] = [await makeSource(1, 210, 297), await makeSource(1, 297, 210)];
+  assert.deepEqual(await open(await composePerSheet(tall, 2)), ['297x210']);
+  assert.deepEqual(await open(await composePerSheet(wide, 2)), ['210x297']);
+  assert.deepEqual(await open(await composePerSheet(tall, 4)), ['210x297']);
+  assert.deepEqual(await open(await composePerSheet(wide, 4)), ['297x210']);
+  assert.equal((await open(await composePerSheet(await makeSource(5, 210, 297, 5), 4))).length, 2); // пять разных — на двух листах
+  assert.equal((await open(await composePerSheet(await makeSource(2, 210, 297), 4, true))).length, 2); // четыре задания, на втором листе четыре ответа
+  assert.equal((await open(await composeBig(tall))).length, 4);
+  assert.equal((await open(await composeBig(await makeSource(3, 210, 297)))).length, 12);
+  await assert.rejects(async () => composeBig(await makeSource(5, 210, 297)), { many: true });
+  // Подсказка на сайте обещает 38 × 54 см
+  const big = posterPlans(210, 297).find((p) => p.sheetCount === 4);
+  assert.deepEqual([Math.round(big.w / 10), Math.round(big.h / 10)], [38, 54]);
 });

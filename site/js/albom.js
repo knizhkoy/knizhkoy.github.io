@@ -1,4 +1,5 @@
 // Альбом раскрасок: отметить картинки и скачать их одним PDF. Всё в браузере.
+import { resize } from './razmer.js';
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
 
@@ -43,11 +44,11 @@ load.addEventListener('click', async () => {
       }),
     );
     for (const f of files) out.addPage((await out.copyPages(await PDFDocument.load(f), [0]))[0]);
-    savePdf(await out.save(), `Мой альбом раскрасок — ${chosen.length} ${word(chosen.length)}.pdf`, bar);
+    savePdf(await resize(await out.save()), `Мой альбом раскрасок — ${chosen.length} ${word(chosen.length)}.pdf`, bar);
     note.textContent = 'Готово';
     goal('download', { mode: 'raskraski', kind: 'albom', pages: chosen.length });
-  } catch {
-    note.textContent = 'Не получилось. Проверьте интернет и попробуйте ещё раз.';
+  } catch (err) {
+    note.textContent = err.many ? err.message : 'Не получилось. Проверьте интернет и попробуйте ещё раз.';
   } finally {
     load.disabled = false;
   }

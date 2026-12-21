@@ -20,7 +20,7 @@ import {
   clip,
   endPath,
 } from 'pdf-lib';
-import { sidesOf, POSTER } from './layouts.js';
+import { sidesOf, POSTER, posterPlans } from './layouts.js';
 
 /** Пунктов (pt) в миллиметре. */
 export const MM = 72 / 25.4;
@@ -454,15 +454,15 @@ export async function composeMiniBook8(srcBytes, plan, options = {}) {
  * Справа и снизу, где есть сосед, картинка заходит на 3 мм дальше стыка — щели не будет. Слева и сверху —
  * серый пунктир: по нему отрезают поле и кладут лист на белое поле соседа. Картинка в файле одна на все листы.
  */
-export async function composePoster(srcBytes, plan) {
+export async function composePoster(srcBytes, plan, pageIndex = 0) {
   const src = await loadSource(srcBytes);
-  const g = pageGeometry(src.getPage(0));
+  const g = pageGeometry(src.getPage(pageIndex));
   const out = await PDFDocument.create();
   out.setTitle('Книжкой — плакат из листов А4');
   out.setCreator('Книжкой');
   out.setProducer('Книжкой (pdf-lib)');
   const font = await out.embedFont('Helvetica');
-  const emb = await out.embedPage(src.getPage(0), g.bbox);
+  const emb = await out.embedPage(src.getPage(pageIndex), g.bbox);
   const { cols, rows } = plan;
   const [W, H] = plan.sheetMm.map((s) => s * MM);
   const [cw, ch] = plan.cell.map((s) => s * MM);
@@ -493,6 +493,58 @@ export async function composePoster(srcBytes, plan) {
     }
   }
   return { bytes: await out.save(), info: { sides: plan.sheetCount, sheets: plan.sheetCount } };
+}
+
+/**
+ * Несколько листов на одном А4 (per: 2 или 4) с линиями для разрезания. copies — каждая страница повторяется
+ * per раз, иначе страницы идут подряд. Лист стоит так, как удобнее большинству страниц.
+ */
+export async function composePerSheet(srcBytes, per, copies = false) {
+  const src = await loadSource(srcBytes);
+  const pages = src.getPages();
+  const geos = pages.map(pageGeometry);
+  const tall = geos.filter((g) => g.h >= g.w).length * 2 >= geos.length;
+  const [W, H] = (tall === (per === 4) ? [210, 297] : [297, 210]).map((s) => s * MM);
+  const [cols, rows] = per === 4 ? [2, 2] : W > H ? [2, 1] : [1, 2];
+  const [cw, ch] = [W / cols, H / rows];
+  const m = 3 * MM;
+  const out = await PDFDocument.create();
+  out.setTitle(`Книжкой — ${per} на листе`);
+  out.setCreator('Книжкой');
+  out.setProducer('Книжкой (pdf-lib)');
+  const embs = await out.embedPages(pages, geos.map((g) => g.bbox));
+  const order = pages.flatMap((_, i) => (copies || pages.length === 1 ? Array(per).fill(i) : [i]));
+  let page;
+  order.forEach((n, i) => {
+    const at = i % per;
+    if (!at) {
+      page = out.addPage([W, H]);
+      if (cols > 1) dashed(page, cw, 0, cw, H, rgb(0.6, 0.6, 0.6), [4, 4]);
+      if (rows > 1) dashed(page, 0, ch, W, ch, rgb(0.6, 0.6, 0.6), [4, 4]);
+    }
+    const g = geos[n];
+    const turn = g.w > g.h !== cw > ch ? 90 : 0; // альбомный рисунок среди книжных — набок
+    const [w, h] = turn ? [g.h, g.w] : [g.w, g.h];
+    const k = Math.min((cw - 2 * m) / w, (ch - 2 * m) / h);
+    drawTurned(page, embs[n], g, (at % cols) * cw + (cw - w * k) / 2, H - (Math.floor(at / cols) + 1) * ch + (ch - h * k) / 2, k, g.rot + turn);
+  });
+  return out.save();
+}
+
+/** Каждая страница — большой, на четырёх листах А4. Больше четырёх страниц сразу не делаем: это уже пачка бумаги. */
+export async function composeBig(srcBytes) {
+  const src = await loadSource(srcBytes);
+  const pages = src.getPages();
+  if (pages.length > 4) throw Object.assign(new Error('Большими скачивайте по одному: каждый рисунок занимает четыре листа. Нажмите на нужную картинку.'), { many: true });
+  const out = await PDFDocument.create();
+  out.setTitle('Книжкой — большой рисунок из 4 листов А4');
+  for (let i = 0; i < pages.length; i++) {
+    const g = pageGeometry(pages[i]);
+    const { bytes } = await composePoster(srcBytes, posterPlans(g.w / MM, g.h / MM).find((p) => p.sheetCount === 4), i);
+    const part = await PDFDocument.load(bytes);
+    for (const p of await out.copyPages(part, part.getPageIndices())) out.addPage(p);
+  }
+  return out.save();
 }
 
 /**

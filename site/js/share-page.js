@@ -16,4 +16,7 @@ document.querySelectorAll('[data-share]').forEach((button) => {
 });
 
 // Карточки с листами: лупа, чтобы рассмотреть лист до скачивания
-if (document.querySelector('.pics a[download]')) import('./prosmotr.js');
+if (document.querySelector('.pics a[download]')) {
+  import('./prosmotr.js');
+  import('./razmer.js'); // и выбор: один на лист, 2, 4 или большой
+}

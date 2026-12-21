@@ -1105,6 +1105,37 @@ test('раскраски: выбранные листы скачиваются �
   await expect(page.locator('#albom')).toBeHidden();
 });
 
+test('размер рисунка: 4 на листе, большой; «все» и альбом тоже', async ({ page }) => {
+  await page.goto('shablony/raskraski/mashiny/');
+  const get = async (what) => {
+    const wait = page.waitForEvent('download');
+    await what.click();
+    const d = await wait;
+    return [d.suggestedFilename(), (await PDFDocument.load(readFileSync(await d.path()))).getPageCount()];
+  };
+  const card = page.locator('.pics a').first();
+  expect((await get(card))[0]).toBe('raskraska-pozharnaya-mashina.pdf');
+  await page.getByLabel('4 на листе').check();
+  expect(await get(card)).toEqual(['raskraska-pozharnaya-mashina-4-na-liste.pdf', 1]);
+  expect(await get(page.locator('main > p a.btn[download]').first())).toEqual(['raskraski-mashiny-4-na-liste.pdf', 5]); // 19 рисунков
+  for (const n of ['raketa', 'traktor']) await page.check(`.pics input[value="${n}"]`);
+  expect((await get(page.locator('#albom .primary')))[1]).toBe(1);
+  await page.getByLabel('большой, из 4 листов').check();
+  expect(await get(card)).toEqual(['raskraska-pozharnaya-mashina-bolshaya.pdf', 4]);
+  await page.locator('main > p a.btn[download]').first().click();
+  await expect(page.locator('.razmer small')).toContainText('по одному');
+  await page.goto('shablony/naydi-lishnee/');
+  await page.getByLabel('4 на листе').check();
+  expect((await get(page.locator('.pics a').first()))[1]).toBe(2); // задания отдельно, ответы отдельно
+  await page.goto('shablony/bumazhnaya-kukla/');
+  await expect(page.getByLabel('большой, из 4 листов')).toHaveCount(0);
+  await page.getByLabel('4 на листе').check();
+  expect((await get(page.locator('.pics a').first()))[1]).toBe(1); // весь набор на одном листе
+  await page.goto('shablony/list-v-kletku/'); // клетка должна остаться 5 мм
+  await expect(page.locator('.lupa').first()).toBeVisible();
+  await expect(page.locator('.razmer')).toHaveCount(0);
+});
+
 test('лупа: лист видно крупно до скачивания, листы переключаются', async ({ page }) => {
   await page.goto('shablony/naydi-lishnee/');
   await page.locator('.lupa').first().click();

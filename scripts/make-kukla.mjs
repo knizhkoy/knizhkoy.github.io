@@ -67,6 +67,33 @@ const dollSheet = (doll, name) => {
     `<g transform="translate(60 228)"><path d="M6 20Q0 20 0 14Q0 0 45 0T90 14Q90 20 84 20Z" fill="none" stroke="#999" stroke-width=".35" stroke-dasharray="2 1.5"/><path d="M45 0v10" stroke="#999" stroke-width=".35" stroke-dasharray="2 1.5"/></g>` + text('подставка', 105, 244, 3.4, 's') +
     ['1. Раскрась куклу и одежду. Плотная бумага или картон лучше всего.', '2. Куклу вырежи по внешнему пунктиру, а одежду — по контуру вместе с белыми клапанами.', '3. Взрослый делает две короткие прорези, и кукла встаёт в подставку крест-накрест.', '4. Надень наряд и загни клапаны назад.'].map((t, i) => text(t, 22, 260 + i * 6.4, 4.4, 'l')).join(''));
 };
+/** Большая кукла — во весь лист, 24 см. Наряды во столько же раз крупнее и лежат на боку, по два на листе. */
+const BIG = 1.5;
+const bigDoll = (doll, name) => {
+  const j = DOLLS[doll];
+  const s = (MM * BIG) / j.k;
+  const y0 = 10 - (doll === 'devochka' ? 124 : 104) * MM * BIG;
+  const foot = y0 + 1189 * MM * BIG;
+  return sheet(P, `<g transform="translate(${105 - 415 * MM * BIG} ${y0})"><path transform="scale(${s})" d="${j.cut}" fill="none" stroke="#999" stroke-width="${0.35 / s}" stroke-dasharray="${2 / s} ${1.5 / s}"/><g transform="scale(${s})">${ink(j.d)}</g></g><path d="M105 ${foot}v-13" stroke="#999" stroke-width=".35" stroke-dasharray="2 1.5"/>` + text(name, 18, 22, 7, 'b l'));
+};
+const bigClothes = (ids) => {
+  // Каждый наряд повёрнут на бок: вниз по листу идёт его ширина. Короткие (шапка, корона) — по три
+  const sheets = [];
+  let row = [];
+  let y = 10;
+  const flush = () => { if (row.length) sheets.push(sheet(P, row.join(''))); row = []; y = 10; };
+  for (const id of [...ids].sort((a, b) => size(b)[0] - size(a)[0])) {
+    const [w, h] = size(id).map((v) => v * BIG);
+    if (h > 192) throw new Error(`${id}: не лезет на лист`);
+    if (y + w > 287) flush();
+    row.push(`<g transform="translate(${105 + h / 2} ${y}) rotate(90) scale(${BIG})">${item(id, 0, 0)}</g>`);
+    y += w + 6;
+  }
+  flush();
+  return sheets;
+};
+const bigStand = sheet(P, `<g transform="translate(37.5 40) scale(1.5)"><path d="M6 20Q0 20 0 14Q0 0 45 0T90 14Q90 20 84 20Z" fill="none" stroke="#999" stroke-width=".25" stroke-dasharray="1.4 1"/><path d="M45 0v9" stroke="#999" stroke-width=".25" stroke-dasharray="1.4 1"/></g>` + text('подставка', 105, 82, 4.4, 's') +
+  ['1. Напечатайте на плотной бумаге. Обычную наклейте на картон.', '2. Раскрасьте куклу и одежду.', '3. Куклу вырежьте по внешнему пунктиру, одежду — по контуру', '    вместе с белыми клапанами.', '4. Взрослый делает прорези в донышке и в подставке.', '    Кукла встаёт крест-накрест.', '5. Приложите наряд и загните клапаны назад.'].map((v, i) => text(v, 24, 110 + i * 10, 6, 'l')).join(''));
 /** Ряды нарядов: [[id, x, y], …]. */
 const clothes = (list) => sheet(P, list.map(([id, x, y]) => item(id, x, y)).join(''));
 const SHEETS = {
@@ -92,6 +119,13 @@ for (const [doll, [name, sets]] of Object.entries(SHEETS)) {
     await writePdf(p, `${DIR}kukla-${doll}.pdf`, `Бумажная ${name[0].toLowerCase()}${name.slice(1)} с одеждой`, sheets);
     await writeWebp(p, `${DIR}kukla-${doll}.webp`, `<svg width="100" height="100" viewBox="${doll === 'devochka' ? '-190 60 1210 1150' : '-190 60 1210 1150'}"><g transform="translate(-300 0)">${dressed(doll, doll === 'devochka' ? ['princessa', 'korona'] : ['kosmos'])}</g><g transform="translate(300 0)">${dressed(doll, doll === 'devochka' ? ['palto', 'shapka1'] : ['sviter', 'shapka3'])}</g></svg>`);
   });
+  const big = [bigDoll(doll, name), bigStand, ...bigClothes(sets.flat().map(([id]) => id))];
+  console.log(name, 'большая, листов', big.length);
+  jobs.push(async (p) => {
+    await writePdf(p, `${DIR}kukla-${doll}-bolshaya.pdf`, `Большая бумажная ${name[0].toLowerCase()}${name.slice(1)} с одеждой`, big);
+    await writeWebp(p, `${DIR}kukla-${doll}-bolshaya.webp`, `<svg width="100" height="100" viewBox="-160 90 1150 1150">${dressed(doll, doll === 'devochka' ? ['sarafan'] : ['rubashka'])}</svg>`);
+  });
+  (cards.bolshie ??= []).push(card(`kukla-${doll}-bolshaya`, `${name}, большая: ${big.length} л.`, `Большая бумажная ${name[0].toLowerCase()}${name.slice(1)} с одеждой`));
   cards.kukly.push(card(`kukla-${doll}`, label, `Бумажная ${name[0].toLowerCase()}${name.slice(1)} с одеждой для вырезания`));
 }
 jobs.push((p) => writePdf(p, `${DIR}kukly-vse.pdf`, 'Бумажные куклы с одеждой', all));
