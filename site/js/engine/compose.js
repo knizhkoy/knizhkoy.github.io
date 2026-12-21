@@ -531,10 +531,11 @@ export async function composePerSheet(srcBytes, per, copies = false) {
   return out.save();
 }
 
-/** Каждая страница — большой, на четырёх листах А4. Больше четырёх страниц сразу не делаем: это уже пачка бумаги. */
-export async function composeBig(srcBytes) {
+/** Каждая страница — большой, на четырёх листах А4; onlyFirst — только первая (ответ или образец плакатом не нужен).
+ * Больше четырёх страниц сразу не делаем: это уже пачка бумаги. */
+export async function composeBig(srcBytes, onlyFirst = false) {
   const src = await loadSource(srcBytes);
-  const pages = src.getPages();
+  const pages = onlyFirst ? src.getPages().slice(0, 1) : src.getPages();
   if (pages.length > 4) throw Object.assign(new Error('Большими скачивайте по одному: каждый рисунок занимает четыре листа. Нажмите на нужную картинку.'), { many: true });
   const out = await PDFDocument.create();
   out.setTitle('Книжкой — большой рисунок из 4 листов А4');

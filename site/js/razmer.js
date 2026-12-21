@@ -5,9 +5,9 @@ import { goal } from './stats.js';
 
 const WAYS = { 1: 'один на лист', 2: '2 на листе', 4: '4 на листе', big: 'большой, из 4 листов' };
 const HINT = {
-  2: 'Нажмите на картинку: на один лист лягут две одинаковые, поменьше, с линией для разрезания. Кнопка «Скачать все» положит на лист две разных.',
-  4: 'Нажмите на картинку: на один лист лягут четыре одинаковые, поменьше, с линиями для разрезания. Кнопка «Скачать все» положит на лист четыре разных.',
-  big: 'Нажмите на картинку: рисунок выйдет на четырёх листах А4, их склеивают. Готовый размер — примерно 38 × 54 см.',
+  2: 'Нажмите на картинку: на листе будут две одинаковые и линия, по которой резать. «Скачать все» и альбом кладут на лист две разные.',
+  4: 'Нажмите на картинку: на листе будут четыре одинаковые и линии, по которым резать. «Скачать все» и альбом кладут на лист четыре разные.',
+  big: 'Нажмите на одну картинку: получите 4 листа А4 для склейки. Готовый размер — примерно 38 × 54 см. Ответы и образцы берите обычным размером.',
 };
 // У масок свой выбор размера, а лист в клетку и в линейку должен остаться в точном размере
 const first = /\/(maski|list-v-\w+)\//.test(location.pathname) ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]'));
@@ -16,8 +16,8 @@ let nabor = false;
 if (/bumazhnaya-kukla/.test(location.pathname)) {
   nabor = true;
   delete WAYS.big;
-  HINT[2] = 'Кукла высотой 11 см, набор занимает два листа. Нажмите на картинку.';
-  HINT[4] = 'Кукла высотой 7,5 см, весь набор на одном листе. Нажмите на картинку.';
+  HINT[2] = 'Кукла высотой 11 см, набор занимает два листа. Большие куклы ниже не меняются.';
+  HINT[4] = 'Кукла высотой 7,5 см, весь набор на одном листе. Большие куклы ниже не меняются.';
 }
 let way = '1';
 let note;
@@ -36,7 +36,7 @@ if (first) {
   // Раньше остальных обработчиков: на айфоне pwa.js отдал бы обычный лист
   document.addEventListener('click', async (e) => {
     const a = e.target.closest?.('a[download][href$=".pdf"], a[data-pdf]');
-    if (!a || way === '1') return;
+    if (!a || way === '1' || a.href.includes('-bolshaya')) return; // большая кукла и так своего размера
     e.preventDefault();
     e.stopPropagation();
     if (a.hasAttribute('aria-busy')) return;
@@ -60,5 +60,5 @@ if (first) {
 export async function resize(bytes, copies = false) {
   if (way === '1') return bytes;
   const { composePerSheet, composeBig } = await import('./engine/compose.js');
-  return way === 'big' ? composeBig(bytes) : composePerSheet(bytes, Number(way), copies);
+  return way === 'big' ? composeBig(bytes, copies) : composePerSheet(bytes, Number(way), copies);
 }

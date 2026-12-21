@@ -308,6 +308,7 @@ test('размер рисунка: 2 и 4 на листе, большой из 4
   assert.equal((await open(await composePerSheet(await makeSource(2, 210, 297), 4, true))).length, 2); // четыре задания, на втором листе четыре ответа
   assert.equal((await open(await composeBig(tall))).length, 4);
   assert.equal((await open(await composeBig(await makeSource(3, 210, 297)))).length, 12);
+  assert.equal((await open(await composeBig(await makeSource(5, 210, 297), true))).length, 4); // задание с ответами: большим — только задание
   await assert.rejects(async () => composeBig(await makeSource(5, 210, 297)), { many: true });
   // Подсказка на сайте обещает 38 × 54 см
   const big = posterPlans(210, 297).find((p) => p.sheetCount === 4);

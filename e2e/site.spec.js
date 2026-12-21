@@ -1122,8 +1122,7 @@ test('размер рисунка: 4 на листе, большой; «все»
   expect((await get(page.locator('#albom .primary')))[1]).toBe(1);
   await page.getByLabel('большой, из 4 листов').check();
   expect(await get(card)).toEqual(['raskraska-pozharnaya-mashina-bolshaya.pdf', 4]);
-  await page.locator('main > p a.btn[download]').first().click();
-  await expect(page.locator('.razmer small')).toContainText('по одному');
+  await expect(page.locator('main > p a.btn[download]').first()).toBeHidden(); // 19 рисунков по 4 листа — это 76 листов
   await page.goto('shablony/naydi-lishnee/');
   await page.getByLabel('4 на листе').check();
   expect((await get(page.locator('.pics a').first()))[1]).toBe(2); // задания отдельно, ответы отдельно
@@ -1131,6 +1130,7 @@ test('размер рисунка: 4 на листе, большой; «все»
   await expect(page.getByLabel('большой, из 4 листов')).toHaveCount(0);
   await page.getByLabel('4 на листе').check();
   expect((await get(page.locator('.pics a').first()))[1]).toBe(1); // весь набор на одном листе
+  expect(await get(page.locator('.pics a[href*=bolshaya]').first())).toEqual(['kukla-devochka-bolshaya.pdf', 8]); // большая остаётся большой
   await page.goto('shablony/list-v-kletku/'); // клетка должна остаться 5 мм
   await expect(page.locator('.lupa').first()).toBeVisible();
   await expect(page.locator('.razmer')).toHaveCount(0);
