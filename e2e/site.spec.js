@@ -1104,6 +1104,27 @@ test('раскраски: выбранные листы скачиваются �
   await expect(page.locator('#albom')).toBeHidden();
 });
 
+test('список имён: грамоты и прописи сразу на всю группу', async ({ page }) => {
+  await page.goto('shablony/gramoty/');
+  await page.click('.spisok summary');
+  await page.fill('[name="list"]', '1. Иванова Маша\n2. Петров Иван\n3. Сидорова Аня');
+  await expect(page.locator('#gramota button')).toHaveText('Скачать 3 листа');
+  await expect(page.locator('#gramota-view')).toContainText('Иванова Маша');
+  let wait = page.waitForEvent('download');
+  await page.click('#gramota button');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(3);
+  await page.fill('[name="list"]', '');
+  await expect(page.locator('#gramota button')).toHaveText('Скачать PDF');
+  await page.goto('shablony/propisi/');
+  await page.click('.spisok summary');
+  await page.fill('[name="list"]', 'Маша, Ваня');
+  await expect(page.locator('#name-view svg')).toHaveAttribute('aria-label', 'Пропись: МАША');
+  await expect(page.locator('#name-form button')).toHaveText('Скачать 2 листа');
+  wait = page.waitForEvent('download');
+  await page.click('#name-form button');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(2);
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');

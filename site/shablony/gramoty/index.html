@@ -75,11 +75,18 @@
     <label class="full">За что <textarea name="why" rows="3" maxlength="220">за доброе сердце и лучший рисунок в группе</textarea></label>
     <label>Кто вручает <input name="from" value="Воспитатель Петрова А. В." maxlength="80" autocomplete="off"></label>
     <label>Дата <input name="date" value="2027 год" maxlength="26" autocomplete="off"></label>
+    <details class="full spisok">
+      <summary>Сразу на всю группу</summary>
+      <label>Имена, каждое с новой строки
+        <textarea name="list" rows="6" autocomplete="off" spellcheck="false" placeholder="Иванова Маша&#10;Петров Иван&#10;Сидорова Аня"></textarea></label>
+      <p>Можно вставить список из таблицы или сообщения, номера уберём сами. Слова на грамоте у всех одинаковые, имя у каждого своё.</p>
+      <p role="status"></p>
+    </details>
     <p class="full"><button class="btn primary" type="submit">Скачать PDF</button></p>
     <p id="gramota-note" class="full" role="status"></p>
   </form>
   <div id="gramota-view" class="gramota-view"></div>
-  <p>Имена остаются на вашем устройстве: лист собирается прямо в браузере.</p>
+  <p>Имена остаются на вашем устройстве: листы собираются прямо в браузере.</p>
 
   <h2>Пустые бланки</h2>
   <p>Напечатайте и заполните ручкой.</p>

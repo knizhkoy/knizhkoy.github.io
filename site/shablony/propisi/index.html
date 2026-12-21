@@ -61,6 +61,13 @@
     <input id="name" value="МАША" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="name-note">
     <button class="btn primary" type="submit">Скачать лист</button>
     <p id="name-note" class="name-note" role="status"></p>
+    <details class="full spisok">
+      <summary>Сразу на всю группу</summary>
+      <label>Имена, каждое с новой строки
+        <textarea name="list" rows="6" autocomplete="off" spellcheck="false" placeholder="Маша&#10;Ваня&#10;Аня"></textarea></label>
+      <p>Можно вставить список из таблицы или сообщения, номера уберём сами. Каждому ребёнку выйдет свой лист. Лучше писать только имя: на строчку входит 14 знаков.</p>
+      <p role="status"></p>
+    </details>
   </form>
   <div id="name-view" class="name-view"></div>
   <p>Лист будет печатными заглавными буквами. <b>Нужна одна буква или цифра?</b> Впишите в поле только её: получится целый лист с этой буквой. Имя остаётся на вашем устройстве, лист собирается прямо в браузере.</p>

@@ -510,6 +510,13 @@ h1, h2 { overflow-wrap: break-word; }
 @media (min-width: 900px) { .picks { grid-template-columns: repeat(4, 1fr); } }
 
 /* Грамота с именем */
+.spisok { flex-basis: 100%; }
+.spisok summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; text-decoration-color: #e5007d; text-underline-offset: 4px; cursor: pointer; }
+.spisok summary::-webkit-details-marker { display: none; }
+.spisok summary::before { content: "+"; width: 1.2em; }
+.spisok[open] summary::before { content: "−"; }
+.spisok textarea { display: block; width: 100%; max-width: 560px; box-sizing: border-box; margin-top: 4px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+.spisok p { margin: 8px 0 0; }
 .gramota { display: grid; gap: 12px 18px; }
 .gramota label { display: grid; gap: 4px; align-content: start; font-weight: 600; }
 .gramota input, .gramota select, .gramota textarea { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
