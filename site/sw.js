@@ -2,7 +2,7 @@
 // (cache: 'no-cache'): иначе 10 минут после выкладки новая страница могла бы работать со старыми
 // скриптами из памяти браузера. Не изменилось — сервер отвечает коротко «304», это почти бесплатно.
 // Сохранённая копия — только если сети нет; сохраняется лишь то, что человек уже открывал.
-const CACHE = 'knizhkoy-v61';
+const CACHE = 'knizhkoy-v62';
 
 // Лёгкое ядро (страницы, стили, скрипты — без больших библиотек) сохраняем сразу, чтобы без сети
 // открывались главная и разделы, даже если человек их ещё не открывал после установки.
@@ -72,7 +72,7 @@ self.addEventListener('fetch', (event) => {
         return res;
       })
       .catch(() =>
-        caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match(new URL('./', self.registration.scope).href)),
+        caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match(new URL('./', self.registration.scope).href) : Response.error())),
       ),
   );
 });
