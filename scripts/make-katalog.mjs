@@ -17,6 +17,7 @@ const TAGS = {
   'risunki-po-kletochkam/': 'рисунок рисунки по клеточкам клетка тетрадь схема по номерам пиксель школа',
   'zadaniya/': 'задания для дошкольников детей 4 года 5 лет 6 лет 7 лет комплект занималка книжка подготовка к школе детский сад развивающие логика',
   'foto-po-kletochkam/': 'фото рисунок по клеточкам из фото по номерам раскраска своё фото пиксели сделать онлайн подарок',
+  'raskraski-po-nomeram/': 'раскраска по номерам цифрам номера цвета для детей картина',
   'slogi/': 'слоги слоговая таблица читаем по слогам чтение учимся читать буквы карточки азбука букварь дошкольнику подготовка к школе 1 класс школа',
   'naydi-lishnee/': 'найди лишнее лишний предмет четвёртый лишний продолжи ряд логика внимание дошкольнику малышам 4 года 5 лет 6 лет детский сад',
   'lishnee-slovo/': 'найди лишнее слово лишнее слово 1 класс 2 класс русский язык логика чтение однокоренные слова части речи слоги буквы с ответами школа',
@@ -102,10 +103,10 @@ export function buildCatalog() {
       }
     }
     for (const [, u, i, t] of html.matchAll(/<li><a href="(maska-[^"]+\.pdf)" download><img src="([^"]+)"[^>]*><span>([^<]+)</g)) add(u, `Маска: ${t.toLowerCase()}`, 'большая, с ободком и ушками', i, TAGS[dir]);
-    for (const [, u, kind, rest, i, alt, t] of html.matchAll(/<li><a href="((diktant|kletochki|primery|sostav|labirint|slogi|lishnee|ryad|slovo|list)-([^"]+)\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"[^>]*><span>([^<]+)</g)) {
+    for (const [, u, kind, rest, i, alt, t] of html.matchAll(/<li><a href="((diktant|kletochki|primery|sostav|labirint|slogi|lishnee|ryad|slovo|nomera|list)-([^"]+)\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"[^>]*><span>([^<]+)</g)) {
       if (kind === 'list' && dir === 'risunki-po-kletochkam/') continue; // те же листы есть на своей странице
       const level = LEVEL[rest.replace(/-[a-z]+$/, '')] ?? '';
-      const [name, about] = { diktant: [`Графический диктант: ${t.toLowerCase()}`, DIKTANTY.naiskosok.some((d) => d.id === rest) ? 'посложнее, есть ходы наискосок' : 'простой: вправо, влево, вверх, вниз'], kletochki: [`По клеточкам: ${t.toLowerCase()}`, rest.startsWith('mini-') ? 'маленький рисунок' : rest.startsWith('ng-') ? 'новогодний рисунок' : 'образец и лист с номерами'], primery: [`Реши и раскрась: ${t.toLowerCase()}`, level], list: [alt, dir.startsWith('list-v-') ? 'чистый лист А4' : '4 варианта и ответы'], sostav: [alt, 'лист и ответы'], slogi: [alt, 'чтение по слогам'], lishnee: [alt, 'лист и ответы'], slovo: [alt, 'лист и ответы'], ryad: [alt, 'лист и ответы'], labirint: [alt, MAZE[rest.replace(/-.*$/, '')]] }[kind];
+      const [name, about] = { diktant: [`Графический диктант: ${t.toLowerCase()}`, DIKTANTY.naiskosok.some((d) => d.id === rest) ? 'посложнее, есть ходы наискосок' : 'простой: вправо, влево, вверх, вниз'], kletochki: [`По клеточкам: ${t.toLowerCase()}`, rest.startsWith('mini-') ? 'маленький рисунок' : rest.startsWith('ng-') ? 'новогодний рисунок' : 'образец и лист с номерами'], primery: [`Реши и раскрась: ${t.toLowerCase()}`, level], list: [alt, dir.startsWith('list-v-') ? 'чистый лист А4' : '4 варианта и ответы'], sostav: [alt, 'лист и ответы'], slogi: [alt, 'чтение по слогам'], lishnee: [alt, 'лист и ответы'], slovo: [alt, 'лист и ответы'], nomera: [alt, 'лист и цветной образец'], ryad: [alt, 'лист и ответы'], labirint: [alt, MAZE[rest.replace(/-.*$/, '')]] }[kind];
       add(u, name, about, i, `${TAGS[dir]} ${level === 'таблица умножения' ? '2 класс 3 класс' : kind === 'primery' ? '1 класс сложение вычитание' : ''}`.replace(/\s+/g, ' ').trim());
     }
     for (const [, u, t] of html.matchAll(/<li><a href="(kalendar-[a-z]+-2027\.pdf)" download>([^<]+)</g)) add(u, t, 'один месяц, лист А4', u.replace('.pdf', '.webp'), `${TAGS[dir]} месяц`);
