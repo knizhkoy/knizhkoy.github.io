@@ -144,6 +144,7 @@ function build(id, kind, set) {
     used.set(a, list);
     return list.shift();
   };
+  const tries = [];
   for (const [a, b, size, n] of j.nums) {
     const e = next(ans[n - 1]);
     const reg = region(ps[n - 1], [a * j.k, b * j.k]);
@@ -163,10 +164,16 @@ function build(id, kind, set) {
     let mm = Math.min(size >= cap ? size * s : (size * s * 1.6) / Math.max(w, 1.8), 7);
     let at = null;
     for (; mm >= MIN && !(at = fits(mm)); mm *= 0.9);
-    if (at) labels.push([(at[0] - 6) / s, (at[1] - 9) / s, mm / s, e]);
-    else if (reg) fill.set(reg.d, n);
-    else labels.push([a, b, MIN / s, e]);
+    tries.push({ n, reg, label: at ? [(at[0] - 6) / s, (at[1] - 9) / s, mm / s, e] : reg ? null : [a, b, MIN / s, e] });
   }
+  // На большом участке бывает несколько примеров: если хоть один поместился, лишний просто убираем, участок не закрашиваем (разбор Dot 22.12)
+  const fitted = new Set(tries.filter((t) => t.label && t.reg).map((t) => t.reg.d));
+  for (const t of tries) {
+    if (t.label) labels.push(t.label);
+    else if (!fitted.has(t.reg.d)) fill.set(t.reg.d, t.n);
+  }
+  // Проверка: на закрашенном участке не осталось примера
+  for (const t of tries) if (t.label && t.reg && fill.has(t.reg.d)) throw new Error(`${id}: пример на закрашенном участке`);
   const page = (sample) => {
     const [x, y] = [6, 9];
     const art = (sample ? j.colors.map((c) => `<path d="${c.d}" fill="${c.hex}" fill-rule="evenodd"/>`).join('') : [...fill].map(([d, n]) => `<path d="${d}" fill="${j.colors[n - 1].hex}" fill-rule="evenodd"/>`).join('')) + `<path d="${j.ink}" fill="${sample ? '#111' : '#666'}" fill-rule="evenodd"/>`;
