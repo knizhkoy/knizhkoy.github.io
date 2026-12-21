@@ -19,6 +19,7 @@ if (/bumazhnaya-kukla/.test(location.pathname)) {
   HINT[2] = 'Кукла высотой 11 см, набор занимает два листа. Большие куклы ниже не меняются.';
   HINT[4] = 'Кукла высотой 7,5 см, весь набор на одном листе. Большие куклы ниже не меняются.';
 }
+if (/otkrytki-raskraski/.test(location.pathname)) delete WAYS.big; // плакат вчетверо не сложить
 let way = '1';
 let note;
 
