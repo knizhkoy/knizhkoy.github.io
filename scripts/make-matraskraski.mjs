@@ -17,6 +17,8 @@ export const SETS = [
   ['uchastki-10', 'В пределах 10: сложение и вычитание', 'pm10', ['cvetok', 'grib', 'korablik', 'gruzovik', 'shar', 'utenok', 'morozhenoe', 'rybka']],
   ['uchastki-20b', 'В пределах 20 без перехода через десяток', 'pm20b', ['rybka', 'ded-moroz', 'parusnik', 'edinorog', 'shar', 'morozhenoe', 'raketa', 'sova']],
   ['uchastki-20', 'В пределах 20 с переходом через десяток', 'pm20', ['ded-moroz', 'parusnik', 'edinorog', 'tyulpany', 'raketa', 'cherepaha', 'sova', 'rybka']],
+  ['uchastki-100b', 'В пределах 100 без перехода через десяток', 'pm100b', ['cvetok', 'grib', 'korablik', 'gruzovik', 'shar', 'utenok', 'morozhenoe', 'rybka']],
+  ['uchastki-100', 'В пределах 100 с переходом через десяток', 'pm100', ['shar', 'utenok', 'morozhenoe', 'rybka', 'ded-moroz', 'parusnik', 'raketa', 'grib']],
   ['uchastki-umnozhenie', 'Умножение', 'mul', ['raketa', 'sova', 'cherepaha', 'parusnik', 'kot', 'tyulpany', 'lisa', 'ded-moroz']],
   ['uchastki-delenie', 'Деление', 'div', ['edinorog', 'sova', 'lisa', 'ded-moroz', 'raketa', 'parusnik', 'rybka', 'morozhenoe']],
 ];
@@ -33,6 +35,7 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 /** Ответы для цветов по порядку. */
 function answers(kind, n, r) {
   const pool = { plus10: range(4, 10), pm10: range(1, 10), pm20b: range(10, 19), pm20: [...range(2, 9), ...range(11, 18)], div: range(1, 9),
+    pm100b: range(21, 98).filter((v) => v % 10), pm100: range(21, 98).filter((v) => v % 10),
     mul: [...new Set(range(2, 9).flatMap((x) => range(2, 9).map((y) => x * y)))].filter((v) => v > 9) }[kind]
     .filter((v) => examples(kind, v).length >= (kind === 'mul' ? 2 : 3)); // один-два примера на ответ — весь участок одинаковый
   if (n > pool.length) throw new Error(`${kind}: цветов ${n}, ответов ${pool.length}`);
@@ -43,7 +46,7 @@ function answers(kind, n, r) {
 /** Все примеры с ответом a. */
 function examples(kind, a) {
   const out = [];
-  const each = (f) => { for (const x of range(0, 90)) for (const y of range(0, 90)) { const e = f(x, y); if (e) out.push(e); } };
+  const each = (f) => { for (const x of range(0, 99)) for (const y of range(0, 99)) { const e = f(x, y); if (e) out.push(e); } };
   if (kind === 'plus10') each((x, y) => x >= 1 && y >= 1 && x + y === a && `${x}+${y}`);
   if (kind === 'pm10') {
     each((x, y) => x >= 1 && y >= 1 && x + y === a && `${x}+${y}`);
@@ -60,13 +63,23 @@ function examples(kind, a) {
     each((x, y) => x >= 2 && x <= 9 && y >= 2 && y <= 9 && x + y === a && a > 10 && `${x}+${y}`);
     each((x, y) => x >= 11 && x <= 18 && y >= 2 && y <= 9 && y > x % 10 && x - y === a && `${x}−${y}`);
   }
+  // До 100: второе число — однозначное или круглые десятки (без перехода), однозначное или двузначное (с переходом)
+  const one = (y) => y >= 1 && y <= 9;
+  if (kind === 'pm100b') {
+    each((x, y) => x >= 10 && (one(y) || (y % 10 === 0 && y >= 10)) && (x % 10) + (y % 10) <= 9 && x + y === a && `${x}+${y}`);
+    each((x, y) => x >= 20 && (one(y) || (y % 10 === 0 && y >= 10)) && x % 10 >= y % 10 && x - y === a && x - y >= 10 && `${x}−${y}`);
+  }
+  if (kind === 'pm100') {
+    each((x, y) => x >= 11 && x % 10 && (y >= 2 && y <= 9 || (y >= 11 && y % 10 && x >= y)) && (x % 10) + (y % 10) >= 10 && x + y === a && `${x}+${y}`);
+    each((x, y) => x >= 21 && (y >= 2 && y <= 9 || (y >= 11 && y % 10)) && x % 10 < y % 10 && x - y === a && `${x}−${y}`);
+  }
   if (kind === 'mul') each((x, y) => x >= 2 && x <= 9 && y >= 2 && y <= 9 && x * y === a && `${x}·${y}`);
   if (kind === 'div') each((x, y) => y >= 2 && y <= 9 && x === a * y && `${x}:${y}`);
   return [...new Set(out)];
 }
 // Проверка: у каждого ответа есть примеры, и каждый сходится
-for (const kind of ['plus10', 'pm10', 'pm20b', 'pm20', 'mul', 'div']) {
-  for (const a of answers(kind, { plus10: 7, pm10: 10, pm20b: 10, pm20: 12, mul: 10, div: 9 }[kind], rng(kind))) {
+for (const kind of ['plus10', 'pm10', 'pm20b', 'pm20', 'pm100b', 'pm100', 'mul', 'div']) {
+  for (const a of answers(kind, { plus10: 7, pm10: 10, pm20b: 10, pm20: 12, pm100b: 11, pm100: 11, mul: 10, div: 9 }[kind], rng(kind))) {
     const list = examples(kind, a);
     if (!list.length) throw new Error(`нет примеров ${kind} ${a}`);
     for (const e of list) {
