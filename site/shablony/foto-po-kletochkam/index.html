@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рисунок по клеточкам из фото онлайн бесплатно | Книжкой</title>
+<meta name="description" content="Сделать рисунок по клеточкам из своего фото: загрузите снимок, получите цветной образец и раскраску по номерам на А4. Бесплатно, фото не отправляется на сервер.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js", "pako": "../../vendor/pako-shim.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/foto-po-kletochkam/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/foto-po-kletochkam/">
+<meta property="og:title" content="Рисунок по клеточкам из фото онлайн бесплатно">
+<meta property="og:description" content="Сделать рисунок по клеточкам из своего фото: загрузите снимок, получите цветной образец и раскраску по номерам на А4. Бесплатно, фото не отправляется на сервер.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Рисунок по клеточкам из фото","item":"https://xn--f1adebcpk.xn--p1ai/shablony/foto-po-kletochkam/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Рисунок по клеточкам из фото</h1>
+  <p>Загрузите фото, и сайт сам сделает из него рисунок по клеточкам: цветной образец и лист, который закрашивают по номерам. Бесплатно и без регистрации. <b>Фото остаётся у вас:</b> всё происходит в браузере, на сервер ничего не отправляется.</p>
+
+  <form id="foto" class="drill">
+    <label class="drop"><input type="file" name="file" accept="image/*"><strong>Выбрать фото</strong><small>JPG, PNG или снимок с телефона</small></label>
+    <p id="foto-note" class="name-note" role="status"></p>
+    <div id="foto-more" class="foto-more" hidden>
+      <div id="foto-view" class="name-view"></div>
+      <ul id="foto-legend" class="foto-legend" aria-label="Цвета"></ul>
+      <fieldset><legend>Сложность</legend><label><input type="radio" name="level" value="prosto"> просто, 20 клеток</label> <label><input type="radio" name="level" value="sredne" checked> средне, 30 клеток</label> <label><input type="radio" name="level" value="podrobno"> подробно, 40 клеток</label></fieldset>
+      <fieldset><legend>Кадр</legend>
+        <label><input type="checkbox" name="square"> сделать квадратным</label>
+        <label class="slide">Приблизить <input type="range" name="zoom" min="1" max="4" step="0.1" value="1"></label>
+        <label class="slide">Влево — вправо <input type="range" name="left" min="0" max="100" value="50"></label>
+        <label class="slide">Вверх — вниз <input type="range" name="top" min="0" max="100" value="50"></label>
+      </fieldset>
+      <p><button class="btn primary" type="submit">Скачать PDF, 2 листа</button></p>
+    </div>
+  </form>
+
+  <h2>Какое фото подойдёт</h2>
+  <ul>
+    <li><b>Один крупный предмет:</b> кот, машинка, цветок, игрушка, лицо на весь кадр.</li>
+    <li><b>Простой фон:</b> стена, трава, небо. На пёстром ковре кота не узнать.</li>
+    <li><b>Яркий свет.</b> Тёмное фото станет серым и коричневым.</li>
+    <li>Предмет получился мелким? Подвиньте «Приблизить», а потом «влево» и «вверх».</li>
+  </ul>
+
+  <h2>Как рисовать</h2>
+  <ol>
+    <li><b>По номерам:</b> напечатайте лист 2. В каждой клетке цифра, внизу написано, какой это цвет. Закрасили все единицы, потом двойки.</li>
+    <li><b>В тетради:</b> смотрите на лист 1. Ряды пронумерованы, каждая пятая линия толще, так легче считать.</li>
+    <li>Отойдите на пару шагов. Издалека рисунок узнаётся лучше, чем вблизи.</li>
+  </ol>
+
+  <h2>Кому пригодится</h2>
+  <ul>
+    <li><b>Подарок бабушке:</b> ребёнок сам закрасил её портрет.</li>
+    <li><b>Классу или группе:</b> эмблема, талисман, любимая игрушка.</li>
+    <li><b>Для вышивки и бисера:</b> цветной образец можно взять как простую схему.</li>
+  </ul>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Какую сложность выбрать?</dt>
+    <dd>«Просто» — с шести лет, рисуется за один вечер. «Средне» — с восьми. «Подробно» — для терпеливых: там до 1600 клеток.</dd>
+
+    <dt>Фото с iPhone не открывается</dt>
+    <dd>На компьютере браузер может не понять формат HEIC. Откройте эту страницу прямо на iPhone или сохраните фото как JPG.</dd>
+
+    <dt>Нет карандаша такого цвета</dt>
+    <dd>Берите похожий. Названия подобраны под обычный набор, а точный оттенок для рисунка не важен.</dd>
+  </dl>
+
+  <p>Готовые рисунки: <a href="../risunki-po-kletochkam/">34 схемы по клеточкам</a>. Другое из своих фото: <a href="../../foto-v-pdf/">фото в PDF</a>, <a href="../../kartinka-na-neskolko-listov-a4/">плакат на стену</a>, <a href="../../kalendar-2027/">календарь</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу или отправьте её тем, кому пригодится.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/foto-kletki.js"></script>
+</body>
+</html>

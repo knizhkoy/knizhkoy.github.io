@@ -1104,6 +1104,31 @@ test('раскраски: выбранные листы скачиваются �
   await expect(page.locator('#albom')).toBeHidden();
 });
 
+test('рисунок по клеточкам из фото: образец и лист по номерам', async ({ page }) => {
+  await page.goto('shablony/foto-po-kletochkam/');
+  await expect(page.locator('#foto-more')).toBeHidden();
+  // Картинка-образец: левая половина красная, правая синяя, 300 × 200
+  const png = await page.evaluate(() => {
+    const c = Object.assign(document.createElement('canvas'), { width: 300, height: 200 });
+    const g = c.getContext('2d');
+    g.fillStyle = '#d3262b';
+    g.fillRect(0, 0, 150, 200);
+    g.fillStyle = '#2b62b5';
+    g.fillRect(150, 0, 150, 200);
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  await page.setInputFiles('#foto [name="file"]', { name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  await expect(page.locator('#foto-legend li')).toHaveCount(2);
+  await expect(page.locator('#foto-legend')).toContainText('красный');
+  await expect(page.locator('#foto-view canvas')).toHaveAttribute('aria-label', /30 на 20/);
+  await page.check('[name="level"][value="prosto"]');
+  await page.check('[name="square"]');
+  await expect(page.locator('#foto-view canvas')).toHaveAttribute('aria-label', /20 на 20/);
+  const wait = page.waitForEvent('download');
+  await page.click('#foto [type="submit"]');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(2);
+});
+
 test('список имён: грамоты и прописи сразу на всю группу', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.click('.spisok summary');
