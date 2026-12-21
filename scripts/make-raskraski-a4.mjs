@@ -89,6 +89,7 @@ THEMES.goda10m = ['Мальчикам 10 лет', [['l10-gonka', 'Гоночна
 THEMES.medvedi = ['Медведи', [['medv-malysham', 'Медвежонок для малышей'], ...pick('mishka igr-mishka dr-medvezhonok medvezhonok-s-tyulpanom medvezhonok-prosnulsya medved'), ['medv-sanki', 'Медвежонок на санках'], ['medv-medvedica', 'Медведица и медвежата'], ['medv-rybalka', 'Медведь ловит рыбу'], ...pick('medved-v-berloge medved-i-bliny belyy-medved panda koala tri-medvedya samoletik-s-mishkoy')]];
 THEMES.lisy = ['Лисы', [['lisa-malysham', 'Лисёнок для малышей'], ...pick('lisa'), ['lisa-zima', 'Лиса в зимнем лесу'], ['lisa-myshkuet', 'Лиса мышкует'], ['lisa-lisyata', 'Лиса и лисята'], ['lisa-zayushkina', 'Заюшкина избушка'], ...pick('vorona-i-lisica antistress-lisa')]];
 THEMES.volki = ['Волки', [['volk-malysham', 'Волчонок для малышей'], ...pick('volk'), ['volk-opushka', 'Волк на опушке'], ['volk-volchata', 'Волчица и волчата'], ['l10-volk', 'Волк и луна'], ...pick('volk-i-kozlyata skazka-ivan-i-volk')]];
+THEMES.rozhdestvo = ['Рождество', [['rozh-venok', 'Рождественский венок'], ['rozh-pryaniki', 'Пряничный домик'], ['rozh-svecha', 'Свеча на окне'], ['rozh-kolyadki', 'Колядки'], ['rozh-angel', 'Ангел со звездой'], ['rozh-vertep', 'Рождественский вертеп'], ['rozh-dikanka', 'Ночь перед Рождеством'], ['rozh-vakula', 'Сапожки в подарок']]];
 THEMES.devochkam = ['Для девочек', pick('princessa feya rusalochka edinorog poni zamok balerina gimnastka figuristka chaepitie naezdnica kotenok kotyata shchenok babochka buket lebed pavlin piratka snegurochka pervoklassnica vrach morozhenoe tort')];
 THEMES.malchikam = ['Для мальчиков', pick('pozharnaya-mashina policeyskaya-mashina gonochnaya-mashina motocikl traktor ekskavator samosval parovoz samolet vertolet tank robot raketa na-lune lunohod pirat kapitan rycar drakon tirannozavr spinozavr futbolist hokkeist skeytbord')];
 // Отдельные страницы: папка, темы
@@ -139,6 +140,7 @@ export const PAGES = {
   odezhda: ['odezhda'],
   medved: ['medvedi'],
   lisa: ['lisy'],
+  rozhdestvo: ['rozhdestvo'],
   volk: ['volki'],
   anime: ['anime'],
   's-odezhdoy': ['sodezhdoy'],
