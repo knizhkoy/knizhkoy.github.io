@@ -96,6 +96,7 @@ THEMES.zaycy = ['Зайцы', [['zayac-malysham', 'Зайчик с морков�
 THEMES.frukty = ['Фрукты и ягоды', [['frukt-grusha', 'Груша и яблоко'], ['frukt-banan', 'Бананы и ананас'], ['frukt-yagody', 'Клубника, вишня, малина'], ['frukt-arbuz', 'Арбуз и виноград'], ['yabloko', 'Яблоко'], ['frukty', 'Ваза с фруктами'], ['korzina-fruktov', 'Корзина фруктов']]];
 THEMES.ovoshchi = ['Овощи', [['ovosh-tykva', 'Тыква и кабачок'], ['ovosh-pomidor', 'Помидор и огурец'], ['ovosh-kapusta', 'Капуста и морковка'], ['ovosh-perec', 'Перец, лук, картошка'], ['morkovka', 'Морковка'], ['ovoshchi', 'Корзина овощей'], ['repka', 'Репка']]];
 THEMES.mashiny2 = ['Машины', [['mash-malysham', 'Машинка для малышей'], ['mash-taksi', 'Такси'], ['mash-skoraya', 'Скорая помощь'], ['mash-evakuator', 'Эвакуатор'], ['mash-vnedorozhnik', 'Внедорожник в лесу'], ['mash-snegouborochnaya', 'Снегоуборочная машина'], ['mash-monstr', 'Машина-монстр'], ['mash-retro', 'Ретро-автомобиль'], ['prof-voditel', 'Автобус у остановки'], ['l10-gonka', 'Гоночная машина будущего']]];
+THEMES.serdechki = ['Сердечки', [['serdce-malysham', 'Сердце для малышей'], ['serdce-mishka', 'Мишка с сердцем'], ['serdce-kotyata', 'Котята и сердечко'], ['serdechki-uzory', 'Сердечки с узорами'], ['serdce-krylya', 'Сердечко с крылышками'], ['serdce-shary', 'Шары-сердечки'], ['serdce-cvety', 'Сердце из цветов'], ['serdce-mandala', 'Сердце-мандала']]];
 THEMES.devochkam = ['Для девочек', pick('princessa feya rusalochka edinorog poni zamok balerina gimnastka figuristka chaepitie naezdnica kotenok kotyata shchenok babochka buket lebed pavlin piratka snegurochka pervoklassnica vrach morozhenoe tort')];
 THEMES.malchikam = ['Для мальчиков', pick('pozharnaya-mashina policeyskaya-mashina gonochnaya-mashina motocikl traktor ekskavator samosval parovoz samolet vertolet tank robot raketa na-lune lunohod pirat kapitan rycar drakon tirannozavr spinozavr futbolist hokkeist skeytbord')];
 // Отдельные страницы: папка, темы
@@ -146,6 +147,7 @@ export const PAGES = {
   odezhda: ['odezhda'],
   medved: ['medvedi'],
   lisa: ['lisy'],
+  serdechki: ['serdechki'],
   'frukty-ovoshchi': ['frukty', 'ovoshchi'],
   drakon: ['drakony'],
   babochka: ['babochki'],
