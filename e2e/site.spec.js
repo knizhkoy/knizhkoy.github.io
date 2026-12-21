@@ -1013,6 +1013,36 @@ test('прописи: лист с именем ребёнка собираетс
   expect([Math.round(width / MM), Math.round(height / MM)]).toEqual(A4);
 });
 
+test('примеры для 1 класса: варианты и ответы, выбор меняет лист', async ({ page }) => {
+  await page.goto('shablony/primery-1-klass/');
+  await expect(page.locator('#sums-view svg')).toHaveAttribute('aria-label', 'Лист с примерами, 36 штук');
+  await page.check('#sums input[value="sub"]');
+  await expect(page.locator('#sums-view')).not.toContainText('+');
+  await page.check('#sums input[name="count"][value="20"]');
+  await expect(page.locator('#sums-view svg')).toHaveAttribute('aria-label', 'Лист с примерами, 20 штук');
+  await page.check('#sums input[name="variants"][value="4"]');
+  await expect(page.locator('#sums-view')).toContainText('Вариант 1');
+  const wait = page.waitForEvent('download');
+  await page.click('#sums button[type="submit"]');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(8);
+});
+
+test('лабиринт: каждый раз новый, в файле лабиринты и ответы', async ({ page }) => {
+  await page.goto('shablony/labirinty/');
+  const view = page.locator('#maze-view');
+  await expect(view.locator('svg')).toHaveAttribute('aria-label', /кролику найти морковку/);
+  const first = await view.innerHTML();
+  await page.click('#maze-new');
+  expect(await view.innerHTML()).not.toBe(first);
+  await page.selectOption('#maze select[name="pair"]', '4');
+  await expect(view.locator('svg')).toHaveAttribute('aria-label', /космонавту/);
+  await page.check('#maze input[value="trudnye"]');
+  await page.check('#maze input[name="count"][value="3"]');
+  const wait = page.waitForEvent('download');
+  await page.click('#maze button[type="submit"]');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(6);
+});
+
 test('таблица умножения: тренажёр даёт лист с примерами и ответы', async ({ page }) => {
   await page.goto('shablony/tablica-umnozheniya/');
   await expect(page.locator('#drill-view svg')).toHaveAttribute('aria-label', 'Лист с примерами, 48 штук');

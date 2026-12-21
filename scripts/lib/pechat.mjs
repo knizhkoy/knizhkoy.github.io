@@ -1,0 +1,60 @@
+// Запись листов А4 через Edge: много PDF и картинок 320 × 320 в несколько вкладок сразу, плюс карточки на страницах.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { chromium } from '@playwright/test';
+import { PDFDocument } from 'pdf-lib';
+import { CSS } from './listy.mjs';
+
+const total = { listov: 0, kb: 0 };
+
+export async function writePdf(page, file, title, sheets) {
+  await page.setContent(`<style>${CSS}@page{size:210mm 297mm;margin:0}</style>${sheets.join('')}`);
+  await page.evaluate(() => document.fonts.ready);
+  const doc = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
+  while (doc.getPageCount() > sheets.length) doc.removePage(doc.getPageCount() - 1); // последний разрыв страницы даёт пустой лист
+  if (doc.getPageCount() !== sheets.length) throw new Error(`${file}: страниц ${doc.getPageCount()}, а листов ${sheets.length}`);
+  doc.setTitle(title);
+  const bytes = await doc.save();
+  writeFileSync(file, bytes);
+  total.listov += sheets.length;
+  total.kb += bytes.length / 1024;
+}
+
+/** svg — рисунок в поле 100 × 100. */
+export async function writeWebp(page, file, svg) {
+  await page.setViewportSize({ width: 320, height: 320 });
+  await page.setContent(`<style>${CSS}</style><svg width="320" height="320" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/>${svg}</svg>`);
+  await page.evaluate(() => document.fonts.ready);
+  const png = (await page.screenshot()).toString('base64');
+  const data = await page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: 320, height: 320 });
+    c.getContext('2d').drawImage(img, 0, 0);
+    return c.toDataURL('image/webp', 0.8).split(',')[1];
+  }, png);
+  writeFileSync(file, Buffer.from(data, 'base64'));
+}
+/** Картинка карточки из самого листа: верхний квадрат страницы. */
+export const topOf = (sheet) => sheet.replace(/<svg class="sheet"[^>]*>/, '<svg width="100" height="100" viewBox="0 0 210 210">');
+
+export async function run(jobs) {
+  const browser = await chromium.launch({ channel: 'msedge' });
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      const p = await browser.newPage();
+      for (let j = jobs.shift(); j; j = jobs.shift()) await j(p);
+      await p.close();
+    }),
+  );
+  await browser.close();
+  console.log('листов', total.listov, Math.round(total.kb), 'КБ');
+}
+
+export const card = (f, t, alt) => `    <li><a href="${f}.pdf" download><img src="${f}.webp" width="320" height="320" alt="${alt}" loading="lazy"><span>${t}</span></a></li>`;
+/** Карточки между метками <!-- kletki:раздел -->. */
+export function fillPics(file, cards) {
+  const html = readFileSync(file, 'utf8').replace(/<!-- kletki:([\w-]+) -->[\s\S]*?<!-- \/kletki:\1 -->/g, (_, key) => `<!-- kletki:${key} -->\n  <ul class="pics">\n${cards[key].join('\n')}\n  </ul>\n  <!-- /kletki:${key} -->`);
+  writeFileSync(file, html);
+  console.log('страница', file);
+}

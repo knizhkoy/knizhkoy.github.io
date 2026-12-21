@@ -1,9 +1,8 @@
 // Графические диктанты, рисунки по клеточкам и раскраски с примерами — site/shablony/graficheskiy-diktant/, /risunki-po-kletochkam/, /matematicheskie-raskraski/; чистые листы — /list-v-lineyku/ и /list-v-kletku/.
 // Запуск: node scripts/make-kletochki.mjs (нужен Edge). Сами рисунки — в lib/kletochki.mjs.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { chromium } from '@playwright/test';
-import { PDFDocument } from 'pdf-lib';
-import { CSS, P, sheet, text } from './lib/listy.mjs';
+import { mkdirSync, existsSync } from 'node:fs';
+import { P, sheet, text } from './lib/listy.mjs';
+import { writePdf, writeWebp, run, card, fillPics } from './lib/pechat.mjs';
 import { DIKTANTY, KARTINKI, NOVOGODNIE, MALENKIE, COLORS, moves, UROVNI, MATEMATIKA, primery } from './lib/kletochki.mjs';
 
 const DIR = 'site/shablony/';
@@ -166,34 +165,6 @@ const CHISTYE = [
 ];
 
 /* ---------- запись ---------- */
-const browser = await chromium.launch({ channel: 'msedge' });
-const total = { listov: 0, kb: 0 };
-async function writePdf(page, file, title, sheets) {
-  await page.setContent(`<style>${CSS}@page{size:210mm 297mm;margin:0}</style>${sheets.join('')}`);
-  await page.evaluate(() => document.fonts.ready);
-  const doc = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
-  while (doc.getPageCount() > sheets.length) doc.removePage(doc.getPageCount() - 1); // последний разрыв страницы даёт пустой лист
-  if (doc.getPageCount() !== sheets.length) throw new Error(`${file}: страниц ${doc.getPageCount()}, а листов ${sheets.length}`);
-  doc.setTitle(title);
-  const bytes = await doc.save();
-  writeFileSync(file, bytes);
-  total.listov += sheets.length;
-  total.kb += bytes.length / 1024;
-}
-async function writeWebp(page, file, svg) {
-  await page.setViewportSize({ width: 320, height: 320 });
-  await page.setContent(`<style>${CSS}</style><svg width="320" height="320" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/>${svg}</svg>`);
-  const png = (await page.screenshot()).toString('base64');
-  const data = await page.evaluate(async (b64) => {
-    const img = new Image();
-    img.src = `data:image/png;base64,${b64}`;
-    await img.decode();
-    const c = Object.assign(document.createElement('canvas'), { width: 320, height: 320 });
-    c.getContext('2d').drawImage(img, 0, 0);
-    return c.toDataURL('image/webp', 0.8).split(',')[1];
-  }, png);
-  writeFileSync(file, Buffer.from(data, 'base64'));
-}
 const D = `${DIR}graficheskiy-diktant/`;
 const K = `${DIR}risunki-po-kletochkam/`;
 const M = `${DIR}matematicheskie-raskraski/`;
@@ -263,16 +234,9 @@ for (const [dir, f, , title, svg] of CHISTYE) {
     await writeWebp(p, `${DIR}${dir}/${f}.webp`, `<svg x="0" y="0" width="100" height="100" viewBox="${far} 0 90 90">${svg.replace(/stroke-width="0\.(05|12)"/g, (_, v) => `stroke-width="${v === '05' ? 0.12 : 0.35}"`).replaceAll('#000', '#4f7590').replace('stroke-width=".4"', 'stroke-width="1"')}</svg>`);
   });
 }
-await Promise.all(Array.from({ length: 4 }, async () => {
-  const p = await browser.newPage();
-  for (let j = jobs.shift(); j; j = jobs.shift()) await j(p);
-  await p.close();
-}));
-await browser.close();
-console.log('листов', total.listov, Math.round(total.kb), 'КБ');
+await run(jobs);
 
 /* ---------- карточки на страницах ---------- */
-const card = (f, t, alt) => `    <li><a href="${f}.pdf" download><img src="${f}.webp" width="320" height="320" alt="${alt}" loading="lazy"><span>${t}</span></a></li>`;
 const cards = {
   ...Object.fromEntries(Object.entries(DIKTANTY).map(([key, list]) => [key, list.map((d) => card(`diktant-${d.id}`, d.title, `Графический диктант: ${d.title.toLowerCase()}`))])),
   ...Object.fromEntries([['kartinki', ''], ['novogodnie', 'ng-'], ['malenkie', 'mini-']].map(([key, pre]) => [key, NABORY[pre].map((k) => card(`kletochki-${pre}${k.id}`, k.title, `Рисунок по клеточкам: ${k.title.toLowerCase()}`))])),
@@ -280,10 +244,4 @@ const cards = {
   ...Object.fromEntries(['list-v-lineyku', 'list-v-kletku'].map((dir) => [dir, CHISTYE.filter((x) => x[0] === dir).map(([, f, t, full]) => card(f, t, full))])),
   pusto: [5, 7, 10].map((s) => card(`list-v-kletku-${s}-mm`, `Клетка ${s} мм`, `Лист в клетку ${s} мм`)),
 };
-for (const dir of [D, K, M, `${DIR}list-v-lineyku/`, `${DIR}list-v-kletku/`]) {
-  const file = `${dir}index.html`;
-  if (!existsSync(file)) continue;
-  const html = readFileSync(file, 'utf8').replace(/<!-- kletki:([\w-]+) -->[\s\S]*?<!-- \/kletki:\1 -->/g, (_, key) => `<!-- kletki:${key} -->\n  <ul class="pics">\n${cards[key].join('\n')}\n  </ul>\n  <!-- /kletki:${key} -->`);
-  writeFileSync(file, html);
-  console.log('страница', dir);
-}
+for (const dir of [D, K, M, `${DIR}list-v-lineyku/`, `${DIR}list-v-kletku/`]) if (existsSync(`${dir}index.html`)) fillPics(`${dir}index.html`, cards);
