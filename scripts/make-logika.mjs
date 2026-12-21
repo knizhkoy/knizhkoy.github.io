@@ -1,15 +1,16 @@
-// Слоги и «Найди лишнее» — site/shablony/slogi/ и /naydi-lishnee/. Запуск: node scripts/make-logika.mjs (нужен Edge).
+// Слоги и «Найди лишнее» — site/shablony/slogi/ и /naydi-lishnee/, /lishnee-slovo/. Запуск: node scripts/make-logika.mjs (нужен Edge).
 // Слова, ряды и ответы — в lib/logika.mjs, рисунки — из общей библиотеки.
 import { mkdirSync, existsSync } from 'node:fs';
 import { P, sheet, text, pic } from './lib/listy.mjs';
 import { writePdf, writeWebp, topOf, run, card, fillPics } from './lib/pechat.mjs';
-import { VOWELS, CONSONANTS, syllables, WORDS, PAIRS, ODD, ROWS, SHOWN, rowItems } from './lib/logika.mjs';
+import { VOWELS, CONSONANTS, syllables, WORDS, PAIRS, ODD, ROWS, SHOWN, rowItems, ODD_WORDS } from './lib/logika.mjs';
 import { seeded } from '../site/js/labirint.js';
 
 const DIR = 'site/shablony/';
 const S = `${DIR}slogi/`;
 const N = `${DIR}naydi-lishnee/`;
-for (const d of [S, N]) mkdirSync(d, { recursive: true });
+const W = `${DIR}lishnee-slovo/`;
+for (const d of [S, N, W]) mkdirSync(d, { recursive: true });
 const jobs = [];
 const cards = {};
 const add = (group, dir, file, label, name, sheets) => {
@@ -118,5 +119,34 @@ const rowSets = ROWS.map(([name, rows], k) => {
 });
 all(N, 'ryad-vse', 'Продолжи ряд', rowSets);
 
+/* ---------- найди лишнее слово ---------- */
+const wordSets = ODD_WORDS.map(({ name, grade, task, write, rows }, k) => {
+  const rnd = seeded(2100 + k * 13);
+  let last = -1;
+  const laid = rows.map(([same, odd, why, hint]) => {
+    let at = Math.floor(rnd() * 4);
+    if (at === last) at = (at + 1) % 4;
+    last = at;
+    const words = shuffled(same.split(' '), rnd);
+    words.splice(at, 0, odd);
+    return { words, at, why, hint };
+  });
+  const H = 24.6;
+  const make = (answer) => sheet(P, title('НАЙДИ ЛИШНЕЕ СЛОВО', answer ? 'Ответы' : task) + laid.map(({ words, at, why, hint }, j) => {
+    const y = 32 + j * H;
+    const wy = y + (hint ? 13 : write || answer ? 10 : 14);
+    const under = answer ? text(why, 105, y + 20.5, 4.4, '') : write ? text('Потому что', 22, y + 20.5, 4.2, 's l') + `<path d="M46 ${y + 21}H194" stroke="#777" stroke-width=".35"/>` : '';
+    return `<rect x="10" y="${y}" width="190" height="${H - 2}" rx="2.5" fill="none" stroke="#bbb" stroke-width=".35"/>` + text(j + 1, 15.5, wy, 4.6, 's') + (hint ? text(hint, 105, y + 5.4, 3.9, 's') : '') +
+      words.map((w, i) => {
+        const x = 43 + i * 44;
+        return (answer && i === at ? `<rect x="${x - 21.5}" y="${wy - 6.2}" width="43" height="8.6" rx="4.3" fill="#fbc4dd"/>` : '') + text(w, x, wy, rows.flatMap((r) => [...r[0].split(' '), r[1]]).some((q) => q.length > 8) ? 6.4 : 7.6, '');
+      }).join('') + under;
+  }).join(''));
+  const pair = [make(false), make(true)];
+  add('slova-' + grade[0], W, `slovo-${k + 1}`, name, `Найди лишнее слово, ${grade}: ${name.toLowerCase()}`, pair);
+  return pair;
+});
+all(W, 'slovo-vse', 'Найди лишнее слово: 1 и 2 класс', wordSets);
+
 await run(jobs);
-for (const dir of [S, N]) if (existsSync(`${dir}index.html`)) fillPics(`${dir}index.html`, cards);
+for (const dir of [S, N, W]) if (existsSync(`${dir}index.html`)) fillPics(`${dir}index.html`, cards);
