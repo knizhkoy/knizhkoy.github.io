@@ -9,6 +9,7 @@ const N = 'site/shablony/raskraski-po-nomeram/';
 mkdirSync(N, { recursive: true });
 /** [файл, название, раздел] */
 export const NOMERA = [
+  ['cvetok', 'Цветок', 'pervye'], ['grib', 'Гриб', 'pervye'], ['korablik', 'Кораблик', 'pervye'], ['gruzovik', 'Грузовичок', 'pervye'],
   ['shar', 'Воздушный шар', 'malysham'], ['utenok', 'Утёнок', 'malysham'], ['morozhenoe', 'Мороженое', 'malysham'],
   ['ded-moroz', 'Дед Мороз', 'prostye'], ['parusnik', 'Парусник', 'prostye'], ['raketa', 'Ракета', 'prostye'], ['edinorog', 'Единорог и радуга', 'prostye'], ['sova', 'Сова ночью', 'prostye'], ['tyulpany', 'Букет тюльпанов', 'prostye'], ['cherepaha', 'Черепаха на пляже', 'prostye'], ['snegovik', 'Снеговик и птицы', 'prostye'], ['korgi', 'Корги с мячом', 'prostye'], ['rybka', 'Рыбка', 'prostye'],
   ['kot', 'Кот в цветах', 'podrobnye'], ['domik', 'Домик с садом', 'podrobnye'], ['princessa', 'Принцесса у замка', 'podrobnye'], ['dinozavr', 'Динозавр', 'podrobnye'], ['babochka', 'Бабочка', 'podrobnye'], ['rybki', 'Рыбки и кораллы', 'podrobnye'], ['popugay', 'Попугай', 'podrobnye'], ['lisa', 'Лиса в осеннем лесу', 'podrobnye'], ['pozharnaya', 'Пожарная машина', 'podrobnye'], ['traktor', 'Трактор на ферме', 'podrobnye'], ['parovozik', 'Паровозик на мосту', 'podrobnye'],

@@ -7,10 +7,10 @@ const DIR = new URL('../scripts/risunki/nomera/', import.meta.url);
 
 test('по номерам: номера и цвета сходятся', () => {
   const files = readdirSync(DIR).filter((f) => f.endsWith('.json'));
-  assert.equal(files.length, 24);
+  assert.equal(files.length, 28);
   for (const f of files) {
     const { w, h, ink, colors, nums } = JSON.parse(readFileSync(new URL(f, DIR), 'utf8'));
-    assert.ok(ink.length > 1000 && colors.length >= 4 && colors.length <= 11, f);
+    assert.ok(ink.length > 1000 && colors.length >= 3 && colors.length <= 11, f);
     assert.equal(new Set(colors.map((c) => c.name)).size, colors.length, f);
     assert.ok(colors.every((c) => c.d && /^#[0-9a-f]{6}$/.test(c.hex) && c.name !== 'белый'), f);
     const used = new Set(nums.map((n) => n[3]));

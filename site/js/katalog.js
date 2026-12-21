@@ -35,7 +35,7 @@ async function draw() {
   try {
     const found = find(await load(), q);
     if (input.value.trim() !== q) return; // пока грузилось, запрос поменяли
-    note.textContent = found.length ? `Нашлось: ${found.length}. Нажмите на лист, и он скачается.` : 'Ничего не нашлось. Попробуйте одно слово: «зима», «кот», «календарь».';
+    note.textContent = found.length ? `Нашлось: ${found.length}. Карточка раздела откроет подборку, карточка листа скачает PDF.` : 'Ничего не нашлось. Попробуйте одно слово: «зима», «кот», «календарь».';
     const kids = found.slice(0, shown).map(card);
     if (found.length > shown) {
       const more = el('button', { type: 'button', className: 'btn', textContent: `Показать ещё ${Math.min(STEP, found.length - shown)}` });
