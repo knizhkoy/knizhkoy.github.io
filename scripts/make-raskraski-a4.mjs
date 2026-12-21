@@ -25,6 +25,8 @@ export const THEMES = {
   rusalki: ['Русалочки', [['rusalochka-privet', 'Русалочка машет рукой'], ['rusalochka-i-delfin', 'Русалочка и дельфин'], ['rusalochka-poet', 'Русалочка поёт'], ['rusalochka-na-konke', 'На морском коньке'], ['rusalochka-i-zhemchug', 'Русалочка и жемчуг'], ['rusalochka-chitaet', 'Русалочка и черепаха читают'], ['rusalochka-noch', 'Русалочка ночью у моря'], ['podvodnyy-zamok', 'Подводный замок'], ['rusalochka', 'Русалочка']]],
   nasekomye: ['Насекомые', [['gusenichka', 'Гусеничка'], ['babochka', 'Бабочка'], ['bozhya-korovka', 'Божья коровка'], ['kuznechik', 'Кузнечик'], ['strekoza', 'Стрекоза'], ['muravi', 'Муравьи'], ['pchela', 'Пчела'], ['pchely-i-uley', 'Пчёлы и улей'], ['zhuk-olen', 'Жук-олень'], ['prevrashchenie-babochki', 'Как появляется бабочка'], ['pauchok', 'Паучок на паутине'], ['ulitka', 'Улитка под грибом']]],
   doma: ['Дома', [['dom-prostoy', 'Простой домик'], ['domik', 'Домик'], ['dom-derevenskiy', 'Деревенский дом'], ['dom-gorodskoy', 'Городской дом и площадка'], ['dom-vnutri', 'Дом внутри'], ['dom-na-dereve', 'Домик на дереве'], ['dom-zimoy', 'Дом зимой'], ['dom-mayak', 'Маяк на скале'], ['dom-terem', 'Сказочный терем'], ['teremok', 'Теремок'], ['izbushka', 'Избушка в снегу'], ['zamok', 'Замок на облаке']]],
+  poezda: ['Поезда', [['parovozik-so-zveryatami', 'Паровозик со зверятами'], ['poezd-na-mostu', 'Поезд на мосту'], ['parovoz', 'Паровоз'], ['skorostnoy-poezd', 'Скоростной поезд'], ['gruzovoy-poezd', 'Товарный поезд'], ['vokzal', 'На вокзале']]],
+  samolety: ['Самолёты', [['samoletik-s-mishkoy', 'Мишка-лётчик'], ['samolet-nad-gorami', 'Самолёт над горами'], ['aeroport', 'В аэропорту'], ['gidrosamolet', 'Гидросамолёт на озере'], ['samolet', 'Самолёт'], ['samolety-parad', 'Самолёты на параде'], ['vertolet', 'Вертолёт'], ['letchik', 'Лётчик'], ['parashyutist', 'Парашютист']]],
   denrozhdeniya: ['День рождения', [['dr-tort', 'Праздничный торт'], ['dr-medvezhonok', 'Медвежонок с шарами'], ['dr-zaychik', 'Зайчик с кексом'], ['dr-prazdnik', 'Задуваем свечи'], ['dr-podarki', 'Гора подарков'], ['dr-kloun', 'Клоун жонглирует'], ['edinorog-den-rozhdeniya', 'День рождения единорога'], ['tort', 'Торт со свечками'], ['sladosti', 'Весёлые сладости'], ['morozhenoe', 'Мороженое']]],
   roboty: ['Роботы', [['robot-prostoy', 'Простой робот'], ['robot-s-cvetkom', 'Робот с цветком'], ['robot-sobaka', 'Робот-собака'], ['robot-kosmonavt', 'Робот на другой планете'], ['robot-povar', 'Робот-повар'], ['robot-v-masterskoy', 'Собираем робота'], ['robot-sadovnik', 'Робот-садовник'], ['robot-dinozavr', 'Робот-динозавр'], ['robot-futbol', 'Роботы играют в футбол'], ['robot-chitaet', 'Робот читает книгу'], ['robot', 'Робот']]],
   edinorogi: ['Единороги', [['edinorog-na-raduge', 'Единорог на радуге'], ['edinorog-v-venke', 'Единорог в венке'], ['edinorog-spit', 'Единорог спит на облаке'], ['edinorog-mama-i-malysh', 'Мама-единорог и малыш'], ['edinorog-den-rozhdeniya', 'День рождения единорога'], ['edinorog-nad-zamkom', 'Крылатый единорог'], ['devochka-i-edinorog', 'Девочка и единорог'], ['edinorog-i-morozhenoe', 'Единорог и мороженое'], ['edinorog-na-karuseli', 'Единорог на карусели'], ['edinorog-zimoy', 'Единорог зимой'], ['edinorog', 'Единорог'], ['princessa-i-edinorog', 'Принцесса и единорог']]],
@@ -65,6 +67,7 @@ const pick = (s) => s.split(' ').map((n) => {
 THEMES.starshim[1].push(...pick('planety lunohod teleskop shlyupka kot-pirat snezhki na-katke lyzhnik meduzy akula skeytbord parazavrolof'));
 THEMES.goda34 = ['Детям 3–4 лет', pick('kotenok shchenok homyak medved lev kit pingvin osminog snegir bozhya-korovka snegovik korzina-fruktov robot samosval musorovoz betonomeshalka podvodnaya-lodka zamok')];
 THEMES.goda45 = ['Детям 4–5 лет', pick('lisa zayac belka sova petuh kurica korova porosenok slon zhiraf obezyana delfin cherepaha dinozavrik triceratops tirannozavr pozharnaya-mashina traktor parovoz raketa babochka edinorog kolobok teremok')];
+THEMES.goda67 = ['Детям 6–7 лет', pick('robot-s-cvetkom robot-kosmonavt robot-sobaka robot-sadovnik dom-na-dereve dom-terem dom-mayak rusalochka-i-delfin loshad-pryzhok loshad-skachet dalmatinec haski dr-medvezhonok dr-podarki edinorog-na-raduge spinozavr brahiozavr poezd-na-mostu samolet-nad-gorami samoletik-s-mishkoy koshka-s-kotyatami princessa-s-kotenkom sobaki-kosmonavty skazka-tri-porosenka')];
 THEMES.goda78 = ['Детям 7–8 лет', pick('popugay-pirat kapitan yunga osminog-pirat karta-sokrovishch ostrov-sokrovishch kosmicheskaya-stanciya nevesomost start-rakety ankilozavr diplodok velociraptor medved-v-berloge izbushka kot-u-okna kormushka-dlya-ptic vorona-i-lisica kot-v-sapogah nyryalshchik velosipedist basketbolist tennisistka morskoy-konek zebra')];
 THEMES.devochkam = ['Для девочек', pick('princessa feya rusalochka edinorog poni zamok balerina gimnastka figuristka chaepitie naezdnica kotenok kotyata shchenok babochka buket lebed pavlin piratka snegurochka pervoklassnica vrach morozhenoe tort')];
 THEMES.malchikam = ['Для мальчиков', pick('pozharnaya-mashina policeyskaya-mashina gonochnaya-mashina motocikl traktor ekskavator samosval parovoz samolet vertolet tank robot raketa na-lune lunohod pirat kapitan rycar drakon tirannozavr spinozavr futbolist hokkeist skeytbord')];
@@ -104,7 +107,10 @@ export const PAGES = {
   maslenitsa: ['maslenica'],
   '3-4-goda': ['goda34'],
   '4-5-let': ['goda45'],
+  '6-7-let': ['goda67'],
   '7-8-let': ['goda78'],
+  poezda: ['poezda'],
+  samolety: ['samolety'],
   'dlya-devochek': ['devochkam'],
   'dlya-malchikov': ['malchikam'],
 };
