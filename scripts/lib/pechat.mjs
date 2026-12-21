@@ -54,7 +54,7 @@ export async function run(jobs) {
 export const card = (f, t, alt) => `    <li><a href="${f}.pdf" download><img src="${f}.webp" width="320" height="320" alt="${alt}" loading="lazy"><span>${t}</span></a></li>`;
 /** Карточки между метками <!-- kletki:раздел -->. */
 export function fillPics(file, cards) {
-  const html = readFileSync(file, 'utf8').replace(/<!-- kletki:([\w-]+) -->[\s\S]*?<!-- \/kletki:\1 -->/g, (_, key) => `<!-- kletki:${key} -->\n  <ul class="pics">\n${cards[key].join('\n')}\n  </ul>\n  <!-- /kletki:${key} -->`);
+  const html = readFileSync(file, 'utf8').replace(/<!-- kletki:([\w-]+) -->[\s\S]*?<!-- \/kletki:\1 -->/g, (m, key) => (cards[key] ? `<!-- kletki:${key} -->\n  <ul class="pics">\n${cards[key].join('\n')}\n  </ul>\n  <!-- /kletki:${key} -->` : m)); // чужие разделы на странице не трогаем
   writeFileSync(`${file}.tmp`, html); // оборвётся посередине — прежняя страница останется целой
   renameSync(`${file}.tmp`, file);
   console.log('страница', file);

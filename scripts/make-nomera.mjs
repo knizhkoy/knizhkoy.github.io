@@ -55,5 +55,8 @@ for (const [id, name, group] of NOMERA) {
   (cards[group] ??= []).push(card(file, name, `Раскраска по номерам: ${name.toLowerCase().replace('дед мороз', 'Дед Мороз')}`));
 }
 jobs.push((p) => writePdf(p, `${N}nomera-vse.pdf`, 'Раскраски по номерам', [...all.map((x) => x[0]), ...all.map((x) => x[1])]));
-await run(jobs);
-if (existsSync(`${N}index.html`)) fillPics(`${N}index.html`, cards);
+// Список NOMERA берёт и make-matraskraski.mjs: при импорте ничего не собираем
+if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
+  await run(jobs);
+  if (existsSync(`${N}index.html`)) fillPics(`${N}index.html`, cards);
+}
