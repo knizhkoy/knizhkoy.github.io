@@ -1104,6 +1104,20 @@ test('раскраски: выбранные листы скачиваются �
   await expect(page.locator('#albom')).toBeHidden();
 });
 
+test('лупа: лист видно крупно до скачивания, листы переключаются', async ({ page }) => {
+  await page.goto('shablony/naydi-lishnee/');
+  await page.locator('.lupa').first().click();
+  const box = page.locator('dialog.prosmotr');
+  await expect(box.locator('small')).toHaveText('Лист 1 из 2');
+  await expect(box.locator('img')).toHaveAttribute('src', /^blob:/);
+  await expect(box.locator('a')).toHaveAttribute('href', /lishnee-1\.pdf$/);
+  await box.locator('[data-step="1"]').click();
+  await expect(box.locator('small')).toHaveText('Лист 2 из 2');
+  await expect(box.locator('[data-step="1"]')).toBeDisabled();
+  await box.locator('[data-close]').click();
+  await expect(box).toBeHidden();
+});
+
 test('рисунок по клеточкам из фото: образец и лист по номерам', async ({ page }) => {
   await page.goto('shablony/foto-po-kletochkam/');
   await expect(page.locator('#foto-more')).toBeHidden();

@@ -14,3 +14,6 @@ document.querySelectorAll('[data-share]').forEach((button) => {
     setTimeout(() => (button.textContent = label), 4000);
   });
 });
+
+// Карточки с листами: лупа, чтобы рассмотреть лист до скачивания
+if (document.querySelector('.pics a[download]')) import('./prosmotr.js');

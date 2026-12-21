@@ -82,6 +82,7 @@ export function pdfThumbs(bytes, { size = 380 } = {}) {
   }
 
   return {
+    pages: () => doc().then((d) => d.numPages),
     get(n, urgent = true) {
       let job = jobs.get(n);
       if (!job) {
