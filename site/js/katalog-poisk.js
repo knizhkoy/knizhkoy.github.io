@@ -1,24 +1,33 @@
-// Поиск по каталогу листов: без окончаний, «ё» равно «е», сначала листы, где есть все слова запроса, а если таких нет — где есть хотя бы половина.
-const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
+// Поиск по каталогу: без окончаний, «ё» равно «е». Сначала разделы, где запрос есть в названии, потом листы.
+// Если нет ничего со всеми словами запроса — показываем то, где есть хотя бы половина.
 const SKIP = new Set(['для', 'на', 'в', 'и', 'с', 'из', 'по', 'к', 'распечатать', 'скачать', 'бесплатно', 'шаблон', 'шаблоны', 'детей', 'а4']);
+/** Обороты, которые люди пишут не теми словами, что на листах. */
+const SAME = [
+  [/обучени\S* грамот\S*/g, 'прописи буквы'], // не про наградные грамоты
+  [/малыш(ам|ей|у|ами)(?=\s|$)/g, '3 лет'], // не про книжки-малышки
+];
+const tokens = (s) => s.toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter(Boolean).map((w) => (w === 'года' || w === 'годика' ? 'лет' : w));
 /** Основа слова: длинным словам отрезаем окончание. */
-export const stem = (w) => (w.length > 6 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w);
+export const stem = (w) => {
+  const cut = w.replace(/(ая|яя|ую|юю|ые|ие|ый|ий|ой|ов|ев|ами|ями)$/, '');
+  if (cut !== w && w.length > 4 && cut.length > 2) return cut;
+  return w.length > 6 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w;
+};
+const hit = (list, w) => list.some((v) => (w === 'лет' || /^\d+$/.test(w) ? v === w : v.startsWith(w))); // «1» — это не «10», «лет» — не «лето»
+
+/** list — katalog.json: t название, w подпись, g слова для поиска, p: 1 — лист делают под себя, 2 — раздел. */
 export function find(list, query) {
-  const all = norm(query).split(/[^a-zа-я0-9]+/).filter(Boolean);
+  const all = tokens(SAME.reduce((q, [a, b]) => q.replace(a, b), query.toLowerCase()));
   const words = all.filter((w) => !SKIP.has(w)).map(stem);
   if (!words.length) return all.length ? list : [];
   const hits = list
     .map((x, i) => {
-      const t = norm(x.t).split(/[^a-zа-я0-9]+/);
-      const rest = norm(`${x.w} ${x.g}`).split(/[^a-zа-я0-9]+/);
-      let score = x.p ? 0.5 : 0;
-      let miss = 0;
-      for (const w of words) {
-        if (t.some((v) => v.startsWith(w))) score += 3;
-        else if (rest.some((v) => v.startsWith(w))) score += 1;
-        else miss++;
-      }
-      return { x, score, miss, i };
+      const t = tokens(x.t);
+      const rest = tokens(`${x.w} ${x.g}`);
+      const inTitle = words.filter((w) => hit(t, w)).length;
+      const inRest = words.filter((w) => !hit(t, w) && hit(rest, w)).length;
+      const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) : x.p ? 0.5 : 0;
+      return { x, score: base + inTitle * 3 + inRest, miss: words.length - inTitle - inRest, i };
     })
     .filter((r) => r.miss <= words.length / 2 && r.miss < words.length);
   const best = Math.min(...hits.map((r) => r.miss));

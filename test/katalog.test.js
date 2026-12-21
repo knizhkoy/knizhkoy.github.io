@@ -40,6 +40,10 @@ test('поиск находит по обычным словам', () => {
     assert.ok(r.length, `«${q}» — пусто`);
     assert.ok(r.slice(0, 6).some((x) => x.t.includes(word)), `«${q}»: ${r.slice(0, 4).map((x) => x.t).join(', ')}`);
   }
+  for (const [q, u] of [
+    ['1 класс', 'primery-1-klass/'], ['зима', 'raskraski/zima/'], ['раскраска для 4 лет', 'raskraski/3-4-goda/'], ['раскраски 4 года', 'raskraski/3-4-goda/'], ['обучение грамоте', 'propisi/'],
+    ['малышам', 'raskraski/malysham/'], ['состав числа', 'sostav-chisla/'], ['лабиринты', 'labirinty/'], ['раскраски космос', 'raskraski/kosmos/'], ['лист в клетку', 'list-v-kletku/'], ['грамота', 'gramoty/'], ['папки передвижки', 'papki-peredvizhki/'],
+  ]) assert.ok(find(list, q).slice(0, 3).some((x) => x.u === u), `«${q}»: раздел ${u} не в первой тройке, а там ${find(list, q).slice(0, 3).map((x) => x.u).join(', ')}`);
   assert.deepEqual(find(list, ''), []);
   assert.deepEqual(find(list, 'абракадабра'), []);
   assert.equal(find(list, 'шаблоны').length, list.length);

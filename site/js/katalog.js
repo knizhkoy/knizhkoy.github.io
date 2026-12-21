@@ -1,4 +1,5 @@
-// Библиотека листов на /shablony/: поиск и кнопки тем. Список — shablony/katalog.json.
+// Библиотека листов на /shablony/: поиск и кнопки тем. Список — shablony/katalog.json. Запрос живёт в адресе (?q=зима):
+// его видно после «назад», и на поиск можно дать ссылку.
 import { find } from './katalog-poisk.js';
 import { goal } from './stats.js';
 
@@ -18,13 +19,14 @@ const el = (tag, props = {}, ...kids) => {
   return e;
 };
 const card = ({ u, t, w, i, p }) => {
-  const a = el('a', { href: u }, el('img', { src: i, width: 320, height: 224, alt: '', loading: 'lazy' }), el('b', { textContent: t }), el('span', { textContent: p ? `сделать: ${w}` : w }));
+  const a = el('a', { href: u }, el('img', { src: i, width: 320, height: 224, alt: '', loading: 'lazy' }), el('b', { textContent: t }), el('span', { textContent: p === 2 ? `раздел: ${w}` : p ? `сделать: ${w}` : w }));
   if (!p) a.download = '';
   return a;
 };
 async function draw() {
   const q = input.value.trim();
   for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.q === q));
+  history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
   if (!q) {
     out.replaceChildren();
     note.textContent = '';
@@ -33,7 +35,7 @@ async function draw() {
   try {
     const found = find(await load(), q);
     if (input.value.trim() !== q) return; // пока грузилось, запрос поменяли
-    note.textContent = found.length ? `Нашлось: ${found.length}. Нажмите на картинку, чтобы скачать.` : 'Ничего не нашлось. Попробуйте одно слово: «зима», «кот», «календарь».';
+    note.textContent = found.length ? `Нашлось: ${found.length}. Нажмите на лист, и он скачается.` : 'Ничего не нашлось. Попробуйте одно слово: «зима», «кот», «календарь».';
     const kids = found.slice(0, shown).map(card);
     if (found.length > shown) {
       const more = el('button', { type: 'button', className: 'btn', textContent: `Показать ещё ${Math.min(STEP, found.length - shown)}` });
@@ -66,4 +68,7 @@ for (const c of chips) {
     goal('click', { mode: 'katalog', kind: c.dataset.q });
   });
 }
-if (input.value) draw(); // вернулись кнопкой «назад»
+// Книжки-малышки переехали на свою страницу: старые ссылки вида /shablony/#ptitsy ведут туда же
+if (/^#[a-z]+$/.test(location.hash) && !document.querySelector(location.hash)) location.replace(`knizhki-malyshki/${location.hash}`);
+input.value ||= new URLSearchParams(location.search).get('q') ?? '';
+if (input.value) draw();

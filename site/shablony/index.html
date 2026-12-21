@@ -47,212 +47,91 @@
   </div>
 </header>
 
-<main class="wrap article">
+<main class="wrap article wide">
   <h1>Шаблоны для печати: скачать и распечатать</h1>
   <p>Библиотека листов А4 для дома, детского сада и школы. Найдите нужное, нажмите на картинку и печатайте. Бесплатно и без регистрации.</p>
 
   <form id="katalog" class="katalog" role="search">
     <label for="katalog-q">Что нужно распечатать?</label>
-    <input id="katalog-q" type="search" placeholder="например: зима, кот, календарь" autocomplete="off">
+    <input id="katalog-q" type="search" placeholder="например: зима, 1 класс, кот" autocomplete="off">
     <div class="chips">
-      <button type="button" data-q="раскраска">Раскраски</button>
-      <button type="button" data-q="календарь">Календари</button>
-      <button type="button" data-q="новый год">Новый год</button>
-      <button type="button" data-q="детский сад">Детский сад</button>
-      <button type="button" data-q="школа">Школа</button>
-      <button type="button" data-q="малышам">Малышам</button>
+      <button type="button" data-q="зима">Зима</button>
       <button type="button" data-q="животные">Животные</button>
-    <button type="button" data-q="космос">Космос</button>
-    <button type="button" data-q="море">Море</button>
+      <button type="button" data-q="космос">Космос</button>
+      <button type="button" data-q="новый год">Новый год</button>
+      <button type="button" data-q="лабиринт">Лабиринты</button>
+      <button type="button" data-q="примеры">Примеры</button>
       <button type="button" data-q="по клеточкам">По клеточкам</button>
-      <button type="button" data-q="вырезать">Вырезать</button>
+      <button type="button" data-q="календарь">Календарь</button>
       <button type="button" data-q="маска">Маски</button>
       <button type="button" data-q="грамота">Грамоты</button>
-      <button type="button" data-q="зима">Зима</button>
+      <button type="button" data-q="вырезать">Вырезать</button>
     </div>
     <p id="katalog-note" role="status"></p>
   </form>
   <div id="katalog-out" class="picks"></div>
 
-  <h2>Разделы</h2>
-  <nav class="picks" aria-label="Разделы">
+  <h2>Кому листы?</h2>
+  <div class="komu">
+    <section>
+      <h3>Малышу 2–&#8288;4&nbsp;лет</h3>
+      <ul><li><a href="raskraski/malysham/">Раскраски 2–3 года</a></li><li><a href="raskraski/3-4-goda/">Раскраски 3–4 года</a></li><li><a href="labirinty/#prostye">Простые лабиринты</a></li><li><a href="propisi/">Линии и дорожки для руки</a></li></ul>
+    </section>
+    <section>
+      <h3>Дошкольнику 5–&#8288;7&nbsp;лет</h3>
+      <ul><li><a href="raskraski/5-7-let/">Раскраски 5–7 лет</a></li><li><a href="graficheskiy-diktant/">Графические диктанты</a></li><li><a href="labirinty/">Лабиринты</a></li><li><a href="sostav-chisla/">Состав числа</a></li></ul>
+    </section>
+    <section>
+      <h3>В группу детского сада</h3>
+      <ul><li><a href="detskiy-sad/">Папка воспитателя</a></li><li><a href="raskraski/">Раскраски по темам недели</a></li><li><a href="papki-peredvizhki/">Папки-передвижки</a></li><li><a href="maski/">Маски для утренника</a></li></ul>
+    </section>
+    <section>
+      <h3>В 1–2 класс</h3>
+      <ul><li><a href="primery-1-klass/">Примеры с ответами</a></li><li><a href="matematicheskie-raskraski/">Раскраски с примерами</a></li><li><a href="tablica-umnozheniya/">Таблица умножения</a></li><li><a href="list-v-lineyku/">Листы в линейку</a></li></ul>
+    </section>
+  </div>
+
+  <h2 id="risovat">Рисовать и вырезать</h2>
+  <nav class="picks" aria-label="Рисовать и вырезать">
     <a href="raskraski/"><img src="raskraski/raskraska-lev.webp" width="320" height="320" alt="" loading="lazy"><b>Раскраски</b><span>259 листов: котики, космос, праздники</span></a>
-    <a href="kalendari-2027/"><img src="kalendari-2027/kalendar-2027-detskiy.webp" width="640" height="448" alt="" loading="lazy"><b>Календари 2027</b><span>на год, по месяцам, карманные</span></a>
-    <a href="gramoty/"><img src="gramoty/gramota-klassicheskaya.webp" width="640" height="448" alt="" loading="lazy"><b>Грамоты и дипломы</b><span>вписать имя или пустой бланк</span></a>
-    <a href="papki-peredvizhki/"><img src="papki-peredvizhki/papka-peredvizhka-zima.webp" width="640" height="448" alt="" loading="lazy"><b>Папки-передвижки</b><span>для родительского уголка</span></a>
-    <a href="detskiy-sad/"><img src="detskiy-sad/loto.webp" width="640" height="448" alt="" loading="lazy"><b>Папка воспитателя</b><span>карточки, лото, шкафчики</span></a>
-    <a href="maski/"><img src="maski/maska-tigr.webp" width="320" height="224" alt="" loading="lazy"><b>Маски зверей</b><span>набор для утренника и сказки</span></a>
-    <a href="vyrezalki/"><img src="vyrezalki/snezhinki-trafarety.webp" width="640" height="448" alt="" loading="lazy"><b>Вырезать из бумаги</b><span>снежинки, коробочка, кубик</span></a>
-    <a href="propisi/"><img src="propisi/propisi-bukvy.webp" width="640" height="448" alt="" loading="lazy"><b>Прописи</b><span>буквы, цифры, имя ребёнка</span></a>
-    <a href="sostav-chisla/"><img src="sostav-chisla/sostav-chisla-domiki.webp" width="320" height="320" alt="" loading="lazy"><b>Состав числа</b><span>домики, карточки, по числам</span></a>
-    <a href="primery-1-klass/"><img src="primery-1-klass/list-primery-do-10.webp" width="320" height="320" alt="" loading="lazy"><b>Примеры для 1 класса</b><span>до 10, до 20, с ответами</span></a>
-    <a href="labirinty/"><img src="labirinty/labirint-srednie-1.webp" width="320" height="320" alt="" loading="lazy"><b>Лабиринты</b><span>36 листов и свой лабиринт</span></a>
-    <a href="graficheskiy-diktant/"><img src="graficheskiy-diktant/diktant-raketa.webp" width="320" height="320" alt="" loading="lazy"><b>Графические диктанты</b><span>24 рисунка с ответами</span></a>
     <a href="risunki-po-kletochkam/"><img src="risunki-po-kletochkam/kletochki-kotik.webp" width="320" height="320" alt="" loading="lazy"><b>Рисунки по клеточкам</b><span>34 схемы: котик, ёлка, сердечко</span></a>
     <a href="matematicheskie-raskraski/"><img src="matematicheskie-raskraski/primery-do-10-yabloko.webp" width="320" height="320" alt="" loading="lazy"><b>Раскраски с примерами</b><span>до 10, до 20 и умножение</span></a>
+    <a href="maski/"><img src="maski/maska-tigr.webp" width="320" height="224" alt="" loading="lazy"><b>Маски зверей</b><span>набор для утренника и сказки</span></a>
+    <a href="vyrezalki/"><img src="vyrezalki/snezhinki-trafarety.webp" width="640" height="448" alt="" loading="lazy"><b>Вырезать из бумаги</b><span>снежинки, коробочка, кубик</span></a>
+  </nav>
+
+  <h2 id="schitat">Считать, писать, думать</h2>
+  <nav class="picks" aria-label="Считать, писать, думать">
+    <a href="sostav-chisla/"><img src="sostav-chisla/sostav-chisla-domiki.webp" width="320" height="320" alt="" loading="lazy"><b>Состав числа</b><span>домики, карточки, по числам</span></a>
+    <a href="primery-1-klass/"><img src="primery-1-klass/list-primery-do-10.webp" width="320" height="320" alt="" loading="lazy"><b>Примеры для 1 класса</b><span>до 10, до 20, с ответами</span></a>
     <a href="tablica-umnozheniya/"><img src="tablica-umnozheniya/tablica-umnozheniya.webp" width="640" height="448" alt="" loading="lazy"><b>Таблица умножения</b><span>и тренажёр с ответами</span></a>
+    <a href="propisi/"><img src="propisi/propisi-bukvy.webp" width="640" height="448" alt="" loading="lazy"><b>Прописи</b><span>буквы, цифры, имя ребёнка</span></a>
+    <a href="graficheskiy-diktant/"><img src="graficheskiy-diktant/diktant-raketa.webp" width="320" height="320" alt="" loading="lazy"><b>Графические диктанты</b><span>24 рисунка с ответами</span></a>
+    <a href="labirinty/"><img src="labirinty/labirint-srednie-1.webp" width="320" height="320" alt="" loading="lazy"><b>Лабиринты</b><span>36 листов и свой лабиринт</span></a>
+  </nav>
+
+  <h2 id="sad-i-shkola">Для сада и школы</h2>
+  <nav class="picks" aria-label="Для сада и школы">
+    <a href="detskiy-sad/"><img src="detskiy-sad/loto.webp" width="640" height="448" alt="" loading="lazy"><b>Папка воспитателя</b><span>карточки, лото, шкафчики</span></a>
+    <a href="papki-peredvizhki/"><img src="papki-peredvizhki/papka-peredvizhka-zima.webp" width="640" height="448" alt="" loading="lazy"><b>Папки-передвижки</b><span>для родительского уголка</span></a>
+    <a href="gramoty/"><img src="gramoty/gramota-klassicheskaya.webp" width="640" height="448" alt="" loading="lazy"><b>Грамоты и дипломы</b><span>вписать имя или пустой бланк</span></a>
+    <a href="knizhki-malyshki/"><img src="knizhka-malyshka-novyy-god-v-moey-seme.webp" width="640" height="453" alt="" loading="lazy"><b>Книжки-малышки</b><span>17 шаблонов из одного листа</span></a>
+    <a href="raspisanie-urokov/"><img src="raspisanie-urokov/raspisanie-urokov-zveri.webp" width="640" height="448" alt="" loading="lazy"><b>Расписание уроков</b><span>шесть бланков</span></a>
     <a href="list-v-lineyku/"><img src="list-v-lineyku/list-v-lineyku-8-mm-s-polyami.webp" width="320" height="320" alt="" loading="lazy"><b>Листы в линейку</b><span>широкая, узкая, косая, ноты</span></a>
     <a href="list-v-kletku/"><img src="list-v-kletku/list-v-kletku-5-mm-s-polyami.webp" width="320" height="320" alt="" loading="lazy"><b>Листы в клетку</b><span>5, 7, 10 мм, миллиметровка</span></a>
-    <a href="raspisanie-urokov/"><img src="raspisanie-urokov/raspisanie-urokov-zveri.webp" width="640" height="448" alt="" loading="lazy"><b>Расписание уроков</b><span>шесть бланков</span></a>
+  </nav>
+
+  <h2 id="prazdniki">Праздники и календари</h2>
+  <nav class="picks" aria-label="Праздники и календари">
+    <a href="kalendari-2027/"><img src="kalendari-2027/kalendar-2027-detskiy.webp" width="640" height="448" alt="" loading="lazy"><b>Календари 2027</b><span>на год, по месяцам, карманные</span></a>
     <a href="novyy-god/"><img src="novyy-god/novogodnie-raskraski.webp" width="640" height="448" alt="" loading="lazy"><b>К Новому году</b><span>гирлянда, окна, карточки</span></a>
     <a href="pismo-dedu-morozu/"><img src="pismo-dedu-morozu/pismo-dedu-morozu.webp" width="640" height="448" alt="" loading="lazy"><b>Письмо Деду Морозу</b><span>ответ и конверт</span></a>
     <a href="otkrytka-23-fevralya/"><img src="otkrytka-23-fevralya/otkrytka-23-fevralya-korabl.webp" width="640" height="448" alt="" loading="lazy"><b>Открытки на 23 Февраля</b><span>из одного листа</span></a>
     <a href="otkrytka-8-marta/"><img src="otkrytka-8-marta/otkrytka-8-marta-tyulpany.webp" width="640" height="448" alt="" loading="lazy"><b>Открытки на 8 Марта</b><span>из одного листа</span></a>
-    <a href="#malyshki"><img src="knizhka-malyshka-novyy-god-v-moey-seme.webp" width="640" height="453" alt="" loading="lazy"><b>Книжки-малышки</b><span>шаблоны для школы, ниже</span></a>
   </nav>
 
-  <h2 id="malyshki">Книжки-малышки из одного листа</h2>
-  <p>Распечатать один лист А4, сложить, сделать один надрез — и готова книжка на 8 страниц. Ребёнок рисует и пишет сам, шаблон подсказывает, о чём каждая страница. Верхний ряд на листе вверх ногами: так и нужно.</p>
-  <p>Своё название и имя на обложке — <a href="../knizhka-iz-lista/#shablon">впишите здесь</a>.</p>
 
-  <!-- templates:start -->
-  <h2>Зима и каникулы</h2>
-  <div class="tpls">
-  <div class="tpl" id="novyygod">
-    <a href="knizhka-malyshka-novyy-god-v-moey-seme.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-novyy-god-v-moey-seme.webp" width="640" height="453" alt="Шаблон книжки-малышки «Новый год в моей семье» на листе А4" loading="lazy"></a>
-    <h3>Новый год в моей семье</h3>
-    <p class="who">1–4 класс</p>
-    <p class="pages">Страницы: Как мы готовимся · Что украшаем · Что готовим · Кого поздравляем · Наша традиция · Моё пожелание</p>
-    <p><a class="btn primary" href="knizhka-malyshka-novyy-god-v-moey-seme.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="kanikuly">
-    <a href="knizhka-malyshka-zimnie-kanikuly.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-zimnie-kanikuly.webp" width="640" height="453" alt="Шаблон книжки-малышки «Зимние каникулы» на листе А4" loading="lazy"></a>
-    <h3>Зимние каникулы</h3>
-    <p class="who">1–4 класс</p>
-    <p class="pages">Страницы: Мой план · На улице · Дома · С кем я увиделся · Самый смешной день · Что я запомню</p>
-    <p><a class="btn primary" href="knizhka-malyshka-zimnie-kanikuly.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="zima">
-    <a href="knizhka-malyshka-bezopasnaya-zima.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-bezopasnaya-zima.webp" width="640" height="453" alt="Шаблон книжки-малышки «Безопасная зима» на листе А4" loading="lazy"></a>
-    <h3>Безопасная зима</h3>
-    <p class="who">окружающий мир, классный час</p>
-    <p class="pages">Страницы: Гололёд · Горка · Тонкий лёд · Сосульки · Темно на улице · Кого позвать на помощь</p>
-    <p><a class="btn primary" href="knizhka-malyshka-bezopasnaya-zima.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="kniga">
-    <a href="knizhka-malyshka-kniga-na-kanikuly.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-kniga-na-kanikuly.webp" width="640" height="453" alt="Шаблон книжки-малышки «Книга на каникулы» на листе А4" loading="lazy"></a>
-    <h3>Книга на каникулы</h3>
-    <p class="who">литературное чтение</p>
-    <p class="pages">Страницы: Название и автор · Главный герой · Где всё происходит · Что случилось · Любимый момент · Кому посоветую</p>
-    <p><a class="btn primary" href="knizhka-malyshka-kniga-na-kanikuly.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="ptitsy">
-    <a href="knizhka-malyshka-zimuyushchie-pticy.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-zimuyushchie-pticy.webp" width="640" height="453" alt="Шаблон книжки-малышки «Зимующие птицы» на листе А4" loading="lazy"></a>
-    <h3>Зимующие птицы</h3>
-    <p class="who">окружающий мир</p>
-    <p class="pages">Страницы: Синица · Снегирь · Воробей · Сорока · Чем кормить птиц зимой · Моя кормушка</p>
-    <p><a class="btn primary" href="knizhka-malyshka-zimuyushchie-pticy.pdf" download>Скачать PDF</a></p>
-  </div>
-  </div>
-  <h2>К урокам</h2>
-  <div class="tpls">
-  <div class="tpl" id="semya">
-    <a href="knizhka-malyshka-moya-semya.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-moya-semya.webp" width="640" height="453" alt="Шаблон книжки-малышки «Моя семья» на листе А4" loading="lazy"></a>
-    <h3>Моя семья</h3>
-    <p class="who">1–2 класс, окружающий мир</p>
-    <p class="pages">Страницы: Кто в нашей семье · Мама и папа · Бабушки и дедушки · Любимый праздник · Что мы делаем вместе · Герб нашей семьи</p>
-    <p><a class="btn primary" href="knizhka-malyshka-moya-semya.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="professiya">
-    <a href="knizhka-malyshka-kem-ya-hochu-stat.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-kem-ya-hochu-stat.webp" width="640" height="453" alt="Шаблон книжки-малышки «Кем я хочу стать» на листе А4" loading="lazy"></a>
-    <h3>Кем я хочу стать</h3>
-    <p class="who">2–4 класс, окружающий мир</p>
-    <p class="pages">Страницы: Моя профессия · Что делает этот человек · Инструменты и форма · Где он работает · Кому помогает · Почему мне нравится</p>
-    <p><a class="btn primary" href="knizhka-malyshka-kem-ya-hochu-stat.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="rasteniya">
-    <a href="knizhka-malyshka-beregite-rasteniya.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-beregite-rasteniya.webp" width="640" height="453" alt="Шаблон книжки-малышки «Берегите растения» на листе А4" loading="lazy"></a>
-    <h3>Берегите растения</h3>
-    <p class="who">3 класс, окружающий мир</p>
-    <p class="pages">Страницы: Зачем нужны растения · Растения моего края · Красная книга · Чем люди вредят растениям · Как беречь растения · Что могу сделать я</p>
-    <p><a class="btn primary" href="knizhka-malyshka-beregite-rasteniya.pdf" download>Скачать PDF</a></p>
-    <p><a href="beregite-rasteniya/">Что писать на страницах, пример →</a></p>
-  </div>
-  <div class="tpl" id="zhivotnye">
-    <a href="knizhka-malyshka-beregite-zhivotnyh.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-beregite-zhivotnyh.webp" width="640" height="453" alt="Шаблон книжки-малышки «Берегите животных» на листе А4" loading="lazy"></a>
-    <h3>Берегите животных</h3>
-    <p class="who">3 класс, окружающий мир</p>
-    <p class="pages">Страницы: Зачем нужны животные · Животные моего края · Красная книга · Чем люди вредят животным · Как беречь животных · Что могу сделать я</p>
-    <p><a class="btn primary" href="knizhka-malyshka-beregite-zhivotnyh.pdf" download>Скачать PDF</a></p>
-    <p><a href="beregite-zhivotnyh/">Что писать на страницах, пример →</a></p>
-  </div>
-  <div class="tpl" id="krasnaya">
-    <a href="knizhka-malyshka-krasnaya-kniga.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-krasnaya-kniga.webp" width="640" height="453" alt="Шаблон книжки-малышки «Красная книга» на листе А4" loading="lazy"></a>
-    <h3>Красная книга</h3>
-    <p class="who">2–4 класс, окружающий мир</p>
-    <p class="pages">Страницы: Что такое Красная книга · Редкий зверь · Редкая птица · Редкое растение · Почему они исчезают · Как им помочь</p>
-    <p><a class="btn primary" href="knizhka-malyshka-krasnaya-kniga.pdf" download>Скачать PDF</a></p>
-    <p><a href="krasnaya-kniga/">Что писать на страницах, пример →</a></p>
-  </div>
-  <div class="tpl" id="vremena">
-    <a href="knizhka-malyshka-vremena-goda.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-vremena-goda.webp" width="640" height="453" alt="Шаблон книжки-малышки «Времена года» на листе А4" loading="lazy"></a>
-    <h3>Времена года</h3>
-    <p class="who">1–2 класс, подготовительная группа</p>
-    <p class="pages">Страницы: Зима · Весна · Лето · Осень · Приметы погоды · Моё любимое время года</p>
-    <p><a class="btn primary" href="knizhka-malyshka-vremena-goda.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="domashnie">
-    <a href="knizhka-malyshka-domashnie-zhivotnye.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-domashnie-zhivotnye.webp" width="640" height="453" alt="Шаблон книжки-малышки «Домашние животные» на листе А4" loading="lazy"></a>
-    <h3>Домашние животные</h3>
-    <p class="who">1–2 класс, окружающий мир</p>
-    <p class="pages">Страницы: Кто живёт дома · Кто живёт на ферме · Чем их кормят · Чем они нам помогают · Как о них заботиться · Моё любимое животное</p>
-    <p><a class="btn primary" href="knizhka-malyshka-domashnie-zhivotnye.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="matematika">
-    <a href="knizhka-malyshka-po-matematike.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-po-matematike.webp" width="640" height="453" alt="Шаблон книжки-малышки «Книжка по математике» на листе А4" loading="lazy"></a>
-    <h3>Книжка по математике</h3>
-    <p class="who">1–2 класс</p>
-    <p class="pages">Страницы: Числа вокруг меня · Задача на сложение · Задача на вычитание · Фигуры вокруг меня · Я измеряю · Загадка с числом</p>
-    <p><a class="btn primary" href="knizhka-malyshka-po-matematike.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="skazka">
-    <a href="knizhka-malyshka-moya-skazka.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-moya-skazka.webp" width="640" height="453" alt="Шаблон книжки-малышки «Моя сказка» на листе А4" loading="lazy"></a>
-    <h3>Моя сказка</h3>
-    <p class="who">литературное чтение</p>
-    <p class="pages">Страницы: Жили-были… · Однажды… · Вдруг… · Тогда… · И вот… · Чему учит сказка</p>
-    <p><a class="btn primary" href="knizhka-malyshka-moya-skazka.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="chisla">
-    <a href="knizhka-malyshka-chisla-v-zagadkah.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-chisla-v-zagadkah.webp" width="640" height="453" alt="Шаблон книжки-малышки «Числа в загадках, пословицах и поговорках» на листе А4" loading="lazy"></a>
-    <h3>Числа в загадках, пословицах и поговорках</h3>
-    <p class="who">1 класс, математика</p>
-    <p class="pages">Страницы: Загадка с числом · Ещё загадка · Пословица с числом · Ещё пословица · Поговорка с числом · Ещё поговорка</p>
-    <p><a class="btn primary" href="knizhka-malyshka-chisla-v-zagadkah.pdf" download>Скачать PDF</a></p>
-  </div>
-  <div class="tpl" id="pdd">
-    <a href="knizhka-malyshka-pdd.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-pdd.webp" width="640" height="453" alt="Шаблон книжки-малышки «Правила дорожного движения» на листе А4" loading="lazy"></a>
-    <h3>Правила дорожного движения</h3>
-    <p class="who">школа и детский сад</p>
-    <p class="pages">Страницы: Светофор · Пешеходный переход · Знаки для пешеходов · Мой путь в школу · Светоотражатель: меня видно · Самокат и велосипед</p>
-    <p><a class="btn primary" href="knizhka-malyshka-pdd.pdf" download>Скачать PDF</a></p>
-  </div>
-  </div>
-  <h2>Любая тема</h2>
-  <div class="tpls">
-  <div class="tpl" id="pustoy">
-    <a href="knizhka-malyshka-pustoy-shablon.pdf" download tabindex="-1" aria-hidden="true"><img src="knizhka-malyshka-pustoy-shablon.webp" width="640" height="453" alt="Шаблон книжки-малышки «Пустой шаблон» на листе А4" loading="lazy"></a>
-    <h3>Пустой шаблон</h3>
-    <p class="who">любая тема</p>
-    <p class="pages">Рамки для рисунков и строчки — тема любая.</p>
-    <p><a class="btn primary" href="knizhka-malyshka-pustoy-shablon.pdf" download>Скачать PDF</a></p>
-  </div>
-  </div>
-  <!-- templates:end -->
-
-  <h2>Как сложить</h2>
-  <ol>
-    <li>Сложите лист пополам «верхний край к нижнему», прогладьте, разверните.</li>
-    <li>Сложите «левый край к правому», потом края к середине — 8 клеток. Разверните.</li>
-    <li>Прорежьте щель по красному пунктиру в середине листа (на чёрно-белой печати он тёмный). До краёв не режьте: лист остаётся целым.</li>
-    <li>Верхнюю половину отогните назад, картинками наружу. Вышла полоска, щель у неё сверху.</li>
-    <li>Возьмите полоску за левый и правый край и двигайте руки навстречу, пока сверху не получится крест.</li>
-    <li>Обложку держите спереди, остальные лепестки заверните за неё. Книжка готова.</li>
-  </ol>
-<!-- steps:fold -->
-<div class="fold" data-fold="minibook"></div>
-<script type="module" src="../js/fold.js"></script>
-<!-- /steps:fold -->
-  <p><a href="../kak-sobrat/#list">Подробно, с картинками →</a></p>
+  <p><b>Сделать из своего файла:</b> <a href="../knizhka-iz-lista/">книжка-малышка из картинок</a>, <a href="../kartinka-na-neskolko-listov-a4/">плакат из листов А4</a>, <a href="../foto-v-pdf/">фото в PDF</a>, <a href="../kalendar-2027/">календарь со своими фото</a>.</p>
 </main>
 
 <footer class="foot">

@@ -83,6 +83,7 @@ export const PAGES = {
   'dlya-devochek': ['devochkam'],
   'dlya-malchikov': ['malchikam'],
 };
+const pageOf = (theme) => Object.keys(PAGES).find((p) => PAGES[p].length === 1 && PAGES[p][0] === theme);
 const src = (n) => (/^m\d\d$/.test(n) ? `scripts/risunki/mesyacy/${n.slice(1)}.svg` : `scripts/risunki/raskraski/${n}.svg`);
 const label = (t) => t.replace(/^[А-Яа-я]+: /, '');
 
@@ -158,7 +159,7 @@ for (const file of ['index.html', ...Object.keys(PAGES).map((p) => `${p}/index.h
   const html = readFileSync(OUT + file, 'utf8').replace(/<!-- raskraski:(\w+)( \d+)? -->[\s\S]*?<!-- \/raskraski:\1 -->/g, (_, key, max = '') => {
     const [title, list] = THEMES[key];
     const items = (max ? list.slice(0, Number(max)) : list).map(([n, t]) => `    <li><a href="${up}raskraska-${n}.pdf" download><img src="${up}raskraska-${n}.webp" width="320" height="320" alt="Раскраска ${label(t)}" loading="lazy"><span>${t}</span></a><label><input type="checkbox" value="${n}"> в альбом</label></li>`).join('\n');
-    return `<!-- raskraski:${key}${max} -->\n  <ul class="pics">\n${items}\n  </ul>\n  <p><a class="btn" href="${up}raskraski-${key}.pdf" download>Скачать все ${list.length} одним файлом</a></p>\n  <!-- /raskraski:${key} -->`;
+    return `<!-- raskraski:${key}${max} -->\n  <ul class="pics">\n${items}\n  </ul>\n  <p><a class="btn" href="${up}raskraski-${key}.pdf" download>Скачать все ${list.length} одним файлом</a>${max && pageOf(key) ? ` <a class="btn" href="${up}${pageOf(key)}/">Посмотреть все ${list.length}</a>` : ''}</p>\n  <!-- /raskraski:${key} -->`;
   });
   writeFileSync(OUT + file, html);
   console.log('  страница', file);

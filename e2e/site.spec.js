@@ -249,6 +249,7 @@ test.describe('на телефоне всё нужное — на экране, 
     await expect(tpl).toBeInViewport({ ratio: 1 });
     await tpl.click();
     await page.waitForURL(/\/shablony\/$/);
+    await page.locator('.picks a[href="knizhki-malyshki/"]').click();
     const pics = page.locator('.tpl img');
     await expect(pics).toHaveCount(17);
     await pics.last().scrollIntoViewIfNeeded();
@@ -951,13 +952,14 @@ test.describe('айфон: PDF сохраняется через меню тел
     await expect(page.locator('#preview img.on')).toBeVisible();
     await page.click('[data-action="main"]');
     await expect.poll(() => shared(page)).toEqual(['календарь_2027.pdf']);
-    await page.goto('/shablony/');
+    await page.goto('/shablony/knizhki-malyshki/');
     for (const part of ['a.btn', 'a:has(img)']) {
       await page.locator('.tpl').first().locator(part).click();
       await expect(page.locator('.tpl').first().locator('#ios-file button')).toBeInViewport({ ratio: 1 });
     }
     expect(await shared(page)).toEqual(Array(2).fill('knizhka-malyshka-novyy-god-v-moey-seme.pdf'));
-    await expect(page).toHaveURL(/\/shablony\/$/);
+    await expect(page).toHaveURL(/\/shablony\/knizhki-malyshki\/$/);
+    await page.goto('/shablony/');
     // Карточка из поиска появилась после загрузки страницы — меню открывается и от неё
     await page.fill('#katalog-q', 'маска лиса');
     await page.locator('#katalog-out a').first().click();
@@ -970,7 +972,7 @@ test.describe('айфон: PDF сохраняется через меню тел
 });
 test('живой показ сборки: все шаги, назад, с начала; на всех страницах', async ({ page }) => {
   const errors = watchErrors(page);
-  for (const path of ['/knizhka-iz-lista/', '/shablony/', '/stati/kak-sdelat-knizhku-malyshku/']) {
+  for (const path of ['/knizhka-iz-lista/', '/shablony/knizhki-malyshki/', '/stati/kak-sdelat-knizhku-malyshku/']) {
     await page.goto(path);
     await expect(page.locator('.fold .fold-page')).toHaveCount(8);
   }
@@ -1011,6 +1013,24 @@ test('прописи: лист с именем ребёнка собираетс
   expect(doc.getPageCount()).toBe(1);
   const { width, height } = doc.getPage(0).getSize();
   expect([Math.round(width / MM), Math.round(height / MM)]).toEqual(A4);
+});
+
+test('поиск с главной: раздел первым, запрос остаётся в адресе и после «назад»', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#q', '1 класс');
+  await page.click('form.katalog button');
+  await expect(page).toHaveURL(/\/shablony\/\?q=/);
+  const first = page.locator('#katalog-out a').first();
+  await expect(first).toContainText('Примеры для 1 класса');
+  await expect(first).toContainText('раздел');
+  await first.click();
+  await expect(page).toHaveURL(/primery-1-klass/);
+  await page.goBack();
+  await expect(page.locator('#katalog-q')).toHaveValue('1 класс');
+  await expect(page.locator('#katalog-out a').first()).toBeVisible();
+  // Старая ссылка на книжку-малышку ведёт на новую страницу
+  await page.goto('/shablony/#ptitsy');
+  await expect(page).toHaveURL(/knizhki-malyshki\/#ptitsy$/);
 });
 
 test('примеры для 1 класса: варианты и ответы, выбор меняет лист', async ({ page }) => {
@@ -1062,7 +1082,7 @@ test('библиотека: поиск и кнопки тем находят л�
   await page.goto('shablony/');
   await page.click('[data-q="грамота"]');
   await expect(page.locator('#katalog-note')).toContainText('Нашлось');
-  await expect(page.locator('#katalog-out a b').first()).toContainText('рамота');
+  await expect(page.locator('#katalog-out a b').first()).toContainText('грамот'); // первым — раздел
   await page.fill('#katalog-q', 'маска лиса');
   await expect(page.locator('#katalog-out a b').first()).toHaveText('Маска: лиса');
   const wait = page.waitForEvent('download');

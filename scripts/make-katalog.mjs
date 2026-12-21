@@ -7,9 +7,9 @@ import { DIKTANTY } from './lib/kletochki.mjs';
 const ROOT = new URL('../site/shablony/', import.meta.url);
 // Слова, по которым лист должен находиться, хотя на карточке их нет
 const TAGS = {
-  '': 'книжка-малышка шаблон школа школьнику сложить из одного листа',
   'beregite-rasteniya/': 'книжка-малышка школа 3 класс окружающий мир',
   'beregite-zhivotnyh/': 'книжка-малышка школа 3 класс окружающий мир',
+  'knizhki-malyshki/': 'книжка-малышка шаблон школа школьнику сложить из одного листа',
   'krasnaya-kniga/': 'книжка-малышка школа окружающий мир животные',
   'detskiy-sad/': 'детский сад воспитателю дошкольнику группа малышам',
   'gramoty/': 'грамота диплом награда конкурс школа детский сад',
@@ -47,7 +47,7 @@ const TOOLS = [
   ['../kartinka-na-neskolko-listov-a4/', 'Плакат из листов А4', 'любая картинка крупно', 'raskraski/raskraska-lev.webp', 'плакат большой на стену'],
 ];
 const THEME = { pasha: 'пасха пасхальные светлая пасха христос воскрес весна праздник', may9: '9 мая день победы парад ветеран праздник весна', vesna: 'весна весенняя март апрель май тема недели времена года', kotiki: 'котики кошки котята кошечка животные', princessy: 'принцесса принцессы сказка девочкам', cvetochki: 'цветы цветок цветочки весна лето', fev23: '23 февраля день защитника отечества папе дедушке военные', mart8: '8 марта женский день маме бабушке весна', maslenica: 'масленица блины проводы зимы народный праздник', goda34: '3 года 4 года 3-4 года младшая группа', goda45: '4 года 5 лет 4-5 лет средняя группа', goda78: '7 лет 8 лет 7-8 лет 1 класс 2 класс', devochkam: 'для девочек девочкам', malchikam: 'для мальчиков мальчикам', sport: 'спорт спортсмен тема недели физкультура', zima: 'зима зимняя тема недели снег зимние забавы', kosmos: 'космос тема недели день космонавтики 12 апреля', podvodnyy: 'море морские жители рыба тема недели лето', piraty: 'пираты тема недели праздник море сокровища', novyygod: 'новый год зима праздник', goda: 'времена года', malysham: 'малышам 2 года 3 года простая крупная', starshim: '5 лет 6 лет 7 лет дошкольникам старшая подготовительная группа', uzory: 'взрослым антистресс мандала узор сложная', lesnye: 'животные звери лес', ferma: 'животные ферма домашние', pitomcy: 'животные питомцы', dikie: 'животные звери африка зоопарк', more: 'животные море морские рыба', dinozavry: 'динозавр', mashiny: 'машина техника транспорт мальчикам', skazki: 'сказка девочкам', professii: 'профессии', prazdniki: 'праздник открытка 8 марта 23 февраля день рождения 9 мая 1 сентября масленица пасха маме папе', pticy: 'животные птицы зимующие', sever: 'животные звери север антарктида', cvety: 'цветы насекомые весна лето' };
-const KIND = { '': 'книжка-малышка', 'papki-peredvizhki/': 'папка-передвижка' }; // иначе «Безопасная зима» встречается дважды без различия
+const KIND = { 'knizhki-malyshki/': 'книжка-малышка', 'papki-peredvizhki/': 'папка-передвижка' }; // иначе «Безопасная зима» встречается дважды без различия
 const LEVEL = { 'do-10': 'примеры до 10', 'do-20': 'примеры до 20', umnozhenie: 'таблица умножения' };
 const MAZE = { prostye: 'простой, 4–5 лет', srednie: 'средний, 5–6 лет', slozhnye: 'сложный, 6–7 лет', trudnye: 'трудный, от 8 лет', figura: 'фигура, от 6 лет' };
 const plain = (s = '') => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -55,7 +55,22 @@ const pick = (s, re) => (s.match(re) || [])[1];
 
 export function buildCatalog() {
   const out = TOOLS.map(([u, t, w, i, g]) => ({ u, t, w, i, g, p: 1 }));
-  const dirs = ['', ...readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(new URL(`${d.name}/index.html`, ROOT))).map((d) => `${d.name}/`)].sort();
+  const last = 'knizhki-malyshki/'; // пустые бланки — в конце: сначала готовые задания
+  const dirs = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(new URL(`${d.name}/index.html`, ROOT))).map((d) => `${d.name}/`).sort((a, b) => (a === last) - (b === last) || (a < b ? -1 : 1));
+  // Сами разделы: название — из заголовка страницы, подпись и картинка — с карточки раздела
+  const library = readFileSync(new URL('index.html', ROOT), 'utf8');
+  const nameOf = (html) => plain(pick(html, /<h1>([\s\S]*?)<\/h1>/)).split(':')[0];
+  for (const dir of dirs) {
+    const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
+    const [, i, w] = library.match(new RegExp(`<a href="${dir}"><img src="([^"]+)"[^>]*><b>[^<]*</b><span>([^<]*)</span>`)) ?? [];
+    if (i) out.push({ u: dir, t: nameOf(html), w, i, g: TAGS[dir], p: 2 });
+    if (dir !== 'raskraski/') continue;
+    for (const d of readdirSync(new URL(dir, ROOT), { withFileTypes: true }).filter((x) => x.isDirectory())) {
+      const page = readFileSync(new URL(`${dir}${d.name}/index.html`, ROOT), 'utf8');
+      const themes = [...page.matchAll(/<!-- raskraski:(\w+)/g)].map((m) => THEME[m[1]]).join(' ');
+      out.push({ u: `${dir}${d.name}/`, t: nameOf(page), w: 'все листы на одной странице', i: posix.normalize(`${dir}${d.name}/${pick(page, /<img src="([^"]+\.webp)"/)}`), g: `раскраска ${themes}`, p: 2 });
+    }
+  }
   for (const dir of dirs) {
     if (!(dir in TAGS)) throw new Error(`впишите слова для поиска: TAGS['${dir}'] в scripts/make-katalog.mjs`);
     const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
@@ -77,7 +92,7 @@ export function buildCatalog() {
       for (const d of readdirSync(new URL(dir, ROOT), { withFileTypes: true }).filter((x) => x.isDirectory())) {
         const page = readFileSync(new URL(`${dir}${d.name}/index.html`, ROOT), 'utf8');
         for (const [, theme, block] of page.matchAll(/<!-- raskraski:(\w+)(?: \d+)? -->([\s\S]*?)<!-- \/raskraski/g)) {
-          for (const [, u] of block.matchAll(/<a href="\.\.\/([^"]+\.pdf)" download><img/g)) if (out.some((x) => x.u === dir + u)) add(u, '', '', '', THEME[theme]);
+          for (const [, u, i, t] of block.matchAll(/<a href="\.\.\/([^"]+\.pdf)" download><img src="\.\.\/([^"]+)"[^>]*><span>([^<]+)</g)) add(u, t, 'раскраска', i, `${TAGS[dir]} ${THEME[theme]}`);
         }
       }
     }
