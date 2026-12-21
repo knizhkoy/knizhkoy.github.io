@@ -43,7 +43,7 @@ const digitSheet = ([n, name, w, about]) => {
   const top = 116 + (128 - rows.length * (size + 6)) / 2;
   const items = rows.map((k, r) => Array.from({ length: k }, (_, i) => art(`c:${name}`, 105 + (i - k / 2) * (size + 6) + 3, top + r * (size + 6), size, size)).join('')).join('');
   const plate = n ? '' : '<ellipse cx="105" cy="180" rx="72" ry="40" fill="#fff" stroke="#111" stroke-width="1.2"/><ellipse cx="105" cy="180" rx="50" ry="26" fill="#fff" stroke="#111" stroke-width="1"/>';
-  return sheet(P, big(n, 105, 101, n === 10 ? 116 : 122, 2) + items + plate + word(w, '', 268, 21) + text(`${about}. ${n > 1 ? 'Сосчитай и раскрась' : n ? 'Раскрась её' : 'Раскрась тарелку'}, а потом цифру.`, 105, 280, 4.8, 's'));
+  return sheet(P, big(n, 105, 101, n === 10 ? 116 : 122, 2) + items + plate + word(w, '', 268, 21) + text(`${about}. ${n > 1 ? 'Сосчитай и раскрась' : n ? 'Раскрась её' : 'Раскрась тарелку'}, а потом ${n === 10 ? 'число' : 'цифру'}.`, 105, 280, 4.8, 's'));
 };
 /** Вся азбука на одном листе. */
 const azbuka = sheet(P, text('АЗБУКА', 105, 24, 11) + BUKVY.map(([b], i) => { const r = Math.floor(i / 5); const k = r === 6 ? 3 : 5; return big(b, 105 + ((i % 5) - (k - 1) / 2) * 36, 58 + r * 35.5, 33, 1); }).join(''));

@@ -957,7 +957,8 @@ test.describe('айфон: PDF сохраняется через меню тел
       await page.locator('.tpl').first().locator(part).click();
       await expect(page.locator('.tpl').first().locator('#ios-file button')).toBeInViewport({ ratio: 1 });
     }
-    expect(await shared(page)).toEqual(Array(2).fill('knizhka-malyshka-novyy-god-v-moey-seme.pdf'));
+    // Кнопка осталась от первого нажатия, второй файл ещё готовится — ждём
+    await expect.poll(() => shared(page)).toEqual(Array(2).fill('knizhka-malyshka-novyy-god-v-moey-seme.pdf'));
     await expect(page).toHaveURL(/\/shablony\/knizhki-malyshki\/$/);
     await page.goto('/shablony/');
     // Карточка из поиска появилась после загрузки страницы — меню открывается и от неё

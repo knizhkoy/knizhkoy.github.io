@@ -50,19 +50,22 @@ const inside = ([x, y], poly) => { let r = false; for (let i = 0, j = poly.lengt
 export function placeLabels(dots, line, size) {
   const poly = line.filter((_, i) => i % 6 === 0);
   const placed = [];
-  return dots.map(([x, y], i) => {
+  const put = ([x, y], i) => {
     const half = [String(i + 1).length * size * 0.27, size * 0.38];
     let best = null;
-    for (const r of [1.6, 2.6, 4]) for (let a = 0; a < 16; a++) {
+    for (const r of [1.6, 2.6, 4, 5.5]) for (let a = 0; a < 16; a++) {
       const [c, s] = [Math.cos((a * Math.PI) / 8), Math.sin((a * Math.PI) / 8)];
       const at = [x + c * (r + half[0]), y + s * (r + half[1])];
       if (at[0] < 10 || at[0] > 200 || at[1] < 31 || at[1] > 276) continue;
-      const hit = placed.some((q) => Math.abs(q.at[0] - at[0]) < q.half[0] + half[0] + 0.5 && Math.abs(q.at[1] - at[1]) < q.half[1] + half[1] + 0.4);
+      // Просвет до ближайшего чужого номера: вплотную «20» и «21» читаются как одно число
+      const gap = placed.reduce((m, q, k) => (k === i ? m : Math.min(m, Math.max(Math.abs(q.at[0] - at[0]) - q.half[0] - half[0], Math.abs(q.at[1] - at[1]) - q.half[1] - half[1]))), 99);
       const near = dots.reduce((m, p, k) => (k === i ? m : Math.min(m, Math.hypot(Math.max(0, Math.abs(p[0] - at[0]) - half[0]), Math.max(0, Math.abs(p[1] - at[1]) - half[1])))), 99);
-      const cost = (hit ? 100 : 0) + (near < 1.4 ? 40 : near < 2.4 ? 6 : 0) + (inside(at, poly) ? 5 : 0) + r;
+      const cost = (gap < 0.4 ? 100 : gap < 1.2 ? 30 : gap < 2 ? 5 : 0) + (near < 1.4 ? 40 : near < 2.4 ? 6 : 0) + (inside(at, poly) ? 5 : 0) + r;
       if (!best || cost < best.cost) best = { at, cost, half };
     }
-    placed.push(best);
-    return best.at;
-  });
+    placed[i] = best;
+  };
+  // Второй и третий проход: соседи уже стоят, каждому номеру ищем место заново
+  for (let pass = 0; pass < 3; pass++) dots.forEach(put);
+  return placed.map((p) => p.at);
 }

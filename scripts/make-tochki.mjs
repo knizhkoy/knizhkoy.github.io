@@ -89,7 +89,7 @@ function make(j, line, n, name) {
   const shape = path(mm);
   const wipe = (line.stroke * s * 1.35 + 1.1) * 2; // с запасом: местами контур толще
   const task = `<clipPath id="${id}"><path d="${shape}"/></clipPath><g clip-path="url(#${id})">${art}</g><path d="${shape}" fill="none" stroke="#fff" stroke-width="${wipe}" stroke-linejoin="round"/>` +
-    dots.map(([x, y], i) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${i ? (n > 40 ? 0.75 : 0.95) : 1.7}" fill="${i ? '#111' : '#e5007d'}"/>`).join('') + labels.map(([x, y], i) => text(i + 1, n1(x), n1(y + size * 0.36), size, i ? '' : 'b')).join('');
+    dots.map(([x, y], i) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${i ? (n > 40 ? 0.75 : 0.95) : 1.7}" fill="${i ? '#111' : '#e5007d'}"/>`).join('') + labels.map(([x, y], i) => text(i + 1, n1(x), n1(y + size * 0.36), size, i ? '' : 'b', ' style="paint-order:stroke;stroke:#fff;stroke-width:1.1;stroke-linejoin:round"')).join('');
   const answer = `<clipPath id="${id}"><path d="${shape}" stroke="#000"/></clipPath><g clip-path="url(#${id})">${art}</g><path d="${path(dots)}" fill="none" stroke="#e5007d" stroke-width=".7" stroke-linejoin="round"/>` + dots.map(([x, y]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r=".8" fill="#e5007d"/>`).join('');
   return { dots, task, answer, sheets: [
     sheet(P, text('СОЕДИНИ ПО ТОЧКАМ', 105, 17, 8) + text(`Начни с розовой точки. От 1 до ${n}, а потом снова к первой.`, 105, 25.5, 4.8, '') + task),
