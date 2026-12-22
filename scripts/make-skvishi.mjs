@@ -295,7 +295,7 @@ const figura = (id, color) => {
 
 /* ---------- Плоские: две половинки ---------- */
 const PDIR = 'scripts/risunki/skvishi/';
-const PLOSKIE = { ponchik: 'Пончик', morozhenoe: 'Мороженое', klubnika: 'Клубника', avokado: 'Авокадо', kotik: 'Котик-булочка', kapibara: 'Капибара', korgi: 'Корги-булочка', pelmen: 'Пельмень', keks: 'Кексик', 'babl-ti': 'Бабл-ти', kartoshka: 'Картошка фри', burger: 'Бургер', snegovik: 'Снеговик', pryanik: 'Пряничный человечек', yolochka: 'Ёлочка', varezhka: 'Варежка' };
+const PLOSKIE = { ponchik: 'Пончик', morozhenoe: 'Мороженое', klubnika: 'Клубника', avokado: 'Авокадо', kotik: 'Котик-булочка', kapibara: 'Капибара', korgi: 'Корги-булочка', pelmen: 'Пельмень', keks: 'Кексик', 'babl-ti': 'Бабл-ти', kartoshka: 'Картошка фри', burger: 'Бургер', picca: 'Пицца', sushi: 'Суши с лососем', snegovik: 'Снеговик', pryanik: 'Пряничный человечек', yolochka: 'Ёлочка', varezhka: 'Варежка' };
 const PNG_NG = ['snegovik', 'pryanik', 'yolochka', 'varezhka'];
 const estPl = (id) => existsSync(`${PDIR}${id}.json`);
 let clip = 0;
@@ -368,7 +368,7 @@ const ktoFig = (id) => { const q = FIGURY[id]; const o = q.naklad; const { w } =
 const stol = (stena, st, kray, y = 214) => `<rect width="540" height="360" fill="${stena}"/><rect y="${y}" width="540" height="${360 - y}" fill="${st}"/><rect y="${y}" width="540" height="2.4" fill="${kray}"/>`;
 const ploskiyNaStole = (id, x, y, k, a = 0) => (estPl(id) ? at(x, y, polovinka(id, true, false, k), a) : '');
 const SCENY = {
-  skvishi: () => stol('#fdeef3', '#f3d3b0', '#e0b98f', 176) + ploskiyNaStole('ponchik', 74, 82, 0.95, -8) + ploskiyNaStole('morozhenoe', 462, 92, 0.98, 7) + ploskiyNaStole('klubnika', 176, 70, 0.7, 6) + ploskiyNaStole('avokado', 372, 74, 0.74, -6) +
+  skvishi: () => stol('#fdeef3', '#f3d3b0', '#e0b98f', 176) + ploskiyNaStole('ponchik', 66, 84, 0.9, -8) + ploskiyNaStole('burger', 172, 74, 0.88, 4) + ploskiyNaStole('babl-ti', 372, 78, 0.94, -5) + ploskiyNaStole('picca', 474, 86, 1, 6) +
     stavim(ktoFig('telefon'), 274, 176, 0.98) + stavim(ktoFig('tost'), 78, 254, 1.05) + stavim(ktoKub('zayka'), 178, 246, 1.05) + stavim(ktoKub('korgi'), 372, 246, 1.08) + stavim(ktoFig('sok'), 466, 254, 1.05) + stavim(ktoBat('klubnichnyy'), 274, 262, 1.02) +
     stavim(ktoKub('kapibara'), 60, 346, 1.12) + stavim(ktoBat('klassicheskiy'), 178, 350, 1.12) + stavim(ktoFig('syr'), 296, 348, 1.02) + stavim(ktoKub('kotik'), 388, 346, 1.14) + stavim(ktoFig('sushi'), 484, 346, 1.02),
   batter: () => stol('#fff4d6', '#e8c9a0', '#d3ab78', 84) + stavim(ktoBat('leopard'), 96, 116, 1.32) + stavim(ktoBat('kosmos'), 270, 116, 1.32) + stavim(ktoBat('matcha'), 444, 116, 1.32) + stavim(ktoBat('klubnichnyy'), 94, 230, 1.46) + stavim(ktoBat('klassicheskiy'), 270, 232, 1.5) + stavim(ktoBat('shokoladnyy'), 446, 230, 1.46) + stavim(ktoBat('korovka'), 92, 350, 1.56) + stavim(ktoBat('milyy'), 270, 352, 1.6) + stavim(ktoBat('raduga'), 448, 350, 1.56),
