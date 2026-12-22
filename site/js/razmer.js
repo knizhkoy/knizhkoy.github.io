@@ -22,6 +22,11 @@ if (/bumazhnaya-kukla/.test(location.pathname)) {
 if (/otkrytki-raskraski/.test(location.pathname)) delete WAYS.big; // плакат вчетверо не сложить
 // Там, где ответов нет, про них и не говорим
 if (/\/(raskraski|vytynanki)\//.test(location.pathname)) HINT.big = HINT.big.replace(' Ответы и образцы берите обычным размером.', '');
+if (/skvish/.test(location.pathname)) {
+  HINT[2] = 'На листе два одинаковых, поменьше: кубик выйдет 3,4 см, баттер 6,8 см в длину.';
+  HINT[4] = 'Четыре мини-сквиша с одного листа: кубик 2,4 см, баттер 4,7 см в длину.';
+  HINT.big = 'Нажмите на одну картинку: получите 4 листа А4. Склейте их в один и вырежьте: кубик выйдет 9 см, баттер 18 см в длину.';
+}
 let way = '1';
 let note;
 

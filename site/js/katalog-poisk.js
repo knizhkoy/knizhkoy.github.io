@@ -27,7 +27,8 @@ export function find(list, query) {
       const rest = tokens(`${x.w} ${x.g}`);
       const inTitle = words.filter((w) => hit(t, w)).length;
       const inRest = words.filter((w) => !hit(t, w) && hit(rest, w)).length;
-      const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) : x.p ? 0.5 : 0;
+      // Из равных разделов первым — с названием короче: он общий, остальные — его части
+      const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) - t.filter((w) => !SKIP.has(w)).length / 100 : x.p ? 0.5 : 0;
       return { x, score: base + inTitle * 3 + inRest, miss: words.length - inTitle - inRest, i };
     })
     .filter((r) => r.miss <= words.length / 2 && r.miss < words.length);

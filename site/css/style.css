@@ -240,6 +240,7 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 /* «Как собрать» в картинках: каждый сгиб и надрез — отдельный шаг (scripts/howto-pics.mjs) */
 .hs-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .steps-pics { list-style: none; padding: 0; margin: 18px 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 20px; counter-reset: st; }
+.steps-pics.shest { grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); } /* шесть шагов: по три в ряд */
 .article .steps-pics li { margin: 0; }
 .steps-pics li { position: relative; counter-increment: st; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 5px 5px 0 var(--cyan); padding: 12px 14px 14px; }
 .steps-pics li:nth-child(3n + 2) { box-shadow: 5px 5px 0 var(--accent); }
