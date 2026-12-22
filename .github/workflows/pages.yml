@@ -39,7 +39,14 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
+      # Скачивание браузеров иногда зависает на десятки минут: через 4 минуты бросить и начать заново
+      - id: brauzery
+        run: npx playwright install --with-deps chromium webkit
+        timeout-minutes: 4
+        continue-on-error: true
+      - if: steps.brauzery.outcome != 'success'
+        run: sudo dpkg --configure -a; npx playwright install --with-deps chromium webkit
+        timeout-minutes: 10
       - run: npm run e2e
 
   deploy:
