@@ -118,6 +118,9 @@ function uzor(vid, x, y, w, h, [svet, tem], m) {
   return chto;
 }
 
+/** Адрес сайта мелко в углу листа. */
+export const adres = (bukvy, W, H) => { let x = W - 32; return [...'КНИЖКОЙ.РФ'].map((ch) => { const q = { d: bukvy[ch][1], x, y: H - 7.5, k: 0.02, fill: '#888888' }; x += (bukvy[ch][0] + 14) * 0.02; return q; }); };
+
 /**
  * Что нарисовать на листе: { d, x, y, k, a, fill, stroke, lw, dash } — путь со сдвигом, размером и поворотом, { klip, vnutri } — фигуры, обрезанные по букве.
  */
@@ -137,8 +140,7 @@ export function figury({ W, H, bukvy: list }, bukvy, { vid = 'kontur', cvet = 'r
     else if (vid === 'uzor') chto.push({ ...b, fill: svet }, { klip: b, vnutri: uzor(risunok === 'raznye' ? VSE_UZORY[n % VSE_UZORY.length] : risunok, x, y + y1 * k, w * k, (y2 - y1) * k, [svet, tem], Math.max(0.42, Math.min(1.5, k / 1.1))) }, { ...b, stroke: tem, lw: Math.min(0.9, 0.35 + k * 0.35) });
     else { chto.push({ ...b, fill: '#c9c9c9', stroke: '#222222', lw: Math.min(0.7, 0.3 + k * 0.25) }); for (const [cx, a, e] of m) { const s = Math.max(5 / k, 7.5); chto.push({ d: `M${f(x + (cx - s / 2) * k)} ${f(y + a * k)}V${f(y + e * k)}M${f(x + (cx + s / 2) * k)} ${f(y + a * k)}V${f(y + e * k)}`, stroke: '#222222', lw: Math.min(0.7, 0.3 + k * 0.25), klip: b }, { d: `M${f(x + (cx - s / 2) * k)} ${f(y + a * k)}h${f(s * k)}V${f(y + e * k)}h${f(-s * k)}Z`, fill: '#ffffff' }); } }
   }
-  if (podpis) { let x = W - 32; for (const ch of 'КНИЖКОЙ.РФ') { chto.push({ d: bukvy[ch][1], x, y: H - 7.5, k: 0.02, fill: '#888888' }); x += (bukvy[ch][0] + 14) * 0.02; } }
-  return chto;
+  return podpis ? [...chto, ...adres(bukvy, W, H)] : chto;
 }
 
 let nomer = 0;

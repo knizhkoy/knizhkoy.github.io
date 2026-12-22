@@ -1,5 +1,6 @@
 // Своя надпись из букв для вырезания: листы видны сразу, PDF собирается в браузере.
 import { figury, ochistit, raskladka, vSvg } from './engine/nadpis.js';
+import { naList } from './figury-pdf.js';
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
 import { plural, sheetsWord } from './words.js';
@@ -43,33 +44,9 @@ async function risuj() {
 /** Те же фигуры в PDF. */
 async function build() {
   const L = await import('pdf-lib');
-  const MM = 72 / 25.4;
   const doc = await L.PDFDocument.create();
   doc.setTitle(`Буквы для вырезания: ${gotovo.stroka}`);
-  const cvet = (c) => L.rgb(...[1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255));
-  for (const { W, H, chto } of gotovo.listy) {
-    const page = doc.addPage([W * MM, H * MM]);
-    page.pushOperators(L.setLineJoin(L.LineJoinStyle.Round));
-    const put = ({ d, x = 0, y = 0, k = 1, a, fill, stroke, lw, dash }) => page.drawSvgPath(d, { x: x * MM, y: (H - y) * MM, scale: k * MM, ...(a && { rotate: L.degrees(-a) }), ...(fill && { color: cvet(fill) }), ...(stroke && { borderColor: cvet(stroke), borderWidth: lw / k, borderLineCap: L.LineCapStyle.Round, ...(dash && { borderDashArray: dash }) }) });
-    /** Контур буквы как граница: в нём только M, l и Z. */
-    const kraj = ({ d, x, y, k }) => {
-      const ops = [];
-      let [px, py] = [0, 0];
-      for (const [, c, s] of d.matchAll(/([MlZ])([^MlZ]*)/g)) {
-        if (c === 'Z') { ops.push(L.closePath()); continue; }
-        const [u, v] = s.match(/-?\d*\.?\d+/g).map(Number);
-        [px, py] = c === 'M' ? [u, v] : [px + u, py + v];
-        ops.push((c === 'M' ? L.moveTo : L.lineTo)((x + px * k) * MM, (H - y - py * k) * MM));
-      }
-      return ops;
-    };
-    for (const q of chto) {
-      if (!q.klip) { put(q); continue; }
-      page.pushOperators(L.pushGraphicsState(), ...kraj(q.klip), L.clip(), L.endPath());
-      (q.vnutri ?? [q]).forEach(put);
-      page.pushOperators(L.popGraphicsState());
-    }
-  }
+  for (const l of gotovo.listy) naList(L, doc, l);
   const bytes = await doc.save();
   if (!gotovo.plakat) return bytes;
   const { composePoster } = await import('./engine/compose.js');

@@ -21,7 +21,7 @@ if (/bumazhnaya-kukla/.test(location.pathname)) {
 }
 if (/otkrytki-raskraski/.test(location.pathname)) delete WAYS.big; // плакат вчетверо не сложить
 // Там, где ответов нет, про них и не говорим
-if (/\/(raskraski|vytynanki|shablon-\w+|zvezda-iz-bumagi|semeynoe-drevo)\//.test(location.pathname)) HINT.big = HINT.big.replace(' Ответы и образцы берите обычным размером.', '');
+if (/\/(raskraski|vytynanki|shablon-\w+|zvezda-iz-bumagi|semeynoe-drevo|cvety-iz-bumagi)\//.test(location.pathname)) HINT.big = HINT.big.replace(' Ответы и образцы берите обычным размером.', '');
 if (/skvish/.test(location.pathname)) {
   HINT[2] = 'На листе два одинаковых, поменьше: кубик выйдет 3,4 см, баттер 6,8 см в длину.';
   HINT[4] = 'Четыре мини-сквиша с одного листа: кубик 2,4 см, баттер 4,7 см в длину.';
@@ -41,6 +41,11 @@ if (/zvezda-iz/.test(location.pathname)) {
   HINT[2] = 'На листе две одинаковые звезды, примерно по 13 см.';
   HINT[4] = 'На листе четыре одинаковые звезды, примерно по 9 см.';
   HINT.big = 'Нажмите на одну картинку: получите 4 листа А4. Склейте их в один, и звезда выйдет 37 см.';
+}
+if (/cvety-iz/.test(location.pathname)) {
+  HINT[2] = 'На листе два одинаковых цветка, примерно по 13 см.';
+  HINT[4] = 'На листе четыре одинаковых цветка, примерно по 9 см.';
+  HINT.big = 'Нажмите на одну картинку: получите 4 листа А4. Склейте их в один, и цветок выйдет 38 см.';
 }
 if (/semeynoe-drevo/.test(location.pathname)) {
   HINT[2] = 'На листе два одинаковых древа и линия, по которой резать.';

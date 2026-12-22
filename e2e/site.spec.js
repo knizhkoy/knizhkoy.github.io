@@ -1437,6 +1437,37 @@ test('буквы для вырезания: своя надпись, флажк�
   expect(await listov()).toBe(2);
 });
 
+test('цветы из бумаги: свой цветок — лепестки, слои, размер и PDF', async ({ page }) => {
+  await page.goto('shablony/cvety-iz-bumagi/');
+  const itog = page.locator('#cvetok-itog');
+  const listy = page.locator('#cvetok-view > svg');
+  const listov = async () => {
+    const wait = page.waitForEvent('download');
+    await page.click('#cvetok [type="submit"]');
+    return (await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount();
+  };
+  await expect(itog).toContainText('Слои вырежьте и склейте стопкой');
+  await expect(page.locator('#cvetok-view figcaption')).toHaveText('так получится');
+  expect(await listov()).toBe(await listy.count());
+  // Один слой: лист заполнен одинаковыми, картинка «так получится» не нужна
+  await page.selectOption('[name="sloyov"]', '1');
+  await page.selectOption('[name="D"]', '80');
+  await expect(itog).toHaveText('Выйдет 6 цветков на листе А4.');
+  await expect(page.locator('#cvetok-view figcaption')).toHaveCount(0);
+  await page.selectOption('[name="vid"]', 'kontur');
+  await expect(page.locator('[name="cvet"]')).toBeHidden();
+  expect(await listov()).toBe(1);
+  // Готовые варианты ставят всё сразу
+  await page.click('#cvetok .chips button:text-is("Ромашка")');
+  await expect(page.locator('[name="n"]')).toHaveValue('12');
+  await expect(page.locator('[name="forma"]')).toHaveValue('uzkie');
+  await expect(itog).toHaveText('Выйдет 2 цветка на листе А4.');
+  await page.click('#cvetok .chips button:text-is("Пышный")');
+  await expect(itog).toContainText('Выйдет 1 цветок');
+  // Выбор размера у готовых шаблонов работает и здесь
+  await expect(page.locator('.razmer')).toBeVisible();
+});
+
 test('семейное древо: имена и фото встают на лист, лишнюю рамку можно убрать', async ({ page }) => {
   await page.goto('shablony/semeynoe-drevo/');
   const li = (id) => page.locator(`#drevo-lyudi li[data-id="${id}"]`);
