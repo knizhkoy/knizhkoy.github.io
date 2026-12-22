@@ -289,14 +289,14 @@ const zemlya = (x0, x1, y, h, color) => {
 };
 const plakat = (color) => sheet(P, `<g transform="translate(105 148.5)">${inside(pryam(194, 281, 7), `<rect x="-97" y="-141" width="194" height="282" fill="${color ? '#e3f1fc' : '#fff'}"/>${zemlya(-97, 97, 66, 80, color)}`)}${line(pryam(194, 281, 7), 0.7)}</g>` +
   slova('С 23', 105, 48, 48, color) + slova('ФЕВРАЛЯ!', 105, 88, 38, color) + malen(20, 24, 0.17, samoletGotov(color)) + at(171, 14, medal([], color), 0, 0.36) +
-  stoim([['letchik', 34, 196], ['moryak', 83, 196], ['tankist', 132, 196], ['pogranichnik', 178, 196]], color, 0.86, color ? undefined : 'none') + stoim([['desantnik', 40, 281], ['vrach', 88, 281], ['sobaka', 126, 281], ['bogatyr', 172, 281]], color, 0.8, color ? undefined : 'none'), false);
+  stoim([['letchik', 34, 196], ['moryak', 83, 196], ['tankist', 132, 196], ['pogranichnik', 178, 196]], color, 0.86, color ? undefined : 'none') + stoim([['desantnik', 40, 281], ['vrach', 88, 281], ['sobaka', 126, 281], ['bogatyr', 172, 281]], color, 0.8, color ? undefined : 'none') + text('книжкой.рф', 105, 286.6, 2.8, 's'), false);
 /** Стенгазета 40 × 57 см: рамки под фото и подписи, внизу строй защитников. */
 const gazeta = (color) => {
   const ramka = (x, y) => box(x, y, 120, 84, '#fff', 4, 1) + `<rect x="${x}" y="${y}" width="120" height="84" rx="4" fill="none" stroke="${color ? C.s : INK}" stroke-width="${color ? 3 : 1}"/>` + text('фото или рисунок', x + 60, y + 44, 7, 's') + fig(star(x + 4, y + 4, 9), sterzhen(color, C.r), 0.8) + rule(x + 8, x + 112, y + 99);
   return `<rect width="400" height="574" fill="${color ? '#e3f1fc' : '#fff'}"/>` + zemlya(0, 400, 500, 80, color) + slova('С 23', 200, 86, 100, color) + slova('ФЕВРАЛЯ!', 200, 158, 78, color) +
     malen(29, 34, 0.36, samoletGotov(color)) + at(346, 12, medal(['МЫ ВАМИ', 'ГОРДИМСЯ'], color), 0, 0.92) +
     [178, 294].flatMap((y) => [14, 140, 266].map((x) => ramka(x, y))).join('') + slova('СПАСИБО, ЧТО ВЫ РЯДОМ!', 200, 424, 24, color, C.s) +
-    stoim([['letchik', 32, 552], ['moryak', 88, 552], ['tankist', 141, 552], ['pogranichnik', 192, 552], ['desantnik', 246, 552], ['vrach', 294, 552], ['sobaka', 330, 556], ['bogatyr', 369, 552]], color, 1.08, color ? undefined : 'none');
+    stoim([['letchik', 32, 552], ['moryak', 88, 552], ['tankist', 141, 552], ['pogranichnik', 192, 552], ['desantnik', 246, 552], ['vrach', 294, 552], ['sobaka', 330, 556], ['bogatyr', 369, 552]], color, 1.08, color ? undefined : 'none') + text('книжкой.рф', 384, 569, 3.8, 's');
 };
 const gazetaListy = (color) => {
   const all = gazeta(color);

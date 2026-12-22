@@ -177,7 +177,7 @@ add(Z, 'igry', 'ng-kanikuly', 'Что запомнилось на каникул
   ];
   const one = ([t, p, d], i) => { const [x, y] = [10 + (i % 2) * 95, 10 + Math.floor(i / 2) * 68.5]; return `<rect class="cut" x="${x}" y="${y}" width="95" height="68.5"/>` + pic(p, x + 6, y + 5, 20) + text(t, x + 30, y + 17.5, fit(t, 7, 58), 'b l') + wrap(d, 41).map((v, k) => text(v, x + 7, y + 33 + k * 6.2, 4.3, 'l')).join(''); };
   for (const [, , d] of IGRY) if (wrap(d, 41).length > 6) throw new Error(`игра не помещается: ${d}`);
-  add(Z, 'igry', 'ng-igry', 'Игры без реквизита: 8 карточек', 'Новогодние игры без реквизита: карточки для утренника', [sheet(P, IGRY.map(one).join(''), false)], false);
+  add(Z, 'igry', 'ng-igry', 'Игры без реквизита: 8 карточек', 'Новогодние игры без реквизита: карточки для утренника', [sheet(P, IGRY.map(one).join(''))], false);
 }
 
 /* ---------- предсказания ---------- */
@@ -188,7 +188,7 @@ const strips = (list, icon) => sheet(P, list.map((t, i) => {
   const ln = wrap(t, 17);
   if (ln.length > 3) throw new Error(`предсказание длинное: ${t}`);
   return `<rect class="cut" x="${x}" y="${y}" width="64" height="34"/>` + pic(icon[i % icon.length], x + 3, y + 9, 15) + ln.map((v, k) => text(v, x + 41, y + 18.6 + (k - (ln.length - 1) / 2) * 6.4, 5, '')).join('');
-}).join(''), false);
+}).join(''));
 const PIC1 = ['elka', 'podarok', 'shar', 'snegovik', 'zvezda', 'varezhka', 'shapka'];
 add(G, 'pred', 'predskazaniya-detyam', 'Предсказания для детей: 24 штуки', 'Новогодние предсказания для детей', [strips(DETI, PIC1)], false);
 add(G, 'pred', 'predskazaniya-shutochnye', 'Шуточные для взрослых: 24 штуки', 'Новогодние предсказания шуточные для взрослых', [strips(VZR, PIC1)], false);

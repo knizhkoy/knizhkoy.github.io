@@ -259,6 +259,7 @@ export async function makeMiniBookTemplate({ fontBytes, boldBytes, theme = 'pust
       const size = 11;
       const ls = wrap(t.back, bold, size, textW);
       centeredLines(p, ls, bold, size, W / 2, H / 2 + (ls.length * size * 1.2) / 2, t.back === 'Конец' ? light : accent);
+      centeredLines(p, ['книжкой.рф'], font, 7, W / 2, m * 0.45 + 7, light); // как адрес издательства на обложке
     } else {
       let top = H - m;
       const prompt = t.pages[n - 2];

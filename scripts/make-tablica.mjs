@@ -46,7 +46,7 @@ const two = (no) => ([2, 3].map((n, i) => {
   const x = 6 + i * 32;
   return `<rect x="${x}" y="7" width="30" height="13" rx="3" fill="${COLOR[n]}" stroke="#333" stroke-width=".4"/>` + text(`на ${n}`, x + 15, 15.8, 6.4) + TEN.map((k, j) => text(`${n} × ${k} = <tspan font-weight="700">${n * k}</tspan>`, x + 1.5, 29 + j * 7.4, 4.9, 'r', left)).join('');
 }).join('') + text(no, W / 2, 101, 3, 's'));
-const cover = (text('Таблица', W / 2, 18, 9) + text('умножения', W / 2, 27, 9) + pic('filin', 12, 32, 50) + text('Имя', 9, 95, 3.6, 's', left) + '<path class="rule" d="M18 95.6 H66"/>');
+const cover = (text('Таблица', W / 2, 18, 9) + text('умножения', W / 2, 27, 9) + pic('filin', 12, 32, 50) + text('Имя', 9, 95, 3.6, 's', left) + '<path class="rule" d="M18 95.6 H66"/>' + text('книжкой.рф', W / 2, 101, 2.6, 's'));
 const book = minibook([cover, two(2), ...[4, 5, 6, 7, 8, 9].map((n, i) => colPage(n, i + 3))]);
 
 const KNIZHKA = 'knizhka-tablica-umnozheniya';

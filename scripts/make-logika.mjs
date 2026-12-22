@@ -49,7 +49,7 @@ const perPage = 40;
 const cardSheets = Array.from({ length: Math.ceil(cardList.length / perPage) }, (_, p) => sheet(P, cardList.slice(p * perPage, (p + 1) * perPage).map((s, i) => {
   const [x, y] = [10 + (i % 5) * 38, 10.5 + Math.floor(i / 5) * 34.5];
   return `<rect class="cut" x="${x}" y="${y}" width="38" height="34.5"/>` + syl(s, x + 19, y + 23, 17);
-}).join(''), false));
+}).join('')));
 add('obshchie', S, 'slogi-kartochki', `Карточки: ${cardList.length} штук`, 'Слоги: карточки для вырезания', cardSheets);
 
 PAIRS.forEach(([name, list], k) => {

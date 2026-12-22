@@ -97,14 +97,14 @@ export const girlyanda = (figury, rezhim, cvet = '#ffd76b') => sheet(P, Array.fr
   return ushko + vpisat(fig, x - 45, y + 9, 90, fig.h * k, rezhim, 0.6);
 }).join(''));
 /** Трафарет: внутренность вырезают, лист прикладывают к стеклу. mesta: [x, y, w, h] */
-export const trafaret = (figury, mesta) => sheet(P, mesta.map((m, i) => vpisat(figury[i % figury.length], ...m, 'trafaret', 0.5)).join('') + text('Вырежьте серое. Приложите лист к стеклу и промокните губкой с зубной пастой или искусственным снегом.', 105, 285, 3.7, 's'), false);
+export const trafaret = (figury, mesta) => sheet(P, mesta.map((m, i) => vpisat(figury[i % figury.length], ...m, 'trafaret', 0.5)).join('') + text('Вырежьте серое. Приложите лист к стеклу и промокните губкой с зубной пастой или искусственным снегом.', 105, 285, 3.7, 's'));
 /** Большой из четырёх листов: по 10 мм нахлёста, подпись в углу. */
 export const izChetyryoh = (fig, rezhim, lw = 1.4) => [0, 1, 2, 3].map((i) => {
   const [cx, cy] = [i % 2, Math.floor(i / 2)];
   const [W, H, N] = [200, 287, 10];
   const [SW, SH] = [2 * W - N, 2 * H - N];
   const kley = (cx ? '' : `<path d="M${5 + W - N} 5V${5 + H}" stroke="#bbb" stroke-width=".25" stroke-dasharray="2 2"/>`) + (cy ? '' : `<path d="M5 ${5 + H - N}H${5 + W}" stroke="#bbb" stroke-width=".25" stroke-dasharray="2 2"/>`);
-  return sheet(P, `<svg x="5" y="5" width="${W}" height="${H}" viewBox="${cx * (W - N)} ${cy * (H - N)} ${W} ${H}">${vpisat(fig, 6, 6, SW - 12, SH - 12, rezhim, lw)}</svg>${kley}${text(`${['верхний левый', 'верхний правый', 'нижний левый', 'нижний правый'][i]}`, cx ? 186 : 24, cy ? 289 : 11, 3, 's')}`, false);
+  return sheet(P, `<svg x="5" y="5" width="${W}" height="${H}" viewBox="${cx * (W - N)} ${cy * (H - N)} ${W} ${H}">${vpisat(fig, 6, 6, SW - 12, SH - 12, rezhim, lw)}</svg>${kley}${text(`${['верхний левый', 'верхний правый', 'нижний левый', 'нижний правый'][i]}, книжкой.рф`, cx ? 198 : 12, cy ? 289 : 11, 3, 's', ` style="text-anchor:${cx ? 'end' : 'start'}"`)}`, false);
 });
 /** Картинка карточки: фигура в поле 100 × 100. */
 export const kartinka = (fig, rezhim, fon = '#fff', pole = 5, lw = 0.9) => `<rect width="100" height="100" fill="${fon}"/>${vpisat(fig, pole, pole, 100 - 2 * pole, 100 - 2 * pole, rezhim, lw)}`;

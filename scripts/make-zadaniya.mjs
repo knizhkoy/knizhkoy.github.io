@@ -66,12 +66,12 @@ add('sostav', S, 'sostav-chisla-kartochki', 'Карточки: 25 штук', 'С
   sheet(P, cut(([n, a], i) => {
     const [x, y] = [10 + (i % 5) * 38, 11 + Math.floor(i / 5) * 55];
     return text(n, x + 19, y + 22, 18) + text(a, x + 11, y + 44, 13, '') + `<path d="M${x + 15} ${y + 32}L${x + 18} ${y + 26}L${x + 21} ${y + 32}" fill="none" stroke="#999" stroke-width=".6"/><rect x="${x + 21}" y="${y + 34}" width="12" height="12" rx="1.5" fill="none" stroke="#222" stroke-width=".6"/>`;
-  }), false),
+  })),
   sheet(P, cardsList.map((c, i) => [c, i]).map(([[n, a, b], i]) => {
     const x = 10 + (4 - (i % 5)) * 38; // оборот: столбцы наоборот, чтобы ответ лёг за свою карточку
     const y = 11 + Math.floor(i / 5) * 55;
     return text(b, x + 19, y + 28, 20) + text(`${a} + ${b} = ${n}`, x + 19, y + 42, 5.5, 's');
-  }).join(''), false),
+  }).join('')),
 ]);
 
 const frames = [4, 7, 2, 9, 5, 8, 1, 6, 3, 7, 5, 8];
@@ -129,7 +129,7 @@ const mazeSheet = (m, pair, answer, name) => {
   const g = geometry(m.maze);
   const way = answer ? `<path d="M${pathPoints(m.doors, m.path, g).map((q) => q.join(' ')).join('L')}" fill="none" stroke="#f48fb1" stroke-width="${g.s * 0.24}" stroke-linecap="round" stroke-linejoin="round"/>` : '';
   const pics = pair ? pic(pair[0], ...g.start, 26) + pic(pair[1], ...g.finish, 26) : '';
-  return sheet(P, text(answer ? 'Ответ' : name ?? pair[2], 105, 15, 7.5) + way + `<path d="${wallsPath(m.maze, m.doors, g)}" fill="none" stroke="#222" stroke-width="${g.line}" stroke-linecap="round"/>` + pics + (pair ? '' : marks(m, g)), false) .replace('</svg>', `${text('книжкой.рф', 22, 291, 3, 's')}</svg>`);
+  return sheet(P, text(answer ? 'Ответ' : name ?? pair[2], 105, 15, 7.5) + way + `<path d="${wallsPath(m.maze, m.doors, g)}" fill="none" stroke="#222" stroke-width="${g.line}" stroke-linecap="round"/>` + pics + (pair ? '' : marks(m, g)), false).replace(/<\/svg>$/, `${text('книжкой.рф', 22, 291, 3, 's')}</svg>`);
 };
 /** У фигур вход и выход — кружок и звёздочка снаружи. */
 function marks({ doors }, g) {

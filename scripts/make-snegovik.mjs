@@ -170,9 +170,9 @@ const DVER = (m) => {
     sheet(P, glaz(56, 62, 46) + glaz(154, 62, 46) + [[34, 142], [82, 154], [130, 154], [176, 142]].map(([x, y]) => glaz(x, y, 21)).join('') + [[58, 214], [152, 214]].map(([x, y]) => glaz(x, y, 21)).join('') + text('Два глаза и шесть угольков для улыбки', 105, 268, 5, 's')),
     sheet(P, `<path d="${put(skruglit([[20, 16], [190, 16], [128, 272], [92, 272]], 26))}" fill="${cv(m, '#ff9238')}" ${o(0.9)}/><path d="M50 62Q70 70 92 62M150 104Q126 114 112 104M66 146Q82 154 96 146M132 186Q118 194 110 186M88 224Q96 230 104 224" fill="none" ${o(1.1)}/>`),
     sheet(P, [[56, 58], [154, 58], [56, 158], [154, 158]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="46" fill="${cv(m, i % 2 ? ZEL : KRAS)}" ${o(0.9)}/><circle cx="${x}" cy="${y}" r="38" fill="none" ${o(0.6)}/>${[[-9, -9], [9, -9], [-9, 9], [9, 9]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="4.500" fill="#fff" ${o(0.6)}/>`).join('')}`).join('') + text('Пуговицы: три на снеговика, одна запасная', 105, 226, 5, 's')),
-    sheet(P, poloska(9) + poloska(148), false),
-    sheet(P, poloska(9) + poloska(148), false),
-    sheet(P, hvost(9) + hvost(109), false),
+    sheet(P, poloska(9) + poloska(148)),
+    sheet(P, poloska(9) + poloska(148)),
+    sheet(P, hvost(9) + hvost(109)),
     sheet(P, vetka(10, 1) + vetka(146, -1)),
   ];
 };

@@ -81,7 +81,7 @@ const withArt = (mode) => text('Мой 2027 год', 105, 23, 15) + range(12, (m
     pic(ART[m], x + 2.5, y + 2, 17, mode) + text(MONTHS[m], x + 38, y + 12.5, 6.6) + month(m, x + 3, y + 13.5, 54, 45, { title: '', mode: mode === 'color' ? 'red' : 'grey' }).replace(/<text[^>]*><\/text>/, '');
 });
 const newYear = `<rect x="5" y="5" width="200" height="287" rx="6" fill="none" stroke="#2f8a57" stroke-width="1.6"/><rect x="7.5" y="7.5" width="195" height="282" rx="5" fill="none" stroke="${RED}" stroke-width=".6"/>` +
-  pic('elka', 14, 11, 34) + pic('snegovik', 162, 11, 34) + text('2027', 105, 33, 25, 'b', style(`fill:${RED}`)) + text('С Новым годом!', 105, 43, 7) + grid(ALL, 3, 14, 50, 182, 232, 8, 3, { tones: true });
+  pic('elka', 14, 11, 34) + pic('snegovik', 162, 11, 34) + text('2027', 105, 33, 25, 'b', style(`fill:${RED}`)) + text('С Новым годом!', 105, 43, 7) + grid(ALL, 3, 14, 50, 182, 232, 8, 3, { tones: true }) + text('книжкой.рф', 105, 286.4, 3, 's');
 
 // Производственный: кварталы и нормы часов
 function work() {
@@ -124,7 +124,7 @@ const coloring = (m) => sheet(P, big(m, 12, 8, 186, 166) + text(MONTHS[m], 14, 1
 // Необычные
 const half = (n) => sheet(P, text(`2027 год, ${n ? 'второе' : 'первое'} полугодие`, 105, 22, 11) + grid(ALL.slice(n * 6, n * 6 + 6), 2, 12, 32, 186, 252, 12, 7));
 const quarter = (q) => sheet(P, text(`${q + 1} квартал 2027`, 105, 18, 10) + grid([0, 1, 2].map((i) => q * 3 + i), 1, 22, 25, 166, 260, 0, 5, { tones: true }));
-const small = (w, h, opt) => text(Y, w / 2, h * 0.115, h * 0.085) + grid(ALL, 3, w * 0.06, h * 0.145, w * 0.88, h * 0.82, w * 0.045, h * 0.012, opt);
+const small = (w, h, opt) => text(Y, w / 2, h * 0.115, h * 0.085) + text('книжкой.рф', w * 0.94, h * 0.115, h * 0.018, 's', style('text-anchor:end')) + grid(ALL, 3, w * 0.06, h * 0.145, w * 0.88, h * 0.82, w * 0.045, h * 0.012, opt);
 const tile = (cols, rows, o) => {
   const [w, h] = [o.w / cols, o.h / rows];
   return sheet(o, range(cols * rows, (i) => `<g transform="translate(${(i % cols) * w} ${Math.floor(i / cols) * h})">${small(w, h)}</g>`) +
@@ -136,7 +136,7 @@ const house = sheet(P, text('клей', 105, 15, 5, 's') + `<g transform="rotate
   text('Дно', 105, 226, 8) + ['Согните лист по трём пунктирным линиям рисунком наружу.', 'Намажьте клеем полоску с надписью «клей».', 'Приклейте её к краю дна изнутри: получится домик.'].map((t, i) => text(`${i + 1}. ${t}`, 105, 240 + i * 9, 5, 'r')).join('') + text('книжкой.рф', 105, 278, 4, 's') +
   [27, 117, 207].map((y) => `<path class="cut" d="M0 ${y} H210"/>`).join(''), false);
 const book = minibook([
-  text(Y, 37, 46, 24) + text('календарь', 37, 57, 7.5) + pic('elka', 22, 62, 30),
+  text(Y, 37, 46, 24) + text('календарь', 37, 57, 7.5) + pic('elka', 22, 62, 30) + text('книжкой.рф', 37, 100.5, 2.6, 's'),
   ...range6((i) => grid([i * 2, i * 2 + 1], 1, 7, 6, 60, 91, 0, 4, { tones: true })),
   text('Праздники', 37, 14, 6.4) + holidays.map(([d, t], i) => text(d, 8, 23 + i * 9.4, 3.9, 'b', style(`${left};fill:${RED}`)) + text(t.split(/[,(]/)[0].trim(), 8, 27 + i * 9.4, 3.1, 'r', style(left))).join(''),
 ]);

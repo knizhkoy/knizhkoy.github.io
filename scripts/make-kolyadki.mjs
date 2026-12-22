@@ -72,8 +72,8 @@ const kartochka = ([icon, words], x, y, w, h, kind, max, pin) => {
   if (room < 11) throw new Error(`значку тесно: ${list[0]}`);
   return `<rect class="cut" x="${x}" y="${y}" width="${w}" height="${h}"/>${pic(icon, f(x + w - 5 - room), f(iy + (down >= up ? pin - room : 0)), f(room))}${list.map((t, i) => text(t, x + 8, f(top + i * step), f(size), 'b l')).join('')}${text(kind, x + 8, y + h - 4.5, 3, 's l')}`;
 };
-const vosem = (list, kind) => sheet(P, list.map((c, i) => kartochka(c, 10 + (i % 2) * 95, 10 + Math.floor(i / 2) * 68.5, 95, 68.5, kind, 6.4, 20)).join(''), false);
-const chetyre = (list, kind) => sheet(P, list.map((c, i) => kartochka(c, 10, 10 + i * 69, 190, 69, kind, 9.5, 42)).join(''), false);
+const vosem = (list, kind) => sheet(P, list.map((c, i) => kartochka(c, 10 + (i % 2) * 95, 10 + Math.floor(i / 2) * 68.5, 95, 68.5, kind, 6.4, 20)).join(''));
+const chetyre = (list, kind) => sheet(P, list.map((c, i) => kartochka(c, 10, 10 + i * 69, 190, 69, kind, 9.5, 42)).join(''));
 
 /* ---------- Крупно: рисунок и слова ---------- */
 const stroki = (words) => words.replace('|', ' ').split('/');
