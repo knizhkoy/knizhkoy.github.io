@@ -3,7 +3,7 @@
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
 
-const WAYS = { 1: 'один на лист', 2: '2 на листе', 4: '4 на листе', big: 'большой, из 4 листов' };
+const WAYS = { 1: 'один на лист', 2: '2 на листе', 4: '4 на листе', big: 'большой<i>, из 4 листов</i>' };
 const HINT = {
   2: 'Нажмите на картинку: на листе будут две одинаковые и линия, по которой резать. «Скачать все» и альбом кладут на лист две разные.',
   4: 'Нажмите на картинку: на листе будут четыре одинаковые и линии, по которым резать. «Скачать все» и альбом кладут на лист четыре разные.',
@@ -28,7 +28,7 @@ let note;
 if (first) {
   const box = document.createElement('fieldset');
   box.className = 'razmer';
-  box.innerHTML = `<legend>Размер</legend>${Object.entries(WAYS).map(([v, t]) => `<label><input type="radio" name="razmer" value="${v}" autocomplete="off"${v === '1' ? ' checked' : ''}> ${t}</label>`).join('')}<small role="status"></small>`;
+  box.innerHTML = `<legend>Размер</legend>${Object.entries(WAYS).map(([v, t]) => `<label><input type="radio" name="razmer" value="${v}" autocomplete="off"${v === '1' ? ' checked' : ''}><span>${t}</span></label>`).join('')}<small role="status"></small>`;
   first.before(box);
   note = box.querySelector('small');
   box.addEventListener('change', (e) => {
