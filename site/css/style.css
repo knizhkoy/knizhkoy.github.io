@@ -544,6 +544,11 @@ h1, h2 { overflow-wrap: break-word; }
 @media (min-width: 720px) { .gramota { grid-template-columns: 1fr 1fr; } .gramota .full { grid-column: 1 / -1; } }
 
 /* Своя надпись из букв для вырезания: листы рядом, как на столе */
+/* Письмо: слева слова, справа лист; на телефоне лист сверху */
+.pismo-kit { display: grid; gap: 18px; }
+.pismo-kit .gramota-view { order: -1; margin: 0; }
+.pismo-kit .gramota-view svg { max-width: 300px; margin: 0 auto; }
+@media (min-width: 900px) { .pismo-kit { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; } .pismo-kit .gramota-view { order: 0; position: sticky; top: 16px; } .pismo-kit .gramota-view svg { max-width: none; } }
 #nadpis .gramota, #cvetok .gramota { grid-template-columns: 1fr 1fr; }
 #nadpis .full, #cvetok .full { grid-column: 1 / -1; min-width: 0; }
 .nadpis-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }

@@ -1380,6 +1380,43 @@ test('список имён: грамоты и прописи сразу на в
   expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(2);
 });
 
+test('письмо от Деда Мороза: имя, свой текст, вся группа и раскраска', async ({ page }) => {
+  await page.goto('shablony/pismo-ot-deda-moroza/');
+  const list = page.locator('#pismo-view');
+  const tekst = page.locator('[name="tekst"]');
+  await page.fill('[name="imya"]', 'Тимофей');
+  await page.fill('[name="pohvala"]', 'умеешь плавать');
+  await expect(list).toContainText('Здравствуй, Тимофей!');
+  await expect(tekst).toHaveValue(/я знаю, что ты умеешь плавать\. Молодец!/);
+  await page.selectOption('[name="komu"]', 'shkolnik');
+  await expect(tekst).toHaveValue(/чудеса делают не посохом/);
+  await expect(list, 'имя остаётся').toContainText('Тимофей');
+  await page.selectOption('[name="fon"]', 'svitok');
+  await page.selectOption('[name="cvet"]', 'chb');
+  await expect(list.locator('image')).toHaveAttribute('href', 'fon-svitok-raskraska.webp');
+  await tekst.fill('Мой собственный текст.');
+  await expect(list).toContainText('Мой собственный текст.');
+  await page.fill('[name="podarok"]', 'лыжи');
+  await expect(tekst, 'свой текст не переписываем').toHaveValue('Мой собственный текст.');
+  await page.click('[data-nazad]');
+  await expect(tekst).toHaveValue(/Подарок под ёлкой: лыжи\./);
+  let wait = page.waitForEvent('download');
+  await page.click('#pismo [type="submit"]');
+  let file = await wait;
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Письмо от Деда Мороза — Тимофей.pdf');
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
+  await page.click('.spisok summary');
+  await page.fill('[name="list"]', 'Маша\nПетя\nСоня');
+  await expect(page.locator('#pismo [type="submit"]')).toHaveText('Скачать 3 листа');
+  wait = page.waitForEvent('download');
+  await page.click('#pismo [type="submit"]');
+  file = await wait;
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(3);
+  await page.goto('shablony/pismo-dedu-morozu/');
+  await page.fill('[name="imya"]', 'Ваня');
+  await expect(list).toContainText('Меня зовут Ваня');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
