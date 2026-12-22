@@ -44,9 +44,15 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
         timeout-minutes: 4
         continue-on-error: true
+      # Зависшая установка держит замок apt, и вторая попытка сразу падает: сначала её снять
       - if: steps.brauzery.outcome != 'success'
-        run: sudo dpkg --configure -a; npx playwright install --with-deps chromium webkit
-        timeout-minutes: 10
+        run: |
+          sudo killall -9 -q apt-get apt dpkg node || true
+          sleep 3
+          sudo rm -f /var/lib/dpkg/lock* /var/lib/apt/lists/lock /var/cache/apt/archives/lock
+          sudo dpkg --configure -a || true
+          npx playwright install --with-deps chromium webkit
+        timeout-minutes: 12
       - run: npm run e2e
 
   deploy:
