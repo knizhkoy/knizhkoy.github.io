@@ -543,6 +543,37 @@ h1, h2 { overflow-wrap: break-word; }
 .gramota-view svg { display: block; width: 100%; max-width: 420px; border: 1px solid #c9c5b8; background: #fff; }
 @media (min-width: 720px) { .gramota { grid-template-columns: 1fr 1fr; } .gramota .full { grid-column: 1 / -1; } }
 
+/* Семейное древо: лист на экране и рядом список людей */
+.drevo .gramota { grid-template-columns: 1fr 1fr; }
+.drevo .gramota .full { grid-column: 1 / -1; }
+.drevo-telo { display: grid; gap: 14px 28px; margin: 20px 0; }
+.drevo-telo > * { min-width: 0; }
+.drevo-view svg { display: block; width: 100%; max-width: 480px; margin: 0 auto; border: 1px solid #c9c5b8; background: #fff; user-select: none; -webkit-user-select: none; }
+.drevo-view [data-foto], .drevo-view [data-imya] { cursor: pointer; }
+.article .drevo-lyudi { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.article .drevo-lyudi li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px 10px; align-items: center; margin: 0; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.drevo-foto { position: relative; display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border: 2px dashed #8d8a82; border-radius: 50%; color: var(--muted); font-size: 12px; line-height: 1.1; text-align: center; background: center / cover no-repeat; cursor: pointer; }
+.drevo-foto input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.drevo-foto:focus-within { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.drevo-lyudi .drevo-foto { font-size: 12.5px; }
+.drevo-foto.est { border: 2px solid #121212; }
+.drevo-foto.est span { display: none; }
+.drevo-lyudi label { font-size: 15px; line-height: 1.3; }
+.drevo-imya, .drevo-dop > label { display: grid; gap: 3px; }
+.drevo-lyudi input:not([type="range"], [type="file"]) { width: 100%; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-size: 17px; }
+.drevo-bolshe { align-self: end; min-width: 52px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+.drevo-dop { grid-column: 1 / -1; display: grid; gap: 10px; padding: 4px 0; }
+.drevo-kadr { display: grid; gap: 4px; }
+.drevo-kadr label.slide { display: grid; grid-template-columns: 8.5em 1fr; gap: 10px; align-items: center; min-height: 40px; }
+.drevo-kadr input { width: 100%; height: 32px; accent-color: #e5007d; }
+.drevo-dop .btn, .drevo-eshche .btn { min-height: 44px; padding: 6px 14px; font-size: 15px; box-shadow: none; }
+.drevo-dop .btn { justify-self: start; }
+.drevo-dop[hidden], .drevo-kadr[hidden], .bez-foto .drevo-foto, .bez-foto .drevo-kadr { display: none; }
+.article .bez-foto .drevo-lyudi li { grid-template-columns: minmax(0, 1fr) auto; }
+.drevo-eshche { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.drevo-eshche br { flex-basis: 100%; }
+@media (min-width: 880px) { .drevo-telo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .drevo-lico { position: sticky; top: 12px; } .drevo-view svg { max-width: min(100%, calc((100vh - 110px) * 0.707)); } }
+
 /* Раскраски: сетка картинок и альбом */
 .pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 16px 0; padding: 0; list-style: none; }
 .pics li { position: relative; display: flex; flex-direction: column; margin: 0; border: 2px solid #121212; border-radius: 4px; background: #fff; }

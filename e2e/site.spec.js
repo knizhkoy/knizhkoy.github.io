@@ -1394,6 +1394,44 @@ test('грамота с именем собирается и скачивает�
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
 });
 
+test('семейное древо: имена и фото встают на лист, лишнюю рамку можно убрать', async ({ page }) => {
+  await page.goto('shablony/semeynoe-drevo/');
+  const li = (id) => page.locator(`#drevo-lyudi li[data-id="${id}"]`);
+  const listov = async () => {
+    const wait = page.waitForEvent('download');
+    await page.click('#drevo [type="submit"]');
+    return (await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount();
+  };
+  await li('ya').locator('[name="imya"]').fill('Ваня');
+  await li('bab-m').locator('[name="imya"]').fill('Галина Сергеевна (Орлова)');
+  await expect(page.locator('#drevo-view')).toContainText('(Орлова)');
+  await expect(li('papa').locator('.drevo-kadr')).toBeHidden();
+  await li('papa').locator('[type="file"]').setInputFiles(makePng('papa.png', 600, 800, [90, 140, 220]));
+  await expect(page.locator('#drevo-view image')).toHaveCount(1);
+  await expect(li('papa').locator('.drevo-kadr')).toBeVisible();
+  const bylo = await page.locator('#drevo-view image').getAttribute('href');
+  await li('papa').locator('[name="zoom"]').fill('2');
+  await expect(page.locator('#drevo-view image')).toHaveCount(1);
+  expect(bylo).toContain('data:image/jpeg');
+  await page.click('#drevo-eshche [data-eshche="sestra"]');
+  await expect(page.locator('#drevo-lyudi li')).toHaveCount(8);
+  await li('ded-p').locator('.drevo-bolshe').click();
+  await li('ded-p').locator('[name="ubrat"]').click();
+  await expect(page.locator('#drevo-lyudi li')).toHaveCount(7);
+  await expect(page.locator('#drevo-eshche [data-vernut="ded-p"]')).toBeVisible();
+  expect(await listov()).toBe(1);
+  await page.selectOption('[name="list"]', '4');
+  expect(await listov(), 'плакат').toBe(4);
+  // Имена переживают обновление страницы, снимки нигде не хранятся
+  await page.reload();
+  await expect(li('bab-m').locator('[name="imya"]')).toHaveValue('Галина Сергеевна (Орлова)');
+  await expect(page.locator('#drevo-view image')).toHaveCount(0);
+  await page.selectOption('[name="skolko"]', '15');
+  await expect(page.locator('#drevo-lyudi li')).toHaveCount(15);
+  await page.selectOption('[name="yazyk"]', 'en');
+  await expect(page.locator('#drevo-view')).toContainText('My Family Tree');
+});
+
 test('маски: большие — по одной на лист, поменьше — по две; к ободку ушки убираются', async ({ page }) => {
   await page.goto('shablony/maski/');
   await expect(page.locator('#nabor [type="submit"]')).toBeDisabled();
