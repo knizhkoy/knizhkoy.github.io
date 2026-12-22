@@ -98,9 +98,10 @@ async function download(page, action = 'main') {
 
 const sideMm = (doc, i = 0) => doc.getPage(i).getSize();
 
-test('все страницы из карты сайта открываются без ошибок и не шире экрана телефона', async ({ page }) => {
+// Страниц много: четыре части идут одновременно, иначе одной проверке не хватает времени
+for (const chast of [0, 1, 2, 3]) test(`все страницы из карты сайта открываются без ошибок и не шире экрана телефона, часть ${chast + 1}`, async ({ page }) => {
   const sitemap = readFileSync('site/sitemap.xml', 'utf8');
-  const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]).filter((p, i) => i % 4 === chast);
   expect(paths.length).toBeGreaterThan(10);
   await page.setViewportSize({ width: 375, height: 800 });
   for (const path of paths) {
@@ -1111,6 +1112,22 @@ test('лабиринт: каждый раз новый, в файле лабир
   const wait = page.waitForEvent('download');
   await page.click('#maze button[type="submit"]');
   expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(6);
+});
+
+test('своя снежинка: каждый раз новая, в файле выбранное число листов', async ({ page }) => {
+  await page.goto('shablony/snezhinki-iz-bumagi/');
+  const view = page.locator('#snow-view');
+  await expect(view.locator('svg')).toHaveAttribute('aria-label', 'Снежинка: красивая');
+  const first = await view.innerHTML();
+  await page.click('#snow-new');
+  expect(await view.innerHTML()).not.toBe(first);
+  await page.check('#snow input[value="azhurnaya"]');
+  await expect(view.locator('svg')).toHaveAttribute('aria-label', 'Снежинка: ажурная');
+  await page.check('#snow input[value="elka"]');
+  await page.check('#snow input[name="count"][value="5"]');
+  const wait = page.waitForEvent('download');
+  await page.click('#snow button[type="submit"]');
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(5);
 });
 
 test('таблица умножения: тренажёр даёт лист с примерами и ответы', async ({ page }) => {
