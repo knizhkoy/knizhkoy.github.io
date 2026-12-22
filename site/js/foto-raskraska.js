@@ -1,5 +1,6 @@
-// Своё фото → раскраска. Фото никуда не отправляется: контуры строятся здесь же, в браузере.
+// Своё фото → раскраска. Фото никуда не отправляется: контуры рисует нейросеть здесь же, в браузере.
 import { enlarge } from './engine/kontur.js';
+import { SIDE } from './engine/kontur-net.js';
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
 
@@ -12,8 +13,15 @@ screen.setAttribute('role', 'img');
 view.append(screen);
 let bitmap = null;
 let fresh = true; // фото или кадр сменились, готовим заново
-let art = null; // { mask, w, h }
-let strokes = []; // ластик: { r, points } в долях ширины рисунка
+let turn = 0; // номер снимка или кадра: опоздавший рисунок прежнего не показываем
+let art = null; // { mask, w, h, stage }
+let strokes = []; // стёртое, по порядку, в долях ширины рисунка: { r, points } — ластик, { keep, points } — обвели главное
+let share = 0; // какая доля нейросети скачалась
+const NOTES = {
+  rough: () => `Это черновик. Загружаю нейросеть, она рисует точнее: ${Math.floor(share * 10) * 10} %. Так только в первый раз, 8 МБ.`,
+  draw: () => 'Нейросеть рисует контуры, это несколько секунд…',
+  simple: () => 'Нейросеть не загрузилась, контуры сделаны попроще. Если интернет есть, выберите фото ещё раз.',
+};
 
 const canvasOf = (width, height) => {
   const c = Object.assign(document.createElement('canvas'), { width, height });
@@ -36,21 +44,26 @@ function send(job) {
 function done(data) {
   busy = false;
   if (next) { const job = next; next = null; return send(job); }
-  if (!bitmap) return; // пока считали, выбрали негодный файл — его сообщение не стираем
+  if (!bitmap || data.turn !== turn) return; // пока считали, выбрали другой файл; был негодный — его сообщение не стираем
   art = data;
-  note.textContent = '';
+  note.textContent = NOTES[data.stage]?.() ?? '';
   view.removeAttribute('aria-busy');
   form.querySelector('[type="submit"]').disabled = false;
   paint();
 }
 function start() {
   const w = new Worker(new URL('./kontur-worker.js', import.meta.url), { type: 'module' });
-  w.onmessage = ({ data }) => done(data);
+  w.onmessage = ({ data }) => {
+    if (data.mask) return done(data);
+    if (data.share) share = data.share;
+    const text = NOTES[data.stage ?? (art?.stage === 'rough' && 'rough')]?.();
+    if (bitmap && text && note.textContent !== text) note.textContent = text;
+  };
   // Старый браузер без таких потоков — считаем прямо на странице
   w.onerror = async () => {
     const { prepare } = await import('./engine/kontur.js');
     let draw;
-    worker = { postMessage: ({ px, w, h, detail, thick }) => setTimeout(() => { if (px) draw = prepare(px, w, h); done({ mask: draw(detail, thick), w, h }); }, 50) };
+    worker = { postMessage: ({ px, w, h, turn, detail, thick, warm }) => warm || setTimeout(() => { if (px) draw = prepare(px, w, h); done({ mask: draw(detail, thick), w, h, turn }); }, 50) };
     busy = false;
     fresh = true;
     trace();
@@ -66,11 +79,16 @@ function trace() {
   const [sw, sh] = [bitmap.width / zoom, bitmap.height / zoom];
   const k = LONG / Math.max(sw, sh);
   const [w, h] = [Math.round(sw * k), Math.round(sh * k)];
-  const job = { w, h, detail: el.lines.value / 100, thick: Number(el.thick.value) };
+  if (fresh) turn++;
+  const job = { w, h, turn, detail: el.lines.value / 100, thick: Number(el.thick.value) };
   if (fresh) {
-    const g = canvasOf(w, h)[1];
+    const [frame, g] = canvasOf(w, h);
     g.drawImage(bitmap, ((bitmap.width - sw) * el.left.value) / 100, ((bitmap.height - sh) * el.top.value) / 100, sw, sh, 0, 0, w, h);
     job.px = g.getImageData(0, 0, w, h).data;
+    const [W, H] = [w, h].map((v) => Math.max(1, Math.round((v * SIDE) / LONG / 8)) * 8); // нейросети — поменьше и кратно восьми
+    const s = canvasOf(W, H)[1];
+    s.drawImage(frame, 0, 0, W, H);
+    job.small = { px: s.getImageData(0, 0, W, H).data, w: W, h: H };
     fresh = false;
   }
   note.textContent = 'Рисую контуры, это несколько секунд…';
@@ -79,16 +97,31 @@ function trace() {
   send(job);
 }
 
-/* ---------- Рисунок и ластик ---------- */
+/* ---------- Рисунок, ластик и «обвести главное» ---------- */
 
 function rub(g, w, list) {
-  g.strokeStyle = '#fff';
+  g.strokeStyle = g.fillStyle = '#fff';
   g.lineCap = g.lineJoin = 'round';
-  for (const { r, points } of list) {
-    g.lineWidth = 2 * r * w;
+  for (const { r, keep, points } of list) {
+    const all = [0, 0, g.canvas.width, g.canvas.height];
+    let copy;
+    if (keep) {
+      const c = canvasOf(all[2], all[3]);
+      c[1].drawImage(g.canvas, 0, 0);
+      [copy] = c;
+      g.fillRect(...all);
+      g.save();
+    }
     g.beginPath();
     g.moveTo(points[0][0] * w, points[0][1] * w);
     for (const [x, y] of points) g.lineTo(x * w + 0.01, y * w);
+    if (keep) {
+      g.clip();
+      g.drawImage(copy, 0, 0);
+      g.restore();
+      continue;
+    }
+    g.lineWidth = 2 * r * w;
     g.stroke();
   }
 }
@@ -103,11 +136,13 @@ function paint() {
 }
 const point = (e) => { const b = screen.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.width]; };
 let line = null;
+const hold = () => screen.classList.toggle('rub', !!el.tool.value);
 screen.addEventListener('pointerdown', (e) => {
-  if (!el.rub.checked || !art) return;
+  if (!el.tool.value || !art) return;
   e.preventDefault();
   screen.setPointerCapture(e.pointerId);
-  line = { r: 0.03, points: [point(e)] };
+  line = { r: 0.03, keep: el.tool.value === 'keep', points: [point(e)] };
+  if (line.keep) return;
   strokes.push(line);
   rub(screen.getContext('2d'), art.w, [line]);
   el.undo.disabled = false;
@@ -115,9 +150,28 @@ screen.addEventListener('pointerdown', (e) => {
 screen.addEventListener('pointermove', (e) => {
   if (!line) return;
   line.points.push(point(e));
-  rub(screen.getContext('2d'), art.w, [{ r: line.r, points: line.points.slice(-2) }]);
+  const g = screen.getContext('2d');
+  const last = line.points.slice(-2);
+  if (!line.keep) return rub(g, art.w, [{ r: line.r, points: last }]);
+  g.beginPath();
+  g.strokeStyle = '#e5007d';
+  g.lineWidth = art.w / 160;
+  g.moveTo(last[0][0] * art.w, last[0][1] * art.w);
+  g.lineTo(last[1][0] * art.w, last[1][1] * art.w);
+  g.stroke();
 });
-for (const end of ['pointerup', 'pointercancel']) screen.addEventListener(end, () => (line = null));
+for (const end of ['pointerup', 'pointercancel']) screen.addEventListener(end, () => {
+  if (line?.keep) {
+    const [w, h] = [0, 1].map((i) => { const v = line.points.map((p) => p[i]); return Math.max(...v) - Math.min(...v); });
+    if (w > 0.08 && h > 0.08) { // случайное касание — не обводка
+      strokes.push(line);
+      el.tool[0].checked = true; // обвели — и палец снова листает страницу (value = '' переключатель не меняет)
+      hold();
+    }
+    paint();
+  }
+  line = null;
+});
 el.undo.addEventListener('click', () => { strokes.pop(); paint(); });
 
 /* ---------- Лист А4: рисунок во всю страницу ---------- */
@@ -147,7 +201,7 @@ async function build() {
 
 /* ---------- Кнопки ---------- */
 
-el.file.addEventListener('click', () => import('pdf-lib').catch(() => {})); // пока человек выбирает фото
+el.file.addEventListener('click', () => { import('pdf-lib').catch(() => {}); worker.postMessage({ warm: true }); }); // пока человек выбирает фото
 
 el.file.addEventListener('change', async () => {
   const [file] = el.file.files;
@@ -169,7 +223,7 @@ el.file.addEventListener('change', async () => {
 });
 let wait;
 form.addEventListener('input', ({ target }) => {
-  if (target === el.rub) return screen.classList.toggle('rub', el.rub.checked);
+  if (target.name === 'tool') return hold();
   if (!['lines', 'thick', 'zoom', 'left', 'top'].includes(target.name)) return;
   if (!['lines', 'thick'].includes(target.name)) { fresh = true; strokes = []; } // кадр сдвинулся — стёртое уже не на месте
   clearTimeout(wait);

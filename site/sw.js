@@ -2,7 +2,10 @@
 // (cache: 'no-cache'): иначе 10 минут после выкладки новая страница могла бы работать со старыми
 // скриптами из памяти браузера. Не изменилось — сервер отвечает коротко «304», это почти бесплатно.
 // Сохранённая копия — только если сети нет; сохраняется лишь то, что человек уже открывал.
-const CACHE = 'knizhkoy-v115';
+const CACHE = 'knizhkoy-v116';
+// Нейросеть для раскраски из фото, 8 МБ. От выпуска к выпуску она та же, поэтому из сети берём один раз
+// и при смене версии сайта не выбрасываем. Поменяются файлы в vendor/onnx — увеличить номер.
+const ONNX = 'knizhkoy-onnx-1';
 
 // Лёгкое ядро (страницы, стили, скрипты — без больших библиотек) сохраняем сразу, чтобы без сети
 // открывались главная и разделы, даже если человек их ещё не открывал после установки.
@@ -54,7 +57,7 @@ self.addEventListener('activate', (event) =>
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== ONNX).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   ),
 );
@@ -62,6 +65,18 @@ self.addEventListener('activate', (event) =>
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (req.url.includes('/vendor/onnx/')) {
+    event.respondWith(
+      caches.open(ONNX).then(async (c) => {
+        const hit = await c.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok) event.waitUntil(c.put(req, res.clone()));
+        return res;
+      }),
+    );
+    return;
+  }
   event.respondWith(
     fetch(req, { cache: 'no-cache' })
       .then((res) => {

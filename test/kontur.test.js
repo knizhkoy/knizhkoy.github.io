@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { kontur, prepare, enlarge, sweep } from '../site/js/engine/kontur.js';
+import { input, fromNet } from '../site/js/engine/kontur-net.js';
 
 const [w, h] = [720, 960];
 /** Картинка из функции цвета точки. */
@@ -41,4 +42,28 @@ test('контур: крошки убираются, увеличение сох
   const big = enlarge(Float32Array.from(m, (v) => (v ? 1 : 0)), 20, 20, 2);
   assert.equal(big.length, 40 * 40 * 4);
   assert.ok(big[(31 * 40 + 20) * 4] < 128 && big[(5 * 40 + 20) * 4] === 255);
+});
+
+test('нейросеть: на вход идут три слоя подряд, 0..1', () => {
+  assert.deepEqual([...input(Uint8ClampedArray.of(255, 0, 51, 255, 0, 255, 102, 255), 2, 1)].map((v) => +v.toFixed(2)), [1, 0, 0, 1, 0.2, 0.4]);
+});
+
+test('нейросеть: из ответа выходит ровная линия, крошки и бледная штриховка пропадают', () => {
+  const [a, b] = [336, 448];
+  const paper = new Float32Array(a * b).fill(1);
+  const put = (x, y, v) => (paper[y * a + x] = v);
+  for (let y = 60; y < 390; y++) [0.55, 0.05, 0.55].forEach((v, i) => put(167 + i, y, v)); // линия сверху вниз
+  put(40, 40, 0.3); // крошка
+  for (let x = 220; x < 320; x += 3) for (let y = 200; y < 300; y++) put(x, y, 0.93); // бледная штриховка
+  const [W, H] = [750, 1000];
+  const draw = fromNet(paper, a, b, W, H);
+  const width = (m, y) => { let n = 0; for (let x = 330; x < 420; x++) n += m[y * W + x]; return n; };
+  const all = [3, 4, 6].map((thick) => draw(0.5, thick));
+  for (let y = 160; y < 840; y += 20) {
+    const [thin, usual, thick] = all.map((m) => width(m, y));
+    assert.ok(thin > 2 && thin < usual && usual < thick && thick < 9, `${y}: ${thin} ${usual} ${thick}`);
+  }
+  const off = (m) => m.reduce((s, v, i) => s + (v > 0.5 && Math.abs((i % W) - 375) > 20), 0);
+  assert.equal(off(all[1]), 0);
+  assert.equal(ink(fromNet(new Float32Array(a * b).fill(1), a, b, W, H)(1, 6)), 0);
 });

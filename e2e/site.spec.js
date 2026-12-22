@@ -1267,7 +1267,8 @@ test('раскраска из фото: контуры, больше линий,
   const [all, top] = await ink();
   expect(all, 'круг обведён').toBeGreaterThan(3000);
   expect(all, 'а не залит').toBeLessThan(40000);
-  await page.check('[name="rub"]');
+  await expect(page.locator('#foto-note'), 'без интернета нейросети нет, рисунок простой').toContainText('попроще');
+  await page.check('[name="tool"][value="rub"]');
   const box = await page.locator('#foto-view canvas').boundingBox();
   await page.locator('#foto-view canvas').scrollIntoViewIfNeeded();
   const now = await page.locator('#foto-view canvas').boundingBox();
@@ -1278,12 +1279,65 @@ test('раскраска из фото: контуры, больше линий,
   expect((await ink())[1], 'ластик стёр часть линии').toBeLessThan(top);
   await page.click('[name="undo"]');
   expect(await ink()).toEqual([all, top]);
+  // Обвели верхнюю половину — нижняя исчезла, а палец снова листает страницу
+  await page.check('[name="tool"][value="keep"]');
+  await page.locator('#foto-view canvas').scrollIntoViewIfNeeded(); // после выбора страница прокрутилась
+  const at = await page.locator('#foto-view canvas').boundingBox();
+  await page.mouse.move(at.x + at.width * 0.02, at.y + at.height * 0.18); // выше может лежать шапка сайта
+  await page.mouse.down();
+  for (const [x, y] of [[0.98, 0.18], [0.98, 0.5], [0.02, 0.5]]) await page.mouse.move(at.x + at.width * x, at.y + at.height * y, { steps: 6 });
+  await page.mouse.up();
+  const [half, kept] = await ink();
+  expect(half - kept, 'внизу пусто').toBeLessThan(60);
+  expect(kept).toBeGreaterThan(top * 0.9);
+  await expect(page.locator('[name="tool"][value=""]')).toBeChecked();
+  await page.click('[name="undo"]');
   await page.context().setOffline(false);
   const wait = page.waitForEvent('download');
   await page.click('#foto [type="submit"]');
   const doc = await PDFDocument.load(readFileSync(await (await wait).path()));
   const { width, height } = doc.getPage(0).getSize();
   expect([doc.getPageCount(), Math.round(width / MM), Math.round(height / MM)]).toEqual([1, 210, 297]);
+});
+
+test('раскраска из фото: рисует нейросеть, второй раз не скачивается', async ({ page, browserName }) => {
+  const asked = [];
+  page.context().on('request', (r) => { if (r.url().includes('/vendor/onnx/')) asked.push(r.url().split('/').pop()); });
+  await page.goto('shablony/raskraska-iz-foto/', { waitUntil: 'networkidle' });
+  expect(asked, 'пока фото не выбрали, ничего лишнего').toEqual([]);
+  // Лицо: овал, глаза, рот
+  const png = await page.evaluate(() => {
+    const c = Object.assign(document.createElement('canvas'), { width: 600, height: 800 });
+    const g = c.getContext('2d');
+    const spot = (color, ...e) => { g.fillStyle = color; g.beginPath(); g.ellipse(...e, 0, 0, 7); g.fill(); };
+    g.fillStyle = '#9fc3dd';
+    g.fillRect(0, 0, 600, 800);
+    spot('#f0c8a4', 300, 400, 190, 250);
+    for (const x of [225, 375]) { spot('#fff', x, 340, 34, 20); spot('#2b1a10', x, 340, 14, 16); }
+    spot('#b03a3a', 300, 520, 70, 20);
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  const photo = { name: 'litso.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') };
+  await page.setInputFiles('#foto [name="file"]', photo);
+  await expect(page.locator('#foto-note')).toContainText(/черновик|Нейросеть рисует/, { timeout: 30000 });
+  await expect(page.locator('#foto-note')).toHaveText('', { timeout: 60000 });
+  expect(asked.sort()).toEqual(['kontury.onnx', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm', 'ort.wasm.min.mjs']);
+  // Глаза есть, на щеке и на фоне пусто
+  const dark = (x, y, r) => page.evaluate(([x, y, r]) => {
+    const c = document.querySelector('#foto-view canvas');
+    const k = c.width / 600;
+    const d = c.getContext('2d').getImageData((x - r) * k, (y - r) * k, 2 * r * k, 2 * r * k).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) n += d[i] < 128;
+    return n / (d.length / 4);
+  }, [x, y, r]);
+  for (const x of [225, 375]) expect(await dark(x, 340, 40), 'глаз').toBeGreaterThan(0.05);
+  expect(await dark(300, 520, 80), 'рот').toBeGreaterThan(0.03);
+  for (const [x, y] of [[200, 460], [40, 60], [560, 740]]) expect(await dark(x, y, 25), 'пусто').toBeLessThan(0.02);
+  await page.setInputFiles('#foto [name="file"]', { ...photo, name: 'esche.png' });
+  await expect(page.locator('#foto-note')).toContainText('Нейросеть рисует');
+  await expect(page.locator('#foto-note')).toHaveText('', { timeout: 60000 });
+  expect(asked.length, 'второй раз не скачивали').toBe(4);
 });
 
 test('список имён: грамоты и прописи сразу на всю группу', async ({ page }) => {

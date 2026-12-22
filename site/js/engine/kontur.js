@@ -80,7 +80,7 @@ function calm(p, w, h, r, steps = 4) {
 }
 
 /** Края по всем каналам сразу: [поперёк края x, y, сила края]. */
-function edges(channels, w, h, sigma) {
+export function edges(channels, w, h, sigma) {
   const [E, F, G, nx, ny, power] = Array.from({ length: 6 }, () => new Float32Array(w * h));
   for (const p of channels) {
     for (let y = 0; y < h; y++) {
@@ -109,7 +109,7 @@ function edges(channels, w, h, sigma) {
 }
 
 /** Значение между точками. */
-function at(p, w, h, x, y) {
+export function at(p, w, h, x, y) {
   const cx = x < 0 ? 0 : x > w - 1.001 ? w - 1.001 : x;
   const cy = y < 0 ? 0 : y > h - 1.001 ? h - 1.001 : y;
   const ix = cx | 0;
@@ -138,7 +138,7 @@ function dashes(p, nx, ny, w, h, sigma) {
 }
 
 /** Усреднить вдоль края: линия становится плавной, а случайные точки гаснут. Слабее low — не считаем, там линии нет. */
-function flow(D, nx, ny, w, h, along, low) {
+export function flow(D, nx, ny, w, h, along, low) {
   const n = Math.ceil(along * 2);
   const q = Float32Array.from({ length: n + 1 }, (_, i) => Math.exp((-i * i) / (2 * along * along)));
   const H = new Float32Array(w * h);
@@ -203,6 +203,14 @@ export function sweep(mask, w, h, min) {
     if (!sure || Math.max(x2 - x1, y2 - y1) < min) for (const i of part) mask[i] = 0;
   }
   return mask;
+}
+
+export const ramp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+/** Гребень толщиной в точку — в ровную линию пером толщины thick (на фото в 1200 точек). extra — что нарисовать ещё, 0..1. */
+export function pen(mask, w, h, thick, extra) {
+  const s = (thick / 2.5) * (Math.max(w, h) / 1200);
+  return blur(Float32Array.from(mask, (v) => (v ? 1 : 0)), w, h, s).map((v, i) => Math.max(ramp(((v * s) / 0.183 - 0.7) / 0.6), extra[i]));
 }
 
 /** Вдвое меньшая картинка. */
@@ -283,13 +291,8 @@ export function prepare(rgba, w, h) {
     for (let i = 0; i < n; i++) { const v = soft[i] - 1.7 * crowd[i]; thin[i] = v > dark ? 2 : v > dark * 0.45 ? 1 : 0; }
     sweep(thin, w, h, min * 0.7);
 
-    // Гребень толщиной в точку — в ровную линию нужной толщины
-    const s = (thick / 2.5) * k;
-    const wide = blur(Float32Array.from(mask, (v) => (v ? 1 : 0)), w, h, s);
-    const fine = blur(Float32Array.from(thin, (v) => (v ? 1 : 0)), w, h, Math.max(0.6, 0.3 * s));
-    const cut = 0.183 / s;
-    const ramp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-    return wide.map((v, i) => Math.max(ramp((v / cut - 0.7) / 0.6), ramp((fine[i] - 0.25) / 0.4)));
+    const fine = blur(Float32Array.from(thin, (v) => (v ? 1 : 0)), w, h, Math.max(0.6, 0.12 * thick * k));
+    return pen(mask, w, h, thick, fine.map((v) => ramp((v - 0.25) / 0.4)));
   };
 }
 export const kontur = (rgba, w, h, detail, thick) => prepare(rgba, w, h)(detail, thick);
