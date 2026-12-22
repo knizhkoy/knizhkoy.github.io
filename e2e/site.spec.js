@@ -1335,7 +1335,9 @@ test('раскраска из фото: рисует нейросеть, вто�
   expect(await dark(300, 520, 80), 'рот').toBeGreaterThan(0.03);
   for (const [x, y] of [[200, 460], [40, 60], [560, 740]]) expect(await dark(x, y, 25), 'пусто').toBeLessThan(0.02);
   await page.setInputFiles('#foto [name="file"]', { ...photo, name: 'esche.png' });
-  await expect(page.locator('#foto-note')).toContainText('Нейросеть рисует');
+  // Пока нейросеть считает, черновик уже на экране и его можно скачать: на телефоне ждать до полуминуты
+  await page.waitForFunction(() => document.querySelector('#foto-note').textContent.includes('Нейросеть рисует') && !document.querySelector('#foto [type="submit"]').disabled);
+  expect(await dark(300, 520, 80), 'рот есть уже в черновике').toBeGreaterThan(0.03);
   await expect(page.locator('#foto-note')).toHaveText('', { timeout: 60000 });
   expect(asked.length, 'второй раз не скачивали').toBe(4);
 });

@@ -1,5 +1,5 @@
 // Контуры считаются несколько секунд — в отдельном потоке, чтобы страница не замирала.
-// Рисует нейросеть; она один раз скачивается (8 МБ), и пока её нет, показываем рисунок попроще, без неё.
+// Рисует нейросеть; она один раз скачивается (8 МБ) и считает: на компьютере 4 секунды, на телефоне 20. Пока показываем рисунок попроще, без неё.
 // Не загрузилась или не запустилась (нет интернета, старый телефон) — остаётся простой.
 import { prepare } from './engine/kontur.js';
 import { input, fromNet } from './engine/kontur-net.js';
@@ -8,7 +8,6 @@ const HOME = new URL('../vendor/onnx/', import.meta.url).href;
 const FILES = { 'ort-wasm-simd-threaded.wasm': 14848852, 'kontury.onnx': 4339618 }; // размеры — для процентов
 
 let net; // обещание функции «снимок → ответ»
-let ready = false;
 const load = () => (net ??= start().catch((e) => { net = undefined; throw e; })); // не вышло — попробуем со следующим фото
 async function start() {
   // Самая короткая программа с быстрыми командами процессора: не принимается — незачем и скачивать
@@ -33,7 +32,6 @@ async function start() {
   const ort = await import(`${HOME}ort.wasm.min.mjs`); // после них: неудачный import браузер запоминает и второй раз не пробует
   Object.assign(ort.env.wasm, { numThreads: 1, wasmPaths: HOME, wasmBinary: wasm.buffer });
   const session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'] });
-  ready = true;
   return async ({ px, w, h }) => (await session.run({ input: new ort.Tensor('float32', input(px, w, h), [1, 3, h, w]) })).output.data;
 }
 
@@ -51,11 +49,9 @@ onmessage = async ({ data }) => {
   set = data;
   if (!data.px) return post(stage); // только ползунки
   const mine = (job = data);
-  const simple = () => (mine.simple ??= prepare(mine.px, mine.w, mine.h));
-  if (!ready) {
-    draw = simple();
-    post((stage = 'rough'));
-  }
+  const simple = prepare(mine.px, mine.w, mine.h);
+  draw = simple;
+  post((stage = 'rough'));
   try {
     const run = await load();
     if (mine !== job) return;
@@ -67,7 +63,7 @@ onmessage = async ({ data }) => {
     stage = 'done';
   } catch {
     if (mine !== job) return;
-    draw = simple();
+    draw = simple;
     stage = 'simple';
   }
   post(stage);
