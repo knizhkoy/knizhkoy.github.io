@@ -1,21 +1,21 @@
 // Контуры из фото: линия идёт по краю предмета, мелкий узор и пустое поле не дают линий.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { kontur, enlarge, sweep } from '../site/js/engine/kontur.js';
+import { kontur, prepare, enlarge, sweep } from '../site/js/engine/kontur.js';
 
-const [w, h] = [360, 480];
+const [w, h] = [720, 960];
 /** Картинка из функции цвета точки. */
 const paint = (color) => Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => (i % 4 === 3 ? 255 : color((i >> 2) % w, Math.floor((i >> 2) / w))[i % 4]));
-const inside = (x, y) => Math.hypot(x - 180, y - 240) < 110;
+const inside = (x, y) => Math.hypot(x - 360, y - 480) < 220;
 const ink = (m) => m.reduce((s, v) => s + (v > 0.5), 0);
 
 test('контур: круг обведён целиком, внутри и снаружи пусто', () => {
   const m = kontur(paint((x, y) => (inside(x, y) ? [210, 105, 30] : [79, 154, 60])), w, h);
   for (let a = 0; a < 360; a += 5) {
-    const near = Array.from({ length: 25 }, (_, i) => i / 2 - 6).some((d) => m[Math.round(240 + (110 + d) * Math.sin((a * Math.PI) / 180)) * w + Math.round(180 + (110 + d) * Math.cos((a * Math.PI) / 180))] > 0.5);
+    const near = Array.from({ length: 25 }, (_, i) => i / 2 - 6).some((d) => m[Math.round(480 + (220 + d) * Math.sin((a * Math.PI) / 180)) * w + Math.round(360 + (220 + d) * Math.cos((a * Math.PI) / 180))] > 0.5);
     assert.ok(near, `разрыв на ${a}°`);
   }
-  assert.equal(m[240 * w + 180], 0);
+  assert.equal(m[480 * w + 360], 0);
   assert.equal(m[20 * w + 20], 0);
 });
 
@@ -24,9 +24,10 @@ test('контур: ровное поле пустое, трава почти н
   let seed = 7;
   const noise = Float32Array.from({ length: w * h }, () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 60);
   const grass = paint((x, y) => (inside(x, y) ? [215, 110, 40] : [80, 150, 60]).map((c) => c + noise[y * w + x]));
-  const [few, many] = [kontur(grass, w, h, 0.4), kontur(grass, w, h, 1)];
+  const draw = prepare(grass, w, h); // одно фото, два положения ползунка
+  const [few, many] = [draw(0.4), draw(1)];
   let far = 0;
-  few.forEach((v, i) => (far += v > 0.5 && Math.abs(Math.hypot((i % w) - 180, Math.floor(i / w) - 240) - 110) > 14));
+  few.forEach((v, i) => (far += v > 0.5 && Math.abs(Math.hypot((i % w) - 360, Math.floor(i / w) - 480) - 220) > 14));
   assert.ok(far < 0.003 * w * h, `лишнего ${far}`);
   assert.ok(ink(many) >= ink(few));
 });

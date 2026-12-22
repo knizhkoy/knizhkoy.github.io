@@ -3,7 +3,7 @@ import { enlarge } from './engine/kontur.js';
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
 
-const LONG = 1200; // большая сторона рисунка при расчёте, точек
+const LONG = 1000; // большая сторона рисунка при расчёте, точек
 const form = document.getElementById('foto');
 const [view, note, more] = ['foto-view', 'foto-note', 'foto-more'].map((id) => document.getElementById(id));
 const el = form.elements;
@@ -11,6 +11,7 @@ const screen = document.createElement('canvas');
 screen.setAttribute('role', 'img');
 view.append(screen);
 let bitmap = null;
+let fresh = true; // фото или кадр сменились, готовим заново
 let art = null; // { mask, w, h }
 let strokes = []; // ластик: { r, points } в долях ширины рисунка
 
@@ -28,13 +29,14 @@ const canvasOf = (width, height) => {
 let busy = false;
 let next = null;
 function send(job) {
-  if (busy) { next = job; return; } // считается прежний — запоминаем только последнее положение ползунков
+  if (busy) { next = { ...next, ...job }; return; } // считается прежний — запоминаем только последнее положение ползунков
   busy = true;
   worker.postMessage(job);
 }
 function done(data) {
   busy = false;
   if (next) { const job = next; next = null; return send(job); }
+  if (!bitmap) return; // пока считали, выбрали негодный файл — его сообщение не стираем
   art = data;
   note.textContent = '';
   view.removeAttribute('aria-busy');
@@ -46,9 +48,11 @@ function start() {
   w.onmessage = ({ data }) => done(data);
   // Старый браузер без таких потоков — считаем прямо на странице
   w.onerror = async () => {
-    const { kontur } = await import('./engine/kontur.js');
-    worker = { postMessage: (j) => setTimeout(() => done({ ...j, mask: kontur(j.px, j.w, j.h, j.detail, j.thick) }), 50) };
+    const { prepare } = await import('./engine/kontur.js');
+    let draw;
+    worker = { postMessage: ({ px, w, h, detail, thick }) => setTimeout(() => { if (px) draw = prepare(px, w, h); done({ mask: draw(detail, thick), w, h }); }, 50) };
     busy = false;
+    fresh = true;
     trace();
   };
   return w;
@@ -62,12 +66,17 @@ function trace() {
   const [sw, sh] = [bitmap.width / zoom, bitmap.height / zoom];
   const k = LONG / Math.max(sw, sh);
   const [w, h] = [Math.round(sw * k), Math.round(sh * k)];
-  const g = canvasOf(w, h)[1];
-  g.drawImage(bitmap, ((bitmap.width - sw) * el.left.value) / 100, ((bitmap.height - sh) * el.top.value) / 100, sw, sh, 0, 0, w, h);
-  note.textContent = 'Рисую контуры…';
+  const job = { w, h, detail: el.lines.value / 100, thick: Number(el.thick.value) };
+  if (fresh) {
+    const g = canvasOf(w, h)[1];
+    g.drawImage(bitmap, ((bitmap.width - sw) * el.left.value) / 100, ((bitmap.height - sh) * el.top.value) / 100, sw, sh, 0, 0, w, h);
+    job.px = g.getImageData(0, 0, w, h).data;
+    fresh = false;
+  }
+  note.textContent = 'Рисую контуры, это несколько секунд…';
   view.setAttribute('aria-busy', 'true');
   form.querySelector('[type="submit"]').disabled = true;
-  send({ px: g.getImageData(0, 0, w, h).data, w, h, detail: el.lines.value / 100, thick: Number(el.thick.value) });
+  send(job);
 }
 
 /* ---------- Рисунок и ластик ---------- */
@@ -146,6 +155,7 @@ el.file.addEventListener('change', async () => {
   bitmap = art = null;
   more.hidden = true;
   strokes = [];
+  fresh = true;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
   } catch {
@@ -161,7 +171,7 @@ let wait;
 form.addEventListener('input', ({ target }) => {
   if (target === el.rub) return screen.classList.toggle('rub', el.rub.checked);
   if (!['lines', 'thick', 'zoom', 'left', 'top'].includes(target.name)) return;
-  if (!['lines', 'thick'].includes(target.name)) strokes = []; // кадр сдвинулся — стёртое уже не на месте
+  if (!['lines', 'thick'].includes(target.name)) { fresh = true; strokes = []; } // кадр сдвинулся — стёртое уже не на месте
   clearTimeout(wait);
   wait = setTimeout(trace, 250);
 });

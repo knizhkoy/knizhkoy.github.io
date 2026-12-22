@@ -1244,7 +1244,16 @@ test('раскраска из фото: контуры, больше линий,
     g.fill();
     return c.toDataURL('image/png').split(',')[1];
   });
-  await page.setInputFiles('#foto [name="file"]', { name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  const photo = { name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') };
+  // Негодный файл сразу за хорошим: первый рисунок досчитается, но сообщение останется
+  await page.setInputFiles('#foto [name="file"]', photo);
+  await expect(page.locator('#foto-more')).toBeVisible();
+  await page.setInputFiles('#foto [name="file"]', { name: 'bitaya.png', mimeType: 'image/png', buffer: Buffer.from('не картинка') });
+  await expect(page.locator('#foto-note')).toContainText('Не получилось открыть');
+  await page.workers()[0].evaluate(() => 1); // поток занят и ответит, только когда досчитает
+  await page.waitForTimeout(200);
+  await expect(page.locator('#foto-note')).toContainText('Не получилось открыть');
+  await page.setInputFiles('#foto [name="file"]', photo);
   const ready = () => expect(page.locator('#foto [type="submit"]')).toBeEnabled({ timeout: 30000 });
   await ready();
   /** Доля чёрного: всего и в верхней половине. */
