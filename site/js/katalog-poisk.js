@@ -23,13 +23,14 @@ export function find(list, query) {
   if (!words.length) return all.length ? list : [];
   const hits = list
     .map((x, i) => {
-      const t = tokens(x.t);
+      const plain = x.w === 'раскраска' && words.includes('раскрас'); // у обычной раскраски это слово в подписи, а не в названии: «раскраска кот» — сначала кот, потом открытки
+      const t = tokens(plain ? `${x.t} раскраска` : x.t);
       const rest = tokens(`${x.w} ${x.g}`);
       const inTitle = words.filter((w) => hit(t, w)).length;
       const inRest = words.filter((w) => !hit(t, w) && hit(rest, w)).length;
       // Из равных разделов первым — с названием короче: он общий, остальные — его части
       const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) - t.filter((w) => !SKIP.has(w)).length / 100 : x.p ? 0.5 : 0;
-      return { x, score: base + inTitle * 3 + inRest, miss: words.length - inTitle - inRest, i };
+      return { x, score: base + inTitle * 3 + inRest + (plain ? 0.1 : 0), miss: words.length - inTitle - inRest, i };
     })
     .filter((r) => r.miss <= words.length / 2 && r.miss < words.length);
   const best = Math.min(...hits.map((r) => r.miss));

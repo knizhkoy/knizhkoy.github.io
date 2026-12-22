@@ -46,7 +46,7 @@ export const writeScene = (page, file, svg, width, height) => shoot(page, file, 
 export const topOf = (sheet) => sheet.replace(/<svg class="sheet"[^>]*>/, '<svg width="100" height="100" viewBox="0 0 210 210">');
 
 export async function run(jobs) {
-  const browser = await chromium.launch({ channel: 'msedge' });
+  const browser = await chromium.launch({ channel: 'msedge', args: ['--disable-lcd-text'] }); // без цветной каймы у букв
   await Promise.all(
     Array.from({ length: 4 }, async () => {
       const p = await browser.newPage();
