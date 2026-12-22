@@ -1,6 +1,6 @@
 // Общее для страниц «шаблон …»: фигуры из многоугольников и листы — один крупно, разные размеры, много маленьких, гирлянда, трафарет, большой из четырёх листов.
 // Фигура: { x, y, w, h, tela, risunok(rezhim, lw) → svg, trafaret(lw) }. Режимы: kontur — только внешний край, chb — чёрно-белый, cvet — цветной. lw — толщина линии в единицах фигуры.
-import { P, sheet, text } from './listy.mjs';
+import { L, P, sheet, text } from './listy.mjs';
 
 export const f = (v) => Number(v.toFixed(2));
 export const put = (p, zamknut = true) => `M${p.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')}${zamknut ? 'Z' : ''}`;
@@ -10,6 +10,17 @@ export const naKrivoy = (a, b, c, t) => [0, 1].map((i) => (1 - t) ** 2 * a[i] + 
 export const zerkalo = (p) => p.map(([x, y]) => [-x, y]).reverse();
 export const zvezdaT = (x, y, r, n = 5, k = 0.45, a0 = -90) => Array.from({ length: n * 2 }, (_, i) => { const a = ((a0 + (i * 180) / n) * Math.PI) / 180; const q = i % 2 ? r * k : r; return [x + q * Math.cos(a), y + q * Math.sin(a)]; });
 export const krugT = (x, y, rx, ry = rx, n = 60) => Array.from({ length: n }, (_, i) => { const a = (i * 2 * Math.PI) / n; return [x + rx * Math.cos(a), y + ry * Math.sin(a)]; });
+/** Плавная замкнутая линия через точки. */
+export const gladko = (p, n = 8) => p.flatMap((b, i) => { const [a, c, d] = [p.at(i - 1), p[(i + 1) % p.length], p[(i + 2) % p.length]]; return Array.from({ length: n }, (_, j) => { const t = j / n; return [0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)); }); });
+/** Облачко в овале rx × ry: n одинаковых дужек по краю. */
+export const oblako = (rx, ry, n, x = 0, y = 0, vypukl = 0.42) => {
+  const zapas = (vypukl * Math.PI * (rx + ry)) / n * 0.9;
+  const kr = krugT(x, y, rx - zapas, ry - zapas, 720);
+  const dl = [0];
+  for (let i = 1; i <= 720; i++) dl.push(dl[i - 1] + Math.hypot(kr[i % 720][0] - kr[i - 1][0], kr[i % 720][1] - kr[i - 1][1]));
+  const uzly = Array.from({ length: n }, (_, i) => kr[dl.findIndex((v) => v >= (dl[720] * i) / n) % 720]);
+  return uzly.flatMap((a, i) => { const [dx, dy] = [uzly[(i + 1) % n][0] - a[0], uzly[(i + 1) % n][1] - a[1]]; return Array.from({ length: 9 }, (_, j) => { const [s, h] = [(1 - Math.cos((Math.PI * j) / 9)) / 2, Math.sin((Math.PI * j) / 9) * vypukl]; return [a[0] + dx * s + dy * h, a[1] + dy * s - dx * h]; }); });
+};
 export const pryam = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 export const povernut = (p, grad, [cx, cy] = [0, 0]) => { const [c, s] = [Math.cos((grad * Math.PI) / 180), Math.sin((grad * Math.PI) / 180)]; return p.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]); };
 export const zvezda = (...a) => put(zvezdaT(...a));
@@ -98,13 +109,13 @@ export const girlyanda = (figury, rezhim, cvet = '#ffd76b') => sheet(P, Array.fr
 }).join(''));
 /** Трафарет: внутренность вырезают, лист прикладывают к стеклу. mesta: [x, y, w, h] */
 export const trafaret = (figury, mesta) => sheet(P, mesta.map((m, i) => vpisat(figury[i % figury.length], ...m, 'trafaret', 0.5)).join('') + text('Вырежьте серое. Приложите лист к стеклу и промокните губкой с зубной пастой или искусственным снегом.', 105, 285, 3.7, 's'));
-/** Большой из четырёх листов: по 10 мм нахлёста, подпись в углу. */
-export const izChetyryoh = (fig, rezhim, lw = 1.4) => [0, 1, 2, 3].map((i) => {
+/** Большой из четырёх листов: по 10 мм нахлёста, подпись в углу. bok — листы лёжа, для широких фигур. */
+export const izChetyryoh = (fig, rezhim, lw = 1.4, bok = false) => [0, 1, 2, 3].map((i) => {
   const [cx, cy] = [i % 2, Math.floor(i / 2)];
-  const [W, H, N] = [200, 287, 10];
+  const [W, H, N] = bok ? [287, 200, 10] : [200, 287, 10];
   const [SW, SH] = [2 * W - N, 2 * H - N];
   const kley = (cx ? '' : `<path d="M${5 + W - N} 5V${5 + H}" stroke="#bbb" stroke-width=".25" stroke-dasharray="2 2"/>`) + (cy ? '' : `<path d="M5 ${5 + H - N}H${5 + W}" stroke="#bbb" stroke-width=".25" stroke-dasharray="2 2"/>`);
-  return sheet(P, `<svg x="5" y="5" width="${W}" height="${H}" viewBox="${cx * (W - N)} ${cy * (H - N)} ${W} ${H}">${vpisat(fig, 6, 6, SW - 12, SH - 12, rezhim, lw)}</svg>${kley}${text(`${['верхний левый', 'верхний правый', 'нижний левый', 'нижний правый'][i]}, книжкой.рф`, cx ? 198 : 12, cy ? 289 : 11, 3, 's', ` style="text-anchor:${cx ? 'end' : 'start'}"`)}`, false);
+  return sheet(bok ? L : P, `<svg x="5" y="5" width="${W}" height="${H}" viewBox="${cx * (W - N)} ${cy * (H - N)} ${W} ${H}">${vpisat(fig, 6, 6, SW - 12, SH - 12, rezhim, lw)}</svg>${kley}${text(`${['верхний левый', 'верхний правый', 'нижний левый', 'нижний правый'][i]}, книжкой.рф`, cx ? W - 2 : 12, cy ? H + 2 : 11, 3, 's', ` style="text-anchor:${cx ? 'end' : 'start'}"`)}`, false);
 });
 /** Картинка карточки: фигура в поле 100 × 100. */
 export const kartinka = (fig, rezhim, fon = '#fff', pole = 5, lw = 0.9) => `<rect width="100" height="100" fill="${fon}"/>${vpisat(fig, pole, pole, 100 - 2 * pole, 100 - 2 * pole, rezhim, lw)}`;

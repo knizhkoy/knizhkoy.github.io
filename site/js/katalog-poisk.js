@@ -6,6 +6,7 @@ const SAME = [
   [/обучени\S* грамот\S*/g, 'прописи буквы'], // не про наградные грамоты
   [/(^|\s)(в|для) (дет\S* )?сад\S*/g, ' детский сад воспитателю'], // «в сад» — не про домик с садом
   [/малыш(ам|ей|у|ами)(?=\s|$)/g, '3 лет'], // не про книжки-малышки
+  [/(^|\s)коз(а|ы|у|е|ой)(?=\s|$)/g, '$1коз'], // короткие слова поиск не склоняет сам
 ];
 const tokens = (s) => s.toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter(Boolean).map((w) => (w === 'года' || w === 'годика' ? 'лет' : w));
 /** Основа слова: длинным словам отрезаем окончание. */
@@ -21,6 +22,7 @@ export function find(list, query) {
   const all = tokens(SAME.reduce((q, [a, b]) => q.replace(a, b), query.toLowerCase()));
   const words = all.filter((w) => !SKIP.has(w)).map(stem);
   if (!words.length) return all.length ? list : [];
+  const shablon = all.some((w) => w.startsWith('шаблон')); // само слово не ищем, но из равных первым — тот, что так и назван
   const hits = list
     .map((x, i) => {
       const plain = x.w === 'раскраска' && words.includes('раскрас'); // у обычной раскраски это слово в подписи, а не в названии: «раскраска кот» — сначала кот, потом открытки
@@ -30,7 +32,7 @@ export function find(list, query) {
       const inRest = words.filter((w) => !hit(t, w) && hit(rest, w)).length;
       // Из равных разделов первым — с названием короче: он общий, остальные — его части
       const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) - t.filter((w) => !SKIP.has(w)).length / 100 : x.p ? 0.5 : 0;
-      return { x, score: base + inTitle * 3 + inRest + (plain ? 0.1 : 0), miss: words.length - inTitle - inRest, i };
+      return { x, score: base + inTitle * 3 + inRest + (plain ? 0.1 : 0) + (shablon && t.some((v) => v.startsWith('шаблон')) ? 0.2 : 0), miss: words.length - inTitle - inRest, i };
     })
     .filter((r) => r.miss <= words.length / 2 && r.miss < words.length);
   const best = Math.min(...hits.map((r) => r.miss));
