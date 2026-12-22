@@ -9,8 +9,8 @@ const HINT = {
   4: 'Нажмите на картинку: на листе будут четыре одинаковые и линии, по которым резать. «Скачать все» и альбом кладут на лист четыре разные.',
   big: 'Нажмите на одну картинку: получите 4 листа А4 для склейки. Готовый размер — примерно 38 × 54 см. Ответы и образцы берите обычным размером.',
 };
-// У масок свой выбор размера, а лист в клетку и в линейку должен остаться в точном размере
-const first = /\/(maski|list-v-\w+)\//.test(location.pathname) ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]'));
+// У масок, букв и цифр для вырезания свой выбор размера, а лист в клетку и в линейку должен остаться в точном размере
+const first = /\/(maski|list-v-\w+|(bukvy|cifry)-dlya-\w+)\//.test(location.pathname) ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]'));
 let nabor = false;
 // Кукла с нарядами — один набор на нескольких страницах; большая там своя, целиком на листе, без швов
 if (/bumazhnaya-kukla/.test(location.pathname)) {

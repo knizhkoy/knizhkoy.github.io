@@ -543,6 +543,14 @@ h1, h2 { overflow-wrap: break-word; }
 .gramota-view svg { display: block; width: 100%; max-width: 420px; border: 1px solid #c9c5b8; background: #fff; }
 @media (min-width: 720px) { .gramota { grid-template-columns: 1fr 1fr; } .gramota .full { grid-column: 1 / -1; } }
 
+/* Своя надпись из букв для вырезания: листы рядом, как на столе */
+#nadpis .gramota { grid-template-columns: 1fr 1fr; }
+#nadpis .full { grid-column: 1 / -1; min-width: 0; }
+.nadpis-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+.nadpis-view.lezha { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
+.nadpis-view svg { display: block; width: 100%; border: 1px solid #c9c5b8; background: #fff; }
+@media (min-width: 720px) { .nadpis-view { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } .nadpis-view.lezha { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } }
+
 /* Семейное древо: лист на экране и рядом список людей */
 .drevo .gramota { grid-template-columns: 1fr 1fr; }
 .drevo .gramota .full { grid-column: 1 / -1; }

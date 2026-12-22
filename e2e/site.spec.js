@@ -1394,6 +1394,49 @@ test('грамота с именем собирается и скачивает�
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
 });
 
+test('буквы для вырезания: своя надпись, флажки, трафарет и большие буквы', async ({ page }) => {
+  await page.goto('shablony/bukvy-dlya-vyrezaniya/');
+  const listov = async () => {
+    const wait = page.waitForEvent('download');
+    await page.click('#nadpis [type="submit"]');
+    return (await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount();
+  };
+  const itog = page.locator('#nadpis-itog');
+  await expect(itog).toContainText('высотой 12 см');
+  await page.fill('[name="tekst"]', 'Маша');
+  await page.selectOption('[name="vysota"]', '180');
+  await expect(itog).toContainText('Выйдет 4 листа А4, буквы высотой 18 см');
+  await expect(page.locator('#nadpis-view svg')).toHaveCount(4);
+  expect(await listov()).toBe(4);
+  // Узор виден только у букв с узором, высота — не у флажков
+  await page.selectOption('[name="vid"]', 'flazhki');
+  await expect(page.locator('[name="uzor"]')).toBeHidden();
+  await expect(page.locator('[name="vysota"]')).toBeHidden();
+  await page.selectOption('[name="flagov"]', '80');
+  await expect(itog).toContainText('4 флажка на одном листе');
+  expect(await listov()).toBe(1);
+  await page.click('[data-znak="♥"]');
+  await expect(page.locator('[name="tekst"]')).toHaveValue('Маша♥');
+  await expect(itog).toContainText('5 флажков на 2 листах');
+  await page.selectOption('[name="vid"]', 'trafaret');
+  await page.selectOption('[name="vysota"]', 'plakat');
+  await page.fill('[name="tekst"]', 'Да');
+  await expect(itog).toContainText('Выйдет 8 листов А4');
+  expect(await listov(), 'каждая буква из четырёх листов').toBe(8);
+  // Строчные остаются строчными там, где они есть
+  await page.selectOption('[name="shrift"]', 'pechatnye');
+  await page.selectOption('[name="vysota"]', '60');
+  await page.fill('[name="tekst"]', '🎉');
+  await expect(itog).toContainText('Напишите слово или число');
+  await expect(page.locator('#nadpis [type="submit"]')).toBeDisabled();
+  await page.click('[data-slovo="Мама"]');
+  await expect(itog).toContainText('Выйдет 1 лист А4, буквы высотой 6 см');
+  // Соседняя страница: то же поле с числом
+  await page.goto('shablony/cifry-dlya-vyrezaniya/');
+  await expect(itog).toContainText('Выйдет 2 листа А4, цифры высотой 18 см');
+  expect(await listov()).toBe(2);
+});
+
 test('семейное древо: имена и фото встают на лист, лишнюю рамку можно убрать', async ({ page }) => {
   await page.goto('shablony/semeynoe-drevo/');
   const li = (id) => page.locator(`#drevo-lyudi li[data-id="${id}"]`);

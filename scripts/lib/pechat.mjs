@@ -7,7 +7,8 @@ import { CSS } from './listy.mjs';
 const total = { listov: 0, kb: 0 };
 
 export async function writePdf(page, file, title, sheets) {
-  await page.setContent(`<style>${CSS}@page{size:210mm 297mm;margin:0}</style>${sheets.join('')}`);
+  const [, w, h] = sheets[0].match(/width="([\d.]+)mm" height="([\d.]+)mm"/); // весь набор стоя или весь лёжа
+  await page.setContent(`<style>${CSS}@page{size:${w}mm ${h}mm;margin:0}</style>${sheets.join('')}`);
   await page.evaluate(() => document.fonts.ready);
   const doc = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
   while (doc.getPageCount() > sheets.length) doc.removePage(doc.getPageCount() - 1); // последний разрыв страницы даёт пустой лист
