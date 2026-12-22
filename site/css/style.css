@@ -581,6 +581,13 @@ h1, h2 { overflow-wrap: break-word; }
 .albom { position: sticky; bottom: 10px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; padding: 12px 16px; border: 3px solid #121212; border-radius: 4px; background: #ffd200; }
 .albom[hidden] { display: none; }
 .albom small:empty { display: none; }
+/* «Пригодится и другим?» — после скачивания листа; альбом важнее */
+.otpravit { margin-top: 0; padding: 9px 12px; }
+.otpravit .btn { padding: 7px 14px; }
+.otpravit .btn:last-child { margin-left: auto; }
+main:has(#albom:not([hidden])) .otpravit { display: none; }
+#ios-file { scroll-margin-bottom: 150px; } /* кнопка «Открыть меню ещё раз» не прячется под полоской */
+.cta .soc { font-size: 15.5px; }
 @media (max-width: 480px) { .pics { grid-template-columns: 1fr 1fr; gap: 10px; } }
 
 /* Библиотека листов: поиск */

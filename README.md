@@ -42,7 +42,7 @@ node scripts/serve.js 8766 site
 
 Сайт откроется на http://127.0.0.1:8766/.
 
-После изменения шапки или подвала: `node scripts/sync-layout.js`. После изменения шаблонов: `node scripts/make-templates.js`.
+После изменения шапки или подвала: `node scripts/sync-layout.js`. После изменения шаблонов: `node scripts/make-templates.js`. Новая страница или новый заголовок: `node scripts/make-og.mjs` (картинка для ссылки), потом `sync-layout.js`.
 
 ## Связь
 

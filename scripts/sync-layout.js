@@ -2,13 +2,13 @@
 // и подсветкой текущего раздела), счётчик Метрики с плашкой о cookie, канонический адрес страницы,
 // карта сайта sitemap.xml и robots.txt. Запуск: node scripts/sync-layout.js
 
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
-const SKIP = new Set(['vendor', 'fonts', 'primer', 'css', 'js']);
+const SKIP = new Set(['vendor', 'fonts', 'primer', 'css', 'js', 'og']);
 
 // Адрес сайта: книжкой.рф латиницей (punycode) — так его понимают поисковики и карта сайта.
 const SITE_URL ='https://xn--f1adebcpk.xn--p1ai/';
@@ -72,7 +72,7 @@ function pages(dir) {
 }
 
 // Канонический адрес, счётчик (stats.js) и установка как приложение (pwa.js) — сразу перед </head>, одним блоком.
-// Плюс превью ссылки для ВК и Telegram (Open Graph): заголовок, описание и картинка og.png.
+// Плюс превью ссылки для ВК и Telegram (Open Graph): заголовок, описание и своя картинка страницы (make-og.mjs), а нет её — og.png.
 const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const h1Of = (html) => plain((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
 
@@ -98,12 +98,13 @@ function headExtras(html, prefix, url, rel) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Книжкой';
   const desc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
   const ogTitle = title.replace(/\s*\|\s*Книжкой$/, '').replace(/"/g, '&quot;');
+  const og = `og/${rel.slice(0, -1).join('-')}.jpg`;
   const block =
     `<!-- head-extras -->\n<link rel="canonical" href="${url}">\n` +
     `<meta property="og:type" content="website">\n<meta property="og:site_name" content="Книжкой">\n` +
     `<meta property="og:locale" content="ru_RU">\n<meta property="og:url" content="${url}">\n` +
     `<meta property="og:title" content="${ogTitle}">\n<meta property="og:description" content="${desc}">\n` +
-    `<meta property="og:image" content="${SITE_URL}og.png">\n<meta property="og:image:width" content="1200">\n` +
+    `<meta property="og:image" content="${SITE_URL}${existsSync(join(SITE, og)) ? og : 'og.png'}">\n<meta property="og:image:width" content="1200">\n` +
     `<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n` +
     // Установка как приложение: значок на экране телефона, работа без интернета (pwa.js, sw.js).
     `<link rel="manifest" href="${prefix}manifest.webmanifest">\n<meta name="theme-color" content="#121212">\n` +

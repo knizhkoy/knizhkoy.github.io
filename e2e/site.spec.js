@@ -1032,6 +1032,39 @@ test('прописи по одной: на телефоне листы видн�
   }
 });
 
+test('отправить страницу: на компьютере ссылка и соцсети, на телефоне меню; полоска — один раз', async ({ page, isMobile }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: async (d) => void (window.sent = d) });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => void (window.sent = t) } });
+  });
+  await page.goto('shablony/propisi-cifry/');
+  const nice = 'https://книжкой.рф/shablony/propisi-cifry/';
+  const sent = () => page.evaluate(() => JSON.stringify(window.sent));
+  const cta = page.locator('.cta');
+  if (isMobile) {
+    await expect(cta.locator('.soc')).toHaveCount(0);
+    await cta.getByRole('button', { name: 'Отправить страницу' }).click();
+    expect(await sent()).toMatch(/книжкой\.рф|xn--f1adebcpk/);
+  } else {
+    await cta.getByRole('button', { name: 'Скопировать ссылку' }).click();
+    await expect(cta.getByRole('button', { name: 'Ссылка скопирована' })).toBeVisible();
+    expect(JSON.parse(await sent())).toBe(nice);
+    const links = await cta.locator('.soc a').evaluateAll((all) => all.map((a) => new URL(a.href)).map((u) => [u.host, u.searchParams.get('url')]));
+    const url = nice.replace('книжкой.рф', 'xn--f1adebcpk.xn--p1ai');
+    expect(links).toEqual([['vk.com', url], ['connect.ok.ru', url], ['t.me', nice]]);
+  }
+  const bar = page.locator('.otpravit');
+  await expect(bar).toHaveCount(0);
+  await page.locator('.pics a').first().click();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await bar.getByRole('button', { name: 'Закрыть' }).click();
+  await expect(bar).toHaveCount(0);
+  await page.reload();
+  await page.locator('.pics a').first().click();
+  await page.waitForTimeout(1900);
+  await expect(bar, 'второй раз не просим').toHaveCount(0);
+});
+
 test('поиск с главной: раздел первым, запрос остаётся в адресе и после «назад»', async ({ page }) => {
   await page.goto('/');
   await page.fill('#q', '1 класс');

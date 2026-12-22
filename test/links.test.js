@@ -77,6 +77,22 @@ test('у каждой страницы есть счётчик (stats.js), ка�
   assert.ok(existsSync(join(SITE, 'yandex_09fa21eafb804712.html')), 'файл подтверждения Вебмастера');
 });
 
+/** Ширина и высота JPEG — из его заголовка. */
+function jpegSize(b) {
+  for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] === 0xc0 || b[i + 1] === 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+  return [];
+}
+
+test('у каждой страницы своя картинка для ссылки, 1200 × 630', () => {
+  for (const file of pageFiles()) {
+    const rel = relative(SITE, file).split(sep).join('/');
+    const [, src] = readFileSync(file, 'utf8').match(/<meta property="og:image" content="https:\/\/xn--f1adebcpk\.xn--p1ai\/([^"]+)">/) || [];
+    const want = rel === 'index.html' ? 'og.png' : `og/${rel.replace('/index.html', '').replaceAll('/', '-')}.jpg`;
+    assert.equal(src, want, `${rel}: нарисуйте картинку (node scripts/make-og.mjs), потом node scripts/sync-layout.js`);
+    if (want !== 'og.png') assert.deepEqual(jpegSize(readFileSync(join(SITE, want))), [1200, 630], want);
+  }
+});
+
 test('сайт можно установить как приложение: manifest, значки, sw.js', () => {
   const manifest = JSON.parse(readFileSync(join(SITE, 'manifest.webmanifest'), 'utf8'));
   assert.equal(manifest.short_name, 'Книжкой');
