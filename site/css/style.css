@@ -230,7 +230,7 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .article h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 0 0 14px; }
 .article h2 { font-size: 21px; line-height: 1.25; margin: 32px 0 10px; }
 .article figure { margin: 16px 0; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 12px; }
-.article figure svg { width: 100%; height: auto; display: block; }
+.article figure svg, .article figure img { width: 100%; height: auto; display: block; }
 .wide-pic { overflow-x: auto; } /* широкая картинка: на телефоне листается вбок, а не мельчает */
 .wide-pic img { display: block; width: 100%; min-width: 760px; height: auto; }
 .article figcaption { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
