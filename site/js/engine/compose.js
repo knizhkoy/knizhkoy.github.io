@@ -35,6 +35,29 @@ export function paperPt(paper = 'A4') {
   return [mm[0] * MM, mm[1] * MM];
 }
 
+/**
+ * Сохранить файл без мусора. pdf-lib, вставляя страницу в лист, оставляет в файле и её исходную копию:
+ * на неё никто не ссылается, а вес удваивается. Обходим всё, до чего можно дойти от корня, остальное выбрасываем.
+ */
+async function saveClean(doc) {
+  await doc.flush();
+  const { context } = doc;
+  const seen = new Set();
+  const queue = Object.values(context.trailerInfo);
+  while (queue.length) {
+    const o = queue.pop();
+    if (o instanceof PDFRef) {
+      if (seen.has(o)) continue;
+      seen.add(o);
+      queue.push(context.lookup(o));
+    } else if (o instanceof PDFStream) queue.push(o.dict);
+    else if (o instanceof PDFDict) for (const v of o.values()) queue.push(v);
+    else if (o instanceof PDFArray) for (const v of o.asArray()) queue.push(v);
+  }
+  for (const [ref] of context.enumerateIndirectObjects()) if (!seen.has(ref)) context.delete(ref);
+  return doc.save();
+}
+
 /** Открыть PDF исходника с понятной ошибкой. */
 export async function loadSource(bytes) {
   let doc;
@@ -366,7 +389,7 @@ export async function composeSpreads(srcBytes, plan, options = {}) {
     }
   }
 
-  const bytes = await out.save();
+  const bytes = await saveClean(out);
   return {
     bytes,
     info: {
@@ -445,7 +468,7 @@ export async function composeMiniBook8(srcBytes, plan, options = {}) {
     dashed(page, W * plan.cut.x1, yc, W * plan.cut.x2, yc, red, [6, 3], 1);
   }
 
-  const bytes = await out.save();
+  const bytes = await saveClean(out);
   return { bytes, info: { sides: 1, sheets: 1, paper, cellMm: [cw / MM, ch / MM], warnings: [...plan.warnings] } };
 }
 
@@ -492,7 +515,7 @@ export async function composePoster(srcBytes, plan, pageIndex = 0) {
       page.drawText(String(r * cols + c + 1), { x: at[0], y: at[1], size: 10, font, color: rgb(0.2, 0.2, 0.2), rotate: degrees(side ? 90 : 0) });
     }
   }
-  return { bytes: await out.save(), info: { sides: plan.sheetCount, sheets: plan.sheetCount } };
+  return { bytes: await saveClean(out), info: { sides: plan.sheetCount, sheets: plan.sheetCount } };
 }
 
 /**
@@ -528,7 +551,7 @@ export async function composePerSheet(srcBytes, per, copies = false) {
     const k = Math.min((cw - 2 * m) / w, (ch - 2 * m) / h);
     drawTurned(page, embs[n], g, (at % cols) * cw + (cw - w * k) / 2, H - (Math.floor(at / cols) + 1) * ch + (ch - h * k) / 2, k, g.rot + turn);
   });
-  return out.save();
+  return saveClean(out);
 }
 
 /** Каждая страница — большой, на четырёх листах А4; onlyFirst — только первая (ответ или образец плакатом не нужен).

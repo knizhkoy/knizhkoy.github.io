@@ -1016,6 +1016,22 @@ test('прописи: лист с именем ребёнка собираетс
   expect([Math.round(width / MM), Math.round(height / MM)]).toEqual(A4);
 });
 
+test('прописи по одной: на телефоне листы видны сразу, цифра и тетрадка скачиваются', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, first] of [['shablony/propisi/', '.tpl'], ['shablony/propisi-cifry/', '.pics li'], ['shablony/propisi-bukvy/', '.pics li']]) {
+    await page.goto(path);
+    expect((await page.locator(first).first().boundingBox()).y, path).toBeLessThan(660);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(390);
+  }
+  await page.goto('shablony/propisi-cifry/');
+  await expect(page.locator('.pics').first().locator('li')).toHaveCount(11);
+  for (const [link, pages] of [['propis-cifra-5.pdf', 1], ['propisi-vse-cifry-tetradkoy.pdf', 8]]) {
+    const wait = page.waitForEvent('download');
+    await page.locator(`a[href="${link}"]`).last().click();
+    expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount(), link).toBe(pages);
+  }
+});
+
 test('поиск с главной: раздел первым, запрос остаётся в адресе и после «назад»', async ({ page }) => {
   await page.goto('/');
   await page.fill('#q', '1 класс');

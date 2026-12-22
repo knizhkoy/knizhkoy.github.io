@@ -19,22 +19,26 @@ export async function writePdf(page, file, title, sheets) {
   total.kb += bytes.length / 1024;
 }
 
-/** svg — рисунок в поле 100 × 100. */
-export async function writeWebp(page, file, svg) {
-  await page.setViewportSize({ width: 320, height: 320 });
-  await page.setContent(`<style>${CSS}</style><svg width="320" height="320" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/>${svg}</svg>`);
+/** Снимок страницы целиком → webp. */
+async function shoot(page, file, width, height, quality, html) {
+  await page.setViewportSize({ width, height });
+  await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
   const png = (await page.screenshot()).toString('base64');
-  const data = await page.evaluate(async (b64) => {
+  const data = await page.evaluate(async ([b64, q]) => {
     const img = new Image();
     img.src = `data:image/png;base64,${b64}`;
     await img.decode();
-    const c = Object.assign(document.createElement('canvas'), { width: 320, height: 320 });
+    const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
     c.getContext('2d').drawImage(img, 0, 0);
-    return c.toDataURL('image/webp', 0.8).split(',')[1];
-  }, png);
+    return c.toDataURL('image/webp', q).split(',')[1];
+  }, [png, quality]);
   writeFileSync(file, Buffer.from(data, 'base64'));
 }
+/** svg — рисунок в поле 100 × 100. */
+export const writeWebp = (page, file, svg) => shoot(page, file, 320, 320, 0.8, `<style>${CSS}</style><svg width="320" height="320" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/>${svg}</svg>`);
+/** Картинка комплекта: два листа рядом. */
+export const writeShow = (page, file, sheets) => shoot(page, file, 640, 448, 0.84, `<style>${CSS}body{background:#e9e6dc;display:flex;gap:14px;justify-content:center;align-items:center;height:448px}</style>${sheets.slice(0, 2).map((s) => s.replace(/width="[\d.]+mm" height="[\d.]+mm"/, 'width="290" height="410"')).join('')}`);
 /** Картинка карточки из самого листа: верхний квадрат страницы. */
 export const topOf = (sheet) => sheet.replace(/<svg class="sheet"[^>]*>/, '<svg width="100" height="100" viewBox="0 0 210 210">');
 

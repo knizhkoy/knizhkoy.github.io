@@ -22,6 +22,21 @@ async function makeSource(count, wMm, hMm, rotateEvery = 0) {
   return doc.save();
 }
 
+test('готовый файл не тяжелее исходника: лишней копии страниц в нём нет', async () => {
+  const doc = await PDFDocument.create();
+  for (let i = 0; i < 8; i++) {
+    const p = doc.addPage([210 * MM, 297 * MM]);
+    for (let j = 0; j < 400; j++) p.drawLine({ start: { x: (j * 7919 + i * 31) % 595, y: (j * 104729) % 841 }, end: { x: (j * 1299709) % 595, y: (j * 15485863 + i) % 841 }, thickness: 0.5 + (j % 7) / 10 });
+  }
+  const src = await doc.save();
+  const plan = planMiniBook8(8);
+  for (const [name, bytes] of [
+    ['брошюра', (await composeSpreads(src, planBooklet(8))).bytes],
+    ['малышка', (await composeMiniBook8(src, plan)).bytes],
+    ['по 2 на листе', await composePerSheet(src, 2)],
+  ]) assert.ok(bytes.length < src.length * 1.3, `${name}: ${bytes.length} при исходнике ${src.length}`);
+});
+
 /** Минимальный PNG одного цвета (для проверки картинок). */
 function makePng(w, h, [r, g, b]) {
   const crcTable = Array.from({ length: 256 }, (_, n) => {

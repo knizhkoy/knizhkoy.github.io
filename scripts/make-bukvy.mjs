@@ -1,29 +1,14 @@
 // Раскраски с буквами и цифрами — site/shablony/raskraski-bukvy/ и raskraski-cifry/. Запуск: node scripts/make-bukvy.mjs [obzor <файл.png>] (нужен Edge).
-import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdirSync, existsSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { P, sheet, text, CSS } from './lib/listy.mjs';
-import { PIC } from './lib/risunki.mjs';
+import { loadArt } from './lib/art.mjs';
 import { writePdf, writeWebp, run, card, fillPics } from './lib/pechat.mjs';
 import { BUKVY, LAT, GLASNYE, CIFRY, RYADY } from './lib/bukvy.mjs';
 
 /** Полая буква: белая внутри, контур одной толщины при любом размере. */
 const big = (t, x, y, size, line = 1.6) => `<text x="${x}" y="${y}" font-size="${size}" style="font-weight:700;fill:#fff;stroke:#111;stroke-width:${line};stroke-linejoin:round">${t}</text>`;
-/** Рисунки без пустых полей: рамку по чернилам меряет браузер. */
-const read = (name) => { const svg = readFileSync(new URL(`./risunki/raskraski/${name}.svg`, import.meta.url), 'utf8'); return [svg.match(/viewBox="([^"]+)"/)[1], svg.replace(/<svg[^>]*>|<\/svg>/g, '')]; };
-const SRC = { ...Object.fromEntries(BUKVY.map(([, , n]) => [n, read(n)])), ...Object.fromEntries(CIFRY.map(([, n]) => [`c:${n}`, ['0 0 200 200', `<g class="pic line">${PIC[n]}</g>`]])) };
-const probe = await chromium.launch({ channel: 'msedge' });
-const pg = await probe.newPage();
-const BOX = await pg.evaluate((src) => Object.fromEntries(Object.entries(src).map(([k, [view, inner]]) => {
-  document.body.innerHTML = `<svg viewBox="${view}" width="800" height="800"><g id="g">${inner}</g></svg>`;
-  const b = document.getElementById('g').getBBox();
-  const [vx, vy, vw, vh] = view.split(' ').map(Number);
-  const pad = k.startsWith('c:') ? 5 : vw * 0.005;
-  const x = Math.max(b.x - pad, vx - pad);
-  const y = Math.max(b.y - pad, vy - pad);
-  return [k, [x, y, Math.min(b.x + b.width + pad, vx + vw + pad) - x, Math.min(b.y + b.height + pad, vy + vh + pad) - y].map((v) => v.toFixed(1)).join(' ')];
-})), SRC);
-await probe.close();
-const art = (name, x, y, w, h) => `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="${BOX[name]}">${SRC[name][1]}</svg>`;
+const art = await loadArt([...BUKVY.map((x) => x[2]), ...CIFRY.map((x) => `c:${x[1]}`)]);
 /** Слово полыми буквами, нужная буква закрашена серым — её видно сразу. */
 const word = (w, letter, y, size) =>
   `<text x="105" y="${y}" font-size="${size}" style="font-weight:700;fill:#fff;stroke:#111;stroke-width:.7;letter-spacing:1.5px">${[...w.toUpperCase()].map((c) => (c === letter ? `<tspan style="fill:#cfcfcf">${c}</tspan>` : c)).join('')}</text>`;
