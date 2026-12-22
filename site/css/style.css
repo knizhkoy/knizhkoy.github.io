@@ -502,6 +502,11 @@ h1, h2 { overflow-wrap: break-word; }
 .foto-legend b { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid #121212; border-radius: 4px; }
 .name-view canvas { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid #c9c5b8; }
 .name-view { margin: 18px 0; }
+.kontur canvas { max-width: 560px; margin: 0 auto; background: #fff; }
+.kontur canvas.rub { touch-action: none; cursor: crosshair; } /* палец стирает, а не листает страницу */
+.kontur[aria-busy] canvas { opacity: 0.35; }
+.pics.primery-foto { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.primery-foto span { padding: 0 10px 8px; line-height: 1.35; }
 .name-view svg { display: block; width: 100%; max-width: 340px; border: 1px solid #c9c5b8; }
 
 /* Тренажёр таблицы умножения */

@@ -1230,6 +1230,53 @@ test('рисунок по клеточкам из фото: образец и л
   expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(2);
 });
 
+test('раскраска из фото: контуры, больше линий, ластик, лист А4', async ({ page }) => {
+  await page.goto('shablony/raskraska-iz-foto/', { waitUntil: 'networkidle' });
+  await page.context().setOffline(true); // «выключите интернет и убедитесь» — так и написано на странице
+  // Рыжий круг на зелёном поле той же яркости: по одной яркости контура бы не было
+  const png = await page.evaluate(() => {
+    const c = Object.assign(document.createElement('canvas'), { width: 300, height: 400 });
+    const g = c.getContext('2d');
+    g.fillStyle = '#4f9a3c';
+    g.fillRect(0, 0, 300, 400);
+    g.fillStyle = '#d2691e';
+    g.arc(150, 200, 90, 0, 7);
+    g.fill();
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  await page.setInputFiles('#foto [name="file"]', { name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  const ready = () => expect(page.locator('#foto [type="submit"]')).toBeEnabled({ timeout: 30000 });
+  await ready();
+  /** Доля чёрного: всего и в верхней половине. */
+  const ink = () => page.evaluate(() => {
+    const c = document.querySelector('#foto-view canvas');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let [all, top] = [0, 0];
+    for (let i = 0; i < d.length; i += 4) if (d[i] < 128) { all++; if (i < d.length / 2) top++; }
+    return [all, top];
+  });
+  const [all, top] = await ink();
+  expect(all, 'круг обведён').toBeGreaterThan(3000);
+  expect(all, 'а не залит').toBeLessThan(40000);
+  await page.check('[name="rub"]');
+  const box = await page.locator('#foto-view canvas').boundingBox();
+  await page.locator('#foto-view canvas').scrollIntoViewIfNeeded();
+  const now = await page.locator('#foto-view canvas').boundingBox();
+  await page.mouse.move(now.x + box.width * 0.35, now.y + box.height * 0.3);
+  await page.mouse.down();
+  await page.mouse.move(now.x + box.width * 0.65, now.y + box.height * 0.27, { steps: 8 });
+  await page.mouse.up();
+  expect((await ink())[1], 'ластик стёр часть линии').toBeLessThan(top);
+  await page.click('[name="undo"]');
+  expect(await ink()).toEqual([all, top]);
+  await page.context().setOffline(false);
+  const wait = page.waitForEvent('download');
+  await page.click('#foto [type="submit"]');
+  const doc = await PDFDocument.load(readFileSync(await (await wait).path()));
+  const { width, height } = doc.getPage(0).getSize();
+  expect([doc.getPageCount(), Math.round(width / MM), Math.round(height / MM)]).toEqual([1, 210, 297]);
+});
+
 test('список имён: грамоты и прописи сразу на всю группу', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.click('.spisok summary');

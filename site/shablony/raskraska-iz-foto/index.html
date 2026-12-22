@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Раскраска из фото онлайн бесплатно: сделать и распечатать | Книжкой</title>
+<meta name="description" content="Сделать раскраску из своей фотографии онлайн бесплатно: загрузите снимок, выберите, сколько линий, сотрите лишнее и распечатайте на А4. Без регистрации, фото не отправляется на сервер.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js", "pako": "../../vendor/pako-shim.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/raskraska-iz-foto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/raskraska-iz-foto/">
+<meta property="og:title" content="Раскраска из фото онлайн бесплатно: сделать и распечатать">
+<meta property="og:description" content="Сделать раскраску из своей фотографии онлайн бесплатно: загрузите снимок, выберите, сколько линий, сотрите лишнее и распечатайте на А4. Без регистрации, фото не отправляется на сервер.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-raskraska-iz-foto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Раскраска из фото","item":"https://xn--f1adebcpk.xn--p1ai/shablony/raskraska-iz-foto/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Раскраска из фото</h1>
+  <p>Загрузите фото, и сайт сделает из него раскраску на А4: контуры без серого, можно печатать. Бесплатно и без регистрации. <b>Фото остаётся у вас:</b> всё происходит в браузере, на сервер ничего не отправляется.</p>
+
+  <form id="foto" class="drill">
+    <label class="drop"><input type="file" name="file" accept="image/*"><strong>Выбрать фото</strong><small>JPG, PNG или снимок с телефона</small></label>
+    <p id="foto-note" class="name-note" role="status"></p>
+    <div id="foto-more" class="foto-more" hidden>
+      <div id="foto-view" class="name-view kontur"></div>
+      <fieldset><legend>Линии</legend>
+        <label class="slide">Меньше — больше <input type="range" name="lines" min="0" max="100" step="10" value="60"></label>
+        <label><input type="radio" name="thick" value="3"> тонкие</label> <label><input type="radio" name="thick" value="4" checked> средние</label> <label><input type="radio" name="thick" value="6"> толстые</label>
+      </fieldset>
+      <fieldset><legend>Убрать лишнее</legend>
+        <label><input type="checkbox" name="rub"> ластик: ведите пальцем или мышкой по рисунку</label>
+        <button class="btn" type="button" name="undo" disabled>Вернуть стёртое</button>
+      </fieldset>
+      <fieldset><legend>Кадр</legend>
+        <label class="slide">Приблизить <input type="range" name="zoom" min="1" max="4" step="0.1" value="1"></label>
+        <label class="slide">Влево — вправо <input type="range" name="left" min="0" max="100" value="50"></label>
+        <label class="slide">Вверх — вниз <input type="range" name="top" min="0" max="100" value="50"></label>
+      </fieldset>
+      <p><button class="btn primary" type="submit">Скачать раскраску, PDF</button></p>
+    </div>
+  </form>
+
+  <h2>Что получается</h2>
+  <ul class="pics primery-foto">
+    <li><img src="primer-korgi.webp" width="640" height="420" alt="Собака: линий поменьше, трава почти исчезла" loading="lazy"><span>Собака: линий поменьше, трава почти исчезла</span></li>
+    <li><img src="primer-dedushka.webp" width="640" height="420" alt="Портрет: линий побольше, видны глаза и морщинки" loading="lazy"><span>Портрет: линий побольше, видны глаза и морщинки</span></li>
+    <li><img src="primer-mashina.webp" width="640" height="420" alt="Машина: линий поменьше, лишнее стёрто ластиком" loading="lazy"><span>Машина: линий поменьше, лишнее стёрто ластиком</span></li>
+  </ul>
+  <p><small>Снимки для примеров нарисовала нейросеть, контуры сделала эта страница.</small></p>
+
+  <h2>Как сделать красиво</h2>
+  <ol>
+    <li><b>Приблизьте главное.</b> Лицо или игрушка должны занимать почти весь кадр: мелкое лицо на общем снимке контуром не выйдет.</li>
+    <li><b>Подвигайте «Меньше — больше».</b> Для малышей и животных хватает 40–50, для портрета берите 70–100.</li>
+    <li><b>Сотрите фон ластиком:</b> листву, траву, вещи на полке. Ошиблись — нажмите «Вернуть стёртое».</li>
+    <li><b>Скачайте и напечатайте</b> на обычном принтере, лист А4, печать с одной стороны.</li>
+  </ol>
+
+  <h2>Какое фото подойдёт</h2>
+  <ul>
+    <li><b>Яркий ровный свет,</b> без глубоких теней на лице.</li>
+    <li><b>Предмет отличается от фона:</b> рыжий кот на синем диване лучше, чем серый на сером.</li>
+    <li><b>Чёткий снимок.</b> Смазанное фото даст рваные линии.</li>
+  </ul>
+
+  <h2>Кому пригодится</h2>
+  <ul>
+    <li><b>Ребёнку:</b> раскрасить своего кота, бабушкин дом или любимую машинку.</li>
+    <li><b>В подарок:</b> портрет, который ребёнок раскрасил сам.</li>
+    <li><b>Классу или группе:</b> общая фотография или талисман, каждому по листу.</li>
+  </ul>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Фото куда-нибудь загружается?</dt>
+    <dd>Нет. Раскраску делает ваш телефон или компьютер. Можно открыть страницу, выключить интернет и убедиться: контуры всё равно рисуются.</dd>
+
+    <dt>Почему видно не всё, что на фото?</dt>
+    <dd>Программа рисует только заметные границы. Если предмет сливается с фоном, прибавьте линий или возьмите другой снимок.</dd>
+
+    <dt>Можно раскраску большого размера?</dt>
+    <dd>Да. Скачайте лист и соберите <a href="../../kartinka-na-neskolko-listov-a4/">плакат из нескольких листов А4</a>.</dd>
+
+    <dt>Фото с iPhone не открывается</dt>
+    <dd>На компьютере браузер может не понять формат HEIC. Откройте эту страницу прямо на iPhone или сохраните фото как JPG.</dd>
+  </dl>
+
+  <p>Из фото можно сделать и <a href="../foto-po-kletochkam/">рисунок по клеточкам</a>, где каждая клетка закрашивается по номеру. А готовых рисунков у нас больше 550: <a href="../raskraski/">раскраски для детей</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу или отправьте её воспитателю и другим родителям.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../raskraski/">Все раскраски</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/foto-raskraska.js"></script>
+</body>
+</html>
