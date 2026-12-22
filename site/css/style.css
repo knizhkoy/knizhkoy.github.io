@@ -245,7 +245,7 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .steps-pics li:nth-child(3n + 2) { box-shadow: 5px 5px 0 var(--accent); }
 .steps-pics li:nth-child(3n) { box-shadow: 5px 5px 0 var(--yellow); }
 .steps-pics li::before { content: counter(st); position: absolute; left: -2px; top: -2px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 15px; border-radius: 4px 0 4px 0; }
-.steps-pics svg { display: block; width: 100%; height: auto; margin: 6px 0 8px; }
+.steps-pics svg, .steps-pics img { display: block; width: 100%; height: auto; margin: 6px 0 8px; }
 .howto .steps-pics { padding: 0; }
 .howto .steps-pics li { box-shadow: none; } /* внутри рамки раздела — без цветной тени */
 .steps-pics p { margin: 0; font-size: 15px; line-height: 1.45; }

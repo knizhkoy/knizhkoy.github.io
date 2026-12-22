@@ -4,58 +4,20 @@
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { P, sheet, text } from './lib/listy.mjs';
 import { writePdf, writeWebp, writeScene, run, card, fillPics } from './lib/pechat.mjs';
+import { figurki } from './lib/figurki.mjs';
 
 const DIR = 'site/shablony/vertep/';
-const IN = 'scripts/risunki/vertep/';
-const read = (n) => JSON.parse(readFileSync(`${IN}${n}.json`, 'utf8'));
-const LISTY = read('listy');
 const NAMES = { mariya: 'МАРИЯ', iosif: 'ИОСИФ', mladenec: 'МЛАДЕНЕЦ', angel: 'АНГЕЛ', volhv1: 'МЕЛЬХИОР', volhv2: 'ВАЛТАСАР', volhv3: 'КАСПАР', pastuh: 'ПАСТУХ', pastushok: 'ПАСТУШОК', vol: 'ВОЛ', oslik: 'ОСЛИК', ovechki: 'ОВЕЧКИ', verblyud: 'ВЕРБЛЮД', koster: 'КОСТЁР' };
-const FIG = Object.fromEntries(Object.keys(NAMES).map((n) => [n, read(n)]));
-const JPG = Object.fromEntries([...Object.keys(NAMES), 'peschera', 'angel-bolshoy'].map((n) => [n, `data:image/jpeg;base64,${readFileSync(`${IN}${n}.jpg`).toString('base64')}`]));
+const { FIG, read, jpg, listy, naStsene } = figurki('vertep', NAMES);
 const PESCHERA = read('peschera');
 const f = (v) => Number(v.toFixed(2));
-const INK = '#2b2b2b';
-
-let clips = 0;
-/** Сама фигурка в точках картинки: цветная обрезана по линии выреза, чтобы белый фон не закрывал соседей. */
-const risunok = (name, v, color) => {
-  const { w, h, k, d } = FIG[name];
-  const id = `c${++clips}`;
-  return color
-    ? `<clipPath id="${id}"><path transform="translate(${-v.left} 0) scale(${1 / k})" d="${v.cut}"/></clipPath><g transform="translate(${v.left} 0)"><image href="${JPG[name]}" width="${w}" height="${h}" clip-path="url(#${id})"/></g>`
-    : `<path transform="translate(${v.left} 0) scale(${1 / k})" d="${d}" fill="#111" fill-rule="evenodd"/>`;
-};
-/** Фигурка на листе: x, y — угол её клеток в раскладке, мм. */
-const figura = ([name, x, y, rot], kind, color) => {
-  const fig = FIG[name];
-  const v = fig[kind];
-  const s = v.mm;
-  const [gw, gh] = [v.grid[0].length, v.grid.length];
-  const feet = fig.h - 26; // ноги стоят на верхнем крае таблички
-  const { x: mid, bottom, half, front } = v.base;
-  const mm = (n) => n / s;
-  const line = `stroke="${INK}" stroke-width="${mm(0.35)}"`;
-  const fold = `stroke="#777" stroke-width="${mm(0.3)}" stroke-dasharray="${mm(1.6)} ${mm(1.2)}"`;
-  const t = (words, tx, ty, size, fill, extra = '') => `<text x="${f(tx)}" y="${f(ty)}" font-size="${f(mm(size))}" font-weight="700" style="fill:${fill}"${extra}>${words}</text>`;
-  const mitte = (feet + bottom) / 2;
-  const base = kind === 'stoit'
-    ? `<rect x="${mid - half}" y="${feet}" width="${2 * half}" height="${bottom - feet}" fill="${color ? '#e9d3b4' : '#fff'}"/><rect x="${mid - front / 2}" y="${feet}" width="${front}" height="${bottom - feet}" fill="${color ? '#6b4226' : '#fff'}" ${color ? '' : line}/>` +
-      `<path d="M${mid - front / 2} ${feet}V${bottom}M${mid + front / 2} ${feet}V${bottom}" ${fold}/>` +
-      t(NAMES[name], mid, mitte + mm(1.75), Math.min(5, (front * s - 4) / (0.68 * NAMES[name].length)), color ? '#fff' : INK) +
-      [-1, 1].map((k) => t('назад', mid + k * (front / 2 + mm(14)), mitte + mm(1.2), 3.6, '#6b5a45')).join('')
-    : `<rect x="${mid - half}" y="${feet}" width="${2 * half}" height="${bottom - feet}" fill="${color ? '#e9d3b4' : '#fff'}"/><path d="M${mid - half} ${feet}H${mid + half}" ${line}/><path d="M${mid + half - mm(8)} ${feet}V${bottom}" ${fold}/>` +
-      t(NAMES[name], mid, mitte + mm(1.2), 3.6, INK) + t('клей', mid + half - mm(4), mitte + mm(0.8), 2.4, '#8a7a66');
-  const at = rot ? `translate(${f(x + gw - 1)} ${f(y + gh - 1)}) rotate(180)` : `translate(${f(x + 1)} ${f(y + 1)})`;
-  return `<g transform="${at} scale(${s})">${risunok(name, v, color)}${base}<path transform="scale(${1 / fig.k})" d="${v.cut}" fill="none" stroke="#999" stroke-width="${f(mm(0.3) * fig.k)}" stroke-dasharray="${f(mm(2) * fig.k)} ${f(mm(1.5) * fig.k)}"/></g>`;
-};
-const listy = (kind, color, extra = []) => LISTY[kind].map((list, i) => sheet(P, list.map((it) => figura(it, kind, color)).join('') + (extra[i] ?? '')));
 
 /* ---------- Пещера: 40 × 28,7 см на двух листах ---------- */
 const CAVE = { w: 400, h: 287 };
 /** Рисунок пещеры во всю ширину 400 мм; лишнее снизу и сверху срезано. */
 const peschera = (color) => {
   const s = CAVE.w / PESCHERA.w;
-  return `<g transform="translate(0 ${f((CAVE.h - PESCHERA.h * s) * 0.35)}) scale(${f(s * 1000) / 1000})">${color ? `<image href="${JPG.peschera}" width="${PESCHERA.w}" height="${PESCHERA.h}" preserveAspectRatio="none"/>` : ''}<path transform="scale(${1 / PESCHERA.k})" d="${PESCHERA.d}" fill="${color ? '#33241a' : '#111'}" fill-rule="evenodd"${color ? ' opacity=".8"' : ''}/></g>`;
+  return `<g transform="translate(0 ${f((CAVE.h - PESCHERA.h * s) * 0.35)}) scale(${f(s * 1000) / 1000})">${color ? `<image href="${jpg('peschera')}" width="${PESCHERA.w}" height="${PESCHERA.h}" preserveAspectRatio="none"/>` : ''}<path transform="scale(${1 / PESCHERA.k})" d="${PESCHERA.d}" fill="${color ? '#33241a' : '#111'}" fill-rule="evenodd"${color ? ' opacity=".8"' : ''}/></g>`;
 };
 const half = (side, color) => {
   // Слева: белое поле справа — под клей. Справа: рисунок начинается ровно с продолжения
@@ -74,17 +36,7 @@ const SCENE = [['angel', 118, 116], ['vol', 114, 228], ['oslik', 283, 230], ['ve
 const scena = (color) => {
   const back = color ? '<rect x="-75" y="-25" width="540" height="360" fill="#f4efe4"/><rect x="-75" y="222" width="540" height="113" fill="#dcbc93"/><rect x="-3" y="2" width="406" height="290" fill="#00000022"/>' : '<rect x="-75" y="-25" width="540" height="360" fill="#fff"/>';
   const id = `sc${color ? 1 : 0}`;
-  return `${back}<clipPath id="${id}"><rect width="400" height="287"/></clipPath><rect width="400" height="287" fill="#fff" stroke="#999" stroke-width=".8"/><g clip-path="url(#${id})">${peschera(color)}</g>` + SCENE.map(([name, x, y]) => {
-    const fig = FIG[name];
-    const v = fig.stoit;
-    const s = v.mm;
-    const { x: mid, top, bottom, front } = v.base;
-    const feet = fig.h - 26;
-    const c = `s${++clips}`;
-    const words = ['angel', 'verblyud'].includes(name) ? '' : `<rect x="${mid - front / 2}" y="${feet}" width="${front}" height="${bottom - feet}" fill="${color ? '#6b4226' : '#fff'}" stroke="${color ? '#4a2c17' : INK}" stroke-width="${0.5 / s}"/><text x="${mid}" y="${(feet + bottom) / 2 + 1.75 / s}" font-size="${f(Math.min(5, (front * s - 4) / (0.68 * NAMES[name].length)) / s)}" font-weight="700" style="fill:${color ? '#fff' : INK}">${NAMES[name]}</text>`;
-    // Бумажная фигурка с белым ободком по линии выреза стоит на табличке; края полоски загнуты назад и не видны
-    return `<g transform="translate(${x - mid * s} ${y - feet * s}) scale(${s})"><clipPath id="${c}"><rect x="-20" y="-20" width="${v.cw + 40}" height="${top + 20 - 1 / s}"/><rect x="${mid - front / 2}" y="${top - 2 / s}" width="${front}" height="${feet - top + 2 / s}"/></clipPath><g clip-path="url(#${c})"><path transform="scale(${1 / fig.k})" d="${v.cut}" fill="#fff" stroke="${color ? '#0004' : '#999'}" stroke-width="${f((0.6 / s) * fig.k)}"/>${risunok(name, v, color)}</g>${words}</g>`;
-  }).join('');
+  return `${back}<clipPath id="${id}"><rect width="400" height="287"/></clipPath><rect width="400" height="287" fill="#fff" stroke="#999" stroke-width=".8"/><g clip-path="url(#${id})">${peschera(color)}</g>` + SCENE.map(([name, x, y]) => naStsene(name, x, y, color, !['angel', 'verblyud'].includes(name))).join('');
 };
 
 /* ---------- Как собрать: на свободном месте последнего листа ---------- */
@@ -156,7 +108,7 @@ const scenariy = () => {
 const angel = (color) => {
   const { w, h, k, d } = FIG.angel;
   const s = 196 / (w - 30);
-  return sheet(P, `<g transform="translate(${f(105 - (w * s) / 2)} 22) scale(${f(s * 1000) / 1000})">${color ? `<image href="${JPG['angel-bolshoy']}" width="${w}" height="${h}"/>` : `<path transform="scale(${1 / k})" d="${d}" fill="#111" fill-rule="evenodd"/>`}</g>`);
+  return sheet(P, `<g transform="translate(${f(105 - (w * s) / 2)} 22) scale(${f(s * 1000) / 1000})">${color ? `<image href="${jpg('angel-bolshoy')}" width="${w}" height="${h}"/>` : `<path transform="scale(${1 / k})" d="${d}" fill="#111" fill-rule="evenodd"/>`}</g>`);
 };
 
 const KOLTSO = ['Вырежьте фигурку вместе с полоской.', 'Оберните полоску вокруг пальца, примерьте и склейте кольцом.'].map((t, i) => text(t, 105, 265 + i * 8, 5.6, '')).join('');

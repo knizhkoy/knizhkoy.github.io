@@ -1,11 +1,10 @@
 // Открытки-раскраски — site/shablony/otkrytki-raskraski/. Запуск: node scripts/make-otkrytki-raskraski.mjs [obzor <png>] (нужен Edge).
 // Лист А4 печатается с одной стороны и складывается вчетверо, выходит открытка 105 × 148 мм. Рисунки — из раскрасок.
-import { readFileSync, mkdirSync, existsSync } from 'node:fs';
-import { P, sheet, text, rule, fit } from './lib/listy.mjs';
+import { mkdirSync, existsSync } from 'node:fs';
+import { otkrytka, oblozhka, risunok } from './lib/otkrytka.mjs';
 import { writePdf, writeWebp, run, card, fillPics } from './lib/pechat.mjs';
 
 const DIR = 'site/shablony/otkrytki-raskraski/';
-const [W, H] = [105, 148.5];
 /** [файл, подпись карточки, заголовок на обложке, рисунок (null — пустое поле), внутри слева, подсказка справа] */
 const NG = 'С Новым годом!';
 const LIST = {
@@ -29,16 +28,7 @@ const LIST = {
     ['svoya', 'Пустая: рисунок свой', '', null, ''],
   ],
 };
-const draw = (name, x, y, w, h) => readFileSync(`scripts/risunki/raskraski/${name}.svg`, 'utf8').replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, (_, v) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${v}">`);
-const box = `<rect x="7" y="7" width="${W - 14}" height="${H - 14}" rx="5" fill="none" stroke="#222" stroke-width="1"/>`;
-const list = ([, , title, art, start]) => {
-  const front = box + (art ? `<text class="hollow" x="${W / 2}" y="24" font-size="${fit(title, 13, 84).toFixed(1)}" style="stroke-width:.5">${title}</text>` + draw(art, 12, 29, W - 24, H - 42) : text('нарисуй здесь обложку', W / 2, H / 2, 4.6, 's'));
-  const back = text('Открытку раскрасил(а)', W / 2, 72, 4.6, 's') + rule(24, 81, 84) + text('книжкой.рф', W / 2, 134, 3.2, 's');
-  const inLeft = box + `<rect x="14" y="14" width="${W - 28}" height="96" rx="3" fill="none" stroke="#888" stroke-width=".4" stroke-dasharray="2 1.6"/>` + text('мой рисунок', W / 2, 63, 4.6, 's') + text('Кому', 14, 128, 6, 'b l') + rule(31, 91, 129);
-  const inRight = box + (start ? text(start, W / 2, 25, fit(start, 8, 80)) : '') + Array.from({ length: 7 }, (_, i) => rule(14, 91, 40 + i * 11)).join('') + text('От кого', 14, 128, 6, 'b l') + rule(38, 91, 129);
-  const put = (inner, col, row, turn) => `<g transform="translate(${col * W} ${row * H})${turn ? ` rotate(180 ${W / 2} ${H / 2})` : ''}">${inner}</g>`;
-  return sheet(P, put(back, 0, 1) + put(front, 1, 1) + put(inRight, 0, 0, true) + put(inLeft, 1, 0, true) + '<path class="cut" d="M105 0V297M0 148.5H210"/>', false);
-};
+const list = ([, , title, art, start]) => otkrytka({ title, art: art && risunok(art, 12, 29, 81, 106.5), start });
 const all = Object.entries(LIST).flatMap(([g, l]) => l.map((o) => [g, o, list(o)]));
 
 if (process.argv[2] === 'obzor') {
@@ -59,7 +49,7 @@ for (const [g, [f, label], s] of all) {
   jobs.push(async (p) => {
     await writePdf(p, `${DIR}otkrytka-${f}.pdf`, alt, [s]);
     // На картинке — обложка: правая нижняя четверть листа
-    await writeWebp(p, `${DIR}otkrytka-${f}.webp`, s.replace(/<svg class="sheet"[^>]*>/, '<svg width="100" height="100" viewBox="82 146.5 152 152">'));
+    await writeWebp(p, `${DIR}otkrytka-${f}.webp`, oblozhka(s));
   });
   (cards[g] ??= []).push(card(`otkrytka-${f}`, label, alt));
 }
