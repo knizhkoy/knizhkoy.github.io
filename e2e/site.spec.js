@@ -1159,6 +1159,37 @@ test('библиотека: поиск и кнопки тем находят л�
   await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
 });
 
+test('собери свою семью: людей добавляют и подписывают, PDF скачивается, обновление страницы ничего не стирает', async ({ page }) => {
+  await page.goto('shablony/risunok-moya-semya/', { waitUntil: 'networkidle' });
+  const [forma, list] = ['#semya', '#semya-view'].map((s) => page.locator(s));
+  const lyudi = forma.locator('[name="kto"]');
+  await expect(list).toContainText('Папа');
+  await forma.getByRole('button', { name: 'Мама и я' }).click();
+  await expect(lyudi).toHaveCount(2);
+  await expect(list).not.toContainText('Папа');
+  await forma.getByRole('button', { name: 'кот', exact: true }).click();
+  await forma.getByLabel('Подпись').fill('Барсик');
+  await expect(list).toContainText('Барсик');
+  await expect(forma.locator('[name="volosy"]')).toHaveCount(0); // у кота причёски не выбирают
+  await lyudi.first().check();
+  const risunok = await list.innerHTML();
+  await forma.locator('[name="volosy"][value="kosy"]').check();
+  await expect.poll(() => list.innerHTML()).not.toBe(risunok);
+  await forma.locator('[name="cvet"]').selectOption('chb');
+  const wait = page.waitForEvent('download');
+  await forma.getByRole('button', { name: 'Скачать PDF' }).click();
+  const f = await wait;
+  expect(f.suggestedFilename()).toBe('Моя семья, раскраска.pdf');
+  expect((await PDFDocument.load(readFileSync(await f.path()))).getPageCount()).toBe(1);
+
+  await page.reload();
+  await expect(list).toContainText('Барсик');
+  await expect(forma.locator('[name="volosy"][value="kosy"]')).toBeChecked();
+  await forma.getByRole('button', { name: 'Убрать' }).click();
+  await expect(lyudi).toHaveCount(2);
+  await expect(list).not.toContainText('Мама');
+});
+
 test('школьный проект: листы видны сразу, своя страница с фото, PDF и Word скачиваются', async ({ page }) => {
   await page.goto('shablony/proekt-krasnaya-kniga/', { waitUntil: 'networkidle' });
   const [forma, list, schyot] = ['#proekt', '#proekt-view', '#proekt-schyot'].map((s) => page.locator(s));
@@ -1842,7 +1873,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

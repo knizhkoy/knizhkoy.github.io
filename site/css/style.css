@@ -858,3 +858,30 @@ main:has(#albom:not([hidden])) .otpravit { display: none; }
 .nabor-row input { width: 22px; height: 22px; accent-color: #b30062; }
 .nabor-itog { font-weight: 600; }
 .nabor [role="status"]:empty { display: none; }
+
+/* Собери свою семью: картинка держится на виду, пока меняют людей */
+.semya-view { position: sticky; top: 0; z-index: 3; margin: 0 0 14px; padding: 4px 0 8px; background: var(--bg); }
+.semya-view svg { display: block; width: 100%; height: auto; box-sizing: border-box; border: 2px solid #121212; border-radius: 4px; background: #fff; font-family: "PT Sans", Onest, sans-serif; }
+.semya-view [data-chel] { cursor: pointer; }
+#semya fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#semya legend { padding: 0 0 7px; font-weight: 700; }
+#semya .btn { min-height: 44px; padding: 6px 14px; }
+.semya-ryad { display: flex; flex-wrap: wrap; gap: 10px; }
+#semya .semya-ryad label { position: relative; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 6px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; cursor: pointer; }
+#semya .semya-ryad label:has(:checked) { background: #ffd200; }
+#semya .semya-ryad input, #semya .semya-lenta input, #semya .semya-cveta input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.semya-panel { display: grid; gap: 14px; padding: 12px 14px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.semya-panel:empty { display: none; }
+.semya-lenta { display: flex; gap: 8px; overflow-x: auto; padding: 2px 4px 10px 2px; }
+#semya .semya-lenta label, .semya-lenta button { position: relative; flex: none; display: block; width: 78px; padding: 4px 4px 6px; box-sizing: border-box; border: 2px solid #c9c5b8; border-radius: 4px; background: #fff; color: inherit; font: inherit; font-size: 13.5px; font-weight: 400; line-height: 1.15; text-align: center; cursor: pointer; }
+#semya .semya-lenta label:has(:checked) { border-color: #121212; box-shadow: 3px 3px 0 #ffd200; }
+.semya-lenta button:hover, .semya-lenta button:focus-visible { border-color: #121212; }
+.semya-lenta button:disabled { opacity: 0.45; cursor: default; }
+.semya-lenta svg { display: block; width: 100%; height: auto; }
+.semya-cveta { display: flex; flex-wrap: wrap; gap: 10px; padding: 3px; }
+#semya .semya-cveta label { position: relative; width: 40px; height: 40px; box-sizing: border-box; border: 2px solid #121212; border-radius: 50%; background: var(--c); cursor: pointer; }
+#semya .semya-cveta label:has(:checked) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e5007d; }
+#semya :is(.semya-ryad, .semya-lenta, .semya-cveta) label:has(:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px; }
+#semya label.slide { display: grid; grid-template-columns: 4em 1fr; gap: 10px; align-items: center; }
+#semya label.slide input { min-height: 0; height: 32px; padding: 0; border: 0; accent-color: #e5007d; }
+@media (min-width: 900px) { .semya-kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: start; } .semya-view { order: 2; top: 10px; } .semya-lenta { flex-wrap: wrap; overflow: visible; } }
