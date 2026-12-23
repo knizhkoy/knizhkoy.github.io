@@ -28,12 +28,13 @@ export const TEMY = {
   terem: { name: 'Терем и зверята', stena: ['#2b5f9e', '#bfe0f7'], figury: [[G.zayac, 78], [G.terem, 58], [G.snegir, 46]], zad: (m) => elka(40, 146, 1.1, m, '#5b9fb0') + elka(170, 146, 1.1, m, '#5b9fb0') + elka(105, 146, 1.3, m, '#6fb39a') },
 };
 let nomer = 0;
-const stenaS = ([a, b], m) => { const id = `ng${++nomer}`; return m === C ? `<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><rect x="9" y="9" width="192" height="${FL - 9}" fill="url(#${id})"/>` + sneg(56, 12, 46, 186, 94, m) : `<rect x="9" y="9" width="192" height="${FL - 9}" fill="#fff"/>` + [[24, 60, 5], [186, 60, 5], [60, 74, 4], [150, 74, 4], [105, 62, 4]].map(([x, y, r]) => snezhok(x, y, r, '#fff', m, 0.6)).join(''); };
-const zagolovok = (m) => slovo('С НОВЫМ ГОДОМ!', 105, 38, 21, m, '#fff').replace('stroke:#222', m === C ? 'stroke:#24425c' : 'stroke:#222');
+/** melochi — свои мелочи на стене вместо снега. */
+const stenaS = ([a, b], m, melochi) => { const id = `ng${++nomer}`; return m === C ? `<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><rect x="9" y="9" width="192" height="${FL - 9}" fill="url(#${id})"/>` + (melochi ? melochi(m) : sneg(56, 12, 46, 186, 94, m)) : `<rect x="9" y="9" width="192" height="${FL - 9}" fill="#fff"/>` + (melochi ? melochi(m) : [[24, 60, 5], [186, 60, 5], [60, 74, 4], [150, 74, 4], [105, 62, 4]].map(([x, y, r]) => snezhok(x, y, r, '#fff', m, 0.6)).join('')); };
+const zagolovok = (m, titul = 'С НОВЫМ ГОДОМ!') => slovo(titul, 105, 38, 21, m, '#fff').replace('stroke:#222', m === C ? 'stroke:#24425c' : 'stroke:#222');
 const gotovaO = (t, m, est = [0, 1, 2]) => {
   const PG = 0.46;
-  return stenaS(t.stena, m) + t.zad(m) + lin(`M9 9H201V${FL}H9Z`, 0.9) + zagolovok(m) + det(`M9 ${FL}H201L213 ${f(FL + 139.5 * PG)}H-3Z`, '#f2f8fd', m, 0.9) +
-    [0, 2, 1].map((i) => { const [x, w, h, d] = STUP[i]; const y = FL + d * PG; const [fig, rost] = t.figury[i]; return `<path d="M${x} ${FL - h}H${x + w}L${x + w} ${f(y - h)}H${x}Z" fill="${cv(m, '#ffffff')}" ${o(0.7)}/><path d="M${x} ${f(y - h)}H${x + w}V${f(y)}H${x}Z" fill="${cv(m, '#dcedfa')}" ${o(0.7)}/>` + (est.includes(i) ? (m === C ? `<path d="M${x - 5} ${f(y)}H${x + w + 5}L${x + w + 9} ${f(y + 6)}H${x - 1}Z" fill="#24425c" opacity=".14"/>` : '') + kaymoj(fig, x + w / 2, y + 1, rost, m) : ''); }).join('');
+  return stenaS(t.stena, m, t.melochi) + t.zad(m) + lin(`M9 9H201V${FL}H9Z`, 0.9) + zagolovok(m, t.titul) + det(`M9 ${FL}H201L213 ${f(FL + 139.5 * PG)}H-3Z`, t.pol?.[0] ?? '#f2f8fd', m, 0.9) +
+    [0, 2, 1].map((i) => { const [x, w, h, d] = STUP[i]; const y = FL + d * PG; const [fig, rost] = t.figury[i]; return `<path d="M${x} ${FL - h}H${x + w}L${x + w} ${f(y - h)}H${x}Z" fill="${cv(m, '#ffffff')}" ${o(0.7)}/><path d="M${x} ${f(y - h)}H${x + w}V${f(y)}H${x}Z" fill="${cv(m, t.pol?.[1] ?? '#dcedfa')}" ${o(0.7)}/>` + (est.includes(i) ? (m === C ? `<path d="M${x - 5} ${f(y)}H${x + w + 5}L${x + w + 9} ${f(y + 6)}H${x - 1}Z" fill="#24425c" opacity=".14"/>` : '') + kaymoj(fig, x + w / 2, y + 1, rost, m) : ''); }).join('');
 };
 /** Второй лист: фигурки, надпись на обложку и как собрать. Широкая средняя фигурка уходит в свой ряд. */
 const listFigurok = (t, m) => {
@@ -42,13 +43,14 @@ const listFigurok = (t, m) => {
   const [y, h] = shiroko ? [156, 60] : [122, 72];
   const r = shiroko ? 21 : 25;
   return sheet(P, stoit(a[0], 42, 12 + a[1], a[1], m) + stoit(b[0], 105, shiroko ? 152 : 12 + b[1], b[1], m) + stoit(c[0], 168, 12 + c[1], c[1], m) +
-    det(okrugl(32, y, 146, h, 10), t.stena[0], m, 0.7) + slovo('С НОВЫМ', 105, y + h * 0.42, r, m, '#fff') + slovo('ГОДОМ!', 105, y + h * 0.83, r, m, '#fff') + [[46, 14], [164, 14], [46, h - 12], [164, h - 12]].map(([x, d]) => snezhok(x, y + d, 6, '#fff', m, 0.7)).join('') + text('на обложку', 105, y + h + 6, 3.6, 's') +
-    kak(['1. На первом листе прорежьте розовые линии. Это делает взрослый.', '2. Согните лист пополам рисунком внутрь. Полоски вытолкните вперёд:', '    встанут три ступеньки.', '3. Вырежьте фигурки и приклейте каждую на свою ступеньку.', '4. Закройте открытку, на обложку приклейте «С Новым годом!».'], 14, shiroko ? 232 : 216, 4.8, 8.6) + `<g transform="translate(${shiroko ? '84 14' : '152 240'}) scale(.2)">${gotovaO(t, m)}</g>`);
+    det(okrugl(32, y, 146, h, 10), t.stena[0], m, 0.7) + slovo(t.oblozhka?.[0] ?? 'С НОВЫМ', 105, y + h * 0.42, r, m, '#fff') + slovo(t.oblozhka?.[1] ?? 'ГОДОМ!', 105, y + h * 0.83, r, m, '#fff') + [[46, 14], [164, 14], [46, h - 12], [164, h - 12]].map(([x, d]) => (t.znak ?? snezhok)(x, y + d, 6, '#fff', m, 0.7)).join('') + text('на обложку', 105, y + h + 6, 3.6, 's') +
+    kak(['1. На первом листе прорежьте розовые линии. Это делает взрослый.', '2. Согните лист пополам рисунком внутрь. Полоски вытолкните вперёд:', '    встанут три ступеньки.', '3. Вырежьте фигурки и приклейте каждую на свою ступеньку.', `4. Закройте открытку, на обложку приклейте ${t.titul ? 'надпись' : '«С Новым годом!»'}.`], 14, shiroko ? 232 : 216, 4.8, 8.6) + `<g transform="translate(${shiroko ? '84 14' : '152 240'}) scale(.2)">${gotovaO(t, m)}</g>`);
 };
-const obyomnayaO = (id) => { const t = TEMY[id]; return {
+/** t: { stena, figury, zad, titul, oblozhka, slovo, pol, melochi(m), znak } — лишнее можно не задавать, тогда по-новогоднему. */
+export const obyomnayaO = (t) => { return {
   listy: (m) => [
-    sheet(P, stenaS(t.stena, m) + t.zad(m) + `<rect x="9" y="${FL}" width="192" height="${288 - FL}" fill="${cv(m, '#eef6fd')}"/>` + zagolovok(m) +
-      STUP.map(([x, w, h, d]) => det(`M${x} ${FL - h}H${x + w}V${FL - h + d}H${x}Z`, '#ffffff', m, 0.01) + det(`M${x} ${FL - h + d}H${x + w}V${FL + d}H${x}Z`, '#dcedfa', m, 0.01) + text('сюда', x + w / 2, FL + d - h / 2 - 1, 5, 's') + text('фигурку', x + w / 2, FL + d - h / 2 + 5, 5, 's') + rez(`M${x} ${FL - h}V${FL + d}M${x + w} ${FL - h}V${FL + d}`) + sgib(`M${x} ${FL - h}H${x + w}M${x} ${FL - h + d}H${x + w}M${x} ${FL + d}H${x + w}`)).join('') + sgib(`M9 ${FL}H18M64 ${FL}H76M134 ${FL}H146M192 ${FL}H201`) + text('Поздравляю!', 105, 212, 9) + [228, 242, 256, 270].map((y) => rule(24, 186, y)).join('') + ADRES, false),
+    sheet(P, stenaS(t.stena, m, t.melochi) + t.zad(m) + `<rect x="9" y="${FL}" width="192" height="${288 - FL}" fill="${cv(m, t.pol?.[0] ?? '#eef6fd')}"/>` + zagolovok(m, t.titul) +
+      STUP.map(([x, w, h, d]) => det(`M${x} ${FL - h}H${x + w}V${FL - h + d}H${x}Z`, '#ffffff', m, 0.01) + det(`M${x} ${FL - h + d}H${x + w}V${FL + d}H${x}Z`, t.pol?.[1] ?? '#dcedfa', m, 0.01) + text('сюда', x + w / 2, FL + d - h / 2 - 1, 5, 's') + text('фигурку', x + w / 2, FL + d - h / 2 + 5, 5, 's') + rez(`M${x} ${FL - h}V${FL + d}M${x + w} ${FL - h}V${FL + d}`) + sgib(`M${x} ${FL - h}H${x + w}M${x} ${FL - h + d}H${x + w}M${x} ${FL + d}H${x + w}`)).join('') + sgib(`M9 ${FL}H18M64 ${FL}H76M134 ${FL}H146M192 ${FL}H201`) + text(t.slovo ?? 'Поздравляю!', 105, 212, 9) + [228, 242, 256, 270].map((y) => rule(24, 186, y)).join('') + ADRES, false),
     listFigurok(t, m),
   ],
   gotov: (m) => [gotovaO(t, m), [-3, 5, 216, 212]],
@@ -138,7 +140,7 @@ const slozhit = (q, start) => (m) => { const [title, fon, art] = q; return otkry
 export const SKLADNYE = Object.fromEntries(Object.entries(OBL).map(([id, q]) => [id, slozhit(q, 'Поздравляю тебя!')]));
 export const SOLDATU = Object.fromEntries(Object.entries(SOLDAT).map(([id, q]) => [id, slozhit(q, q[3])]));
 
-export const OBYOMNYE = Object.fromEntries(Object.keys(TEMY).map((id) => [id, obyomnayaO(id)]));
+export const OBYOMNYE = Object.fromEntries(Object.entries(TEMY).map(([id, t]) => [id, obyomnayaO(t)]));
 export const SHUBY = { ded: shuba('ded'), sneg: shuba('sneg') };
 export const OKNA = { ded: okno('ded'), koza: okno('koza') };
 export const kvadrat = (g, m, fon = '#eaf3fb', pole = 5) => `<rect width="100" height="100" fill="${m === C ? fon : '#fff'}"/>${vPole(g[0], g[1], pole)}`;
