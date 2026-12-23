@@ -1568,6 +1568,22 @@ test('рисунок по шагам: окно листает шаги от пе
   await expect(okno).toBeHidden();
 });
 
+test('лёгкие рисунки: картинка и «покажите любой» открывают шаги, без списка шагов ведут к картинке', async ({ page }) => {
+  await page.goto('shablony/legkie-risunki/');
+  const okno = page.locator('dialog.risuem');
+  await page.locator('.vybor a[data-risuem="panda"]').click();
+  await expect(okno.locator('#risuem-title')).toHaveText('Как нарисовать панду');
+  await expect(okno.locator('small')).toHaveText('Шаг 1 из 4');
+  await okno.locator('[data-zakryt]').click();
+  await page.locator('[data-lyuboj]').click();
+  await expect(okno).toBeVisible();
+  await expect(okno.locator('#risuem-title')).toContainText('Как нарисовать');
+  await page.route('**/risunki.json', (r) => r.abort());
+  await page.reload();
+  await page.locator('.vybor a[data-risuem="grib"]').click();
+  await expect(page).toHaveURL(/#grib$/);
+});
+
 test('валентинка по ссылке: слова доходят до получателя, но не до счётчика', async ({ page, isMobile }) => {
   await page.addInitScript(() => {
     localStorage.setItem('knizhkoy-cookie', 'ok'); // счётчик включён, но наружу его не пускает beforeEach

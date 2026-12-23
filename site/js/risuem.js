@@ -32,6 +32,7 @@ async function otkryt(knopka) {
   try {
     risunki ??= await fetch('risunki.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
   } catch {
+    if (knopka.href) return location.assign(knopka.href); // там та же картинка с шагами
     knopka.closest('.risunok').querySelector('button[data-risuem]').textContent = 'Не открылось. Проверьте интернет и нажмите ещё раз';
     return;
   }
@@ -53,5 +54,11 @@ document.addEventListener('visibilitychange', () => { if (okno.open && !document
 
 for (const q of document.querySelectorAll('[data-risuem]')) {
   q.hidden = false;
-  q.addEventListener('click', () => otkryt(q));
+  q.addEventListener('click', (e) => { e.preventDefault(); otkryt(q); });
+}
+const lyuboj = document.querySelector('[data-lyuboj]');
+if (lyuboj) {
+  const vse = [...document.querySelectorAll('.vybor [data-risuem]')];
+  lyuboj.hidden = false;
+  lyuboj.addEventListener('click', () => otkryt(vse[Math.floor(Math.random() * vse.length)]));
 }

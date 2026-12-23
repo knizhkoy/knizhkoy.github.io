@@ -19,7 +19,7 @@ const el = (tag, props = {}, ...kids) => {
   return e;
 };
 const card = ({ u, t, w, i, p }) => {
-  const a = el('a', { href: u }, el('img', { src: i, width: 320, height: 224, alt: '', loading: 'lazy' }), el('b', { textContent: t }), el('span', { textContent: p === 2 ? `раздел: ${w}` : p ? `сделать: ${w}` : w }));
+  const a = el('a', { href: u }, el('img', { src: i, width: 320, height: 224, alt: '', loading: 'lazy' }), el('b', { textContent: t }), el('span', { textContent: p === 2 ? `раздел: ${w}` : p === 1 ? `сделать: ${w}` : w }));
   if (!p) a.download = '';
   return a;
 };

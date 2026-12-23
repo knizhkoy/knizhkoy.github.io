@@ -5,7 +5,7 @@ import { card, fillPics, run, writePdf, writeScene, writeWebp } from './lib/pech
 import { dlyaEkrana, gotovo, kadr, kadrov, kontur, listSceny, listShagov, listyObvesti, scena, vseShagi } from './lib/poetapno.mjs';
 
 const [, , stranica, only] = process.argv;
-const { DOP = {}, GOSTI = {}, PAPKA, RISUNKI, SCENY, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
+const { DOP = {}, GOSTI = {}, LISTY, PAPKA, RISUNKI, SCENY, SEREDINA, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
 const VSE = { ...GOSTI, ...RISUNKI }; // «гости» — рисунки с других страниц: нужны только большим рисункам
 const DIR = `site/shablony/${PAPKA}/`;
 const s1 = (s) => s[0].toLowerCase() + s.slice(1);
@@ -18,7 +18,7 @@ const vKvadrat = (sc, cvetnoj) => `<svg x="2" y="16" width="96" height="67.9" vi
 function stol() {
   const listok = ([k, x, y, w, ug]) => { const sc = SCENY[k]; const h = sc ? (w * 210) / 297 : w; const vnutri = sc ? `<svg x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" viewBox="0 0 297 210">${scena(sc, VSE, true)}</svg>` : `<svg x="${-w * 0.45}" y="${-w * 0.45}" width="${w * 0.9}" height="${w * 0.9}" viewBox="0 0 100 100">${gotovo(RISUNKI[k])}</svg>`; return `<g transform="translate(${x} ${y}) rotate(${ug})"><rect x="${-w / 2 + 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" fill="#5b4a33" opacity=".22"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="#fff"/>${vnutri}</g>`; };
   const karandash = (x, y, ug, c, dl = 92) => `<g transform="translate(${x} ${y}) rotate(${ug})"><rect x="2" y="2.500" width="${dl}" height="9" fill="#5b4a33" opacity=".2"/><path d="M0 0H${dl}V9H0Z" fill="${c}"/><path d="M0 3H${dl}V6H0Z" fill="#fff" opacity=".28"/><path d="M${dl} 0L${dl + 14} 4.500L${dl} 9Z" fill="#f3d3a4"/><path d="M${dl + 9.500} 3L${dl + 14} 4.500L${dl + 9.500} 6Z" fill="${c}"/><path d="M-7 0H0V9H-7Z" fill="#e9b7bf"/></g>`;
-  return `<svg width="1200" height="800" viewBox="0 0 540 360"><rect width="540" height="360" fill="#ecd9b8"/><path d="M0 74H540M0 150H540M0 226H540M0 302H540" stroke="#dfc79d" stroke-width="1.500"/>${STOL.map(listok).join('')}${[[196, 330, -7, '#e0354a'], [322, 322, 5, '#4a86c8'], [322, 20, 7, '#6bb36b', 66]].map((q) => karandash(...q)).join('')}</svg>`;
+  return `<svg width="1200" height="800" viewBox="0 0 540 360"><rect width="540" height="360" fill="#ecd9b8"/><path d="M0 74H540M0 150H540M0 226H540M0 302H540" stroke="#dfc79d" stroke-width="1.500"/>${SEREDINA ? SEREDINA() : STOL.map(listok).join('')}${[[196, 330, -7, '#e0354a'], [322, 322, 5, '#4a86c8'], [322, 20, 7, '#6bb36b', 66]].map((q) => karandash(...q)).join('')}</svg>`;
 }
 
 const cards = {}; const jobs = [];
@@ -29,10 +29,10 @@ const list = (razdel, f, slova, alt, listy, kart, id) => {
 };
 mkdirSync(DIR, { recursive: true });
 for (const [id, ris] of Object.entries(RISUNKI)) {
-  list(id, `kak-narisovat-${id}`, 'Шаги и место для рисунка', `${ris.kak.replace(/: \d.*$/, ' легко')} поэтапно`, () => [listShagov(ris)], () => chetyre(ris), id);
-  list(id, `obvedi-${id}`, 'Обведи и раскрась, 2 листа', `${ris.name}: обвести по пунктиру и раскрасить`, () => listyObvesti(ris), () => kontur(ris), id);
+  if (!LISTY) list(id, `kak-narisovat-${id}`, 'Шаги и место для рисунка', `${ris.kak.replace(/: \d.*$/, ' легко')} поэтапно`, () => [listShagov(ris)], () => chetyre(ris), id);
+  if (!LISTY) list(id, `obvedi-${id}`, 'Обведи и раскрась, 2 листа', `${ris.name}: обвести по пунктиру и раскрасить`, () => listyObvesti(ris), () => kontur(ris), id);
   if (!nado(id)) continue;
-  jobs.push((pg) => { const { w, h, svg } = vseShagi(ris); return writeScene(pg, `${DIR}kak-narisovat-${id}-poetapno.webp`, svg, w, h); });
+  jobs.push((pg) => { const { w, h, svg } = vseShagi(ris, LISTY ? 320 : 400); return writeScene(pg, `${DIR}kak-narisovat-${id}-poetapno.webp`, svg, w, h); });
   jobs.push((pg) => writeWebp(pg, `${DIR}risunok-${id}.webp`, gotovo(ris)));
 }
 for (const [id, sc] of Object.entries(SCENY)) {
@@ -44,6 +44,7 @@ for (const [id, q] of Object.entries(DOP)) {
   list(id, `risunok-${id}`, q.slova, q.alt, q.listy, q.kart, id);
   if (nado(id)) jobs.push((pg) => { const { w, h, svg } = q.kartinka(); return writeScene(pg, `${DIR}risunok-${id}-bolshoj.webp`, svg, w, h); });
 }
+for (const [id, q] of Object.entries(LISTY ?? {})) list(q.razdel, `${PAPKA}-${id}`, q.slova, q.alt, q.listy, q.kart, id); // маленькие рисунки печатаются по девять на листе
 if (nado('scena')) jobs.push((pg) => writeScene(pg, `${DIR}${PAPKA}.webp`, stol(), 1200, 800));
 if (nado('json') || only in RISUNKI) writeFileSync(`${DIR}risunki.json`, JSON.stringify(Object.fromEntries(Object.entries(RISUNKI).map(([id, r]) => [id, dlyaEkrana(r)]))));
 if (jobs.length) await run(jobs);
