@@ -1543,6 +1543,31 @@ test('семейное древо: имена и фото встают на ли
   await expect(page.locator('#drevo-view')).toContainText('My Family Tree');
 });
 
+test('рисунок по шагам: окно листает шаги от первой линии до готового рисунка', async ({ page }) => {
+  await page.goto('shablony/risunok-na-23-fevralya/');
+  await expect(page.locator('.razmer')).toHaveCount(0); // размер листа здесь не выбирают
+  await page.click('button[data-risuem="tank"]');
+  const okno = page.locator('dialog.risuem');
+  await expect(okno).toBeVisible();
+  await expect(okno.locator('b')).toHaveText('Как нарисовать танк');
+  await expect(okno.locator('small')).toHaveText('Шаг 1 из 6');
+  const chastey = () => okno.locator('svg path').count();
+  const vnachale = await chastey();
+  await expect(okno.getByRole('button', { name: 'Назад' })).toBeDisabled();
+  await okno.locator('.prosmotr-list').click(); // по рисунку — тоже дальше
+  await expect(okno.locator('small')).toHaveText('Шаг 2 из 6');
+  expect(await chastey()).toBeGreaterThan(vnachale);
+  for (let i = 0; i < 4; i++) await okno.getByRole('button', { name: 'Дальше' }).click();
+  await expect(okno.locator('.risuem-slova')).toHaveText('Обведите чёрным и раскрасьте.');
+  expect(await okno.locator('svg').innerHTML()).not.toContain('#e0254a'); // готовый — без красных линий шага
+  await okno.getByRole('button', { name: 'Готово' }).click();
+  await expect(okno).toBeHidden();
+  await page.locator('img[data-risuem="zvezda"]').click(); // большая картинка открывает то же окно с начала
+  await expect(okno.locator('small')).toHaveText('Шаг 1 из 6');
+  await page.keyboard.press('Escape');
+  await expect(okno).toBeHidden();
+});
+
 test('валентинка по ссылке: слова доходят до получателя, но не до счётчика', async ({ page, isMobile }) => {
   await page.addInitScript(() => {
     localStorage.setItem('knizhkoy-cookie', 'ok'); // счётчик включён, но наружу его не пускает beforeEach
