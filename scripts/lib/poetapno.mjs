@@ -15,6 +15,8 @@ const kuski = (p, zamk, k = 1) => {
 const krivaya = (p, zamk, k) => `M${t(p[0])}${kuski(p, zamk, k).map(([, a, b, c]) => `C${t(a)} ${t(b)} ${t(c)}`).join('')}${zamk ? 'Z' : ''}`;
 /** Замкнутая гладкая фигура. */
 export const G = (s, k) => krivaya(tochki(s), true, k);
+/** Часть края фигуры G: n кусков от точки i. Чтобы пятно легло точно на контур. */
+export const kray = (s, i, n) => { const q = kuski(tochki(s), true); return [...q, ...q].slice(i, i + n).map(([, a, b, c]) => `C${t(a)} ${t(b)} ${t(c)}`).join(''); };
 /** Незамкнутая линия. */
 export const I = (s, k) => krivaya(tochki(s), false, k);
 /** Толстая линия с круглым концом: хвост, лапа, хобот. a и b — половина толщины в начале и в конце. */
@@ -91,6 +93,8 @@ export const ch = (d, c) => ({ d, c, ch: true });
 export const cvet = (d, c) => ({ d, c, cvet: true });
 /** Лапа, шея, ухо без линии там, где они растут из тела. d — незамкнутая линия: от одного края до другого. */
 export const bezVerha = (d, c, lc) => [{ d: `${d}Z`, c, zapl: true }, lin(d, lc)];
+/** Рога, ветки: несколько толстых линий одной фигурой, без линий внутри. spisok — [точки, толщина в начале, в конце]. */
+export const vetvi = (spisok, c, T = (d) => d) => [pod(T(spisok.map(([s, a, b]) => truba(s, a, b)).join('')), c), { d: T(spisok.map(([s, a, b]) => truba(s, a - 0.7, b - 0.7)).join('')), c, zapl: true, pod: true }];
 /** Части, которых нет в больших рисунках из нескольких: свои облака, вода. */
 export const odin = (...chasti) => chasti.flat(9).map((q) => ({ ...q, odin: true }));
 /** Цвет всего листа: лежит ниже всех частей. */
@@ -153,6 +157,9 @@ export const scena = (sc, risunki, cvetnoj, lw = 1.1) => {
   return svoi(sc.niz) + sc.sostav.filter((q) => !q[4]).map(odno).join('') + svoi(sc.verh) + sc.sostav.filter((q) => q[4]).map(odno).join('');
 };
 export const listSceny = (sc, risunki, cvetnoj) => sheet(L, scena(sc, risunki, cvetnoj));
+
+/** Маленькие рисунки рядами: spisok — [подпись, рисунок]; kegl 0 — без подписей, imena false — линейка вместо подписи, vb — какая часть поля видна. */
+export const ryady = (spisok, kak, { kol, dx, dy, w, x0, y0, kegl = 0, imena = true, vb = [0, 0, 100, 100] }) => spisok.map(([slova, r], i) => { const [x, y, h] = [x0 + (i % kol) * dx, y0 + Math.floor(i / kol) * dy, (w * vb[3]) / vb[2]]; return `<svg x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" viewBox="${vb.join(' ')}">${kak(r)}</svg>${kegl ? (imena ? `<text class="b" x="${f(x + w / 2)}" y="${f(y + h + kegl * 1.15)}" font-size="${kegl}">${slova}</text>` : `<path d="M${f(x + 2)} ${f(y + h + kegl * 1.2)}H${f(x + w - 2)}" stroke="#b4bac2" stroke-width=".5"/>`) : ''}`; }).join('');
 
 /** Для показа на экране: слова шагов и части с номером шага. */
 export const dlyaEkrana = (ris) => ({ kak: ris.kak, shagi: [...ris.shagi.map(([s]) => s), ris.konec ?? KONEC], chasti: sloi(ris).map(({ odin: _, ...q }) => q) });
