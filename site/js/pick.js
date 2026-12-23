@@ -8,6 +8,23 @@ export const IMAGES = 'image/*';
 // iPhone и iPad (iPad называет себя Mac, но у него сенсорный экран).
 export const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
+/** Открыть снимок так, как его держали. Старые телефоны (iPhone до iOS 16.4) не знают from-image, зато обычную картинку поворачивают сами. */
+export async function otkrytFoto(file) {
+  try {
+    return await createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch {
+    const img = Object.assign(new Image(), { src: URL.createObjectURL(file) });
+    try {
+      await img.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: img.naturalWidth, height: img.naturalHeight, close() {} });
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c;
+    } finally {
+      URL.revokeObjectURL(img.src);
+    }
+  }
+}
+
 /** Открыть выбор файлов только одного вида. */
 export function pickBy(input, accept) {
   const all = input.accept;

@@ -704,6 +704,32 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 .ramki-vid label { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 400; cursor: pointer; }
 .ramki-vid input { width: 22px; height: 22px; accent-color: #b30062; }
 .ramki-listat { display: flex; justify-content: center; gap: 10px; margin: 12px 0 0; }
+/* Фото в рамку: снимок двигают прямо на листе, рамки — лентой */
+.pics.ramki.foto li > a::after { content: "Вставить своё фото"; }
+.pics.foto .fayly { grid-template-columns: 1fr; }
+.pics.foto .fayly > * { border-right: 0; }
+#foto-ramka { grid-template-columns: 1fr 1fr; }
+#foto-ramka .full { grid-column: 1 / -1; min-width: 0; }
+#foto-ramka .drop { font-weight: 400; }
+.est-foto #foto-ramka .drop { padding: 10px; }
+.est-foto #foto-ramka .drop small { display: none; }
+.est-foto #foto-ramka .drop strong { margin-bottom: 0; }
+#foto-ramka-view canvas { display: block; width: 100%; max-width: 290px; margin: 0 auto; aspect-ratio: 210 / 297; border: 1px solid #c9c5b8; background: #fff; cursor: pointer; }
+#foto-ramka-view.lezha canvas { max-width: 420px; aspect-ratio: 297 / 210; }
+.est-foto #foto-ramka-view canvas { cursor: grab; touch-action: none; }
+.est-foto #foto-ramka-view canvas:active { cursor: grabbing; }
+.foto-dela { display: none; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 0; }
+.est-foto .foto-dela { display: flex; }
+.foto-dela label { display: flex; flex: 1 1 100%; align-items: center; gap: 12px; font-weight: 600; }
+.foto-dela input { flex: 1; min-width: 0; height: 32px; accent-color: #e5007d; }
+.foto-dela .btn { padding: 9px 12px; }
+.foto-lenta { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 5px 5px 12px; }
+.gramota .foto-lenta label { position: relative; flex: none; cursor: pointer; }
+.gramota .foto-lenta input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.foto-lenta img { display: block; width: 76px; height: auto; border: 2px solid #c9c5b8; border-radius: 4px; background: #fff; }
+.foto-lenta :checked + img { border-color: #121212; box-shadow: 0 0 0 3px var(--accent); }
+.foto-lenta :focus-visible + img { box-shadow: 0 0 0 3px var(--cyan); }
+@media (min-width: 900px) { #foto-ramka-view canvas, #foto-ramka-view.lezha canvas { max-width: none; } }
 .pics.vybor { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 .pics.vybor a { padding: 6px 6px 8px; font-size: 15px; text-align: center; }
 .pics.mini { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
@@ -742,8 +768,8 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 }
 /* что будет, если нажать на картинку, написано прямо на карточке */
 .pics a[download] { display: flex; flex-direction: column; }
-.pics a[data-raskras] { display: flex; flex-direction: column; }
-.pics a[download]::after, .pics a[data-raskras]::after { content: "Скачать"; margin-top: auto; padding-top: 3px; color: #b30062; font-size: 14px; font-weight: 600; }
+.pics a[data-raskras], .pics a[data-vstavit] { display: flex; flex-direction: column; }
+.pics a[download]::after, .pics a[data-raskras]::after, .pics a[data-vstavit]::after { content: "Скачать"; margin-top: auto; padding-top: 3px; color: #b30062; font-size: 14px; font-weight: 600; }
 .pics a[data-raskras]::after { content: "Раскрасить"; }
 #svoi a::after { content: "Продолжить"; }
 [data-razmer="2"] .pics a:not([href*="-bolshaya"]) span::after { content: " · 2 на листе"; }

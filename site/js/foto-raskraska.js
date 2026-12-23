@@ -1,4 +1,5 @@
 // Своё фото → раскраска. Фото никуда не отправляется: контуры рисует нейросеть здесь же, в браузере.
+import { otkrytFoto } from './pick.js';
 import { enlarge } from './engine/kontur.js';
 import { SIDE } from './engine/kontur-net.js';
 import { savePdf } from './save-pdf.js';
@@ -211,7 +212,7 @@ el.file.addEventListener('change', async () => {
   strokes = [];
   fresh = true;
   try {
-    bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    bitmap = await otkrytFoto(file);
   } catch {
     note.textContent = 'Не получилось открыть этот файл. Если фото с iPhone (HEIC), сохраните его как JPG или сделайте скриншот.';
     return;

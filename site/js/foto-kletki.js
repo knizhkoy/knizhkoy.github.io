@@ -1,4 +1,5 @@
 // Своё фото → рисунок по клеточкам: образец и лист по номерам. Фото никуда не отправляется.
+import { otkrytFoto } from './pick.js';
 import { quantize, gridOf, placeGrid, lab } from './kletki-iz-foto.js';
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
@@ -111,7 +112,7 @@ form.elements.file.addEventListener('change', async (e) => {
   art = null;
   more.hidden = true;
   try {
-    bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    bitmap = await otkrytFoto(file);
   } catch {
     note.textContent = 'Не получилось открыть этот файл. Если фото с iPhone (HEIC), сохраните его как JPG или сделайте скриншот.';
     return;

@@ -16,11 +16,11 @@ function skachat(file) {
   a.click();
   a.remove();
 }
-/** Холст картинкой PNG. menu — отдать в меню телефона: там и «Сохранить изображение», и отправка в чат. */
-export function savePng(canvas, name, menu = IOS) {
+/** Холст картинкой: рисунок — PNG, фотография — JPG. menu — отдать в меню телефона: там и «Сохранить изображение», и отправка в чат. */
+export function savePng(canvas, name, menu = IOS, type = 'image/png') {
   canvas.toBlob((blob) => {
-    const file = new File([blob], name, { type: 'image/png' });
+    const file = new File([blob], name, { type });
     if (!menu || !navigator.canShare?.({ files: [file] })) return skachat(file);
     navigator.share({ files: [file] }).catch((e) => e.name !== 'AbortError' && skachat(file));
-  });
+  }, type, 0.92);
 }

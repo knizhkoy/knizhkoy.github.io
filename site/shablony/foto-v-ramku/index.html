@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вставить фото в рамку онлайн бесплатно, без регистрации | Книжкой</title>
+<meta name="description" content="53 рамки для фото: новогодние, с днём рождения, детские, с цветами, строгие. Вставьте снимок онлайн, сохраните картинку или напечатайте А4 и 10 × 15. Без регистрации.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/foto-v-ramku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/foto-v-ramku/">
+<meta property="og:title" content="Вставить фото в рамку онлайн бесплатно, без регистрации">
+<meta property="og:description" content="53 рамки для фото: новогодние, с днём рождения, детские, с цветами, строгие. Вставьте снимок онлайн, сохраните картинку или напечатайте А4 и 10 × 15. Без регистрации.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-foto-v-ramku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Вставить фото в рамку онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/foto-v-ramku/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Вставить фото в рамку онлайн</h1>
+  <p>Выберите снимок и рамку, подвиньте лицо на место, добавьте надпись. Получится картинка для чата или лист для печати. Бесплатно, без регистрации и водяных знаков. <b>Фото остаётся у вас:</b> рамка накладывается прямо в телефоне или компьютере, на сервер ничего не уходит.</p>
+
+  <h2 id="sdelat">Сделать фото в рамке</h2>
+  <div class="pismo-kit">
+  <form id="foto-ramka" class="gramota" data-papka="../ramki-a4/" data-ramka="ded-moroz">
+    <label class="drop full"><input type="file" name="file" accept="image/*"><strong>Выбрать фото</strong><small>JPG, PNG или снимок с телефона</small></label>
+    <label class="full">Рамки <select name="tema"><option value="novyy-god">Новый год и зима</option><option value="prazdniki">День рождения и праздники</option><option value="detskie">Детские</option><option value="priroda">Природа и цветы</option><option value="shkola">Школа и портфолио</option><option value="strogie">Строгие и узоры</option></select></label>
+    <div id="foto-ramka-lenta" class="foto-lenta full" role="radiogroup" aria-label="Рамка"></div>
+    <label class="full">Надпись на фото <input name="nadpis" maxlength="60" list="nadpisi" placeholder="Можно ничего не писать" autocomplete="off"></label>
+    <datalist id="nadpisi"><option value="С Новым годом!"><option value="Наш Новый год, 2027"><option value="С днём рождения!"><option value="С 8 Марта!"><option value="С 23 Февраля!"><option value="Моя семья"><option value="Лучшие друзья"><option value="Наше лето"><option value="Любимой бабушке"><option value="Лучшему папе"></datalist>
+    <label>Где надпись <select name="gde"><option value="niz">Внизу</option><option value="verh">Вверху</option></select></label>
+    <label>Лист <select name="list"><option value="">Как снимок</option><option value="s">Вертикальный</option><option value="l">Горизонтальный</option></select></label>
+    <label class="full">В PDF на листе А4 <select name="skolko"><option value="1">Одно фото, во весь лист</option><option value="2">Два одинаковых, А5</option><option value="4">Четыре одинаковых, под фоторамку 10 × 15</option></select></label>
+    <p class="full"><button class="btn primary" type="submit">Сохранить картинку</button> <button class="btn" type="button" data-tip="pdf">PDF для печати</button></p>
+    <p id="foto-ramka-note" class="full" role="status"></p>
+  </form>
+  <div id="foto-ramka-view" class="gramota-view">
+    <div class="foto-dela">
+      <label>Крупнее <input type="range" name="mash" form="foto-ramka" min="0" max="100" value="0"></label>
+      <button class="btn" type="button" data-delo="zapolnit">Во всю рамку</button>
+      <button class="btn" type="button" data-delo="celikom">Целиком</button>
+      <button class="btn" type="button" data-delo="povernut">Повернуть</button>
+    </div>
+  </div>
+  </div>
+  <p>Снимок двигается пальцем или мышкой, крупность меняется ползунком или щипком. На компьютере фото можно вставить и из буфера: Ctrl + V.</p>
+
+  <h2 id="vse-ramki">Рамки для фото: 53</h2>
+  <p class="links">Сразу к нужным: <a href="#ng">новогодние</a> · <a href="#prazdniki">с днём рождения и к праздникам</a> · <a href="#detskie">детские</a> · <a href="#priroda">с цветами и природой</a> · <a href="#shkola">школьные</a> · <a href="#strogie">строгие</a> · <a href="#gorizontalnye">горизонтальные</a></p>
+  <p>Нажмите на рамку, и она встанет в форму наверху, останется выбрать снимок. Пустая рамка PNG с прозрачной серединой пригодится для Word и фоторедактора.</p>
+
+  <h3 id="ng">Новогодние фоторамки</h3>
+  <!-- kletki:novyy-god -->
+  <ul class="pics ramki foto">
+    <li data-ramka="elka"><a href="#sdelat" data-vstavit><img src="foto-elka.webp" width="420" height="594" alt="Фото в рамке «Еловые ветки и шары»: еловые ветки, ёлочные шары, пряники и бант" loading="lazy"><span>Еловые ветки и шары</span></a><p class="fayly"><a href="../ramki-a4/ramka-elka.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="girlyanda"><a href="#sdelat" data-vstavit><img src="foto-girlyanda.webp" width="420" height="594" alt="Фото в рамке «Гирлянда с огоньками»: разноцветная гирлянда с лампочками и еловые ветки в углах" loading="lazy"><span>Гирлянда с огоньками</span></a><p class="fayly"><a href="../ramki-a4/ramka-girlyanda.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="snezhinki"><a href="#sdelat" data-vstavit><img src="foto-snezhinki.webp" width="420" height="594" alt="Фото в рамке «Снежинки»: белые снежинки на голубой полосе" loading="lazy"><span>Снежинки</span></a><p class="fayly"><a href="../ramki-a4/ramka-snezhinki.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="ded-moroz"><a href="#sdelat" data-vstavit><img src="foto-ded-moroz.webp" width="420" height="594" alt="Фото в рамке «Дед Мороз и Снегурочка»: Дед Мороз, Снегурочка, зимний лес и гирлянда" loading="lazy"><span>Дед Мороз и Снегурочка</span></a><p class="fayly"><a href="../ramki-a4/ramka-ded-moroz.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="koza"><a href="#sdelat" data-vstavit><img src="foto-koza.webp" width="420" height="594" alt="Фото в рамке «Козочки, 2027»: козочка, козлёнок и овечка, символ 2027 года, флажки" loading="lazy"><span>Козочки, 2027</span></a><p class="fayly"><a href="../ramki-a4/ramka-koza.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="snegovik"><a href="#sdelat" data-vstavit><img src="foto-snegovik.webp" width="420" height="594" alt="Фото в рамке «Снеговик»: снеговик, ёлочка, подарок и снег" loading="lazy"><span>Снеговик</span></a><p class="fayly"><a href="../ramki-a4/ramka-snegovik.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="ledenec"><a href="#sdelat" data-vstavit><img src="foto-ledenec.webp" width="420" height="594" alt="Фото в рамке «Полосатый леденец»: красно-белая полоса, как у леденца, еловые ветки и банты" loading="lazy"><span>Полосатый леденец</span></a><p class="fayly"><a href="../ramki-a4/ramka-ledenec.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="shary"><a href="#sdelat" data-vstavit><img src="foto-shary.webp" width="420" height="594" alt="Фото в рамке «Ёлочные шары»: ёлочные шары на нитках, звёздочки и еловые ветки" loading="lazy"><span>Ёлочные шары</span></a><p class="fayly"><a href="../ramki-a4/ramka-shary.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="zima"><a href="#sdelat" data-vstavit><img src="foto-zima.webp" width="420" height="594" alt="Фото в рамке «Зимний лес»: заснеженные ёлки, зайчик и снегирь на ветке" loading="lazy"><span>Зимний лес</span></a><p class="fayly"><a href="../ramki-a4/ramka-zima.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="mandariny"><a href="#sdelat" data-vstavit><img src="foto-mandariny.webp" width="420" height="594" alt="Фото в рамке «Мандарины и ёлка»: мандарины, шишки, ягоды и еловые ветки" loading="lazy"><span>Мандарины и ёлка</span></a><p class="fayly"><a href="../ramki-a4/ramka-mandariny.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="sviter"><a href="#sdelat" data-vstavit><img src="foto-sviter.webp" width="420" height="594" alt="Фото в рамке «Вязаный узор»: белые снежинки на красной полосе, как на вязаном свитере" loading="lazy"><span>Вязаный узор</span></a><p class="fayly"><a href="../ramki-a4/ramka-sviter.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="domiki"><a href="#sdelat" data-vstavit><img src="foto-domiki.webp" width="420" height="594" alt="Фото в рамке «Зимний городок»: домики под снегом с тёплыми окнами, месяц и снегопад" loading="lazy"><span>Зимний городок</span></a><p class="fayly"><a href="../ramki-a4/ramka-domiki.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="zolotye-snezhinki"><a href="#sdelat" data-vstavit><img src="foto-zolotye-snezhinki.webp" width="420" height="594" alt="Фото в рамке «Золотые снежинки»: золотые снежинки и золотые линии, для приказа, грамоты и поздравления" loading="lazy"><span>Золотые снежинки</span></a><p class="fayly"><a href="../ramki-a4/ramka-zolotye-snezhinki.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="rozhdestvo"><a href="#sdelat" data-vstavit><img src="foto-rozhdestvo.webp" width="420" height="594" alt="Фото в рамке «Рождество»: рождественская звезда, свечи и еловые ветки на синей полосе" loading="lazy"><span>Рождество</span></a><p class="fayly"><a href="../ramki-a4/ramka-rozhdestvo.png" download>Пустая рамка, PNG</a></p></li>
+  </ul>
+  <!-- /kletki:novyy-god -->
+  <h3 id="prazdniki">Фоторамки с днём рождения и к праздникам</h3>
+  <!-- kletki:prazdniki -->
+  <ul class="pics ramki foto">
+    <li data-ramka="den-rozhdeniya"><a href="#sdelat" data-vstavit><img src="foto-den-rozhdeniya.webp" width="420" height="594" alt="Фото в рамке «День рождения»: торт, подарок, воздушные шарики и флажки" loading="lazy"><span>День рождения</span></a><p class="fayly"><a href="../ramki-a4/ramka-den-rozhdeniya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="serdechki"><a href="#sdelat" data-vstavit><img src="foto-serdechki.webp" width="420" height="594" alt="Фото в рамке «Сердечки»: розовая полоса с сердечками и бантом" loading="lazy"><span>Сердечки</span></a><p class="fayly"><a href="../ramki-a4/ramka-serdechki.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="8-marta"><a href="#sdelat" data-vstavit><img src="foto-8-marta.webp" width="420" height="594" alt="Фото в рамке «8 Марта»: букет, тюльпаны, птичка и бабочка" loading="lazy"><span>8 Марта</span></a><p class="fayly"><a href="../ramki-a4/ramka-8-marta.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="23-fevralya"><a href="#sdelat" data-vstavit><img src="foto-23-fevralya.webp" width="420" height="594" alt="Фото в рамке «23 Февраля»: танк, корабль, самолёт, звёзды и лента триколор" loading="lazy"><span>23 Февраля</span></a><p class="fayly"><a href="../ramki-a4/ramka-23-fevralya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="semya"><a href="#sdelat" data-vstavit><img src="foto-semya.webp" width="420" height="594" alt="Фото в рамке «Семья и дом»: домик, мама и папа с детьми, сердечки" loading="lazy"><span>Семья и дом</span></a><p class="fayly"><a href="../ramki-a4/ramka-semya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="maslenica"><a href="#sdelat" data-vstavit><img src="foto-maslenica.webp" width="420" height="594" alt="Фото в рамке «Масленица»: солнышко, блины, самовар и матрёшка" loading="lazy"><span>Масленица</span></a><p class="fayly"><a href="../ramki-a4/ramka-maslenica.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="9-maya"><a href="#sdelat" data-vstavit><img src="foto-9-maya.webp" width="420" height="594" alt="Фото в рамке «9 Мая»: георгиевская лента, гвоздики и звезда" loading="lazy"><span>9 Мая</span></a><p class="fayly"><a href="../ramki-a4/ramka-9-maya.png" download>Пустая рамка, PNG</a></p></li>
+  </ul>
+  <!-- /kletki:prazdniki -->
+  <h3 id="detskie">Детские фоторамки</h3>
+  <!-- kletki:detskie -->
+  <ul class="pics ramki foto">
+    <li data-ramka="zveryata"><a href="#sdelat" data-vstavit><img src="foto-zveryata.webp" width="420" height="594" alt="Фото в рамке «Весёлые зверята»: мордочки котика, медвежонка, лисички, щенка и зайчика" loading="lazy"><span>Весёлые зверята</span></a><p class="fayly"><a href="../ramki-a4/ramka-zveryata.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="raduga"><a href="#sdelat" data-vstavit><img src="foto-raduga.webp" width="420" height="594" alt="Фото в рамке «Радуга и солнышко»: радуга, солнышко, облака, цветы и утёнок" loading="lazy"><span>Радуга и солнышко</span></a><p class="fayly"><a href="../ramki-a4/ramka-raduga.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="igrushki"><a href="#sdelat" data-vstavit><img src="foto-igrushki.webp" width="420" height="594" alt="Фото в рамке «Игрушки»: плюшевый мишка, кубики, мяч и пирамидка" loading="lazy"><span>Игрушки</span></a><p class="fayly"><a href="../ramki-a4/ramka-igrushki.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="skazka"><a href="#sdelat" data-vstavit><img src="foto-skazka.webp" width="420" height="594" alt="Фото в рамке «Русские сказки»: избушка на курьих ножках, Царевна-лягушка, Жар-птица и Колобок" loading="lazy"><span>Русские сказки</span></a><p class="fayly"><a href="../ramki-a4/ramka-skazka.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="sladosti"><a href="#sdelat" data-vstavit><img src="foto-sladosti.webp" width="420" height="594" alt="Фото в рамке «Сладости»: пончик, мороженое, кекс, клубника и какао" loading="lazy"><span>Сладости</span></a><p class="fayly"><a href="../ramki-a4/ramka-sladosti.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="muzyka"><a href="#sdelat" data-vstavit><img src="foto-muzyka.webp" width="420" height="594" alt="Фото в рамке «Музыка»: нотный стан волной и цветные ноты" loading="lazy"><span>Музыка</span></a><p class="fayly"><a href="../ramki-a4/ramka-muzyka.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="sport"><a href="#sdelat" data-vstavit><img src="foto-sport.webp" width="420" height="594" alt="Фото в рамке «Спорт»: футбольный, баскетбольный и другие мячи, медаль" loading="lazy"><span>Спорт</span></a><p class="fayly"><a href="../ramki-a4/ramka-sport.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="doroga"><a href="#sdelat" data-vstavit><img src="foto-doroga.webp" width="420" height="594" alt="Фото в рамке «Дорога и машинки»: дорога по краю листа, машинки, светофор и переход" loading="lazy"><span>Дорога и машинки</span></a><p class="fayly"><a href="../ramki-a4/ramka-doroga.png" download>Пустая рамка, PNG</a></p></li>
+  </ul>
+  <!-- /kletki:detskie -->
+  <h3 id="priroda">Фоторамки с цветами и природой</h3>
+  <!-- kletki:priroda -->
+  <ul class="pics ramki foto">
+    <li data-ramka="les"><a href="#sdelat" data-vstavit><img src="foto-les.webp" width="420" height="594" alt="Фото в рамке «Лесные звери»: лисёнок, ёжик, белка, грибы и ёлки" loading="lazy"><span>Лесные звери</span></a><p class="fayly"><a href="../ramki-a4/ramka-les.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="more"><a href="#sdelat" data-vstavit><img src="foto-more.webp" width="420" height="594" alt="Фото в рамке «Морское дно»: дельфин, осьминог, рыбка, краб и водоросли" loading="lazy"><span>Морское дно</span></a><p class="fayly"><a href="../ramki-a4/ramka-more.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="ferma"><a href="#sdelat" data-vstavit><img src="foto-ferma.webp" width="420" height="594" alt="Фото в рамке «Ферма»: корова, курочка, поросёнок, солнышко и забор" loading="lazy"><span>Ферма</span></a><p class="fayly"><a href="../ramki-a4/ramka-ferma.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="cvety"><a href="#sdelat" data-vstavit><img src="foto-cvety.webp" width="420" height="594" alt="Фото в рамке «Цветы в углах»: розы, пионы и ромашки с листьями в углах листа" loading="lazy"><span>Цветы в углах</span></a><p class="fayly"><a href="../ramki-a4/ramka-cvety.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="polevye"><a href="#sdelat" data-vstavit><img src="foto-polevye.webp" width="420" height="594" alt="Фото в рамке «Полевые цветы»: ромашки, васильки и маки в траве, бабочки" loading="lazy"><span>Полевые цветы</span></a><p class="fayly"><a href="../ramki-a4/ramka-polevye.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="listya"><a href="#sdelat" data-vstavit><img src="foto-listya.webp" width="420" height="594" alt="Фото в рамке «Зелёные листья»: зелёная ветка с листьями по краям, божья коровка и бабочка" loading="lazy"><span>Зелёные листья</span></a><p class="fayly"><a href="../ramki-a4/ramka-listya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="osen"><a href="#sdelat" data-vstavit><img src="foto-osen.webp" width="420" height="594" alt="Фото в рамке «Осень»: кленовые и дубовые листья, рябина, жёлуди и ёжик" loading="lazy"><span>Осень</span></a><p class="fayly"><a href="../ramki-a4/ramka-osen.png" download>Пустая рамка, PNG</a></p></li>
+  </ul>
+  <!-- /kletki:priroda -->
+  <h3 id="shkola">Фоторамки для школы и портфолио</h3>
+  <!-- kletki:shkola -->
+  <ul class="pics ramki foto">
+    <li data-ramka="shkola"><a href="#sdelat" data-vstavit><img src="foto-shkola.webp" width="420" height="594" alt="Фото в рамке «Школа»: рюкзак, учебник, карандаш и лампочка на фоне тетрадной клетки" loading="lazy"><span>Школа</span></a><p class="fayly"><a href="../ramki-a4/ramka-shkola.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="karandashi"><a href="#sdelat" data-vstavit><img src="foto-karandashi.webp" width="420" height="594" alt="Фото в рамке «Цветные карандаши»: цветные карандаши по всем краям листа" loading="lazy"><span>Цветные карандаши</span></a><p class="fayly"><a href="../ramki-a4/ramka-karandashi.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="knigi"><a href="#sdelat" data-vstavit><img src="foto-knigi.webp" width="420" height="594" alt="Фото в рамке «Книжная полка»: книги на полке, сова и буквы" loading="lazy"><span>Книжная полка</span></a><p class="fayly"><a href="../ramki-a4/ramka-knigi.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="matematika"><a href="#sdelat" data-vstavit><img src="foto-matematika.webp" width="420" height="594" alt="Фото в рамке «Математика»: цифры, знаки, линейка и треугольник на клетчатой полосе" loading="lazy"><span>Математика</span></a><p class="fayly"><a href="../ramki-a4/ramka-matematika.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="istoriya"><a href="#sdelat" data-vstavit><img src="foto-istoriya.webp" width="420" height="594" alt="Фото в рамке «История»: греческий узор меандр на светлой полосе" loading="lazy"><span>История</span></a><p class="fayly"><a href="../ramki-a4/ramka-istoriya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="kosmos"><a href="#sdelat" data-vstavit><img src="foto-kosmos.webp" width="420" height="594" alt="Фото в рамке «Космос»: ракета, планеты, месяц и звёзды" loading="lazy"><span>Космос</span></a><p class="fayly"><a href="../ramki-a4/ramka-kosmos.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="puteshestvie"><a href="#sdelat" data-vstavit><img src="foto-puteshestvie.webp" width="420" height="594" alt="Фото в рамке «Путешествия и письма»: красно-синяя кайма почтового конверта, воздушный шар, самолёт и штемпель" loading="lazy"><span>Путешествия и письма</span></a><p class="fayly"><a href="../ramki-a4/ramka-puteshestvie.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="krasnaya-kniga"><a href="#sdelat" data-vstavit><img src="foto-krasnaya-kniga.webp" width="420" height="594" alt="Фото в рамке «Красная книга»: амурский тигр, зубр, журавль стерх и бабочка аполлон на красной полосе" loading="lazy"><span>Красная книга</span></a><p class="fayly"><a href="../ramki-a4/ramka-krasnaya-kniga.png" download>Пустая рамка, PNG</a></p></li>
+  </ul>
+  <!-- /kletki:shkola -->
+  <h3 id="strogie">Строгие рамки и узоры</h3>
+  <!-- kletki:strogie -->
+  <ul class="pics ramki foto">
+    <li data-ramka="dvoynaya"><a href="#sdelat" data-vstavit><img src="foto-dvoynaya.webp" width="420" height="594" alt="Фото в рамке «Двойная линия»: две чёрные линии, широкая и тонкая" loading="lazy"><span>Двойная линия</span></a><p class="fayly"><a href="../ramki-a4/ramka-dvoynaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="ugolki"><a href="#sdelat" data-vstavit><img src="foto-ugolki.webp" width="420" height="594" alt="Фото в рамке «Чёрные завитки»: чёрные завитки в углах и тонкая линия" loading="lazy"><span>Чёрные завитки</span></a><p class="fayly"><a href="../ramki-a4/ramka-ugolki.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="zoloto"><a href="#sdelat" data-vstavit><img src="foto-zoloto.webp" width="420" height="594" alt="Фото в рамке «Золотая»: золотые завитки и двойная золотая линия, как на грамоте" loading="lazy"><span>Золотая</span></a><p class="fayly"><a href="../ramki-a4/ramka-zoloto.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="trikolor"><a href="#sdelat" data-vstavit><img src="foto-trikolor.webp" width="420" height="594" alt="Фото в рамке «Российский триколор»: белая, синяя и красная полосы по краям" loading="lazy"><span>Российский триколор</span></a><p class="fayly"><a href="../ramki-a4/ramka-trikolor.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="vyshivka"><a href="#sdelat" data-vstavit><img src="foto-vyshivka.webp" width="420" height="594" alt="Фото в рамке «Русская вышивка»: красный узор крестиком: ромбы и звёзды" loading="lazy"><span>Русская вышивка</span></a><p class="fayly"><a href="../ramki-a4/ramka-vyshivka.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="gzhel"><a href="#sdelat" data-vstavit><img src="foto-gzhel.webp" width="420" height="594" alt="Фото в рамке «Синие цветы, под гжель»: синие цветы и листья в углах, как на гжельской посуде" loading="lazy"><span>Синие цветы, под гжель</span></a><p class="fayly"><a href="../ramki-a4/ramka-gzhel.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="goroh"><a href="#sdelat" data-vstavit><img src="foto-goroh.webp" width="420" height="594" alt="Фото в рамке «В горошек»: бирюзовая полоса в белый горошек" loading="lazy"><span>В горошек</span></a><p class="fayly"><a href="../ramki-a4/ramka-goroh.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="kletochka"><a href="#sdelat" data-vstavit><img src="foto-kletochka.webp" width="420" height="594" alt="Фото в рамке «В клеточку»: красная клетка, как на скатерти" loading="lazy"><span>В клеточку</span></a><p class="fayly"><a href="../ramki-a4/ramka-kletochka.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="polosy"><a href="#sdelat" data-vstavit><img src="foto-polosy.webp" width="420" height="594" alt="Фото в рамке «Цветные линии»: красная, жёлтая, зелёная и синяя линии по краям листа" loading="lazy"><span>Цветные линии</span></a><p class="fayly"><a href="../ramki-a4/ramka-polosy.png" download>Пустая рамка, PNG</a></p></li>
+  </ul>
+  <!-- /kletki:strogie -->
+  <h3 id="gorizontalnye">Горизонтальные фоторамки</h3>
+  <p>Любая рамка бывает и такой: если снимок лежачий, лист повернётся сам.</p>
+  <!-- kletki:lezha -->
+  <ul class="pics ramki foto shire">
+    <li data-ramka="ded-moroz" data-lezha><a href="#sdelat" data-vstavit><img src="foto-ded-moroz-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «Дед Мороз и Снегурочка»: Дед Мороз, Снегурочка, зимний лес и гирлянда" loading="lazy"><span>Дед Мороз и Снегурочка</span></a><p class="fayly"><a href="../ramki-a4/ramka-ded-moroz-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="elka" data-lezha><a href="#sdelat" data-vstavit><img src="foto-elka-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «Еловые ветки и шары»: еловые ветки, ёлочные шары, пряники и бант" loading="lazy"><span>Еловые ветки и шары</span></a><p class="fayly"><a href="../ramki-a4/ramka-elka-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="den-rozhdeniya" data-lezha><a href="#sdelat" data-vstavit><img src="foto-den-rozhdeniya-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «День рождения»: торт, подарок, воздушные шарики и флажки" loading="lazy"><span>День рождения</span></a><p class="fayly"><a href="../ramki-a4/ramka-den-rozhdeniya-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="semya" data-lezha><a href="#sdelat" data-vstavit><img src="foto-semya-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «Семья и дом»: домик, мама и папа с детьми, сердечки" loading="lazy"><span>Семья и дом</span></a><p class="fayly"><a href="../ramki-a4/ramka-semya-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="cvety" data-lezha><a href="#sdelat" data-vstavit><img src="foto-cvety-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «Цветы в углах»: розы, пионы и ромашки с листьями в углах листа" loading="lazy"><span>Цветы в углах</span></a><p class="fayly"><a href="../ramki-a4/ramka-cvety-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="more" data-lezha><a href="#sdelat" data-vstavit><img src="foto-more-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «Морское дно»: дельфин, осьминог, рыбка, краб и водоросли" loading="lazy"><span>Морское дно</span></a><p class="fayly"><a href="../ramki-a4/ramka-more-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="les" data-lezha><a href="#sdelat" data-vstavit><img src="foto-les-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «Лесные звери»: лисёнок, ёжик, белка, грибы и ёлки" loading="lazy"><span>Лесные звери</span></a><p class="fayly"><a href="../ramki-a4/ramka-les-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+    <li data-ramka="dvoynaya" data-lezha><a href="#sdelat" data-vstavit><img src="foto-dvoynaya-gorizontalnoe.webp" width="594" height="420" alt="Фото в горизонтальной рамке «Двойная линия»: две чёрные линии, широкая и тонкая" loading="lazy"><span>Двойная линия</span></a><p class="fayly"><a href="../ramki-a4/ramka-dvoynaya-gorizontalnaya.png" download>Пустая рамка, PNG</a></p></li>
+  </ul>
+  <!-- /kletki:lezha -->
+  <p><small>Снимки для примеров нарисовала нейросеть.</small></p>
+
+  <h2 id="pechat">Как напечатать фото в рамке</h2>
+  <table class="sheets">
+    <tr><th>Что нужно</th><th>Выберите</th><th>Размер</th></tr>
+    <tr><td>На стену, в папку, на стенд</td><td>Одно фото</td><td>21 × 29,7 см, лист А4</td></tr>
+    <tr><td>В открытку, на полку</td><td>Два одинаковых</td><td>14,8 × 21 см, А5</td></tr>
+    <tr><td>В покупную фоторамку 10 × 15</td><td>Четыре одинаковых</td><td>10,5 × 14,8 см, по ширине срежьте 5 мм</td></tr>
+  </table>
+  <p>Скачайте PDF и печатайте в масштабе 100 %. На фотобумаге краски ярче, но подойдёт и обычная. Где резать, показывает тонкий пунктир. Лицо на снимке из чата может выйти мутным: для печати возьмите исходный файл.</p>
+
+  <h2 id="chto-napisat">Что написать на фото в рамке</h2>
+  <ul>
+    <li><b>На Новый год:</b> «С Новым годом от нашей семьи!», «Наш Новый год, 2027», «Скучаем и ждём в гости».</li>
+    <li><b>На день рождения:</b> «Нам пять лет!», «Самой красивой маме», «50 лет: всё только начинается».</li>
+    <li><b>Бабушке и дедушке:</b> «Любимой бабушке», «Лучшему дедушке от внуков», «Скоро приедем!»</li>
+    <li><b>Для школы и сада:</b> имя и класс, «Наша группа», «Я и моя семья», «Мой питомец».</li>
+    <li><b>Просто так:</b> «Лето на даче», «Лучшие друзья», «Первый снег», город и год.</li>
+  </ul>
+
+  <h2 id="v-word">Как вставить фото в рамку в Word</h2>
+  <ol>
+    <li>Скачайте под рамкой пустую рамку PNG: середина у неё прозрачная.</li>
+    <li>В Word нажмите «Вставка», «Рисунки» и добавьте сначала фото, потом рамку.</li>
+    <li>Щёлкните по фото, выберите «Обтекание текстом», «За текстом». Для рамки: «Перед текстом».</li>
+    <li>Растяните рамку поверх фото, а само фото подвиньте так, чтобы лицо было в середине.</li>
+  </ol>
+
+  <h2>Частые вопросы</h2>
+  <div class="faq">
+    <h3>Фото куда-нибудь загружается?</h3>
+    <p>Нет. Рамка накладывается в вашем телефоне или компьютере, снимок никуда не отправляется. Закроете страницу, и его здесь не останется.</p>
+    <h3>Рамка закрыла лицо. Что делать?</h3>
+    <p>Подвиньте снимок пальцем или мышкой. Кнопка «Целиком» покажет всё фото с белыми полями, а «Во всю рамку» снова уберёт поля.</p>
+    <h3>Как сделать с телефона?</h3>
+    <p>Так же: нажмите «Выбрать фото» и откройте галерею. На iPhone готовый лист сохраняется через меню «Сохранить изображение», на Android картинка попадает в «Загрузки» и в галерею.</p>
+    <h3>Можно вставить два фото?</h3>
+    <p>В одну рамку встаёт один снимок. Если нужны несколько, соберите их сначала в коллаж в галерее телефона или сделайте по рамке на каждое.</p>
+    <h3>Фото не открывается</h3>
+    <p>Подходят JPG, PNG и WebP. Если снимок с iPhone в формате HEIC, сохраните его как JPG или сделайте скриншот.</p>
+    <h3>Это бесплатно?</h3>
+    <p>Да, все рамки. Мы нарисовали их сами, на картинке нет ни водяного знака, ни адреса сайта.</p>
+  </div>
+
+  <p class="links">Рядом: <a href="../ramki-a4/">рамки для текста</a> · <a href="../novogodnie-ramki/">новогодние рамки</a> · <a href="../raskraska-iz-foto/">раскраска из фото</a> · <a href="../foto-po-kletochkam/">фото по клеточкам</a> · <a href="../semeynoe-drevo/">семейное древо с фото</a> · <a href="../../kalendar-2027/">календарь из фото</a></p>
+  <div class="cta">
+    <p>Отправьте страницу бабушкам и друзьям: пусть и у них фото будет в рамке.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/foto-ramka.js"></script>
+</body>
+</html>

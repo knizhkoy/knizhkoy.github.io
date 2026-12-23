@@ -1206,6 +1206,67 @@ test('рамки: свой текст виден сразу, файлы скач
   expect((await word).suggestedFilename()).toBe('Рамка, Козочки, 2027.docx');
 });
 
+test('фото в рамку: снимок видно, картинка и PDF скачиваются, фото никуда не уходит', async ({ page }) => {
+  await page.goto('shablony/foto-v-ramku/', { waitUntil: 'networkidle' });
+  /** Синий снимок с красной серединой. */
+  const snimok = async (w, h) => ({ name: 'IMG_1.png', mimeType: 'image/png', buffer: Buffer.from(await page.evaluate(([W, H]) => {
+    const g = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d');
+    g.fillStyle = '#1040e0';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#e01010';
+    g.fillRect(W * 0.3, H * 0.3, W * 0.4, H * 0.4);
+    return g.canvas.toDataURL('image/png').split(',')[1];
+  }, [w, h]), 'base64') });
+  const knopka = (name) => page.locator('#foto-ramka').getByRole('button', { name });
+  const skachat = async (name) => { const wait = page.waitForEvent('download'); await knopka(name).click(); const f = await wait; return [f.suggestedFilename(), readFileSync(await f.path())]; };
+  /** Цвета картинки в долях ширины и высоты: снимок — это синий и красный. */
+  const cveta = (jpg, tochki) => page.evaluate(async ([b64, t]) => {
+    const b = await createImageBitmap(await (await fetch(`data:image/jpeg;base64,${b64}`)).blob());
+    const g = Object.assign(document.createElement('canvas'), { width: b.width, height: b.height }).getContext('2d');
+    g.drawImage(b, 0, 0);
+    return [b.width, b.height, ...t.map(([x, y]) => { const [r, , s] = g.getImageData(Math.round(b.width * x), Math.round(b.height * y), 1, 1).data; return r > 150 && s < 90 ? 'красный' : s > 150 && r < 90 ? 'синий' : 'другой'; })];
+  }, [jpg.toString('base64'), tochki]);
+  await knopka('Сохранить картинку').click();
+  await expect(page.locator('#foto-ramka-note')).toHaveText('Сначала выберите фото.');
+
+  const otpravleno = [];
+  page.on('request', (r) => { if (r.method() !== 'GET') otpravleno.push(r.url()); });
+  await page.setInputFiles('#foto-ramka [name="file"]', await snimok(600, 800));
+  const holst = page.locator('#foto-ramka-view canvas');
+  await expect(holst).toHaveAttribute('aria-label', 'Ваше фото в рамке «Дед Мороз и Снегурочка»');
+  await page.fill('#foto-ramka [name="nadpis"]', 'С Новым годом!');
+  let [imya, b] = await skachat('Сохранить картинку');
+  expect(imya).toBe('Фото в рамке.jpg');
+  expect(await cveta(b, [[0.5, 0.45], [0.2, 0.2]])).toEqual([1654, 2339, 'красный', 'синий']);
+  [imya, b] = await skachat('PDF для печати');
+  expect(imya).toBe('Фото в рамке.pdf');
+  expect((await PDFDocument.load(b)).getPage(0).getWidth()).toBeCloseTo(595.28, 0);
+  // в самом PDF снимок виден сквозь рамку
+  expect(await page.evaluate(async (b64) => {
+    const { getDocument, GlobalWorkerOptions } = await import('/vendor/pdfjs/pdf.min.mjs');
+    GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+    const str = await (await getDocument({ data: Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)) }).promise).getPage(1);
+    const viewport = str.getViewport({ scale: 0.5 });
+    const canvas = Object.assign(document.createElement('canvas'), { width: viewport.width, height: viewport.height });
+    await str.render({ canvas, canvasContext: canvas.getContext('2d'), viewport }).promise;
+    const [r, , s] = canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height * 0.45, 1, 1).data;
+    return r > 150 && s < 90;
+  }, b.toString('base64'))).toBe(true);
+
+  await page.getByRole('button', { name: 'Целиком' }).click();
+  await page.selectOption('#foto-ramka [name="skolko"]', '4');
+  expect((await PDFDocument.load((await skachat('PDF для печати'))[1])).getPageCount()).toBe(1);
+  await page.setInputFiles('#foto-ramka [name="file"]', await snimok(800, 600)); // лежачий снимок сам кладёт лист набок
+  await expect(page.locator('#foto-ramka-view')).toHaveClass(/lezha/);
+  await page.locator('li[data-ramka="den-rozhdeniya"] [data-vstavit]').first().click();
+  await expect(holst).toHaveAttribute('aria-label', 'Ваше фото в рамке «День рождения»');
+  await expect(page.locator('#foto-ramka [name="ramka"][value="den-rozhdeniya"]')).toBeChecked();
+  expect(await cveta((await skachat('Сохранить картинку'))[1], [[0.5, 0.45]])).toEqual([2339, 1654, 'красный']);
+  await page.setInputFiles('#foto-ramka [name="file"]', { name: 'bitaya.png', mimeType: 'image/png', buffer: Buffer.from('не картинка') });
+  await expect(page.locator('#foto-ramka-note')).toContainText('Не получилось открыть');
+  expect(otpravleno).toEqual([]);
+});
+
 test('раскраски: выбранные листы скачиваются одним альбомом', async ({ page }) => {
   await page.goto('shablony/raskraski/mashiny/');
   await expect(page.locator('#albom')).toBeHidden();
@@ -1698,7 +1759,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'foto-v-ramku'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

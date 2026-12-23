@@ -19,7 +19,7 @@ import { adviseFormat } from './advice.js';
 import { plural, sheetsWord, sidesWord, pagesWord, shortScheme } from './words.js';
 import { goal } from './stats.js'; // цели Метрики (если статистика не отключена на странице «Конфиденциальность»)
 import { takeFiles } from './handoff.js';
-import { splitPick, pickBy, saveOnIphone, PDF, IMAGES, IOS } from './pick.js';
+import { splitPick, pickBy, saveOnIphone, PDF, IMAGES, IOS, otkrytFoto } from './pick.js';
 
 const main = document.querySelector('main[data-mode]');
 const MODE = main.dataset.mode; // 'minibook' | 'booklet' | 'signatures' | 'poster' | 'merge' | 'calendar'
@@ -190,7 +190,7 @@ async function loadPdf(bytes, name, seq, near) {
 async function normalizeImage(file) {
   let bmp;
   try {
-    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    bmp = await otkrytFoto(file);
   } catch {
     throw new Error(`Не получается открыть «${file.name}». Если это фото с iPhone (HEIC) — сохраните его как JPG или сделайте скриншот.`);
   }

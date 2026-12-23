@@ -5,7 +5,7 @@ import { povorot3, smesh } from './prostranstvo.mjs';
 export const [KOR, ZHEL, KRAS, SIN, ORAN, ROZ, FIOL] = ['#9b6a42', '#ffd23f', '#e5484d', '#4aa8e8', '#ff9f3b', '#ff8fb0', '#9a7be0'];
 export const YARKIE = [KRAS, ZHEL, SIN, ORAN, ROZ, FIOL];
 export const cv = (m, c) => (m === 'cvet' ? c : '#fff');
-export const o = (lw) => `stroke="#222" stroke-width="${f(lw)}" stroke-linejoin="round" stroke-linecap="round"`;
+export const o = (lw) => (lw > 0.01 ? `stroke="#222" stroke-width="${f(lw)}" stroke-linejoin="round" stroke-linecap="round"` : 'stroke="none"'); // «почти без линии» — совсем без неё: в PDF любой волосок виден чёрным
 
 /* ---------- Украшения: (x, y, размер, цвет, режим, толщина линии) ---------- */
 export const shar = (x, y, r, c, m, lw) => `<rect x="${f(x - r * 0.32)}" y="${f(y - r * 1.38)}" width="${f(r * 0.64)}" height="${f(r * 0.5)}" fill="${cv(m, '#f2c14e')}" ${o(lw)}/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${cv(m, c)}" ${o(lw)}/><path d="M${f(x - r * 0.55)} ${f(y - r * 0.05)}Q${f(x - r * 0.5)} ${f(y - r * 0.5)} ${f(x - r * 0.05)} ${f(y - r * 0.58)}" fill="none" stroke="${m === 'cvet' ? '#fff' : '#222'}" stroke-width="${f(m === 'cvet' ? r * 0.2 : lw * 0.8)}" stroke-linecap="round"/>`;

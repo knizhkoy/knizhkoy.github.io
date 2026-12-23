@@ -1,4 +1,5 @@
 // Семейное древо: имена и фото сразу видны на листе, PDF собирается в браузере. На сервер ничего не уходит.
+import { otkrytFoto } from './pick.js';
 import { DETEY, drevo, eshche, KTO, NAZVANIE, sostav, vSvg } from './engine/drevo.js';
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
@@ -131,7 +132,7 @@ async function vstavit(id, file) {
   note.textContent = '';
   let bmp;
   try {
-    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    bmp = await otkrytFoto(file);
   } catch {
     note.textContent = 'Не получилось открыть этот файл. Если фото с iPhone (HEIC), сохраните его как JPG или сделайте скриншот.';
     note.scrollIntoView({ block: 'center' });

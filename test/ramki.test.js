@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { RAMKI as NARISOVANO } from '../scripts/lib/ramki.mjs';
+import { FOTO, RAMKI as NARISOVANO } from '../scripts/lib/ramki.mjs';
 import { docxRamka } from '../site/js/engine/docx-ramka.js';
 import { fayl, gotovyy, krupnost, pole, RAMKI, razlozhit, razmery, TEKSTY } from '../site/js/engine/ramki.js';
 
@@ -10,7 +10,7 @@ const D = new URL('../site/shablony/ramki-a4/', import.meta.url);
 const VIDY = [false, true].flatMap((lezha) => [false, true].map((chb) => ({ lezha, chb })));
 
 test('у каждой рамки четыре вида, PNG прозрачный и на весь лист', () => {
-  assert.deepEqual(Object.entries(RAMKI).map(([id, r]) => [id, r.n, r.r, r.p, r.c]), Object.entries(NARISOVANO).map(([id, r]) => [id, r.name, r.razdel, r.polya, r.cvet]), 'список свежий: node scripts/make-ramki.mjs karty');
+  assert.deepEqual(Object.entries(RAMKI).map(([id, r]) => [id, r.n, r.r, r.p, r.c, r.f]), Object.entries(NARISOVANO).map(([id, r]) => [id, r.name, r.razdel, r.polya, r.cvet, FOTO[id]]), 'список свежий: node scripts/make-ramki.mjs karty');
   for (const id of Object.keys(RAMKI)) for (const v of VIDY) {
     const f = fayl(id, v);
     for (const tip of ['pdf', 'webp']) assert.ok(existsSync(new URL(`${f}.${tip}`, D)), `${f}.${tip}`);
