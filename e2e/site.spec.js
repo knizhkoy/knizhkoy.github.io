@@ -1159,6 +1159,48 @@ test('библиотека: поиск и кнопки тем находят л�
   await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
 });
 
+test('школьный проект: листы видны сразу, своя страница с фото, PDF и Word скачиваются', async ({ page }) => {
+  await page.goto('shablony/proekt-krasnaya-kniga/', { waitUntil: 'networkidle' });
+  const [forma, list, schyot] = ['#proekt', '#proekt-view', '#proekt-schyot'].map((s) => page.locator(s));
+  const skachat = async (name) => { const wait = page.waitForEvent('download'); await forma.getByRole('button', { name }).click(); const f = await wait; return [f.suggestedFilename(), readFileSync(await f.path())]; };
+  await expect(list).toContainText('Красная книга');
+  await expect(schyot).toHaveText('1 из 13');
+  await forma.locator('[name="imya"]').fill('Маша Петрова');
+  await expect(list).toContainText('Маша Петрова');
+  await page.getByRole('button', { name: 'Следующий лист' }).click();
+  await expect(list).toContainText('Содержание');
+  await forma.locator('[value="leopard"]').check(); // показался лист, который только что отметили
+  await expect(list).toContainText('Дальневосточный леопард');
+  await expect(schyot).toHaveText('6 из 14');
+  await forma.locator('[name="cvet"]').selectOption('chb');
+  await expect(list.locator('image')).toHaveAttribute('href', 'kart/leopard-raskraska.webp');
+  await forma.locator('[name="tekst"]').selectOption('stroki');
+  await expect(list).not.toContainText('Золотистый');
+  await forma.locator('[name="cvet"]').selectOption('cvet');
+  await forma.locator('[name="tekst"]').selectOption('gotovo');
+  await expect(list).toContainText('колечках');
+
+  await forma.getByRole('button', { name: 'Добавить своё животное или растение' }).click();
+  await expect(list).toContainText('Место для рисунка или фото');
+  const svoya = page.locator('#proekt-svoi fieldset');
+  await svoya.locator('[name="zag"]').fill('Белоголовый сип');
+  await svoya.locator('[name="blok0"]').fill('В горах Кавказа.');
+  await svoya.locator('[type="file"]').setInputFiles(makePng('sip.png', 300, 200, [90, 140, 60]));
+  await expect(list.locator('image')).toHaveAttribute('href', /^data:image\/jpeg/);
+  await expect(list).toContainText('Белоголовый сип');
+  await expect(schyot).toHaveText('10 из 15');
+
+  let [imya, b] = await skachat(/^Скачать PDF, 15 листов/);
+  expect(imya).toBe('Проект Красная книга, Маша Петрова.pdf');
+  expect((await PDFDocument.load(b)).getPageCount()).toBe(15);
+  [imya, b] = await skachat('Скачать Word');
+  expect(imya).toBe('Проект Красная книга, Маша Петрова.docx');
+  const word = b.toString('utf8'); // внутри файла текст без сжатия
+  for (const t of ['Маша Петрова', 'Дальневосточный леопард', 'Белоголовый сип', 'В горах Кавказа.', 'media/risunok20.jpeg']) expect(word).toContain(t);
+  await svoya.getByRole('button', { name: 'Убрать эту страницу' }).click();
+  await expect(schyot).toHaveText(/из 14$/);
+});
+
 test('рамка по ГОСТу: штамп меняется сразу, Word и PDF скачиваются; простая рамка для Word', async ({ page }) => {
   await page.goto('shablony/ramka-po-gostu/', { waitUntil: 'networkidle' });
   const pole = (n) => page.locator(`#gost [name="${n}"]`);
@@ -1800,7 +1842,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'foto-v-ramku'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

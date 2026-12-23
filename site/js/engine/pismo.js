@@ -117,9 +117,11 @@ export function sostavit(shablon, polya) {
     .replace(/\n{3,}/g, '\n\n').trim();
 }
 
-/** Строки не шире w. Короткие предлоги держим со следующим словом. */
+/** Слова по одному; короткие предлоги держим со следующим словом. */
+export const slitno = (text) => text.trim().replace(/[^\S\u00a0]+/g, ' ').replace(/(^|[ \u00a0])([а-яёa-z]{1,2}) /giu, '$1$2\u00a0').replace(/ ([—–])/g, '\u00a0$1').split(' ').filter(Boolean);
+/** Строки не шире w. */
 export function stroki(text, size, w, bold = false) {
-  const slova = text.trim().replace(/[^\S\u00a0]+/g, ' ').replace(/(^|[ \u00a0])([а-яёa-z]{1,2}) /giu, '$1$2\u00a0').replace(/ ([—–])/g, '\u00a0$1').split(' ').filter(Boolean);
+  const slova = slitno(text);
   const out = [];
   for (const s of slova) {
     const last = out[out.length - 1];

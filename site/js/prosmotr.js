@@ -70,7 +70,7 @@ if (document.querySelector('.kist')) {
   if (srazu) raskrasit(srazu);
 }
 
-for (const a of document.querySelectorAll('.pics a[download][href$=".pdf"]')) {
+for (const a of document.querySelectorAll('.pics a[download][href$=".pdf"]:not(.word)')) { // .word — вторая ссылка той же карточки
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'lupa';

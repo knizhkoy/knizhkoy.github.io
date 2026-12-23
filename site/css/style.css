@@ -695,6 +695,29 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 @media (max-width: 640px) { #gost-shtamp p:first-child::after { content: " (штамп можно двигать вбок)"; font-weight: 400; } }
 .pismo-kit #gost-view, .pismo-kit #granicy-view { order: 0; }
 #granicy-view svg { border: 0; background: none; }
+/* Школьный проект: кого взять, отмечают на картинках; лист рядом, под ним стрелки */
+#proekt { grid-template-columns: 1fr 1fr; }
+#proekt .full { grid-column: 1 / -1; min-width: 0; }
+#proekt fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#proekt legend { padding: 0 0 7px; font-weight: 700; }
+.proekt-vidy { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 9px; }
+.gramota .proekt-vidy label { position: relative; display: block; border: 2px solid #c9c5b8; border-radius: 4px; background: #fff; font-size: 14px; font-weight: 400; line-height: 1.2; cursor: pointer; }
+.gramota .proekt-vidy label:has(:checked) { border-color: #121212; box-shadow: 3px 3px 0 #ffd200; }
+.gramota .proekt-vidy label:has(:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.proekt-vidy img { display: block; width: 100%; height: auto; }
+.proekt-vidy span { display: block; padding: 5px 6px 7px; }
+.gramota .proekt-vidy input { position: absolute; top: 5px; left: 5px; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: #b30062; }
+.v-dva { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); align-items: start; gap: 0 14px; }
+.v-dva details { margin: 6px 0; }
+.proekt-listy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 2px 18px; }
+#proekt-svoi { display: grid; gap: 14px; }
+#proekt-svoi:empty { display: none; }
+#proekt-svoi fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; padding: 10px 14px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+#proekt-svoi legend { padding: 0 6px; }
+.proekt-strelki { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 0; }
+.proekt-strelki .btn { min-width: 48px; padding: 8px 12px; }
+.proekt-strelki span { min-width: 5.500em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { #proekt-svoi fieldset { grid-template-columns: 1fr; } }
 /* Рамки А4: на карточке PDF, PNG, Word и «Вписать текст» */
 .pics.ramki { grid-template-columns: repeat(auto-fill, minmax(min(46%, 178px), 1fr)); }
 .pics.ramki.shire { grid-template-columns: repeat(auto-fill, minmax(min(46%, 232px), 1fr)); }

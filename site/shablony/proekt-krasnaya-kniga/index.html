@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проект «Красная книга» 2 класс: готовый проект и шаблоны | Книжкой</title>
+<meta name="description" content="Соберите проект по окружающему миру за пять минут: 27 животных и растений с рассказами, обложка, вывод. Готовый PDF и Word, раскраски и листы со строчками.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/proekt-krasnaya-kniga/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/proekt-krasnaya-kniga/">
+<meta property="og:title" content="Проект «Красная книга» 2 класс: готовый проект и шаблоны">
+<meta property="og:description" content="Соберите проект по окружающему миру за пять минут: 27 животных и растений с рассказами, обложка, вывод. Готовый PDF и Word, раскраски и листы со строчками.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-proekt-krasnaya-kniga.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Проект «Красная книга», 2 класс: готовые листы","item":"https://xn--f1adebcpk.xn--p1ai/shablony/proekt-krasnaya-kniga/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Проект «Красная книга», 2 класс: готовые листы</h1>
+  <p>Отметьте животных и растения, впишите имя и класс, и проект готов: обложка, страницы с рисунками и рассказами, правила друзей природы, вывод. Скачайте PDF или Word. Можно взять раскраски и пустые строчки, чтобы ребёнок написал всё сам.</p>
+  <p><img src="proekt-krasnaya-kniga.webp" width="1200" height="800" alt="Готовый проект «Красная книга» для 2 класса: обложка, страницы про амурского тигра, стерха и венерин башмачок, правила друзей природы" style="max-width:100%;height:auto;border:2px solid #121212"></p>
+
+  <h2 id="sdelat">Собрать свой проект</h2>
+  <div class="pismo-kit">
+  <form id="proekt" class="gramota" data-vid="krasnaya">
+    <label>Имя и фамилия <input name="imya" maxlength="60" autocomplete="off" placeholder="Иванова Маша"></label>
+    <label>Класс <input name="klass" maxlength="20" autocomplete="off" placeholder="2 «А»"></label>
+    <label>Учитель <input name="uchitel" maxlength="60" autocomplete="off" placeholder="Петрова Анна Сергеевна"></label>
+    <label>Школа <input name="shkola" maxlength="160" autocomplete="off" placeholder="Школа № 5"></label>
+    <label>Город <input name="gorod" maxlength="40" autocomplete="off" placeholder="Москва"></label>
+    <label>Год <input name="god" value="2027" maxlength="12" inputmode="numeric" autocomplete="off"></label>
+    <label>Картинки <select name="cvet"><option value="cvet">цветные</option><option value="chb">раскраски</option></select></label>
+    <label>Текст <select name="tekst"><option value="gotovo">готовый</option><option value="stroki">строчки, напишем сами</option></select></label>
+    <fieldset class="full">
+      <legend>Звери</legend>
+      <div class="proekt-vidy">
+        <label><input type="checkbox" name="vid" value="amurskiy" checked><img src="kart/mini-amurskiy.webp" width="297" height="181" alt="" loading="lazy"><span>Амурский тигр</span></label>
+        <label><input type="checkbox" name="vid" value="leopard"><img src="kart/mini-leopard.webp" width="297" height="181" alt="" loading="lazy"><span>Леопард</span></label>
+        <label><input type="checkbox" name="vid" value="bars"><img src="kart/mini-bars.webp" width="297" height="181" alt="" loading="lazy"><span>Снежный барс</span></label>
+        <label><input type="checkbox" name="vid" value="manul"><img src="kart/mini-manul.webp" width="297" height="181" alt="" loading="lazy"><span>Манул</span></label>
+        <label><input type="checkbox" name="vid" value="zubr" checked><img src="kart/mini-zubr.webp" width="297" height="181" alt="" loading="lazy"><span>Зубр</span></label>
+        <label><input type="checkbox" name="vid" value="saygak"><img src="kart/mini-saygak.webp" width="297" height="181" alt="" loading="lazy"><span>Сайгак</span></label>
+        <label><input type="checkbox" name="vid" value="vyhuhol"><img src="kart/mini-vyhuhol.webp" width="297" height="181" alt="" loading="lazy"><span>Выхухоль</span></label>
+        <label><input type="checkbox" name="vid" value="kalan"><img src="kart/mini-kalan.webp" width="297" height="181" alt="" loading="lazy"><span>Калан</span></label>
+        <label><input type="checkbox" name="vid" value="morzh"><img src="kart/mini-morzh.webp" width="297" height="181" alt="" loading="lazy"><span>Морж</span></label>
+        <label><input type="checkbox" name="vid" value="belyy"><img src="kart/mini-belyy.webp" width="297" height="181" alt="" loading="lazy"><span>Белый медведь</span></label>
+        <label><input type="checkbox" name="vid" value="afalina"><img src="kart/mini-afalina.webp" width="297" height="181" alt="" loading="lazy"><span>Афалина</span></label>
+        <label><input type="checkbox" name="vid" value="tyulen"><img src="kart/mini-tyulen.webp" width="297" height="181" alt="" loading="lazy"><span>Каспийский тюлень</span></label>
+        <label><input type="checkbox" name="vid" value="krasnyy-volk"><img src="kart/mini-krasnyy-volk.webp" width="297" height="181" alt="" loading="lazy"><span>Красный волк</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="full">
+      <legend>Птицы</legend>
+      <div class="proekt-vidy">
+        <label><input type="checkbox" name="vid" value="sterh" checked><img src="kart/mini-sterh.webp" width="297" height="181" alt="" loading="lazy"><span>Стерх</span></label>
+        <label><input type="checkbox" name="vid" value="flamingo"><img src="kart/mini-flamingo.webp" width="297" height="181" alt="" loading="lazy"><span>Фламинго</span></label>
+        <label><input type="checkbox" name="vid" value="filin"><img src="kart/mini-filin.webp" width="297" height="181" alt="" loading="lazy"><span>Филин</span></label>
+        <label><input type="checkbox" name="vid" value="mandarinka"><img src="kart/mini-mandarinka.webp" width="297" height="181" alt="" loading="lazy"><span>Мандаринка</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="full">
+      <legend>Насекомые</legend>
+      <div class="proekt-vidy">
+        <label><input type="checkbox" name="vid" value="apollon"><img src="kart/mini-apollon.webp" width="297" height="181" alt="" loading="lazy"><span>Аполлон</span></label>
+        <label><input type="checkbox" name="vid" value="zhuk-olen"><img src="kart/mini-zhuk-olen.webp" width="297" height="181" alt="" loading="lazy"><span>Жук-олень</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="full">
+      <legend>Растения</legend>
+      <div class="proekt-vidy">
+        <label><input type="checkbox" name="vid" value="bashmachok" checked><img src="kart/mini-bashmachok.webp" width="297" height="181" alt="" loading="lazy"><span>Венерин башмачок</span></label>
+        <label><input type="checkbox" name="vid" value="pion"><img src="kart/mini-pion.webp" width="297" height="181" alt="" loading="lazy"><span>Пион</span></label>
+        <label><input type="checkbox" name="vid" value="lotos"><img src="kart/mini-lotos.webp" width="297" height="181" alt="" loading="lazy"><span>Лотос</span></label>
+        <label><input type="checkbox" name="vid" value="ryabchik"><img src="kart/mini-ryabchik.webp" width="297" height="181" alt="" loading="lazy"><span>Рябчик</span></label>
+        <label><input type="checkbox" name="vid" value="zhenshen"><img src="kart/mini-zhenshen.webp" width="297" height="181" alt="" loading="lazy"><span>Женьшень</span></label>
+        <label><input type="checkbox" name="vid" value="podsnezhnik"><img src="kart/mini-podsnezhnik.webp" width="297" height="181" alt="" loading="lazy"><span>Подснежник</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="full">
+      <legend>Грибы</legend>
+      <div class="proekt-vidy">
+        <label><input type="checkbox" name="vid" value="grib-baran"><img src="kart/mini-grib-baran.webp" width="297" height="181" alt="" loading="lazy"><span>Гриб-баран</span></label>
+        <label><input type="checkbox" name="vid" value="shishkogrib"><img src="kart/mini-shishkogrib.webp" width="297" height="181" alt="" loading="lazy"><span>Шишкогриб</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="full">
+      <legend>Что ещё положить в проект</legend>
+      <div class="proekt-listy">
+      <label class="galka"><input type="checkbox" name="list" value="oblozhka" checked> <span>Обложка</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="soderzhanie" checked> <span>Содержание</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="plan"> <span>Цель и план работы</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="chto" checked> <span>Что такое Красная книга</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="cveta" checked> <span>Что значат цвета страниц</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="pochemu" checked> <span>Почему они исчезают</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="beregut" checked> <span>Как их берегут</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="pravila" checked> <span>Правила друзей природы</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="vyvod" checked> <span>Вывод</span></label>
+      <label class="galka"><input type="checkbox" name="list" value="istochniki" checked> <span>Источники</span></label>
+      </div>
+    </fieldset>
+    <div id="proekt-svoi" class="full"></div>
+    <p class="full"><button class="btn" type="button" data-dobavit>Добавить своё животное или растение</button></p>
+    <p class="full"><button class="btn primary" type="submit">Скачать PDF</button> <button class="btn" type="button" data-word>Скачать Word</button></p>
+    <p id="proekt-note" class="full" role="status"></p>
+  </form>
+  <div class="gramota-view">
+    <div id="proekt-view"></div>
+    <p class="proekt-strelki"><button class="btn" type="button" data-proekt-list="-1" aria-label="Предыдущий лист">‹</button> <span id="proekt-schyot"></span> <button class="btn" type="button" data-proekt-list="1" aria-label="Следующий лист">›</button></p>
+  </div>
+  </div>
+  <p>Имена, фото и тексты остаются на вашем устройстве: файл собирается прямо в браузере. Пустые строчки на обложке можно заполнить ручкой.</p>
+
+  <h2 id="gotovyy">Готовый проект целиком</h2>
+  <p>Распечатайте и впишите имя ручкой. Внутри тигр, снежный барс, зубр, стерх, венерин башмачок и пион.</p>
+  <ul class="pics tituly shire">
+    <li><a href="proekt-krasnaya-kniga-gotovyy.pdf" download><img src="proekt-krasnaya-kniga-gotovyy.webp" width="640" height="448" alt="Проект «Красная книга» готовый: обложка, содержание, животные и растения, правила, вывод" loading="lazy"><span>Готовый проект, 16 листов</span></a><a class="word" href="proekt-krasnaya-kniga.docx" download>Скачать Word</a></li>
+    <li><a href="proekt-krasnaya-kniga-raskraska.pdf" download><img src="proekt-krasnaya-kniga-raskraska.webp" width="640" height="448" alt="Проект «Красная книга»: раскраски и строчки для своего рассказа" loading="lazy"><span>Раскрасить и написать самим, 16 листов</span></a></li>
+    <li><a href="krasnaya-kniga-vse-listy.pdf" download><img src="krasnaya-kniga-vse-listy.webp" width="640" height="448" alt="Все страницы Красной книги: 27 животных, растений и грибов" loading="lazy"><span>Все животные и растения, 27 листов</span></a><a class="word" href="krasnaya-kniga-vse-listy-raskraska.pdf" download>Раскраски</a></li>
+  </ul>
+
+  <h2 id="listy">Листы по одному</h2>
+  <p>Розовая ссылка: цветной лист с рассказом. Жёлтая: раскраска со строчками, рассказ пишет ребёнок.</p>
+  <h3 id="zveri">Звери</h3>
+  <!-- kletki:zveri -->
+  <ul class="pics tituly">
+    <li><a href="krasnaya-kniga-amurskiy-tigr.pdf" download><img src="krasnaya-kniga-amurskiy-tigr.webp" width="480" height="679" alt="Проект «Красная книга», лист: амурский тигр" loading="lazy"><span>Амурский тигр</span></a><a class="word" href="krasnaya-kniga-amurskiy-tigr-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-dalnevostochnyy-leopard.pdf" download><img src="krasnaya-kniga-dalnevostochnyy-leopard.webp" width="480" height="679" alt="Проект «Красная книга», лист: дальневосточный леопард" loading="lazy"><span>Леопард</span></a><a class="word" href="krasnaya-kniga-dalnevostochnyy-leopard-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-snezhnyy-bars.pdf" download><img src="krasnaya-kniga-snezhnyy-bars.webp" width="480" height="679" alt="Проект «Красная книга», лист: снежный барс, или ирбис" loading="lazy"><span>Снежный барс</span></a><a class="word" href="krasnaya-kniga-snezhnyy-bars-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-manul.pdf" download><img src="krasnaya-kniga-manul.webp" width="480" height="679" alt="Проект «Красная книга», лист: манул" loading="lazy"><span>Манул</span></a><a class="word" href="krasnaya-kniga-manul-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-zubr.pdf" download><img src="krasnaya-kniga-zubr.webp" width="480" height="679" alt="Проект «Красная книга», лист: зубр" loading="lazy"><span>Зубр</span></a><a class="word" href="krasnaya-kniga-zubr-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-saygak.pdf" download><img src="krasnaya-kniga-saygak.webp" width="480" height="679" alt="Проект «Красная книга», лист: сайгак" loading="lazy"><span>Сайгак</span></a><a class="word" href="krasnaya-kniga-saygak-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-vyhuhol.pdf" download><img src="krasnaya-kniga-vyhuhol.webp" width="480" height="679" alt="Проект «Красная книга», лист: русская выхухоль" loading="lazy"><span>Выхухоль</span></a><a class="word" href="krasnaya-kniga-vyhuhol-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-kalan.pdf" download><img src="krasnaya-kniga-kalan.webp" width="480" height="679" alt="Проект «Красная книга», лист: калан" loading="lazy"><span>Калан</span></a><a class="word" href="krasnaya-kniga-kalan-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-morzh.pdf" download><img src="krasnaya-kniga-morzh.webp" width="480" height="679" alt="Проект «Красная книга», лист: атлантический морж" loading="lazy"><span>Морж</span></a><a class="word" href="krasnaya-kniga-morzh-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-belyy-medved.pdf" download><img src="krasnaya-kniga-belyy-medved.webp" width="480" height="679" alt="Проект «Красная книга», лист: белый медведь" loading="lazy"><span>Белый медведь</span></a><a class="word" href="krasnaya-kniga-belyy-medved-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-afalina.pdf" download><img src="krasnaya-kniga-afalina.webp" width="480" height="679" alt="Проект «Красная книга», лист: черноморская афалина" loading="lazy"><span>Афалина</span></a><a class="word" href="krasnaya-kniga-afalina-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-kaspiyskiy-tyulen.pdf" download><img src="krasnaya-kniga-kaspiyskiy-tyulen.webp" width="480" height="679" alt="Проект «Красная книга», лист: каспийский тюлень" loading="lazy"><span>Каспийский тюлень</span></a><a class="word" href="krasnaya-kniga-kaspiyskiy-tyulen-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-krasnyy-volk.pdf" download><img src="krasnaya-kniga-krasnyy-volk.webp" width="480" height="679" alt="Проект «Красная книга», лист: красный волк" loading="lazy"><span>Красный волк</span></a><a class="word" href="krasnaya-kniga-krasnyy-volk-raskraska.pdf" download>Раскраска</a></li>
+  </ul>
+  <!-- /kletki:zveri -->
+  <h3 id="pticy">Птицы</h3>
+  <!-- kletki:pticy -->
+  <ul class="pics tituly">
+    <li><a href="krasnaya-kniga-sterh.pdf" download><img src="krasnaya-kniga-sterh.webp" width="480" height="679" alt="Проект «Красная книга», лист: стерх, или белый журавль" loading="lazy"><span>Стерх</span></a><a class="word" href="krasnaya-kniga-sterh-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-flamingo.pdf" download><img src="krasnaya-kniga-flamingo.webp" width="480" height="679" alt="Проект «Красная книга», лист: розовый фламинго" loading="lazy"><span>Фламинго</span></a><a class="word" href="krasnaya-kniga-flamingo-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-filin.pdf" download><img src="krasnaya-kniga-filin.webp" width="480" height="679" alt="Проект «Красная книга», лист: филин" loading="lazy"><span>Филин</span></a><a class="word" href="krasnaya-kniga-filin-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-mandarinka.pdf" download><img src="krasnaya-kniga-mandarinka.webp" width="480" height="679" alt="Проект «Красная книга», лист: утка-мандаринка" loading="lazy"><span>Мандаринка</span></a><a class="word" href="krasnaya-kniga-mandarinka-raskraska.pdf" download>Раскраска</a></li>
+  </ul>
+  <!-- /kletki:pticy -->
+  <h3 id="malyshi">Насекомые</h3>
+  <!-- kletki:malyshi -->
+  <ul class="pics tituly">
+    <li><a href="krasnaya-kniga-babochka-apollon.pdf" download><img src="krasnaya-kniga-babochka-apollon.webp" width="480" height="679" alt="Проект «Красная книга», лист: бабочка аполлон" loading="lazy"><span>Аполлон</span></a><a class="word" href="krasnaya-kniga-babochka-apollon-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-zhuk-olen.pdf" download><img src="krasnaya-kniga-zhuk-olen.webp" width="480" height="679" alt="Проект «Красная книга», лист: жук-олень" loading="lazy"><span>Жук-олень</span></a><a class="word" href="krasnaya-kniga-zhuk-olen-raskraska.pdf" download>Раскраска</a></li>
+  </ul>
+  <!-- /kletki:malyshi -->
+  <h3 id="rasteniya">Растения</h3>
+  <!-- kletki:rasteniya -->
+  <ul class="pics tituly">
+    <li><a href="krasnaya-kniga-venerin-bashmachok.pdf" download><img src="krasnaya-kniga-venerin-bashmachok.webp" width="480" height="679" alt="Проект «Красная книга», лист: венерин башмачок" loading="lazy"><span>Венерин башмачок</span></a><a class="word" href="krasnaya-kniga-venerin-bashmachok-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-pion-tonkolistnyy.pdf" download><img src="krasnaya-kniga-pion-tonkolistnyy.webp" width="480" height="679" alt="Проект «Красная книга», лист: пион тонколистный" loading="lazy"><span>Пион</span></a><a class="word" href="krasnaya-kniga-pion-tonkolistnyy-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-lotos.pdf" download><img src="krasnaya-kniga-lotos.webp" width="480" height="679" alt="Проект «Красная книга», лист: лотос орехоносный" loading="lazy"><span>Лотос</span></a><a class="word" href="krasnaya-kniga-lotos-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-ryabchik-shahmatnyy.pdf" download><img src="krasnaya-kniga-ryabchik-shahmatnyy.webp" width="480" height="679" alt="Проект «Красная книга», лист: рябчик шахматный" loading="lazy"><span>Рябчик</span></a><a class="word" href="krasnaya-kniga-ryabchik-shahmatnyy-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-zhenshen.pdf" download><img src="krasnaya-kniga-zhenshen.webp" width="480" height="679" alt="Проект «Красная книга», лист: женьшень" loading="lazy"><span>Женьшень</span></a><a class="word" href="krasnaya-kniga-zhenshen-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-podsnezhnik.pdf" download><img src="krasnaya-kniga-podsnezhnik.webp" width="480" height="679" alt="Проект «Красная книга», лист: подснежник воронова" loading="lazy"><span>Подснежник</span></a><a class="word" href="krasnaya-kniga-podsnezhnik-raskraska.pdf" download>Раскраска</a></li>
+  </ul>
+  <!-- /kletki:rasteniya -->
+  <h3 id="griby">Грибы</h3>
+  <!-- kletki:griby -->
+  <ul class="pics tituly">
+    <li><a href="krasnaya-kniga-grib-baran.pdf" download><img src="krasnaya-kniga-grib-baran.webp" width="480" height="679" alt="Проект «Красная книга», лист: гриб-баран" loading="lazy"><span>Гриб-баран</span></a><a class="word" href="krasnaya-kniga-grib-baran-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-shishkogrib.pdf" download><img src="krasnaya-kniga-shishkogrib.webp" width="480" height="679" alt="Проект «Красная книга», лист: шишкогриб" loading="lazy"><span>Шишкогриб</span></a><a class="word" href="krasnaya-kniga-shishkogrib-raskraska.pdf" download>Раскраска</a></li>
+  </ul>
+  <!-- /kletki:griby -->
+  <h3 id="obshchie">Обложка и общие листы</h3>
+  <!-- kletki:obshchie -->
+  <ul class="pics tituly">
+    <li><a href="krasnaya-kniga-oblozhka.pdf" download><img src="krasnaya-kniga-oblozhka.webp" width="480" height="679" alt="Проект «Красная книга», лист: обложка" loading="lazy"><span>Обложка</span></a><a class="word" href="krasnaya-kniga-oblozhka-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-cel-i-plan.pdf" download><img src="krasnaya-kniga-cel-i-plan.webp" width="480" height="679" alt="Проект «Красная книга», лист: цель и план" loading="lazy"><span>Цель и план</span></a><a class="word" href="krasnaya-kniga-cel-i-plan-raskraska.pdf" download>Со строчками</a></li>
+    <li><a href="krasnaya-kniga-chto-eto-takoe.pdf" download><img src="krasnaya-kniga-chto-eto-takoe.webp" width="480" height="679" alt="Проект «Красная книга», лист: что такое красная книга" loading="lazy"><span>Что такое Красная книга</span></a><a class="word" href="krasnaya-kniga-chto-eto-takoe-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-cveta-stranic.pdf" download><img src="krasnaya-kniga-cveta-stranic.webp" width="480" height="679" alt="Проект «Красная книга», лист: цвета страниц" loading="lazy"><span>Цвета страниц</span></a><a class="word" href="krasnaya-kniga-cveta-stranic-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-pochemu-ischezayut.pdf" download><img src="krasnaya-kniga-pochemu-ischezayut.webp" width="480" height="679" alt="Проект «Красная книга», лист: почему они исчезают" loading="lazy"><span>Почему они исчезают</span></a><a class="word" href="krasnaya-kniga-pochemu-ischezayut-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-kak-beregut.pdf" download><img src="krasnaya-kniga-kak-beregut.webp" width="480" height="679" alt="Проект «Красная книга», лист: как их берегут" loading="lazy"><span>Как их берегут</span></a><a class="word" href="krasnaya-kniga-kak-beregut-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-pravila-druzey-prirody.pdf" download><img src="krasnaya-kniga-pravila-druzey-prirody.webp" width="480" height="679" alt="Проект «Красная книга», лист: правила друзей природы" loading="lazy"><span>Правила друзей природы</span></a><a class="word" href="krasnaya-kniga-pravila-druzey-prirody-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-vyvod.pdf" download><img src="krasnaya-kniga-vyvod.webp" width="480" height="679" alt="Проект «Красная книга», лист: вывод" loading="lazy"><span>Вывод</span></a><a class="word" href="krasnaya-kniga-vyvod-raskraska.pdf" download>Раскраска</a></li>
+    <li><a href="krasnaya-kniga-pustaya-stranica-zhivotnoe.pdf" download><img src="krasnaya-kniga-pustaya-stranica-zhivotnoe.webp" width="480" height="679" alt="Проект «Красная книга», лист: пустая страница: животное" loading="lazy"><span>Пустая страница: животное</span></a></li>
+    <li><a href="krasnaya-kniga-pustaya-stranica-rastenie.pdf" download><img src="krasnaya-kniga-pustaya-stranica-rastenie.webp" width="480" height="679" alt="Проект «Красная книга», лист: пустая страница: растение" loading="lazy"><span>Пустая страница: растение</span></a></li>
+    <li><a href="krasnaya-kniga-istochniki.pdf" download><img src="krasnaya-kniga-istochniki.webp" width="480" height="679" alt="Проект «Красная книга», лист: источники" loading="lazy"><span>Источники</span></a></li>
+  </ul>
+  <!-- /kletki:obshchie -->
+
+  <h2 id="kak">Как сделать проект «Красная книга»</h2>
+  <ol>
+    <li><b>Выберите 4–6 животных и растений.</b> Хорошо, если кто-то из них живёт в вашем крае.</li>
+    <li><b>Узнайте о каждом главное:</b> где живёт, как выглядит, почему стал редким, как его берегут. Рассказы ниже.</li>
+    <li><b>Сделайте страницы.</b> Распечатайте цветные или возьмите раскраски: рисунок раскрасить, рассказ написать своими словами.</li>
+    <li><b>Добавьте общие листы:</b> что такое Красная книга, почему звери исчезают, правила друзей природы.</li>
+    <li><b>Напишите вывод:</b> что узнали, что удивило, чем можете помочь.</li>
+    <li><b>Соберите в папку.</b> Слева на листах оставлено место под дырокол.</li>
+  </ol>
+
+  <h2 id="rasskazy">Рассказы о животных и растениях для проекта</h2>
+  <p>Нажмите на название. Рассказ короткий, второкласснику легко переписать его в тетрадь или рассказать классу.</p>
+  <h3>Звери</h3>
+  <div class="v-dva">
+  <details id="amurskiy">
+    <summary>Амурский тигр</summary>
+    <p><b>Где живёт:</b> в тайге на юге Дальнего Востока: в Приморском и Хабаровском краях, в Амурской области.</p>
+    <p><b>Как выглядит:</b> рыжий, с чёрными полосами и белым животом. Самец весит почти двести килограммов.</p>
+    <p><b>Что ест:</b> кабанов и оленей.</p>
+    <p><b>Почему стал редким:</b> тигров убивали ради шкуры. Тайгу рубят, кабанов и оленей становится меньше.</p>
+    <p><b>Как его берегут:</b> охота на тигра запрещена с 1947 года. Тогда их оставалось 30–40, а сейчас больше семисот.</p>
+    <p><b>Интересно:</b> у каждого тигра свой узор полос. Двух одинаковых не бывает.</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="leopard">
+    <summary>Дальневосточный леопард</summary>
+    <p><b>Где живёт:</b> на юго-западе Приморья, в лесистых горах у границы с Китаем.</p>
+    <p><b>Как выглядит:</b> золотистый, в чёрных пятнах-колечках. Зимой мех длинный и густой.</p>
+    <p><b>Что ест:</b> косуль, пятнистых оленей, барсуков и зайцев.</p>
+    <p><b>Почему стал редким:</b> на леопардов охотились, а леса, где они живут, горели и вырубались.</p>
+    <p><b>Как его берегут:</b> охота запрещена с 1956 года. В 2012 году для него создали национальный парк «Земля леопарда».</p>
+    <p><b>Интересно:</b> это самая редкая большая кошка на Земле. В наших лесах их около 130.</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="bars">
+    <summary>Снежный барс, или ирбис</summary>
+    <p><b>Где живёт:</b> высоко в горах: на Алтае, в Саянах и в Туве.</p>
+    <p><b>Как выглядит:</b> светло-серый мех с тёмными кольцами, широкие лапы, длинный пушистый хвост.</p>
+    <p><b>Что ест:</b> горных козлов и баранов.</p>
+    <p><b>Почему стал редким:</b> его ловят петлями ради меха. Горных козлов тоже становится меньше.</p>
+    <p><b>Как его берегут:</b> охота запрещена. Барсов считают по снимкам автоматических камер: в России их меньше ста.</p>
+    <p><b>Интересно:</b> снежный барс не умеет рычать, зато мурлычет. А хвостом он укрывается, когда спит.</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="manul">
+    <summary>Манул</summary>
+    <p><b>Где живёт:</b> в сухих степях и на каменистых склонах: в Забайкалье, Бурятии, Туве и на Алтае.</p>
+    <p><b>Как выглядит:</b> ростом с домашнюю кошку. Уши короткие, мех очень густой, зрачки круглые.</p>
+    <p><b>Что ест:</b> пищух и полёвок. Это маленькие зверьки, похожие на мышей.</p>
+    <p><b>Почему стал редким:</b> подходящих степей мало. Манулов губят собаки и слишком снежные зимы.</p>
+    <p><b>Как его берегут:</b> охота запрещена. В Даурском заповеднике за манулами следят с помощью камер.</p>
+    <p><b>Интересно:</b> на одном квадратном сантиметре шкурки у манула до девяти тысяч волосков.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="zubr">
+    <summary>Зубр</summary>
+    <p><b>Где живёт:</b> в лесах Орловской, Калужской и Брянской областей и на Кавказе.</p>
+    <p><b>Как выглядит:</b> огромный тёмно-бурый бык с бородой и горбом. Самец весит почти тонну.</p>
+    <p><b>Что ест:</b> траву, листья, ветки и кору.</p>
+    <p><b>Почему стал редким:</b> на зубров охотились, леса вырубали. Сто лет назад на воле не осталось ни одного.</p>
+    <p><b>Как его берегут:</b> несколько десятков зверей уцелело в зоопарках. От них вырастили новое стадо и вернули в лес.</p>
+    <p><b>Интересно:</b> в Орловской, Калужской и Брянской областях теперь больше тысячи вольных зубров.</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="saygak">
+    <summary>Сайгак</summary>
+    <p><b>Где живёт:</b> в степях Калмыкии и Астраханской области.</p>
+    <p><b>Как выглядит:</b> песочного цвета, ростом с козу. Нос большой и мягкий, рога бывают только у самцов.</p>
+    <p><b>Что ест:</b> степные травы, даже ядовитые для других животных.</p>
+    <p><b>Почему стал редким:</b> самцов убивают ради рогов. Степи занимают поля, коровы и овцы.</p>
+    <p><b>Как его берегут:</b> сайгаков охраняют в заповеднике «Чёрные земли» в Калмыкии.</p>
+    <p><b>Интересно:</b> сайгак бежит со скоростью до 80 километров в час, как автомобиль.</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="vyhuhol">
+    <summary>Русская выхухоль</summary>
+    <p><b>Где живёт:</b> в тихих реках и озёрах средней России: на Хопре, Оке, Клязьме.</p>
+    <p><b>Как выглядит:</b> густой бурый мех, нос хоботком и плоский чешуйчатый хвост.</p>
+    <p><b>Что ест:</b> личинок, пиявок, улиток и мелкую рыбу.</p>
+    <p><b>Почему стала редкой:</b> раньше её ловили ради меха. Теперь она гибнет в рыболовных сетях.</p>
+    <p><b>Как её берегут:</b> в 1935 году ради выхухоли создали Хопёрский заповедник.</p>
+    <p><b>Интересно:</b> выхухоль почти ничего не видит, зато отлично чует носом-хоботком.</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="kalan">
+    <summary>Калан</summary>
+    <p><b>Где живёт:</b> у берегов Камчатки, Курильских и Командорских островов.</p>
+    <p><b>Как выглядит:</b> морская выдра с тёмным густым мехом и светлой головой.</p>
+    <p><b>Что ест:</b> морских ежей, крабов и ракушки.</p>
+    <p><b>Почему стал редким:</b> из-за красивого меха каланов почти истребили. Сейчас для них опасна нефть в воде.</p>
+    <p><b>Как его берегут:</b> охоту на каланов запретили больше ста лет назад.</p>
+    <p><b>Интересно:</b> калан кладёт ракушку себе на живот и разбивает её камнем.</p>
+    <p><b>Жёлтая страница:</b> пока они встречаются, но их становится всё меньше.</p>
+  </details>
+  <details id="morzh">
+    <summary>Атлантический морж</summary>
+    <p><b>Где живёт:</b> в холодных морях Арктики: в Баренцевом и Карском.</p>
+    <p><b>Как выглядит:</b> толстая складчатая кожа, длинные бивни и щётка жёстких усов.</p>
+    <p><b>Что ест:</b> ракушки со дна. Ищет их усами.</p>
+    <p><b>Почему стал редким:</b> моржей убивали ради жира, кожи и бивней. А теперь тают льды, на которых они отдыхают.</p>
+    <p><b>Как его берегут:</b> промысел моржей запретили в 1956 году. Места, где они отдыхают на берегу, охраняют.</p>
+    <p><b>Интересно:</b> бивнями морж цепляется за край льдины, когда вылезает из воды.</p>
+    <p><b>Жёлтая страница:</b> пока они встречаются, но их становится всё меньше.</p>
+  </details>
+  <details id="belyy">
+    <summary>Белый медведь</summary>
+    <p><b>Где живёт:</b> во льдах и на островах Арктики.</p>
+    <p><b>Как выглядит:</b> самый крупный хищник на суше. Мех белый, а кожа под ним чёрная.</p>
+    <p><b>Что ест:</b> тюленей. Подстерегает их у лунки во льду.</p>
+    <p><b>Почему стал редким:</b> раньше на него охотились. Теперь льды тают, и добывать тюленей труднее.</p>
+    <p><b>Как его берегут:</b> охота запрещена больше шестидесяти лет. На острове Врангеля, где много берлог, работает заповедник.</p>
+    <p><b>Интересно:</b> новорождённый медвежонок весит меньше килограмма.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="afalina">
+    <summary>Черноморская афалина</summary>
+    <p><b>Где живёт:</b> в Чёрном море, иногда заплывает в Азовское.</p>
+    <p><b>Как выглядит:</b> дельфин с серой спиной, светлым животом и коротким «носом».</p>
+    <p><b>Что ест:</b> рыбу.</p>
+    <p><b>Почему стала редкой:</b> раньше дельфинов ловили. Теперь они гибнут в рыболовных сетях.</p>
+    <p><b>Как её берегут:</b> промысел дельфинов запретили в 1966 году.</p>
+    <p><b>Интересно:</b> у каждой афалины свой свист. По нему дельфины узнают друг друга.</p>
+    <p><b>Жёлтая страница:</b> пока они встречаются, но их становится всё меньше.</p>
+  </details>
+  <details id="tyulen">
+    <summary>Каспийский тюлень</summary>
+    <p><b>Где живёт:</b> только в Каспийском море, больше нигде на Земле.</p>
+    <p><b>Как выглядит:</b> небольшой, до полутора метров. Серый, с тёмными пятнами.</p>
+    <p><b>Что ест:</b> кильку и другую мелкую рыбу, рачков.</p>
+    <p><b>Почему стал редким:</b> раньше на него охотились. Теперь тюлени гибнут в сетях и от болезней.</p>
+    <p><b>Как его берегут:</b> в 2020 году его внесли в Красную книгу России.</p>
+    <p><b>Интересно:</b> детёныши рождаются на льду, в белой пушистой шубке.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="krasnyy-volk">
+    <summary>Красный волк</summary>
+    <p><b>Где живёт:</b> раньше жил в горах на юге Сибири и Дальнего Востока. Сейчас в России его, скорее всего, уже нет.</p>
+    <p><b>Как выглядит:</b> рыжий, с пушистым хвостом. Похож сразу на волка и на лису.</p>
+    <p><b>Что ест:</b> стаей охотится на оленей и горных козлов.</p>
+    <p><b>Почему стал редким:</b> оленей и козлов становилось меньше, а самих волков убивали.</p>
+    <p><b>Как его берегут:</b> в зоопарках их разводят, чтобы вид не исчез. На воле красные волки ещё живут в Индии и Китае.</p>
+    <p><b>Интересно:</b> красные волки пересвистываются, чтобы не потерять друг друга.</p>
+    <p><b>Чёрная страница:</b> исчезнувшие. Их уже давно никто не встречал.</p>
+  </details>
+  </div>
+  <h3>Птицы</h3>
+  <div class="v-dva">
+  <details id="sterh">
+    <summary>Стерх, или белый журавль</summary>
+    <p><b>Где живёт:</b> в тундре Якутии. На севере Западной Сибири стерхов почти не осталось.</p>
+    <p><b>Как выглядит:</b> белый журавль ростом почти полтора метра. Лицо красное, концы крыльев чёрные.</p>
+    <p><b>Что ест:</b> корешки болотных растений, ягоды, насекомых и рыбу.</p>
+    <p><b>Почему стал редким:</b> стерхов стреляют на перелёте, а болота, где они отдыхают, осушают.</p>
+    <p><b>Как его берегут:</b> птенцов выращивают в Окском заповеднике, учат летать и выпускают на волю.</p>
+    <p><b>Интересно:</b> зимовать якутские стерхи улетают в Китай, за тысячи километров.</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="flamingo">
+    <summary>Розовый фламинго</summary>
+    <p><b>Где живёт:</b> на мелких солёных озёрах юга России.</p>
+    <p><b>Как выглядит:</b> розовые перья, длинные ноги и шея, клюв загнут вниз. Концы крыльев чёрные.</p>
+    <p><b>Что ест:</b> мелких рачков и водоросли. Процеживает воду клювом.</p>
+    <p><b>Почему стал редким:</b> озёра мелеют. А ещё фламинго пугливы и бросают гнёзда, если рядом люди.</p>
+    <p><b>Как его берегут:</b> охота на фламинго запрещена, озёра, где он останавливается, охраняют.</p>
+    <p><b>Интересно:</b> птенцы у фламинго серые. Розовыми они становятся от рачков, которых едят.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="filin">
+    <summary>Филин</summary>
+    <p><b>Где живёт:</b> почти по всей России: в глухих лесах, оврагах и на скалах.</p>
+    <p><b>Как выглядит:</b> одна из самых больших сов в мире. Глаза оранжевые, на голове пучки перьев, похожие на уши.</p>
+    <p><b>Что ест:</b> мышей, крыс, ежей и зайцев.</p>
+    <p><b>Почему стал редким:</b> глухих лесов всё меньше, а на проводах филины гибнут.</p>
+    <p><b>Как его берегут:</b> ловить и стрелять филинов запрещено. На столбы с проводами ставят защиту для птиц.</p>
+    <p><b>Интересно:</b> филин летит бесшумно: края его перьев мягкие, как бахрома.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="mandarinka">
+    <summary>Утка-мандаринка</summary>
+    <p><b>Где живёт:</b> у лесных рек Приморья, Хабаровского края, Амурской области и на Сахалине.</p>
+    <p><b>Как выглядит:</b> маленькая утка. Селезень яркий, с рыжими «парусами» на спине, уточка серая.</p>
+    <p><b>Что ест:</b> семена, жёлуди, улиток и мелкую рыбу.</p>
+    <p><b>Почему стала редкой:</b> старые деревья с дуплами вырубали, а самих уток стреляли по ошибке.</p>
+    <p><b>Как её берегут:</b> охота запрещена. Мандаринок снова стало больше, поэтому страница зелёная.</p>
+    <p><b>Интересно:</b> гнездо у мандаринки в дупле, высоко над землёй. Утята прыгают оттуда сами.</p>
+    <p><b>Зелёная страница:</b> спасённые. Их снова много, но за ними продолжают следить.</p>
+  </details>
+  </div>
+  <h3>Насекомые</h3>
+  <div class="v-dva">
+  <details id="apollon">
+    <summary>Бабочка аполлон</summary>
+    <p><b>Где живёт:</b> на солнечных полянах и горных лугах.</p>
+    <p><b>Как выглядит:</b> крупная белая бабочка с чёрными и красными пятнами. Размах крыльев до 9 сантиметров.</p>
+    <p><b>Что ест:</b> бабочка пьёт нектар, а гусеница ест растение очиток.</p>
+    <p><b>Почему стал редким:</b> поляны распахивают, или они зарастают лесом.</p>
+    <p><b>Как его берегут:</b> ловить аполлонов запрещено. В заповедниках берегут поляны, где они летают.</p>
+    <p><b>Интересно:</b> напуганный аполлон раскрывает крылья с красными пятнами и шуршит лапками, будто шипит.</p>
+    <p><b>Жёлтая страница:</b> пока они встречаются, но их становится всё меньше.</p>
+  </details>
+  <details id="zhuk-olen">
+    <summary>Жук-олень</summary>
+    <p><b>Где живёт:</b> в старых дубовых лесах европейской части России.</p>
+    <p><b>Как выглядит:</b> один из самых больших жуков Европы, самец до 9 сантиметров. «Рога» это его челюсти.</p>
+    <p><b>Что ест:</b> жук пьёт сок деревьев, а личинка ест трухлявую древесину.</p>
+    <p><b>Почему стал редким:</b> старые дубы рубят, пни выкорчёвывают, и личинкам негде жить.</p>
+    <p><b>Как его берегут:</b> ловить жуков запрещено. В заповедниках оставляют старые дубы и пни.</p>
+    <p><b>Интересно:</b> личинка растёт в пне от четырёх до шести лет, а взрослый жук живёт одно лето.</p>
+    <p><b>Жёлтая страница:</b> пока они встречаются, но их становится всё меньше.</p>
+  </details>
+  </div>
+  <h3>Растения</h3>
+  <div class="v-dva">
+  <details id="bashmachok">
+    <summary>Венерин башмачок</summary>
+    <p><b>Где растёт:</b> в светлых лесах европейской части России, Сибири и Дальнего Востока.</p>
+    <p><b>Как выглядит:</b> лесная орхидея высотой до полуметра. Цветок похож на жёлтую туфельку с бурыми лентами.</p>
+    <p><b>Когда цветёт:</b> в конце мая и начале июня, две-три недели.</p>
+    <p><b>Почему стал редким:</b> цветы рвут на букеты, растения выкапывают, леса рубят.</p>
+    <p><b>Как его берегут:</b> рвать и выкапывать башмачок запрещено. Он растёт во многих заповедниках.</p>
+    <p><b>Интересно:</b> первый цветок появляется только через 15 лет после того, как проросло семечко.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="pion">
+    <summary>Пион тонколистный</summary>
+    <p><b>Где растёт:</b> в степях от Белгорода до Самары и на Северном Кавказе.</p>
+    <p><b>Как выглядит:</b> тёмно-красный цветок с жёлтой серединкой. Листья узкие, как у укропа.</p>
+    <p><b>Когда цветёт:</b> в конце апреля и в мае, совсем недолго.</p>
+    <p><b>Почему стал редким:</b> степи распахивают, а пионы рвут на букеты.</p>
+    <p><b>Как его берегут:</b> рвать пионы запрещено. Степи, где они растут, охраняют в заповедниках.</p>
+    <p><b>Интересно:</b> в народе этот цветок зовут воронцом.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="lotos">
+    <summary>Лотос орехоносный</summary>
+    <p><b>Где растёт:</b> в дельте Волги, в Приморье и Приамурье.</p>
+    <p><b>Как выглядит:</b> крупный розовый цветок и большие круглые листья, похожие на зонтики.</p>
+    <p><b>Когда цветёт:</b> в июле и августе. Один цветок живёт три-четыре дня.</p>
+    <p><b>Почему стал редким:</b> цветы рвут, а озёра мелеют и пересыхают.</p>
+    <p><b>Как его берегут:</b> лотосы охраняют в Астраханском заповеднике, ему больше ста лет.</p>
+    <p><b>Интересно:</b> учёные вырастили лотос из семени, которому было больше тысячи лет.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="ryabchik">
+    <summary>Рябчик шахматный</summary>
+    <p><b>Где растёт:</b> на сырых лугах и лесных полянах европейской части России.</p>
+    <p><b>Как выглядит:</b> наклонённый колокольчик, весь в клеточку, как шахматная доска.</p>
+    <p><b>Когда цветёт:</b> весной, в мае.</p>
+    <p><b>Почему стал редким:</b> луга распахивают и осушают, а яркие весенние цветы рвут.</p>
+    <p><b>Как его берегут:</b> рвать и выкапывать рябчики запрещено. Ботаники следят, чтобы их не стало меньше.</p>
+    <p><b>Интересно:</b> рябчик родственник тюльпану и лилии. Все они растут из луковицы.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="zhenshen">
+    <summary>Женьшень</summary>
+    <p><b>Где растёт:</b> в тайге Приморья и на юге Хабаровского края.</p>
+    <p><b>Как выглядит:</b> листья по пять вместе, как ладошка. Ягоды красные. Корень похож на человечка.</p>
+    <p><b>Когда цветёт:</b> в июле, а ягоды краснеют в августе.</p>
+    <p><b>Почему стал редким:</b> корни выкапывают на лекарство, а новые растут очень медленно.</p>
+    <p><b>Как его берегут:</b> собирать дикий женьшень запрещено. Для аптек его выращивают на грядках.</p>
+    <p><b>Интересно:</b> по-китайски «женьшень» значит «человек-корень».</p>
+    <p><b>Красная страница:</b> их осталось очень мало, они могут исчезнуть.</p>
+  </details>
+  <details id="podsnezhnik">
+    <summary>Подснежник Воронова</summary>
+    <p><b>Где растёт:</b> в лесах Кавказа, недалеко от Чёрного моря.</p>
+    <p><b>Как выглядит:</b> маленький белый цветок на тонком стебельке. Смотрит вниз, растёт из луковицы.</p>
+    <p><b>Когда цветёт:</b> с конца января до марта.</p>
+    <p><b>Почему стал редким:</b> цветы рвут на продажу, а луковицы выкапывают.</p>
+    <p><b>Как его берегут:</b> рвать и продавать лесные подснежники запрещено.</p>
+    <p><b>Интересно:</b> подснежник пробивается прямо сквозь снег.</p>
+    <p><b>Жёлтая страница:</b> пока они встречаются, но их становится всё меньше.</p>
+  </details>
+  </div>
+  <h3>Грибы</h3>
+  <div class="v-dva">
+  <details id="grib-baran">
+    <summary>Гриб-баран</summary>
+    <p><b>Где растёт:</b> у старых дубов в лиственных лесах.</p>
+    <p><b>Как выглядит:</b> много серо-коричневых шляпок на одной ножке, похоже на курчавую шерсть барашка.</p>
+    <p><b>Когда растёт:</b> летом и осенью, чаще в августе и сентябре.</p>
+    <p><b>Почему стал редким:</b> старых дубов мало, а большой гриб легко заметить и срезать.</p>
+    <p><b>Как его берегут:</b> собирать его нельзя. Нашли в лесу? Сфотографируйте и оставьте расти.</p>
+    <p><b>Интересно:</b> один гриб-баран бывает размером с ведро и весит до 10 килограммов.</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  <details id="shishkogrib">
+    <summary>Шишкогриб</summary>
+    <p><b>Где растёт:</b> в лиственных и смешанных лесах, чаще под дубами.</p>
+    <p><b>Как выглядит:</b> тёмная шляпка в чешуйках, похожа на шишку. Ножка лохматая.</p>
+    <p><b>Когда растёт:</b> с июля по октябрь.</p>
+    <p><b>Почему стал редким:</b> он и сам встречается нечасто, а старые леса, где он растёт, вырубают.</p>
+    <p><b>Как его берегут:</b> собирать шишкогриб нельзя: сорванный гриб не рассеет споры.</p>
+    <p><b>Интересно:</b> англичане зовут его «старик из леса».</p>
+    <p><b>Белая страница:</b> редкие. Их немного, или они живут в одном-двух местах.</p>
+  </details>
+  </div>
+
+  <h2 id="zashchita">Как рассказать о проекте в классе</h2>
+  <p>На рассказ обычно дают две-три минуты. Вот образец, подставьте своих животных:</p>
+  <blockquote>
+    <p>Тема моего проекта «Красная книга». В неё записывают животных и растения, которых осталось мало. Красный цвет предупреждает об опасности.</p>
+    <p>Я расскажу об амурском тигре. Он живёт в тайге на Дальнем Востоке. Раньше на тигров охотились, и их осталось всего тридцать или сорок. Охоту запретили, и теперь их больше семисот.</p>
+    <p>А это венерин башмачок. Первый цветок появляется у него только через пятнадцать лет. Поэтому рвать его нельзя.</p>
+    <p>Животные и растения чаще всего исчезают из-за людей. Но люди могут их и спасти. Не рвите лесные цветы, не оставляйте мусор, а зимой кормите птиц. Спасибо за внимание!</p>
+  </blockquote>
+
+  <h2 id="moy-kray">Кто редкий в вашем крае</h2>
+  <p>Кроме книги всей страны, свои Красные книги есть у областей, краёв и республик. Наберите в поиске «Красная книга» и название своего региона: список обычно лежит на сайте местного министерства природы. Нашли животное? Нажмите в форме «Добавить своё животное или растение», впишите рассказ и вставьте фото или детский рисунок.</p>
+
+  <h2 id="otkuda">Откуда сведения</h2>
+  <p>Кто занесён в Красную книгу и на какой странице, взято из официальных перечней: <a href="https://meganorm.ru/Data2/1/4293721/4293721768.htm" rel="nofollow">животные, 2020 год</a>, <a href="https://rulaws.ru/acts/Prikaz-Minprirody-Rossii-ot-23.05.2023-N-320/" rel="nofollow">растения и грибы, 2023 год</a>. В них вместо цветов номера: 0 чёрная страница, 1 красная, 2 жёлтая, 3 белая, 4 серая, 5 зелёная. Рассказы проверены по энциклопедиям и новостям заповедников в декабре 2026 года.</p>
+
+  <h2>Частые вопросы</h2>
+  <div class="faq">
+    <h3>Какая цель у проекта «Красная книга»?</h3>
+    <p>Узнать, какие животные и растения стали редкими, почему так вышло и как им помочь. Лист «Цель и план работы» есть в форме, отметьте его галочкой.</p>
+    <h3>Что написать в выводе?</h3>
+    <p>Например: «Животные и растения чаще всего становятся редкими из-за людей. Но люди могут их и спасти: зубров, тигров и уток-мандаринок снова стало больше. Я не буду рвать лесные цветы и расскажу о Красной книге друзьям».</p>
+    <h3>Сколько животных взять?</h3>
+    <p>Обычно хватает четырёх-шести: по одной странице на каждого. Лучше взять меньше, зато рассказать о них без бумажки.</p>
+    <h3>Как изменить текст?</h3>
+    <p>Нажмите «Скачать Word»: в нём правится всё, от обложки до источников. Или выберите «строчки, напишем сами» и напишите рассказ от руки.</p>
+    <h3>Нет цветного принтера, что делать?</h3>
+    <p>Выберите «Картинки: раскраски». Рисунки напечатаются контуром, и ребёнок раскрасит их карандашами. Закладку в углу тоже надо закрасить: её цвет подписан под названием.</p>
+    <h3>Проект подойдёт для 3 и 4 класса?</h3>
+    <p>Да, если спрашивают о Красной книге России. Возьмите больше животных и попросите ребёнка дописать к каждому, что он нашёл сам. Для «Международной Красной книги» звери нужны другие, со всего мира.</p>
+  </div>
+
+  <p class="links">Рядом: <a href="../risunok-krasnaya-kniga/">нарисовать этих животных по шагам</a> · <a href="../krasnaya-kniga/">книжка-малышка «Красная книга»</a> · <a href="../beregite-zhivotnyh/">берегите животных</a> · <a href="../beregite-rasteniya/">берегите растения</a> · <a href="../titulnyy-list-proekta/">титульный лист проекта</a> · <a href="../ramki-dlya-proekta/">рамки для проекта</a></p>
+  <div class="cta">
+    <p>Проект задали всему классу? Отправьте страницу в родительский чат.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/proekt.js"></script>
+</body>
+</html>
