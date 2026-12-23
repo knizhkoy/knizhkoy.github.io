@@ -331,6 +331,7 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 @media (min-width: 1000px) { .tpls:has(> .tpl:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); gap: 18px; } .tpls:has(> .tpl:nth-child(4):last-child) .tpl { padding: 14px 14px 6px; } }
 a.btn { display: inline-block; text-decoration: none; }
 .links { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px 24px; }
+p.links { display: block; margin: 18px 0; line-height: 1.9; } /* «Рядом: … · …» — обычная строка, а не сетка */
 .article p > .btn { margin: 0 10px 12px 0; } /* две кнопки подряд на телефоне не слипаются */
 .cta { background: var(--yellow); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 7px 7px 0 var(--ink); padding: 18px 22px; margin: 28px 0; }
 .cta p { margin: 0 0 10px; }
@@ -554,9 +555,9 @@ h1, h2 { overflow-wrap: break-word; }
 .pismo-kit .gramota-view svg { max-width: 300px; margin: 0 auto; }
 @media (min-width: 900px) { .pismo-kit { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; } .pismo-kit .gramota-view { order: 0; position: sticky; top: 16px; } .pismo-kit .gramota-view svg { max-width: none; } }
 #nadpis .gramota, #cvetok .gramota { grid-template-columns: 1fr 1fr; }
-#titul { grid-template-columns: 1fr 1fr; }
-#titul .full { grid-column: 1 / -1; }
-#titul textarea { field-sizing: content; min-height: 46px; }
+#titul, #ramki { grid-template-columns: 1fr 1fr; }
+#titul .full, #ramki .full { grid-column: 1 / -1; }
+#titul textarea, #ramki textarea { field-sizing: content; min-height: 46px; }
 #nadpis .full, #cvetok .full { grid-column: 1 / -1; min-width: 0; }
 .nadpis-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
 .nadpis-view.lezha { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
@@ -686,6 +687,23 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 .pics.tituly a:first-of-type::after { content: "Скачать PDF"; }
 .pics.tituly .word { flex: none; padding: 9px 8px; border-top: 2px solid #121212; background: #ffd200; font-weight: 700; text-align: center; }
 .pics.tituly .word::after { content: none; }
+/* Рамки А4: на карточке PDF, PNG, Word и «Вписать текст» */
+.pics.ramki { grid-template-columns: repeat(auto-fill, minmax(min(46%, 178px), 1fr)); }
+.pics.ramki.shire { grid-template-columns: repeat(auto-fill, minmax(min(46%, 232px), 1fr)); }
+.pics.ramki li > a::after { content: "Скачать PDF"; }
+.pics .fayly { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+.pics .fayly > * { display: block; min-height: 42px; box-sizing: border-box; padding: 9px 4px; border: 0; border-top: 2px solid #121212; border-radius: 0; background: #fff; color: #121212; font: inherit; font-size: 15.5px; font-weight: 700; line-height: 1.4; text-align: center; cursor: pointer; }
+.pics .fayly > :first-child { border-right: 2px solid #121212; }
+.pics.ramki .fayly > a::after { content: none; }
+.pics .fayly > [data-vpisat] { grid-column: 1 / -1; background: #ffd200; }
+.pics .fayly > :hover, .pics .fayly > :focus-visible { text-decoration: underline; }
+.pics .fayly > :disabled { opacity: 0.5; }
+.pics.ramki .lupa { right: auto; left: 50%; margin: calc(65% - 14px) 0 0 -23px; width: 46px; height: 46px; border: 2px solid #121212; border-radius: 50%; } /* в пустой середине: углы рамки видны целиком */
+.pics.ramki [data-lezha] .lupa { margin-top: calc(35% - 18px); }
+.ramki-vid { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-weight: 600; }
+.ramki-vid label { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 400; cursor: pointer; }
+.ramki-vid input { width: 22px; height: 22px; accent-color: #b30062; }
+.ramki-listat { display: flex; justify-content: center; gap: 10px; margin: 12px 0 0; }
 .pics.vybor { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 .pics.vybor a { padding: 6px 6px 8px; font-size: 15px; text-align: center; }
 .pics.mini { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

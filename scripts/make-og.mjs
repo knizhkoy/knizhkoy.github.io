@@ -23,7 +23,7 @@ h1{position:absolute;left:64px;top:150px;width:620px;height:350px;margin:0;displ
 .right{position:absolute;left:726px;top:64px;width:424px;height:520px;display:flex;flex-wrap:wrap;gap:22px;align-content:center;justify-content:center;transform:rotate(-3deg)}
 .right img{display:block;box-sizing:border-box;border:3px solid #121212;border-radius:5px;background:#fff}
 .right img:nth-child(1){box-shadow:9px 9px 0 #009fe3}.right img:nth-child(2){box-shadow:9px 9px 0 #e5007d}.right img:nth-child(3){box-shadow:9px 9px 0 #ffd200}.right img:nth-child(4){box-shadow:9px 9px 0 #121212}
-.kv img{width:200px;height:200px}.odin img{width:400px}.para img{width:350px}
+.kv img{width:200px;height:200px}.odin img{width:400px}.odin.shire{left:690px;width:480px}.odin.shire img{width:480px}.para img{width:350px}
 .para img:nth-child(1){margin-right:60px}.para img:nth-child(2){margin-left:60px}
 .sheet{width:380px;height:269px;box-sizing:border-box;background:#fff;border:3px solid #121212;border-radius:5px;box-shadow:12px 12px 0 #e5007d;display:grid;grid-template:1fr 1fr/repeat(4,1fr);overflow:hidden}
 .sheet div{border:1px dashed #b9b6ad;display:flex;align-items:center;justify-content:center;font:800 42px Unbounded}
@@ -78,7 +78,8 @@ function html(path) {
   const otkuda = SOSED[path] ?? path;
   const imgs = [...mainOf(otkuda).matchAll(/<img src="([^"]+\.webp)" width="(\d+)" height="(\d+)"/g)].map(([, src, w, h]) => ({ file: posix.join(SITE, otkuda, src), square: w === h }));
   const list = [...new Map(imgs.filter((x) => x.square === imgs[0].square).map((x) => [x.file, x])).values()].slice(0, imgs[0]?.square ? 4 : 2);
-  const [kind, draw] = RISUNOK[path] ?? (list.length ? [list[0].square ? 'kv' : list.length > 1 ? 'para' : 'odin', () => list.map((x) => `<img src="${data(x.file, 'image/webp')}">`).join('')] : ['', () => sheet8]);
+  const karta = `${SITE}${path}/karta-${posix.basename(path)}.webp`; // своя карточка раздела: рамки веером
+  const [kind, draw] = RISUNOK[path] ?? (path.includes('ramk') && existsSync(karta) ? ['odin shire', () => `<img src="${data(karta, 'image/webp')}">`] : list.length ? [list[0].square ? 'kv' : list.length > 1 ? 'para' : 'odin', () => list.map((x) => `<img src="${data(x.file, 'image/webp')}">`).join('')] : ['', () => sheet8]);
   const print = /\.pdf" download/.test(main);
   return `<style>${CSS}</style>${LOGO}<h1><span>${h1}</span></h1><div class="url"><b>книжкой.рф</b> · ${print ? 'бесплатно, листы А4' : 'бесплатно, без регистрации'}</div><div class="right ${kind}">${draw()}</div>`;
 }

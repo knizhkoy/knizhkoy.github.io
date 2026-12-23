@@ -119,7 +119,7 @@ export function sostavit(shablon, polya) {
 
 /** Строки не шире w. Короткие предлоги держим со следующим словом. */
 export function stroki(text, size, w, bold = false) {
-  const slova = text.trim().replace(/\s+/g, ' ').replace(/(^|[ \u00a0])([а-яёa-z]{1,2}) /giu, '$1$2\u00a0').replace(/ ([—–])/g, '\u00a0$1').split(' ').filter(Boolean);
+  const slova = text.trim().replace(/[^\S\u00a0]+/g, ' ').replace(/(^|[ \u00a0])([а-яёa-z]{1,2}) /giu, '$1$2\u00a0').replace(/ ([—–])/g, '\u00a0$1').split(' ').filter(Boolean);
   const out = [];
   for (const s of slova) {
     const last = out[out.length - 1];

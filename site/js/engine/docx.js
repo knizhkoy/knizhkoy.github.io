@@ -35,10 +35,10 @@ export function zip(files) {
   return out;
 }
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
-const tw = (mm) => Math.round((mm * 1440) / 25.4); // миллиметры → двадцатые доли пункта
-const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
-const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+export const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
+export const tw = (mm) => Math.round((mm * 1440) / 25.4); // миллиметры → двадцатые доли пункта
+export const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+export const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 const run = (t, { b, r } = {}) => `<w:r>${b || r ? `<w:rPr>${b ? '<w:b/><w:bCs/>' : ''}${r ? `<w:sz w:val="${r * 2}"/><w:szCs w:val="${r * 2}"/>` : ''}</w:rPr>` : ''}<w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
 const abzac = (p, jc, left = 0) => `<w:p><w:pPr><w:spacing w:before="${Math.round(p.do * 20)}" w:after="0" w:line="240" w:lineRule="auto"/>${left ? `<w:ind w:left="${left}"/>` : ''}<w:jc w:val="${jc}"/></w:pPr>${run(p.t, p)}</w:p>`;
 
@@ -85,7 +85,12 @@ function rabota(vid) {
 const stil = (id, imya, posle, pPr, rPr = '', eshche = '') => `<w:style w:type="paragraph"${/^(Soderzhanie|Tekst)$/.test(id) ? ' w:customStyle="1"' : ''} w:styleId="${id}"><w:name w:val="${imya}"/><w:basedOn w:val="Normal"/>${posle ? `<w:next w:val="${posle}"/>` : ''}${eshche}<w:qFormat/><w:pPr>${pPr}</w:pPr>${rPr ? `<w:rPr>${rPr}</w:rPr>` : ''}</w:style>`;
 const STILI = `${XML}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="ru-RU" w:eastAsia="ru-RU" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${stil('Tekst', 'Текст работы', '', '<w:spacing w:line="360" w:lineRule="auto"/><w:ind w:firstLine="709"/><w:jc w:val="both"/>')}${stil('Heading1', 'heading 1', 'Tekst', '<w:keepNext/><w:pageBreakBefore/><w:spacing w:after="280" w:line="360" w:lineRule="auto"/><w:jc w:val="center"/><w:outlineLvl w:val="0"/>', '<w:b/><w:bCs/>')}${stil('Heading2', 'heading 2', 'Tekst', '<w:keepNext/><w:spacing w:before="280" w:after="140" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="709"/><w:outlineLvl w:val="1"/>', '<w:b/><w:bCs/>')}${stil('Soderzhanie', 'Слово «Содержание»', 'Tekst', '<w:spacing w:after="280" w:line="360" w:lineRule="auto"/><w:jc w:val="center"/>', '<w:b/><w:bCs/>')}${stil('TOC1', 'toc 1', '', '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9354"/></w:tabs><w:spacing w:line="360" w:lineRule="auto"/>')}</w:styles>`;
 const NOMER = `${XML}<w:ftr ${W}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>2</w:t></w:r><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`;
-const NASTROYKI = `${XML}<w:settings ${W}><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`;
+export const NASTROYKI = `${XML}<w:settings ${W}><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`;
+
+export const T = 'application/vnd.openxmlformats-officedocument.wordprocessingml';
+const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+/** Связи: [вид, файл][] → rId1, rId2… */
+export const svyazi = (ryad) => `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ryad.map(([vid, kuda], i) => `<Relationship Id="rId${i + 1}" Type="${R}/${vid}" Target="${kuda}"/>`).join('')}</Relationships>`;
 
 /** d — поля формы (см. titul.js), o: { oform, cvet, rabota — добавить страницы для самой работы }. */
 export function docx(d, { oform = 'strogiy', cvet = 'chyornyy', rabota: vsya = false } = {}) {
@@ -94,9 +99,6 @@ export function docx(d, { oform = 'strogiy', cvet = 'chyornyy', rabota: vsya = f
   const telo = vsya
     ? `${titul(d, oform)}${hvost(list(oform, cvet))}${rabota(d.vid)}${list('strogiy', cvet, '<w:footerReference w:type="default" r:id="rId3"/>')}`
     : `${titul(d, oform)}${hvost()}${list(oform, cvet)}`;
-  const T = 'application/vnd.openxmlformats-officedocument.wordprocessingml';
-  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  const svyazi = (ryad) => `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ryad.map(([vid, kuda], i) => `<Relationship Id="rId${i + 1}" Type="${R}/${vid}" Target="${kuda}"/>`).join('')}</Relationships>`;
   return zip({
     '[Content_Types].xml': `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${T}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${T}.styles+xml"/><Override PartName="/word/settings.xml" ContentType="${T}.settings+xml"/>${vsya ? `<Override PartName="/word/footer1.xml" ContentType="${T}.footer+xml"/>` : ''}</Types>`,
     '_rels/.rels': svyazi([['officeDocument', 'word/document.xml']]),

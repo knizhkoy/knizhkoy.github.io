@@ -1178,6 +1178,34 @@ test('титульный лист: своё видно сразу, Word и PDF �
   }
 });
 
+test('рамки: свой текст виден сразу, файлы скачиваются, карточки переключаются', async ({ page }) => {
+  await page.goto('shablony/novogodnie-ramki/');
+  const list = page.locator('#ramki-view svg');
+  await expect(list).toContainText('С Новым годом!');
+  await page.selectOption('#ramki [name="ramka"]', 'den-rozhdeniya'); // готовое поздравление меняется вместе с рамкой
+  await expect(list).toContainText('С днём рождения!');
+  await page.fill('#ramki [name="zag"]', 'Ёлка в 10:00');
+  await page.getByRole('button', { name: 'Другая рамка' }).click(); // а своё остаётся
+  await expect(list).toContainText('Ёлка в 10:00');
+  for (const [knopka, nachalo, konec] of [['Скачать Word', 'PK', 'docx'], ['Скачать PDF', '%PDF', 'pdf'], ['Картинкой', '\x89PNG', 'png']]) {
+    const wait = page.waitForEvent('download');
+    await page.locator('#ramki').getByRole('button', { name: knopka }).click();
+    const fayl = await wait;
+    expect(fayl.suggestedFilename()).toBe(`Ёлка в 10 00.${konec}`);
+    expect(readFileSync(await fayl.path()).subarray(0, nachalo.length).toString('latin1')).toBe(nachalo);
+  }
+  const karta = page.locator('li[data-ramka="koza"]').first();
+  await page.getByLabel('горизонтальные').check();
+  await page.getByLabel('чёрно-белые').check();
+  await expect(karta.locator('a').first()).toHaveAttribute('href', '../ramki-a4/ramka-koza-gorizontalnaya-cherno-belaya.pdf');
+  await karta.getByRole('button', { name: 'Вписать текст' }).click();
+  await expect(page.locator('#ramki [name="ramka"]')).toHaveValue('koza');
+  await expect(list).toHaveAttribute('viewBox', '0 0 297 210');
+  const word = page.waitForEvent('download'); // пустая рамка для Word — прямо с карточки
+  await karta.getByRole('button', { name: 'Word' }).click();
+  expect((await word).suggestedFilename()).toBe('Рамка, Козочки, 2027.docx');
+});
+
 test('раскраски: выбранные листы скачиваются одним альбомом', async ({ page }) => {
   await page.goto('shablony/raskraski/mashiny/');
   await expect(page.locator('#albom')).toBeHidden();
@@ -1670,7 +1698,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

@@ -65,5 +65,5 @@ addEventListener(
 // Карточки с листами: лупа, чтобы рассмотреть лист до скачивания
 if (document.querySelector('.pics a[download]')) {
   import('./prosmotr.js');
-  if (!document.querySelector('.pics.tituly')) import('./razmer.js'); // и выбор: один на лист, 2, 4 или большой (титульному листу он ни к чему)
+  if (!document.querySelector('.pics.tituly, .pics.ramki')) import('./razmer.js'); // и выбор: один на лист, 2, 4 или большой (титульному листу он ни к чему, у рамок свои кнопки)
 }
