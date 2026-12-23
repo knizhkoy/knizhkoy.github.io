@@ -33,6 +33,8 @@ export const truba = (s, a, b = a, n = 8) => {
 const otr = (p, os) => p.map(([x, y, u]) => [2 * os - x, y, u]);
 /** Симметричная фигура: правая половина сверху вниз, первая и последняя точки на оси. */
 export const S = (s, os = 50, k) => { const p = tochki(s); return krivaya([...p, ...otr(p.slice(1, -1), os).reverse()], true, k); };
+/** Все точки симметричной фигуры, если край ещё понадобится: G(simm(…)) и kray(simm(…), i, n). */
+export const simm = (s, os = 50) => { const p = tochki(s); return [...p, ...otr(p.slice(1, -1), os).reverse()]; };
 /** Две зеркальные фигуры или линии сразу. */
 export const D2 = (s, os = 50, zamk = true, k) => { const p = tochki(s); return krivaya(p, zamk, k) + krivaya(otr(p, os), zamk, k); };
 const pov = ([x, y], cx, cy, a) => { const r = (a * Math.PI) / 180; return [cx + (x - cx) * Math.cos(r) - (y - cy) * Math.sin(r), cy + (x - cx) * Math.sin(r) + (y - cy) * Math.cos(r)]; };
@@ -119,6 +121,8 @@ export const sloi = (ris) => {
   return [...vse.filter((q) => q.fon), ...vse.filter((q) => !q.fon)].map(({ pod: _, ...q }) => q);
 };
 const KONEC = 'Обведите чёрным и раскрасьте.';
+/** «Как нарисовать кота поэтапно», а с придаточным: «Как поэтапно нарисовать кота, который сидит». */
+export const kakPoetapno = (ris) => { const s = ris.kak.replace(/: \d.*$/, ' легко'); return s.includes(', котор') ? s.replace(' нарисовать', ' поэтапно нарисовать') : `${s} поэтапно`; };
 export const kadrov = (ris) => ris.shagi.length + 1;
 export const kadr = (ris, k) => kadrIz(sloi(ris), k, ris.shagi.length);
 export const gotovo = (ris, lw) => gotovoIz(sloi(ris), lw);

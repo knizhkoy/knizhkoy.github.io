@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { card, fillPics, run, writePdf, writeScene, writeWebp } from './lib/pechat.mjs';
 import { karandash, listok, stol } from './lib/stol.mjs';
-import { dlyaEkrana, gotovo, kadr, kadrov, kontur, listSceny, listShagov, listyObvesti, scena, vseShagi } from './lib/poetapno.mjs';
+import { dlyaEkrana, gotovo, kadr, kadrov, kakPoetapno, kontur, listSceny, listShagov, listyObvesti, scena, vseShagi } from './lib/poetapno.mjs';
 
 const [, , stranica, only] = process.argv;
 const { DOP = {}, GOSTI = {}, LISTY, PAPKA, RISUNKI, SCENY, SEREDINA, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
@@ -27,7 +27,7 @@ const list = (razdel, f, slova, alt, listy, kart, id) => {
 };
 mkdirSync(DIR, { recursive: true });
 for (const [id, ris] of Object.entries(RISUNKI)) {
-  if (!LISTY) list(id, `kak-narisovat-${id}`, 'Шаги и место для рисунка', `${ris.kak.replace(/: \d.*$/, ' легко')} поэтапно`, () => [listShagov(ris)], () => chetyre(ris), id);
+  if (!LISTY) list(id, `kak-narisovat-${id}`, 'Шаги и место для рисунка', kakPoetapno(ris), () => [listShagov(ris)], () => chetyre(ris), id);
   if (!LISTY) list(id, `obvedi-${id}`, 'Обведи и раскрась, 2 листа', `${ris.name}: обвести по пунктиру и раскрасить`, () => listyObvesti(ris), () => kontur(ris), id);
   if (!nado(id)) continue;
   jobs.push((pg) => { const { w, h, svg } = vseShagi(ris, LISTY ? 320 : 400); return writeScene(pg, `${DIR}kak-narisovat-${id}-poetapno.webp`, svg, w, h); });
