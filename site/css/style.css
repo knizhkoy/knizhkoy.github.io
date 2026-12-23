@@ -546,10 +546,17 @@ h1, h2 { overflow-wrap: break-word; }
 /* Своя надпись из букв для вырезания: листы рядом, как на столе */
 /* Письмо: слева слова, справа лист; на телефоне лист сверху */
 .pismo-kit { display: grid; gap: 18px; }
+.gramota .galka { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; cursor: pointer; }
+.gramota .galka input { flex: none; width: 22px; height: 22px; min-height: 0; margin: 1px 0 0; accent-color: #b30062; }
+.gramota select:disabled { opacity: 0.45; }
+.gramota [hidden] { display: none; }
 .pismo-kit .gramota-view { order: -1; margin: 0; }
 .pismo-kit .gramota-view svg { max-width: 300px; margin: 0 auto; }
 @media (min-width: 900px) { .pismo-kit { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; } .pismo-kit .gramota-view { order: 0; position: sticky; top: 16px; } .pismo-kit .gramota-view svg { max-width: none; } }
 #nadpis .gramota, #cvetok .gramota { grid-template-columns: 1fr 1fr; }
+#titul { grid-template-columns: 1fr 1fr; }
+#titul .full { grid-column: 1 / -1; }
+#titul textarea { field-sizing: content; min-height: 46px; }
 #nadpis .full, #cvetok .full { grid-column: 1 / -1; min-width: 0; }
 .nadpis-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
 .nadpis-view.lezha { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
@@ -675,6 +682,10 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 .risuem svg { display: block; width: 100%; max-height: calc(100dvh - 250px); border: 1px solid #c9c5b8; background: #fff; }
 .risuem .risuem-slova { justify-content: center; min-height: 3em; margin: 8px 0 4px; font-size: 18px; text-align: center; }
 .risuem .risuem-knopki { justify-content: space-between; }
+.pics.tituly { grid-template-columns: repeat(auto-fill, minmax(min(46%, 164px), 1fr)); }
+.pics.tituly a:first-of-type::after { content: "Скачать PDF"; }
+.pics.tituly .word { flex: none; padding: 9px 8px; border-top: 2px solid #121212; background: #ffd200; font-weight: 700; text-align: center; }
+.pics.tituly .word::after { content: none; }
 .pics.vybor { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 .pics.vybor a { padding: 6px 6px 8px; font-size: 15px; text-align: center; }
 .pics.mini { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

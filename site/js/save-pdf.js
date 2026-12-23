@@ -1,9 +1,10 @@
-// Отдать готовый PDF человеку: на айфоне — через меню «Сохранить в Файлах» или «Напечатать», на остальных — скачать.
+// Отдать готовый файл человеку: на айфоне — через меню «Сохранить в Файлах» или «Напечатать», на остальных — скачать.
 import { IOS, saveOnIphone } from './pick.js';
 
 let lastUrl = null;
-export function savePdf(bytes, name, near) {
-  const file = new File([bytes], name, { type: 'application/pdf' });
+export const savePdf = (bytes, name, near) => otdat(new File([bytes], name, { type: 'application/pdf' }), near);
+export const saveWord = (bytes, name, near) => otdat(new File([bytes], name, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), near);
+function otdat(file, near) {
   if (IOS && navigator.canShare?.({ files: [file] })) return saveOnIphone(file, near);
   skachat(file);
 }

@@ -1159,6 +1159,25 @@ test('библиотека: поиск и кнопки тем находят л�
   await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
 });
 
+test('титульный лист: своё видно сразу, Word и PDF скачиваются', async ({ page }) => {
+  await page.goto('shablony/titulnyy-list-referata/');
+  const list = page.locator('#titul-view');
+  await expect(list).toContainText('«Крещение Руси»');
+  await page.fill('#titul [name="tema"]', 'Озеро Байкал');
+  await page.fill('#titul [name="predmet"]', 'География');
+  await expect(list).toContainText('по географии');
+  await page.selectOption('#titul [name="gde"]', 'kolledzh'); // нетронутые образцы меняются, вписанное остаётся
+  await expect(list).toContainText('Выполнил: студент группы ИС-21');
+  await expect(list).toContainText('«Озеро Байкал»');
+  for (const [knopka, nachalo, konec] of [['Скачать Word', 'PK', 'docx'], ['Скачать PDF', '%PDF', 'pdf']]) {
+    const wait = page.waitForEvent('download');
+    await page.locator('#titul').getByRole('button', { name: knopka }).click();
+    const fayl = await wait;
+    expect(fayl.suggestedFilename()).toBe(`Титульный лист Озеро Байкал.${konec}`);
+    expect(readFileSync(await fayl.path()).subarray(0, nachalo.length).toString()).toBe(nachalo);
+  }
+});
+
 test('раскраски: выбранные листы скачиваются одним альбомом', async ({ page }) => {
   await page.goto('shablony/raskraski/mashiny/');
   await expect(page.locator('#albom')).toBeHidden();

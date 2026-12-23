@@ -1,4 +1,5 @@
-// Ширина букв PT Sans (тысячные доли размера) — чтобы строки письма на экране и в PDF рвались одинаково: site/js/engine/shirina.js
+// Ширина букв (тысячные доли размера) — чтобы строки на экране, в PDF и в Word рвались одинаково: site/js/engine/shirina.js и shirina-times.js.
+// Liberation Serif — свободный шрифт, буквы той же ширины, что у Times New Roman.
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as fontkit from '../site/vendor/fontkit.es.min.js';
 
@@ -8,8 +9,9 @@ const ryad = (file) => {
   const font = kit.create(new Uint8Array(readFileSync(file)));
   return OTREZKI.map(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => Math.round((font.glyphForCodePoint(a + i).advanceWidth * 1000) / font.unitsPerEm)));
 };
-const [plain, bold] = ['Regular', 'Bold'].map((n) => ryad(`site/fonts/PTSans-${n}.ttf`));
-writeFileSync('site/js/engine/shirina.js', `// Ширина букв PT Sans. Собирает scripts/make-shirina.mjs, руками не править.
+const sobrat = (shrift, fayl, imya) => {
+  const [plain, bold] = ['Regular', 'Bold'].map((n) => ryad(`site/fonts/${shrift}-${n}.ttf`));
+  writeFileSync(`site/js/engine/${fayl}`, `// Ширина букв ${imya}. Собирает scripts/make-shirina.mjs, руками не править.
 const OTREZKI = ${JSON.stringify(OTREZKI.map(([a]) => a))};
 const PLAIN = ${JSON.stringify(plain)};
 const BOLD = ${JSON.stringify(bold)};
@@ -17,4 +19,7 @@ const bukva = (t, kod) => { for (let i = OTREZKI.length - 1; i >= 0; i--) if (ko
 /** Ширина строки в тех же единицах, что и size. */
 export const shirina = (s, size, bold = false) => { let w = 0; for (const c of s) w += bukva(bold ? BOLD : PLAIN, c.codePointAt(0)); return (w * size) / 1000; };
 `);
-console.log('букв', plain.flat().length);
+  console.log(fayl, plain.flat().length);
+};
+sobrat('PTSans', 'shirina.js', 'PT Sans');
+sobrat('LiberationSerif', 'shirina-times.js', 'Times New Roman');
