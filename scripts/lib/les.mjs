@@ -1,9 +1,11 @@
 // Лес, снег и огород для больших рисунков по шагам: миллиметры листа 297 × 210
-import { ch, cvet, krug, kudri, lin, list, luchi, na, perenos } from './poetapno.mjs';
+import { ch, cvet, krug, kudri, lin, list, luchi, na, oblako, perenos } from './poetapno.mjs';
 
 /** Небо на весь лист. */
 export const ves = (c) => cvet('M0 0H297V210H0Z', c);
 export const solnce = (x, y, r = 15) => [na(krug(x, y, r), '#ffd34d'), lin(luchi(x, y, r * 1.33, r * 1.8, 12), '#e8a81c')];
+/** Облака: [x, y, размер]. */
+export const oblaka = (vse, c = '#fff') => na(vse.map(([x, y, k]) => oblako(x, y, k)).join(''), c);
 export const elka = (x, y, k, c = '#4f9a5b') => na(perenos('M0 -60L15 -36H8L22 -16H12L28 6H4V16H-4V6H-28L-12 -16H-22L-8 -36H-15Z', x, y, k), c);
 /** Ёлка с белой шапкой и снегом на ветках. */
 export const elkaSneg = (x, y, k, c) => [elka(x, y, k, c), na(perenos('M0 -60L8.700 -46Q6 -43 3.500 -46Q0 -42 -3.500 -46Q-6 -43 -8.700 -46Z', x, y, k), '#fff')];

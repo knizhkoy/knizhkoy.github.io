@@ -169,6 +169,11 @@ export const scena = (sc, risunki, cvetnoj, lw = 1.1) => {
   const svoi = (q = []) => gotovoIz(vid(q.flat(9)), lw);
   return svoi(sc.niz) + sc.sostav.filter((q) => !q[4]).map(odno).join('') + svoi(sc.verh) + sc.sostav.filter((q) => q[4]).map(odno).join('');
 };
+/** Большой рисунок в четыре шага: главный герой, кто рядом, всё вокруг, цвет. */
+export const scenaPoShagam = (sc, risunki) => {
+  const kadry = [{ ...sc, niz: [], verh: [], sostav: [sc.sostav[sc.glavnyy ?? 0]] }, { ...sc, niz: [] }, sc, sc];
+  return { w: 1188, h: 840, svg: `<svg width="1188" height="840" viewBox="0 0 594 420"><rect width="594" height="420" fill="#fff"/>${kadry.map((q, i) => { const [x, y] = [(i % 2) * 297, Math.floor(i / 2) * 210]; return `<svg x="${x + 6}" y="${y + 5}" width="285" height="200" viewBox="0 0 297 210">${scena(q, risunki, i === 3, 1.600)}</svg>${nomer(x + 17, y + 17, i + 1, 11)}`; }).join('')}<path d="M297 6V414M6 210H588" stroke="#b4bac2" stroke-width="1"/></svg>` };
+};
 export const listSceny = (sc, risunki, cvetnoj) => sheet(L, scena(sc, risunki, cvetnoj));
 
 /** Маленькие рисунки рядами: spisok — [подпись, рисунок]; kegl 0 — без подписей, imena false — линейка вместо подписи, vb — какая часть поля видна. */

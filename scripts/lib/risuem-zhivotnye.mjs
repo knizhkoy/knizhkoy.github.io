@@ -1,6 +1,6 @@
 // Как нарисовать животных: 36 зверей, птиц и насекомых, каждый в три шага. Как устроено описание — в poetapno.mjs.
 import { P, sheet, text } from './listy.mjs';
-import { beryoza, elka, grib, solnce, trava, ves, zabor } from './les.mjs';
+import { beryoza, elka, grib, oblaka, solnce, trava, ves, zabor } from './les.mjs';
 import { listyMini, mesto, podpis } from './mini.mjs';
 import { bezVerha, ch, cvet, cvetik, G, glaz, gotovo, kontur, kray, krug, kudri, lin, list, listok, M, na, oblako, odin, oval, para, perenos, pod, podlin, poloski, pr, puh2, romashka, RUM, S, simm, truba, ulybka } from './poetapno.mjs';
 import { RISUNKI as LEGKIE } from './risuem-legkie.mjs';
@@ -220,7 +220,6 @@ export const RISUNKI = {
 
 /* Большие рисунки на лист: миллиметры 297 × 210. */
 const saray = (x, y, k = 1) => [na(perenos('M-40 0V-46L0 -78L40 -46V0Z', x, y, k), '#d9584f'), na(perenos('M-46 -42L0 -80L46 -42L42 -37L0 -71L-42 -37Z', x, y, k), BEL), na(perenos('M-17 0V-34H17V0Z', x, y, k), BEL), lin(perenos('M-17 0L17 -34M17 0L-17 -34M0 -34V0', x, y, k)), na(perenos('M-7 -46H7V-57H-7Z', x, y, k), GOL)];
-const oblaka = (vse) => na(vse.map(([x, y, k]) => oblako(x, y, k)).join(''), BEL);
 /** Дерево саванны: плоская крона зонтиком. */
 const zont = (x, y, k = 1) => [na(perenos('M-4 0Q-1 -30 -14 -52L-9 -55Q0 -42 2 -34Q7 -46 18 -55L23 -52Q8 -32 7 0Z', x, y, k), '#a9764b'), na(perenos('M-44 -50C-46 -62 -30 -66 -26 -66C-20 -78 6 -80 12 -70C24 -78 46 -70 46 -58C54 -56 52 -48 44 -48H-36C-41 -48 -44 -49 -44 -50Z', x, y, k), '#9dbb54')];
 const vodorosl = (x, y, h, c = ZEL2) => [0, 1, 2].map((i) => na(truba([[x + i * 9, y], [x + i * 9 - 5, y - h * 0.330 * (1 - i * 0.120)], [x + i * 9 + 5, y - h * 0.660 * (1 - i * 0.120)], [x + i * 9 - 1, y - h * (1 - i * 0.120)]], 3.600, 1.800), c));

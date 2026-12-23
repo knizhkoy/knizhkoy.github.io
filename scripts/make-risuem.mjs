@@ -3,10 +3,10 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { card, fillPics, run, writePdf, writeScene, writeWebp } from './lib/pechat.mjs';
 import { karandash, listok, stol } from './lib/stol.mjs';
-import { dlyaEkrana, gotovo, kadr, kadrov, kakPoetapno, kontur, listSceny, listShagov, listyObvesti, scena, vseShagi } from './lib/poetapno.mjs';
+import { dlyaEkrana, gotovo, kadr, kadrov, kakPoetapno, kontur, listSceny, listShagov, listyObvesti, scena, scenaPoShagam, vseShagi } from './lib/poetapno.mjs';
 
 const [, , stranica, only] = process.argv;
-const { DOP = {}, GOSTI = {}, KARANDASHI = [[196, 330, -7, '#e0354a'], [322, 322, 5, '#4a86c8'], [322, 20, 7, '#6bb36b', 66]], LISTY, PAPKA, RISUNKI, SCENY, SEREDINA, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
+const { DOP = {}, GOSTI = {}, KARANDASHI = [[196, 330, -7, '#e0354a'], [322, 322, 5, '#4a86c8'], [322, 20, 7, '#6bb36b', 66]], LISTY, PAPKA, PO_SHAGAM, RISUNKI, SCENY, SEREDINA, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
 const VSE = { ...GOSTI, ...RISUNKI }; // «гости» — рисунки с других страниц: нужны только большим рисункам
 const DIR = `site/shablony/${PAPKA}/`;
 const s1 = (s) => s[0].toLowerCase() + s.slice(1);
@@ -37,6 +37,7 @@ for (const [id, sc] of Object.entries(SCENY)) {
   list(id, `risunok-${id}`, 'Цветной, А4', `${sc.alt}, цветной`, () => [listSceny(sc, VSE, true)], () => vKvadrat(sc, true), id);
   list(id, `risunok-${id}-raskraska`, 'Контур, раскрасить', `${sc.alt}, раскраска`, () => [listSceny(sc, VSE, false)], () => vKvadrat(sc, false), id);
   if (nado(id)) jobs.push((pg) => writeScene(pg, `${DIR}risunok-${id}-bolshoj.webp`, `<svg width="1188" height="840" viewBox="0 0 297 210">${scena(sc, VSE, true)}</svg>`, 1188, 840));
+  if (nado(id) && PO_SHAGAM) jobs.push((pg) => { const { w, h, svg } = scenaPoShagam(sc, VSE); return writeScene(pg, `${DIR}risunok-${id}-po-shagam.webp`, svg, w, h); });
 }
 for (const [id, q] of Object.entries(DOP)) {
   list(id, `risunok-${id}`, q.slova, q.alt, q.listy, q.kart, id);
