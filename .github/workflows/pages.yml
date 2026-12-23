@@ -30,8 +30,12 @@ jobs:
 
   # Сайт глазами посетителя в настоящих браузерах: Chromium, WebKit (движок Safari) и «iPhone».
   # Что-то сломано — сайт не выкладывается, в интернете остаётся прежняя рабочая версия.
+  # Браузеры уже стоят в готовом образе Playwright: установка на сервере зависала на десятки минут.
+  # Номер образа — тот же, что у @playwright/test в package-lock.json; обновили пакет — поменять и здесь.
   e2e:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -39,20 +43,6 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      # Скачивание браузеров иногда зависает на десятки минут: через 4 минуты бросить и начать заново
-      - id: brauzery
-        run: npx playwright install --with-deps chromium webkit
-        timeout-minutes: 4
-        continue-on-error: true
-      # Зависшая установка держит замок apt, и вторая попытка сразу падает: сначала её снять
-      - if: steps.brauzery.outcome != 'success'
-        run: |
-          sudo killall -9 -q apt-get apt dpkg node || true
-          sleep 3
-          sudo rm -f /var/lib/dpkg/lock* /var/lib/apt/lists/lock /var/cache/apt/archives/lock
-          sudo dpkg --configure -a || true
-          npx playwright install --with-deps chromium webkit
-        timeout-minutes: 12
       - run: npm run e2e
 
   deploy:
