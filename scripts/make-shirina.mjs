@@ -1,5 +1,5 @@
-// Ширина букв (тысячные доли размера) — чтобы строки на экране, в PDF и в Word рвались одинаково: site/js/engine/shirina.js и shirina-times.js.
-// Liberation Serif — свободный шрифт, буквы той же ширины, что у Times New Roman.
+// Ширина букв (тысячные доли размера) — чтобы строки на экране, в PDF и в Word рвались одинаково: site/js/engine/shirina.js, shirina-times.js и shirina-arial.js.
+// Liberation Serif — свободный шрифт, буквы той же ширины, что у Times New Roman. Наклонный Arial меряем прямо в Windows: сайту нужны только числа.
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as fontkit from '../site/vendor/fontkit.es.min.js';
 
@@ -9,17 +9,18 @@ const ryad = (file) => {
   const font = kit.create(new Uint8Array(readFileSync(file)));
   return OTREZKI.map(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => Math.round((font.glyphForCodePoint(a + i).advanceWidth * 1000) / font.unitsPerEm)));
 };
-const sobrat = (shrift, fayl, imya) => {
-  const [plain, bold] = ['Regular', 'Bold'].map((n) => ryad(`site/fonts/${shrift}-${n}.ttf`));
+const sobrat = (shrifty, fayl, imya) => {
+  const [plain, bold] = shrifty.map(ryad);
   writeFileSync(`site/js/engine/${fayl}`, `// Ширина букв ${imya}. Собирает scripts/make-shirina.mjs, руками не править.
 const OTREZKI = ${JSON.stringify(OTREZKI.map(([a]) => a))};
 const PLAIN = ${JSON.stringify(plain)};
-const BOLD = ${JSON.stringify(bold)};
-const bukva = (t, kod) => { for (let i = OTREZKI.length - 1; i >= 0; i--) if (kod >= OTREZKI[i]) return t[i][kod - OTREZKI[i]] ?? 600; return 600; };
+${bold ? `const BOLD = ${JSON.stringify(bold)};\n` : ''}const bukva = (t, kod) => { for (let i = OTREZKI.length - 1; i >= 0; i--) if (kod >= OTREZKI[i]) return t[i][kod - OTREZKI[i]] ?? 600; return 600; };
 /** Ширина строки в тех же единицах, что и size. */
-export const shirina = (s, size, bold = false) => { let w = 0; for (const c of s) w += bukva(bold ? BOLD : PLAIN, c.codePointAt(0)); return (w * size) / 1000; };
+export const shirina = (s, size${bold ? ', bold = false' : ''}) => { let w = 0; for (const c of s) w += bukva(${bold ? 'bold ? BOLD : PLAIN' : 'PLAIN'}, c.codePointAt(0)); return (w * size) / 1000; };
 `);
   console.log(fayl, plain.flat().length);
 };
-sobrat('PTSans', 'shirina.js', 'PT Sans');
-sobrat('LiberationSerif', 'shirina-times.js', 'Times New Roman');
+const para = (shrift) => ['Regular', 'Bold'].map((n) => `site/fonts/${shrift}-${n}.ttf`);
+sobrat(para('PTSans'), 'shirina.js', 'PT Sans');
+sobrat(para('LiberationSerif'), 'shirina-times.js', 'Times New Roman');
+sobrat(['C:/Windows/Fonts/ariali.ttf'], 'shirina-arial.js', 'наклонного Arial');

@@ -1159,6 +1159,47 @@ test('библиотека: поиск и кнопки тем находят л�
   await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
 });
 
+test('рамка по ГОСТу: штамп меняется сразу, Word и PDF скачиваются; простая рамка для Word', async ({ page }) => {
+  await page.goto('shablony/ramka-po-gostu/', { waitUntil: 'networkidle' });
+  const pole = (n) => page.locator(`#gost [name="${n}"]`);
+  const skachat = async (forma, name) => { const wait = page.waitForEvent('download'); await page.locator(forma).getByRole('button', { name }).click(); const f = await wait; return [f.suggestedFilename(), readFileSync(await f.path())]; };
+  await expect(page.locator('#gost-shtamp svg')).toHaveCount(2); // первый лист и следующие
+  await pole('nazvanie').fill('Мост через реку');
+  await pole('shifr').fill('ДП.08.02.01 ПЗ');
+  await expect(page.locator('#gost-shtamp')).toContainText('Мост через реку');
+  await expect(page.locator('#gost-view')).toContainText('ДП.08.02.01 ПЗ');
+  let [imya, b] = await skachat('#gost', 'Скачать Word');
+  expect(imya).toBe('Рамка Мост через реку.docx');
+  expect(b.toString('utf8')).toContain('ДП.08.02.01 ПЗ'); // внутри файла текст без сжатия
+  [imya, b] = await skachat('#gost', 'Скачать PDF');
+  expect(imya).toBe('Рамка Мост через реку.pdf');
+  expect((await PDFDocument.load(b)).getPageCount()).toBe(2);
+
+  await pole('vid').selectOption('chertezh');
+  await expect(pole('massa')).toBeVisible();
+  await expect(pole('nazvanie')).toHaveValue('Мост через реку'); // своё не пропало
+  await expect(pole('list')).toHaveValue('1'); // а образец сменился
+  await pole('format').selectOption('a3');
+  expect((await PDFDocument.load((await skachat('#gost', 'Скачать PDF'))[1])).getPage(0).getWidth()).toBeCloseTo(1190.55, 0);
+  await pole('vid').selectOption('pusto');
+  await expect(pole('nazvanie')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Очистить штамп' })).toBeHidden();
+  await expect(page.locator('#gost-shtamp svg')).toHaveCount(0);
+  await pole('vid').selectOption('zapiska'); // А3 у записки не бывает
+  await expect(pole('format')).toHaveValue('a4');
+  await page.getByRole('button', { name: 'Очистить штамп' }).click();
+  await expect(pole('nazvanie')).toHaveValue('');
+  await expect(page.locator('#gost-shtamp')).toContainText('Разраб.');
+
+  await page.goto('shablony/ramka-v-word/', { waitUntil: 'networkidle' });
+  await page.selectOption('#granicy [name="stranicy"]', 'notFirstPage');
+  await page.selectOption('#granicy [name="cvet"]', 'siniy');
+  await expect(page.locator('#granicy-view svg')).toHaveAttribute('aria-label', 'Рамка: двойная, синий, на всех, кроме первой');
+  [imya, b] = await skachat('#granicy', 'Скачать Word');
+  expect(imya).toBe('Рамка двойная.docx');
+  expect(b.toString('utf8')).toContain('<w:pgBorders w:display="notFirstPage" w:offsetFrom="page"><w:top w:val="double" w:sz="12" w:space="23" w:color="1F3FA8"/>');
+});
+
 test('титульный лист: своё видно сразу, Word и PDF скачиваются', async ({ page }) => {
   await page.goto('shablony/titulnyy-list-referata/');
   const list = page.locator('#titul-view');
@@ -1759,7 +1800,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'foto-v-ramku'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'foto-v-ramku'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рамка по ГОСТу А4 со штампом: скачать Word и PDF, заполнить | Книжкой</title>
+<meta name="description" content="Рамка А4 и А3 со штампом по ГОСТу для курсовой, диплома и чертежа. Впишите свои данные и скачайте Word или PDF. Размеры рамки и штампа, образец заполнения.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/ramka-po-gostu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/ramka-po-gostu/">
+<meta property="og:title" content="Рамка по ГОСТу А4 со штампом: скачать Word и PDF, заполнить">
+<meta property="og:description" content="Рамка А4 и А3 со штампом по ГОСТу для курсовой, диплома и чертежа. Впишите свои данные и скачайте Word или PDF. Размеры рамки и штампа, образец заполнения.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-ramka-po-gostu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Рамка по ГОСТу со штампом","item":"https://xn--f1adebcpk.xn--p1ai/shablony/ramka-po-gostu/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Рамка по ГОСТу со штампом</h1>
+  <p>Впишите название, шифр и фамилии, и рамка готова: для курсовой, диплома, пояснительной записки, чертежа и уроков черчения. Скачайте Word или PDF. Бесплатно и без регистрации.</p>
+
+  <h2 id="sdelat">Заполнить штамп онлайн</h2>
+  <div class="pismo-kit">
+  <form id="gost" class="gramota">
+    <label class="full">Что за работа <select name="vid"><option value="zapiska">Курсовая, диплом, пояснительная записка</option><option value="chertezh">Чертёж или схема: большой штамп</option><option value="shkola">Школьный чертёж</option><option value="dalshe">Только следующие листы: узкий штамп</option><option value="pusto">Рамка без штампа, для титульного листа</option></select></label>
+    <label class="full">Лист <select name="format"><option value="a4">А4, вертикально</option><option value="a4-lezha">А4, горизонтально</option><option value="a3">А3</option></select></label>
+    <div id="gost-shtamp" class="full"></div>
+    <label class="full" data-dlya="zapiska dalshe chertezh">Обозначение (шифр) <input name="shifr" value="КП.09.02.07.21.15 ПЗ" maxlength="60" autocomplete="off"></label>
+    <label class="full" data-dlya="zapiska chertezh shkola"><span data-slovo="nazvanie">Название работы</span> <textarea name="nazvanie" rows="2" maxlength="250" autocomplete="off">Разработка сайта школьной библиотеки</textarea></label>
+    <label data-dlya="zapiska chertezh shkola"><span data-slovo="razrab">Разработал</span> <input name="razrab" value="Иванов И. И." maxlength="60" autocomplete="off"></label>
+    <label data-dlya="zapiska chertezh shkola">Проверил <input name="prov" value="Петрова А. С." maxlength="60" autocomplete="off"></label>
+    <label data-dlya="chertezh">Технический контроль <input name="tkontr" value="" maxlength="60" autocomplete="off"></label>
+    <label data-dlya="zapiska chertezh">Нормоконтроль <input name="nkontr" value="" maxlength="60" autocomplete="off"></label>
+    <label data-dlya="zapiska chertezh">Утвердил <input name="utv" value="" maxlength="60" autocomplete="off"></label>
+    <label class="full" data-dlya="zapiska chertezh shkola"><span data-slovo="org">Колледж или вуз, группа</span> <input name="org" value="Городской колледж, гр. ИС-21" maxlength="120" autocomplete="off"></label>
+    <label data-dlya="shkola">Дата <input name="data" value="15.01.27" maxlength="12" autocomplete="off"></label>
+    <label data-dlya="zapiska chertezh">Литера <input name="lit" value="У" maxlength="3" autocomplete="off"></label>
+    <label data-dlya="zapiska dalshe chertezh"><span data-slovo="list">Номер первого листа</span> <input name="list" value="2" maxlength="4" autocomplete="off" inputmode="numeric"></label>
+    <label data-dlya="zapiska chertezh">Всего листов <input name="listov" value="25" maxlength="4" autocomplete="off" inputmode="numeric"></label>
+    <label data-dlya="chertezh shkola">Материал <input name="material" value="Сталь 45 ГОСТ 1050-2013" maxlength="60" autocomplete="off"></label>
+    <label data-dlya="chertezh">Масса <input name="massa" value="1,2" maxlength="12" autocomplete="off"></label>
+    <label data-dlya="chertezh shkola">Масштаб <input name="masshtab" value="1:1" maxlength="12" autocomplete="off"></label>
+    <label data-dlya="shkola">Номер чертежа <input name="nomer" value="3" maxlength="12" autocomplete="off"></label>
+    <label class="full galka" data-dlya="zapiska dalshe chertezh"><input type="checkbox" name="bok"> <span>Добавить графы слева от рамки: «Инв. № подл.», «Подп. и дата» и другие. В учебной работе они нужны редко</span></label>
+    <p class="full"><button class="btn primary" type="submit">Скачать Word</button> <button class="btn" type="button" data-pdf>Скачать PDF</button> <button class="btn" type="button" data-pusto data-dlya="zapiska dalshe chertezh shkola">Очистить штамп</button></p>
+    <p id="gost-note" class="full" role="status"></p>
+  </form>
+  <div id="gost-view" class="gramota-view"></div>
+  </div>
+  <p>В файле Word для курсовой уже есть содержание, введение, разделы и список источников: замените слова на свои. Рамка появится на каждом новом листе сама, номера листов тоже. Всё, что вы вписали, остаётся на вашем устройстве.</p>
+
+  <h2 id="gotovye">Скачать готовую рамку с пустым штампом</h2>
+  <p>PDF напечатайте и заполните штамп от руки. В Word впишите всё на компьютере: номера листов программа проставит сама.</p>
+  <!-- kletki:stoya -->
+  <ul class="pics tituly">
+    <li><a href="ramka-dlya-kursovoy-po-gostu.pdf" download><img src="ramka-dlya-kursovoy-po-gostu.webp" width="632" height="894" alt="Рамка по ГОСТу: для курсовой, диплома и пояснительной записки, штамп 185 на 40 мм" loading="lazy"><span>Курсовая и диплом, первый лист и следующие</span></a><a class="word" href="ramka-dlya-kursovoy-po-gostu.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-uzkiy-shtamp.pdf" download><img src="ramka-a4-uzkiy-shtamp.webp" width="632" height="894" alt="Рамка по ГОСТу: для второго и следующих листов, штамп 185 на 15 мм" loading="lazy"><span>Следующие листы, узкий штамп</span></a><a class="word" href="ramka-a4-uzkiy-shtamp.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-dlya-chertezha.pdf" download><img src="ramka-a4-dlya-chertezha.webp" width="632" height="894" alt="Рамка по ГОСТу: для чертежа А4, основная надпись 185 на 55 мм" loading="lazy"><span>Чертёж А4, большой штамп</span></a><a class="word" href="ramka-a4-dlya-chertezha.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-shkolnyy-chertezh.pdf" download><img src="ramka-a4-shkolnyy-chertezh.webp" width="632" height="894" alt="Рамка по ГОСТу: для школьного чертежа А4, штамп 145 на 22 мм" loading="lazy"><span>Школьный чертёж А4</span></a><a class="word" href="ramka-a4-shkolnyy-chertezh.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-bez-shtampa.pdf" download><img src="ramka-a4-bez-shtampa.webp" width="632" height="894" alt="Рамка по ГОСТу: А4 без штампа, поля 20 и 5 мм" loading="lazy"><span>Без штампа, для титульного листа</span></a><a class="word" href="ramka-a4-bez-shtampa.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-dlya-kursovoy-po-gostu-s-grafami.pdf" download><img src="ramka-dlya-kursovoy-po-gostu-s-grafami.webp" width="632" height="894" alt="Рамка по ГОСТу: для курсовой и диплома, с дополнительными графами слева" loading="lazy"><span>Курсовая и диплом, с графами слева</span></a><a class="word" href="ramka-dlya-kursovoy-po-gostu-s-grafami.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-dlya-chertezha-s-grafami.pdf" download><img src="ramka-a4-dlya-chertezha-s-grafami.webp" width="632" height="894" alt="Рамка по ГОСТу: для чертежа А4, с дополнительными графами слева" loading="lazy"><span>Чертёж А4, с графами слева</span></a><a class="word" href="ramka-a4-dlya-chertezha-s-grafami.docx" download>Скачать Word</a></li>
+  </ul>
+  <!-- /kletki:stoya -->
+  <h3 id="gorizontalnye">Рамки А3 и горизонтальные А4</h3>
+  <!-- kletki:lezha -->
+  <ul class="pics tituly shire">
+    <li><a href="ramka-a3-dlya-chertezha.pdf" download><img src="ramka-a3-dlya-chertezha.webp" width="894" height="632" alt="Рамка по ГОСТу: для чертежа А3, основная надпись 185 на 55 мм" loading="lazy"><span>Чертёж А3, большой штамп</span></a><a class="word" href="ramka-a3-dlya-chertezha.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a3-dlya-chertezha-s-grafami.pdf" download><img src="ramka-a3-dlya-chertezha-s-grafami.webp" width="894" height="632" alt="Рамка по ГОСТу: для чертежа А3, с дополнительными графами слева" loading="lazy"><span>Чертёж А3, с графами слева</span></a><a class="word" href="ramka-a3-dlya-chertezha-s-grafami.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a3-bez-shtampa.pdf" download><img src="ramka-a3-bez-shtampa.webp" width="894" height="632" alt="Рамка по ГОСТу: А3 без штампа, поля 20 и 5 мм" loading="lazy"><span>А3 без штампа</span></a><a class="word" href="ramka-a3-bez-shtampa.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-gorizontalnaya-dlya-chertezha.pdf" download><img src="ramka-a4-gorizontalnaya-dlya-chertezha.webp" width="894" height="632" alt="Рамка по ГОСТу: горизонтальная рамка А4 для чертежа, штамп 185 на 55 мм" loading="lazy"><span>А4 горизонтально, большой штамп</span></a><a class="word" href="ramka-a4-gorizontalnaya-dlya-chertezha.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-gorizontalnaya-shkolnyy-chertezh.pdf" download><img src="ramka-a4-gorizontalnaya-shkolnyy-chertezh.webp" width="894" height="632" alt="Рамка по ГОСТу: горизонтальная рамка А4 для школьного чертежа, штамп 145 на 22 мм" loading="lazy"><span>А4 горизонтально, школьный чертёж</span></a><a class="word" href="ramka-a4-gorizontalnaya-shkolnyy-chertezh.docx" download>Скачать Word</a></li>
+    <li><a href="ramka-a4-gorizontalnaya-bez-shtampa.pdf" download><img src="ramka-a4-gorizontalnaya-bez-shtampa.webp" width="894" height="632" alt="Рамка по ГОСТу: горизонтальная рамка А4 без штампа" loading="lazy"><span>А4 горизонтально, без штампа</span></a><a class="word" href="ramka-a4-gorizontalnaya-bez-shtampa.docx" download>Скачать Word</a></li>
+  </ul>
+  <!-- /kletki:lezha -->
+
+  <h2 id="razmery">Размеры рамки А4 по ГОСТу</h2>
+  <p><img src="razmery-ramki-po-gostu-a4.webp" width="1200" height="1040" alt="Размеры рамки А4 по ГОСТу: слева 20 мм, сверху, справа и снизу по 5 мм, штамп 185 на 40 мм внизу справа" loading="lazy" style="max-width:100%;height:auto;border:2px solid #121212"></p>
+  <p>Поля у рамки всегда одни: слева 20 мм, с остальных сторон по 5 мм. Поэтому сама рамка на листе А4 получается 185 × 287 мм, на горизонтальном А4 272 × 200 мм, на листе А3 395 × 287 мм.</p>
+  <table class="sheets">
+    <tr><th>Штамп</th><th>Размер</th><th>Где ставят</th></tr>
+    <tr><td>Форма 1</td><td>185 × 55 мм</td><td>Чертежи и схемы</td></tr>
+    <tr><td>Форма 2</td><td>185 × 40 мм</td><td>Первый лист записки, курсовой, диплома</td></tr>
+    <tr><td>Форма 2а</td><td>185 × 15 мм</td><td>Второй лист и все следующие</td></tr>
+    <tr><td>Школьный</td><td>145 × 22 мм</td><td>Чертежи на уроках черчения</td></tr>
+  </table>
+  <h3 id="forma-2">Штамп для курсовой: формы 2 и 2а</h3>
+  <p><img src="razmery-shtampa-forma-2-i-2a.webp" width="1200" height="690" alt="Размеры штампа по форме 2 (185 на 40 мм) и по форме 2а (185 на 15 мм): ширина и высота каждой клетки в миллиметрах" loading="lazy" style="max-width:100%;height:auto;border:2px solid #121212"></p>
+  <h3 id="forma-1">Штамп для чертежа: форма 1</h3>
+  <p><img src="razmery-shtampa-forma-1.webp" width="1200" height="520" alt="Размеры основной надписи чертежа по форме 1: 185 на 55 мм, ширина и высота каждой клетки в миллиметрах" loading="lazy" style="max-width:100%;height:auto;border:2px solid #121212"></p>
+  <p>Высота строк слева везде 5 мм. На чертеже есть ещё одна рамка, в левом верхнем углу: 70 × 14 мм. В ней то же обозначение, но вверх ногами.</p>
+  <h3 id="shkolnyy">Школьный штамп</h3>
+  <p><img src="razmery-shkolnogo-shtampa.webp" width="1200" height="390" alt="Размеры школьного штампа для черчения: 145 на 22 мм, ширина и высота каждой клетки в миллиметрах" loading="lazy" style="max-width:100%;height:auto;border:2px solid #121212"></p>
+  <p>Размеры первых трёх штампов взяты из ГОСТ Р 2.104-2023. Школьный в стандарте не описан, его рисуют по учебным пособиям. Если учитель дал свой образец, делайте по нему.</p>
+
+  <h2 id="zapolnit">Как заполнить штамп</h2>
+  <ul>
+    <li><b>Большая клетка сверху:</b> обозначение, или шифр. Например, «КП.09.02.07.21.15 ПЗ»: курсовой проект, код специальности, группа, номер по списку, пояснительная записка. Порядок цифр у каждого колледжа свой, он есть в методичке.</li>
+    <li><b>Клетка посередине:</b> тема работы или название детали. Без кавычек и без слов «на тему».</li>
+    <li><b>Разраб.</b> это вы, <b>Пров.</b> преподаватель, <b>Н. контр.</b> тот, кто проверяет оформление, <b>Утв.</b> тот, кто утверждает работу. Рядом клетки для подписи и даты, их заполняют ручкой.</li>
+    <li><b>Лит.</b> (литера): в учебных работах обычно пишут «У».</li>
+    <li><b>Лист</b> и <b>Листов:</b> номер листа и сколько их всего. Второе пишут только на первом листе.</li>
+    <li><b>Справа внизу:</b> колледж или вуз и группа.</li>
+    <li><b>Масса, масштаб, материал</b> бывают только на чертеже.</li>
+    <li><b>Изм., Лист, № докум.</b> и пустые строки над ними нужны для исправлений на производстве. В учебной работе их не заполняют.</li>
+  </ul>
+
+  <h2 id="svoy-tekst">Как вставить в рамку готовую работу</h2>
+  <ol>
+    <li>Скачайте Word и откройте его. Лист «Содержание» оставьте, а образец текста, от «Введения» и до конца, выделите и удалите. Рамка и штамп никуда не денутся: они лежат отдельно, в колонтитулах.</li>
+    <li>Скопируйте свою работу и вставьте на это место: Ctrl и V. Рамка появится на всех листах, сколько бы их ни стало.</li>
+    <li>Чтобы поправить слова в штампе, дважды щёлкните по нему. Закончили: дважды щёлкните по тексту. Шифр записан и на первом листе, и на втором: поменяйте в обоих местах.</li>
+    <li>Рамка где-то пропала? Значит, вместе с текстом вставился разрыв раздела. Включите на «Главной» знак ¶, найдите строчку «Разрыв раздела» и удалите её.</li>
+    <li>В конце обновите содержание. Поставьте заголовкам в тексте стили «Заголовок 1» и «Заголовок 2», щёлкните по содержанию правой кнопкой и выберите «Обновить поле»: названия и номера листов встанут сами.</li>
+  </ol>
+
+  <h2 id="nomera">Номера листов в рамке</h2>
+  <p>В нашем файле номер в клетке «Лист» ставит сам Word. Первым считают титульный лист, но номера на нём нет, поэтому на листе с содержанием обычно стоит 2. Есть ещё лист задания? Тогда 3.</p>
+  <p>Чтобы начать с другого числа, измените его в форме. Или в Word: дважды щёлкните по штампу, «Номер страницы», «Формат номеров страниц», «Начать с».</p>
+  <p>В чужой рамке без номеров: щёлкните в клетку «Лист», потом «Номер страницы», «Текущее положение», «Простой номер».</p>
+
+  <h2 id="titulnyy">Рамка на титульном листе</h2>
+  <p>Штампа на титульном листе не бывает. Если в методичке нарисована рамка, скачайте файл «Без штампа». Если нет, оставьте лист чистым. Сам титульный лист можно <a href="../titulnyy-list/">заполнить онлайн</a>.</p>
+
+  <h2 id="pechat">Как напечатать</h2>
+  <p>Печатайте в масштабе 100 %: с настройкой «По размеру листа» рамка уменьшится. До края листа всего 5 мм, и некоторые домашние принтеры туда не достают. Если нижняя линия пропала, включите в настройках принтера печать без полей.</p>
+
+  <h2>Частые вопросы</h2>
+  <div class="faq">
+    <h3>Какая рамка нужна для курсовой?</h3>
+    <p>На первом листе после титульного штамп 185 × 40 мм, на всех следующих узкий, 185 × 15 мм. В форме это «Курсовая, диплом, пояснительная записка»: в файле уже есть оба.</p>
+    <h3>По какому ГОСТу делают рамку?</h3>
+    <p>По ГОСТ Р 2.104-2023, он действует с 1 марта 2024 года. В старых методичках стоит ГОСТ 2.104-2006: рамка и штампы там такие же.</p>
+    <h3>Нужна ли рамка, если работу оформляют по ГОСТ 7.32?</h3>
+    <p>Нет, в нём рамок нет. Рамку со штампом просят там, где записку оформляют как технический документ: в технических колледжах и вузах. Как у вас, написано в методичке.</p>
+    <h3>Каким шрифтом заполнять штамп?</h3>
+    <p>От руки пишут чертёжным шрифтом. В Word обычно берут наклонный Arial, он и стоит в файле. Просят шрифт GOST type A? Выделите слова в штампе и поменяйте.</p>
+    <h3>Можно ли положить А4 горизонтально?</h3>
+    <p>По стандарту чертёж на А4 только вертикальный, а А3 и больше кладут как удобно. На уроках черчения горизонтальный А4 обычно разрешают.</p>
+    <h3>Можно ли сделать с телефона?</h3>
+    <p>Да. Впишите всё в форму и скачайте Word или PDF. Файл Word откроется и в других программах для документов.</p>
+  </div>
+
+  <p class="links">Рядом: <a href="../ramka-v-word/">рамка в Word: как сделать самому</a> · <a href="../titulnyy-list/">титульный лист онлайн</a> · <a href="../ramki-a4/">рамки с рисунками</a> · <a href="../ramki-dlya-proekta/">рамки для проекта</a> · <a href="../../stati/kak-sshit-knigu-iz-listov-a4/">как сшить листы</a></p>
+  <div class="cta">
+    <p>Отправьте страницу в чат группы: рамку просят у всех сразу.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/shtamp.js"></script>
+</body>
+</html>

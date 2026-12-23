@@ -555,9 +555,9 @@ h1, h2 { overflow-wrap: break-word; }
 .pismo-kit .gramota-view svg { max-width: 300px; margin: 0 auto; }
 @media (min-width: 900px) { .pismo-kit { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; } .pismo-kit .gramota-view { order: 0; position: sticky; top: 16px; } .pismo-kit .gramota-view svg { max-width: none; } }
 #nadpis .gramota, #cvetok .gramota { grid-template-columns: 1fr 1fr; }
-#titul, #ramki { grid-template-columns: 1fr 1fr; }
-#titul .full, #ramki .full { grid-column: 1 / -1; }
-#titul textarea, #ramki textarea { field-sizing: content; min-height: 46px; }
+#titul, #ramki, #gost, #granicy { grid-template-columns: 1fr 1fr; }
+#titul .full, #ramki .full, #gost .full, #granicy .full { grid-column: 1 / -1; min-width: 0; }
+#titul textarea, #ramki textarea, #gost textarea { field-sizing: content; min-height: 46px; }
 #nadpis .full, #cvetok .full { grid-column: 1 / -1; min-width: 0; }
 .nadpis-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
 .nadpis-view.lezha { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
@@ -687,6 +687,14 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 .pics.tituly a:first-of-type::after { content: "Скачать PDF"; }
 .pics.tituly .word { flex: none; padding: 9px 8px; border-top: 2px solid #121212; background: #ffd200; font-weight: 700; text-align: center; }
 .pics.tituly .word::after { content: none; }
+.pics.tituly.shire { grid-template-columns: repeat(auto-fill, minmax(min(46%, 232px), 1fr)); }
+/* Рамка по ГОСТу: штамп крупно прямо в форме (на телефоне его двигают вбок), весь лист — рядом */
+#gost-shtamp { overflow-x: auto; }
+#gost-shtamp svg { display: block; width: 100%; min-width: 560px; background: #fff; }
+#gost-shtamp p { margin: 8px 0 4px; font-weight: 600; }
+@media (max-width: 640px) { #gost-shtamp p:first-child::after { content: " (штамп можно двигать вбок)"; font-weight: 400; } }
+.pismo-kit #gost-view, .pismo-kit #granicy-view { order: 0; }
+#granicy-view svg { border: 0; background: none; }
 /* Рамки А4: на карточке PDF, PNG, Word и «Вписать текст» */
 .pics.ramki { grid-template-columns: repeat(auto-fill, minmax(min(46%, 178px), 1fr)); }
 .pics.ramki.shire { grid-template-columns: repeat(auto-fill, minmax(min(46%, 232px), 1fr)); }
