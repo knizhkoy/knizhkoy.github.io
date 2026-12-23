@@ -1,4 +1,5 @@
-// «Рисовать по шагам на экране»: крупный рисунок, слова шага, «Назад» и «Дальше». Рисунки лежат рядом со страницей в risunki.json.
+// «Рисовать по шагам на экране»: крупный рисунок, слова шага, «Назад» и «Дальше».
+// Рисунки лежат рядом со страницей в risunki.json, а у рисунка с другой страницы — в её папке: data-otkuda="../папка/".
 import { kadr } from './engine/shagi.js';
 
 const okno = document.createElement('dialog');
@@ -8,7 +9,7 @@ okno.innerHTML = '<p><b id="risuem-title"></b> <button type="button" class="btn"
 document.body.append(okno);
 const [title, list, slova, schyot] = ['b', '.prosmotr-list', '.risuem-slova', 'small'].map((s) => okno.querySelector(s));
 const [nazad, dalshe] = okno.querySelectorAll('.risuem-knopki button');
-let risunki;
+const spiski = new Map();
 let ris;
 let k = 0;
 let svet = null;
@@ -29,17 +30,19 @@ async function neGasnut() {
   else zamok?.release();
 }
 async function otkryt(knopka) {
+  const papka = knopka.dataset.otkuda ?? '';
+  const id = knopka.dataset.risuem; // пока список грузится, генератор идей мог сменить карточку
   try {
-    risunki ??= await fetch('risunki.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    if (!spiski.has(papka)) spiski.set(papka, await fetch(`${papka}risunki.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))));
   } catch {
     if (knopka.href) return location.assign(knopka.href); // там та же картинка с шагами
     knopka.closest('.risunok').querySelector('button[data-risuem]').textContent = 'Не открылось. Проверьте интернет и нажмите ещё раз';
     return;
   }
-  ris = risunki[knopka.dataset.risuem];
+  ris = spiski.get(papka)[id];
   title.textContent = ris.kak;
   pokazat(0);
-  okno.showModal();
+  if (!okno.open) okno.showModal();
   dalshe.focus();
   neGasnut();
 }
@@ -52,10 +55,13 @@ okno.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') pokazat(k -
 okno.addEventListener('close', () => { svet?.release(); svet = null; });
 document.addEventListener('visibilitychange', () => { if (okno.open && !document.hidden) neGasnut(); });
 
-for (const q of document.querySelectorAll('[data-risuem]')) {
-  q.hidden = false;
-  q.addEventListener('click', (e) => { e.preventDefault(); otkryt(q); });
-}
+for (const q of document.querySelectorAll('[data-risuem][hidden]')) q.hidden = false;
+document.addEventListener('click', (e) => {
+  const q = e.target.closest?.('[data-risuem]');
+  if (!q || e.ctrlKey || e.metaKey || e.shiftKey) return; // с клавишей ссылку открывают в новой вкладке
+  e.preventDefault();
+  otkryt(q);
+});
 const lyuboj = document.querySelector('[data-lyuboj]');
 if (lyuboj) {
   const vse = [...document.querySelectorAll('.vybor [data-risuem]')];

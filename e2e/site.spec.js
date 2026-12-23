@@ -1584,6 +1584,33 @@ test('лёгкие рисунки: картинка и «покажите люб
   await expect(page).toHaveURL(/#grib$/);
 });
 
+test('что нарисовать: карточка идеи открывает шаги с другой страницы, друг видит ту же идею', async ({ page, isMobile }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: async (d) => void (window.sent = `${d.text}\n${d.url ?? ''}`) });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => void (window.sent = t) } });
+  });
+  await page.goto('shablony/chto-narisovat/#ideya=panda.shar.raduga.3');
+  const fraza = page.locator('.ideya-fraza');
+  await expect(fraza).toHaveText('Панда летит на воздушном шаре на радуге');
+  await page.locator('.ideya-karty a').first().click();
+  const okno = page.locator('dialog.risuem');
+  await expect(okno.locator('#risuem-title')).toHaveText('Как нарисовать панду');
+  await okno.locator('[data-zakryt]').click();
+  await page.getByRole('button', { name: 'Сменить место' }).click();
+  await expect(fraza).toHaveText(/^Панда летит на воздушном шаре (?!на радуге)/);
+  await page.getByRole('button', { name: 'Другая идея' }).click();
+  await expect(fraza).not.toHaveText(/^Панда/);
+  await page.locator('[name="uroven"][value="2"]').check({ force: true });
+  await expect(page.locator('.ideya-karty li:visible')).toHaveCount(2);
+  const slova = await fraza.textContent();
+  await page.getByRole('button', { name: isMobile ? 'Отправить другу' : 'Скопировать для друга' }).click();
+  const sent = await page.evaluate(() => window.sent);
+  expect(sent).toContain(`Нарисуй: ${slova.toLowerCase()}`);
+  await page.goto('about:blank');
+  await page.goto(`shablony/chto-narisovat/${sent.match(/#ideya=\S+/)[0]}`);
+  await expect(fraza).toHaveText(slova);
+});
+
 test('валентинка по ссылке: слова доходят до получателя, но не до счётчика', async ({ page, isMobile }) => {
   await page.addInitScript(() => {
     localStorage.setItem('knizhkoy-cookie', 'ok'); // счётчик включён, но наружу его не пускает beforeEach

@@ -1,0 +1,5 @@
+// Деревянный стол для главных картинок: листы бумаги и карандаши. Поле 540 × 360.
+/** Лист с тенью, повёрнутый на угол ug; x и y — его середина, vnutri рисуется от середины. */
+export const listok = (x, y, w, h, ug, vnutri) => `<g transform="translate(${x} ${y}) rotate(${ug})"><rect x="${-w / 2 + 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" fill="#5b4a33" opacity=".22"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="#fff"/>${vnutri}</g>`;
+export const karandash = (x, y, ug, c, dl = 92) => `<g transform="translate(${x} ${y}) rotate(${ug})"><rect x="2" y="2.500" width="${dl}" height="9" fill="#5b4a33" opacity=".2"/><path d="M0 0H${dl}V9H0Z" fill="${c}"/><path d="M0 3H${dl}V6H0Z" fill="#fff" opacity=".28"/><path d="M${dl} 0L${dl + 14} 4.500L${dl} 9Z" fill="#e0ad72"/><path d="M${dl + 9.500} 3L${dl + 14} 4.500L${dl + 9.500} 6Z" fill="${c}"/><path d="M-7 0H0V9H-7Z" fill="#e9b7bf"/></g>`;
+export const stol = (vnutri) => `<svg width="1200" height="800" viewBox="0 0 540 360"><rect width="540" height="360" fill="#ecd9b8"/><path d="M0 74H540M0 150H540M0 226H540M0 302H540" stroke="#dfc79d" stroke-width="1.500"/>${vnutri}</svg>`;
