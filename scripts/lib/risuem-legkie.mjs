@@ -1,6 +1,7 @@
 // Лёгкие рисунки для срисовки: 36 маленьких рисунков, каждый в три шага. Как устроено описание — в poetapno.mjs.
 import { P, sheet, text } from './listy.mjs';
-import { ch, cvet, cvetik, G, glaz, gotovo, kadr, kontur, krug, lin, M, na, oblako, odin, oval, para, perenos, pod, podlin, pr, RUM, S, serdce, truba, ulybka, zvezda } from './poetapno.mjs';
+import { listyMini, mesto, podpis } from './mini.mjs';
+import { ch, cvet, cvetik, G, glaz, gotovo, krug, lin, M, na, oblako, odin, oval, para, perenos, pod, podlin, pr, RUM, S, serdce, truba, ulybka, zvezda } from './poetapno.mjs';
 
 const [KRAS, ROZ, ROZ2, ORANZH, ZHEL, ZEL, ZEL2, SALAT, GOL, SIN, SIREN, BEL, KREM, KOR, KOR2, SER] = ['#e0354a', '#ff8fab', '#ffc2cf', '#ff9a4d', '#ffd34d', '#8cc573', '#5a9e52', '#dcefab', '#bfe3f7', '#5b93d0', '#b89be0', '#fff', '#fff1cf', '#d79a58', '#8a5a3a', '#c6ccd6'];
 /** Милая мордочка: глаза низко и широко, между ними улыбка, под глазами щёки. w — расстояние между глазами. */
@@ -222,8 +223,6 @@ export const MORDOCHKI = [
 const krugloe = (i) => na(krug(50, 50, 42), [ZHEL, ROZ2, GOL, SALAT][i % 4]);
 const licom = (i, lw) => gotovo({ shagi: [['', krugloe(i), MORDOCHKI[i][1], /Грус|Стес/.test(MORDOCHKI[i][0]) ? [] : RUM(20, 80, 62, 5)]] }, lw);
 const pustye = [krug(50, 50, 42), 'M22 72C0 72 2 44 22 44C22 16 50 10 60 28C76 18 94 32 86 48C104 52 100 72 80 72Z', kaplya(50, 48, 4.800), zvezda(50, 54, 48, 5, 0.560), serdce(50, 52, 88), pr(12, 14, 76, 74, 16), S('50 6, 63 13, 70 32, 82 56, 76 82, 50 94'), 'M16 90V46Q16 10 50 10T84 46V90L73 82L61.500 90L50 82L38.500 90L27 82Z', 'M12 40H78V72Q78 92 58 92H32Q12 92 12 72ZM78 50H84Q96 50 96 62T84 74H78', 'M46 12Q50 6 54 12L92 78Q95 88 86 88H14Q5 88 8 78Z', 'M8 50C8 12 92 12 92 50C92 58 80 61 66 61V84Q50 96 34 84V61C20 61 8 58 8 50Z', G('14 50, 20 28, 40 24, 56 14, 78 22, 80 42, 92 58, 80 78, 60 78, 44 90, 24 80, 22 64')];
-const mesto = (i, kol, dx, dy, x0, y0, w, vnutri) => `<svg x="${x0 + (i % kol) * dx + (dx - w) / 2}" y="${y0 + Math.floor(i / kol) * dy}" width="${w}" height="${w}" viewBox="0 0 100 100">${vnutri}</svg>`;
-const podpis = (s, i, kol, dx, dy, x0, y0, w, kegl) => text(s, x0 + (i % kol) * dx + dx / 2, y0 + Math.floor(i / kol) * dy + w + kegl, kegl);
 export const DOP = { mordochki: { slova: '12 мордочек, 2 листа', alt: '12 милых мордочек: радуется, спит, подмигивает, удивляется, смеётся, влюбился и другие',
   kartinka: () => ({ w: 1200, h: 900, svg: `<svg width="1200" height="900" viewBox="0 0 400 300"><rect width="400" height="300" fill="#fff"/>${MORDOCHKI.map(([s], i) => mesto(i, 4, 98, 98, 4, 8, 78, licom(i, 1.800)) + podpis(s, i, 4, 98, 98, 4, 8, 78, 9.500)).join('')}</svg>` }),
   kart: () => MORDOCHKI.slice(0, 9).map((_, i) => mesto(i, 3, 32, 32, 2, 3, 29, licom(i, 2.200))).join(''),
@@ -234,20 +233,7 @@ export const DOP = { mordochki: { slova: '12 мордочек, 2 листа', al
 } };
 
 /* Листы из многих рисунков. */
-const imena = (r) => Object.keys(RISUNKI).filter((id) => !r || RISUNKI[id].razdel === r);
-const verhLista = (s) => s.replace(/<svg class="sheet"[^>]*>/, '<svg width="100" height="100" viewBox="0 0 210 210">');
-const ryadami = (r) => sheet(P, text(`${RAZDELY[r]}: рисуем в три шага`, 105, 17, 7.500) + imena(r).map((id, j) => { const y = 23.500 + j * 28.800; const ris = RISUNKI[id]; return [0, 1, 2, 3].map((k) => `<svg x="${10 + k * 30.500}" y="${y}" width="27" height="27" viewBox="0 0 100 100">${kadr(ris, k)}</svg>`).join('') + `<rect x="133" y="${y}" width="67" height="26.500" fill="#fff" stroke="#9aa0a8" stroke-width=".4"/>` + text(ris.korotko ?? ris.name, 166.500, y + 5, 3.600, 's') + (j < 8 ? `<path d="M10 ${y + 27.700}H200" stroke="#e2e5e9" stroke-width=".4"/>` : ''); }).join(''));
-const raskraska = (r) => sheet(P, text(`${RAZDELY[r]}: раскрась`, 105, 18, 7.500) + imena(r).map((id, i) => mesto(i, 3, 64, 87, 9, 26, 60, kontur(RISUNKI[id], 1.500)) + podpis(RISUNKI[id].korotko ?? RISUNKI[id].name, i, 3, 64, 87, 9, 26, 62, 5)).join(''));
-const vse36 = (cvetnoj) => sheet(P, text('36 лёгких рисунков', 105, 17, 7.500) + imena().map((id, i) => mesto(i, 6, 32, 43.600, 9, 23.500, 29.500, cvetnoj ? gotovo(RISUNKI[id], 1.800) : kontur(RISUNKI[id], 1.800)) + podpis(RISUNKI[id].korotko ?? RISUNKI[id].name, i, 6, 32, 43.600, 9, 23.500, 31, 3.500)).join(''));
-export const LISTY = {
-  ...Object.fromEntries(Object.keys(RAZDELY).flatMap((r) => [
-    [`${r}-shagi`, { razdel: r, slova: 'Шаги и место для своих', alt: `${RAZDELY[r]}: 9 лёгких рисунков для срисовки поэтапно, на одном листе`, listy: () => [ryadami(r)] }],
-    [`${r}-raskraska`, { razdel: r, slova: 'Контуры, раскрасить', alt: `${RAZDELY[r]}: 9 маленьких рисунков, контуры и раскраска`, listy: () => [raskraska(r)] }],
-  ])),
-  '36-cvetnye': { razdel: 'vse', slova: 'Все 36 цветные', alt: '36 лёгких рисунков для срисовки на одном листе, цветные', listy: () => [vse36(true)] },
-  '36-kontury': { razdel: 'vse', slova: 'Все 36 без цвета', alt: '36 лёгких рисунков для срисовки на одном листе, контуры карандашом', listy: () => [vse36(false)] },
-};
-for (const q of Object.values(LISTY)) q.kart = () => verhLista(q.listy()[0]);
+export const LISTY = listyMini(RISUNKI, RAZDELY, { zag: '36 лёгких рисунков', shagi: '9 лёгких рисунков для срисовки поэтапно, на одном листе', raskraska: '9 маленьких рисунков, контуры и раскраска', vse: '36 лёгких рисунков для срисовки на одном листе' });
 
 /** Главная картинка: раскрытый скетчбук. Поле 540 × 360. */
 const SLEVA = ['kit', 'ponchik', 'kaktus', 'lyagushonok', 'morozhenoe', 'raduga', 'avokado', 'pingvin', 'klubnika'];

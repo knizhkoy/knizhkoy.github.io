@@ -30,6 +30,15 @@ export const truba = (s, a, b = a, n = 8) => {
   }
   return `${krivaya(lev, false)}A${f(b)} ${f(b)} 0 0 1 ${t(prav[0])}${krivaya(prav, false).replace(/^M[^C]*/, '')}A${f(a)} ${f(a)} 0 0 1 ${t(lev[0])}Z`;
 };
+/** Полоски поперёк той же толстой линии. doli — места от 0 до 1: число — линия, пара чисел — закрашенный поясок. v — выгиб. */
+export const poloski = (s, a, b, doli, v = 0.45) => {
+  const q = kuski(tochki(s), false);
+  const srez = (g0) => { const g = g0 * q.length; const j = Math.min(q.length - 1, Math.floor(g)); const u = g - j; const [A, B, C, D] = q[j]; const w = 1 - u; const r = a + (b - a) * g0;
+    const xy = [0, 1].map((o) => w ** 3 * A[o] + 3 * w * w * u * B[o] + 3 * w * u * u * C[o] + u ** 3 * D[o]);
+    const d = [0, 1].map((o) => w * w * (B[o] - A[o]) + 2 * w * u * (C[o] - B[o]) + u * u * (D[o] - C[o])); const l = Math.hypot(...d) || 1; const [dx, dy] = d.map((n) => n / l);
+    return { l: t([xy[0] + dy * r, xy[1] - dx * r]), p: t([xy[0] - dy * r, xy[1] + dx * r]), m: t([xy[0] - dx * r * v * 2, xy[1] - dy * r * v * 2]) }; };
+  return doli.map((g) => { if (!Array.isArray(g)) { const { l, p, m } = srez(g); return `M${l}Q${m} ${p}`; } const kol = 4; const ryad = Array.from({ length: kol + 1 }, (_, i) => srez(g[0] + ((g[1] - g[0]) * i) / kol)); const k = ryad.at(-1); return `M${ryad.map((e) => e.l).join('L')}Q${k.m} ${k.p}L${ryad.slice(0, -1).reverse().map((e) => e.p).join('L')}Q${ryad[0].m} ${ryad[0].l}Z`; }).join('');
+};
 const otr = (p, os) => p.map(([x, y, u]) => [2 * os - x, y, u]);
 /** Симметричная фигура: правая половина сверху вниз, первая и последняя точки на оси. */
 export const S = (s, os = 50, k) => { const p = tochki(s); return krivaya([...p, ...otr(p.slice(1, -1), os).reverse()], true, k); };

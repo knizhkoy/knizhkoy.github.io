@@ -6,7 +6,7 @@ import { karandash, listok, stol } from './lib/stol.mjs';
 import { dlyaEkrana, gotovo, kadr, kadrov, kakPoetapno, kontur, listSceny, listShagov, listyObvesti, scena, vseShagi } from './lib/poetapno.mjs';
 
 const [, , stranica, only] = process.argv;
-const { DOP = {}, GOSTI = {}, LISTY, PAPKA, RISUNKI, SCENY, SEREDINA, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
+const { DOP = {}, GOSTI = {}, KARANDASHI = [[196, 330, -7, '#e0354a'], [322, 322, 5, '#4a86c8'], [322, 20, 7, '#6bb36b', 66]], LISTY, PAPKA, RISUNKI, SCENY, SEREDINA, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
 const VSE = { ...GOSTI, ...RISUNKI }; // «гости» — рисунки с других страниц: нужны только большим рисункам
 const DIR = `site/shablony/${PAPKA}/`;
 const s1 = (s) => s[0].toLowerCase() + s.slice(1);
@@ -17,7 +17,7 @@ const vKvadrat = (sc, cvetnoj) => `<svg x="2" y="16" width="96" height="67.9" vi
 
 /** Стол с рисунками: большой лист в середине, маленькие вокруг, карандаши. */
 const naStole = ([k, x, y, w, ug]) => { const sc = SCENY[k]; const h = sc ? (w * 210) / 297 : w; return listok(x, y, w, h, ug, sc ? `<svg x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" viewBox="0 0 297 210">${scena(sc, VSE, true)}</svg>` : `<svg x="${-w * 0.45}" y="${-w * 0.45}" width="${w * 0.9}" height="${w * 0.9}" viewBox="0 0 100 100">${gotovo(RISUNKI[k])}</svg>`); };
-const glavnaya = () => stol(`${SEREDINA ? SEREDINA() : STOL.map(naStole).join('')}${[[196, 330, -7, '#e0354a'], [322, 322, 5, '#4a86c8'], [322, 20, 7, '#6bb36b', 66]].map((q) => karandash(...q)).join('')}`);
+const glavnaya = () => stol(`${SEREDINA ? SEREDINA() : STOL.map(naStole).join('')}${KARANDASHI.map((q) => karandash(...q)).join('')}`);
 
 const cards = {}; const jobs = [];
 const nado = (id) => !only || only === id;

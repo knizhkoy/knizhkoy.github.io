@@ -14,7 +14,7 @@ const razobrano = new Map();
 const slova = (s) => { if (!razobrano.has(s)) razobrano.set(s, tokens(s)); return razobrano.get(s); };
 /** Основа слова: длинным словам отрезаем окончание. */
 export const stem = (w) => {
-  const cut = w.replace(/(ая|яя|ую|юю|ые|ие|ый|ий|ой|ов|ев|ами|ями)$/, '');
+  const cut = w.replace(/(ая|яя|ую|юю|ые|ие|ый|ий|ой|ов|ев|ами|ями)$/, '').replace(w.length > 7 ? /(ого|его|ому|ему|ыми|ими)$/ : /$^/, ''); // у коротких («нового») окончание не трогаем
   if (cut !== w && w.length > 4 && cut.length > 2) return cut;
   return w.length > 6 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w;
 };
