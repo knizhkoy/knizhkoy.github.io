@@ -1,5 +1,6 @@
 // Школьный проект в Word: те же листы, что в PDF, но текст можно править. Номера страниц и содержание ставит сам Word.
 import { esc, NASTROYKI, run, stil, svyazi, T, tw, W, XML, zip } from './docx.js';
+import { KART, OKNO_DREVA } from './proekt.js';
 
 const EMU = 36000; // в миллиметре
 const RISUNOK = 'http://schemas.openxmlformats.org/drawingml/2006';
@@ -14,7 +15,10 @@ const centr = (t, vid, verh = 0, niz = 0) => p('', bukvy(t, vid), `<w:spacing w:
 const linejki = (n) => p('', '', '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="0" w:color="9A9A9A"/><w:between w:val="single" w:sz="4" w:space="0" w:color="9A9A9A"/></w:pBdr><w:spacing w:before="0" w:after="0" w:line="520" w:lineRule="exact"/>').repeat(n);
 const tablica = (stolby, ryady) => `<w:tbl><w:tblPr><w:tblW w:w="${tw(stolby.reduce((a, b) => a + b))}" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${stolby.map((w) => `<w:gridCol w:w="${tw(w)}"/>`).join('')}</w:tblGrid>${ryady.map((yach) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${yach.map(([vnutri, tcPr = ''], i) => `<w:tc><w:tcPr><w:tcW w:w="${tw(stolby[i])}" w:type="dxa"/>${tcPr}<w:vAlign w:val="center"/></w:tcPr>${vnutri}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`;
 
-/** listy — из sobrat(); o: { cvetno, gotovo, cveta, akcent }; kartinki — { имя: байты jpg }, у столбика значков имена «pochemu-0», «pochemu-1»… */
+/** Пустая рамка: сюда нарисуют или наклеят снимок. */
+const mestoDlyaFoto = (vys) => p('', bukvy('Место для рисунка или фото', { c: '9A9A9A' }), `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((s) => `<w:${s} w:val="single" w:sz="8" w:space="4" w:color="222222"/>`).join('')}</w:pBdr><w:spacing w:before="0" w:after="140" w:line="${tw(vys - 4)}" w:lineRule="exact"/><w:jc w:val="center"/>`);
+
+/** listy — из sobrat(); o: { cvetno, gotovo, cveta, akcent }; kartinki — { имя: байты jpg }, у столбика значков имена «pochemu-0», «pochemu-1»…, древо целиком — «drevo». */
 export function docxProekt(listy, { cvetno = true, gotovo = true, cveta, akcent = '#c8102e' }, kartinki) {
   const c = cvetno ? akcent.slice(1).toUpperCase() : '222222';
   const media = []; // [имя файла, байты]: одна картинка — один файл
@@ -28,15 +32,15 @@ export function docxProekt(listy, { cvetno = true, gotovo = true, cveta, akcent 
     return `<w:r><w:rPr><w:noProof/></w:rPr><w:drawing><wp:inline xmlns:wp="${RISUNOK}/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${x}" cy="${y}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${nomer}" name="Картинка ${nomer}" descr="${slova}"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="${RISUNOK}/main"><a:graphicData uri="${RISUNOK}/picture"><pic:pic xmlns:pic="${RISUNOK}/picture"><pic:nvPicPr><pic:cNvPr id="${nomer}" name="risunok${i + 1}.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId${i + 4}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${x}" cy="${y}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
   };
   const zag = (t) => p('Heading1', run(t));
-  const slovo = (k, t) => p('Tekst', `${bukvy(`${k}: `, { b: true, c })}${bukvy(t)}`);
-  const pisat = (k, n = 2) => p('Tekst', bukvy(`${k}:`, { b: true, c }), '<w:keepNext/><w:spacing w:before="60" w:after="0"/>') + linejki(n);
+  const slovo = (k, t, podStrochkami) => p('Tekst', `${bukvy(`${k}: `, { b: true, c })}${bukvy(t)}`, podStrochkami ? '<w:spacing w:before="180"/>' : '');
+  const pisat = (k, strok) => { const n = strok ?? 2; return p('Tekst', `${bukvy(`${k}: `, { b: true, c })}<w:r><w:rPr><w:color w:val="9A9A9A"/></w:rPr><w:tab/></w:r>`, `${n > 1 ? '<w:keepNext/>' : ''}<w:tabs><w:tab w:val="right" w:leader="underscore" w:pos="${tw(SH)}"/></w:tabs><w:spacing w:before="150" w:after="0"/>`) + linejki(n - 1); };
   const LISTY = {
     oblozhka: (l) => [
       l.shkola ? centr(l.shkola, { r: 14 }) : p('', ''),
       l.nad ? centr(l.nad, { r: 20 }, 18) : '',
       centr(l.tema, { b: true, c, r: Math.min(54, Math.round(700 / l.tema.length)) }, 4),
       l.podzag ? centr(l.podzag, { r: 21 }, 1, 8) : '',
-      p('', kartinka(l.id, 160, 113.1, `Обложка проекта «${l.tema}»`), '<w:jc w:val="center"/>'),
+      l.kart ? p('', kartinka(l.kart, 160, 113.1, `Обложка проекта «${l.tema}»`), '<w:jc w:val="center"/>') : mestoDlyaFoto(108),
       ...[['Автор', l.imya], ['Класс', l.klass], ['Учитель', l.uchitel]].map(([k, v], i) => p('', `${bukvy(`${k}: `, { b: true, r: 16 })}${bukvy(v || '__________________', { r: 16 })}`, `<w:spacing w:before="${tw(i ? 2 : 10)}" w:after="0"/><w:ind w:left="${tw(70)}"/>`)),
       centr([l.gorod, l.god].filter(Boolean).join(', '), { r: 15 }, 14),
     ].join(''),
@@ -46,14 +50,15 @@ export function docxProekt(listy, { cvetno = true, gotovo = true, cveta, akcent 
     },
     rasskaz: (l) => {
       const [zalivka, nazvanie, korotko] = cveta?.[l.lenta] ?? [];
-      const est = l.bloki.map(([k, t]) => (gotovo && t ? slovo(k, t) : pisat(k))).join('');
+      const est = l.bloki.map(([k, t, n], i) => (gotovo && t ? slovo(k, t, i && !l.bloki[i - 1][1]) : pisat(k, n))).join('');
       return zag(l.zag)
         + (nazvanie ? p('', `${zalivka ? bukvy(`${nazvanie}: ${korotko}`, { c: SERYJ, r: 13 }) : ''}`, '<w:spacing w:before="0" w:after="130"/>') : '')
-        + (l.kart ? p('', kartinka(l.kart, SH, (SH * 181) / 297, l.zag), '<w:spacing w:before="0" w:after="140"/>') : l.svoy ? p('', bukvy('Место для рисунка или фото', { c: '9A9A9A' }), `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((s) => `<w:${s} w:val="single" w:sz="8" w:space="4" w:color="222222"/>`).join('')}</w:pBdr><w:spacing w:before="0" w:after="140" w:line="5400" w:lineRule="exact"/><w:jc w:val="center"/>`) : '')
+        + (l.kart ? p('', kartinka(l.kart, SH, (SH * l.vys) / KART[0], l.zag), '<w:spacing w:before="0" w:after="140"/>') : l.ramka ? mestoDlyaFoto(99.3) : '')
         + est
         + (l.fakt && gotovo ? p('', `${bukvy('Интересно: ', { b: true, c })}${bukvy(l.fakt)}`, `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((s) => `<w:${s} w:val="single" w:sz="8" w:space="6" w:color="222222"/>`).join('')}</w:pBdr>${cvetno ? '<w:shd w:val="clear" w:color="auto" w:fill="FFF3C4"/>' : ''}<w:spacing w:before="200" w:after="0" w:line="288" w:lineRule="auto"/><w:ind w:left="${tw(3)}" w:right="${tw(3)}"/>`) : !gotovo && (l.fakt || l.svoy) ? pisat('Интересно') : '');
     },
-    karty: (l) => zag(l.zag) + tablica([40, SH - 40], l.karty.map(([k, t], i) => [[p('', kartinka(`${l.id}-${i}`, 32, 32, k), '<w:spacing w:before="40" w:after="40"/>')], [p('', bukvy(k, { b: true, c, r: 17 }), '<w:spacing w:before="0" w:after="60"/>') + (gotovo ? p('', bukvy(t)) : linejki(2))]])) + p('', ''),
+    drevo: (l) => zag(l.zag) + p('', kartinka('drevo', 165, (165 * OKNO_DREVA[3]) / OKNO_DREVA[2], l.zag), '<w:jc w:val="center"/>'),
+    karty: (l) => zag(l.zag) + tablica([40, SH - 40], l.karty.map(([k, t, i]) => [[p('', kartinka(`${l.id}-${i}`, 32, 32, k), '<w:spacing w:before="40" w:after="40"/>')], [p('', bukvy(k, { b: true, c, r: 17 }), '<w:spacing w:before="0" w:after="60"/>') + (gotovo && t ? p('', bukvy(t)) : linejki(2))]])) + p('', ''),
     cveta: (l) => zag(l.zag) + tablica([16, 6, SH - 22], l.cveta.flatMap(({ cvet, name, chto, kto }, i) => [...(i ? [[[p('', '')], [p('', '')], [p('', '')]]] : []), [
       [p('', ''), `<w:tcBorders>${['top', 'left', 'bottom', 'right'].map((s) => `<w:${s} w:val="single" w:sz="8" w:space="0" w:color="222222"/>`).join('')}</w:tcBorders>${cvetno ? `<w:shd w:val="clear" w:color="auto" w:fill="${cvet.slice(1).toUpperCase()}"/>` : ''}`],
       [p('', '')],

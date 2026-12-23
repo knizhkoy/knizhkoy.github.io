@@ -90,8 +90,6 @@ export const OBSHCHIE_LISTY = [['oblozhka', 'oblozhka', 'Обложка'], ['pla
 /** Кто в проекте, который собран заранее. */
 export const V_GOTOVOM = ['amurskiy', 'bars', 'zubr', 'sterh', 'bashmachok', 'pion'];
 export const VEER = ['pravila', 'amurskiy', 'oblozhka', 'bashmachok', 'cveta'];
-export const VEER_VSE = ['lotos', 'filin', 'morzh', 'apollon', 'ryabchik'];
-export const FON_KARTY = '#ff9d8f';
 /** Главная картинка: [лист, x, y, ширина, наклон, цветной, с текстом]. */
 export const NA_STOLE = [['pravila', 74, 122, 126, -7], ['sterh', 466, 120, 126, 6], ['bashmachok', 452, 262, 122, -4, false, false], ['chto', 92, 268, 122, 5], ['amurskiy', 352, 186, 166, 3], ['oblozhka', 200, 184, 178, -3]];
 export const KARANDASHI = [[232, 338, -4, '#e0354a', 96], [392, 24, 6, '#4a86c8', 60]];
@@ -194,5 +192,14 @@ export const RISUNKI = { ...SVOI, ...GOSTI };
 export const scenaDlya = (id) => { const [fon, sostav] = KARTINKI[id] ?? OBSHCHIE[id]; return { ...FON[fon], sostav }; };
 /** Обложка: лист 297 × 210 целиком. */
 export const OBLOZHKA = SCENY.oblozhka;
+/** Проекты целиком: имя файла, что внутри, chb — раскраски, stroki — вместо рассказов строчки, word — имя файла Word, veer — листы на картинке. */
+export const CELIKOM = [
+  { f: `${PAPKA}-gotovyy`, name: 'готовый', vidy: V_GOTOVOM, word: PAPKA, veer: VEER, fon: '#ffd200' },
+  { f: `${PAPKA}-raskraska`, name: 'раскраска', vidy: V_GOTOVOM, chb: true, stroki: true, veer: VEER, fon: '#bfe3f7' },
+  { f: `${FAYL}-vse-listy`, name: 'все листы', vidy: Object.keys(VIDY), listy: [], veer: ['lotos', 'filin', 'morzh', 'apollon', 'ryabchik'], fon: '#b8e0b0' },
+  { f: `${FAYL}-vse-listy-raskraska`, name: 'все листы, раскраска', vidy: Object.keys(VIDY), listy: [], chb: true, stroki: true },
+];
+/** Картинка карточки: из какого проекта, какие листы, цвет фона. */
+export const KARTA = ['готовый', VEER.slice(1, 4), '#ff9d8f'];
 /** Данные для страницы: всё, кроме картинок. */
 export const DANNYE = { ...TEMA, cveta: CVETA, listy: LISTY.map((l) => (l.karty ? { ...l, karty: l.karty.map(([a, b]) => [a, b]) } : l)), vidy: Object.fromEntries(Object.entries(VIDY).map(([id, v]) => [id, { ...v, bloki: v.bloki.map(([k, t]) => [k, malaya(t)]), fakt: malaya(v.fakt) }])), svoiSlova: SVOI_SLOVA, svoiNazvaniya: { zhivotnoe: 'животное', rastenie: 'растение или гриб' } };

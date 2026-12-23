@@ -119,12 +119,12 @@ export const RISUNKI = {
 export const GOSTI = { shchenok: SOBAKI.shchenok, kotyonok: KOTY.kotyonok, spit: KOTY.spit, samovar: MASLENICA.samovar, tort: ROZHDENIE.tort, podarok: ROZHDENIE.podarok };
 
 /* ---------- Большие рисунки: миллиметры листа 297 × 210 ---------- */
-const luzhayka = (y, c = '#a9d08e') => na(`M-4 ${y}C60 ${y - 12} 130 ${y + 4} 200 ${y - 6}C250 ${y - 12} 280 ${y - 4} 303 ${y - 8}V216H-4Z`, c);
-const cvety = (vse) => vse.map(([x, y, c, r = 5]) => [lin(`M${x} ${y}V${y + 13}`, ZEL2), cvetik(x, y, r, c, 5, c === ZHEL ? KRAS : ZHEL)]);
+export const luzhayka = (y, c = '#a9d08e') => na(`M-4 ${y}C60 ${y - 12} 130 ${y + 4} 200 ${y - 6}C250 ${y - 12} 280 ${y - 4} 303 ${y - 8}V216H-4Z`, c);
+export const cvety = (vse) => vse.map(([x, y, c, r = 5]) => [lin(`M${x} ${y}V${y + 13}`, ZEL2), cvetik(x, y, r, c, 5, c === ZHEL ? KRAS : ZHEL)]);
 /** Комната: стена и пол. */
-const komnata = (stena, y, pol = DEREVO) => [ves(stena), na(`M-4 ${y}H303V216H-4Z`, pol), lin(`M-4 ${y + 14}H303M-4 ${y + 32}H303`, '#c99c69')];
-const okno = (x, y, w, h, nebo, vnutri = []) => [na(pr(x, y, w, h, 2), BEL), na(pr(x + 3, y + 3, w - 6, h - 6), nebo), vnutri, lin(`M${x + w / 2} ${y + 3}V${y + h - 3}M${x + 3} ${y + h * 0.42}H${x + w - 3}`), na(pr(x - 4, y + h - 1, w + 8, 5, 1.500), BEL)];
-const kartina = (x, y, w, h, c) => [na(pr(x, y, w, h, 2), '#e9b65b'), na(pr(x + 4, y + 4, w - 8, h - 8), BEL), na(serdce(x + w / 2, y + h / 2, Math.min(w, h) * 0.42), c)];
+export const komnata = (stena, y, pol = DEREVO) => [ves(stena), na(`M-4 ${y}H303V216H-4Z`, pol), lin(`M-4 ${y + 14}H303M-4 ${y + 32}H303`, '#c99c69')];
+export const okno = (x, y, w, h, nebo, vnutri = []) => [na(pr(x, y, w, h, 2), BEL), na(pr(x + 3, y + 3, w - 6, h - 6), nebo), vnutri, lin(`M${x + w / 2} ${y + 3}V${y + h - 3}M${x + 3} ${y + h * 0.42}H${x + w - 3}`), na(pr(x - 4, y + h - 1, w + 8, 5, 1.500), BEL)];
+export const kartina = (x, y, w, h, c) => [na(pr(x, y, w, h, 2), '#e9b65b'), na(pr(x + 4, y + 4, w - 8, h - 8), BEL), na(serdce(x + w / 2, y + h / 2, Math.min(w, h) * 0.42), c)];
 const chashka = (x, y, c) => [na(`M${x - 7} ${y - 10}H${x + 7}C${x + 7} ${y - 3} ${x + 4} ${y} ${x} ${y}C${x - 4} ${y} ${x - 7} ${y - 3} ${x - 7} ${y - 10}Z`, c), lin(`M${x + 6.500} ${y - 8}C${x + 12} ${y - 9} ${x + 11} ${y - 3} ${x + 4.500} ${y - 3}`)];
 
 export const SCENY = {

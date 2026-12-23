@@ -57,7 +57,7 @@
   <p><img src="proekt-krasnaya-kniga.webp" width="1200" height="800" alt="Готовый проект «Красная книга» для 2 класса: обложка, страницы про амурского тигра, стерха и венерин башмачок, правила друзей природы" style="max-width:100%;height:auto;border:2px solid #121212"></p>
 
   <h2 id="sdelat">Собрать свой проект</h2>
-  <div class="pismo-kit">
+  <div class="pismo-kit proekt-kit">
   <form id="proekt" class="gramota" data-vid="krasnaya">
     <label>Имя и фамилия <input name="imya" maxlength="60" autocomplete="off" placeholder="Иванова Маша"></label>
     <label>Класс <input name="klass" maxlength="20" autocomplete="off" placeholder="2 «А»"></label>
@@ -134,14 +134,15 @@
       <label class="galka"><input type="checkbox" name="list" value="istochniki" checked> <span>Источники</span></label>
       </div>
     </fieldset>
-    <div id="proekt-svoi" class="full"></div>
     <p class="full"><button class="btn" type="button" data-dobavit>Добавить своё животное или растение</button></p>
-    <p class="full"><button class="btn primary" type="submit">Скачать PDF</button> <button class="btn" type="button" data-word>Скачать Word</button></p>
-    <p id="proekt-note" class="full" role="status"></p>
+    <fieldset id="proekt-pravka" class="full"></fieldset>
+    <p class="full posle"><button class="btn primary" type="submit">Скачать PDF</button> <button class="btn" type="button" data-word>Скачать Word</button></p>
+    <p id="proekt-note" class="full posle" role="status"></p>
   </form>
   <div class="gramota-view">
     <div id="proekt-view"></div>
     <p class="proekt-strelki"><button class="btn" type="button" data-proekt-list="-1" aria-label="Предыдущий лист">‹</button> <span id="proekt-schyot"></span> <button class="btn" type="button" data-proekt-list="1" aria-label="Следующий лист">›</button></p>
+    <p class="proekt-k-pravke"><button class="btn" type="button" data-k-pravke>Поправить этот лист</button></p>
   </div>
   </div>
   <p>Имена, фото и тексты остаются на вашем устройстве: файл собирается прямо в браузере. Пустые строчки на обложке можно заполнить ручкой.</p>
@@ -554,7 +555,7 @@
     <p>Да, если спрашивают о Красной книге России. Возьмите больше животных и попросите ребёнка дописать к каждому, что он нашёл сам. Для «Международной Красной книги» звери нужны другие, со всего мира.</p>
   </div>
 
-  <p class="links">Рядом: <a href="../risunok-krasnaya-kniga/">нарисовать этих животных по шагам</a> · <a href="../krasnaya-kniga/">книжка-малышка «Красная книга»</a> · <a href="../beregite-zhivotnyh/">берегите животных</a> · <a href="../beregite-rasteniya/">берегите растения</a> · <a href="../titulnyy-list-proekta/">титульный лист проекта</a> · <a href="../ramki-dlya-proekta/">рамки для проекта</a></p>
+  <p class="links">Рядом: <a href="../risunok-krasnaya-kniga/">нарисовать этих животных по шагам</a> · <a href="../krasnaya-kniga/">книжка-малышка «Красная книга»</a> · <a href="../beregite-zhivotnyh/">берегите животных</a> · <a href="../beregite-rasteniya/">берегите растения</a> · <a href="../proekt-moya-semya/">проект «Моя семья»</a> · <a href="../titulnyy-list-proekta/">титульный лист проекта</a> · <a href="../ramki-dlya-proekta/">рамки для проекта</a></p>
   <div class="cta">
     <p>Проект задали всему классу? Отправьте страницу в родительский чат.</p>
     <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>

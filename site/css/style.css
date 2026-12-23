@@ -710,14 +710,23 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 .v-dva { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); align-items: start; gap: 0 14px; }
 .v-dva details { margin: 6px 0; }
 .proekt-listy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 2px 18px; }
-#proekt-svoi { display: grid; gap: 14px; }
-#proekt-svoi:empty { display: none; }
-#proekt-svoi fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; padding: 10px 14px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
-#proekt-svoi legend { padding: 0 6px; }
+#proekt #proekt-pravka:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; padding: 10px 14px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; scroll-margin-top: 12px; }
+#proekt #proekt-pravka legend { padding: 0 6px; }
+#proekt-pravka p { margin: 0; }
+#proekt-pravka p:empty { display: none; }
+.proekt-karta { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 8px; }
+.proekt-k-pravke { margin: 12px 0 0; text-align: center; }
 .proekt-strelki { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 0; }
 .proekt-strelki .btn { min-width: 48px; padding: 8px 12px; }
 .proekt-strelki span { min-width: 5.500em; text-align: center; font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { #proekt-svoi fieldset { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { #proekt #proekt-pravka:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { /* лист на экране стоит прямо над своими полями */
+  .proekt-kit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; }
+  .proekt-kit #proekt { display: contents; }
+  .proekt-kit .gramota-view { order: 1; grid-column: 1 / -1; margin-top: 10px; scroll-margin-top: 8px; }
+  .proekt-kit :is(#proekt-pravka, .posle) { order: 2; }
+  .proekt-k-pravke { display: none; }
+}
 /* Рамки А4: на карточке PDF, PNG, Word и «Вписать текст» */
 .pics.ramki { grid-template-columns: repeat(auto-fill, minmax(min(46%, 178px), 1fr)); }
 .pics.ramki.shire { grid-template-columns: repeat(auto-fill, minmax(min(46%, 232px), 1fr)); }
