@@ -144,7 +144,7 @@ for (const file of pages(SITE).sort()) {
   const section = depth > 0 ? rel[0] : '';
   const url = SITE_URL + rel.slice(0, -1).map((p) => `${p}/`).join('');
   const html = readFileSync(file, 'utf8');
-  urls.push([url, changedOn(html, rel, url)]);
+  if (!html.includes('<meta name="robots" content="noindex">')) urls.push([url, changedOn(html, rel, url)]); // открытая валентинка в поиске не нужна
   const next = headExtras(html, prefix, url, rel)
     .replace(/<header class="top">[\s\S]*?<\/header>/, header(prefix, section))
     .replace(/<footer class="foot">[\s\S]*?<\/footer>/, footer(prefix))

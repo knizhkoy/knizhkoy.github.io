@@ -1,0 +1,72 @@
+/* Валентинка по ссылке: форма (shablony/valentinka-onlayn) и конверт, который открывает получатель (valentinka). */
+
+/* ---------- Форма ---------- */
+.v-forma { display: grid; gap: 20px; margin: 20px 0; }
+.v-forma fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.v-forma legend { padding: 0 0 6px; font-weight: 600; }
+.v-geroi { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
+.v-geroi label, .v-cveta label { position: relative; display: block; cursor: pointer; }
+.v-geroi input, .v-cveta input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.v-geroi img { display: block; width: 100%; height: auto; padding: 4px; border: 2px solid #c9c5b8; border-radius: 6px; background: #fff; }
+.v-geroi :checked + img { border-color: var(--ink); box-shadow: 3px 3px 0 var(--accent); }
+.v-cveta { display: flex; flex-wrap: wrap; gap: 10px; }
+.v-cveta span { display: block; width: 44px; height: 44px; border: 2px solid #c9c5b8; border-radius: 50%; }
+.v-cveta :checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 4px #fff; }
+.v-geroi :focus-visible + img, .v-cveta :focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.v-forma textarea { resize: vertical; }
+.v-forma label small { font-weight: 400; color: var(--muted); }
+.v-vid { min-width: 0; }
+.v-vid canvas { display: block; width: 100%; max-width: 320px; margin: 0 auto; border: 2px solid var(--ink); border-radius: 10px; box-shadow: 6px 6px 0 var(--accent); }
+.v-knopki { display: flex; flex-wrap: wrap; gap: 12px; }
+.v-knopki p { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; }
+.v-knopki [role="status"]:empty { display: none; }
+@media (max-width: 479px) { .v-knopki .btn { flex: 1 1 100%; min-height: 48px; } }
+@media (min-width: 900px) {
+  .v-forma { grid-template: "polya vid" auto "knopki vid" 1fr / minmax(0, 1fr) 360px; gap: 20px 36px; align-items: start; }
+  .v-polya { grid-area: polya; }
+  .v-vid { grid-area: vid; position: sticky; top: 16px; }
+  .v-vid canvas { max-width: none; }
+  .v-knopki { grid-area: knopki; }
+}
+.v-frazy { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+.v-frazy .pill { min-height: 44px; font-weight: 500; text-align: left; }
+
+/* ---------- Конверт ---------- */
+.v-poluchil { text-align: center; }
+.v-poluchil h1 { margin-bottom: 6px; }
+#v-slova { min-height: 1.55em; }
+.v-poluchil > p { margin-inline: auto; }
+#v-scena { position: relative; width: min(100%, 400px, (100vh - 190px) * 0.75); min-width: 240px; aspect-ratio: 3 / 4; margin: 16px auto 22px; }
+#v-scena canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 7px 7px 0 var(--accent); }
+.v-konvert { position: absolute; left: 3%; top: 32%; width: 94%; aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1100px; }
+.v-konvert > span { position: absolute; inset: 0; pointer-events: none; }
+.v-konvert svg { display: block; width: 100%; height: 100%; overflow: visible; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.v-zad { z-index: 1; }
+.v-bumaga { z-index: 2; transition: transform 0.5s 0.6s ease-out; }
+.v-pered { z-index: 3; }
+.v-klapan { z-index: 4; transform-origin: 50% 1%; transition: transform 0.55s 0.1s ease-in-out, z-index 0s 0.38s; }
+.v-pechat { z-index: 5; transform-origin: 50% 61%; transition: transform 0.2s, opacity 0.2s; }
+#v-serdechki { position: absolute; inset: 0; pointer-events: none; }
+#v-serdechki i { position: absolute; bottom: 4%; width: 22px; height: 20px; opacity: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 92C20 68 0 48 0 27 0 10 13 0 27 0c10 0 19 6 23 16C54 6 63 0 73 0c14 0 27 10 27 27 0 21-20 41-50 65z' fill='%23e8415a'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+[data-vid="zakryta"] #v-scena canvas { visibility: hidden; }
+[data-vid="zakryta"] .v-konvert { animation: v-zovyot 0.7s 1.2s 2; }
+.v-konvert:hover .v-pechat { transform: scale(1.12); }
+@keyframes v-zovyot { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+
+[data-vid="otkryta"] .v-pechat { transform: scale(1.5); opacity: 0; }
+[data-vid="otkryta"] .v-klapan { transform: rotateX(180deg); z-index: 1; }
+[data-vid="otkryta"] .v-bumaga { transform: translateY(-58%); }
+[data-vid="otkryta"] .v-konvert { animation: v-ushyol 0.45s 1.15s ease-in forwards; cursor: default; }
+[data-vid="otkryta"] #v-scena canvas { animation: v-vyshla 0.55s 1.15s cubic-bezier(0.2, 1.3, 0.5, 1) backwards; }
+[data-vid="otkryta"] #v-serdechki i { animation: v-letit 3.2s ease-out; }
+@keyframes v-ushyol { to { transform: translateY(60%); opacity: 0; visibility: hidden; } }
+@keyframes v-vyshla { from { transform: translateY(-8%) scale(0.55); opacity: 0; } }
+@keyframes v-letit { 12% { opacity: 1; } 60% { opacity: 0.9; } to { transform: translate(var(--vbok, 12px), -420px) rotate(18deg); opacity: 0; } }
+
+.v-potom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+[data-vid="zakryta"] .v-potom, [data-vid="pusto"] #v-scena, [data-vid="pusto"] .v-potom [data-save] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .v-konvert, .v-konvert *, #v-scena canvas, #v-serdechki i { animation: none !important; transition: none !important; }
+  [data-vid="otkryta"] .v-konvert { display: none; }
+}

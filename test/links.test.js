@@ -69,7 +69,7 @@ test('у каждой страницы есть счётчик (stats.js), ка�
     const url = 'https://xn--f1adebcpk.xn--p1ai/' + rel.replace(/index\.html$/, '');
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${rel}: canonical`);
     assert.match(html, /<script type="module" src="(\.\.\/)*js\/stats\.js"><\/script>/, `${rel}: stats.js`);
-    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${rel}: в карте сайта`);
+    assert.equal(sitemap.includes(`<loc>${url}</loc>`), !html.includes('<meta name="robots" content="noindex">'), `${rel}: в карте сайта — всё, кроме закрытого от поиска`);
     assert.ok(!/mc\.yandex\.ru/.test(html), `${rel}: Метрика только через stats.js`);
     assert.match(html, /<link rel="manifest" href="(\.\.\/)*manifest\.webmanifest">/, `${rel}: manifest`);
     assert.match(html, /<script type="module" src="(\.\.\/)*js\/pwa\.js"><\/script>/, `${rel}: pwa.js`);

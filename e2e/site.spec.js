@@ -1543,6 +1543,53 @@ test('семейное древо: имена и фото встают на ли
   await expect(page.locator('#drevo-view')).toContainText('My Family Tree');
 });
 
+test('валентинка по ссылке: слова доходят до получателя, но не до счётчика', async ({ page, isMobile }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('knizhkoy-cookie', 'ok'); // счётчик включён, но наружу его не пускает beforeEach
+    Object.defineProperty(navigator, 'share', { value: async (d) => void (window.sent = d.url ?? d.text) });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => void (window.sent = t) } });
+  });
+  await page.goto('shablony/valentinka-onlayn/');
+  const tekst = page.locator('[name="tekst"]');
+  await page.locator('[name="geroj"][value="magnit"]').check({ force: true });
+  await expect(tekst, 'у каждого рисунка своя фраза').toHaveValue('Меня к тебе тянет');
+  await page.fill('[name="komu"]', 'Маше');
+  await page.fill('[name="ot"]', 'Петя');
+  await page.getByRole('button', { name: 'Где ты, там и дом' }).click();
+  await expect(page.locator('#valentinka canvas')).toHaveAttribute('aria-label', /Маше\. Где ты, там и дом\. — Петя$/);
+  await page.locator('[name="geroj"][value="sova"]').check({ force: true });
+  await expect(tekst, 'выбранные слова рисунок не меняет').toHaveValue('Где ты, там и дом');
+  await page.locator('#valentinka').getByRole('button', { name: isMobile ? 'Отправить валентинку' : 'Скопировать ссылку' }).click();
+  const [ssylka] = (await page.evaluate(() => window.sent)).match(/http\S+$/);
+  expect(ssylka).toMatch(/\/valentinka\/#[0-9A-Za-z]{20,}$/);
+
+  await page.goto(ssylka);
+  await expect(page, 'хвост ссылки сразу убран из адреса').toHaveURL(/\/valentinka\/$/);
+  const otkrytka = page.locator('#v-scena canvas');
+  await expect(otkrytka, 'пока конверт закрыт').toBeHidden();
+  await page.getByRole('button', { name: 'Открыть конверт' }).click();
+  await expect(otkrytka).toBeVisible();
+  await expect(otkrytka).toHaveAttribute('aria-label', 'Валентинка. Маше. Где ты, там и дом. — Петя');
+  expect(await page.evaluate(() => JSON.stringify([...window.ym.a].map((a) => [...a])))).not.toMatch(/#|Маше|Петя|там и дом/);
+  const [png] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Сохранить картинкой' }).click()]);
+  expect(png.suggestedFilename()).toBe('valentinka.png');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Открыть конверт' }), 'обновили страницу — валентинка на месте').toBeVisible();
+  await page.goto(ssylka.slice(0, -5)); // в той же вкладке, ссылка оборвана
+  await expect(page.locator('h1')).toHaveText('Валентинка не открылась');
+  await expect(page.getByRole('link', { name: 'Сделать валентинку' })).toBeVisible();
+});
+
+test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
+  const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn'].map((x) => `shablony/${x}/`)]) {
+    await page.goto(adres);
+    const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
+    expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях
+  }
+});
+
 test('маски: большие — по одной на лист, поменьше — по две; к ободку ушки убираются', async ({ page }) => {
   await page.goto('shablony/maski/');
   await expect(page.locator('#nabor [type="submit"]')).toBeDisabled();

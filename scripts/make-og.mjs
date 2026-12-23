@@ -42,9 +42,14 @@ const plakat = () => {
   const img = data(`${SITE}shablony/raskraski/raskraska-zamok.webp`, 'image/webp');
   return [[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => `<div style="background-image:url(${img});background-position:${x * 100}% ${y * 100}%"></div>`).join('');
 };
+export const KONVERT = (w, kuda = '') => `<svg viewBox="-8 -8 380 260" style="width:${w}px;${kuda}" stroke="#121212" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#121212" stroke="none" d="M12 12h360v236H12z"/><path fill="#ff8fa6" d="M2 2h356v236H2z"/><path fill="none" d="M4 236l142-120M356 236L214 116"/><path fill="#ffb3c6" d="M2 2h356L190 148q-10 8-20 0z"/><path fill="#e8415a" d="M180 180c-28-21-46-39-46-58 0-15 12-24 24-24 9 0 18 5 22 14 4-9 13-14 22-14 12 0 24 9 24 24 0 19-18 37-46 58z"/></svg>`;
+/** Открытка с героем, как её видит получатель. */
+const otkrytka = (geroj, fon, kuda) => `<div style="position:absolute;${kuda};width:190px;height:253px;box-sizing:border-box;border:3px solid #121212;border-radius:9px;background:${fon};display:flex;align-items:center;justify-content:center"><img src="${data(`${SITE}valentinka/${geroj}.webp`, 'image/webp')}" style="width:160px;border:0;background:none;box-shadow:none"></div>`;
 const BROSHYURA = ['', () => razvorot([8, 1], [2, 7])];
 const TETRAD = ['', () => razvorot([16, 1], [2, 15])];
 const RISUNOK = {
+  valentinka: ['', () => KONVERT(420)],
+  'shablony/valentinka-onlayn': ['', () => `<div style="position:relative;width:424px;height:430px">${otkrytka('kotik', '#ffd6e0', 'left:14px;top:0;transform:rotate(-7deg)')}${otkrytka('pingviny', '#d9edfb', 'right:14px;top:8px;transform:rotate(7deg)')}${KONVERT(360, 'position:absolute;left:32px;top:178px')}</div>`],
   broshyura: BROSHYURA,
   'stati/kak-raspechatat-pdf-knizhkoy': BROSHYURA,
   'stati/kak-raspechatat-knizhkoy-v-word': BROSHYURA,

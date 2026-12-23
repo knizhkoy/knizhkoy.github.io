@@ -626,6 +626,7 @@ function saveBytes(bytes, name, near, type = 'application/pdf') {
     const a = document.createElement('a');
     a.href = lastUrl;
     a.download = name;
+    a.className = 'ym-hide-content'; // имя файла — не для Метрики
     document.body.append(a);
     a.click();
     a.remove();

@@ -22,10 +22,17 @@ function remember(value) {
   }
 }
 
+// Вебвизор показывает, где человек запутался, но не то, что он принёс: имена файлов, страницы, фото
+// и вписанные слова он не записывает — таков смысл этих двух классов у Метрики. Новое место с личным — сюда.
+export const LICHNOE =
+  '#file-info, #error, #images, #preview, #fold, #open-last, #memo, #check-text, #tpl-title, #tpl-author, ' +
+  '#name-form, #name-view, #gramota, #pismo, #nadpis, #foto, #foto-view, #drevo, #valentinka, #v-scena, .gramota-view, .nadpis-view';
+
 let loaded = false;
 function loadMetrika() {
   if (loaded || location.protocol === 'file:') return;
   loaded = true;
+  document.querySelectorAll(LICHNOE).forEach((el) => el.classList.add('ym-hide-content', 'ym-disable-keys'));
   window.ym =
     window.ym ||
     function () {
