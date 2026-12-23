@@ -9,6 +9,7 @@ function chast(q, vid, lw) {
   if (q.blik) return `<path d="${q.d}" fill="#fff"/>`;
   if (q.s) return `<text x="${q.x}" y="${q.y}" font-size="${q.size}" text-anchor="middle" font-weight="700" style="fill:${zaliv};stroke:${c};stroke-width:${f(lw * 0.8)};paint-order:stroke;stroke-linejoin:round">${q.s}</text>`;
   if (q.cvet) return vid === 'gotovo' && q.c ? `<path d="${q.d}" fill="${q.c}"/>` : '';
+  if (q.zapl) return `<path d="${q.d}" fill="${zaliv}"/>`;
   if (q.ch) return `<path d="${q.d}" fill="${(vid === 'gotovo' && q.c) || c}"/>`;
   return `<path d="${q.d}" fill="${q.d.includes('Z') ? zaliv : 'none'}" stroke="${c}" stroke-width="${f(vid === 'novoe' ? lw * 1.35 : lw)}" stroke-linejoin="round" stroke-linecap="round"/>`;
 }

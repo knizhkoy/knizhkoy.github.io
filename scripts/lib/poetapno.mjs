@@ -7,17 +7,27 @@ const t = ([x, y]) => `${f(x)} ${f(y)}`;
 /** «20 40, 30 20!, 50 15» — точки; «!» — острый угол. */
 export const tochki = (s) => (Array.isArray(s) ? s : s.split(',').map((q) => { const [x, y] = q.trim().split(/\s+/); return [+x, +y.replace('!', ''), q.includes('!')]; }));
 /** Гладкая кривая через точки. k — мягкость: 0 — ломаная, 1 — обычная. */
-const krivaya = (p, zamk, k = 1) => {
+const kuski = (p, zamk, k = 1) => {
   const n = p.length; const at = (i) => (zamk ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))]);
   const kas = (i) => { const [a, b, c] = [at(i - 1), at(i), at(i + 1)]; if (b[2]) return [0, 0]; const [dx, dy] = [c[0] - a[0], c[1] - a[1]]; const d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; };
-  let d = `M${t(p[0])}`;
-  for (let i = 0; i < (zamk ? n : n - 1); i++) { const [a, b] = [at(i), at(i + 1)]; const l = (Math.hypot(b[0] - a[0], b[1] - a[1]) / 3) * 1.1 * k; const [u, v] = [kas(i), kas(i + 1)]; d += `C${t([a[0] + u[0] * l, a[1] + u[1] * l])} ${t([b[0] - v[0] * l, b[1] - v[1] * l])} ${t(b)}`; }
-  return d + (zamk ? 'Z' : '');
+  return Array.from({ length: zamk ? n : n - 1 }, (_, i) => { const [a, b] = [at(i), at(i + 1)]; const l = (Math.hypot(b[0] - a[0], b[1] - a[1]) / 3) * 1.1 * k; const [u, v] = [kas(i), kas(i + 1)]; return [a, [a[0] + u[0] * l, a[1] + u[1] * l], [b[0] - v[0] * l, b[1] - v[1] * l], b]; });
 };
+const krivaya = (p, zamk, k) => `M${t(p[0])}${kuski(p, zamk, k).map(([, a, b, c]) => `C${t(a)} ${t(b)} ${t(c)}`).join('')}${zamk ? 'Z' : ''}`;
 /** Замкнутая гладкая фигура. */
 export const G = (s, k) => krivaya(tochki(s), true, k);
 /** Незамкнутая линия. */
 export const I = (s, k) => krivaya(tochki(s), false, k);
+/** Толстая линия с круглым концом: хвост, лапа, хобот. a и b — половина толщины в начале и в конце. */
+export const truba = (s, a, b = a, n = 8) => {
+  const q = kuski(tochki(s), false); const [lev, prav] = [[], []];
+  for (let i = 0; i <= n; i++) {
+    const g = (i / n) * q.length; const j = Math.min(q.length - 1, Math.floor(g)); const u = g - j; const [A, B, C, D] = q[j]; const w = 1 - u;
+    const xy = [0, 1].map((o) => w ** 3 * A[o] + 3 * w * w * u * B[o] + 3 * w * u * u * C[o] + u ** 3 * D[o]);
+    const [dx, dy] = [0, 1].map((o) => w * w * (B[o] - A[o]) + 2 * w * u * (C[o] - B[o]) + u * u * (D[o] - C[o])); const l = Math.hypot(dx, dy) || 1; const r = a + (b - a) * (i / n);
+    lev.push([xy[0] + (dy / l) * r, xy[1] - (dx / l) * r]); prav.unshift([xy[0] - (dy / l) * r, xy[1] + (dx / l) * r]);
+  }
+  return `${krivaya(lev, false)}A${f(b)} ${f(b)} 0 0 1 ${t(prav[0])}${krivaya(prav, false).replace(/^M[^C]*/, '')}A${f(a)} ${f(a)} 0 0 1 ${t(lev[0])}Z`;
+};
 const otr = (p, os) => p.map(([x, y, u]) => [2 * os - x, y, u]);
 /** Симметричная фигура: правая половина сверху вниз, первая и последняя точки на оси. */
 export const S = (s, os = 50, k) => { const p = tochki(s); return krivaya([...p, ...otr(p.slice(1, -1), os).reverse()], true, k); };
@@ -32,6 +42,12 @@ export const pr = (x, y, w, h, r = 0) => (r ? `M${f(x + r)} ${f(y)}H${f(x + w - 
 export const M = (s, zamk = true) => `M${tochki(s).map(t).join('L')}${zamk ? 'Z' : ''}`;
 export const zvezda = (x, y, r, n = 5, k = 0.4, a0 = -90) => `M${Array.from({ length: n * 2 }, (_, i) => { const [a, q] = [((a0 + (i * 180) / n) * Math.PI) / 180, i % 2 ? r * k : r]; return t([x + q * Math.cos(a), y + q * Math.sin(a)]); }).join('L')}Z`;
 export const serdce = (x, y, w) => { const s = w / 100; const q = (a, b) => `${f(x + a * s)} ${f(y + b * s)}`; return `M${q(0, -28)}C${q(-10, -52)} ${q(-50, -50)} ${q(-50, -16)}C${q(-50, 12)} ${q(-18, 28)} ${q(0, 46)}C${q(18, 28)} ${q(50, 12)} ${q(50, -16)}C${q(50, -50)} ${q(10, -52)} ${q(0, -28)}Z`; };
+/** Пушистый круг из прядок: a и b — радиусы, n — сколько прядок, h — длина прядки. */
+export const puh = (x, y, a, b, n, h = 0.16, a0 = 0) => { const q = (u, r) => t([x + a * r * Math.cos(u), y + b * r * Math.sin(u)]); const d = (2 * Math.PI) / n; return `M${q(a0, 1)}${Array.from({ length: n }, (_, i) => { const u = a0 + i * d; return `Q${q(u + d * 0.45, 1 + h * 0.55)} ${q(u + d * 0.86, 1 + h)}L${q(u + d, 1)}`; }).join('')}Z`; };
+/** Пушистый круг, одинаковый слева и справа: прядки смотрят вниз, n — сколько на каждой стороне. */
+export const puh2 = (x, y, a, b, n, h = 0.16) => { const d = Math.PI / n; const q = (u, r, z) => t([x + z * a * r * Math.cos(u), y + b * r * Math.sin(u)]); const u = (i) => i * d - Math.PI / 2; const vniz = Array.from({ length: n }, (_, i) => `Q${q(u(i) + d * 0.45, 1 + h * 0.55, 1)} ${q(u(i) + d * 0.86, 1 + h, 1)}L${q(u(i + 1), 1, 1)}`).join(''); const vverh = Array.from({ length: n }, (_, j) => { const i = n - 1 - j; return `L${q(u(i) + d * 0.86, 1 + h, -1)}Q${q(u(i) + d * 0.45, 1 + h * 0.55, -1)} ${q(u(i), 1, -1)}`; }).join(''); return `M${q(-Math.PI / 2, 1, 1)}${vniz}${vverh}Z`; };
+/** Кудрявый круг: край из дужек. */
+export const kudri = (x, y, r, n = 9, a0 = 0) => { const q = (i) => { const u = a0 + (i * 2 * Math.PI) / n; return [x + r * Math.cos(u), y + r * Math.sin(u)]; }; const rr = f(r * Math.sin(Math.PI / n) * 1.12); return `M${t(q(0))}${Array.from({ length: n }, (_, i) => `A${rr} ${rr} 0 0 1 ${t(q(i + 1))}`).join('')}Z`; };
 /** Острый листик: основание, длина, половина ширины, угол (0 — вправо, −90 — вверх). */
 export const list = (x, y, dl, sh, ug) => { const q = (a, b) => t(pov([x + a, y + b], x, y, ug)); return `M${q(0, 0)}Q${q(dl * 0.45, -sh * 2)} ${q(dl, 0)}Q${q(dl * 0.45, sh * 2)} ${q(0, 0)}Z`; };
 /** Листики парой: слева и справа от оси. */
@@ -54,6 +70,12 @@ export const perenos = (d, x, y, k = 1, ug = 0) => {
   });
 };
 
+/** Контур и его зеркальное отражение: уши, лапы, щёки. */
+export const para = (d, os = 50) => {
+  const p = perenos(d, 0, 0);
+  return p + p.replace(/([MLCQTA])([^A-Za-z]*)/g, (_, c, s) => { const n = s.match(/-?\d*\.?\d+/g).map(Number); const o = []; if (c === 'A') for (let i = 0; i < n.length; i += 7) o.push(f(n[i]), f(n[i + 1]), f(-n[i + 2]), n[i + 3], 1 - n[i + 4], f(2 * os - n[i + 5]), f(n[i + 6])); else for (let i = 0; i < n.length; i += 2) o.push(f(2 * os - n[i]), f(n[i + 1])); return c + o.join(' '); });
+};
+
 /* Части рисунка. Порядок — как рисуют; «pod» кладёт часть под уже нарисованное, чтобы ничего не стирать. */
 export const na = (d, c, lc) => ({ d, c, lc });
 export const pod = (d, c) => ({ d, c, pod: true });
@@ -67,6 +89,8 @@ export const slovo = (s, x, y, size, c) => ({ s, x, y, size, c });
 export const ch = (d, c) => ({ d, c, ch: true });
 /** Цвет без линии: виден только на готовом рисунке. */
 export const cvet = (d, c) => ({ d, c, cvet: true });
+/** Лапа, шея, ухо без линии там, где они растут из тела. d — незамкнутая линия: от одного края до другого. */
+export const bezVerha = (d, c, lc) => [{ d: `${d}Z`, c, zapl: true }, lin(d, lc)];
 /** Части, которых нет в больших рисунках из нескольких: свои облака, вода. */
 export const odin = (...chasti) => chasti.flat(9).map((q) => ({ ...q, odin: true }));
 /** Цвет всего листа: лежит ниже всех частей. */
@@ -98,7 +122,7 @@ export const gotovo = (ris, lw) => gotovoIz(sloi(ris), lw);
 const bezCveta = (chasti) => chasti.filter((q) => !q.cvet).map((q) => ({ ...q, ch: q.ch && !q.c, lc: undefined, c: undefined })); // цветная мелочь на раскраске пустая
 export const kontur = (ris, lw) => gotovoIz(bezCveta(sloi(ris)), lw);
 /** Бледный пунктир, чтобы обвести. */
-const obvesti = (ris, lw = 0.9) => sloi(ris).filter((q) => !q.doShaga && !q.cvet && !q.blik).map((q) => (q.s ? `<text class="b" x="${q.x}" y="${q.y}" font-size="${q.size}" style="fill:#fff;stroke:#8d949c;stroke-width:${f(lw * 0.7)};stroke-dasharray:1.200 1.600">${q.s}</text>` : q.ch ? `<path d="${q.d}" fill="#c9ced4"/>` : `<path d="${q.d}" fill="${q.d.includes('Z') ? '#fff' : 'none'}" stroke="#8d949c" stroke-width="${lw}" stroke-linecap="round" stroke-dasharray="1.500 2.200"/>`)).join('');
+const obvesti = (ris, lw = 0.9) => sloi(ris).filter((q) => !q.doShaga && !q.cvet && !q.blik).map((q) => (q.s ? `<text class="b" x="${q.x}" y="${q.y}" font-size="${q.size}" style="fill:#fff;stroke:#8d949c;stroke-width:${f(lw * 0.7)};stroke-dasharray:1.200 1.600">${q.s}</text>` : q.zapl ? `<path d="${q.d}" fill="#fff"/>` : q.ch ? `<path d="${q.d}" fill="#c9ced4"/>` : `<path d="${q.d}" fill="${q.d.includes('Z') ? '#fff' : 'none'}" stroke="#8d949c" stroke-width="${lw}" stroke-linecap="round" stroke-dasharray="1.500 2.200"/>`)).join('');
 
 const nomer = (x, y, n, r) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#e0254a"/><text class="b" x="${f(x)}" y="${f(y + r * 0.42)}" font-size="${f(r * 1.2)}" style="fill:#fff">${n}</text>`;
 const stroki = (s, dlina) => s.split(' ').reduce((r, w) => { if (`${r.at(-1)} ${w}`.trim().length <= dlina) r[r.length - 1] = `${r.at(-1)} ${w}`.trim(); else r.push(w); return r; }, ['']);
