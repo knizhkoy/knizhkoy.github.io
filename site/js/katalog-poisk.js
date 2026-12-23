@@ -9,6 +9,9 @@ const SAME = [
   [/(^|\s)коз(а|ы|у|е|ой)(?=\s|$)/g, '$1коз'], // короткие слова поиск не склоняет сам
 ];
 const tokens = (s) => s.toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter(Boolean).map((w) => (w === 'года' || w === 'годика' ? 'лет' : w === '3d' ? '3д' : w));
+/** Список большой, а запрос меняется на каждой букве: строки каталога разбираем один раз. */
+const razobrano = new Map();
+const slova = (s) => { if (!razobrano.has(s)) razobrano.set(s, tokens(s)); return razobrano.get(s); };
 /** Основа слова: длинным словам отрезаем окончание. */
 export const stem = (w) => {
   const cut = w.replace(/(ая|яя|ую|юю|ые|ие|ый|ий|ой|ов|ев|ами|ями)$/, '');
@@ -26,10 +29,9 @@ export function find(list, query) {
   const hits = list
     .map((x, i) => {
       const plain = x.w === 'раскраска' && words.includes('раскрас'); // у обычной раскраски это слово в подписи, а не в названии: «раскраска кот» — сначала кот, потом открытки
-      const t = tokens(plain ? `${x.t} раскраска` : x.t);
-      const rest = tokens(`${x.w} ${x.g}`);
+      const t = plain ? [...slova(x.t), 'раскраска'] : slova(x.t);
       const inTitle = words.filter((w) => hit(t, w)).length;
-      const inRest = words.filter((w) => !hit(t, w) && hit(rest, w)).length;
+      const inRest = words.filter((w) => !hit(t, w) && (hit(slova(x.w), w) || hit(slova(x.g), w))).length;
       // Из равных разделов первым — с названием короче: он общий, остальные — его части
       const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) - t.filter((w) => !SKIP.has(w)).length / 100 : x.p ? 0.5 : 0;
       return { x, score: base + inTitle * 3 + inRest + (plain ? 0.1 : 0) + (shablon && t.some((v) => v.startsWith('шаблон')) ? 0.2 : 0), miss: words.length - inTitle - inRest, i };
