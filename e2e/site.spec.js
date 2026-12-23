@@ -1683,3 +1683,76 @@ test('маски: большие — по одной на лист, помень
   await page.click('#nabor [type="reset"]');
   await expect(page.locator('#nabor-itog')).toContainText('Отметьте зверей');
 });
+
+test('раскраска на экране: заливка, кисть внутри линий, отмена, продолжить потом, лист А4', async ({ page }) => {
+  await page.goto('shablony/raskraski-onlayn/');
+  const okno = page.locator('dialog.raskras');
+  const cvet = (x, y) => okno.locator('canvas').first().evaluate((c, [x, y]) => c.getContext('2d').getImageData(c.width * x, c.height * y, 1, 1).data.slice(0, 3).join(), [x, y]);
+  const mesto = async (x, y) => { const r = await okno.locator('.raskras-list').boundingBox(); return [r.x + r.width * x, r.y + r.height * y]; };
+  const vzyat = (imya) => okno.getByRole('radio', { name: imya, exact: true }).check({ force: true });
+  await expect(page.locator('#svoi')).toBeHidden();
+  await page.locator('.pics a[href$="raskraska-lev.pdf"]').click();
+  await expect(okno).toHaveAttribute('data-vid', 'krasim', { timeout: 30_000 });
+  await expect(page).toHaveURL(/#raskrasit-lev$/);
+  await expect(okno.locator('[data-delo="gotovo"]')).toBeDisabled();
+
+  await vzyat('жёлтый');
+  await page.mouse.click(...(await mesto(0.5, 0.3)));
+  expect(await cvet(0.5, 0.3)).toBe('255,217,26');
+  expect(await cvet(0.12, 0.35)).toBe('255,255,255'); // грива чистая
+
+  // Кисть начала на морде и ушла за край листа: дальше линии краски нет
+  await vzyat('Кисть');
+  await vzyat('синий');
+  await page.mouse.move(...(await mesto(0.5, 0.3)));
+  await page.mouse.down();
+  await page.mouse.move(...(await mesto(0.02, 0.3)), { steps: 8 });
+  await page.mouse.up();
+  expect(await cvet(0.4, 0.3)).toBe('30,111,224');
+  expect(await cvet(0.12, 0.3)).toBe('255,255,255');
+  await okno.locator('[data-delo="otmenit"]').click();
+  expect(await cvet(0.4, 0.3)).toBe('255,217,26');
+
+  // Закрыли, перезагрузили страницу — начатое на месте
+  await okno.locator('[data-delo="zakryt"]').click();
+  await expect(okno).toBeHidden();
+  await expect(page).toHaveURL(/raskraski-onlayn\/$/);
+  await expect(page.locator('#svoi a')).toHaveText('Лев');
+  await page.reload();
+  await page.locator('#svoi a').click();
+  await expect(okno).toHaveAttribute('data-vid', 'krasim', { timeout: 30_000 });
+  expect(await cvet(0.5, 0.3)).toBe('255,217,26');
+
+  await okno.locator('[data-delo="gotovo"]').click();
+  await expect(okno.locator('.raskras-itog img')).toHaveAttribute('src', /^data:image\/jpeg/);
+  const wait = page.waitForEvent('download');
+  await okno.locator('[data-delo="pdf"]').click();
+  const file = await wait;
+  expect(file.suggestedFilename()).toBe('Лев.pdf');
+  const [list] = (await PDFDocument.load(readFileSync(await file.path()))).getPages();
+  expect([list.getWidth(), list.getHeight()].map(Math.round)).toEqual([595, 842]);
+
+  // «Заново» убирает и сохранённое
+  await okno.locator('[data-delo="dalshe"]').click();
+  await okno.locator('[data-delo="zanovo"]').click();
+  await page.keyboard.press('Escape');
+  await expect(okno).toBeHidden();
+  await expect(page.locator('#svoi')).toBeHidden();
+});
+
+test('кисточка на странице раскрасок открывает то же окно, «назад» закрывает его, а не страницу', async ({ page }) => {
+  await page.goto('shablony/raskraski/lisa/');
+  const okno = page.locator('dialog.raskras');
+  await page.locator('.kist').nth(1).click();
+  await expect(okno).toHaveAttribute('data-vid', 'krasim', { timeout: 30_000 });
+  await expect(okno.locator('#raskras-imya')).toHaveText('Лиса спит');
+  await page.goBack();
+  await expect(okno).toBeHidden();
+  await expect(page).toHaveURL(/lisa\/$/);
+  await page.goto('shablony/raskraski/volk/#raskrasit-volk'); // ссылка сразу на рисунок
+  await expect(okno).toHaveAttribute('data-vid', 'krasim', { timeout: 30_000 });
+  await expect(okno.locator('#raskras-imya')).toHaveText('Волк');
+  await page.goto('shablony/dorisuj/'); // на обычных листах кисточки нет
+  await expect(page.locator('.lupa').first()).toBeVisible();
+  await expect(page.locator('.kist')).toHaveCount(0);
+});

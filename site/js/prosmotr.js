@@ -51,6 +51,25 @@ box.querySelector('[data-close]').addEventListener('click', () => box.close());
 box.addEventListener('click', (e) => e.target === box && box.close()); // мимо окна
 box.addEventListener('close', () => { pdf?.destroy(); pdf = null; });
 
+// Кисточка на раскрасках: раскрасить прямо на экране. Окно с красками грузится по нажатию
+const raskrasit = (a) => import('./raskras.js').then((m) => m.otkryt(a.href, a.querySelector('span')?.textContent ?? a.textContent.trim()));
+const KIST = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 3c-4 1.600-8.300 5.600-10.500 9l2.300 2.300c3.300-2 7.200-6.500 8.200-11.300z"/><path d="M9 13.200c-2.200-.1-3.300 1.400-3.400 3.100-.1 1.600-1 2.500-2.600 2.900 1.700 1.500 6.900 1.700 8.500-1.500.5-1 .3-2-.4-2.700z" fill="currentColor"/></svg>';
+const raskraski = document.querySelectorAll('.pics a[download][href*="raskraska-"][href$=".pdf"]');
+for (const a of location.pathname.includes('/raskraski/') ? raskraski : []) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'kist';
+  b.setAttribute('aria-label', `Раскрасить на экране: ${a.textContent.trim()}`);
+  b.innerHTML = KIST;
+  b.addEventListener('click', () => raskrasit(a));
+  a.after(b);
+}
+if (document.querySelector('.kist')) {
+  const nado = location.hash.match(/^#raskrasit-([\w-]+)$/)?.[1];
+  const srazu = nado && document.querySelector(`.pics a[download][href$="raskraska-${nado}.pdf"]`);
+  if (srazu) raskrasit(srazu);
+}
+
 for (const a of document.querySelectorAll('.pics a[download][href$=".pdf"]')) {
   const b = document.createElement('button');
   b.type = 'button';

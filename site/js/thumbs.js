@@ -17,6 +17,35 @@ function lib() {
   return libPromise;
 }
 
+const openPdf = (m, bytes) => m.getDocument({
+  data: new Uint8Array(bytes.slice(0)), // копия: pdf.js забирает массив себе
+  wasmUrl: new URL('wasm/', LIB).href,
+  enableXfa: false,
+});
+
+/** Страница документа на новом холсте; px — длинная сторона в точках. */
+async function drawPage(d, n, px) {
+  const page = await d.getPage(n);
+  const v = page.getViewport({ scale: 1 });
+  const vp = page.getViewport({ scale: px / Math.max(v.width, v.height) });
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(vp.width));
+  canvas.height = Math.max(1, Math.round(vp.height));
+  await page.render({ canvas, viewport: vp, background: '#ffffff' }).promise;
+  page.cleanup();
+  return canvas;
+}
+
+/** Одна страница PDF крупно, холстом. */
+export async function pdfPage(bytes, n, px) {
+  const task = openPdf(await lib(), bytes);
+  try {
+    return await drawPage(await task.promise, n, px);
+  } finally {
+    task.destroy();
+  }
+}
+
 /**
  * Миниатюры страниц PDF: get(n, urgent) → Promise<адрес картинки | null>.
  * urgent = false — заранее (следующий лист): такие рисуются после срочных.
@@ -34,14 +63,7 @@ export function pdfThumbs(bytes, { size = 380 } = {}) {
 
   function doc() {
     if (!docPromise) {
-      docPromise = lib().then(
-        (m) =>
-          (task = m.getDocument({
-            data: new Uint8Array(bytes.slice(0)), // копия: pdf.js забирает массив себе
-            wasmUrl: new URL('wasm/', LIB).href,
-            enableXfa: false,
-          })).promise,
-      );
+      docPromise = lib().then((m) => (task = openPdf(m, bytes)).promise);
       docPromise.catch(() => {});
     }
     return docPromise;
@@ -50,14 +72,7 @@ export function pdfThumbs(bytes, { size = 380 } = {}) {
   async function draw(n) {
     const d = await doc();
     if (dead) return null;
-    const page = await d.getPage(n);
-    const v = page.getViewport({ scale: 1 });
-    const vp = page.getViewport({ scale: px / Math.max(v.width, v.height) });
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(vp.width));
-    canvas.height = Math.max(1, Math.round(vp.height));
-    await page.render({ canvas, viewport: vp, background: '#ffffff' }).promise;
-    page.cleanup();
+    const canvas = await drawPage(d, n, px);
     const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', 0.82));
     if (dead || !blob) return null;
     const url = URL.createObjectURL(blob);
