@@ -112,7 +112,7 @@ const TRANSPORT = [
 const forma = (p, c, risunok) => { const d = Array.isArray(p) ? G(S(p)) : p; return figura({ tela: [kolpak(50, 0, 19, 15), { d, c, sverhu: (m, lw) => klip(d, risunok(m, lw)) }] }); };
 const [zv, sn, sh, sr, el] = [(c, r = 6) => (m, lw) => (x, y) => zvyozdochka(x, y, r, c, m, lw), (c, r = 6.4) => (m, lw) => (x, y) => snezhok(x, y, r, c, m, lw), (c, r = 3.6) => (m, lw) => (x, y) => det(krug(x, y, r), c, m, lw), (c, r = 5.4) => (m, lw) => (x, y) => serdce(x, y, r, c, m, lw), (c) => (m, lw) => (x, y) => det(`M${x} ${f(y - 8)}l5.500 7h-3l4.500 7h-14l4.500 -7h-3z`, c, m, lw)];
 export const FORMY = {
-  krug: E(50, 62, 49),
+  krug: put(krugT(50, 62, 49, 49, 150)),
   kaplya: [[50, 13], [66, 20], [85, 48], [83, 78], [66, 100], [50, 122]],
   lukovka: [[50, 13], [62, 17], [90, 38], [97, 60], [82, 82], [60, 95], [54, 108], [50, 126]],
   oval: E(50, 66, 38, 53),

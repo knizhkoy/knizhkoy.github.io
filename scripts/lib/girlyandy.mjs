@@ -8,7 +8,7 @@ const C = 'cvet';
 export const [KR, ZE, SI, ZH, OR, RO, FI, GO, BE] = ['#e5484d', '#4bab78', '#3f86c9', '#ffd23f', '#ff9f3b', '#ff8fb0', '#9a7be0', '#7cc4ee', '#ffffff'];
 
 /* ---------- Узоры: заполняют поле w × h, лишнее срежет контур ---------- */
-const elka = (x, y, r, m, lw, c = ZE) => det(`M${f(x)} ${f(y - r)}L${f(x + r * 0.62)} ${f(y - r * 0.2)}H${f(x + r * 0.34)}L${f(x + r * 0.85)} ${f(y + r * 0.62)}H${f(x - r * 0.85)}L${f(x - r * 0.34)} ${f(y - r * 0.2)}H${f(x - r * 0.62)}Z`, c, m, lw) + det(`M${f(x - r * 0.14)} ${f(y + r * 0.62)}h${f(r * 0.28)}v${f(r * 0.34)}h${f(-r * 0.28)}Z`, '#9b6a42', m, lw);
+export const elka = (x, y, r, m, lw, c = ZE) => det(`M${f(x)} ${f(y - r)}L${f(x + r * 0.62)} ${f(y - r * 0.2)}H${f(x + r * 0.34)}L${f(x + r * 0.85)} ${f(y + r * 0.62)}H${f(x - r * 0.85)}L${f(x - r * 0.34)} ${f(y - r * 0.2)}H${f(x - r * 0.62)}Z`, c, m, lw) + det(`M${f(x - r * 0.14)} ${f(y + r * 0.62)}h${f(r * 0.28)}v${f(r * 0.34)}h${f(-r * 0.28)}Z`, '#9b6a42', m, lw);
 const shahmaty = (w, h, shag, risunok) => { let s = ''; for (let j = 0; j * shag * 0.9 <= h + shag; j++) for (let i = -1; i * shag <= w + shag; i++) s += risunok(f(i * shag + (j % 2 ? shag / 2 : 0)), f(j * shag * 0.9), i, j); return s; };
 export const UZOR = {
   goroh: (w, h, m, lw, c) => shahmaty(w, h, 13, (x, y) => det(krug(x, y, 3), c, m, lw)),
