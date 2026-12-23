@@ -2,9 +2,8 @@
 import { fit, P, sheet, text } from './listy.mjs';
 import { gotovo, oblako } from './poetapno.mjs';
 import { karandash, listok, stol } from './stol.mjs';
+import { ris } from './vse-risunki.mjs';
 
-const MODULI = Object.fromEntries(await Promise.all(['legkie', 'kot', 'rozhdenie', '23', '8-marta'].map(async (m) => [m, (await import(`./risuem-${m}.mjs`)).RISUNKI])));
-const ris = (adres) => { const [m, id] = adres.split(':'); if (!MODULI[m]?.[id]) throw new Error(`нет рисунка ${adres}`); return MODULI[m][id]; };
 const kartinka = (adres, x, y, w, lw) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100">${gotovo(ris(adres), lw)}</svg>`;
 
 /* Кубики: крестовая развёртка, грань 55 мм, семь клапанов. Строки на грани: до двух. */
