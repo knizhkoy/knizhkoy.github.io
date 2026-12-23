@@ -5,7 +5,7 @@ import { card, fillPics, run, writePdf, writeScene, writeWebp } from './lib/pech
 import { dlyaEkrana, gotovo, kadr, kadrov, kontur, listSceny, listShagov, listyObvesti, scena, vseShagi } from './lib/poetapno.mjs';
 
 const [, , stranica, only] = process.argv;
-const { PAPKA, RISUNKI, SCENY, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
+const { DOP = {}, PAPKA, RISUNKI, SCENY, STOL } = await import(`./lib/risuem-${stranica}.mjs`);
 const DIR = `site/shablony/${PAPKA}/`;
 const s1 = (s) => s[0].toLowerCase() + s.slice(1);
 
@@ -38,6 +38,10 @@ for (const [id, sc] of Object.entries(SCENY)) {
   list(id, `risunok-${id}`, 'Цветной, А4', `${sc.alt}, цветной`, () => [listSceny(sc, RISUNKI, true)], () => vKvadrat(sc, true), id);
   list(id, `risunok-${id}-raskraska`, 'Контур, раскрасить', `${sc.alt}, раскраска`, () => [listSceny(sc, RISUNKI, false)], () => vKvadrat(sc, false), id);
   if (nado(id)) jobs.push((pg) => writeScene(pg, `${DIR}risunok-${id}-bolshoj.webp`, `<svg width="1188" height="840" viewBox="0 0 297 210">${scena(sc, RISUNKI, true)}</svg>`, 1188, 840));
+}
+for (const [id, q] of Object.entries(DOP)) {
+  list(id, `risunok-${id}`, q.slova, q.alt, q.listy, q.kart, id);
+  if (nado(id)) jobs.push((pg) => { const { w, h, svg } = q.kartinka(); return writeScene(pg, `${DIR}risunok-${id}-bolshoj.webp`, svg, w, h); });
 }
 if (nado('scena')) jobs.push((pg) => writeScene(pg, `${DIR}${PAPKA}.webp`, stol(), 1200, 800));
 if (nado('json') || only in RISUNKI) writeFileSync(`${DIR}risunki.json`, JSON.stringify(Object.fromEntries(Object.entries(RISUNKI).map(([id, r]) => [id, dlyaEkrana(r)]))));

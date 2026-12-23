@@ -41,6 +41,19 @@ export const volna = (y, x1 = 2, n = 6, w = 16, h = 3.4) => `M${x1} ${y}${Array.
 /** Лучи: n линий от r1 до r2 вокруг точки. */
 export const luchi = (x, y, r1, r2, n, a0 = 0) => Array.from({ length: n }, (_, i) => { const a = ((a0 + (i * 360) / n) * Math.PI) / 180; return `M${t([x + r1 * Math.cos(a), y + r1 * Math.sin(a)])}L${t([x + r2 * Math.cos(a), y + r2 * Math.sin(a)])}`; }).join('');
 
+/** Сдвинуть, увеличить и повернуть готовый контур: его точка 0, 0 встанет в x, y. */
+export const perenos = (d, x, y, k = 1, ug = 0) => {
+  let [cx, cy] = [0, 0]; const p = (a, b) => t(pov([x + a * k, y + b * k], x, y, ug));
+  return d.replace(/([MLCQTAHVZ])([^A-Za-z]*)/g, (_, c, s) => {
+    const n = (s.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+    if (c === 'Z') return c;
+    if (c === 'H' || c === 'V') { if (c === 'H') cx = n.at(-1); else cy = n.at(-1); return `L${p(cx, cy)}`; }
+    const shag = c === 'A' ? 7 : 2; let o = c;
+    for (let i = 0; i < n.length; i += shag) { [cx, cy] = [n[i + shag - 2], n[i + shag - 1]]; o += `${i ? ' ' : ''}${c === 'A' ? `${f(n[i] * k)} ${f(n[i + 1] * k)} ${f(n[i + 2] + ug)} ${n[i + 3]} ${n[i + 4]} ` : ''}${p(cx, cy)}`; }
+    return o;
+  });
+};
+
 /* Части рисунка. Порядок — как рисуют; «pod» кладёт часть под уже нарисованное, чтобы ничего не стирать. */
 export const na = (d, c, lc) => ({ d, c, lc });
 export const pod = (d, c) => ({ d, c, pod: true });
@@ -61,6 +74,15 @@ export const fon = (c) => ({ d: pr(0, 0, 100, 100, 6), c, cvet: true, fon: true 
 export const glaz = (x, y, r) => [ch(krug(x, y, r)), { d: krug(x - r * 0.32, y - r * 0.36, r * 0.34), blik: true }];
 /** Дуга улыбкой. */
 export const ulybka = (x, y, w, h = w * 0.5) => lin(`M${f(x - w / 2)} ${f(y)}Q${f(x)} ${f(y + h * 2)} ${f(x + w / 2)} ${f(y)}`);
+/** Головка тюльпана: середина, размер (1 — двадцать единиц в ширину), наклон. kuda — na или pod. */
+export const tyulpan = (x, y, k, c, ug = 0, kuda = na) => { const d = perenos('M-9 -10Q-6 -8 -4.500 -4Q-2.500 -10 0 -13Q2.500 -10 4.500 -4Q6 -8 9 -10C11.500 2 9 10 0 10C-9 10 -11.500 2 -9 -10Z', x, y, k, ug); const l = perenos('M-4.500 -4Q-4.200 1 -2 4.500M4.500 -4Q4.200 1 2 4.500', x, y, k, ug); return kuda === pod ? [pod(d, c), podlin(l)] : [na(d, c), lin(l)]; };
+const lepestki = (n, a0, p) => Array.from({ length: n }, (_, i) => p(((a0 + (i * 360) / n) * Math.PI) / 180, a0 + (i * 360) / n)).join('');
+/** Цветик с круглыми лепестками: r — весь размер. */
+export const cvetik = (x, y, r, c, n = 5, c2 = '#ffcf3d', a0 = -90) => { const s = Math.sin(Math.PI / n); const R = r / (1 + s); return [na(lepestki(n, a0, (a) => krug(x + R * Math.cos(a), y + R * Math.sin(a), R * s)), c), na(krug(x, y, R * (1 - s) * 1.25), c2)]; };
+/** Ромашка: узкие лепестки. */
+export const romashka = (x, y, r, c = '#fff', n = 9, c2 = '#ffcf3d', a0 = -90) => [na(lepestki(n, a0, (a, u) => oval(x + r * 0.65 * Math.cos(a), y + r * 0.65 * Math.sin(a), r * 0.35, r * 0.21, u)), c), na(krug(x, y, r * 0.34), c2)];
+/** Лист с прожилкой. */
+export const listok = (x, y, dl, sh, ug, c) => { const [a, b] = pov([x + dl * 0.76, y], x, y, ug); return [na(list(x, y, dl, sh, ug), c), lin(`M${f(x)} ${f(y)}L${f(a)} ${f(b)}`, '#3f8a4f')]; };
 export const RUM = (x1, x2, y, r = 2.6) => [x1, x2].map((x) => cvet(oval(x, y, r, r * 0.66), '#ff9d8f'));
 
 /** Части снизу вверх с номером шага. */
