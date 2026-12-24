@@ -14,7 +14,7 @@ const kad = (id) => kartinki(S.shema(id), { cvet: S.SHEMY[id].cvet });
 const BEZ_RASKRASKI = new Set(['dalmatin', 'kotik-seryy', 'panda', 'volk', 'pesets', 'zayac-rozovyy', 'kosatka', 'babochka-sinyaya', 'lebed', 'stakanchik-arbuz']);
 const PARY = [['lisa', 'kotik'], ['arbuz', 'pitstsa'], ['klubnika', 'sova'], ['monstr', 'strashilka']];
 const cvet = (razdel, id, listy, kart, name, chto, bez) => [C, ...(bez ? [] : [B])].map((m) => [razdel, `${id}${m === C ? '' : '-raskraska'}`, () => [listy(m)], () => kart(m), `${name}${m === C ? '' : ', раскраска'}`, `${chto}: ${m === C ? 'цветной шаблон' : 'раскраска'}`]);
-const figury = (shema) => Object.entries(FIGURKI).filter(([, q]) => q.shema === shema).flatMap(([id, { name }]) => cvet(shema, `origami-${id}`, (m) => S.listFigurki(id, m), (m) => S.kartFigurki(id, m), name, `Оригами «${name}»`, BEZ_RASKRASKI.has(id)));
+const figury = (shema) => Object.entries(FIGURKI).filter(([, q]) => q.shema === shema && !q.lyagushka).flatMap(([id, { name }]) => cvet(shema, `origami-${id}`, (m) => S.listFigurki(id, m), (m) => S.kartFigurki(id, m), name, `Оригами «${name}»`, BEZ_RASKRASKI.has(id)));
 const obshchee = (id) => { const { name } = S.SHEMY[id]; return [[id, `shablon-${id}`, ...list(() => S.shablon(id)), `${name}, линии сгиба`, `Оригами «${name}»: шаблон с линиями сгиба`], [id, `pamyatka-${id}`, () => [pamyatka(`Оригами: ${name[0].toLowerCase()}${name.slice(1)}`, S.shema(id), S.SHEMY[id].cvet)], () => kad(id)[0][0], `${name}, схема на листе`, `Памятка: оригами «${name}», все шаги на одном листе`]]; };
 
 export const SPISOK = [

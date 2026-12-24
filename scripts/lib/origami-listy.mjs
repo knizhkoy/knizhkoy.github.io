@@ -48,7 +48,7 @@ const uglom = (id) => !['ryba', 'babochka', 'yolka'].includes(id);
 /** Матрица: место на модели → место на листе. x, y — левый верхний угол квадрата стороной a. zerk — печатаем сторону, которая потом ляжет вниз. */
 const mesto = (id, a, x, y, zerk, k = 1) => { const s = zerk ? -k : k; if (uglom(id)) { const h = Math.SQRT1_2; return [s * h, s * h, -k * h, k * h, x + (a * k) / 2, y + (a * k) / 2]; } return [s, 0, 0, k, zerk ? x + a * k : x, y]; };
 const tochka = ([a, b, c, d, e, g], [x, y]) => [a * x + c * y + e, b * x + d * y + g];
-const linii = (md, M, { zerk, tonko }) => {
+export const linii = (md, M, { zerk, tonko }) => {
   const vse = liniiSgiba(md).map((q) => ({ ...q, ot: q.ot !== zerk, a: tochka(M, q.a), b: tochka(M, q.b) })); const d = (ot) => vse.filter((q) => q.ot === ot).map((q) => `M${q.a.map(f).join(' ')}L${q.b.map(f).join(' ')}`).join('');
   return { vse, svg: tonko ? `<g opacity=".45"><path d="${d(false)}" fill="none" stroke="#222" stroke-width=".25" stroke-dasharray="2.500 1.800"/><path d="${d(true)}" fill="none" stroke="#222" stroke-width=".25" stroke-dasharray="3 1.200 .6 1.200"/></g>` : `<path d="${d(false)}" fill="none" stroke="#e0354a" stroke-width=".6" stroke-dasharray="3 2"/><path d="${d(true)}" fill="none" stroke="#2f6fb5" stroke-width=".6" stroke-dasharray="4 1.500 .8 1.500"/>` };
 };
@@ -81,16 +81,16 @@ export const NABORY6 = { domashnie: { name: 'Шесть мордочек, пер
 export const list6 = (n, m) => sheet(P, NABORY6[n].list.map((id, i) => kvadrat(FIGURKI[id].shema, mod(FIGURKI[id].shema), okras(id, m), A, 12 + (i % 2) * 96, 8 + Math.floor(i / 2) * 93, m, 90 / A)).join('') + text('Вырежьте квадраты и складывайте рисунком вниз. Схемы на странице книжкой.рф', 105, 291, 3.4, 's'), false);
 
 /* ---------- Шаблон с линиями и номерами ---------- */
-const nomera = (vse, x, y, a, zanyato = []) => {
+export const nomera = (vse, x, y, a, zanyato = [], vys = a) => {
   const kr = [...zanyato]; const dl = (q) => Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1]); const r = [];
   for (const [n, list] of Object.entries(Object.groupBy(vse, (q) => q.n))) {
-    const dlin = Math.max(...list.map(dl)); const t = list.filter((q) => dl(q) > dlin * 0.5).flatMap((q) => Array.from({ length: 17 }, (_, i) => 0.1 + i * 0.05).map((k) => [q.a[0] + (q.b[0] - q.a[0]) * k, q.a[1] + (q.b[1] - q.a[1]) * k])).filter(([u, v]) => u > x + 6 && u < x + a - 6 && v > y + 6 && v < y + a - 6);
+    const dlin = Math.max(...list.map(dl)); const t = list.filter((q) => dl(q) > dlin * 0.5).flatMap((q) => Array.from({ length: 17 }, (_, i) => 0.1 + i * 0.05).map((k) => [q.a[0] + (q.b[0] - q.a[0]) * k, q.a[1] + (q.b[1] - q.a[1]) * k])).filter(([u, v]) => u > x + 6 && u < x + a - 6 && v > y + 6 && v < y + vys - 6);
     const svoboda = ([u, v]) => Math.min(30, ...kr.map((c) => Math.hypot(c[0] - u, c[1] - v))); const luch = t.toSorted((p, q) => svoboda(q) - svoboda(p))[0]; if (luch) { kr.push(luch); r.push([...luch, n]); }
   }
   return r.map(([u, v, n]) => `<circle cx="${f(u)}" cy="${f(v)}" r="3.800" fill="#fff" ${o(0.4)}/>` + text(n, f(u), f(v + 1.8), 5)).join('');
 };
 const sLiniyami = (id, md, a, x, y, k = 1, sdvig = 0) => { const { vse, svg } = linii(md, mesto(id, a, x, y, false, k), { zerk: false }); return svg + nomera(vse.map((q) => ({ ...q, n: q.n + sdvig })), x, y, a * k) + kontur(x, y, a * k); };
-const legenda = (x, y, stolbik) => [['#e0354a', '3 2', 'согнуть к себе'], ['#2f6fb5', '4 1.500 .8 1.500', 'согнуть от себя']].map(([c, d, t], i) => { const [u, v] = stolbik ? [x, y + i * 6] : [x + i * 48, y]; return `<path d="M${u} ${v}h14" stroke="${c}" stroke-width=".8" stroke-dasharray="${d}"/>` + text(t, u + 16, f(v + 1.3), 4, 'l'); }).join('');
+export const legenda = (x, y, stolbik) => [['#e0354a', '3 2', 'согнуть к себе'], ['#2f6fb5', '4 1.500 .8 1.500', 'согнуть от себя']].map(([c, d, t], i) => { const [u, v] = stolbik ? [x, y + i * 6] : [x + i * 48, y]; return `<path d="M${u} ${v}h14" stroke="${c}" stroke-width=".8" stroke-dasharray="${d}"/>` + text(t, u + 16, f(v + 1.3), 4, 'l'); }).join('');
 export const shablon = (id) => {
   const s = malenkie(id, C);
   if (id === 'tyulpan') return sheet(P, sLiniyami('tyulpan', mod('tyulpan'), TY, 10, 9) + sLiniyami('stebel', mod('stebel'), ST, 10, 136, 1, 2) + text('Тюльпан', 168, 18, 8) + text('Линии держите к себе.', 168, 26, 3.7, 's') + ryad(s.slice(0, 2), 136, 32, 64, 78) + legenda(143, 119, true) + s.slice(2).map((k, i) => okoshko(k, 165, 136 + i * 30, 27.5, i + 3)).join(''));
@@ -99,7 +99,7 @@ export const shablon = (id) => {
   return sheet(P, sLiniyami(id, mod(id), a, x, 9) + text(SHEMY[id].name, 105, y1 + 9, 7) + legenda(56, y1 + 14.5) + ryad(s, 12, y1 + 18.5, 186, 287 - y1 - 18.5));
 };
 /** Мини-схема без «как держать»: все шаги с первого номера. */
-const ryad = (kart, x, y, shir, vys) => { const n = kart.length; let luch = [1, 0]; for (let kol = 1; kol <= n; kol++) { const r = Math.ceil(n / kol); const w = Math.min((shir - 3 * (kol - 1)) / kol, (vys - 3 * (r - 1)) / r); if (w > luch[1]) luch = [kol, w]; } const [kol, w] = luch; const x0 = x + (shir - kol * w - (kol - 1) * 3) / 2; return kart.map((s, i) => okoshko(s, x0 + (i % kol) * (w + 3), y + Math.floor(i / kol) * (w + 3), w, i + 1)).join(''); };
+export const ryad = (kart, x, y, shir, vys, nachalo = 1) => { const n = kart.length; let luch = [1, 0]; for (let kol = 1; kol <= n; kol++) { const r = Math.ceil(n / kol); const w = Math.min((shir - 3 * (kol - 1)) / kol, (vys - 3 * (r - 1)) / r); if (w > luch[1]) luch = [kol, w]; } const [kol, w] = luch; const x0 = x + (shir - kol * w - (kol - 1) * 3) / 2; return kart.map((s, i) => okoshko(s, x0 + (i % kol) * (w + 3), y + Math.floor(i / kol) * (w + 3), w, i + nachalo)).join(''); };
 
 /* ---------- Туловища: голову складываем, остальное печатаем ---------- */
 const TELA = {

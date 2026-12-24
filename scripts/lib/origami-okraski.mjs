@@ -8,7 +8,7 @@ const C = 'cvet';
 const D = A / Math.SQRT2;
 const CHERN = '#2b2f36';
 /** Помощники одного режима: цвет или контур для раскраски. */
-const ruka = (m) => {
+export const ruka = (m) => {
   const cv = (c) => (m === C ? c : '#fff'); const ob = (lw) => (lw ? `stroke="${CHERN}" stroke-width="${f(lw)}" stroke-linejoin="round" stroke-linecap="round"` : '');
   const tolsh = (lw) => (m === C ? lw : Math.max(lw, 0.9)); const el = (svg, x1, y1, x2, y2) => ({ svg, box: [x1, y1, x2, y2] });
   const box = (d) => { const n = d.match(/-?\d+(?:\.\d+)?/g).map(Number); const [x, y] = [n.filter((_, i) => i % 2 === 0), n.filter((_, i) => i % 2)]; return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };
@@ -41,6 +41,7 @@ const MORDY = {
   tigr: (r) => [r.pt('M-66 -33Q-44 -30 -36 -18Q-30 -6 -25 0L25 0Q30 -6 36 -18Q44 -30 66 -33L25 0L-25 0Z', '#fff', 0), ...kosha(r, { polosy: CHERN, ushi: '#fff', glaza: '#ffd95c', nos: '#e8637f' })],
   mishka: (r) => [...r.dva((s) => r.pt(`M${s * 39} -52.500L${s * 41.5} -62L${s * 47} -62L${s * 52} -52.500Z`, '#e2b98d')), ...r.dva((s) => r.glaz(s * 21, -31, 6)), r.ov(0, -13, 17, 12, '#f0d3ae'), r.ln('M0 -14L0 -8M-6 -6Q-3 -4 0 -8Q3 -4 6 -6', 1.2), r.chern(0, -18, 6, 4.4), r.el('<ellipse cx="-2" cy="-19.500" rx="1.700" ry="1" fill="#fff"/>', -4, -21, 0, -18)],
   panda: (r) => [...r.dva((s) => r.pt(`M${s * 34} -50L${s * 42} -78L${s * 62} -50Z`, '#33383f')), ...r.dva((s) => [r.ov(s * 23, -30, 9.5, 12, '#33383f', s * 28), r.el(`<circle cx="${s * 21}" cy="-31" r="4.200" fill="#fff"${r.m === C ? '' : ` stroke="${CHERN}" stroke-width=".8"`}/><circle cx="${s * 21}" cy="-31" r="2.600" fill="${CHERN}"/><circle cx="${s * 21 - 0.9}" cy="-32" r=".9" fill="#fff"/>`, s * 21 - 4, -35, s * 21 + 4, -27)]), r.ln('M0 -13L0 -8M-6 -6Q-3 -4 0 -8Q3 -4 6 -6', 1.2), r.chern(0, -16, 5.4, 3.8), ...r.dva((s) => r.ov(s * 40, -19, 4.5, 3, '#ffc2cc', 0, 0))],
+  lyagushonok: (r) => [...r.dva((s) => [r.kr(s * 45.5, -57.5, 7, '#fff', 0.9), r.kr(s * 45, -57, 3.6, CHERN, 0), r.el(`<circle cx="${s * 45 - 1.2}" cy="-58.600" r="1.200" fill="#fff"/>`, s * 45 - 3, -60, s * 45 + 1, -57)]), ...r.dva((s) => r.chern(s * 5, -34, 1.5, 2.2)), r.ln('M-46 -27Q-26 -9 0 -9Q26 -9 46 -27', 1.8), ...r.dva((s) => r.ov(s * 47, -36, 5, 3.4, '#ff9fae', 0, 0))],
   koala: (r) => [...r.dva((s) => r.pt(`M${s * 39} -52.500L${s * 41.5} -62L${s * 47} -62L${s * 52} -52.500Z`, '#f6cfd8')), ...r.dva((s) => r.glaz(s * 22, -29, 5.6)), r.ov(0, -20, 6.5, 10.5, '#3f4650'), r.ln('M-7 -5Q0 -1.500 7 -5', 1.2), ...r.dva((s) => r.ov(s * 36, -18, 5, 3.4, '#f7bccb', 0, 0))],
   lisa: (r) => lisya(r, '#fff', '#4a3a35'),
   volk: (r) => lisya(r, '#eef1f4', '#4d5863', '#ffd95c'),
@@ -107,7 +108,7 @@ const [ED, H] = [{ k: D / 100, x0: 0, y0: 0 }, A / 200];
 export const FIGURKI = {
   sobaka: { shema: 'sobaka', name: 'Собака', fon: '#d98a4a', vn: '#fff4e8' }, dalmatin: { shema: 'sobaka', name: 'Далматинец', fon: '#ffffff', vn: '#eef0f3' }, porosyonok: { shema: 'sobaka', name: 'Поросёнок', fon: '#fbb8c8', vn: '#fff2f5' },
   kotik: { shema: 'kotik', name: 'Рыжий котик', fon: '#f7a64a', vn: '#fff3e2' }, 'kotik-seryy': { shema: 'kotik', name: 'Серый котик', fon: '#a9b6c2', vn: '#f3f6f8' }, tigr: { shema: 'kotik', name: 'Тигр', fon: '#f99a33', vn: '#fff3e2' },
-  mishka: { shema: 'mishka', name: 'Медведь', fon: '#a86f42', vn: '#fbeedd' }, panda: { shema: 'mishka', name: 'Панда', fon: '#ffffff', vn: '#eef0f3' }, koala: { shema: 'mishka', name: 'Коала', fon: '#b4bcc6', vn: '#f3f5f7' },
+  mishka: { shema: 'mishka', name: 'Медведь', fon: '#a86f42', vn: '#fbeedd' }, panda: { shema: 'mishka', name: 'Панда', fon: '#ffffff', vn: '#eef0f3' }, koala: { shema: 'mishka', name: 'Коала', fon: '#b4bcc6', vn: '#f3f5f7' }, lyagushonok: { shema: 'mishka', name: 'Лягушонок', fon: '#79c850', vn: '#eef8e4', lyagushka: true },
   lisa: { shema: 'lisa', name: 'Лиса', fon: '#f58435', vn: '#fff1e6' }, volk: { shema: 'lisa', name: 'Волк', fon: '#8f9ba8', vn: '#eef1f4' }, pesets: { shema: 'lisa', name: 'Песец', fon: '#f4f8fb', vn: '#dfe8f0' },
   zayac: { shema: 'zayac', name: 'Заяц', fon: '#ccd3db', vn: '#f5f7f9' }, 'zayac-rozovyy': { shema: 'zayac', name: 'Розовый зайка', fon: '#ffc4d2', vn: '#fff4f7' },
   pingvin: { shema: 'pingvin', name: 'Пингвин', fon: '#3f4c60', vn: '#ffffff' }, sova: { shema: 'pingvin', name: 'Сова', fon: '#a8713f', vn: '#fdf1dd' },
