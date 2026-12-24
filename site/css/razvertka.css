@@ -29,6 +29,8 @@
   .razv-kit { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; align-items: start; }
   .razv-kit .razv-levo, .razv-kit .razv-pravo { display: grid; gap: 18px; align-content: start; }
 }
+.razv-raschyot { max-width: 640px; margin: 14px 0; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; align-items: end; }
+.razv-raschyot #konus-itog { min-height: 3em; }
 /* Одиннадцать развёрток куба и игра */
 .razv-11 { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin: 16px 0; padding: 0; list-style: none; }
 .article .razv-11 li { margin: 0; }

@@ -184,6 +184,13 @@ function razvernut({ V, F }, derevo) {
   }
   return out;
 }
+/** Повернуть раскладку так, чтобы основание смотрело вниз: конус лежит вершиной вверх, как в учебнике. */
+function vershinoyVverh(G, niz) {
+  const { a, b, otec } = G[niz].petlya;
+  const [x, y] = sub(mul(add(a, b), 0.5), sred(G[otec].p));
+  const T = pov(PI / 2 - atan2(y, x));
+  return G.map(({ p, petlya: q }) => ({ p: p.map(T), petlya: q && { ...q, a: T(q.a), b: T(q.b) } }));
+}
 /** Клетки → квадраты с петлями по 90°. Подходит и для шестёрок, которые в куб не складываются. */
 export function izKletok(kletki, a) {
   const c = sred(kletki);
@@ -342,7 +349,7 @@ function pristroit(kontur, krugi) {
   return c;
 }
 /** Боковая поверхность и круги. l — образующая, R — до мысленной вершины, r1 и r2 — основания; у цилиндра R нет. */
-function kruglyy({ r1, r2, l, R }, sKlapanami) {
+function kruglyy({ r1, r2, l, R }, sKlapanami, dno = true) {
   const L = 2 * PI * r1;
   const det = { zalivka: [], rez: [], sgib: [], slova: [], tochki: [] };
   const okruzhnosti = [];
@@ -352,11 +359,11 @@ function kruglyy({ r1, r2, l, R }, sKlapanami) {
     det.zalivka.push(lomanaya(pryam, true));
     if (sKlapanami) {
       const k = min(9, l * 0.3);
-      const verh = zubcy(L, (s) => [s, 0], () => [0, -1]);
-      const niz = zubcy(L, (s) => [L - s, l], () => [0, 1]);
+      const verh = dno ? zubcy(L, (s) => [s, 0], () => [0, -1]) : [[0, 0], [L, 0]];
+      const niz = dno ? zubcy(L, (s) => [L - s, l], () => [0, 1]) : [[L, l], [0, l]];
       kontur = [...verh, [L + 9, k], [L + 9, l - k], ...niz];
       det.rez.push(lomanaya(kontur, true));
-      det.sgib.push(...[[[0, 0], [L, 0]], [[L, 0], [L, l]], [[0, l], [L, l]]].map((q) => lomanaya(q)));
+      det.sgib.push(...[[[L, 0], [L, l]], ...(dno ? [[[0, 0], [L, 0]], [[0, l], [L, l]]] : [])].map((q) => lomanaya(q)));
     } else {
       kontur = pryam;
       det.rez.push(lomanaya(pryam, true));
@@ -375,8 +382,8 @@ function kruglyy({ r1, r2, l, R }, sKlapanami) {
     const sektor = [['M', ostryy ? O : na(O, Rm, a)], ['L', na(O, R, a)], ['A', R, bolshoy, 1, na(O, R, b)], ...(ostryy ? [] : [['L', na(O, Rm, b)], ['A', Rm, bolshoy, 0, na(O, Rm, a)]]), ['Z']];
     det.zalivka.push(sektor);
     if (sKlapanami) {
-      const niz = zubcy(fi * R, (s) => na(O, R, a + s / R), (s) => na([0, 0], 1, a + s / R));
-      const verh = ostryy ? [O] : zubcy(fi * Rm, (s) => na(O, Rm, b - s / Rm), (s) => mul(na([0, 0], 1, b - s / Rm), -1), min(6, Rm * 0.3));
+      const niz = dno ? zubcy(fi * R, (s) => na(O, R, a + s / R), (s) => na([0, 0], 1, a + s / R)) : duga(R, a, b);
+      const verh = ostryy ? [O] : !dno ? duga(Rm, b, a) : zubcy(fi * Rm, (s) => na(O, Rm, b - s / Rm), (s) => mul(na([0, 0], 1, b - s / Rm), -1), min(6, Rm * 0.3));
       // Клапан вдоль прямого края: у вершины он начинается там, где не заденет другой край
       const zazor = sin(max(0.12, min(PI / 2, 2 * PI - fi)));
       const k = min(9, l * 0.25);
@@ -387,8 +394,9 @@ function kruglyy({ r1, r2, l, R }, sKlapanami) {
       const nach = ostryy ? na(O, max(0, otV - k * 1.2), b) : na(O, Rm, b);
       kontur = [...niz, ...uK, nach, ...verh];
       det.rez.push(lomanaya(kontur, true));
-      det.sgib.push([['M', na(O, R, a)], ['A', R, bolshoy, 1, na(O, R, b)]], lomanaya([na(O, R, b), nach]));
-      if (!ostryy) det.sgib.push([['M', na(O, Rm, b)], ['A', Rm, bolshoy, 0, na(O, Rm, a)]]);
+      det.sgib.push(lomanaya([na(O, R, b), nach]));
+      if (dno) det.sgib.push([['M', na(O, R, a)], ['A', R, bolshoy, 1, na(O, R, b)]]);
+      if (dno && !ostryy) det.sgib.push([['M', na(O, Rm, b)], ['A', Rm, bolshoy, 0, na(O, Rm, a)]]);
     } else {
       kontur = [...(ostryy ? [O] : duga(Rm, b, a)), ...duga(R, a, b)];
       det.rez.push(sektor);
@@ -404,7 +412,8 @@ function kruglyy({ r1, r2, l, R }, sKlapanami) {
     det.slova.push({ t: `${cm(l)} см`, p: add(sr, mul(vglub, 6)), ug });
     if (ostryy) det.slova.push({ t: `${chislo((fi * 180) / PI)}°`, p: [0, min(l * 0.45, 16 / max(0.3, sin(min(PI / 2, fi / 2))))], ug: 0 });
   }
-  if (sKlapanami) okruzhnosti.push(...pristroit(kontur, R && R - l < 0.5 ? [r1] : [r1, r2]));
+  if (!dno) okruzhnosti.length = 0;
+  else if (sKlapanami) okruzhnosti.push(...pristroit(kontur, R && R - l < 0.5 ? [r1] : [r1, r2]));
   for (const { c, r } of okruzhnosti) {
     det.zalivka.push(krugD(c, r));
     det.rez.push(krugD(c, r));
@@ -456,7 +465,7 @@ export function razmery(id, svoi = {}) {
   if (id === 'uskonus' && r.d2 > r.d) [r.d, r.d2] = [r.d2, r.d];
   return r;
 }
-const GLADKO = 48; // на столько полосок делим круглую сторону, когда складываем её на экране
+const GLADKO = 49; // на столько полосок делим круглую сторону, когда складываем её на экране; нечётное число — чтобы одна стояла ровно посередине
 const ravnye = (n) => (n === 4 ? PI / 4 : 0);
 const telo = {
   paral: ({ a, b, h }) => yashchik(a, b, h),
@@ -475,7 +484,7 @@ const KRUGLYE = ['cilindr', 'konus', 'uskonus'];
 const ploshchad = (p) => abs(p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0)) / 2;
 
 /** Чертёж фигуры: грани с петлями (для складывания) и линии (для листа). variant — номер развёртки куба, 0–10. */
-export function sobrat(id, svoi, { sKlapanami = true, variant = 0 } = {}) {
+export function sobrat(id, svoi, { sKlapanami = true, variant = 0, dno = true } = {}) {
   const r = razmery(id, svoi);
   const krugom = KRUGLYE.includes(id);
   const niz = NIZ_GRAN[id]?.(r);
@@ -484,7 +493,7 @@ export function sobrat(id, svoi, { sKlapanami = true, variant = 0 } = {}) {
     const [r1, r2] = [r.d / 2, id === 'konus' ? 0 : (r.d2 ?? r.d) / 2];
     const l = hypot(r1 - r2, r.h);
     const R = r1 - r2 > 0.3 ? (l * r1) / (r1 - r2) : 0;
-    return { id, r, niz, G: varianty[0], gladko: GLADKO, chert: kruglyy({ r1, r2: r2 || r1, l, R }, sKlapanami), krug: { r1, r2, l, R, ugol: R ? (360 * r1) / R : 0 } };
+    return { id, r, niz, G: vershinoyVverh(varianty[0], niz), gladko: GLADKO, chert: kruglyy({ r1, r2: r2 || r1, l, R }, sKlapanami, dno), skryt: dno ? [] : varianty[0].map((_, i) => i).slice(GLADKO), krug: { r1, r2, l, R, ugol: R ? (360 * r1) / R : 0 } };
   }
   // Из раскладок берём ту, что просит меньше места
   const s = varianty.map((G) => ({ id, r, niz, G, chert: chertezh(G, sKlapanami) }));
@@ -526,11 +535,11 @@ export function chertezh(G, sKlapanami) {
 }
 
 /** Площадь поверхности и объём, а у конуса и пирамиды ещё то, что нужно для чертежа. Строки готовы для страницы. */
-export function svoystva({ id, r, G, krug: q }) {
+export function svoystva({ id, r, G, krug: q, skryt = [] }) {
   let [S, V] = [0, 0];
   const lishnee = [];
   if (q) {
-    S = PI * (q.r1 * q.r1 + q.r2 * q.r2) + PI * q.l * (q.r1 + q.r2);
+    S = (skryt.length ? 0 : PI * (q.r1 * q.r1 + q.r2 * q.r2)) + PI * q.l * (q.r1 + q.r2);
     V = (PI * r.h * (q.r1 * q.r1 + q.r1 * q.r2 + q.r2 * q.r2)) / 3;
     if (id === 'cilindr') lishnee.push(`Боковая поверхность: прямоугольник ${cm(2 * PI * q.r1)} × ${cm(r.h)} см`);
     else lishnee.push(`Образующая ${cm(q.l)} см`, `Угол сектора ${chislo(q.ugol)}°`);
@@ -544,7 +553,7 @@ export function svoystva({ id, r, G, krug: q }) {
       lishnee.push(`Апофема ${cm(ap)} см`, `Боковое ребро ${cm(reb)} см`);
     }
   }
-  return [...lishnee, `Площадь поверхности ${chislo(S / 100)} см²`, `Объём ${chislo(V / 1000)} см³`];
+  return [...lishnee, `Площадь ${skryt.length ? 'боковой ' : ''}поверхности ${chislo(S / 100)} см²`, `Объём ${chislo(V / 1000)} см³`];
 }
 /** «Куб, ребро 5 см» — подпись на листе и имя файла. */
 export function podpis({ id, r }) {
@@ -617,7 +626,7 @@ export function listy(det, { cvet, risunki = [], sRazmerami = true, sNomerami = 
     const T = (p) => { const [a, b] = krutim(p); return [a - x + sx, b - y + sy]; };
     const linii = [
       ...(cvet ? [{ d: det.zalivka.map((s) => put(s, T)).join(''), fill: cvet }] : []),
-      ...risunki.map((q) => ({ d: put(lomanaya(q.p, true), T), fill: q.fill })),
+      ...risunki.map(({ p, l, ...q }) => ({ ...q, d: put(lomanaya(p ?? l, Boolean(p)), T) })),
       { d: det.sgib.map((s) => put(s, T)).join(''), stroke: '#6b6b6b', lw: 0.3, dash: [2.4, 1.8] },
       { d: det.rez.map((s) => put(s, T)).join(''), stroke: CHERNYY, lw: 0.45 },
     ].filter((q) => q.d);
@@ -669,20 +678,23 @@ function naOsnovanie(G, niz) {
   return osnovaniya.get(G);
 }
 /** Рисунок в поле w × h. yaw и pitch — поворот готовой фигуры в градусах; лист при t = 0 виден прямо. */
-export function vid({ G, niz, gladko = 0 }, { t = 1, yaw = -32, pitch = 24, w = 100, h = 100, cvet = '#ffd200', cveta = {}, risunki = {}, pole = 6 } = {}) {
+export function vid({ G, niz, gladko = 0, skryt = [], osnova = G }, { t: t0 = 1, yaw = -32, pitch = 24, w = 100, h = 100, cvet = '#ffd200', cveta = {}, risunki = {}, pole = 6 } = {}) {
+  // Без дна видно, что внутри, поэтому рисуем как почти готовую
+  const t = skryt.length ? min(t0, 0.994) : t0;
   // По дороге к готовой фигуре ставим её на основание
-  const vstat = niz === undefined ? null : naOsnovanie(G, niz);
+  const vstat = niz === undefined ? null : naOsnovanie(osnova, niz);
   const M = vstat && povorot(vstat.os, vstat.ug * t);
   const S0 = slozhit(G, t);
   const stoya = (q) => (M ? na3(M, q) : q);
   const S = S0.map((p) => p.map(stoya));
-  const vse = S.flat();
+  const vidny = (l) => l.filter((_, i) => !skryt.includes(i)).flat();
+  const vse = vidny(S);
   const c = [0, 1, 2].map((k) => (min(...vse.map((p) => p[k])) + max(...vse.map((p) => p[k]))) / 2);
   const [a, b] = [yaw, pitch].map((g) => (g * PI) / 180);
   const [ca, sa, cb, sb] = [cos(a), sin(a), cos(b), sin(b)];
   const kamera = (p) => { const [x, y, z] = sub(p, c); const [X, Z] = [x * ca + z * sa, z * ca - x * sa]; return [X, y * cb + Z * sb, Z * cb - y * sb]; };
   const P = S.map((p) => p.map(kamera));
-  const [x0, x1, y0, y1] = korobka(P.flat());
+  const [x0, x1, y0, y1] = korobka(vidny(P));
   const k = min((w - 2 * pole) / (x1 - x0), (h - 2 * pole) / (y1 - y0));
   const E = (p) => [f((p[0] - (x0 + x1) / 2) * k + w / 2), f((p[1] - (y0 + y1) / 2) * k + h / 2)];
   const lw = max(0.35, w / 260);
@@ -701,7 +713,7 @@ export function vid({ G, niz, gladko = 0 }, { t = 1, yaw = -32, pitch = 24, w = 
     const d = `M${p.map((q) => E(q).join(' ')).join('L')}Z`;
     const s = `<path d="${d}" fill="${fill}" stroke="${bok ? fill : '#222222'}" stroke-width="${f(bok ? lw * 1.4 : lw)}" stroke-linejoin="round"/>`;
     // Рисунок виден только на лицевой стороне грани
-    const poverh = licom[i] ? (risunki[i] ?? []).map((q) => `<path d="M${q.p.map((z) => E(kamera(stoya(S0.perenos(i, z)))).join(' ')).join('L')}Z" fill="${q.fill === '#ffffff' ? fill : ton(q.fill, min(1, yarko))}"/>`).join('') : '';
+    const poverh = licom[i] ? (risunki[i] ?? []).map((q) => { const o = (q.p ?? q.l).map((z) => E(kamera(stoya(S0.perenos(i, z)))).join(' ')).join('L'); return q.l ? `<path d="M${o}" fill="none" stroke="${q.stroke}" stroke-width="${f(q.lw * k)}" stroke-linecap="round"/>` : `<path d="M${o}Z" fill="${q.fill === '#ffffff' && !bok ? fill : ton(q.fill, min(1, yarko))}"${bok ? ` stroke="${ton(q.fill, min(1, yarko))}" stroke-width="${f(lw * 1.4)}" stroke-linejoin="round"` : ''}/>`; }).join('') : '';
     if (bok) {
       // У круглой стороны обводим только края и видимый перегиб
       const storona = (j) => { const q = P[i][j]; const v = P[i][(j + 1) % p.length]; return `<path d="M${E(q).join(' ')}L${E(v).join(' ')}" stroke="#222222" stroke-width="${f(lw)}" stroke-linecap="round"/>`; };
@@ -714,7 +726,7 @@ export function vid({ G, niz, gladko = 0 }, { t = 1, yaw = -32, pitch = 24, w = 
     }
     return { z: sred(p)[2], s: s + poverh };
   });
-  return [...kuski.filter((_, i) => t < 0.995 || licom[i]), ...kraya].sort((p, q) => (p.z === q.z ? 0 : p.z - q.z)).map((q) => q.s).join('');
+  return [...kuski.filter((_, i) => !skryt.includes(i) && (t < 0.995 || licom[i])), ...kraya].sort((p, q) => (p.z === q.z ? 0 : p.z - q.z)).map((q) => q.s).join('');
 }
 /** Шов круглой стороны: у готовой фигуры его не видно. Отдаёт соседнюю полоску, а у края с основанием −1. */
 const shvy = new WeakMap();

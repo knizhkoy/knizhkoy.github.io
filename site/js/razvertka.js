@@ -16,7 +16,7 @@ const id = () => pole('figura').value;
 /** «5,5» из поля → миллиметры; пусто или не число — размер по умолчанию. */
 const chislo = (t) => Number(String(t).trim().replace(',', '.')) * 10;
 const svoi = () => Object.fromEntries(FIGURY[id()].polya.map((p) => [p.id, p.uglov ? Number(pole(p.id).value) : chislo(pole(p.id).value)]));
-const nastroyki = () => ({ sKlapanami: pole('klapany').checked, variant: Number(pole('variant')?.value ?? 0) });
+const nastroyki = () => ({ sKlapanami: pole('klapany').checked, variant: Number(pole('variant')?.value ?? 0), dno: pole('dno')?.checked ?? true });
 
 function pokazat() {
   const { t, yaw, pitch } = scena;
@@ -28,6 +28,7 @@ const sobrannye = () => listy(net.chert, { cvet: TSVETA[pole('cvet').value][0], 
 function chertit() {
   net = sobrat(id(), svoi(), nastroyki());
   pole('nomera').disabled = Boolean(net.gladko) || !pole('klapany').checked;
+  if (pole('dno')) pole('dno').closest('label').hidden = !net.gladko;
   const l = sobrannye();
   prosmotr.replaceChildren(...l.slice(0, NA_EKRANE).map((s, i) => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

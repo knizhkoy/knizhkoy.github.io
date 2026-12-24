@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { FIGURY, izKletok, KUB11, listy, nalozhilis, naprotiv, nomerRazvertki, pary, podListA4, shestaya, shestyorki, slozhit, sobrat, svoystva } from '../site/js/engine/razvertki.js';
 import * as KUB from '../scripts/lib/razvertki-kub.mjs';
 import * as FIG from '../scripts/lib/razvertki-figur.mjs';
+import * as KON from '../scripts/lib/razvertki-konus.mjs';
+import { FIGURKI, KOLPAKI, listKonusa } from '../scripts/lib/konusy.mjs';
 
 test('все фигуры закрываются: у каждого ребра есть пара, клапан стоит на каждом разрезе', () => {
   for (const id of Object.keys(FIGURY)) for (const n of FIGURY[id].polya.some((p) => p.uglov) ? [3, 4, 5, 6, 7, 8] : [0]) {
@@ -40,11 +42,31 @@ test('листы: чертёж не вылезает за край, большо
 });
 
 test('готовые листы и задания рисуются, а ответы верны', () => {
-  for (const { SPISOK, SCENA } of [KUB, FIG]) {
+  for (const { SPISOK, SHAGI, SCENA } of [KUB, FIG, KON]) {
     for (const [, id, delat, kart] of SPISOK) assert.ok(!/NaN|undefined|Infinity/.test(delat().join('') + kart()), id);
-    assert.ok(!/NaN|undefined/.test(SCENA[1]()));
+    assert.ok(!/NaN|undefined/.test(SCENA[1]() + SHAGI.flatMap(([, f]) => f()).join('')));
     const alty = SPISOK.map((q) => q[5]);
     assert.equal(new Set(alty).size, alty.length, 'подписи не повторяются');
   }
   for (const nabor of KUB.ZADANIYA) { assert.equal(nabor.length, 12); assert.equal(nabor.filter((k) => !nalozhilis(k).length).length, 5); }
+});
+
+test('конус без дна: на листе только сектор с полоской, площадь без кругов', () => {
+  const [s, bez] = [{}, { dno: false }].map((o) => sobrat('konus', { d: 60, h: 80 }, o));
+  assert.equal(s.chert.zalivka.length, 2);
+  assert.equal(bez.chert.zalivka.length, 1);
+  assert.equal(bez.chert.sgib.length, 1, 'сгиб один: полоска для клея');
+  assert.equal(svoystva(bez).join('; '), 'Образующая 8,54 см; Угол сектора 126,4°; Площадь боковой поверхности 80,5 см²; Объём 75,4 см³');
+  // Числа из текста страницы: кулёк из листа и конус из полукруга
+  assert.match(svoystva(sobrat('konus', { d: 105, h: 203.3 })).join(), /^Образующая 21 см,Угол сектора 90°/);
+  assert.match(svoystva(sobrat('konus', { d: 148.5, h: 128.6 })).join(), /^Образующая 14,85 см,Угол сектора 180°/);
+});
+
+test('фигурка из конуса занимает один лист, колпак два, в раскраске нет цвета', () => {
+  for (const k of Object.values(FIGURKI)) assert.equal(listKonusa(k, false).length, 1, k.imya);
+  for (const k of Object.values(KOLPAKI)) assert.equal(listKonusa(k, false).length, 2, k.imya);
+  for (const k of Object.values({ ...FIGURKI, ...KOLPAKI })) {
+    const cveta = new Set([...listKonusa(k, true).join('').matchAll(/(?:fill|stroke)="(#[0-9a-f]{6})"/g)].map((m) => m[1]));
+    for (const c of cveta) assert.ok(/^#(..)\1\1$/.test(c), `${k.imya}: ${c}`);
+  }
 });

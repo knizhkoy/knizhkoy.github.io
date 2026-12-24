@@ -17,7 +17,7 @@ export const listFigury = (id, r, m, o = {}) => {
 /** Картинка карточки: листок с раскладкой и готовая фигура перед ним. */
 export const kartFigury = (id, r, m, o = {}) => {
   const net = sobrat(id, r, o);
-  const c = m === C ? TSVET[id] : '#ffffff';
+  const c = m === C ? (o.cvet ?? TSVET[id]) : '#ffffff';
   return `<rect width="100" height="100" fill="${m === C ? '#eef4f8' : '#f6f5f1'}"/><g transform="rotate(-4 32 32)"><rect x="6.6" y="6.600" width="52" height="52" rx="1" fill="#00000018"/><rect x="5" y="5" width="52" height="52" rx="1" fill="#fff" stroke="#222" stroke-width=".5"/>${telo(net, 8, 8, 46, 46, { t: 0, yaw: 0, pitch: 0, cvet: c })}</g><ellipse cx="65" cy="93" rx="27" ry="4" fill="#0000001c"/>${telo(net, 33, 32, 64, 63, { cvet: c })}`;
 };
 

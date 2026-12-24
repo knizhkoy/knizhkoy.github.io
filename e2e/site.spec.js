@@ -1459,6 +1459,18 @@ test('развёртки: чертёж по своим размерам, скл�
   await page.locator('#razvertka label', { hasText: 'Икосаэдр' }).click();
   [imya, pdf] = await skachat();
   expect(imya).toBe('Развёртка. Икосаэдр, ребро 4 см.pdf');
+
+  // Калькулятор конуса передаёт размеры в чертёж, дно включается галочкой
+  await page.goto('shablony/konus-iz-bumagi/', { waitUntil: 'networkidle' });
+  await page.locator('[name="izvestno"]').selectOption('sektor');
+  await expect(page.locator('#konus-itog')).toHaveText('Ширина 10,5 см, высота 20,3 см, длина по боку 21 см, угол сектора 90°.');
+  await page.getByRole('button', { name: 'Начертить этот конус' }).click();
+  await expect(pole('d')).toHaveValue('10,5');
+  await expect(page.locator('#razv-fakty')).toContainText('Площадь боковой поверхности 346,3 см²');
+  await pole('dno').check();
+  await expect(page.locator('#razv-fakty')).toContainText('Площадь поверхности 432,9 см²');
+  [imya] = await skachat();
+  expect(imya).toBe('Развёртка. Конус, диаметр 10,5 см, высота 20,33 см.pdf');
 });
 
 test('титульный лист: своё видно сразу, Word и PDF скачиваются', async ({ page }) => {
