@@ -1,0 +1,45 @@
+/* Конструктор развёрток: слева фигура и размеры, справа складывание и чертёж; на телефоне всё по порядку одно под другим */
+.razv-kit { grid-template-columns: minmax(0, 1fr); margin: 18px 0; }
+.razv-kit .razv-levo, .razv-kit .razv-pravo { display: contents; }
+.razv-kit fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.razv-kit legend { padding: 0 0 7px; font-weight: 700; }
+.razv-vybor { order: 1; }
+.razv-obyom { order: 2; }
+.razv-polya { order: 3; }
+.razv-knopki { order: 4; }
+.razv-listy { order: 5; }
+.razv-vybor .proekt-vidy svg { display: block; width: 100%; aspect-ratio: 1; }
+.razv-vybor .proekt-vidy span { text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+.razv-obyom { padding: 10px 14px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+#razv-figura { display: block; width: 100%; max-width: 380px; aspect-ratio: 1; margin: 0 auto; cursor: grab; touch-action: pan-y; }
+#razv-figura:active { cursor: grabbing; }
+#razv-figura:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.razv-polzunok { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; }
+.gramota .razv-polzunok input { flex: 1; min-width: 60px; min-height: 40px; padding: 0; border: 0; background: none; accent-color: #b30062; }
+.razv-polzunok .btn { min-width: 9.400em; }
+#razv-fakty { margin: 12px 0 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+#razv-fakty li { margin: 3px 0; padding: 0; }
+.razv-polya { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px 18px; align-items: end; }
+.razv-polya .full { grid-column: 1 / -1; }
+.razv-knopki { display: grid; gap: 10px; }
+.razv-knopki .btn { margin: 4px 0; }
+.razv-listy svg { display: block; width: 100%; border: 1px solid #c9c5b8; background: #fff; }
+.razv-listy.mnogo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+@media (min-width: 900px) {
+  .razv-kit { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; align-items: start; }
+  .razv-kit .razv-levo, .razv-kit .razv-pravo { display: grid; gap: 18px; align-content: start; }
+}
+/* Одиннадцать развёрток куба и игра */
+.razv-11 { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin: 16px 0; padding: 0; list-style: none; }
+.article .razv-11 li { margin: 0; }
+.razv-11 a { display: block; height: 100%; padding: 8px 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; color: inherit; font-size: 15px; line-height: 1.3; text-align: center; text-decoration: none; }
+.razv-11 a:hover { background: #fff7cc; }
+.razv-11 svg { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+.kub-igra { max-width: 440px; margin: 18px 0; padding: 12px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.article .kub-igra p { margin: 0 0 8px; }
+.kub-igra #kub-slovo { min-height: 3em; font-weight: 700; }
+#kub-figura { display: block; width: 100%; max-width: 320px; aspect-ratio: 1; margin: 0 auto 6px; cursor: grab; touch-action: pan-y; }
+#kub-figura:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.kub-knopki { display: flex; flex-wrap: wrap; gap: 10px; }
+.kub-knopki .btn { flex: 1 1 130px; margin: 0; }
+@media (max-width: 360px) { .pics span { overflow-wrap: anywhere; hyphens: auto; } } /* «Параллелепипед» не раздвигает карточки */

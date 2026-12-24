@@ -1424,6 +1424,43 @@ test('рамка по ГОСТу: штамп меняется сразу, Word �
   expect(b.toString('utf8')).toContain('<w:pgBorders w:display="notFirstPage" w:offsetFrom="page"><w:top w:val="double" w:sz="12" w:space="23" w:color="1F3FA8"/>');
 });
 
+test('развёртки: чертёж по своим размерам, складывание, PDF, игра про куб', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('shablony/razvertka-kuba/', { waitUntil: 'networkidle' });
+  const pole = (n) => page.locator(`#razvertka [name="${n}"]`);
+  const skachat = async () => { const wait = page.waitForEvent('download'); await page.getByRole('button', { name: 'Скачать PDF' }).click(); const f = await wait; return [f.suggestedFilename(), await PDFDocument.load(readFileSync(await f.path()))]; };
+  await expect(page.locator('input[name="razmer"]')).toHaveCount(0); // «2 на листе» испортит размер куба
+  await pole('a').fill('4,5');
+  await expect(page.locator('#razv-fakty')).toContainText('Площадь поверхности 121,5 см²');
+  let [imya, pdf] = await skachat();
+  expect(imya).toBe('Развёртка. Куб, ребро 4,5 см.pdf');
+  expect(pdf.getPageCount()).toBe(1);
+  await pole('a').fill('20');
+  expect((await skachat())[1].getPageCount()).toBe(9);
+  await page.getByRole('button', { name: 'Уменьшить до одного листа' }).click();
+  await expect(pole('a')).toHaveValue('6,4');
+  await page.locator('[data-variant="9"]').click();
+  await expect(pole('variant')).toHaveValue('9');
+  await expect(page.locator('#razv-listy svg')).toHaveCount(2); // лесенка с таким ребром на один лист не встаёт
+  await page.locator('[data-variant="5"]').click();
+  await expect(page.locator('#razv-listy svg')).toHaveCount(1);
+
+  for (let i = 0; i < 10; i++) {
+    await page.locator('#kub-otvety button').nth(i % 2).click();
+    await expect(page.locator('#kub-slovo')).toHaveText(/^(Верно!|Ошибка\.) (Куб сложился|Красные грани)/);
+    if (i < 9) await page.getByRole('button', { name: 'Дальше' }).click();
+  }
+  await expect(page.locator('#kub-schyot')).toHaveText(/^Готово: верно \d+ из 10$/);
+  await page.getByRole('button', { name: 'Сыграть ещё раз' }).click();
+  await expect(page.locator('#kub-schyot')).toHaveText('Фигура 1 из 10, верно 0');
+
+  await page.goto('shablony/razvertki-figur/?f=konus&d=6&h=4', { waitUntil: 'networkidle' });
+  await expect(page.locator('#razv-fakty')).toContainText('Угол сектора 216°');
+  await page.locator('#razvertka label', { hasText: 'Икосаэдр' }).click();
+  [imya, pdf] = await skachat();
+  expect(imya).toBe('Развёртка. Икосаэдр, ребро 4 см.pdf');
+});
+
 test('титульный лист: своё видно сразу, Word и PDF скачиваются', async ({ page }) => {
   await page.goto('shablony/titulnyy-list-referata/');
   const list = page.locator('#titul-view');
