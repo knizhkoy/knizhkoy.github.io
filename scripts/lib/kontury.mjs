@@ -108,7 +108,7 @@ export const girlyanda = (figury, rezhim, cvet = '#ffd76b') => sheet(P, Array.fr
   return ushko + vpisat(fig, x - 45, y + 9, 90, fig.h * k, rezhim, 0.6);
 }).join(''));
 /** Трафарет: внутренность вырезают, лист прикладывают к стеклу. mesta: [x, y, w, h] */
-export const trafaret = (figury, mesta) => sheet(P, mesta.map((m, i) => vpisat(figury[i % figury.length], ...m, 'trafaret', 0.5)).join('') + text('Вырежьте серое. Приложите лист к стеклу и промокните губкой с зубной пастой или искусственным снегом.', 105, 285, 3.7, 's'));
+export const trafaret = (figury, mesta, slova = 'Вырежьте серое. Приложите лист к стеклу и промокните губкой с зубной пастой или искусственным снегом.') => sheet(P, mesta.map((m, i) => vpisat(figury[i % figury.length], ...m, 'trafaret', 0.5)).join('') + text(slova, 105, 285, 3.7, 's'));
 /** Большой из четырёх листов: по 10 мм нахлёста, подпись в углу. bok — листы лёжа, для широких фигур. */
 export const izChetyryoh = (fig, rezhim, lw = 1.4, bok = false) => [0, 1, 2, 3].map((i) => {
   const [cx, cy] = [i % 2, Math.floor(i / 2)];
@@ -119,5 +119,5 @@ export const izChetyryoh = (fig, rezhim, lw = 1.4, bok = false) => [0, 1, 2, 3].
 });
 /** Картинка карточки: фигура в поле 100 × 100. */
 export const kartinka = (fig, rezhim, fon = '#fff', pole = 5, lw = 0.9) => `<rect width="100" height="100" fill="${fon}"/>${vpisat(fig, pole, pole, 100 - 2 * pole, 100 - 2 * pole, rezhim, lw)}`;
-/** Картинка карточки: уменьшенный лист. */
-export const listikom = (list, fon = '#eaf3fb') => `<rect width="100" height="100" fill="${fon}"/><svg x="18" y="4" width="64" height="92" viewBox="0 0 210 297">${list.replace(/<svg class="sheet"[^>]*>/, '<g>').replace(/<\/svg>$/, '</g>')}</svg>`;
+/** Картинка карточки: уменьшенный лист, стоячий или лежачий. */
+export const listikom = (list, fon = '#eaf3fb') => `<rect width="100" height="100" fill="${fon}"/>${list.startsWith('<svg class="sheet" width="297mm"') ? '<svg x="3" y="16.800" width="94" height="66.400" viewBox="0 0 297 210">' : '<svg x="18" y="4" width="64" height="92" viewBox="0 0 210 297">'}${list.replace(/<svg class="sheet"[^>]*>/, '<g>').replace(/<\/svg>$/, '</g>')}</svg>`;
