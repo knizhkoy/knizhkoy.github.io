@@ -105,6 +105,7 @@ for (const chast of [0, 1, 2, 3]) test(`все страницы из карты 
   expect(paths.length).toBeGreaterThan(10);
   await page.setViewportSize({ width: 375, height: 800 });
   for (const path of paths) {
+    await page.goto('about:blank'); // Safari обрывает догрузку страницы, с которой уходят: её ошибка не должна достаться следующей
     const errors = watchErrors(page);
     const res = await page.goto(path);
     expect(res.status(), path).toBe(200);
