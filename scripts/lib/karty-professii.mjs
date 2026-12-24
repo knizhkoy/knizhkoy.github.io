@@ -58,6 +58,24 @@ export const PARY = [
 export const TENI = [['povar', 'pozharnyy', 'kosmonavt', 'balerina'], ['hudozhnik', 'dvornik', 'muzykant', 'kapitan'], ['uchitel', 'stroitel', 'pochtalon', 'fermer'], ['shveya', 'parikmaher', 'uchyonyy', 'trener']];
 /** «Разрезные картинки». */
 export const PAZLY = ['pozharnyy', 'vrach', 'povar', 'kosmonavt', 'stroitel', 'voditel'];
+export const VOPROS = 'Кому что нужно для работы?';
+export const KONEC = 'КЕМ ХОЧУ СТАТЬ Я?';
+/** «Расскажи о профессии»: [вопрос, что нарисовано]. */
+export const SHEMA = { zag: 'Расскажи о профессии', kletki: [['Кто это?', 'kto:vrach'], ['Где работает?', 'dom'], ['Что делает?', 'kto:povar'], ['Что ему нужно?', 'kirpichi'], ['Кому помогает?', 'ruki'], ['Хочешь так работать?', 'voprosik']] };
+
+export const altKartinki = (q) => `Картинка для детей, профессия ${q.name.toLowerCase()}: ${q.delo}`;
+/** Наборы на странице: файл, подпись, описание, листы, цвет под картинкой, вторые ссылки, какие листы показать. */
+export const nabory = ({ kartochki, loto, lyudi, veshchi, komu, teni, pazly, domiki, shema, chb }) => [
+  [`kartochki-${FAYL}`, `Карточки, 4 на листе: ${KARTY.length} штуки`, `Карточки «${TEMA}» для детей с картинками и подписями, 4 на листе`, kartochki, '#ffd200', chb(kartochki)],
+  [`malenkie-kartochki-${FAYL}`, 'Маленькие карточки, 9 на листе', `Маленькие карточки «${TEMA}» для игр, 9 на листе`, (m) => [lyudi(m)], '#bfe3f7', chb((m) => [lyudi(m)])],
+  [`komu-chto-nuzhno-kartochki`, 'Игра «Кому что нужно»: 66 карточек', 'Дидактическая игра «Кому что нужно для работы»: карточки с людьми и предметами', (m) => [lyudi(m), veshchi(m)], '#ff9d8f', chb((m) => [lyudi(m), veshchi(m)]), [1, 0, 4]],
+  [`komu-chto-nuzhno-soedini`, 'Соедини: кому что нужно, 7 листов', 'Задание «Кому что нужно для работы?»: соедини человека и предмет линией', komu, '#8fd0c4', chb(komu)],
+  [`loto-${FAYL}`, 'Лото: 4 поля и карточки', `Детское лото «${TEMA}»: четыре поля по восемь картинок и карточки`, loto, '#d9c6ea', chb(loto), [1, 0, 4]],
+  [`zagadki-${FAYL}`, `Загадки домиком: ${KARTY.length} штуки`, `Загадки про профессии для детей: карточки с загадкой и отгадкой`, domiki, '#ffe9a8', chb(domiki)],
+  [`najdi-ten-${FAYL}`, 'Найди тень, 4 листа', `Задание «Найди тень»: ${TEMA.toLowerCase()}`, teni, '#cfe6c4', chb(teni)],
+  [`razreznye-kartinki-${FAYL}`, 'Разрезные картинки, 12 листов', `Разрезные картинки «${TEMA}»: пазлы из 4 и 9 частей`, pazly, '#ffc9a3', chb(pazly), [1, 8, 0]],
+  [`rasskazhi-${FAYL}`, 'Расскажи по схеме', 'Схема для рассказа о профессии: кто это, где работает, что делает, что нужно', shema, '#bfe3f7', chb(shema)],
+];
 /** Лото: четыре поля по восемь. */
 export const LOTO = [0, 1, 2, 3].map((i) => KARTY.filter((q) => q.id !== 'svarshchik').filter((_, k) => k % 4 === i).map((q) => q.id));
 /** Книжка-малышка: обложка, шесть страниц и последняя «Кем хочу стать я». */

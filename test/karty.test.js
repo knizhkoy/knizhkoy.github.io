@@ -8,7 +8,7 @@ import { shirina } from '../site/js/engine/shirina.js';
 for (const f of readdirSync(new URL('../scripts/lib/', import.meta.url)).filter((x) => /^karty-.+\.mjs$/.test(x))) {
   const K = await import(`../scripts/lib/${f}`);
   const DIR = new URL(`../site/shablony/${K.PAPKA}/`, import.meta.url);
-  const ids = K.KARTY.map((q) => q.id);
+  const ids = K.KARTY.map((q) => q.id); const vse = [...ids, ...(K.GOSTI ?? []).map((q) => q.id)];
 
   test(`${f}: слова, предметы и загадки`, () => {
     assert.equal(new Set(ids).size, ids.length);
@@ -22,8 +22,9 @@ for (const f of readdirSync(new URL('../scripts/lib/', import.meta.url)).filter(
   });
 
   test(`${f}: в играх никто не потерян и не повторяется`, () => {
-    for (const nabor of [K.PARY, K.LOTO]) { const vse = nabor.flat(); assert.equal(new Set(vse).size, vse.length); assert.ok(vse.length >= ids.length - 1); }
-    for (const id of [...K.PARY, ...K.LOTO, ...K.TENI, K.PAZLY, K.KNIZHKA].flat()) assert.ok(ids.includes(id), id);
+    for (const nabor of [K.PARY, K.LOTO]) { const kto = nabor.flat(); assert.equal(new Set(kto).size, kto.length); assert.ok(kto.length >= ids.length - 1); }
+    for (const id of [...K.PARY, ...K.LOTO, ...K.TENI, K.PAZLY, K.KNIZHKA].flat()) assert.ok(vse.includes(id) && K.CHELOVEK[id], id);
+    for (const id of [...K.PARY, K.PAZLY].flat()) assert.ok(ids.includes(id), `нет своей картинки: ${id}`);
     assert.ok(K.LOTO.every((p) => p.length === 8));
   });
 

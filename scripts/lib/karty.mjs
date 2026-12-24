@@ -1,5 +1,5 @@
 // Картинки и карточки по теме недели: крупная картинка, карточки на стол, лото, «Кому что нужно», «Найди тень», загадки, разрезные картинки, книжка-малышка.
-// K — модуль темы (karty-<имя>.mjs): KARTY, CHELOVEK, risunok(), TEMA. m — цветной лист (true) или раскраска (false).
+// K — модуль темы (karty-<имя>.mjs): KARTY, CHELOVEK, risunok(), TEMA, VOPROS, SHEMA, KONEC; GOSTI — те, у кого есть только маленькая карточка. m — цветной лист (true) или раскраска (false).
 import { L, P, minibook, rule, sheet, text } from './listy.mjs';
 import { gotovo, kontur, zvezda } from './poetapno.mjs';
 import { odinochkoj, predmet, PREDMETY } from './predmety.mjs';
@@ -9,15 +9,15 @@ const f = (n) => Number(n.toFixed(2));
 const bukvami = (s) => s.toUpperCase();
 /** Кегль, при котором слова помещаются в строку. */
 const vlezet = (t, max, w, b = true) => f(Math.min(max, (max * w) / shirina(t, max, b)));
-const slova = (t, x, y, max, w, cls = 'b', extra = '') => text(t, f(x), f(y), vlezet(t, max, w, cls.includes('b')), cls, extra);
+export const slova = (t, x, y, max, w, cls = 'b', extra = '') => text(t, f(x), f(y), vlezet(t, max, w, cls.includes('b')), cls, extra);
 /** Лист с сеткой почти до края: адрес под нижней линией. */
 const list = (o, inner) => sheet(o, inner + text('книжкой.рф', o.w - 20, f(o.h - 4.6), 3, 's'), false);
-const po = (K, id) => K.KARTY.find((q) => q.id === id);
+const po = (K, id) => K.KARTY.find((q) => q.id === id) ?? K.GOSTI.find((q) => q.id === id);
 /** Квадратный рисунок 100 × 100 на листе. */
-const kvadrat = (r, x, y, w) => `<svg x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(w)}" viewBox="0 0 100 100" overflow="visible">${r}</svg>`;
-const chelovek = (K, id, m, lw = 1.5) => (m ? gotovo : kontur)(odinochkoj(K.CHELOVEK[id]), lw);
+export const kvadrat = (r, x, y, w) => `<svg x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(w)}" viewBox="0 0 100 100" overflow="visible">${r}</svg>`;
+export const chelovek = (K, id, m, lw = 1.5) => (m ? gotovo : kontur)(odinochkoj(K.CHELOVEK[id]), lw);
 /** Картинка с рабочим местом шириной w. */
-const mesto = (K, id, m, x, y, w) => { const [a, b, r] = K.risunok(id, m); return `<svg x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f((w * b) / a)}" viewBox="0 0 ${a} ${b}">${r}</svg>`; };
+export const mesto = (K, id, m, x, y, w) => { const [a, b, r] = K.risunok(id, m); return `<svg x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f((w * b) / a)}" viewBox="0 0 ${a} ${b}">${r}</svg>`; };
 const linii = (xs, ys, o) => `<path class="cut" style="stroke:#8a8a8a;stroke-width:.35" d="${xs.map((x) => `M${f(x)} ${o.y1}V${o.y2}`).join('')}${ys.map((y) => `M${o.x1} ${f(y)}H${o.x2}`).join('')}"/>`;
 const setka = (kol, ryad, x, y, w, h) => linii(Array.from({ length: kol + 1 }, (_, i) => x + i * w), Array.from({ length: ryad + 1 }, (_, i) => y + i * h), { x1: x, x2: f(x + kol * w), y1: y, y2: f(y + ryad * h) });
 
@@ -36,14 +36,14 @@ export const chetyre = (K, ids, m) => {
 
 const malenkaya = (r, name, x, y, w, h) => kvadrat(r, x + w * 0.05, y + h * 0.045, w * 0.9) + slova(bukvami(name), x + w / 2, y + h * 0.885, 7.2, w * 0.88);
 const pustaya = (x, y, w, h) => `<rect x="${f(x + w * 0.08)}" y="${f(y + h * 0.07)}" width="${f(w * 0.84)}" height="${f(h * 0.62)}" rx="4" fill="none" stroke="#999" stroke-width=".5" stroke-dasharray="3 2"/>` + rule(f(x + w * 0.12), f(x + w * 0.88), f(y + h * 0.88));
-/** Девять маленьких карточек; chto — «lyudi» или «veshchi». */
+/** Девять маленьких карточек; chto — «lyudi» или «veshchi», а плюс перед именем значит «его предмет». */
 export const devyat = (K, ids, m, chto = 'lyudi') => {
   const [w, h] = [194 / 3, 281 / 3];
   return list(P, setka(3, 3, 8, 8, w, h) + Array.from({ length: 9 }, (_, i) => {
     const [x, y] = [8 + (i % 3) * w, 8 + Math.floor(i / 3) * h];
     if (!ids[i]) return pustaya(x, y, w, h);
-    const q = po(K, ids[i]);
-    return chto === 'lyudi' ? malenkaya(chelovek(K, q.id, m), q.name, x, y, w, h) : `<g transform="translate(${f(x)} ${f(y)})">${kvadrat(predmet(q.veshch, m), 7, 9, w - 14)}${slova(bukvami(PREDMETY[q.veshch].name), w / 2, h * 0.885, 7.2, w * 0.88)}</g>`;
+    const q = po(K, ids[i].replace('+', ''));
+    return chto === 'lyudi' && !ids[i].startsWith('+') ? malenkaya(chelovek(K, q.id, m), q.name, x, y, w, h) : `<g transform="translate(${f(x)} ${f(y)})">${kvadrat(predmet(q.veshch, m), 7, 9, w - 14)}${slova(bukvami(PREDMETY[q.veshch].name), w / 2, h * 0.885, 7.2, w * 0.88)}</g>`;
   }).join(''));
 };
 /** Поле лото: восемь клеток, маленькие карточки ложатся сверху. */
@@ -59,7 +59,7 @@ const tochka = (x, y) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.7" fill="#222"/
 /** Соедини человека и его вещь. */
 export const pary = (K, ids, m) => {
   const n = ids.length; const shag = 248 / n; const w = Math.min(50, shag - 7); const por = VRAZNOBOJ[n];
-  return sheet(P, zagolovok('Кому что нужно для работы?', 'Соедини линией') + ids.map((id, i) => {
+  return sheet(P, zagolovok(K.VOPROS, 'Соедини линией') + ids.map((id, i) => {
     const y = 36 + i * shag; const v = po(K, ids[por[i]]).veshch; const wv = w * 0.8;
     return kvadrat(chelovek(K, id, m), 16, y, w) + tochka(16 + w + 9, y + w / 2) + tochka(194 - w - 9, y + w / 2) + kvadrat(predmet(v, m), 194 - w + (w - wv) / 2, y + (w - wv) / 2, wv);
   }).join(''));
@@ -95,19 +95,39 @@ export const pazl = (K, id, kol, ryad, m) => {
 
 /** Расскажи по схеме: шесть вопросов с картинками. */
 export const shema = (K, m) => {
-  const kletki = [['Кто это?', (s) => kvadrat(chelovek(K, 'vrach', m), 0, 0, s)], ['Где работает?', (s) => kvadrat(predmet('dom', m), 0, 0, s)], ['Что делает?', (s) => kvadrat(chelovek(K, 'povar', m), 0, 0, s)], ['Что ему нужно?', (s) => kvadrat(predmet('kirpichi', m), 0, 0, s)], ['Кому помогает?', (s) => kvadrat(predmet('ruki', m), 0, 0, s)], ['Хочешь так работать?', (s) => kvadrat(predmet('voprosik', m), 0, 0, s)]];
   const [w, h] = [93, 84];
-  return sheet(P, zagolovok('Расскажи о профессии', 'Отвечай по картинкам, получится рассказ') + kletki.map(([t, r], i) => {
+  return sheet(P, zagolovok(K.SHEMA.zag, 'Отвечай по картинкам, получится рассказ') + K.SHEMA.kletki.map(([t, r], i) => {
     const [x, y] = [12 + (i % 2) * w, 36 + Math.floor(i / 2) * h];
-    return `<rect class="box" x="${x}" y="${y}" width="${w - 4}" height="${h - 4}" rx="5"/><circle cx="${x + 9}" cy="${y + 9}" r="5.4" fill="#e0354a"/><text class="b" x="${x + 9}" y="${y + 11.6}" font-size="7.4" style="fill:#fff">${i + 1}</text><g transform="translate(${x + 20} ${y + 7})">${r(50)}</g>` + slova(t, x + (w - 4) / 2, y + 72, 7.6, w - 14);
+    return `<rect class="box" x="${x}" y="${y}" width="${w - 4}" height="${h - 4}" rx="5"/><circle cx="${x + 9}" cy="${y + 9}" r="5.4" fill="#e0354a"/><text class="b" x="${x + 9}" y="${y + 11.6}" font-size="7.4" style="fill:#fff">${i + 1}</text><g transform="translate(${x + 20} ${y + 7})">${kvadrat(/:/.test(r) ? chelovek(K, r.split(':')[1], m) : predmet(r, m), 0, 0, 50)}</g>` + slova(t, x + (w - 4) / 2, y + 72, 7.6, w - 14);
   }).join(''));
 };
 
-/** Книжка-малышка на одном листе: обложка, шесть человек, «Кем хочу стать я?». */
+/** Книжка-малышка на одном листе: обложка, шесть картинок, последняя страница для рисунка. */
 export const knizhka = (K, m) => {
   const [w, c] = [74.25, 37.125];
   const oblozhka = slova(K.TEMA, c, 24, 12, 62) + kvadrat(chelovek(K, K.KNIZHKA[0], m), 4, 32, 34) + kvadrat(chelovek(K, K.KNIZHKA[1], m), 36, 32, 34) + kvadrat(chelovek(K, K.KNIZHKA[5], m), 18, 64, 38);
   const lico = K.KNIZHKA.map((id) => { const q = po(K, id); return kvadrat(chelovek(K, id, m), 6, 8, 62) + slova(bukvami(q.name), c, 83, 10, 64) + slova(q.delo, c, 94, 6, 64, ''); });
-  const konec = slova('КЕМ ХОЧУ СТАТЬ Я?', c, 14, 7.4, 64) + `<rect x="8" y="21" width="${w - 16}" height="62" rx="4" fill="none" stroke="#777" stroke-width=".6" stroke-dasharray="3 2"/>` + (m ? `<path d="${zvezda(14, 27, 3.4)}" fill="#ffcf3d" stroke="#222" stroke-width=".5"/>` : '') + rule(10, w - 10, 95);
+  const konec = slova(K.KONEC, c, 14, 7.4, 64) + `<rect x="8" y="21" width="${w - 16}" height="62" rx="4" fill="none" stroke="#777" stroke-width=".6" stroke-dasharray="3 2"/>` + (m ? `<path d="${zvezda(14, 27, 3.4)}" fill="#ffcf3d" stroke="#222" stroke-width=".5"/>` : '') + rule(10, w - 10, 95);
   return minibook([oblozhka, ...lico, konec]);
+};
+
+const po_ = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
+/** Наборы темы: файл, подпись, описание, листы, цвет под картинкой, вторые ссылки [конец имени, подпись, листы], какие листы показать.
+ *  Обычные листы собраны здесь, список складывает сама тема (K.nabory). Листы стоя и лёжа в одном файле — двумя списками. */
+export const nabory = (K) => {
+  const ids = K.KARTY.map((q) => q.id);
+  const vperemeshku = (list, m) => po_(list, 9).map((q) => devyat(K, q, m));
+  const lyudi = (m) => vperemeshku(K.VSE ?? ids, m);
+  return K.nabory({
+    K, lyudi, vperemeshku,
+    veshchi: (m) => po_(ids, 9).map((q) => devyat(K, q, m, 'veshchi')),
+    kartochki: (m) => [po_(ids, 4).map((q) => chetyre(K, q, m))],
+    loto: (m) => [K.LOTO.map((q) => loto(K, q, m)), lyudi(m)],
+    komu: (m) => [K.PARY.map((q) => pary(K, q, m))],
+    teni: (m) => [K.TENI.map((q) => teni(K, q, m))],
+    pazly: (m) => [[[2, 2], [3, 3]].flatMap(([a, b]) => K.PAZLY.map((id) => pazl(K, id, a, b, m)))],
+    domiki: (m) => [po_(ids, 6).map((q) => zagadki(K, q, m))],
+    shema: (m) => [[shema(K, m)]],
+    chb: (sdelat, podpis = 'Раскраска') => [['-raskraska', podpis, () => sdelat(false)]],
+  });
 };

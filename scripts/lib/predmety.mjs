@@ -1,5 +1,6 @@
-// Предметы для карточек и игр: инструменты и вещи людей разных профессий. Поле 100 × 100, те же части, что у рисунков по шагам.
+// Предметы для карточек и игр: вещи людей разных профессий и корм птиц. Поле 100 × 100, те же части, что у рисунков по шагам.
 import { ZNAKI } from './gerb-znaki.mjs';
+import { KORM } from './korm.mjs';
 import { cvet, G, gotovo, kontur, krug, lin, M, na, oval, para, perenos, pr, slovo, truba } from './poetapno.mjs';
 import { ris } from './vse-risunki.mjs';
 
@@ -29,9 +30,10 @@ const SVOI = {
 const znak = (id) => ({ shagi: [['', ...ZNAKI[id]]] });
 /** id: [название, рисунок]. Часть вещей уже нарисована для гербов и страниц «по шагам». */
 export const PREDMETY = {
-  ...Object.fromEntries(Object.entries(SVOI).map(([id, [name, chasti]]) => [id, { name, ris: { shagi: [['', ...chasti]] } }])),
-  ...Object.fromEntries([['stetoskop', 'Стетоскоп'], ['globus', 'Глобус'], ['kniga', 'Книга'], ['myach', 'Мяч'], ['nitki', 'Нитки и иголка'], ['vesy', 'Весы'], ['leyka', 'Лейка'], ['rul', 'Руль'], ['yakor', 'Якорь'], ['palitra', 'Краски и кисть'], ['gitara', 'Гитара'], ['kolba', 'Колба'], ['noutbuk', 'Компьютер'], ['kaska', 'Каска'], ['dom', 'Дом'], ['ruki', 'Руки']].map(([id, name]) => [id, { name, ris: znak(id) }])),
+  ...Object.fromEntries(Object.entries({ ...SVOI, ...KORM }).map(([id, [name, chasti]]) => [id, { name, ris: { shagi: [['', ...chasti]] } }])),
+  ...Object.fromEntries([['stetoskop', 'Стетоскоп'], ['globus', 'Глобус'], ['kniga', 'Книга'], ['myach', 'Мяч'], ['nitki', 'Нитки и иголка'], ['vesy', 'Весы'], ['leyka', 'Лейка'], ['rul', 'Руль'], ['yakor', 'Якорь'], ['palitra', 'Краски и кисть'], ['gitara', 'Гитара'], ['kolba', 'Колба'], ['noutbuk', 'Компьютер'], ['kaska', 'Каска'], ['dom', 'Дом'], ['ruki', 'Руки'], ['nota', 'Нота']].map(([id, name]) => [id, { name, ris: znak(id) }])),
   tort: { name: 'Торт', ris: ris('rozhdenie:tort') }, lampochka: { name: 'Лампочка', ris: ris('legkie:lampochka') }, raketa: { name: 'Ракета', ris: ris('legkie:raketa') }, pismo: { name: 'Письмо', ris: ris('legkie:pismo') }, samolyot: { name: 'Самолёт', ris: ris('23:samolyotik') }, shchenok: { name: 'Щенок', ris: ris('sobaka:shchenok') },
+  myshka: { name: 'Мышка', ris: ris('zhivotnye:myshka') }, pauchok: { name: 'Паучок', ris: ris('zhivotnye:pauk') }, podsolnuh: { name: 'Подсолнух', ris: znak('podsolnuh') },
 };
 /** Рисунок без своего фона, облаков и травы: на карточке он стоит один. */
 export const odinochkoj = (r) => ({ ...r, shagi: r.shagi.map(([t, ...p]) => [t, ...p.flat(9).filter((q) => !q.fon && !q.odin)]) });
