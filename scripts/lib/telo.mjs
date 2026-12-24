@@ -28,9 +28,9 @@ const zadevaet = (a, b) => {
 
 /**
  * V — вершины { имя: [x, y, z] }, F — грани { имя: [вершины по кругу] }, derevo — к какой грани на листе пристёгнута каждая { грань: сосед }.
- * nabit — грань, которую закрывают последней, после набивки.
+ * nabit — грань, которую закрывают последней, после набивки; posle — слово на её клапанах; naKryshke — клапаны держать на ней самой, как у крышки коробочки.
  */
-export function telo(V, F, derevo, { klapan = 9, nabit } = {}) {
+export function telo(V, F, derevo, { klapan = 9, nabit, posle = 'после набивки', naKryshke } = {}) {
   const centr = mean(Object.values(V));
   const G = {};
   for (const [id, krug] of Object.entries(F)) {
@@ -94,7 +94,7 @@ export function telo(V, F, derevo, { klapan = 9, nabit } = {}) {
         const kp = [p, add(add(p, mul(nn, g)), mul(t, s)), add(sub(q, mul(t, s)), mul(nn, g)), q];
         if ([...Object.values(M), ...klapany.map((x) => x.p)].some((z) => zadevaet(kp, z))) continue;
         const r = ramkaOf([...Object.values(M), ...klapany.map((x) => x.p), kp]);
-        est.push({ p: kp, id, g, dl, posle: nabit && l.some((e) => e.id === nabit), a: (Math.atan2(t[1], t[0]) * 180) / Math.PI, c: add(mul(add(p, q), 0.5), mul(nn, g / 2)), cena: r.w * r.h - g * 400 });
+        est.push({ p: kp, id, g, dl, posle: nabit && l.some((e) => e.id === nabit), a: (Math.atan2(t[1], t[0]) * 180) / Math.PI, c: add(mul(add(p, q), 0.5), mul(nn, g / 2)), cena: r.w * r.h - g * 400 - (naKryshke && id === nabit ? 1e6 : 0) });
         break;
       }
     }
@@ -115,7 +115,7 @@ export function telo(V, F, derevo, { klapan = 9, nabit } = {}) {
     const segm = (k) => { const [{ id, i }] = rebra[k]; return `M${M[id][i].map(f).join(' ')}L${M[id][(i + 1) % M[id].length].map(f).join(' ')}`; };
     const linii = [...sgiby].map(segm).join('');
     const podK = klapany.map((k) => k.p).map((p) => `M${p[0].map(f).join(' ')}L${p[3].map(f).join(' ')}`).join('');
-    const nadpis = (k) => { const t = k.posle ? 'после набивки' : 'внутрь'; const s = Math.min(3, k.g * 0.42, k.dl / (t.length * 0.72)); const a = ((k.a % 180) + 180) % 180; return s < 1.6 ? '' : `<text class="s" font-size="${f(s)}" transform="translate(${k.c.map(f).join(' ')}) rotate(${f(a > 90 ? a - 180 : a)})" y="${f(s * 0.35)}">${t}</text>`; };
+    const nadpis = (k) => { const t = k.posle ? posle : 'внутрь'; const s = Math.min(3, k.g * 0.42, k.dl / (t.length * 0.72)); const a = ((k.a % 180) + 180) % 180; return s < 1.6 ? '' : `<text class="s" font-size="${f(s)}" transform="translate(${k.c.map(f).join(' ')}) rotate(${f(a > 90 ? a - 180 : a)})" y="${f(s * 0.35)}">${t}</text>`; };
     return klapany.map((k) => `<path d="${put(k.p)}" fill="#fff" stroke="${INK}" stroke-width=".35" stroke-linejoin="round"/>`).join('') + (podpisi ? klapany.map(nadpis).join('') : '') +
       `<clipPath id="${c}"><path d="${vseGrani}"/></clipPath><g clip-path="url(#${c})">${art}</g>` +
       `<path d="${vseGrani}" fill="none" stroke="${INK}" stroke-width=".55" stroke-linejoin="round"/>` +

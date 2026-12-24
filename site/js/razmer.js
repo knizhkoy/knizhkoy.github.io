@@ -9,8 +9,10 @@ const HINT = {
   4: 'Нажмите на картинку: на листе будут четыре одинаковые и линии, по которым резать. «Скачать все» и альбом кладут на лист четыре разные.',
   big: 'Нажмите на одну картинку: получите 4 листа А4 для склейки. Готовый размер — примерно 38 × 54 см. Ответы и образцы берите обычным размером.',
 };
+// Схемы и шаблоны сгибов уменьшать незачем: у лягушки и коробочки выбор стоит ниже, над цветными листами
+const cvetnye = /(lyagushka|korobochka)-iz/.test(location.pathname) && document.querySelector('#cvetnye');
 // У рисунков по шагам размер не нужен. У масок, букв и цифр для вырезания он свой, а лист в клетку и в линейку должен остаться в точном размере
-const first = /\/(maski|konvert-iz-bumagi|kormushka-dlya-ptic|list-v-\w+|(bukvy|cifry)-dlya-\w+)\//.test(location.pathname) || document.querySelector('[data-risuem]') ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]'));
+const first = /\/(maski|konvert-iz-bumagi|kormushka-dlya-ptic|list-v-\w+|(bukvy|cifry)-dlya-\w+)\//.test(location.pathname) || document.querySelector('[data-risuem]') ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]') && !(cvetnye && ul.compareDocumentPosition(cvetnye) & 4));
 let nabor = false;
 // Кукла с нарядами — один набор на нескольких страницах; большая там своя, целиком на листе, без швов
 if (/bumazhnaya-kukla/.test(location.pathname)) {
@@ -46,6 +48,11 @@ if (/lyagushka-iz/.test(location.pathname)) {
   HINT[2] = 'На листе две лягушки, каждая выйдет около 9 см. Мерку печатайте обычным размером.';
   HINT[4] = 'На листе четыре маленькие лягушки, около 6 см каждая. Мерку печатайте обычным размером.';
   HINT.big = 'Нажмите на одну картинку: получите 4 листа А4. Склейте их в один: лягушка выйдет 24 см, а болото-мишень займёт полстола.';
+}
+if (/korobochka-iz/.test(location.pathname)) {
+  HINT[2] = 'На листе две одинаковые, поменьше: котик выйдет 4,5 см, кубик 4 см.';
+  HINT[4] = 'На листе четыре мини-коробочки: котик 3 см, кубик 2,8 см. Для бусин, серёжек и монеток.';
+  HINT.big = 'Нажмите на одну картинку: получите листы А4 для склейки, по четыре на крышку и на дно. Котик выйдет 13 см, кубик 11 см.';
 }
 if (/shablon-kozy/.test(location.pathname)) {
   HINT[2] = 'Весь лист станет вдвое меньше: большая коза выйдет примерно 13 см, маленькие по 6 см.';

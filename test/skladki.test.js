@@ -8,6 +8,10 @@ import * as KOR from '../scripts/lib/korabliki-listy.mjs';
 import { RASKRASKI } from '../scripts/lib/korabliki-raskraski.mjs';
 import * as ORI from '../scripts/lib/origami-listy.mjs';
 import * as LYA from '../scripts/lib/lyagushka-listy.mjs';
+import * as KRB from '../scripts/lib/korobochki-listy.mjs';
+import * as SKL from '../scripts/lib/korobochki-skleit.mjs';
+import { razmeryA4, razmeryKv } from '../scripts/lib/korobochki.mjs';
+import { A4, KVADRAT } from '../scripts/lib/korobochki-okraski.mjs';
 import { LYAGUSHKI, mod as lyagushka, vid as vidLyagushki } from '../scripts/lib/lyagushka-okraski.mjs';
 import { FIGURKI, mod as figura, vid } from '../scripts/lib/origami-okraski.mjs';
 
@@ -74,7 +78,21 @@ test('лягушка: лист цел на каждом шаге, картинк
   for (const id of Object.keys(LYAGUSHKI)) for (const m of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(LYA.listLyagushki(id, m) + vidLyagushki(id, m)), id);
 });
 
+test('коробочки: бумага цела, размеры сходятся, листы и готовый вид рисуются', () => {
+  const chisto = (s, imya) => assert.ok(!/NaN|undefined|Infinity/.test(s), imya);
+  for (const [id, { shagi }] of Object.entries(KRB.MODELI)) for (const s of shagi) { for (const r of ['cvet', 'chb']) chisto(kartinka(s, { m: r }), s.tekst); if (id === 'a4') assert.ok(Math.abs(vsya(s.st) - 297 * 210) < 0.1, s.tekst); }
+  const a4 = razmeryA4(297, 210); assert.deepEqual([a4.w, a4.l, a4.h].map(Math.round), [149, 105, 53]); // в таблице на странице: 15 × 10,5, высота 5
+  const kv = razmeryKv(210); assert.deepEqual([kv.w, kv.h].map(Math.round), [74, 37]);
+  for (const m of ['cvet', 'chb']) {
+    for (const id of Object.keys(KVADRAT)) chisto(KRB.listyKvadrat(id, m).join('') + KRB.kartKvadrat(id, m), id);
+    for (const id of Object.keys(A4)) chisto(KRB.listyA4(id, m).join('') + KRB.kartA4(id, m), id);
+    for (const [spisok, list, kart] of [[SKL.KUBIKI, SKL.listKuba, SKL.kartKuba], [SKL.PODUSHKI, SKL.listPodushki, SKL.kartPodushki], [SKL.PIRAMIDY, SKL.listPiramidy, SKL.kartPiramidy], [SKL.DOMIKI, SKL.listDoma, SKL.kartDoma], [SKL.TORTY, SKL.listKuska, SKL.kartKuska]]) for (const id of Object.keys(spisok)) chisto(list(id, m) + kart(id, m), id);
+  }
+  chisto(SKL.kartTorta('cvet') + SKL.pozhelaniya('cvet') + SKL.pozhelaniya('cvet', true), 'торт');
+});
+
 test('у каждого шага на странице есть своя картинка', () => {
+  assert.equal(readdirSync('site/shablony/korobochka-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.values(KRB.MODELI).reduce((n, q) => n + q.shagi.length, 0));
   assert.equal(readdirSync('site/shablony/lyagushka-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, LYA.shagi().length + LYA.shagiLyagushonka().length);
   assert.equal(readdirSync('site/shablony/origami-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(ORI.SHEMY).reduce((s, id) => s + ORI.shagi(id).length, ORI.KVADRAT.shagi.length));
   assert.equal(readdirSync('site/shablony/korablik-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(KOR.MODELI).reduce((s, id) => s + KOR.mod(id).shagi.length, 0));
