@@ -14,33 +14,33 @@ const NIZ = { sanki: 91.5, ledyanka: 93, vatrushka: 94, snegokat: 92.4, konki: 9
 const st = (id, x, y, r) => [id, x, Number((y - (NIZ[id] ?? 94) * r * 0.01).toFixed(1)), r];
 
 /* ---------- Из чего собраны ---------- */
-const HLOP = (n = 34, niz = 150) => snezhok(n, niz);
+export const HLOP = (n = 34, niz = 150) => snezhok(n, niz);
 /** Гора с белой шапкой: x — вершина, y — вершина, низ всегда у дальнего леса. */
-const gora = (x, y, sh, niz = 140, c = '#a9bfd4') => { const h = niz - y; const k = 0.3; return [na(M(`${x - sh} ${niz}, ${x} ${y}, ${x + sh} ${niz}`), c), na(M(`${x} ${y}, ${x + sh * k} ${y + h * k}, ${x + sh * k * 0.45} ${y + h * k * 1.12}, ${x + sh * 0.04} ${y + h * k * 0.8}, ${x - sh * k * 0.4} ${y + h * k * 1.18}, ${x - sh * k} ${y + h * k}`), BEL)]; };
-const gory = (niz = 140, c) => [gora(40, 34, 74, niz, c), gora(236, 22, 88, niz, c), gora(140, 52, 80, niz, c)];
-const sklon = (y1, y2, c = SNEG) => na(`M-4 ${y1}L301 ${y2}V214H-4Z`, c);
+export const gora = (x, y, sh, niz = 140, c = '#a9bfd4') => { const h = niz - y; const k = 0.3; return [na(M(`${x - sh} ${niz}, ${x} ${y}, ${x + sh} ${niz}`), c), na(M(`${x} ${y}, ${x + sh * k} ${y + h * k}, ${x + sh * k * 0.45} ${y + h * k * 1.12}, ${x + sh * 0.04} ${y + h * k * 0.8}, ${x - sh * k * 0.4} ${y + h * k * 1.18}, ${x - sh * k} ${y + h * k}`), BEL)]; };
+export const gory = (niz = 140, c) => [gora(40, 34, 74, niz, c), gora(236, 22, 88, niz, c), gora(140, 52, 80, niz, c)];
+export const sklon = (y1, y2, c = SNEG) => na(`M-4 ${y1}L301 ${y2}V214H-4Z`, c);
 /** Каток во дворе: снег по краям, лёд овалом. */
-const katok = (y, c = LED) => [na(oval(148, y, 146, 22), c), lin(`M40 ${y + 6}H96M190 ${y + 9}H258M120 ${y - 10}H160`, '#8cc4e4')];
+export const katok = (y, c = LED) => [na(oval(148, y, 146, 22), c), lin(`M40 ${y + 6}H96M190 ${y + 9}H258M120 ${y - 10}H160`, '#8cc4e4')];
 /** Лёд стадиона с бортиком: y — верх бортика. */
-const arena = (y, polosa = SIN) => [na(pr(-6, y + 26, 309, 170), LED2), na(pr(-6, y, 309, 27), BEL), na(pr(-6, y + 17, 309, 10), polosa)];
+export const arena = (y, polosa = SIN) => [na(pr(-6, y + 26, 309, 170), LED2), na(pr(-6, y, 309, 27), BEL), na(pr(-6, y + 17, 309, 10), polosa)];
 /** Зрители: ряды цветных кружков. */
 const CV = ['#ff8fab', '#ffcf3d', '#8cc573', '#4a86c8', '#ff9a3c', '#b89be0', '#e0354a'];
-const zriteli = (y, ryadov = 3, fon = '#4a5a8c') => [cvet(pr(-6, -6, 309, y + 8), fon), Array.from({ length: ryadov }, (_, j) => Array.from({ length: 16 }, (_, i) => { const x = i * 20 - 6 + (j % 2) * 10; const yy = y - (ryadov - 1 - j) * 20; return [na(`M${x - 9} ${yy + 14}V${yy + 2}Q${x - 9} ${yy - 7} ${x} ${yy - 7}Q${x + 9} ${yy - 7} ${x + 9} ${yy + 2}V${yy + 14}Z`, CV[(i * 3 + j * 2) % 7]), na(krug(x, yy - 11, 6.4), '#ffe3cc')]; }))];
+export const zriteli = (y, ryadov = 3, fon = '#4a5a8c') => [cvet(pr(-6, -6, 309, y + 8), fon), Array.from({ length: ryadov }, (_, j) => Array.from({ length: 16 }, (_, i) => { const x = i * 20 - 6 + (j % 2) * 10; const yy = y - (ryadov - 1 - j) * 20; return [na(`M${x - 9} ${yy + 14}V${yy + 2}Q${x - 9} ${yy - 7} ${x} ${yy - 7}Q${x + 9} ${yy - 7} ${x + 9} ${yy + 2}V${yy + 14}Z`, CV[(i * 3 + j * 2) % 7]), na(krug(x, yy - 11, 6.4), '#ffe3cc')]; }))];
 /** Флажки на верёвке. */
-const flazhki = (y, dy = 10) => { const t = (x) => y + dy * Math.sin((Math.PI * x) / 297); return [lin(`M-4 ${y}Q148.500 ${y + dy * 2} 301 ${y}`, '#7a8794'), na(Array.from({ length: 12 }, (_, i) => { const x = 8 + i * 25; return i % 3 === 0 ? `M${x} ${t(x).toFixed(1)}H${x + 14}L${x + 7} ${(t(x) + 15).toFixed(1)}Z` : ''; }).join(''), KRAS), na(Array.from({ length: 12 }, (_, i) => { const x = 8 + i * 25; return i % 3 === 1 ? `M${x} ${t(x).toFixed(1)}H${x + 14}L${x + 7} ${(t(x) + 15).toFixed(1)}Z` : ''; }).join(''), ZHEL), na(Array.from({ length: 12 }, (_, i) => { const x = 8 + i * 25; return i % 3 === 2 ? `M${x} ${t(x).toFixed(1)}H${x + 14}L${x + 7} ${(t(x) + 15).toFixed(1)}Z` : ''; }).join(''), SIN)]; };
+export const flazhki = (y, dy = 10) => { const t = (x) => y + dy * Math.sin((Math.PI * x) / 297); return [lin(`M-4 ${y}Q148.500 ${y + dy * 2} 301 ${y}`, '#7a8794'), na(Array.from({ length: 12 }, (_, i) => { const x = 8 + i * 25; return i % 3 === 0 ? `M${x} ${t(x).toFixed(1)}H${x + 14}L${x + 7} ${(t(x) + 15).toFixed(1)}Z` : ''; }).join(''), KRAS), na(Array.from({ length: 12 }, (_, i) => { const x = 8 + i * 25; return i % 3 === 1 ? `M${x} ${t(x).toFixed(1)}H${x + 14}L${x + 7} ${(t(x) + 15).toFixed(1)}Z` : ''; }).join(''), ZHEL), na(Array.from({ length: 12 }, (_, i) => { const x = 8 + i * 25; return i % 3 === 2 ? `M${x} ${t(x).toFixed(1)}H${x + 14}L${x + 7} ${(t(x) + 15).toFixed(1)}Z` : ''; }).join(''), SIN)]; };
 /** Фонарики на проводе. */
-const ogonki = (y, dy = 12) => [lin(`M-4 ${y}Q148.500 ${y + dy * 2} 301 ${y}`, '#5b616e'), CV.map((c, k) => na(Array.from({ length: 16 }, (_, i) => (i % 7 === k ? oval(8 + i * 19, y + 6 + dy * Math.sin((Math.PI * (8 + i * 19)) / 297), 4, 5.4) : '')).join(''), c))];
+export const ogonki = (y, dy = 12) => [lin(`M-4 ${y}Q148.500 ${y + dy * 2} 301 ${y}`, '#5b616e'), CV.map((c, k) => na(Array.from({ length: 16 }, (_, i) => (i % 7 === k ? oval(8 + i * 19, y + 6 + dy * Math.sin((Math.PI * (8 + i * 19)) / 297), 4, 5.4) : '')).join(''), c))];
 /** Лыжня: две линии вдаль. */
-const lyzhnya = (y) => lin(`M-4 ${y}C80 ${y - 4} 200 ${y + 4} 301 ${y - 2}M-4 ${y + 6}C80 ${y + 2} 200 ${y + 10} 301 ${y + 4}`, '#b9d2e6');
+export const lyzhnya = (y) => lin(`M-4 ${y}C80 ${y - 4} 200 ${y + 4} 301 ${y - 2}M-4 ${y + 6}C80 ${y + 2} 200 ${y + 10} 301 ${y + 4}`, '#b9d2e6');
 /** Ледяной жёлоб: стенка и дно. */
 const zhelob = (y1, y2, dno = 158) => [na(`M-4 ${y1}C90 ${y1 + 22} 200 ${y2 + 22} 301 ${y2}V214H-4Z`, '#d9f0fb'), lin(`M-4 ${y1 + 12}C90 ${y1 + 34} 200 ${y2 + 34} 301 ${y2 + 12}`, KRAS), na(`M-4 ${dno}C90 ${dno + 5} 200 ${dno + 5} 301 ${dno}V214H-4Z`, LED), lin(`M20 ${dno + 14}H100M170 ${dno + 16}H270`, '#8cc4e4')];
-const kusty = (vse) => vse.map(([x, y, k]) => elka(x, y, k));
-const koly = (vse, c = KRAS) => vse.map(([x, y]) => [na(pr(x - 1.200, y - 34, 2.400, 34), KOR), na(`M${x + 1.200} ${y - 34}L${x + 17} ${y - 28}L${x + 1.200} ${y - 22}Z`, c)]);
-const snezhki = (x, y, k = 1) => na([[0, 0], [14, 0], [28, 0], [7, -12], [21, -12], [14, -24]].map(([a, b]) => krug(x + a * k, y + (b - 7) * k, 7 * k)).join(''), BEL);
+export const kusty = (vse) => vse.map(([x, y, k]) => elka(x, y, k));
+export const koly = (vse, c = KRAS) => vse.map(([x, y]) => [na(pr(x - 1.200, y - 34, 2.400, 34), KOR), na(`M${x + 1.200} ${y - 34}L${x + 17} ${y - 28}L${x + 1.200} ${y - 22}Z`, c)]);
+export const snezhki = (x, y, k = 1) => na([[0, 0], [14, 0], [28, 0], [7, -12], [21, -12], [14, -24]].map(([a, b]) => krug(x + a * k, y + (b - 7) * k, 7 * k)).join(''), BEL);
 /** Хоккейные ворота. */
-const vorotca = (x, y, w, h) => [lin(Array.from({ length: 6 }, (_, i) => `M${x + ((i + 1) * w) / 7} ${y - h}V${y}`).join('') + Array.from({ length: 4 }, (_, i) => `M${x} ${y - ((i + 1) * h) / 5}H${x + w}`).join(''), '#b4bac2'), na(truba(`${x} ${y}, ${x} ${y - h}`, 2) + truba(`${x + w} ${y}, ${x + w} ${y - h}`, 2) + truba(`${x} ${y - h}, ${x + w} ${y - h}`, 2), KRAS)];
+export const vorotca = (x, y, w, h) => [lin(Array.from({ length: 6 }, (_, i) => `M${x + ((i + 1) * w) / 7} ${y - h}V${y}`).join('') + Array.from({ length: 4 }, (_, i) => `M${x} ${y - ((i + 1) * h) / 5}H${x + w}`).join(''), '#b4bac2'), na(truba(`${x} ${y}, ${x} ${y - h}`, 2) + truba(`${x + w} ${y}, ${x + w} ${y - h}`, 2) + truba(`${x} ${y - h}, ${x + w} ${y - h}`, 2), KRAS)];
 /** Круги для кёрлинга. */
-const dom = (x, y, r) => [na(oval(x, y, r, r * 0.26), SIN), na(oval(x, y, r * 0.66, r * 0.172), BEL), na(oval(x, y, r * 0.32, r * 0.083), KRAS)];
+export const dom = (x, y, r) => [na(oval(x, y, r, r * 0.26), SIN), na(oval(x, y, r * 0.66, r * 0.172), BEL), na(oval(x, y, r * 0.32, r * 0.083), KRAS)];
 
 /* ---------- Места ---------- */
 export const MESTA = {

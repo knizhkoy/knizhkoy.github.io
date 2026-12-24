@@ -11,7 +11,7 @@ const FON = [hlopya([10, 14], [26, 6], [88, 12], [94, 34], [8, 46], [74, 5], [92
 const ptichka = (x, y, s, [spina, grud, shapka]) => { const p = (d) => mesto(d, x, y, 1, 0, s); return [na(p('M-9 -3C-9 -10 -2 -12.500 3 -12C8 -11.500 9 -6 6 -3C2 1 -5 1 -9 -3Z'), spina), na(p('M9 -7C9 -3 4 0.500 -1 0C1 -4 3 -8 6.500 -9.500Z'), grud), na(p(krug(5.5, -11.5, 4)), shapka), ch(p(krug(6.6, -12, 0.7))), na(p('M9 -12.600L12.600 -11L9 -10Z'), '#f0b840'), na(p('M-8 -5L-16 -3L-15 0L-7 -1.500Z'), spina)]; };
 
 export const ZABAVY = {
-  sanki: (() => { const g = golova(47, 26, 1, { dx: 1.6, rot: 'smeh' }); return { name: 'Санки', kak: 'Как нарисовать девочку на санках', shagi: [
+  sanki: (() => { const g = golova(47, 26, 1, { dx: 1.6, rot: 'smeh' }); return { name: 'Санки', kak: 'Как нарисовать санки с девочкой', shagi: [
     ['Лицо: круг. На нём шапка с помпоном.', g.krug, SHAPKA.pompon(g.p, KRAS, BEL)],
     ['Глаза, рот, чёлка и косы.', g.lico, chyolka(g.p, RUS), KOSY.kosy(g.p, RUS, ZHEL)],
     ['Куртка: сверху узкая, внизу шире.', pod(kurtka(44, 38, 39, 65, 8, 11), SIN), sharf(g.p, ZHEL, 'nazad')],
