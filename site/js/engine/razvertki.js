@@ -220,19 +220,27 @@ const povorot = (os, ug) => {
   return [[c + x * x * k, x * y * k - z * s, x * z * k + y * s], [y * x * k + z * s, c + y * y * k, y * z * k - x * s], [z * x * k - y * s, z * y * k + x * s, c + z * z * k]];
 };
 const na3 = (M, v) => M.map((r) => dot(r, v));
+/** Какую часть своего пути прошла грань: у коробок сначала гнутся клапаны, потом стенки, крышка последней. */
+const hod = (t, k) => (k ? max(0, min(1, (t - k[0]) / (k[1] - k[0]))) : t);
+/** Отдельная деталь, крышка или ящичек, встаёт на своё место: поворот вокруг c и сдвиг. */
+const naMesto = ({ c, os, ug, sdvig, kogda }, t) => {
+  const q = hod(t, kogda);
+  const M = povorot(os, ug * q);
+  return (v) => add(add(c, na3(M, sub(v, c))), mul(sdvig, q));
+};
 export function slozhit(G, t) {
   const T = G.map(() => null);
   const preobr = (i) => {
     if (T[i]) return T[i];
     const { petlya: q, p } = G[i];
-    if (!q) return (T[i] = (v) => v);
+    if (!q) return (T[i] = G[i].mesto ? naMesto(G[i].mesto, t) : (v) => v);
     const otec = preobr(q.otec);
     const a = [...q.a, 0];
     const os = ed(sub([...q.b, 0], a));
     const c = [...sred(p), 0];
     // Грань уходит от зрителя: напечатанная сторона остаётся снаружи
     const znak = na3(povorot(os, 0.1), sub(c, a))[2] < 0 ? 1 : -1;
-    const M = povorot(os, znak * q.ug * t);
+    const M = povorot(os, znak * q.ug * hod(t, q.kogda));
     return (T[i] = (v) => otec(add(a, na3(M, sub(v, a)))));
   };
   const out = G.map((g, i) => g.p.map((q) => preobr(i)([...q, 0])));
@@ -278,7 +286,7 @@ export const zadevaet = (a, b, zazor = 0.2) => {
 // Последние, самые острые, нужны низким широким фигурам: там между гранями узкие щели
 const NAKLON = [55, 45, 34, 25, 17, 11].map((g) => 1 / tan((g * PI) / 180));
 const SKOSY = NAKLON.flatMap((a, i) => NAKLON.map((b, j) => [a, b, i + j])).sort((x, y) => x[2] - y[2]);
-const korobka = (l) => [0, 1].flatMap((k) => [min(...l.map((p) => p[k])), max(...l.map((p) => p[k]))]);
+export const korobka = (l) => [0, 1].flatMap((k) => [min(...l.map((p) => p[k])), max(...l.map((p) => p[k]))]);
 function klapany(G) {
   const out = [];
   const vse = G.flatMap((g) => g.p);
@@ -575,7 +583,7 @@ const NIZ = 17; // внизу отрезок для проверки масшт�
 const oblast = (W, H) => [W - 2 * POLE, H - POLE - NIZ];
 const pov = (ug) => { const [c, s] = [cos(ug), sin(ug)]; return ([x, y]) => [x * c - y * s, x * s + y * c]; };
 /** Как положить чертёж на один лист: лист стоя или лёжа, при нужде под углом. masshtab ≥ 1 — помещается. */
-function vmestit(tochki) {
+export function vmestit(tochki) {
   let luchshiy = null;
   for (const grad of [0, 90, ...ryadom(35).map((i) => (i < 17 ? (i + 1) * 5 : (i + 2) * 5))]) {
     const l = tochki.map(pov((grad * PI) / 180));
@@ -599,7 +607,7 @@ const zanyat = (oblasti, [x0, y0, x1, y1]) => oblasti.some((p) => vnutri([(x0 + 
   return ryadom(n).some((k) => { const [x, y] = add(a, mul(d, k / n)); return x > x0 + 1 && x < x1 - 1 && y > y0 + 1 && y < y1 - 1; });
 }));
 /** Листы: { W, H, chto — линии и заливки, slova }. Не поместилось — чертёж режется на несколько листов внахлёст. */
-export function listy(det, { cvet, risunki = [], sRazmerami = true, sNomerami = false, podpis: tekst = '' } = {}) {
+export function listy(det, { cvet, risunki = [], slova: svoi = [], dash = [2.4, 1.8], sRazmerami = true, sNomerami = false, podpis: tekst = '' } = {}) {
   const m = vmestit(det.tochki);
   const odin = m.masshtab >= 1;
   let { W, H, grad, x, y, w, h } = m;
@@ -626,18 +634,19 @@ export function listy(det, { cvet, risunki = [], sRazmerami = true, sNomerami = 
     const T = (p) => { const [a, b] = krutim(p); return [a - x + sx, b - y + sy]; };
     const linii = [
       ...(cvet ? [{ d: det.zalivka.map((s) => put(s, T)).join(''), fill: cvet }] : []),
-      ...risunki.map(({ p, l, ...q }) => ({ ...q, d: put(lomanaya(p ?? l, Boolean(p)), T) })),
-      { d: det.sgib.map((s) => put(s, T)).join(''), stroke: '#6b6b6b', lw: 0.3, dash: [2.4, 1.8] },
+      ...risunki.map(({ p, l, pp, ...q }) => ({ ...q, d: pp ? pp.map((m) => put(lomanaya(m, true), T)).join('') : put(lomanaya(p ?? l, Boolean(p)), T) })),
+      { d: det.sgib.map((s) => put(s, T)).join(''), stroke: '#6b6b6b', lw: 0.3, dash },
       { d: det.rez.map((s) => put(s, T)).join(''), stroke: CHERNYY, lw: 0.45 },
     ].filter((q) => q.d);
-    const slovo = (q, size, cv) => ({ t: q.t, x: f(T(q.p)[0]), y: f(T(q.p)[1]), ug: q.ug + (grad > 0 ? (grad > 90 ? grad - 180 : grad) : 0), size, cvet: cv });
-    let slova = [...(sRazmerami ? det.slova.map((q) => slovo(q, q.melko ? 2.8 : 3.8, '#444444')) : []), ...(sNomerami ? (det.nomera ?? []).map((q) => slovo(q, 3, '#b30062')) : [])];
+    const slovo = (q, size, cv) => ({ t: q.t, x: f(T(q.p)[0]), y: f(T(q.p)[1]), ug: q.ug + (grad > 0 ? (grad > 90 ? grad - 180 : grad) : 0), size: q.size ?? size, cvet: q.cvet ?? cv, ...(q.zhir && { zhir: true }) });
+    let slova = [...(sRazmerami ? det.slova.map((q) => slovo(q, q.melko ? 2.8 : 3.8, '#444444')) : []), ...(sNomerami ? (det.nomera ?? []).map((q) => slovo(q, 3, '#b30062')) : []), ...svoi.map((q) => slovo(q))];
     const chto = [];
     if (odin) chto.push(...linii);
     else {
       const ramka = `M0 0l${f(ow)} 0l0 ${f(oh)}l${f(-ow)} 0Z`;
       chto.push({ klip: { d: ramka, x: POLE, y: POLE, k: 1 }, vnutri: linii }, { d: `M${POLE} ${POLE}h${f(ow)}v${f(oh)}h${f(-ow)}Z`, stroke: SERYY, lw: 0.2 });
-      slova = slova.filter((q) => q.x > POLE + 8 && q.x < POLE + ow - 8 && q.y > POLE + 4 && q.y < POLE + oh - 4);
+      // Крупная надпись может прийтись на стык, тогда она нужна на обоих листах
+      slova = slova.filter((q) => { const [u, v] = q.zhir ? [-q.size * q.t.length * 0.4, -q.size * q.t.length * 0.4] : [8, 4]; return q.x > POLE + u && q.x < POLE + ow - u && q.y > POLE + v && q.y < POLE + oh - v; });
       slova.push({ t: `Лист ${k + 1} из ${vsego}: ряд ${j + 1}, место ${i + 1}. Листы заходят друг на друга на 1 см`, x: W / 2, y: H - 10.6, ug: 0, size: 3, cvet: '#444444' });
     }
     // Отрезок ровно 5 см: сразу видно, не сжал ли принтер лист
@@ -662,13 +671,14 @@ const atr = ({ fill, stroke, lw, dash }) => `fill="${fill ?? 'none'}"${stroke ? 
 /** Лист → внутренность SVG в миллиметрах: и для страницы, и для готовых PDF. nomer — чтобы обрезка соседних листов не путалась. */
 export function svgLista({ chto, slova }, nomer = 0) {
   const risovat = (q, i) => (q.klip ? `<clipPath id="raz-${nomer}-${i}"><path d="${q.klip.d}" transform="translate(${q.klip.x} ${q.klip.y})"/></clipPath><g clip-path="url(#raz-${nomer}-${i})">${q.vnutri.map(risovat).join('')}</g>` : `<path d="${q.d}" ${atr(q)}/>`);
-  return chto.map(risovat).join('') + slova.map((q) => `<text x="${q.x}" y="${q.y}" style="font-size:${q.size}px;fill:${q.cvet};text-anchor:middle"${q.ug ? ` transform="rotate(${f(q.ug)} ${q.x} ${q.y})"` : ''} dy="${f(q.size * 0.35)}">${esc(q.t)}</text>`).join('');
+  return chto.map(risovat).join('') + slova.map((q) => `<text x="${q.x}" y="${q.y}" style="font-size:${q.size}px;fill:${q.cvet};text-anchor:middle${q.zhir ? ';font-weight:700' : ''}"${q.ug ? ` transform="rotate(${f(q.ug)} ${q.x} ${q.y})"` : ''} dy="${f(q.size * 0.35)}">${esc(q.t)}</text>`).join('');
 }
 
 // ── Фигура в пространстве: t от листа (0) до готовой (1)
 const ton = (hex, k) => `#${[1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16); return round(k < 1 ? v * k : v + (255 - v) * (k - 1)).toString(16).padStart(2, '0'); }).join('')}`;
 const osnovaniya = new WeakMap();
 function naOsnovanie(G, niz) {
+  if (niz === 'dno') return { os: [-1, 0, 0], ug: PI / 2 }; // первая грань коробки и есть дно
   if (!osnovaniya.has(G)) {
     const S = slozhit(G, 1);
     const d = ed(sub(niz === 'v' ? S[0][0] : sred(S[niz]), sred(S.map(sred))));
@@ -678,9 +688,9 @@ function naOsnovanie(G, niz) {
   return osnovaniya.get(G);
 }
 /** Рисунок в поле w × h. yaw и pitch — поворот готовой фигуры в градусах; лист при t = 0 виден прямо. */
-export function vid({ G, niz, gladko = 0, skryt = [], osnova = G }, { t: t0 = 1, yaw = -32, pitch = 24, w = 100, h = 100, cvet = '#ffd200', cveta = {}, risunki = {}, pole = 6 } = {}) {
-  // Без дна видно, что внутри, поэтому рисуем как почти готовую
-  const t = skryt.length ? min(t0, 0.994) : t0;
+export function vid({ G, niz, gladko = 0, skryt = [], osnova = G, otkryta = false }, { t: t0 = 1, yaw = -32, pitch = 24, w = 100, h = 100, cvet = '#ffd200', cveta = {}, risunki = {}, nadpisi = {}, pole = 6, vniz = false } = {}) {
+  // Без дна и у открытой коробки видно, что внутри, поэтому рисуем как почти готовую
+  const t = skryt.length || otkryta ? min(t0, 0.994) : t0;
   // По дороге к готовой фигуре ставим её на основание
   const vstat = niz === undefined ? null : naOsnovanie(osnova, niz);
   const M = vstat && povorot(vstat.os, vstat.ug * t);
@@ -696,7 +706,9 @@ export function vid({ G, niz, gladko = 0, skryt = [], osnova = G }, { t: t0 = 1,
   const P = S.map((p) => p.map(kamera));
   const [x0, x1, y0, y1] = korobka(vidny(P));
   const k = min((w - 2 * pole) / (x1 - x0), (h - 2 * pole) / (y1 - y0));
-  const E = (p) => [f((p[0] - (x0 + x1) / 2) * k + w / 2), f((p[1] - (y0 + y1) / 2) * k + h / 2)];
+  // vniz — поставить на нижний край поля, иначе по середине
+  const E0 = (p) => [(p[0] - (x0 + x1) / 2) * k + w / 2, vniz ? h - pole - (y1 - p[1]) * k : (p[1] - (y0 + y1) / 2) * k + h / 2];
+  const E = (p) => E0(p).map(f);
   const lw = max(0.35, w / 260);
   const r0 = (x1 - x0) / 30;
   const norm = P.map((p) => { let n = [0, 0, 0]; p.forEach((q, i) => { n = add(n, cross(q, p[(i + 1) % p.length])); }); return ed(n); });
@@ -705,6 +717,16 @@ export function vid({ G, niz, gladko = 0, skryt = [], osnova = G }, { t: t0 = 1,
   const licom = norm.map((n) => n[2] * znak > 0);
   const svet = ed([-0.35, -0.75, 0.62]);
   const kraya = [];
+  const dalyoko = P.map((p) => sred(p)[2]);
+  /** Приклеенный клапан лежит вплотную к стенке: снаружи он за ней, изнутри перед ней. */
+  const glubina = (i) => { const q = G[i].za; return q && t > 0.55 ? dalyoko[q[0]] + (licom[q[0]] ? -0.01 : 0.01) * q[1] : dalyoko[i]; };
+  /** Надпись на грани: буквы ложатся в её плоскость. */
+  const slovo = (i) => (q) => {
+    const T = (d) => E0(kamera(stoya(S0.perenos(i, add(q.p, d)))));
+    const g = (q.ug * PI) / 180;
+    const [o, u, v] = [[0, 0], [cos(g), sin(g)], [-sin(g), cos(g)]].map((d) => T(mul(d, q.size)));
+    return `<text transform="matrix(${[...sub(u, o), ...sub(v, o)].map((n) => (n / 20).toFixed(5)).join(' ')} ${o.map(f).join(' ')})" y="7" style="font-size:20px;font-weight:700;text-anchor:middle;fill:${q.cvet}">${esc(q.t)}</text>`;
+  };
   const kuski = P.map((p, i) => {
     const n = mul(norm[i], znak * (licom[i] ? 1 : -1));
     const yarko = 0.79 + 0.33 * max(0, dot(n, svet));
@@ -713,7 +735,7 @@ export function vid({ G, niz, gladko = 0, skryt = [], osnova = G }, { t: t0 = 1,
     const d = `M${p.map((q) => E(q).join(' ')).join('L')}Z`;
     const s = `<path d="${d}" fill="${fill}" stroke="${bok ? fill : '#222222'}" stroke-width="${f(bok ? lw * 1.4 : lw)}" stroke-linejoin="round"/>`;
     // Рисунок виден только на лицевой стороне грани
-    const poverh = licom[i] ? (risunki[i] ?? []).map((q) => { const o = (q.p ?? q.l).map((z) => E(kamera(stoya(S0.perenos(i, z)))).join(' ')).join('L'); return q.l ? `<path d="M${o}" fill="none" stroke="${q.stroke}" stroke-width="${f(q.lw * k)}" stroke-linecap="round"/>` : `<path d="M${o}Z" fill="${q.fill === '#ffffff' && !bok ? fill : ton(q.fill, min(1, yarko))}"${bok ? ` stroke="${ton(q.fill, min(1, yarko))}" stroke-width="${f(lw * 1.4)}" stroke-linejoin="round"` : ''}/>`; }).join('') : '';
+    const poverh = licom[i] ? (risunki[i] ?? []).map((q) => { const na2 = (m) => m.map((z) => E(kamera(stoya(S0.perenos(i, z)))).join(' ')).join('L'); if (q.pp) return `<path d="${q.pp.map((m) => `M${na2(m)}Z`).join('')}" fill="${q.fill ? ton(q.fill, min(1, yarko)) : 'none'}"${q.stroke ? ` stroke="${q.stroke}" stroke-width="${f(max(0.15, q.lw * k))}"` : ''}/>`; const o = na2(q.p ?? q.l); return q.l ? `<path d="M${o}" fill="none" stroke="${q.stroke}" stroke-width="${f(q.lw * k)}" stroke-linecap="round"/>` : `<path d="M${o}Z" fill="${q.fill === '#ffffff' && !bok ? fill : ton(q.fill, min(1, yarko))}"${bok ? ` stroke="${ton(q.fill, min(1, yarko))}" stroke-width="${f(lw * 1.4)}" stroke-linejoin="round"` : ''}/>`; }).join('') + (nadpisi[i] ?? []).map(slovo(i)).join('') : '';
     if (bok) {
       // У круглой стороны обводим только края и видимый перегиб
       const storona = (j) => { const q = P[i][j]; const v = P[i][(j + 1) % p.length]; return `<path d="M${E(q).join(' ')}L${E(v).join(' ')}" stroke="#222222" stroke-width="${f(lw)}" stroke-linecap="round"/>`; };
@@ -724,9 +746,9 @@ export function vid({ G, niz, gladko = 0, skryt = [], osnova = G }, { t: t0 = 1,
         if ((cherez < 0 || licom[cherez] !== licom[i]) && (t < 0.995 || licom[i])) kraya.push({ z: t < 0.995 ? sred(p)[2] + (licom[i] ? r0 : 0) : Infinity, s: storona(j) });
       });
     }
-    return { z: sred(p)[2], s: s + poverh };
+    return { sloy: G[i].sloy?.[licom[i] ? 1 : 0] ?? 0, z: glubina(i), s: s + poverh };
   });
-  return [...kuski.filter((_, i) => !skryt.includes(i) && (t < 0.995 || licom[i])), ...kraya].sort((p, q) => (p.z === q.z ? 0 : p.z - q.z)).map((q) => q.s).join('');
+  return [...kuski.filter((_, i) => !skryt.includes(i) && (t < 0.995 || licom[i])), ...kraya].sort((p, q) => (p.sloy ?? 0) - (q.sloy ?? 0) || (p.z === q.z ? 0 : p.z - q.z)).map((q) => q.s).join('');
 }
 /** Шов круглой стороны: у готовой фигуры его не видно. Отдаёт соседнюю полоску, а у края с основанием −1. */
 const shvy = new WeakMap();

@@ -1473,6 +1473,36 @@ test('развёртки: чертёж по своим размерам, скл�
   expect(imya).toBe('Развёртка. Конус, диаметр 10,5 см, высота 20,33 см.pdf');
 });
 
+test('коробка по своим размерам: чертёж, узор с надписью, PDF, уменьшить до А4', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('shablony/razvertka-korobki/', { waitUntil: 'networkidle' });
+  const pole = (n) => page.locator(`#korobka [name="${n}"]`);
+  const fakty = page.locator('#razv-fakty');
+  const listy = page.locator('#razv-listy svg');
+  await expect(page.locator('input[name="razmer"]')).toHaveCount(0); // «2 на листе» испортит размер коробки
+  await expect(fakty).toContainText('Коробка: кусок 16 × 14 см');
+  await pole('a').fill('9,5');
+  await expect(fakty).toContainText('Коробка: кусок 17,5 × 14 см');
+  await pole('nadpis').fill('Самой лучшей Соне');
+  await pole('uzor').selectOption('serdechki');
+  await expect(pole('razmery')).toBeDisabled(); // поверх узора цифры не читаются
+  await expect(listy.first()).toContainText('Соне');
+  const wait = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Скачать PDF' }).click();
+  const f = await wait;
+  expect(f.suggestedFilename()).toBe('Коробка с крышкой 9,5 × 6 × 4 см.pdf');
+  expect((await PDFDocument.load(readFileSync(await f.path()))).getPageCount()).toBe(1);
+
+  await page.locator('[data-korobka^="f=samosbor&a=26"]').click();
+  await expect(pole('a')).toHaveValue('26');
+  await expect(page.locator('#razv-itog')).toContainText('Нужно листов А4');
+  await page.getByRole('button', { name: 'Уменьшить до А4' }).click();
+  await expect(listy).toHaveCount(1);
+
+  await page.goto('shablony/razvertka-korobki/?f=pachka&a=5&b=3&h=12', { waitUntil: 'networkidle' });
+  await expect(fakty).toContainText('Внутри 5 × 3 × 12 см');
+});
+
 test('титульный лист: своё видно сразу, Word и PDF скачиваются', async ({ page }) => {
   await page.goto('shablony/titulnyy-list-referata/');
   const list = page.locator('#titul-view');
@@ -2112,7 +2142,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

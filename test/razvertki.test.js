@@ -4,6 +4,8 @@ import { FIGURY, izKletok, KUB11, listy, nalozhilis, naprotiv, nomerRazvertki, p
 import * as KUB from '../scripts/lib/razvertki-kub.mjs';
 import * as FIG from '../scripts/lib/razvertki-figur.mjs';
 import * as KON from '../scripts/lib/razvertki-konus.mjs';
+import * as KOR from '../scripts/lib/razvertki-korobki.mjs';
+import { faktyKorobki, KOROBKI, korobkaNaA4, listyKorobki, sobratKorobku, UZORY } from '../site/js/engine/korobki.js';
 import { FIGURKI, KOLPAKI, listKonusa } from '../scripts/lib/konusy.mjs';
 
 test('все фигуры закрываются: у каждого ребра есть пара, клапан стоит на каждом разрезе', () => {
@@ -42,7 +44,7 @@ test('листы: чертёж не вылезает за край, большо
 });
 
 test('готовые листы и задания рисуются, а ответы верны', () => {
-  for (const { SPISOK, SHAGI, SCENA } of [KUB, FIG, KON]) {
+  for (const { SPISOK, SHAGI, SCENA } of [KUB, FIG, KON, KOR]) {
     for (const [, id, delat, kart] of SPISOK) assert.ok(!/NaN|undefined|Infinity/.test(delat().join('') + kart()), id);
     assert.ok(!/NaN|undefined/.test(SCENA[1]() + SHAGI.flatMap(([, f]) => f()).join('')));
     const alty = SPISOK.map((q) => q[5]);
@@ -68,5 +70,33 @@ test('фигурка из конуса занимает один лист, ко�
   for (const k of Object.values({ ...FIGURKI, ...KOLPAKI })) {
     const cveta = new Set([...listKonusa(k, true).join('').matchAll(/(?:fill|stroke)="(#[0-9a-f]{6})"/g)].map((m) => m[1]));
     for (const c of cveta) assert.ok(/^#(..)\1\1$/.test(c), `${k.imya}: ${c}`);
+  }
+});
+
+test('коробки: детали на листе не накладываются, шипы самосборной попадают в прорези', () => {
+  const vnutri = (p, x, y) => p.reduce((s, [a, b], i) => { const [c, d] = p[(i + 1) % p.length]; return b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a ? !s : s; }, false);
+  for (const id of Object.keys(KOROBKI)) for (const r of [{}, { a: 10, b: 10, h: 10, k: 10 }, { a: 600, b: 600, h: 600 }, { a: 300, b: 40, h: 25 }, { a: 40, b: 200, h: 120, s: 3 }]) {
+    const { G } = sobratKorobku(id, r);
+    const [xx, yy] = [0, 1].map((i) => G.flatMap((g) => g.p.map((q) => q[i])));
+    const [x0, w, y0, h] = [Math.min(...xx), Math.max(...xx) - Math.min(...xx), Math.min(...yy), Math.max(...yy) - Math.min(...yy)];
+    for (let i = 0; i < 60; i++) for (let j = 0; j < 60; j++) { const [x, y] = [x0 + (w * (i + 0.37)) / 60, y0 + (h * (j + 0.41)) / 60]; assert.ok(G.filter((g) => vnutri(g.p, x, y)).length < 2, `${id} ${JSON.stringify(r)}: ${x} ${y}`); }
+    if (id !== 'samosbor') continue;
+    const tochki = slozhit(G, 1).flat();
+    const vverh = Math.sign(tochki.reduce((m, q) => (Math.abs(q[2]) > Math.abs(m) ? q[2] : m), 0));
+    const shipy = tochki.filter((q) => q[2] * vverh < -0.5);
+    assert.equal(shipy.length, G[0].prorezi.length * 2);
+    for (const [x, y] of shipy) assert.ok(G[0].prorezi.some((p) => vnutri(p, x, y)), `шип мимо прорези: ${JSON.stringify(r)}`);
+  }
+});
+
+test('коробки: числа из текста страницы верны, узор и надпись не вылезают за край листа', () => {
+  const f = (id, a, b, h, o) => { const k = sobratKorobku(id, { a: a * 10, b: b * 10, h: h * 10, ...o }); return [faktyKorobki(k).join('; '), listyKorobki(k).length]; };
+  assert.deepEqual(f('kryshka', 8, 6, 4), ['Внутри 8 × 6 × 4 см, объём 192 см³; Коробка: кусок 16 × 14 см; Крышка: кусок 12,2 × 10,2 см; Крышка шире коробки на 2 мм, поэтому наденется', 1]);
+  assert.match(f('lotok', 7, 7, 7)[0], /21 × 21 см/);
+  // «Самая большая на листе А4»
+  for (const [id, ...r] of [['lotok', 15, 10, 4], ['otkid', 6, 6, 6], ['kryshka', 12, 8, 3]]) assert.equal(f(id, ...r)[1], 1, id);
+  assert.ok(korobkaNaA4('samosbor', { a: 260, b: 170, h: 80 }) < 1);
+  for (const id of Object.keys(KOROBKI)) for (const uzor of Object.keys(UZORY)) for (const l of listyKorobki(sobratKorobku(id, {}, { uzor, nadpis: 'Самому лучшему дедушке' }))) for (const q of l.chto) {
+    for (const [, x, y] of (q.d ?? '').matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)) assert.ok(x >= 7.9 && x <= l.W - 7.9 && y >= 7.9 && y <= l.H - 6, `${id} ${uzor}: ${x} ${y}`);
   }
 });
