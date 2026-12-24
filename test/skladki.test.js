@@ -4,6 +4,8 @@ import { readdirSync } from 'node:fs';
 import { kartinka, kray, liniiSgiba, model, naList, ploshchad, pryam } from '../scripts/lib/skladki.mjs';
 import * as konverty from '../scripts/lib/konverty.mjs';
 import { MODELI, NABOR, listRaskraski, mod, shablon } from '../scripts/lib/samoletiki-listy.mjs';
+import * as KOR from '../scripts/lib/korabliki-listy.mjs';
+import { RASKRASKI } from '../scripts/lib/korabliki-raskraski.mjs';
 
 const vsya = (st) => st.reduce((s, q) => s + ploshchad(q.p), 0);
 
@@ -35,7 +37,21 @@ for (const [id, { bok }] of Object.entries(MODELI)) test(`самолётик ${i
   for (const [r] of NABOR[id]) for (const c of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(listRaskraski(id, r, c).join('')), r);
 });
 
+for (const id of Object.keys(KOR.MODELI)) test(`кораблики, ${id}: лист цел на каждом шаге, картинки рисуются`, () => {
+  for (const s of KOR.mod(id).shagi) { if (id !== 'parusnik') assert.ok(Math.abs(vsya(s.st) - 210 * 297) < 0.1, `${s.tekst}: ${vsya(s.st)}`); for (const r of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(kartinka(s, { m: r })), s.tekst); }
+  assert.ok(!/NaN|undefined|Infinity/.test(KOR.shablon(id)));
+});
+test('кораблик: борт печатается там, где он окажется снаружи', () => {
+  const { st } = KOR.mod('klassika').shagi.at(-2); const [x1, y1, x2, y2] = kray(st); const c = (x1 + x2) / 2;
+  // верхний слой слева и справа: лицо листа, полоса между 43,5 и 96 мм от короткого края
+  for (const verh of [st.findLast((q) => q.p.every(([x]) => x < c + 0.1)), st.findLast((q) => q.p.every(([x]) => x > c - 0.1)), st.find((q) => q.p.every(([x]) => x < c + 0.1)), st.find((q) => q.p.every(([x]) => x > c - 0.1))]) {
+    assert.ok(Math.abs(ploshchad(verh.p) - ((x2 - x1) * (y2 - y1)) / 4) < 0.1); for (const [, y] of verh.p.map(naList(verh).v)) { const ot = Math.min(y, 297 - y); assert.ok(ot > 43.4 && ot < 96.1, String(ot)); }
+  }
+  for (const id of Object.keys(RASKRASKI)) for (const m of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(KOR.listKorablika(id, m).join('') + KOR.kartKorablika(id, m)), id);
+});
+
 test('у каждого шага на странице есть своя картинка', () => {
+  assert.equal(readdirSync('site/shablony/korablik-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(KOR.MODELI).reduce((s, id) => s + KOR.mod(id).shagi.length, 0));
   assert.equal(readdirSync('site/shablony/samoletik-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(MODELI).reduce((s, id) => s + mod(id).shagi.length, 0));
   const est = readdirSync('site/shablony/konvert-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length;
   const nado = Object.values(konverty).filter((q) => typeof q === 'function' && q.length === 0).reduce((s, q) => s + q().shagi.length, 0);

@@ -65,6 +65,16 @@ export const perevernut = (st) => { const [a, , b] = kray(st); return vse(st, ([
 /** Повернуть на столе, градусы по часовой стрелке. */
 export const povernut = (st, ug) => { const c = seredina([kray(st).slice(0, 2), kray(st).slice(2)]); const [s, k] = [Math.sin((ug * Math.PI) / 180), Math.cos((ug * Math.PI) / 180)]; return vse(st, ([x, y]) => [c[0] + (x - c[0]) * k - (y - c[1]) * s, c[1] + (x - c[0]) * s + (y - c[1]) * k]); };
 
+/** Треугольник с карманом снизу раскрыть и сложить поперёк в квадрат: верхушка на месте, левый и правый углы сходятся внизу.
+ *  n — сколько слоёв лежит за карманом. У слоёв, что ушли назад, появляется niz: true. */
+export const raskryt = (st, n) => {
+  const [a, y0, b] = kray(st); const c = (a + b) / 2; const K = Math.SQRT1_2; const os = [[c, 0], [c, 1]];
+  const chast = (list, levo, zerk) => { const s = levo ? 1 : -1; const fn = ([x, y]) => { const [u, v] = [(x - c) * s, y - y0]; return [c + (u + v) * K * (levo === zerk ? -1 : 1), y0 + (v - u) * K]; };
+    return list.flatMap((q) => { const p = polovina(q.p, os, s); return p ? [{ ...q, p: p.map(fn), lic: zerk ? !q.lic : q.lic, cr: q.cr.map((k) => kusok(k, os, s)).filter(Boolean).map((k) => k.map(fn)), b: q.b.map(fn), niz: !levo }] : []; }); };
+  const [zad, pered] = [st.slice(0, n), st.slice(n)];
+  return [...chast(zad, false, false), ...chast(pered, false, true).reverse(), ...chast(zad, true, true).reverse(), ...chast(pered, true, false)];
+};
+
 /* ---------- Модель: шаги по порядку ---------- */
 export const pryam = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];
 export const romb = (d) => [[0, -d], [d, 0], [0, d], [-d, 0]];
