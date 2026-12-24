@@ -10,7 +10,7 @@ const HINT = {
   big: 'Нажмите на одну картинку: получите 4 листа А4 для склейки. Готовый размер — примерно 38 × 54 см. Ответы и образцы берите обычным размером.',
 };
 // У рисунков по шагам размер не нужен. У масок, букв и цифр для вырезания он свой, а лист в клетку и в линейку должен остаться в точном размере
-const first = /\/(maski|list-v-\w+|(bukvy|cifry)-dlya-\w+)\//.test(location.pathname) || document.querySelector('[data-risuem]') ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]'));
+const first = /\/(maski|konvert-iz-bumagi|kormushka-dlya-ptic|list-v-\w+|(bukvy|cifry)-dlya-\w+)\//.test(location.pathname) || document.querySelector('[data-risuem]') ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]'));
 let nabor = false;
 // Кукла с нарядами — один набор на нескольких страницах; большая там своя, целиком на листе, без швов
 if (/bumazhnaya-kukla/.test(location.pathname)) {

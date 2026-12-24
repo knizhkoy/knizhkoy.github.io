@@ -103,7 +103,7 @@ export const strelka = (a, b, dug = 0.28, c = KRAS, { tuda, shtrih } = {}) => {
   return `<path d="M${f(tuda ? q[0] : a[0])} ${f(tuda ? q[1] : a[1])}Q${f(m[0])} ${f(m[1])} ${f(r[0])} ${f(r[1])}" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round"${shtrih ? ' stroke-dasharray="2.6 2.4"' : ''}/>${nakonechnik(b, m, c)}${tuda ? nakonechnik(a, m, c) : ''}`;
 };
 const put = (p) => `M${p.map((q) => q.map(f).join(' ')).join('L')}Z`;
-const nadpis = (t, x, y, k, c = TEMN, ank = 'middle') => `<text x="${f(x)}" y="${f(y)}" font-family="PT" font-weight="700" font-size="${k}" text-anchor="${ank}" fill="${c}" stroke="#fff" stroke-width="${f(k * 0.28)}" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+const nadpis = (t, x, y, k, c = TEMN, ank = 'middle') => `<text x="${f(x)}" y="${f(y)}" font-size="${k}" style="font-family:PT;font-weight:700;text-anchor:${ank};fill:${c}" stroke="#fff" stroke-width="${f(k * 0.28)}" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
 
 /** Масштаб и сдвиг, чтобы стопка встала в поле pole посередине. */
 export const vmestit = (st, { pole = 80, bolshe = Infinity, cy = 50 } = {}) => { const [a, b, c, d] = kray(st); const k = Math.min(pole / (c - a), pole / (d - b), bolshe); return { k, na: ([x, y]) => [50 + (x - (a + c) / 2) * k, cy + (y - (b + d) / 2) * k] }; };
@@ -113,7 +113,7 @@ export const bumaga = (st, na, { cvet = 'goluboy', m = 'cvet', lw = 0.85, uzor }
   return st.map((q, i) => { const p = q.p.map(na); return `<path d="${put(p)}" fill="${q.lic ? lic : izn}" stroke="${TEMN}" stroke-width="${lw}" stroke-linejoin="round"/>${uzor ? uzor(q, i, p, na) : ''}${q.cr.map((c) => `<path d="M${c.map((x) => na(x).map(f).join(' ')).join('L')}" fill="none" stroke="${m === 'chb' ? '#999' : SLED}" stroke-width=".45"/>`).join('')}`; }).join('');
 };
 export function kartinka(s, { cvet = 'goluboy', m = 'cvet', k0, pole = 78 } = {}) {
-  const znak = s.znak; const { k, na } = vmestit(s.st, { pole: s.pole ?? pole, bolshe: k0 ? k0 * 1.75 : Infinity, cy: znak ? 45 : 50 });
+  const znak = s.znak; const { k, na } = vmestit(s.st, { pole: s.pole ?? pole, bolshe: k0 ? k0 * (s.rost ?? 1.75) : Infinity, cy: znak ? 45 : 50 });
   let r = bumaga(s.st, na, { cvet, m, uzor: s.uzor });
   const centr = na(seredina([kray(s.st).slice(0, 2), kray(s.st).slice(2)]));
   const strelki = [];
