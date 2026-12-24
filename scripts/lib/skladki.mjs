@@ -117,6 +117,8 @@ export function model(p, { lic = false } = {}) {
 
 /* ---------- Картинка шага ---------- */
 export const CVETA = { goluboy: ['#79c1ea', '#eaf6fd'], rozovyy: ['#f59bb6', '#fdeff3'], zelenyy: ['#86cf8d', '#eff9ef'], zheltyy: ['#ffcf4d', '#fff8e1'], siren: ['#b79be6', '#f4effc'], oranzh: ['#ffa765', '#fff1e6'], biryuz: ['#6bcfc6', '#eaf9f7'], krasnyy: ['#f0786f', '#fdeeed'] };
+/** cvet — имя из CVETA или своя пара [лицо, изнанка]. */
+const dveStorony = (cvet, m) => (m === 'chb' ? ['#dcdcdc', '#fff'] : Array.isArray(cvet) ? cvet : CVETA[cvet]);
 const [KRAS, SIN, TEMN, SLED] = ['#e0354a', '#2f6fb5', '#2b2f36', '#9fb0bb'];
 const nakonechnik = ([x, y], [ox, oy], c, s = 4.2) => { const u = Math.atan2(y - oy, x - ox); const t = (a, r) => `${f(x - r * Math.cos(u + a))} ${f(y - r * Math.sin(u + a))}`; return `<path d="M${f(x)} ${f(y)}L${t(0.5, s)}L${t(0, s * 0.72)}L${t(-0.5, s)}Z" fill="${c}"/>`; };
 /** Дуга-стрелка от точки к точке. dug — куда выгнута и насколько. */
@@ -132,11 +134,11 @@ const nadpis = (t, x, y, k, c = TEMN, ank = 'middle') => `<text x="${f(x)}" y="$
 export const vmestit = (st, { pole = 80, bolshe = Infinity, cy = 50 } = {}) => { const [a, b, c, d] = kray(st); const k = Math.min(pole / (c - a), pole / (d - b), bolshe); return { k, na: ([x, y]) => [50 + (x - (a + c) / 2) * k, cy + (y - (b + d) / 2) * k] }; };
 /** Сама бумага: слои снизу вверх. m — 'cvet' или 'chb'. */
 export const bumaga = (st, na, { cvet = 'goluboy', m = 'cvet', lw = 0.85, uzor } = {}) => {
-  const [lic, izn] = m === 'chb' ? ['#dcdcdc', '#fff'] : CVETA[cvet];
+  const [lic, izn] = dveStorony(cvet, m);
   return st.map((q, i) => { const p = q.p.map(na); return `<path d="${put(p)}" fill="${q.lic ? lic : izn}" stroke="${TEMN}" stroke-width="${lw}" stroke-linejoin="round"/>${uzor ? uzor(q, i, p, na) : ''}${q.cr.map((c) => `<path d="M${c.map((x) => na(x).map(f).join(' ')).join('L')}" fill="none" stroke="${m === 'chb' ? '#999' : SLED}" stroke-width=".45"/>`).join('')}`; }).join('');
 };
 export function kartinka(s, { cvet = 'goluboy', m = 'cvet', k0, pole = 78 } = {}) {
-  if (s.svoya) return s.svoya(m, m === 'chb' ? ['#dcdcdc', '#fff'] : CVETA[cvet]);
+  if (s.svoya) return s.svoya(m, dveStorony(cvet, m));
   const znak = s.znak; const { k, na } = vmestit(s.st, { pole: s.pole ?? pole, bolshe: k0 ? k0 * (s.rost ?? 1.75) : Infinity, cy: znak ? 45 : 50 });
   let r = bumaga(s.st, na, { cvet, m, uzor: s.uzor });
   const centr = na(seredina([kray(s.st).slice(0, 2), kray(s.st).slice(2)]));

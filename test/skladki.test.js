@@ -6,6 +6,8 @@ import * as konverty from '../scripts/lib/konverty.mjs';
 import { MODELI, NABOR, listRaskraski, mod, shablon } from '../scripts/lib/samoletiki-listy.mjs';
 import * as KOR from '../scripts/lib/korabliki-listy.mjs';
 import { RASKRASKI } from '../scripts/lib/korabliki-raskraski.mjs';
+import * as ORI from '../scripts/lib/origami-listy.mjs';
+import { FIGURKI, mod as figura, vid } from '../scripts/lib/origami-okraski.mjs';
 
 const vsya = (st) => st.reduce((s, q) => s + ploshchad(q.p), 0);
 
@@ -50,7 +52,20 @@ test('кораблик: борт печатается там, где он ока
   for (const id of Object.keys(RASKRASKI)) for (const m of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(KOR.listKorablika(id, m).join('') + KOR.kartKorablika(id, m)), id);
 });
 
+for (const id of Object.keys(ORI.SHEMY)) test(`оригами, ${id}: квадрат цел на каждом шаге, картинки рисуются`, () => {
+  const sh = ORI.shagi(id); const celyy = vsya(sh[0].st);
+  assert.ok(Math.abs(Math.sqrt(celyy) - Math.round(Math.sqrt(celyy))) < 1e-6, String(celyy));
+  for (const s of sh) { if (id !== 'tyulpan') assert.ok(Math.abs(vsya(s.st) - celyy) < 0.1, `${s.tekst}: ${vsya(s.st)}`); for (const r of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(kartinka(s, { m: r })), s.tekst); }
+  assert.ok(!/NaN|undefined|Infinity/.test(ORI.shablon(id)));
+});
+test('оригами: у каждой фигурки рисуется и лист, и готовый вид', () => {
+  for (const id of Object.keys(FIGURKI)) for (const m of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test([].concat(ORI.listFigurki(id, m)).join('') + vid(id, m)), id);
+  // готовая фигурка симметрична и лежит вокруг оси: у мордочек левый край так же далеко, как правый
+  for (const id of ['sobaka', 'kotik', 'lisa', 'zayac', 'mishka', 'pingvin']) { const [x1, , x2] = kray(figura(id).st); assert.ok(Math.abs(x1 + x2) < 0.1, `${id}: ${x1} ${x2}`); }
+});
+
 test('у каждого шага на странице есть своя картинка', () => {
+  assert.equal(readdirSync('site/shablony/origami-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(ORI.SHEMY).reduce((s, id) => s + ORI.shagi(id).length, ORI.KVADRAT.shagi.length));
   assert.equal(readdirSync('site/shablony/korablik-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(KOR.MODELI).reduce((s, id) => s + KOR.mod(id).shagi.length, 0));
   assert.equal(readdirSync('site/shablony/samoletik-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(MODELI).reduce((s, id) => s + mod(id).shagi.length, 0));
   const est = readdirSync('site/shablony/konvert-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length;
