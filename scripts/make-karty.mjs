@@ -1,4 +1,4 @@
-// Картинки, карточки и игры по теме недели: node scripts/make-karty.mjs <professii|pticy> [что сделать] (нужен Edge)
+// Картинки, карточки и игры по теме недели: node scripts/make-karty.mjs <professii|pticy|zabavy|sport> [что сделать] (нужен Edge)
 // Что сделать: kartinki — крупные картинки по одной, nabory — карточки и игры, karty — только карточки на странице, имя файла набора — только он; без слова — всё.
 import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
@@ -32,7 +32,7 @@ async function pdf(page, file, title, gruppy) {
 function veer(listy, fon, pokazat = [1, 0, 2]) {
   const vid = listy.length < 3 ? listy : pokazat.map((i) => listy[i]);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="448" viewBox="0 0 400 280"><rect width="400" height="280" fill="${fon}"/>${vid.map((l, i) => {
-    const [, a, b] = l.match(/width="([\d.]+)mm" height="([\d.]+)mm"/).map(Number); const lezha = a > b; const para = vid.length === 2 && lezha; const w = para ? 232 : vid.length < 3 ? 176 : lezha ? 214 : 158; const h = (w * b) / a; const k = i - (vid.length - 1) / 2;
+    const [, a, b] = l.match(/width="([\d.]+)mm" height="([\d.]+)mm"/).map(Number); const lezha = a > b; const para = vid.length === 2 && lezha; const w = para ? 232 : vid.length === 1 && lezha ? 330 : vid.length < 3 ? 176 : lezha ? 214 : 158; const h = (w * b) / a; const k = i - (vid.length - 1) / 2;
     return `<g transform="translate(${200 + k * (para ? 116 : lezha ? 74 : 92)} ${140 + k * (para ? 84 : lezha ? 42 : 0) + k * k * 5}) rotate(${k * (lezha ? 4 : 6)})"><rect x="${-w / 2 + 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" opacity=".2"/><g transform="translate(${-w / 2} ${-h / 2})">${l.replace(/class="sheet" width="[\d.]+mm" height="[\d.]+mm"/, `width="${w}" height="${h}"`)}</g><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="none" stroke="#777" stroke-width=".6"/></g>`;
   }).join('')}</svg>`;
 }

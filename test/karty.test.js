@@ -12,7 +12,8 @@ for (const f of readdirSync(new URL('../scripts/lib/', import.meta.url)).filter(
 
   test(`${f}: слова, предметы и загадки`, () => {
     assert.equal(new Set(ids).size, ids.length);
-    assert.equal(new Set(K.KARTY.map((q) => q.veshch)).size, ids.length, 'предметы не повторяются');
+    const vParah = K.KARTY.filter((q) => !K.BEZ_PARY?.includes(q.id));
+    assert.equal(new Set(vParah.map((q) => q.veshch)).size, vParah.length, 'предметы в парах не повторяются');
     for (const q of K.KARTY) {
       assert.ok(K.CHELOVEK[q.id] && PREDMETY[q.veshch], q.id);
       assert.equal(q.zagadka.length, 4, q.id);
@@ -22,10 +23,17 @@ for (const f of readdirSync(new URL('../scripts/lib/', import.meta.url)).filter(
   });
 
   test(`${f}: в играх никто не потерян и не повторяется`, () => {
-    for (const nabor of [K.PARY, K.LOTO]) { const kto = nabor.flat(); assert.equal(new Set(kto).size, kto.length); assert.ok(kto.length >= ids.length - 1); }
+    const pary = K.PARY.flat();
+    assert.equal(new Set(pary).size, pary.length);
+    assert.ok(pary.length >= ids.length - 1 - (K.BEZ_PARY?.length ?? 0));
+    assert.ok(!K.BEZ_PARY?.some((id) => pary.includes(id)));
+    // В лото у каждой клетки своя карточка: картинка на двух полях, значит, и карточек две
+    const skolko = (list, id) => list.filter((x) => x === id).length; const loto = K.LOTO.flat();
+    for (const id of loto) assert.equal(skolko(loto, id), K.VSE ? skolko(K.VSE, id) : 1, id);
+    assert.ok(new Set(loto).size >= ids.length - 1);
     for (const id of [...K.PARY, ...K.LOTO, ...K.TENI, K.PAZLY, K.KNIZHKA].flat()) assert.ok(vse.includes(id) && K.CHELOVEK[id], id);
     for (const id of [...K.PARY, K.PAZLY].flat()) assert.ok(ids.includes(id), `нет своей картинки: ${id}`);
-    assert.ok(K.LOTO.every((p) => p.length === 8));
+    assert.ok(K.LOTO.every((p) => p.length === 8 && new Set(p).size === 8));
   });
 
   test(`${f}: на странице все картинки и наборы, файлы есть`, () => {
