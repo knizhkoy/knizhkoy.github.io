@@ -9,12 +9,12 @@ const LYUDI = dannye();
 let nomer = 0;
 
 /** P — модуль проекта (proekt-<имя>.mjs): LISTY, RISUNKI, scenaDlya(), а ещё OBLOZHKA и ZNACHKI, если они свои.
- *  У сцены кроме sostav, niz и verh бывают: razmer — [ширина, высота]; lyudi — [человек, середина, линия ног, рост] из сборщика семьи; pered — поверх всего. */
+ *  У сцены кроме sostav, niz и verh бывают: razmer — [ширина, высота]; sdvig — сколько миллиметров срезать сверху; lyudi — [человек, середина, линия ног, рост] из сборщика семьи; pered — поверх всего. */
 export function risovalka(P) {
   const risunki = P.RISUNKI;
   const chelovek = ([o, x, niz, rost], cvetno) => { const q = figura(LYUDI, o); const k = rost / 100; return vSvg(spiskom(q.chasti, [x - 50 * k, niz - q.niz * k, k], { cvetno, lw: LINIYA })); };
   const sloy = (sc, cvetno) => scena({ sostav: [], ...sc }, risunki, cvetno, LINIYA);
-  const risunokSceny = (sc, cvetno) => (sc.lyudi ? sloy({ niz: sc.niz }, cvetno) + sc.lyudi.map((q) => chelovek(q, cvetno)).join('') + sloy({ sostav: sc.sostav, verh: sc.verh }, cvetno) : sloy(sc, cvetno)) + (sc.pered ? sloy({ verh: sc.pered }, cvetno) : '');
+  const risunokSceny = ({ sdvig, ...sc }, cvetno) => (sdvig ? `<g transform="translate(0 ${-sdvig})">${risunokSceny(sc, cvetno)}</g>` : sc.lyudi ? sloy({ niz: sc.niz }, cvetno) + sc.lyudi.map((q) => chelovek(q, cvetno)).join('') + sloy({ sostav: sc.sostav, verh: sc.verh }, cvetno) : sloy(sc, cvetno)) + (sc.pered ? sloy({ verh: sc.pered }, cvetno) : '');
   /** Рисунок в рамке: углы закруглены, края не вылезают. */
   function panel(sc, cvetno, w, h) {
     const id = `ugly${++nomer}`;

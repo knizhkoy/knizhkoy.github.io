@@ -1159,6 +1159,33 @@ test('библиотека: поиск и кнопки тем находят л�
   await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
 });
 
+test('проект «Профессии»: готовый рассказ, лист о маме, своя профессия, PDF и Word', async ({ page }) => {
+  await page.goto('shablony/proekt-professii/', { waitUntil: 'networkidle' });
+  const [forma, list, panel] = ['#proekt', '#proekt-view', '#proekt-pravka'].map((s) => page.locator(s));
+  const skachat = async (name) => { const wait = page.waitForEvent('download'); await forma.getByRole('button', { name }).click(); const f = await wait; return [f.suggestedFilename(), readFileSync(await f.path())]; };
+  await expect(list).toContainText('Профессии');
+  await forma.locator('[name="imya"]').fill('Аня Ромашкина');
+  await forma.locator('[name="vid"][value="kosmonavt"]').check();
+  await expect(list).toContainText('Юрий Гагарин');
+  await expect(list.locator('image')).toHaveAttribute('href', 'kart/kosmonavt.webp');
+  await forma.locator('[name="vid"][value="mama"]').uncheck();
+  await forma.locator('[name="vid"][value="mama"]').check();
+  await panel.locator('[data-pole="blok:1"]').fill('врач в детской поликлинике');
+  await panel.locator('[data-pole="kart"]').selectOption('vrach');
+  await expect(list).toContainText('врач в детской');
+  await expect(list.locator('image')).toHaveAttribute('href', 'kart/vrach.webp');
+  await page.getByRole('button', { name: 'Добавить свою профессию' }).click();
+  await panel.locator('[data-pole="zag"]').fill('Машинист');
+  await expect(list).toContainText('Машинист');
+  const listov = Number((await page.locator('#proekt-schyot').textContent()).split(' из ')[1]);
+  let [imya, b] = await skachat(/^Скачать PDF/);
+  expect(imya).toBe('Проект Профессии, Аня Ромашкина.pdf');
+  expect((await PDFDocument.load(b)).getPageCount()).toBe(listov);
+  [imya, b] = await skachat('Скачать Word');
+  const word = b.toString('utf8');
+  for (const t of ['врач в детской поликлинике', 'Машинист', 'Юрий Гагарин']) expect(word).toContain(t);
+});
+
 test('герб семьи: поле выбирают прямо на щите, фамилия и знак попадают на лист, PDF из двух листов, обновление ничего не стирает', async ({ page }) => {
   await page.goto('shablony/gerb-semi/', { waitUntil: 'networkidle' });
   const [forma, list] = ['#gerb', '#gerb-view'].map((s) => page.locator(s));
@@ -1960,7 +1987,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'gerb-semi', 'gerb-klassa'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'gerb-semi', 'gerb-klassa'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

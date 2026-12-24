@@ -203,7 +203,7 @@ function cvetaStranic(l, { cvetno, gotovo, akcent }) {
 }
 function soderzhanie(l, { akcent }) {
   const shag = Math.min(11, 236 / Math.max(1, l.punkty.length));
-  const size = Math.min(6.2, shag * 0.68);
+  const size = Math.min(6.2, Math.max(shag * 0.68, Math.min(3.5, shag * 0.76))); // полсотни строк: теснее, но не мельче
   const tochka = shirina('. ', size);
   return [...zagolovok(l.zag, SH, akcent), ...l.punkty.flatMap(([t, n], i) => {
     const y = VERH + shag * (i + 0.7);

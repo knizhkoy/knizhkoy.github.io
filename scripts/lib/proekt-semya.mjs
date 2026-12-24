@@ -202,7 +202,7 @@ const poKrayu = () => [...Array.from({ length: 13 }, (_, i) => 8.5 + i * 23.33).
 /** ugly — крупные рисунки слева сверху и справа внизу: мелкие под ними не нужны. */
 const ramka = (fon, znak, ugly, verh = []) => ({ razmer: [297, 210], niz: [ves(fon), poKrayu().filter(([x, y]) => !ugly.length || !((x < 62 && y < 44) || (x > 235 && y > 166))).map(([x, y], i) => znak(x, y, i)), na(pr(OKNO_X, OKNO_Y, OKNO_W, OKNO_H, 5), BEL)], sostav: [], verh: [...ugly, ...verh] });
 const romashka = (x, y, r) => cvetik(x, y, r, BEL, 8, ZHEL);
-const RAMKI = {
+export const RAMKI = {
   'foto-serdca': ramka('#ffe3ea', (x, y, i) => na(serdce(x, y, 10.5), [KRAS, ROZ, '#ff9d8f'][i % 3]), [na(serdce(24, 25, 24), KRAS), na(serdce(43, 17, 14), ROZ), na(serdce(273, 185, 24), KRAS), na(serdce(254, 194, 14), ROZ)]),
   'foto-zvyozdy': ramka('#d6e8f7', (x, y, i) => na(zvezda(x, y, 6.2, 5, 0.5), [ZHEL, BEL, ORANZH][i % 3]), [na(zvezda(25, 24, 15, 5, 0.5), ZHEL), na(zvezda(47, 16, 8.5, 5, 0.5), ORANZH), na(zvezda(272, 186, 15, 5, 0.5), ZHEL), na(zvezda(250, 194, 8.5, 5, 0.5), ORANZH)]),
   'foto-romashki': ramka('#d9edc8', (x, y, i) => (i % 2 ? romashka(x, y, 5.6) : na(list(x - 5, y + 3, 12, 3.2, -28), ZEL)), [na(list(24, 26, 30, 7, 18) + list(24, 26, 26, 7, 74), ZEL), romashka(25, 25, 14), romashka(47, 17, 8), na(list(273, 184, 30, 7, 198) + list(273, 184, 26, 7, 254), ZEL), romashka(272, 185, 14), romashka(250, 193, 8)]),
@@ -268,7 +268,7 @@ export const VARIANTY = {
   sobaka: [['sobaka', 'щенок'], ['korgi', 'корги'], ['taksa', 'такса'], ['shpic', 'шпиц'], ['pudel', 'пудель'], ['dalmatinec', 'далматинец'], ['mops', 'мопс'], ['ovcharka', 'овчарка']],
   gerb: [['gerb', 'пустой щит'], ['gerb-4', 'щит из четырёх частей'], ['gerb-3', 'щит с полосой'], ['gerb-romashkiny', 'образец']],
 };
-const RAMKI_IMENA = [['foto-serdca', 'рамка для фото: сердечки'], ['foto-zvyozdy', 'рамка для фото: звёзды'], ['foto-romashki', 'рамка для фото: ромашки'], ['foto-listya', 'рамка для фото: листья']];
+export const RAMKI_IMENA = [['foto-serdca', 'рамка для фото: сердечки'], ['foto-zvyozdy', 'рамка для фото: звёзды'], ['foto-romashki', 'рамка для фото: ромашки'], ['foto-listya', 'рамка для фото: листья']];
 
 /* ---------- Файлы и картинки страницы ---------- */
 export const FAYL = 'moya-semya';

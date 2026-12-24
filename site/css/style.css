@@ -828,7 +828,8 @@ img[data-risuem], .risuem .prosmotr-list { cursor: pointer; }
 main:has(#albom:not([hidden])) .otpravit { display: none; }
 #ios-file { scroll-margin-bottom: 150px; } /* кнопка «Открыть меню ещё раз» не прячется под полоской */
 .cta .soc { font-size: 15.5px; }
-@media (max-width: 480px) { .pics { grid-template-columns: 1fr 1fr; gap: 10px; } .pics.mini { grid-template-columns: 1fr 1fr; } .pics.vybor, .pics.ideya-karty { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ideya-karty { gap: 8px; } .ideya-karty .btn { font-size: 15px; } }
+@media (max-width: 480px) { .pics { grid-template-columns: 1fr 1fr; gap: 10px; } .pics.mini { grid-template-columns: 1fr 1fr; } .pics.vybor, .pics.ideya-karty { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pics.vybor { gap: 8px; } .pics.vybor a { padding: 6px 0 8px; font-size: clamp(13px, 3.6vw, 15px); } .ideya-karty { gap: 8px; } .ideya-karty a { padding-inline: 3px; font-size: 14px; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; } .ideya-karty .btn { font-size: 15px; } }
+@media (max-width: 380px) { .pics.tituly a:first-of-type { padding-inline: 6px; font-size: 14.3px; } }
 
 /* Библиотека листов: поиск */
 .katalog { margin: 18px 0 8px; padding: 16px 18px 10px; border: 3px solid #121212; border-radius: 4px; background: #fff; }

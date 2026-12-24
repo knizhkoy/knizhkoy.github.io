@@ -61,6 +61,8 @@ const RISUNOK = {
 };
 /** Страница без своих листов показывает листы соседней. */
 const SOSED = { 'kalendar-2027': 'shablony/kalendari-2027', 'shablony/foto-po-kletochkam': 'shablony/risunki-po-kletochkam' };
+// Вторая картинка, если по порядку страницы выпала бы не о теме
+const VTORAYA = { 'shablony/proekt-professii': 'kart/mini-vrach.webp' };
 
 /** Адреса всех страниц — из карты сайта, без главной. */
 export const pages = () => [...readFileSync(`${SITE}sitemap.xml`, 'utf8').matchAll(/<loc>https:\/\/[^/]+\/([^<]+)\/<\/loc>/g)].map((m) => m[1]);
@@ -77,6 +79,7 @@ function html(path) {
   // Первые картинки страницы: комплект (640 × 448) — одна или две, листы (320 × 320) — четыре
   const otkuda = SOSED[path] ?? path;
   const imgs = [...mainOf(otkuda).matchAll(/<img src="([^"]+\.webp)" width="(\d+)" height="(\d+)"/g)].map(([, src, w, h]) => ({ file: posix.join(SITE, otkuda, src), square: w === h }));
+  if (VTORAYA[path]) imgs.splice(1, 0, { file: posix.join(SITE, path, VTORAYA[path]), square: imgs[0].square });
   const list = [...new Map(imgs.filter((x) => x.square === imgs[0].square).map((x) => [x.file, x])).values()].slice(0, imgs[0]?.square ? 4 : 2);
   const karta = `${SITE}${path}/karta-${posix.basename(path)}.webp`; // своя карточка раздела: рамки веером
   const [kind, draw] = RISUNOK[path] ?? (path.includes('ramk') && existsSync(karta) ? ['odin shire', () => `<img src="${data(karta, 'image/webp')}">`] : list.length ? [list[0].square ? 'kv' : list.length > 1 ? 'para' : 'odin', () => list.map((x) => `<img src="${data(x.file, 'image/webp')}">`).join('')] : ['', () => sheet8]);

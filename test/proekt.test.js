@@ -8,7 +8,11 @@ import { proektPdf } from '../site/js/engine/proekt-pdf.js';
 import { H, razlozhit, sobrat, vSvg } from '../site/js/engine/proekt.js';
 
 const LIB = new URL('../scripts/lib/', import.meta.url);
-const VSE = await Promise.all(readdirSync(LIB).filter((f) => /^proekt-(?!znachki)[\w-]+\.mjs$/.test(f)).map(async (f) => { const P = await import(new URL(f, LIB)); return { ...P, DANNYE: JSON.parse(JSON.stringify(P.DANNYE)) }; })); // данные такие, какими их получит браузер
+const VSE = [];
+for (const f of readdirSync(LIB).filter((f) => /^proekt-(?!znachki)[\w-]+\.mjs$/.test(f))) { // по очереди: один проект берёт рисунки у другого
+  const P = await import(new URL(f, LIB));
+  VSE.push({ ...P, DANNYE: JSON.parse(JSON.stringify(P.DANNYE)) }); // данные такие, какими их получит браузер
+}
 const KTO = { imya: 'Константинопольская Александра', klass: '2 «А»', shkola: 'Муниципальное бюджетное общеобразовательное учреждение «Средняя общеобразовательная школа № 5 с углублённым изучением отдельных предметов имени первых учителей»', uchitel: 'Рождественская Анастасия Константиновна', gorod: 'Самара', god: '2027' };
 const DLINNO = 'Щедрое широкое предложение, которое ребёнок написал сам, чтобы рассказать обо всём сразу. '.repeat(3).slice(0, 255);
 /** Своя страница: t — чем заполнены все её строки. */
@@ -97,10 +101,10 @@ test('«Моя семья»: имя из формы встаёт на лист �
 
 test('рассказы: после слова с двоеточием маленькая буква, в конце точка, чужой текст не ломает лист', () => {
   for (const { DANNYE: D } of VSE) {
-    // в проекте о себе вместо готового рассказа пример: он подсказывает, что написать
+    // где готового рассказа нет, стоит пример: он подсказывает, что написать
     const primery = Object.values(D.svoiSlova).flat().map((k) => [k].flat()).map(([k, , t]) => [k, t, 1]);
-    for (const [id, v] of [...Object.entries(D.vidy), ['свои', { bloki: D.lichnyy ? primery : [], fakt: '' }]]) for (const [k, t, odna, primer] of [...v.bloki, ...(v.fakt ? [['Интересно', v.fakt]] : [])]) {
-      const slova = D.lichnyy ? primer ?? t : t;
+    for (const [id, v] of [...Object.entries(D.vidy), ['свои', { bloki: primery.filter(([, t]) => t), fakt: '' }]]) for (const [k, t, odna, primer] of [...v.bloki, ...(v.fakt ? [['Интересно', v.fakt]] : [])]) {
+      const slova = t.replace('{imya}', '') || primer || '';
       if (odna !== 1) assert.match(slova, /[.!?»]$/, `${id}: ${k}`);
       assert.ok(slova.length > 2 && slova.length <= 150, `${id}: ${k}, ${slova.length} знаков`);
     }

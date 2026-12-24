@@ -1,4 +1,4 @@
-// Школьный проект из готовых листов: node scripts/make-proekt.mjs <krasnaya | semya> [что сделать]
+// Школьный проект из готовых листов: node scripts/make-proekt.mjs <krasnaya | semya | professii> [что сделать]
 // Что сделать: kart — картинки для сборщика, listy — листы по одному, celikom — проекты целиком, vid — картинки страницы, karty — только карточки; без слова — всё.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CSS } from './lib/listy.mjs';
@@ -17,8 +17,8 @@ const DIR = `site/shablony/${P.PAPKA}/`;
 const nado = (chto) => !tolko || tolko === chto;
 mkdirSync(`${DIR}kart`, { recursive: true });
 
-/** В проекте о себе (LICHNYY) картинок на выбор больше, чем листов: их список в модуле. */
-const KARTINKI = [...P.LISTY.filter((l) => l.karty).map((l) => l.id), ...(P.LICHNYY ? P.KARTINKI : ['oblozhka', ...P.LISTY.flatMap((l) => l.kart ?? []), ...Object.keys(P.VIDY)])];
+/** Где картинок на выбор больше, чем листов, их список лежит в модуле. */
+const KARTINKI = [...P.LISTY.filter((l) => l.karty).map((l) => l.id), ...(Array.isArray(P.KARTINKI) ? P.KARTINKI : ['oblozhka', ...P.LISTY.flatMap((l) => l.kart ?? []), ...Object.keys(P.VIDY)])];
 const fayl = (kart, cvetno) => `${DIR}kart/${kart}${cvetno ? '' : '-raskraska'}`;
 const svgRisunka = (kart, cvetno, razmer) => { const [w, h, r] = risunok(kart, cvetno); return `<svg class="sheet" ${razmer ?? `width="${w}mm" height="${h}mm"`} viewBox="0 0 ${w} ${h}">${r}</svg>`; };
 
