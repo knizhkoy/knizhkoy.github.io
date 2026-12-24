@@ -7,7 +7,7 @@ const krest = ([ax, ay], [bx, by], [x, y]) => (bx - ax) * (y - ay) - (by - ay) *
 const seredina = (list) => [list.reduce((s, q) => s + q[0], 0) / list.length, list.reduce((s, q) => s + q[1], 0) / list.length];
 export const otrazit = ([x, y], [a, b]) => { const [dx, dy] = [b[0] - a[0], b[1] - a[1]]; const t = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy); return [2 * (a[0] + t * dx) - x, 2 * (a[1] + t * dy) - y]; };
 /** Часть многоугольника по одну сторону прямой: z = 1 или −1. */
-const polovina = (p, [a, b], z) => {
+export const polovina = (p, [a, b], z) => {
   const out = [];
   p.forEach((q, i) => {
     const r = p[(i + 1) % p.length]; const [u, v] = [krest(a, b, q) * z, krest(a, b, r) * z];
@@ -48,7 +48,7 @@ export function sognut(st, { l, t, kak = 'k', sloi, pod = 0 }) {
     const [s, d] = [polovina(q.p, l, -z), polovina(q.p, l, z)];
     const cr = (zz, fn) => q.cr.map((c) => kusok(c, l, zz)).filter(Boolean).map((c) => c.map(fn));
     if (s) ostalis.push({ ...q, p: s, cr: cr(-z, (x) => x) });
-    if (d) poshli.push({ ...q, p: d.map((x) => otrazit(x, l)), lic: !q.lic, cr: cr(z, (x) => otrazit(x, l)) });
+    if (d) poshli.push({ ...q, p: d.map((x) => otrazit(x, l)), lic: !q.lic, cr: cr(z, (x) => otrazit(x, l)), b: q.b.map((x) => otrazit(x, l)) });
   });
   if (!poshli.length) throw new Error('Сгиб мимо бумаги');
   poshli.reverse();
@@ -59,7 +59,7 @@ export function sognut(st, { l, t, kak = 'k', sloi, pod = 0 }) {
 /** След от сгиба, который разогнули. */
 export const sled = (st, { l, sloi }) => { const nado = kakie(st, sloi); return st.map((q, i) => { const c = nado(q, i) && !mimo(q.p, l) && vnutri(q.p, l); return c ? { ...q, cr: [...q.cr, c] } : q; }); };
 export const kray = (st) => { const v = st.flatMap((q) => q.p); return [Math.min(...v.map((q) => q[0])), Math.min(...v.map((q) => q[1])), Math.max(...v.map((q) => q[0])), Math.max(...v.map((q) => q[1]))]; };
-const vse = (st, fn, perevorot) => { const r = st.map((q) => ({ ...q, p: q.p.map(fn), lic: perevorot ? !q.lic : q.lic, cr: q.cr.map((c) => c.map(fn)) })); return perevorot ? r.reverse() : r; };
+const vse = (st, fn, perevorot) => { const r = st.map((q) => ({ ...q, p: q.p.map(fn), lic: perevorot ? !q.lic : q.lic, cr: q.cr.map((c) => c.map(fn)), b: q.b.map(fn) })); return perevorot ? r.reverse() : r; };
 /** Перевернуть на другую сторону, как страницу. */
 export const perevernut = (st) => { const [a, , b] = kray(st); return vse(st, ([x, y]) => [a + b - x, y], true); };
 /** Повернуть на столе, градусы по часовой стрелке. */
@@ -68,24 +68,37 @@ export const povernut = (st, ug) => { const c = seredina([kray(st).slice(0, 2), 
 /* ---------- Модель: шаги по порядку ---------- */
 export const pryam = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];
 export const romb = (d) => [[0, -d], [d, 0], [0, d], [-d, 0]];
+/** b — куда на рисунке попали точки листа (0, 0), (1, 0) и (0, 1): по ним видно, какое место листа оказалось в этом слое. */
+const sloy = (st) => st.map((q) => (q.b ? q : { ...q, b: [[0, 0], [1, 0], [0, 1]] }));
+/** Обратно на лист: функция для точек и числа для matrix(). */
+export const naList = ({ b: [o, a, b] }) => {
+  const [ax, ay, bx, by] = [a[0] - o[0], a[1] - o[1], b[0] - o[0], b[1] - o[1]]; const det = ax * by - bx * ay;
+  const m = [by / det, -ay / det, -bx / det, ax / det]; const [e, g] = [-(m[0] * o[0] + m[2] * o[1]), -(m[1] * o[0] + m[3] * o[1])];
+  return { m: [...m, e, g], v: ([x, y]) => [m[0] * x + m[2] * y + e, m[1] * x + m[3] * y + g] };
+};
+/** Все линии сгиба на развёрнутом листе: { a, b, n — шаг, ot — от себя }. Стороной лица считаем ту, что была сверху в начале. */
+export const liniiSgiba = (mod) => mod.sgiby.flatMap(({ st, sg, n, lic0 }) => { const nado = kakie(st, sg.sloi); return st.flatMap((q, i) => { const c = nado(q, i) && !mimo(q.p, sg.l) && vnutri(q.p, sg.l); if (!c) return []; const v = naList(q).v; return [{ a: v(c[0]), b: v(c[1]), n, ot: (sg.kak === 'ot') !== (q.lic !== lic0) }]; }); });
 /** p — лист, lic — какой стороной к нам в начале. Возвращает строителя: каждый вызов — картинка «до» и подпись. */
 export function model(p, { lic = false } = {}) {
-  let st = [{ p, lic, cr: [] }];
-  const shagi = [];
+  let st = sloy([{ p, lic, cr: [] }]);
+  const shagi = []; const sgiby = []; const lic0 = lic;
+  const zapomnit = (sg) => sgiby.push({ st, sg, n: shagi.length, lic0 });
   const m = {
     get st() { return st; },
     shagi,
+    /** Все сгибы по порядку: из них получаются линии на листе. */
+    sgiby,
     /** Согнуть: sgiby — один или несколько сразу. dop: razmery, metki, dug, bezStrelki. */
-    shag(tekst, sgiby, dop = {}) { const list = [sgiby].flat(); shagi.push({ st, sgiby: list, tekst, ...dop }); for (const sg of list) st = sognut(st, sg); return m; },
+    shag(tekst, sgiby, dop = {}) { const list = [sgiby].flat(); shagi.push({ st, sgiby: list, tekst, ...dop }); for (const sg of list) { zapomnit(sg); st = sognut(st, sg); } return m; },
     /** Согнуть и разогнуть: остаётся след. */
-    tuda(tekst, sgiby, dop = {}) { const list = [sgiby].flat(); shagi.push({ st, sgiby: list, tekst, razognut: true, ...dop }); for (const sg of list) st = sled(st, sg); return m; },
+    tuda(tekst, sgiby, dop = {}) { const list = [sgiby].flat(); shagi.push({ st, sgiby: list, tekst, razognut: true, ...dop }); for (const sg of list) { zapomnit(sg); st = sled(st, sg); } return m; },
     /** Сгиб без картинки. */
-    tiho(...list) { for (const sg of list) st = sognut(st, sg); return m; },
+    tiho(...list) { for (const sg of list) { zapomnit(sg); st = sognut(st, sg); } return m; },
     sledy(...list) { for (const sg of list) st = sled(st, sg); return m; },
     perevernut(tekst, dop = {}) { if (tekst) shagi.push({ st, sgiby: [], tekst, znak: 'perevernut', ...dop }); st = perevernut(st); return m; },
     povernut(ug, tekst, dop = {}) { if (tekst) shagi.push({ st, sgiby: [], tekst, znak: 'povernut', ...dop }); st = povernut(st, ug); return m; },
     /** Подставить готовое положение: раскрыли карман, расплющили. */
-    postavit(novoe) { st = typeof novoe === 'function' ? novoe(st) : novoe; return m; },
+    postavit(novoe) { st = sloy(typeof novoe === 'function' ? novoe(st) : novoe); return m; },
     /** Картинка без сгиба: готово или пояснение. */
     vid(tekst, dop = {}) { shagi.push({ st, sgiby: [], tekst, ...dop }); return m; },
   };
@@ -113,6 +126,7 @@ export const bumaga = (st, na, { cvet = 'goluboy', m = 'cvet', lw = 0.85, uzor }
   return st.map((q, i) => { const p = q.p.map(na); return `<path d="${put(p)}" fill="${q.lic ? lic : izn}" stroke="${TEMN}" stroke-width="${lw}" stroke-linejoin="round"/>${uzor ? uzor(q, i, p, na) : ''}${q.cr.map((c) => `<path d="M${c.map((x) => na(x).map(f).join(' ')).join('L')}" fill="none" stroke="${m === 'chb' ? '#999' : SLED}" stroke-width=".45"/>`).join('')}`; }).join('');
 };
 export function kartinka(s, { cvet = 'goluboy', m = 'cvet', k0, pole = 78 } = {}) {
+  if (s.svoya) return s.svoya(m, m === 'chb' ? ['#dcdcdc', '#fff'] : CVETA[cvet]);
   const znak = s.znak; const { k, na } = vmestit(s.st, { pole: s.pole ?? pole, bolshe: k0 ? k0 * (s.rost ?? 1.75) : Infinity, cy: znak ? 45 : 50 });
   let r = bumaga(s.st, na, { cvet, m, uzor: s.uzor });
   const centr = na(seredina([kray(s.st).slice(0, 2), kray(s.st).slice(2)]));

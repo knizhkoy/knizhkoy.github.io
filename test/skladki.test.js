@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { kartinka, kray, model, ploshchad, pryam } from '../scripts/lib/skladki.mjs';
+import { kartinka, kray, liniiSgiba, model, naList, ploshchad, pryam } from '../scripts/lib/skladki.mjs';
 import * as konverty from '../scripts/lib/konverty.mjs';
+import { MODELI, NABOR, listRaskraski, mod, shablon } from '../scripts/lib/samoletiki-listy.mjs';
 
 const vsya = (st) => st.reduce((s, q) => s + ploshchad(q.p), 0);
 
@@ -22,7 +23,20 @@ for (const [name, mod] of Object.entries(konverty).filter(([, q]) => typeof q ==
   for (const s of shagi) for (const m of ['cvet', 'chb']) { const svg = kartinka(s, { m }); assert.ok(svg.length > 100 && !/NaN|undefined|Infinity/.test(svg), `${name}: ${s.tekst}`); }
 });
 
+for (const [id, { bok }] of Object.entries(MODELI)) test(`самолётик ${id}: лист цел, сгибы одинаковы слева и справа, рисунок без дыр`, () => {
+  const m = mod(id); const w = bok ? 297 : 210;
+  for (const s of m.shagi) for (const r of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(kartinka(s, { m: r })), s.tekst);
+  // каждой линии сгиба слева отвечает такая же справа: иначе самолётик полетит вбок
+  const linii = liniiSgiba(m).map(({ a, b }) => [a, b].map((q) => q.map((v) => Math.round(v * 10) / 10)).sort((p, q) => p[0] - q[0] || p[1] - q[1])); const pohozhi = (p, q) => p.every((v, i) => Math.hypot(v[0] - q[i][0], v[1] - q[i][1]) < 0.6);
+  for (const l of linii) { const z = l.map(([x, y]) => [w - x, y]).sort((p, q) => p[0] - q[0] || p[1] - q[1]); assert.ok(linii.some((q) => pohozhi(q, z) || pohozhi([q[1], q[0]], z)), `${id}: нет пары для ${JSON.stringify(l)}`); }
+  assert.ok(!/NaN|undefined|Infinity/.test(shablon(id)));
+  if (!m.samolyot) return;
+  const kuski = m.samolyot.st.map((q) => q.p.map(naList(q).v)); assert.ok(Math.abs(kuski.reduce((s, p) => s + ploshchad(p), 0) - 210 * 297) < 0.1); assert.ok(kuski.flat().every(([x, y]) => x > -0.01 && x < 210.01 && y > -0.01 && y < 297.01));
+  for (const [r] of NABOR[id]) for (const c of ['cvet', 'chb']) assert.ok(!/NaN|undefined|Infinity/.test(listRaskraski(id, r, c).join('')), r);
+});
+
 test('у каждого шага на странице есть своя картинка', () => {
+  assert.equal(readdirSync('site/shablony/samoletik-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length, Object.keys(MODELI).reduce((s, id) => s + mod(id).shagi.length, 0));
   const est = readdirSync('site/shablony/konvert-iz-bumagi').filter((f) => /-shag-\d+\.webp$/.test(f)).length;
   const nado = Object.values(konverty).filter((q) => typeof q === 'function' && q.length === 0).reduce((s, q) => s + q().shagi.length, 0);
   assert.equal(est, nado);

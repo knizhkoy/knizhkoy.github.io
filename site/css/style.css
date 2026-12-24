@@ -247,6 +247,12 @@ table.sheets th { background: var(--yellow-soft); border-color: var(--ink); font
 .steps-pics li:nth-child(3n) { box-shadow: 5px 5px 0 var(--yellow); }
 .steps-pics li::before { content: counter(st); position: absolute; left: -2px; top: -2px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 15px; border-radius: 4px 0 4px 0; }
 .steps-pics svg, .steps-pics img { display: block; width: 100%; height: auto; margin: 6px 0 8px; }
+@media (max-width: 600px) { /* простые схемы складывания: на телефоне по две в ряд */
+  .steps-pics.dva { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .steps-pics.dva li { padding: 8px 8px 10px; }
+  .steps-pics.dva li::before { width: 26px; height: 26px; font-size: 13px; }
+  .steps-pics.dva p { font-size: 14px; line-height: 1.35; }
+}
 .howto .steps-pics { padding: 0; }
 .howto .steps-pics li { box-shadow: none; } /* внутри рамки раздела — без цветной тени */
 .steps-pics p { margin: 0; font-size: 15px; line-height: 1.45; }
