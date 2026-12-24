@@ -23,7 +23,8 @@ export function risovalka(P) {
   const znachok = (id, cvetno) => scena((P.ZNACHKI ?? ZNACHKI)[id], risunki, cvetno, 1.7);
   /** Имя картинки → [ширина, высота, рисунок] в миллиметрах. */
   function risunok(imya, cvetno) {
-    const karty = P.LISTY.find((l) => l.id === imya)?.karty;
+    if (imya.startsWith('z-')) return [36, 36, `<svg x="0" y="0" width="36" height="36" viewBox="-2 -2 104 104">${znachok(imya.slice(2), cvetno)}</svg>`]; // отдельный значок
+    const karty = P.LISTY.find((l) => l.id === imya && !l.znaki)?.karty;
     if (imya === 'oblozhka' && P.OBLOZHKA) return [297, 210, panel(P.OBLOZHKA, cvetno, 297, 210)];
     if (karty) return [36, 234, karty.map(([, , id], i) => `<svg x="0" y="${(234 / karty.length) * i}" width="36" height="36" viewBox="-2 -2 104 104">${znachok(id, cvetno)}</svg>`).join('')];
     const sc = P.scenaDlya(imya);

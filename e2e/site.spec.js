@@ -1186,6 +1186,42 @@ test('проект «Профессии»: готовый рассказ, лис
   for (const t of ['врач в детской поликлинике', 'Машинист', 'Юрий Гагарин']) expect(word).toContain(t);
 });
 
+test('проект «Тайна имени»: имя заполняет листы, короткое подсказывает полное, незнакомое не мешает, рассказ остаётся, PDF и Word', async ({ page }) => {
+  await page.goto('shablony/proekt-tayna-imeni/#ivan', { waitUntil: 'networkidle' });
+  const [forma, list, panel, note] = ['#proekt', '#proekt-view', '#proekt-pravka', '#moyo-note'].map((s) => page.locator(s));
+  const imya = forma.locator('[name="moyo"]');
+  const skachat = async (name) => { const wait = page.waitForEvent('download'); await forma.getByRole('button', { name }).click(); const f = await wait; return [f.suggestedFilename(), readFileSync(await f.path())]; };
+  const otkryt = async (vid) => { await forma.locator(`[value="${vid}"]`).uncheck(); await forma.locator(`[value="${vid}"]`).check(); };
+  // рассказ об имени открыт по ссылке, кнопка в нём переносит имя в форму
+  await page.locator('#ivan').getByRole('button').click();
+  await expect(imya).toHaveValue('Иван');
+  await expect(list).toContainText('Иван');
+  await imya.fill('саша');
+  await note.getByRole('button', { name: 'Александра' }).click();
+  await expect(note).toContainText('Имя нашлось');
+  await otkryt('russkiy');
+  await expect(list).toContainText('Без Александры скучно.');
+  await otkryt('pochemu');
+  await panel.locator('[data-pole="blok:0"]').fill('имя выбрали мама и папа');
+  // имени нет в списке: считаем, что можем, а рассказ ребёнка не трогаем
+  await imya.fill('Варфоломей');
+  await expect(note).toContainText('в списке нет');
+  await expect(forma.getByLabel('Кого так зовут')).toBeVisible();
+  await otkryt('pochemu');
+  await expect(list).toContainText('имя выбрали мама и папа');
+  await otkryt('russkiy');
+  await expect(list).toContainText('Без Варфоломея скучно.');
+  await imya.fill('Анна');
+  await forma.locator('[name="imya"]').fill('Ромашкина Аня');
+  const listov = Number((await page.locator('#proekt-schyot').textContent()).split(' из ')[1]);
+  let [fayl, b] = await skachat(/^Скачать PDF/);
+  expect(fayl).toBe('Проект Тайна имени Анна, Ромашкина Аня.pdf');
+  expect((await PDFDocument.load(b)).getPageCount()).toBe(listov);
+  [fayl, b] = await skachat('Скачать Word');
+  const word = b.toString('utf8');
+  for (const t of ['имя выбрали мама и папа', 'Анна Павлова', 'милость, благодать']) expect(word).toContain(t);
+});
+
 test('герб семьи: поле выбирают прямо на щите, фамилия и знак попадают на лист, PDF из двух листов, обновление ничего не стирает', async ({ page }) => {
   await page.goto('shablony/gerb-semi/', { waitUntil: 'networkidle' });
   const [forma, list] = ['#gerb', '#gerb-view'].map((s) => page.locator(s));
@@ -1987,7 +2023,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'gerb-semi', 'gerb-klassa'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

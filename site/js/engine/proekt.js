@@ -15,7 +15,7 @@ const VERH = 42;
 const [CHYORNYJ, SERYJ, LINIYA] = ['#222222', '#5b5b5b', '#8f8f8f'];
 
 /** Что войдёт в проект. D — данные страницы (proekt.json); o — выбор: { listy, vidy — кто отмечен, svoi — свои страницы [{ id, chto }], imya, klass, shkola, uchitel, gorod, god,
- *  pravki — что человек поправил: { лист: { zag, bloki, fakt, kart, lenta, karty, punkty, podzag, nad, lica } }, vysoty и lica — высота своего снимка и где на нём голова }.
+ *  pravki — что человек поправил: { лист: { zag, bloki, fakt, kart, lenta, karty, punkty, podzag, nad, lica, chisla, ryady, razbor, bukvy } }, vysoty и lica — высота своего снимка и где на нём голова }.
  *  → [{ tip, zag, … }] по порядку; у каждого листа, кроме обложки, есть nomer. */
 export function sobrat(D, o) {
   const pravki = o.pravki ?? {};
@@ -25,7 +25,7 @@ export function sobrat(D, o) {
     const p = pravki[l.id] ?? {};
     const kart = p.kart ?? l.kart;
     const zag = p.zag?.trim();
-    return { ...l, kart, kegl: D.kegl, vys: vysoty[kart] ?? KART[1], ramka: !kart && (p.kart === '' || Boolean(l.svoy)), zag: zag || l.zag, korotko: zag || (l.korotko ?? l.zag), lenta: p.lenta ?? l.lenta, fakt: (p.fakt ?? l.fakt ?? '').trim(), bloki: l.bloki?.map(([k, t, n], i) => [k, (p.bloki?.[i] ?? t).trim(), n, i]) };
+    return { ...l, kart, nadpisi: D.nadpisi?.[kart], kegl: D.kegl, vys: vysoty[kart] ?? KART[1], ramka: !kart && (p.kart === '' || Boolean(l.svoy)), zag: zag || l.zag, korotko: zag || (l.korotko ?? l.zag), lenta: p.lenta ?? l.lenta, fakt: (p.fakt ?? l.fakt ?? '').trim(), bloki: l.bloki?.map(([k, t, n], i) => [k, (p.bloki?.[i] ?? t).trim(), n, i]) };
   };
   const vidy = Object.entries(D.vidy).filter(([id]) => o.vidy.includes(id));
   const rasskazy = [
@@ -39,8 +39,10 @@ export function sobrat(D, o) {
     const p = pravki[l.id] ?? {};
     const list = popravit({ ...l, zag: l.name, bloki: l.bloki?.map(([k, t, n]) => [k, t === '{fakty}' ? fakty : t, n]) });
     if (l.bloki) list.bloki = list.bloki.filter(([, t], i) => t || l.bloki[i][1] !== '{fakty}');
-    if (l.tip === 'oblozhka') Object.assign(list, { korotko: l.name, kart: p.kart ?? l.kart ?? l.id, tema: p.zag?.trim() || D.tema, podzag: (p.podzag ?? D.podzag ?? '').trim(), nad: (p.nad ?? D.nad ?? '').trim(), ...Object.fromEntries(['imya', 'klass', 'shkola', 'uchitel', 'gorod', 'god'].map((k) => [k, (o[k] ?? '').trim()])) });
-    if (l.karty) { list.znachkov = l.karty.length; list.karty = (p.karty ?? l.karty).map(([k, t], i) => [k.trim(), t.trim(), i]).filter(([k]) => k); }
+    if (l.tip === 'oblozhka') Object.assign(list, { korotko: l.name, krupno: D.krupno, kart: p.kart ?? l.kart ?? l.id, tema: p.zag?.trim() || D.tema, podzag: (p.podzag ?? D.podzag ?? '').trim(), nad: (p.nad ?? D.nad ?? '').trim(), ...Object.fromEntries(['imya', 'klass', 'shkola', 'uchitel', 'gorod', 'god'].map((k) => [k, (o[k] ?? '').trim()])) });
+    if (l.karty) { list.znachkov = l.karty.length; list.karty = (p.karty ?? l.karty).map(([k, t], i) => [k.trim(), t.trim(), l.znaki ? l.karty[i]?.[2] : i]).filter(([k]) => k); }
+    if (l.tip === 'padezhi') Object.assign(list, { chisla: l.chisla.map(([k, t], i) => [k, (p.chisla?.[i] ?? t).trim()]), razbor: (p.razbor ?? l.razbor).trim(), ryady: l.ryady.map(([k, v, ...slova], i) => [k, v, ...slova.map((t, j) => (p.ryady?.[i]?.[j] ?? t).trim())]) });
+    if (l.tip === 'bukvy') list.bukvy = l.bukvy.map(([b, t], i) => [b, (p.bukvy?.[i] ?? t).trim()]);
     if (l.punkty) list.punkty = (p.punkty ?? l.punkty).map((t) => t.trim()).filter(Boolean);
     if (l.tip === 'drevo') list.lyudi = rodnya(D, rasskazy, p.lica === 'net' ? {} : { ...D.lica, ...o.lica });
     if (l.tip === 'cveta') list.cveta = Object.entries(D.cveta).map(([id, [cvet, name, , chto]]) => ({ cvet, name, chto, kto: rasskazy.filter((r) => r.lenta === id).map((r) => malaya(r.korotko)) }));
@@ -84,6 +86,15 @@ function abzac(kuski, size, w) {
   }
   return out;
 }
+/** Текст не длиннее n строк: не поместился — мельче. → [строки, размер] */
+function vmestit(t, size, w, n) {
+  let a = abzac([[t, false]], size, w);
+  while (a.length > n && size > 4) { size -= 0.2; a = abzac([[t, false]], size, w); }
+  return [a, size];
+}
+const poShirine = (t, size, w, b = true) => Math.min(size, (size * w) / shirina(t, size, b));
+/** Слова поверх рисунка: [что, середина x, низ букв y, размер, не шире] в миллиметрах рисунка 297 × 181; k — во сколько раз он на листе меньше. */
+export const nadpisat = (vse, x0, y0, k) => (vse ?? []).map(([t, x, y, size, w]) => ({ ...tekst(t, x0 + x * k, y0 + y * k, poShirine(t, size, w) * k, { b: true, gde: 'c' }), naKart: true }));
 const postavit = (stroki, x, y, size, shag, akcent) => stroki.flatMap((s, i) => s.map((q) => tekst(q.t, x + q.x, y + i * shag, size, { b: q.b, c: q.b ? akcent : CHYORNYJ })));
 
 /** Заголовок слева сверху: длинный мельче, очень длинный в две строки. */
@@ -100,7 +111,7 @@ function rasskaz(l, { cvetno, gotovo, cveta, akcent }) {
   const out = zagolovok(l.zag, zalivka ? 148 : SH, akcent);
   if (zalivka) out.push(lenta(180, -1, 14, 35, cvetno ? zalivka : '#ffffff'), tekst(`${nazvanie}: ${korotko}`, X, 35.500, 4.8, { c: SERYJ }));
   const sKart = l.kart || l.ramka;
-  if (l.kart) out.push({ kart: l.kart, x: X, y: VERH, w: SH, h: l.vys });
+  if (l.kart) out.push({ kart: l.kart, x: X, y: VERH, w: SH, h: l.vys }, ...nadpisat(l.nadpisi, X, VERH, SH / 297));
   else if (l.ramka) out.push(korobka(X, VERH, SH, l.vys, 5, '#ffffff'), tekst('Место для рисунка или фото', X + SH / 2, VERH + l.vys / 2, 5, { gde: 'c', c: '#9a9a9a' }));
   const verh = sKart ? VERH + l.vys + 5 : VERH;
   const mesto = NIZ - verh;
@@ -147,24 +158,73 @@ function strochki(slovo, n, verh, shag, akcent, size) {
   const k = tekst(`${slovo}:`, X, y, size || 5.6, { b: true, c: akcent });
   return [k, liniya(X + k.w + 2, X + SH, y + 0.8), ...ryad(X, X + SH, y + shag + 0.8, n - 1, shag)];
 }
-/** Картинки столбиком, рядом с каждой слово и пояснение. Все на месте — это одна картинка, часть убрали — берём нужные куски. */
+/** Картинки столбиком, рядом с каждой слово и пояснение. Все на месте — это одна картинка, часть убрали — берём нужные куски. znaki — у каждой строки своя картинка. */
 function karty(l, { gotovo, akcent }) {
   const n = l.karty.length;
-  const dy = n === l.znachkov ? 234 / n : Math.min(46, 234 / n);
+  const stolbik = !l.znaki && n === l.znachkov;
+  const dy = stolbik ? 234 / n : Math.min(46, 234 / n);
   const x = X + 45;
   const w = X + SH - x;
-  const kart = (i, y) => ({ kart: l.id, x: X, y: y - (234 / l.znachkov) * i, w: 36, h: 234, klip: [X, y, 36, 36] });
-  return [...zagolovok(l.zag, SH, akcent), ...(n === l.znachkov ? [{ kart: l.id, x: X, y: VERH, w: 36, h: 234 }] : []), ...l.karty.flatMap(([k, t, i], nomer) => {
+  const kart = (i, y) => (l.znaki ? { kart: i, x: X, y, w: 36, h: 36 } : { kart: l.id, x: X, y: y - (234 / l.znachkov) * i, w: 36, h: 234, klip: [X, y, 36, 36] });
+  return [...zagolovok(l.zag, SH, akcent), ...eshcheStrochki(l, VERH + dy * n, akcent), ...(stolbik ? [{ kart: l.id, x: X, y: VERH, w: 36, h: 234 }] : []), ...l.karty.flatMap(([k, t, i], nomer) => {
     const seredina = VERH + dy * nomer + dy / 2 - 1.5;
-    const out = n === l.znachkov ? [] : [kart(i, seredina - 18)];
-    if (!gotovo || !t) return [...out, tekst(k, x, seredina - 7, 6.4, { b: true, c: akcent }), ...ryad(x, x + w, seredina + 4, 2, 10)];
-    let size = 5.8;
-    let a = abzac([[t, false]], size, w);
-    while (a.length > 3 && size > 4) { size -= 0.2; a = abzac([[t, false]], size, w); }
+    const out = stolbik ? [] : [kart(i, seredina - 18)];
+    if (!gotovo || !t) return [...out, tekst(k, x, seredina - 7, poShirine(k, 6.4, w), { b: true, c: akcent }), ...ryad(x, x + w, seredina + 4, 2, 10)];
+    const [a, size] = vmestit(t, 5.8, w, 3);
     const shag = (size * 7.8) / 5.8;
     const y = seredina - (a.length * shag + 9) / 2 + 6;
-    return [...out, tekst(k, x, y, Math.min(6.8, (6.8 * w) / shirina(k, 6.8, true)), { b: true, c: akcent }), ...postavit(a, x, y + 9, size, shag, akcent)];
+    return [...out, tekst(k, x, y, poShirine(k, 6.8, w), { b: true, c: akcent }), ...postavit(a, x, y + 9, size, shag, akcent)];
   })];
+}
+/** Под карточками осталось место — строчки, чтобы дописать своё. */
+function eshcheStrochki(l, verh, akcent) {
+  const n = Math.min(10, Math.floor((NIZ - verh - 8) / 11));
+  return l.eshche && n > 1 ? [tekst(l.eshche, X, verh + 8, 5.6, { b: true, c: akcent }), ...ryad(X, X + SH, verh + 19, n - 1, 11)] : [];
+}
+/** Имя на уроке русского: сколько букв и звуков, таблица падежей, разбор. */
+function padezhi(l, { cvetno, gotovo, akcent }) {
+  const out = zagolovok(l.zag, SH, akcent);
+  const w = (SH - 12) / 4;
+  l.chisla.forEach(([k, t], i) => {
+    const x = X + i * (w + 4);
+    out.push(korobka(x, VERH, w, 25, 4, cvetno ? '#fff3c4' : '#ffffff'), gotovo && t ? tekst(t, x + w / 2, VERH + 13, 11, { b: true, c: akcent, gde: 'c' }) : liniya(x + 9, x + w - 9, VERH + 13.500), tekst(k, x + w / 2, VERH + 20.500, 4.8, { gde: 'c' }));
+  });
+  const [verh, dy, x] = [75, 27, X + 52];
+  out.push(liniya(X, X + SH, verh));
+  l.ryady.forEach(([k, vopros, forma, slova], i) => {
+    const y = verh + i * dy;
+    out.push(tekst(k, X, y + 11, 5.6, { b: true }), tekst(vopros, X, y + 19.500, 5.2, { c: SERYJ }), liniya(X, X + SH, y + dy));
+    if (!gotovo || !forma) { out.push(...ryad(x, X + SH - 2, y + 11.500, 2, 10)); return; }
+    out.push(tekst(forma, x, y + 11, poShirine(forma, 7.4, X + SH - x), { b: true, c: akcent }));
+    if (slova) { const [a, size] = vmestit(slova, 5.6, X + SH - x, 1); out.push(...postavit(a, x, y + 19.500, size, size * 1.15, akcent)); }
+  });
+  if (!gotovo || !l.razbor) return [...out, ...strochki('Разбор', 3, 239, 11, akcent)];
+  const a = abzac([['Разбор:', true], [l.razbor, false]], 5.8, SH - 12);
+  return [...out, korobka(X, 244, SH, a.length * 7.7 + 7, 4, cvetno ? '#fff3c4' : '#ffffff'), ...postavit(a, X + 6, 253.200, 5.8, 7.7, akcent)];
+}
+/** Имя по буквам: большая буква на карточке и слово, в котором она видна. */
+const KARTOCHKI = ['#ffd84d', '#ff9db2', '#8fd0f0', '#a8d98a', '#ffb067', '#c9aee8'];
+function bukvy(l, { cvetno, gotovo, akcent }) {
+  const n = l.bukvy.length;
+  const dy = Math.min(46, 234 / n);
+  const k = dy - 4;
+  const x = X + k + 9;
+  const out = [...zagolovok(l.zag, SH, akcent), ...eshcheStrochki(l, VERH + dy * n, akcent)];
+  l.bukvy.forEach(([b, t], i) => {
+    const y = VERH + dy * i;
+    out.push(korobka(X, y, k, k, k * 0.16, cvetno ? KARTOCHKI[i % KARTOCHKI.length] : '#ffffff'));
+    if (b) out.push(tekst(b, X + k / 2, y + k * 0.79, k * 0.8, { b: true, gde: 'c', c: '#ffffff', kontur: 0.8 }));
+    if (!gotovo || !t) { out.push(liniya(x, X + SH, y + k / 2 + 4)); return; }
+    const size = Math.min(poShirine(t, 11, X + SH - x), k * 0.5);
+    let gde = x;
+    for (const [s, zhirno] of poBukve(t, b)) { out.push(tekst(s, gde, y + k / 2 + size * 0.35, size, zhirno ? { b: true, c: akcent } : {})); gde += shirina(s, size, zhirno); }
+  });
+  return out;
+}
+/** Слово → куски [текст, выделить ли]: выделена буква имени. */
+export function poBukve(t, b) {
+  const j = b ? t.toLowerCase().indexOf(b.toLowerCase()) : -1;
+  return (j < 0 ? [[t, false]] : [[t.slice(0, j), false], [t[j], true], [t.slice(j + 1), false]]).filter(([s]) => s);
 }
 /** Семейное древо чуть уменьшено, чтобы сверху поместился заголовок. Лицо в кружке — кусок картинки с листа этого человека. */
 function semeynoeDrevo(l, { cvetno, akcent }) {
@@ -207,7 +267,7 @@ function soderzhanie(l, { akcent }) {
   const tochka = shirina('. ', size);
   return [...zagolovok(l.zag, SH, akcent), ...l.punkty.flatMap(([t, n], i) => {
     const y = VERH + shag * (i + 0.7);
-    const [a, b] = [tekst(t, X, y, size), tekst(String(n), X + SH, y, size, { gde: 'r' })];
+    const [a, b] = [tekst(t, X, y, poShirine(t, size, SH - 14, false)), tekst(String(n), X + SH, y, size, { gde: 'r' })];
     const k = Math.floor((b.x - 3 - a.x - a.w - 2) / tochka);
     return k > 0 ? [a, tekst('. '.repeat(k).trim(), b.x - 3, y, size, { gde: 'r', c: SERYJ }), b] : [a, b];
   })];
@@ -235,9 +295,14 @@ function oblozhka(l, { cvetno, akcent }) {
   const size = Math.min(24, (24 * (SH - 4)) / shirina(l.tema, 24, true));
   const niz = 53 + size * 0.86;
   out.push(tekst(l.tema, cx, niz, size, cvetno ? { b: true, gde: 'c', c: akcent } : { b: true, gde: 'c', c: '#ffffff', kontur: 0.7 }));
-  if (l.podzag) out.push(tekst(l.podzag, cx, niz + 12.500, 7.6, { gde: 'c' }));
-  const [kw, kh] = [160, (160 * 210) / 297];
-  out.push(l.kart ? { kart: l.kart, x: cx - kw / 2, y: 98, w: kw, h: kh } : korobka(cx - kw / 2, 98, kw, kh, 5, '#ffffff'));
+  if (l.krupno) { // имя на табличке, как на бейджике; пусто — впишут сами
+    const s = poShirine(l.podzag, 13, 140);
+    const pw = l.podzag ? Math.max(60, shirina(l.podzag, s, true) + 18) : 120;
+    out.push(korobka(cx - pw / 2, niz + 5, pw, 18, 6, cvetno ? '#ffe27a' : '#ffffff'));
+    if (l.podzag) out.push(tekst(l.podzag, cx, niz + 14 + s * 0.35, s, cvetno ? { b: true, gde: 'c' } : { b: true, gde: 'c', c: '#ffffff', kontur: 0.5 }));
+  } else if (l.podzag) out.push(tekst(l.podzag, cx, niz + 12.500, 7.6, { gde: 'c' }));
+  const [kw, kh, ky] = [160, (160 * 210) / 297, l.krupno ? 101 : 98];
+  out.push(l.kart ? { kart: l.kart, x: cx - kw / 2, y: ky, w: kw, h: kh } : korobka(cx - kw / 2, ky, kw, kh, 5, '#ffffff'));
   [['Автор', l.imya], ['Класс', l.klass], ['Учитель', l.uchitel]].forEach(([k, v], i) => {
     const y = 226 + i * 11.500;
     const s = tekst(`${k}:`, 96, y, 5.8, { b: true });
@@ -247,7 +312,7 @@ function oblozhka(l, { cvetno, akcent }) {
   if (gde) out.push(tekst(gde, cx, 279, 5.4, { gde: 'c' }));
   return out;
 }
-const LISTY = { rasskaz, karty, cveta: cvetaStranic, soderzhanie, spisok, oblozhka, drevo: semeynoeDrevo };
+const LISTY = { rasskaz, karty, cveta: cvetaStranic, soderzhanie, spisok, oblozhka, drevo: semeynoeDrevo, padezhi, bukvy };
 
 /** Лист из sobrat() → [{ t, x, y, size, b, c, w, kontur? } | { d, c?, l?, lw, m? } | { kart, x, y, w, h, klip? }].
  *  m — сдвиг и масштаб [x, y, k]; klip — видна только часть картинки: круг [x, y, r] или прямоугольник [x, y, w, h].

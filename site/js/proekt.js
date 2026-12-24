@@ -1,5 +1,5 @@
 // Школьный проект: отметить, кто войдёт, поправить слова и картинку на любом листе, скачать PDF или Word. Всё собирается в браузере.
-import { OKNO_DREVA, razlozhit, sobrat, vSvg } from './engine/proekt.js';
+import { nadpisat, OKNO_DREVA, razlozhit, sobrat, vSvg } from './engine/proekt.js';
 import { otkrytFoto } from './pick.js';
 import { savePdf, saveWord } from './save-pdf.js';
 import { goal } from './stats.js';
@@ -9,9 +9,10 @@ const form = document.getElementById('proekt');
 const kit = form.closest('.pismo-kit');
 const [view, schyot, note, panel] = ['proekt-view', 'proekt-schyot', 'proekt-note', 'proekt-pravka'].map((id) => document.getElementById(id));
 const pdfKnopka = form.querySelector('[type="submit"]');
-const POLYA = ['imya', 'klass', 'uchitel', 'shkola', 'gorod', 'god', 'cvet', 'tekst'];
+const POLYA = ['imya', 'klass', 'uchitel', 'shkola', 'gorod', 'god', 'cvet', 'tekst', 'moyo', 'pol']; // moyo и pol — только в «Тайне имени»
 const val = (n) => form.elements.namedItem(n)?.value ?? '';
-const D = await fetch('proekt.json').then((r) => { if (!r.ok) throw new Error('proekt.json'); return r.json(); }).catch((e) => { note.textContent = 'Листы не загрузились. Проверьте интернет и обновите страницу.'; throw e; });
+const dannye = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }).catch((e) => { note.textContent = 'Листы не загрузились. Проверьте интернет и обновите страницу.'; throw e; });
+let D = await dannye('proekt.json');
 
 /* ---------- Что выбрано и что поправили ---------- */
 
@@ -48,6 +49,43 @@ try {
     for (const n of ['vid', 'list']) form.querySelectorAll(`[name="${n}"]`).forEach((e) => { e.checked = b[n].includes(e.value); });
   }
 } catch { /* начинаем с чистого листа */ }
+
+/* ---------- «Тайна имени»: имя из формы заполняет листы ---------- */
+
+const vpisatImya = 'imena' in form.dataset && await (async () => {
+  const [{ OT_IMENI, poImeni, polnye }, spisok] = await Promise.all([import('./engine/imena.js'), dannye('imena.json')]);
+  const [pustoy, moyo, pol, slovo] = [D, form.elements.moyo, form.elements.pol, document.getElementById('moyo-note')];
+  let bylo;
+  return () => {
+    const est = poImeni(pustoy, moyo.value, spisok, pol.value);
+    if (bylo !== undefined && est.name !== bylo) { // прежние правки были про другое имя
+      for (const id of OT_IMENI) delete pravki[id];
+      delete pravki.oblozhka?.podzag;
+    }
+    bylo = est.name;
+    D = est.D;
+    naPaneli = '';
+    pol.closest('label').hidden = !est.name || Boolean(est.zapis);
+    form.querySelectorAll('[name="list"]').forEach((e) => { e.closest('label').hidden = !D.listy.some((l) => l.id === e.value); });
+    const chyo = est.zapis ? [] : polnye(est.name, spisok);
+    if (chyo.length) slovo.innerHTML = `Это короткое имя. Выберите полное, и листы заполнятся:<br>${chyo.map((z) => `<button class="btn" type="button" data-imya="${z}">${z}</button>`).join(' ')}`;
+    else slovo.textContent = est.zapis ? 'Имя нашлось: листы заполнены.' : est.name ? 'Этого имени в списке нет. Падежи, буквы и шифр посчитаны, остальное впишите сами.' : moyo.value.trim() ? 'Напишите имя русскими буквами.' : '';
+  };
+})();
+if (vpisatImya) {
+  vpisatImya();
+  /** Рассказы об именах на странице: ссылка открывает нужный, кнопка переносит имя в проект. */
+  const otkrytRasskaz = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+  addEventListener('hashchange', otkrytRasskaz);
+  otkrytRasskaz();
+  document.addEventListener('click', ({ target }) => {
+    const imya = target.closest('[data-imya]')?.dataset.imya;
+    if (!imya) return;
+    form.elements.moyo.value = imya;
+    form.elements.moyo.dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById('sdelat').scrollIntoView();
+  });
+}
 
 /* ---------- Лист на экране ---------- */
 
@@ -111,7 +149,11 @@ function polya() {
   if (list.tip === 'karty' && slovami) {
     out.push('<p class="full">Сотрите слово, и строчка уйдёт с листа.</p>', ...(p.karty ?? bylo.karty).map(([k, t], i) => `<div class="full proekt-karta"><input data-pole="karta:${i}:0" value="${esc(k)}" maxlength="40" aria-label="Слово ${i + 1}" autocomplete="off"><textarea data-pole="karta:${i}:1" rows="2" maxlength="140" aria-label="Пояснение ${i + 1}">${esc(t)}</textarea></div>`));
   }
-  if (!slovami && ['rasskaz', 'karty', 'cveta'].includes(list.tip)) out.push('<p class="full">Вместо рассказа на листе строчки: его напишут ручкой.</p>');
+  if (list.tip === 'padezhi' && slovami) {
+    out.push('<p class="full">Сотрите слово, и на его месте будет строчка.</p>', ...list.ryady.map(([k, v, forma, slova], i) => `<div class="full proekt-karta"><input data-pole="ryad:${i}:0" value="${esc(forma)}" maxlength="30" aria-label="${esc(`${k}: ${v}`)}" autocomplete="off"><input data-pole="ryad:${i}:1" value="${esc(slova)}" maxlength="50" aria-label="Предложение: ${esc(k.toLowerCase())}" autocomplete="off"></div>`), abzac('razbor', 'Разбор', list.razbor, '', 120), ...list.chisla.map(([k, t], i) => stroka(`chislo:${i}`, k, t, '', 5).replace(' class="full"', '')));
+  }
+  if (list.tip === 'bukvy' && slovami) out.push(...list.bukvy.map(([b, t], i) => stroka(`bukva:${i}`, b || `Буква ${i + 1}`, t, '', 24).replace(' class="full"', '')));
+  if (!slovami && ['rasskaz', 'karty', 'cveta', 'padezhi', 'bukvy'].includes(list.tip)) out.push('<p class="full">Вместо рассказа на листе строчки: его напишут ручкой.</p>');
   if (list.tip === 'spisok') out.push(abzac('punkty', 'Каждая строка станет отдельным пунктом', (p.punkty ?? bylo.punkty).join('\n'), '', 1500, 9));
   if (list.tip === 'drevo') out.push(vybor('lica', 'В кружках', [['', 'лица с картинок'], ['net', 'пусто: нарисуем или наклеим']], p.lica ?? ''), '<p class="full">Имена берутся с листов мамы, папы и остальных: впишите их там.</p>');
   if (list.tip === 'soderzhanie') out.push('<p class="full">Содержание собирается само.</p>');
@@ -126,10 +168,14 @@ function popravit(pole, t) {
   const [chto, i, j] = pole.split(':');
   if (chto === 'blok') (p.bloki ??= [])[i] = t;
   else if (chto === 'karta') (p.karty ??= D.listy.find((l) => l.id === id).karty.map(([a, b]) => [a, b]))[i][j] = t;
+  else if (chto === 'ryad') ((p.ryady ??= [])[i] ??= [])[j] = t;
+  else if (chto === 'chislo') (p.chisla ??= [])[i] = t;
+  else if (chto === 'bukva') (p.bukvy ??= [])[i] = t;
   else p[chto] = chto === 'punkty' ? t.split('\n') : t;
 }
 form.addEventListener('input', ({ target }) => {
   if (target.type === 'file') return;
+  if (['moyo', 'pol'].includes(target.name)) { if (target.name === 'moyo') form.elements.pol.value = ''; vpisatImya(); }
   if (target.dataset.pole) popravit(target.dataset.pole, target.value);
   else if (['vid', 'list'].includes(target.name)) { if (target.checked) pokazat(target.value); } else if (!['cvet', 'tekst'].includes(target.name)) pokazat('oblozhka');
   draw();
@@ -234,6 +280,11 @@ async function vPdf(vse, o, nazvanie) {
   ]);
   return proektPdf(vse, o, Object.fromEntries(kart.map((k, i) => [k, fayly[i]])), [regular, bold], nazvanie);
 }
+const napisat = (g, q) => {
+  g.font = `${q.b ? 700 : 400} ${q.size}px "PT Sans", Arial, sans-serif`;
+  g.fillStyle = q.c;
+  g.fillText(q.t, q.x, q.y, q.w);
+};
 /** Древо для Word: те же линии, буквы и лица, но одной картинкой. */
 async function drevoKartinkoy(l, o) {
   const [x0, y0, w, h] = OKNO_DREVA;
@@ -255,11 +306,7 @@ async function drevoKartinkoy(l, o) {
       if (q.m) { g.translate(q.m[0], q.m[1]); g.scale(q.m[2], q.m[2]); }
       if (q.c) { g.fillStyle = q.c; g.fill(put); }
       if (q.l) { g.strokeStyle = q.l; g.lineWidth = q.lw; g.stroke(put); }
-    } else if (q.y < y0 + h) {
-      g.font = `${q.b ? 700 : 400} ${q.size}px "PT Sans", Arial, sans-serif`;
-      g.fillStyle = q.c;
-      g.fillText(q.t, q.x, q.y, q.w);
-    }
+    } else if (q.y < y0 + h) napisat(g, q);
     g.restore();
   }
   return jpg(c);
@@ -270,8 +317,9 @@ async function vWord(vse, o) {
   await Promise.all(kartListov(vse.filter((l) => l.tip !== 'drevo'), o).map(async (k) => {
     if (snimki.has(k)) { kartinkiWord[k] = bayty(snimki.get(k).url); return; }
     const img = await otkryt(`${fayl(k)}.webp`);
-    const snyat = (sverhu, w, h) => { const [c, g] = holst(w, h); g.drawImage(img, 0, -sverhu); return jpg(c); };
-    const stolbik = vse.find((l) => l.id === k && l.karty);
+    const slova = vse.find((l) => l.kart === k)?.nadpisi;
+    const snyat = (sverhu, w, h) => { const [c, g] = holst(w, h); g.drawImage(img, 0, -sverhu); for (const q of nadpisat(slova, 0, 0, w / 297)) napisat(g, q); return jpg(c); };
+    const stolbik = vse.find((l) => l.id === k && l.karty && !l.znaki);
     if (stolbik) for (const [, , i] of stolbik.karty) kartinkiWord[`${k}-${i}`] = snyat((img.naturalHeight / stolbik.znachkov) * i, img.naturalWidth, img.naturalWidth);
     else kartinkiWord[k] = snyat(0, img.naturalWidth, img.naturalHeight);
   }));
@@ -286,7 +334,7 @@ async function skachat(kuda) {
   knopki.forEach((b) => (b.disabled = true));
   note.textContent = 'Собираю…';
   try {
-    const imya = `Проект ${pravki.oblozhka?.zag?.trim() || D.tema}${val('imya').trim() ? `, ${val('imya').trim()}` : ''}`.replace(/[\\/:*?"<>|\s]+/g, ' ').trim().slice(0, 80);
+    const imya = `Проект ${pravki.oblozhka?.zag?.trim() || D.tema}${D.krupno && D.podzag ? ` ${D.podzag}` : ''}${val('imya').trim() ? `, ${val('imya').trim()}` : ''}`.replace(/[\\/:*?"<>|\s]+/g, ' ').trim().slice(0, 80);
     if (kuda === 'word') saveWord(await vWord(vse, o), `${imya}.docx`, form); else savePdf(await vPdf(vse, o, imya), `${imya}.pdf`, form);
     note.textContent = '';
     goal('download', { mode: 'proekt', kind: form.dataset.vid, fayl: kuda, pages: vse.length }); // имена и свои тексты в статистику не передаём

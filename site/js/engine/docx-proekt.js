@@ -1,6 +1,6 @@
 // Школьный проект в Word: те же листы, что в PDF, но текст можно править. Номера страниц и содержание ставит сам Word.
 import { esc, NASTROYKI, run, stil, svyazi, T, tw, W, XML, zip } from './docx.js';
-import { KART, OKNO_DREVA } from './proekt.js';
+import { KART, OKNO_DREVA, poBukve } from './proekt.js';
 
 const EMU = 36000; // в миллиметре
 const RISUNOK = 'http://schemas.openxmlformats.org/drawingml/2006';
@@ -18,7 +18,11 @@ const tablica = (stolby, ryady) => `<w:tbl><w:tblPr><w:tblW w:w="${tw(stolby.red
 /** Пустая рамка: сюда нарисуют или наклеят снимок. */
 const mestoDlyaFoto = (vys) => p('', bukvy('Место для рисунка или фото', { c: '9A9A9A' }), `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((s) => `<w:${s} w:val="single" w:sz="8" w:space="4" w:color="222222"/>`).join('')}</w:pBdr><w:spacing w:before="0" w:after="140" w:line="${tw(vys - 4)}" w:lineRule="exact"/><w:jc w:val="center"/>`);
 
-/** listy — из sobrat(); o: { cvetno, gotovo, cveta, akcent }; kartinki — { имя: байты jpg }, у столбика значков имена «pochemu-0», «pochemu-1»…, древо целиком — «drevo». */
+const granicy = (cvet, ...storony) => `<w:tcBorders>${storony.map((s) => `<w:${s} w:val="single" w:sz="6" w:space="0" w:color="${cvet}"/>`).join('')}</w:tcBorders>`;
+const zalit = (cvet) => `<w:shd w:val="clear" w:color="auto" w:fill="${cvet}"/>`;
+const VSE = ['top', 'left', 'bottom', 'right'];
+
+/** listy — из sobrat(); o: { cvetno, gotovo, cveta, akcent }; kartinki — { имя: байты jpg }, у столбика значков имена «pochemu-0», «pochemu-1»…, у отдельного значка — его имя, древо целиком — «drevo». */
 export function docxProekt(listy, { cvetno = true, gotovo = true, cveta, akcent = '#c8102e' }, kartinki) {
   const c = cvetno ? akcent.slice(1).toUpperCase() : '222222';
   const media = []; // [имя файла, байты]: одна картинка — один файл
@@ -39,7 +43,7 @@ export function docxProekt(listy, { cvetno = true, gotovo = true, cveta, akcent 
       l.shkola ? centr(l.shkola, { r: 14 }) : p('', ''),
       l.nad ? centr(l.nad, { r: 20 }, 18) : '',
       centr(l.tema, { b: true, c, r: Math.min(54, Math.round(700 / l.tema.length)) }, 4),
-      l.podzag ? centr(l.podzag, { r: 21 }, 1, 8) : '',
+      l.krupno ? centr(l.podzag || '______________', { b: true, r: Math.min(32, Math.round(560 / (l.podzag.length || 14))) }, 2, 6) : l.podzag ? centr(l.podzag, { r: 21 }, 1, 8) : '',
       l.kart ? p('', kartinka(l.kart, 160, 113.1, `Обложка проекта «${l.tema}»`), '<w:jc w:val="center"/>') : mestoDlyaFoto(108),
       ...[['Автор', l.imya], ['Класс', l.klass], ['Учитель', l.uchitel]].map(([k, v], i) => p('', `${bukvy(`${k}: `, { b: true, r: 16 })}${bukvy(v || '__________________', { r: 16 })}`, `<w:spacing w:before="${tw(i ? 2 : 10)}" w:after="0"/><w:ind w:left="${tw(70)}"/>`)),
       centr([l.gorod, l.god].filter(Boolean).join(', '), { r: 15 }, 14),
@@ -58,7 +62,17 @@ export function docxProekt(listy, { cvetno = true, gotovo = true, cveta, akcent 
         + (l.fakt && gotovo ? p('', `${bukvy('Интересно: ', { b: true, c })}${bukvy(l.fakt)}`, `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((s) => `<w:${s} w:val="single" w:sz="8" w:space="6" w:color="222222"/>`).join('')}</w:pBdr>${cvetno ? '<w:shd w:val="clear" w:color="auto" w:fill="FFF3C4"/>' : ''}<w:spacing w:before="200" w:after="0" w:line="288" w:lineRule="auto"/><w:ind w:left="${tw(3)}" w:right="${tw(3)}"/>`) : !gotovo && (l.fakt || l.svoy) ? pisat('Интересно') : '');
     },
     drevo: (l) => zag(l.zag) + p('', kartinka('drevo', 165, (165 * OKNO_DREVA[3]) / OKNO_DREVA[2], l.zag), '<w:jc w:val="center"/>'),
-    karty: (l) => zag(l.zag) + tablica([40, SH - 40], l.karty.map(([k, t, i]) => [[p('', kartinka(`${l.id}-${i}`, 32, 32, k), '<w:spacing w:before="40" w:after="40"/>')], [p('', bukvy(k, { b: true, c, r: 17 }), '<w:spacing w:before="0" w:after="60"/>') + (gotovo && t ? p('', bukvy(t)) : linejki(2))]])) + p('', ''),
+    karty: (l) => zag(l.zag) + tablica([40, SH - 40], l.karty.map(([k, t, i]) => [[p('', kartinka(l.znaki ? i : `${l.id}-${i}`, 32, 32, k), '<w:spacing w:before="40" w:after="40"/>')], [p('', bukvy(k, { b: true, c, r: 17 }), '<w:spacing w:before="0" w:after="60"/>') + (gotovo && t ? p('', bukvy(t)) : linejki(2))]])) + (l.eshche && l.karty.length < 5 ? p('Tekst', bukvy(l.eshche, { b: true, c }), '<w:keepNext/><w:spacing w:before="160" w:after="0"/>') + linejki(2) : p('', '')),
+    padezhi: (l) => zag(l.zag)
+      + tablica([42.5, 42.5, 42.5, 42.5], [l.chisla.map(([k, t]) => [(gotovo && t ? centr(t, { b: true, c, r: 26 }) : centr('____', { r: 20 })) + centr(k, { r: 13 }, 0, 1), `${granicy('222222', ...VSE)}${cvetno ? zalit('FFF3C4') : ''}`])])
+      + p('', '')
+      + tablica([50, SH - 50], l.ryady.map(([k, v, forma, slova]) => { const niz = granicy('9A9A9A', 'top', 'bottom'); return [[p('', bukvy(k, { b: true })) + p('', bukvy(v, { c: SERYJ, r: 13 })), niz], [gotovo && forma ? p('', bukvy(forma, { b: true, c, r: 19 }), '<w:spacing w:before="60" w:after="0"/>') + p('', bukvy(slova), '<w:spacing w:before="0" w:after="60"/>') : linejki(2), niz]]; }))
+      + p('', '') + (gotovo && l.razbor ? slovo('Разбор', l.razbor) : pisat('Разбор', 3)),
+    bukvy: (l) => { const h = Math.min(26, Math.floor(200 / l.bukvy.length)); return zag(l.zag) + tablica([26, 6, SH - 32], l.bukvy.map(([b, t], i) => [
+      [centr(b || ' ', { b: true, c: '222222', r: Math.round(h * 1.7) }), `${granicy('222222', ...VSE)}${cvetno ? zalit(['FFD84D', 'FF9DB2', '8FD0F0', 'A8D98A', 'FFB067', 'C9AEE8'][i % 6]) : ''}`],
+      [p('', '')],
+      [gotovo && t ? p('', poBukve(t, b).map(([s, zhirno]) => bukvy(s, zhirno ? { b: true, c, r: 22 } : { r: 22 })).join('')) : linejki(1)],
+    ])) + (l.eshche && l.bukvy.length < 7 ? p('Tekst', bukvy(l.eshche, { b: true, c }), '<w:keepNext/><w:spacing w:before="160" w:after="0"/>') + linejki(2) : p('', '')); },
     cveta: (l) => zag(l.zag) + tablica([16, 6, SH - 22], l.cveta.flatMap(({ cvet, name, chto, kto }, i) => [...(i ? [[[p('', '')], [p('', '')], [p('', '')]]] : []), [
       [p('', ''), `<w:tcBorders>${['top', 'left', 'bottom', 'right'].map((s) => `<w:${s} w:val="single" w:sz="8" w:space="0" w:color="222222"/>`).join('')}</w:tcBorders>${cvetno ? `<w:shd w:val="clear" w:color="auto" w:fill="${cvet.slice(1).toUpperCase()}"/>` : ''}`],
       [p('', '')],

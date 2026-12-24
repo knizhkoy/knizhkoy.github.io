@@ -1,4 +1,4 @@
-// Школьный проект из готовых листов: node scripts/make-proekt.mjs <krasnaya | semya | professii> [что сделать]
+// Школьный проект из готовых листов: node scripts/make-proekt.mjs <krasnaya | semya | professii | imena> [что сделать]
 // Что сделать: kart — картинки для сборщика, listy — листы по одному, celikom — проекты целиком, vid — картинки страницы, karty — только карточки; без слова — всё.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CSS } from './lib/listy.mjs';
@@ -6,7 +6,8 @@ import { run, writePdf, writeScene } from './lib/pechat.mjs';
 import { risovalka } from './lib/proekt.mjs';
 import { listok, karandash, stol } from './lib/stol.mjs';
 import { docxProekt } from '../site/js/engine/docx-proekt.js';
-import { OKNO_DREVA, razlozhit, sobrat, vSvg } from '../site/js/engine/proekt.js';
+import { nadpisat, OKNO_DREVA, razlozhit, sobrat, vSvg } from '../site/js/engine/proekt.js';
+import { poImeni } from '../site/js/engine/imena.js';
 import { proektPdf } from '../site/js/engine/proekt-pdf.js';
 
 const [, , imya, tolko] = process.argv;
@@ -18,9 +19,9 @@ const nado = (chto) => !tolko || tolko === chto;
 mkdirSync(`${DIR}kart`, { recursive: true });
 
 /** Где картинок на выбор больше, чем листов, их список лежит в модуле. */
-const KARTINKI = [...P.LISTY.filter((l) => l.karty).map((l) => l.id), ...(Array.isArray(P.KARTINKI) ? P.KARTINKI : ['oblozhka', ...P.LISTY.flatMap((l) => l.kart ?? []), ...Object.keys(P.VIDY)])];
+const KARTINKI = [...P.LISTY.filter((l) => l.karty && !l.znaki).map((l) => l.id), ...(Array.isArray(P.KARTINKI) ? P.KARTINKI : ['oblozhka', ...P.LISTY.flatMap((l) => l.kart ?? []), ...Object.keys(P.VIDY)])];
 const fayl = (kart, cvetno) => `${DIR}kart/${kart}${cvetno ? '' : '-raskraska'}`;
-const svgRisunka = (kart, cvetno, razmer) => { const [w, h, r] = risunok(kart, cvetno); return `<svg class="sheet" ${razmer ?? `width="${w}mm" height="${h}mm"`} viewBox="0 0 ${w} ${h}">${r}</svg>`; };
+const svgRisunka = (kart, cvetno, razmer, slova) => { const [w, h, r] = risunok(kart, cvetno); return `<svg class="sheet" ${razmer ?? `width="${w}mm" height="${h}mm"`} viewBox="0 0 ${w} ${h}">${r}${vSvg(nadpisat(slova, 0, 0, 1))}</svg>`; };
 
 // ——— картинки для сборщика: вектор для PDF, webp для экрана и Word, маленькие для выбора
 if (nado('kart')) {
@@ -39,6 +40,7 @@ if (nado('kart')) {
     }),
   ]);
   writeFileSync(`${DIR}proekt.json`, `${JSON.stringify(D)}\n`);
+  if (P.IMENA) writeFileSync(`${DIR}imena.json`, `${JSON.stringify(P.IMENA)}\n`);
 }
 
 // ——— листы
@@ -57,7 +59,7 @@ const odin = (id, pravka) => ({ ...sobrat(D, { ...KTO, listy: [id], vidy: D.vidy
 const pustoj = (vid) => ({ ...sobrat(D, { ...KTO, svoi: [{ id: vid, chto: vid }], pravki: { [vid]: { zag: P.PUSTYE[vid] } } })[0], nomer: 0 });
 /** Вторые ссылки под листом: [конец имени файла, подпись, лист, цветной ли и готов ли текст]. */
 const ssylki = (list, id, slova) => [
-  ...(P.LICHNYY && P.VIDY[id] && P.VIDY[id].ramka !== D.vidy[id].kart ? [['-ramka', 'Рамка для фото', () => odin(id, { kart: P.VIDY[id].ramka }), true]] : []),
+  ...(P.LICHNYY && P.VIDY[id]?.ramka && P.VIDY[id].ramka !== D.vidy[id].kart ? [['-ramka', 'Рамка для фото', () => odin(id, { kart: P.VIDY[id].ramka }), true]] : []),
   ...(slova ? [['-raskraska', slova, list, false]] : []),
 ];
 /** Готовые листы: [имя файла, подпись, описание картинки, лист, раздел, вторые ссылки]. */
@@ -74,7 +76,7 @@ if (nado('listy')) {
 }
 
 // ——— проекты целиком: шаблон без номеров страниц, лишний лист просто не кладут
-const celyy = (q) => { const vse = sobrat(D, { ...KTO, listy: VSE_LISTY, ...q.kto, ...q }); if (q.shablon) for (const l of vse) l.nomer = 0; return vse; };
+const celyy = (q) => { const vse = sobrat(q.moyo ? poImeni(D, q.moyo, P.IMENA).D : D, { ...KTO, listy: VSE_LISTY, ...q.kto, ...q }); if (q.shablon) for (const l of vse) l.nomer = 0; return vse; };
 const veer = (listy, cvetno, gotovo, fon) => { // листы веером
   const w = 128; const h = (w * 297) / 210;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="448" viewBox="0 0 400 280"><rect width="400" height="280" fill="${fon}"/>${listy.map((l, i) => { const k = i - (listy.length - 1) / 2; return `<g transform="translate(${200 + k * 58} ${150 + k * k * 5}) rotate(${k * 6})"><rect x="${-w / 2 + 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" opacity=".2"/><g transform="translate(${-w / 2} ${-h / 2})">${svgLista(l, cvetno, gotovo, `width="${w}" height="${h}"`)}</g><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="none" stroke="#121212" stroke-width="1.200"/></g>`; }).join('')}</svg>`;
@@ -94,8 +96,8 @@ if (nado('celikom')) {
     const snimki = {};
     const snyat = (k, svg, w, h) => async (page) => { await page.setViewportSize({ width: w, height: h }); await page.setContent(`<style>${CSS}</style>${svg}`); await page.evaluate(() => document.fonts.ready); snimki[k] = new Uint8Array(await page.screenshot({ type: 'jpeg', quality: 88 })); };
     raboty.push(
-      ...kartyListov(vse.filter((l) => !l.karty && l.tip !== 'drevo')).map((k) => { const [w, h] = risunok(k, true); return snyat(k, svgRisunka(k, true, `width="${w * 4}" height="${h * 4}"`), w * 4, h * 4); }),
-      ...vse.filter((l) => l.karty).flatMap((l) => l.karty.map(([, , i]) => snyat(`${l.id}-${i}`, `<svg width="400" height="400" viewBox="-2 -2 104 104">${znachok(P.LISTY.find((p) => p.id === l.id).karty[i][2], true)}</svg>`, 400, 400))),
+      ...kartyListov(vse.filter((l) => (!l.karty || l.znaki) && l.tip !== 'drevo')).map((k) => { const [w, h] = risunok(k, true); return snyat(k, svgRisunka(k, true, `width="${w * 4}" height="${h * 4}"`, vse.find((l) => l.kart === k)?.nadpisi), w * 4, h * 4); }),
+      ...vse.filter((l) => l.karty && !l.znaki).flatMap((l) => l.karty.map(([, , i]) => snyat(`${l.id}-${i}`, `<svg width="400" height="400" viewBox="-2 -2 104 104">${znachok(P.LISTY.find((p) => p.id === l.id).karty[i][2], true)}</svg>`, 400, 400))),
       ...vse.filter((l) => l.tip === 'drevo').map((l) => snyat('drevo', svgLista(l, true, true, `width="${OKNO_DREVA[2] * 8}" height="${OKNO_DREVA[3] * 8}"`).replace('viewBox="0 0 210 297"', `viewBox="${OKNO_DREVA.join(' ')}"`), OKNO_DREVA[2] * 8, OKNO_DREVA[3] * 8)),
     );
     word.push(() => writeFileSync(`${DIR}${q.word}.docx`, docxProekt(vse, oform(true, true), snimki)));

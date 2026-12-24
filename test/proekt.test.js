@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { docxProekt } from '../site/js/engine/docx-proekt.js';
+import { poImeni } from '../site/js/engine/imena.js';
 import { proektPdf } from '../site/js/engine/proekt-pdf.js';
 import { H, razlozhit, sobrat, vSvg } from '../site/js/engine/proekt.js';
 
@@ -34,33 +35,55 @@ test('каждая страница проекта собрана из свеж�
       assert.ok(existsSync(new URL(`kart/mini-${id}.webp`, dir)), id);
     }
     // всё, что можно поставить на лист, лежит в папке
-    const naVybor = [...Object.entries(D.vidy).map(([id, v]) => v.kart ?? id), ...D.listy.flatMap((l) => (l.karty ? l.id : l.kart ?? [])), ...[...Object.values(D.varianty ?? {}).flat(), ...(D.ramki ?? []), ...(D.svoiKartinki ?? [])].map(([k]) => k)];
+    const naVybor = [...Object.entries(D.vidy).map(([id, v]) => v.kart ?? id), ...D.listy.flatMap((l) => (l.znaki ? l.karty.map(([, , z]) => z) : l.karty ? l.id : l.kart ?? [])), ...[...Object.values(D.varianty ?? {}).flat(), ...(D.ramki ?? []), ...(D.svoiKartinki ?? [])].map(([k]) => k)];
     for (const k of new Set(naVybor)) for (const f of [`${k}.pdf`, `${k}.webp`, `${k}-raskraska.pdf`, `${k}-raskraska.webp`]) assert.ok(existsSync(new URL(`kart/${f}`, dir)), `${P.PAPKA}: ${f}`);
     for (const l of P.LISTY) if (l.id !== 'vidy') assert.ok(html.includes(`name="list" value="${l.id}"`), l.id);
   }
 });
 
+/** Лист l в виде o: всё в полях, ничего не налезло. Возвращает имена его картинок. */
+function rovno(l, o, D, kto = '') {
+  const chto = razlozhit(l, { ...o, cveta: D.cveta, akcent: D.akcent });
+  const gde = `${kto} ${l.zag}, ${JSON.stringify(o)}`;
+  const slova = chto.filter((q) => q.t);
+  // ветки древа шире остальных листов, длинное имя в табличке мельче
+  const [levo, pravo, melko] = l.tip === 'drevo' ? [13, 198.1, 2.6] : [21.9, 198.1, 3.4];
+  for (const q of slova) {
+    assert.ok(q.x >= levo && q.x + q.w <= pravo && q.y > 8 && q.y <= 290, `${gde}: «${q.t}» ${q.x} ${q.y}`);
+    assert.ok(q.size > (q.t === 'книжкой.рф' ? Math.min(3, melko) : melko) - 0.01, `${gde}: «${q.t}» мелко, ${q.size}`);
+  }
+  for (const [i, a] of slova.entries()) for (const b of slova.slice(i + 1)) assert.ok(Math.abs(a.y - b.y) > Math.min(a.size, b.size) * 0.7 || a.x + a.w <= b.x + 0.5 || b.x + b.w <= a.x + 0.5, `${gde}: «${a.t}» и «${b.t}»`);
+  const kartinki = chto.filter((q) => q.kart && !q.klip);
+  for (const k of kartinki) {
+    assert.ok(k.x >= 0 && k.x + k.w <= 210 && k.y + k.h <= H);
+    for (const q of slova) if (!q.naKart) assert.ok(q.y < k.y || q.y - q.size * 0.75 > k.y + k.h || q.x + q.w < k.x || q.x > k.x + k.w, `${gde}: «${q.t}» на картинке`);
+  }
+  return kartinki.map((q) => q.kart);
+}
 test('слова не выходят за поля и не налезают друг на друга, мелко не бывает', () => {
   for (const { DANNYE: D } of VSE) for (const o of VIDY) for (const t of ['', 'Коротко.', DLINNO, `${DLINNO} всё`]) {
     const svoe = svoya(D, t);
     if (t.length > 255) Object.assign(svoe.pravki, perepisano(D, t));
-    for (const l of vsyo(D, svoe)) {
-      const chto = razlozhit(l, { ...o, cveta: D.cveta, akcent: D.akcent });
-      const gde = `${l.zag}, ${JSON.stringify(o)}`;
-      const slova = chto.filter((q) => q.t);
-      // ветки древа шире остальных листов, длинное имя в табличке мельче
-      const [levo, pravo, melko] = l.tip === 'drevo' ? [13, 198.1, 2.6] : [21.9, 198.1, 3.4];
-      for (const q of slova) {
-        assert.ok(q.x >= levo && q.x + q.w <= pravo && q.y > 8 && q.y <= 290, `${gde}: «${q.t}» ${q.x} ${q.y}`);
-        assert.ok(q.size > (q.t === 'книжкой.рф' ? Math.min(3, melko) : melko) - 0.01, `${gde}: «${q.t}» мелко, ${q.size}`);
-      }
-      for (const [i, a] of slova.entries()) for (const b of slova.slice(i + 1)) assert.ok(Math.abs(a.y - b.y) > Math.min(a.size, b.size) * 0.7 || a.x + a.w <= b.x + 0.5 || b.x + b.w <= a.x + 0.5, `${gde}: «${a.t}» и «${b.t}»`);
-      for (const k of chto.filter((q) => q.kart && !q.klip)) {
-        assert.ok(k.x >= 0 && k.x + k.w <= 210 && k.y + k.h <= H);
-        for (const q of slova) assert.ok(q.y < k.y || q.y - q.size * 0.75 > k.y + k.h || q.x + q.w < k.x || q.x > k.x + k.w, `${gde}: «${q.t}» на картинке`);
-      }
+    for (const l of vsyo(D, svoe)) rovno(l, o, D);
+  }
+});
+
+test('«Тайна имени»: каждое имя помещается на листы, картинки для него есть, пустых мест у известных имён нет', () => {
+  const P = VSE.find((q) => q.PAPKA === 'proekt-tayna-imeni');
+  const dir = new URL(`../site/shablony/${P.PAPKA}/`, import.meta.url);
+  const spisok = JSON.parse(readFileSync(new URL('imena.json', dir), 'utf8'));
+  assert.deepEqual(spisok, JSON.parse(JSON.stringify(P.IMENA)), 'запустите scripts/make-proekt.mjs imena kart');
+  const kart = new Set();
+  const svoi = new Set(Object.values(P.VIDY).concat(P.LISTY).flatMap((v) => (v.bloki ?? []).filter(([, t]) => !t).map(([k]) => k)));
+  for (const k of ['Полное имя', 'Откуда пришло', 'Что значит', 'История', 'Короткое имя', 'Ласковое имя', 'Именины', 'Отчества от этого имени', 'Фамилии от этого имени', 'Моё имя']) svoi.delete(k); // это знаем мы, остальное ответит ребёнок
+  for (const name of [...spisok.map((z) => z.name), 'Гульнара', 'Варфоломей', 'Анна-Мария', 'Ян', 'Щукарь']) {
+    const { D, zapis } = poImeni(P.DANNYE, name, spisok);
+    for (const o of VIDY) for (const l of vsyo(D)) {
+      for (const k of rovno(l, o, D, name)) kart.add(k);
+      if (zapis && l.bloki) for (const [k, t] of l.bloki) assert.ok(t || svoi.has(k), `${name}: ${k}`);
     }
   }
+  for (const k of kart) assert.ok(existsSync(new URL(`kart/${k}-raskraska.pdf`, dir)), k);
 });
 
 test('содержание: страницы идут подряд, номера совпадают; без обложки нумерация с первой', () => {
@@ -118,7 +141,7 @@ const chasti = (b) => Object.fromEntries(Buffer.from(b).toString('latin1').split
 test('Word: теги закрыты, картинки названы и лежат в файле, текст можно править', () => {
   for (const { DANNYE: D } of VSE) for (const o of VIDY) for (const t of ['', '<b>"& свой текст']) {
     const listy = vsyo(D, svoya(D, t));
-    const imena = [...new Set(listy.flatMap((l) => (l.karty ? l.karty.map(([, , i]) => `${l.id}-${i}`) : l.tip === 'drevo' ? ['drevo'] : l.kart ?? [])))];
+    const imena = [...new Set(listy.flatMap((l) => (l.znaki ? l.karty.map(([, , z]) => z) : l.karty ? l.karty.map(([, , i]) => `${l.id}-${i}`) : l.tip === 'drevo' ? ['drevo'] : l.kart ?? [])))];
     const f = chasti(docxProekt(listy, { ...o, cveta: D.cveta, akcent: D.akcent }, Object.fromEntries(imena.map((i) => [i, new Uint8Array([1, 2, 3])]))));
     for (const [imya, x] of Object.entries(f)) if (/\.(xml|rels)$/.test(imya)) {
       const stek = [];
