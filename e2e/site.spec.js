@@ -1998,6 +1998,31 @@ test('что нарисовать: карточка идеи открывает 
   await expect(fraza).toHaveText(slova);
 });
 
+test('подборки: отметки сужают список, кнопка выбирает из оставшихся, ссылка открывает отметку', async ({ page }) => {
+  for (const put of ['chto-sdelat-iz-bumagi/', 'chto-raspechatat/']) {
+    await page.goto(`shablony/${put}`);
+    const vidno = page.locator('.podborka-razdel a[data-m]:visible');
+    const vsego = await page.locator('.podborka-razdel a[data-m]').count();
+    const itog = page.locator('.podborka [role="status"]');
+    await expect(itog).toHaveText(new RegExp(`^Всего: ${vsego} ид`));
+    await expect(page.locator('h1')).toContainText(String(vsego));
+    const [a, b] = await page.locator('.podborka .chips button').evaluateAll((q) => q.slice(0, 2).map((k) => k.id));
+    await page.locator(`#${a}`).click();
+    await page.locator(`#${b}`).click();
+    const nado = await page.locator('.podborka-razdel a[data-m]').evaluateAll((q, m) => q.filter((k) => m.every((v) => k.dataset.m.split(' ').includes(v))).length, [a, b]);
+    expect(nado).toBeGreaterThan(0);
+    await expect(vidno).toHaveCount(nado);
+    await page.locator('[data-udivi]').click();
+    const adres = await page.locator('.podborka-vybor a').getAttribute('href');
+    expect(await vidno.evaluateAll((q) => q.map((k) => k.getAttribute('href')))).toContain(adres);
+    await page.getByRole('button', { name: 'Показать все' }).click();
+    await expect(vidno).toHaveCount(vsego);
+  }
+  await page.goto('shablony/chto-sdelat-iz-bumagi/#bez-kleya');
+  await expect(page.locator('#bez-kleya')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.podborka [role="status"]')).toHaveText(/^Подходит: \d+ ид/);
+});
+
 test('валентинка по ссылке: слова доходят до получателя, но не до счётчика', async ({ page, isMobile }) => {
   await page.addInitScript(() => {
     localStorage.setItem('knizhkoy-cookie', 'ok'); // счётчик включён, но наружу его не пускает beforeEach

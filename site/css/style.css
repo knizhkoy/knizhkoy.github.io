@@ -862,6 +862,18 @@ main:has(#albom:not([hidden])) .otpravit { display: none; }
 #katalog-out .btn { align-self: center; justify-self: center; }
 .picks img { aspect-ratio: 10 / 7; object-fit: contain; }
 
+/* Подборки: отметки и «Выбрать за меня» */
+.podborka { margin: 18px 0 8px; padding: 14px 18px; border: 3px solid #121212; border-radius: 4px; background: #fff; scroll-margin-top: 12px; }
+.podborka p { margin: 0; }
+.podborka-itog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 10px; }
+.podborka-sbros { min-height: 42px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.podborka-vybor { margin-top: 14px; }
+.podborka-vybor a { display: grid; grid-template-columns: 170px 1fr; column-gap: 16px; align-items: center; padding: 10px; border: 2px solid #121212; border-radius: 4px; background: #ffd200; color: inherit; text-decoration: none; }
+.podborka-vybor img { grid-row: span 2; display: block; width: 100%; height: auto; border-radius: 3px; background: #fff; }
+.podborka-vybor b { align-self: end; font-size: 21px; line-height: 1.2; }
+.podborka-vybor span { align-self: start; margin-top: 4px; }
+@media (max-width: 480px) { .podborka-vybor a { grid-template-columns: 120px 1fr; column-gap: 12px; } .podborka-vybor b { font-size: 18px; } }
+
 /* Набор масок */
 .nabor { margin: 18px 0; padding: 14px 18px; border: 3px solid #121212; border-radius: 4px; background: #fff; }
 .nabor h2 { margin-top: 0; }
