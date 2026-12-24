@@ -13,7 +13,9 @@ for (const f of readdirSync(new URL('../scripts/lib/', import.meta.url)).filter(
   test(`${f}: слова, предметы и загадки`, () => {
     assert.equal(new Set(ids).size, ids.length);
     const vParah = K.KARTY.filter((q) => !K.BEZ_PARY?.includes(q.id));
-    assert.equal(new Set(vParah.map((q) => q.veshch)).size, vParah.length, 'предметы в парах не повторяются');
+    // Одну еду могут есть несколько зверей: тогда предметы не повторяются только в пределах листа
+    if (!K.VESHCHI_POVTOR) assert.equal(new Set(vParah.map((q) => q.veshch)).size, vParah.length, 'предметы в парах не повторяются');
+    for (const p of K.PARY) assert.equal(new Set(p.map((id) => K.KARTY.find((q) => q.id === id)?.veshch)).size, p.length, `на листе два одинаковых предмета: ${p}`);
     for (const q of K.KARTY) {
       assert.ok(K.CHELOVEK[q.id] && PREDMETY[q.veshch], q.id);
       assert.equal(q.zagadka.length, 4, q.id);
