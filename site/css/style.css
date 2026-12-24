@@ -900,6 +900,12 @@ main:has(#albom:not([hidden])) .otpravit { display: none; }
 .gerb-view [data-pole] { cursor: pointer; }
 .po-kolonkam { columns: 4 150px; column-gap: 18px; margin: 4px 0 14px; padding: 0; list-style: none; }
 .po-kolonkam li { margin: 0 0 5px; break-inside: avoid; }
+.zagadki { columns: 3 236px; column-gap: 28px; margin: 14px 0 6px; padding: 0; list-style: none; }
+.wrap .zagadki li { margin: 0 0 20px; break-inside: avoid; }
+.zagadki b { display: block; }
+table.sheets.kto-chto :is(th, td) { padding: 6px 10px; text-align: left; vertical-align: top; }
+@media (max-width: 480px) { table.sheets.kto-chto { font-size: 14px; } table.sheets.kto-chto :is(th, td) { padding: 5px 6px; } }
+@media (max-width: 340px) { table.sheets.kto-chto { font-size: 12.4px; } table.sheets.kto-chto th { font-size: 11px; } table.sheets.kto-chto :is(th, td) { padding: 4px; } }
 #gerb-panel .name-note { margin: 0; }
 #gerb .semya-lenta :is(label, button) { width: 92px; font-size: 13px; }
 #gerb .semya-lenta#gerb-gotovye button { width: 118px; }
