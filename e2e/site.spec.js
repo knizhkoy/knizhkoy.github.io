@@ -1159,6 +1159,55 @@ test('библиотека: поиск и кнопки тем находят л�
   await expect(page.locator('#katalog-note')).toContainText('Ничего не нашлось');
 });
 
+test('герб семьи: поле выбирают прямо на щите, фамилия и знак попадают на лист, PDF из двух листов, обновление ничего не стирает', async ({ page }) => {
+  await page.goto('shablony/gerb-semi/', { waitUntil: 'networkidle' });
+  const [forma, list] = ['#gerb', '#gerb-view'].map((s) => page.locator(s));
+  const rasskaz = forma.getByLabel('Рассказ о гербе для второго листа');
+  await expect(list).toContainText('Герб нашей семьи');
+  await forma.getByLabel('Надпись сверху').fill('Герб семьи Ромашкиных');
+  await expect(list).toContainText('Герб семьи Ромашкиных');
+  await list.locator('path[data-pole="2"]').first().click({ force: true });
+  await expect(forma.locator('[name="pole"]:checked')).toHaveValue('2');
+  await forma.getByLabel('Знаки на щит').selectOption('zveri');
+  await forma.locator('[name="z"][value="lev"]').check();
+  await expect(rasskaz).toHaveValue(/Лев — /);
+  await rasskaz.fill(`${await rasskaz.inputValue()}\nЩит придумал папа.`);
+  await forma.locator('[name="delenie"][value="rassechyon"]').check(); // полей стало меньше, меняем последнее из оставшихся
+  await expect(forma.locator('[name="pole"]')).toHaveCount(2);
+  await expect(rasskaz).toHaveValue(/Щит придумал папа\.$/);
+  const wait = page.waitForEvent('download');
+  await forma.getByRole('button', { name: 'Скачать PDF' }).click();
+  const f = await wait;
+  expect(f.suggestedFilename()).toBe('Герб семьи Ромашкиных.pdf');
+  expect((await PDFDocument.load(readFileSync(await f.path()))).getPageCount()).toBe(2);
+
+  await page.reload();
+  await expect(list).toContainText('Герб семьи Ромашкиных');
+  await expect(rasskaz).toHaveValue(/Щит придумал папа\.$/);
+  await forma.getByRole('button', { name: 'Составить рассказ заново' }).click();
+  await expect(rasskaz).not.toHaveValue(/папа/);
+  await page.locator('.pics [data-gotovyy="smelaya"]').click(); // «Поправить» под готовым гербом
+  await expect(forma.locator('[name="shchit"][value="var"]')).toBeChecked();
+  await expect(list).toContainText('Герб семьи Ромашкиных');
+});
+
+test('герб класса: номер, девиз из списка на странице и герб наугад', async ({ page }) => {
+  await page.goto('shablony/gerb-klassa/', { waitUntil: 'networkidle' });
+  const [forma, list] = ['#gerb', '#gerb-view'].map((s) => page.locator(s));
+  await forma.locator('[data-gotovyy="klass-5"]').click();
+  await expect(list).toContainText('Герб 5 класса');
+  await forma.locator('[name="bukva"]').fill('5Б');
+  await expect(list).toContainText('5Б');
+  await page.locator('.devizy').getByRole('button', { name: 'Светим всем' }).click();
+  await expect(forma.getByLabel('Девиз на ленте')).toHaveValue('Светим всем');
+  await expect(list).toContainText('Светимвсем'); // буквы на ленте стоят по одной
+  await forma.getByLabel('Надпись сверху').fill('Герб 5 «Б»');
+  const bylo = await list.innerHTML();
+  await forma.getByRole('button', { name: 'Придумать за меня' }).click();
+  await expect.poll(() => list.innerHTML()).not.toBe(bylo);
+  await expect(list).toContainText('Герб 5 «Б»');
+});
+
 test('собери свою семью: людей добавляют и подписывают, PDF скачивается, обновление страницы ничего не стирает', async ({ page }) => {
   await page.goto('shablony/risunok-moya-semya/', { waitUntil: 'networkidle' });
   const [forma, list] = ['#semya', '#semya-view'].map((s) => page.locator(s));
@@ -1911,7 +1960,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'gerb-semi', 'gerb-klassa'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

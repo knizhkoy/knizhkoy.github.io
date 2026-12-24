@@ -872,25 +872,40 @@ main:has(#albom:not([hidden])) .otpravit { display: none; }
 .semya-view { position: sticky; top: 0; z-index: 3; margin: 0 0 14px; padding: 4px 0 8px; background: var(--bg); }
 .semya-view svg { display: block; width: 100%; height: auto; box-sizing: border-box; border: 2px solid #121212; border-radius: 4px; background: #fff; font-family: "PT Sans", Onest, sans-serif; }
 .semya-view [data-chel] { cursor: pointer; }
-#semya fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-#semya legend { padding: 0 0 7px; font-weight: 700; }
-#semya .btn { min-height: 44px; padding: 6px 14px; }
+:is(#semya, #gerb) fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+:is(#semya, #gerb) legend { padding: 0 0 7px; font-weight: 700; }
+:is(#semya, #gerb) .btn { min-height: 44px; padding: 6px 14px; }
 .semya-ryad { display: flex; flex-wrap: wrap; gap: 10px; }
-#semya .semya-ryad label { position: relative; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 6px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; cursor: pointer; }
-#semya .semya-ryad label:has(:checked) { background: #ffd200; }
-#semya .semya-ryad input, #semya .semya-lenta input, #semya .semya-cveta input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+:is(#semya, #gerb) .semya-ryad label { position: relative; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 6px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; cursor: pointer; }
+:is(#semya, #gerb) .semya-ryad label:has(:checked) { background: #ffd200; }
+:is(#semya, #gerb) .semya-ryad input, :is(#semya, #gerb) .semya-lenta input, :is(#semya, #gerb) .semya-cveta input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
 .semya-panel { display: grid; gap: 14px; padding: 12px 14px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
 .semya-panel:empty { display: none; }
 .semya-lenta { display: flex; gap: 8px; overflow-x: auto; padding: 2px 4px 10px 2px; }
-#semya .semya-lenta label, .semya-lenta button { position: relative; flex: none; display: block; width: 78px; padding: 4px 4px 6px; box-sizing: border-box; border: 2px solid #c9c5b8; border-radius: 4px; background: #fff; color: inherit; font: inherit; font-size: 13.5px; font-weight: 400; line-height: 1.15; text-align: center; cursor: pointer; }
-#semya .semya-lenta label:has(:checked) { border-color: #121212; box-shadow: 3px 3px 0 #ffd200; }
+:is(#semya, #gerb) .semya-lenta label, .semya-lenta button { position: relative; flex: none; display: block; width: 78px; padding: 4px 4px 6px; box-sizing: border-box; border: 2px solid #c9c5b8; border-radius: 4px; background: #fff; color: inherit; font: inherit; font-size: 13.5px; font-weight: 400; line-height: 1.15; text-align: center; cursor: pointer; }
+:is(#semya, #gerb) .semya-lenta label:has(:checked) { border-color: #121212; box-shadow: 3px 3px 0 #ffd200; }
 .semya-lenta button:hover, .semya-lenta button:focus-visible { border-color: #121212; }
 .semya-lenta button:disabled { opacity: 0.45; cursor: default; }
 .semya-lenta svg { display: block; width: 100%; height: auto; }
 .semya-cveta { display: flex; flex-wrap: wrap; gap: 10px; padding: 3px; }
-#semya .semya-cveta label { position: relative; width: 40px; height: 40px; box-sizing: border-box; border: 2px solid #121212; border-radius: 50%; background: var(--c); cursor: pointer; }
-#semya .semya-cveta label:has(:checked) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e5007d; }
-#semya :is(.semya-ryad, .semya-lenta, .semya-cveta) label:has(:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px; }
-#semya label.slide { display: grid; grid-template-columns: 4em 1fr; gap: 10px; align-items: center; }
-#semya label.slide input { min-height: 0; height: 32px; padding: 0; border: 0; accent-color: #e5007d; }
+:is(#semya, #gerb) .semya-cveta label { position: relative; width: 40px; height: 40px; box-sizing: border-box; border: 2px solid #121212; border-radius: 50%; background: var(--c); cursor: pointer; }
+:is(#semya, #gerb) .semya-cveta label:has(:checked) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e5007d; }
+:is(#semya, #gerb) :is(.semya-ryad, .semya-lenta, .semya-cveta) label:has(:focus-visible) { outline: 3px solid var(--cyan); outline-offset: 2px; }
+:is(#semya, #gerb) label.slide { display: grid; grid-template-columns: 4em 1fr; gap: 10px; align-items: center; }
+:is(#semya, #gerb) label.slide input { min-height: 0; height: 32px; padding: 0; border: 0; accent-color: #e5007d; }
 @media (min-width: 900px) { .semya-kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: start; } .semya-view { order: 2; top: 10px; } .semya-lenta { flex-wrap: wrap; overflow: visible; } }
+/* Герб: лист стоячий, на телефоне он занимает меньше половины экрана, остальное остаётся кнопкам */
+.gerb-view svg { width: auto; max-width: 100%; height: 44vh; min-height: 270px; margin: 0 auto; }
+.gerb-view [data-pole] { cursor: pointer; }
+.po-kolonkam { columns: 4 150px; column-gap: 18px; margin: 4px 0 14px; padding: 0; list-style: none; }
+.po-kolonkam li { margin: 0 0 5px; break-inside: avoid; }
+#gerb-panel .name-note { margin: 0; }
+#gerb .semya-lenta :is(label, button) { width: 92px; font-size: 13px; }
+#gerb .semya-lenta#gerb-gotovye button { width: 118px; }
+#gerb-gotovye img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+#gerb textarea { field-sizing: content; min-height: 120px; }
+.devizy { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.article .devizy li { margin: 0; }
+.devizy button { padding: 9px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.devizy button:hover, .devizy button:focus-visible { background: #ffd200; }
+@media (min-width: 900px) { .gerb-kit { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .gerb-view svg { height: calc(100vh - 34px); max-height: 800px; } #gerb-gotovye { max-height: 330px; overflow-y: auto; } } /* готовых два ряда, остальные прокруткой: до щита не надо листать экран */

@@ -1,5 +1,6 @@
 // Собери свою семью: людей добавляют, причёсывают и подписывают, рисунок виден сразу. PDF и картинка собираются в браузере, имена никуда не уходят.
 import { bukvy, figura, H, PREDEL, rasstavit, sobrat, spiskom, vSvg, W } from './engine/semya.js';
+import { holst, shrift } from './engine/holst.js';
 import { savePdf, savePng } from './save-pdf.js';
 import { goal } from './stats.js';
 
@@ -13,7 +14,6 @@ const NABORY = {
   chetvero: ['papa', 'devochka', 'mama', 'brat', 'kot'],
   bolshaya: ['babushka', 'papa', 'mama', 'dedushka', 'malchik', 'sestra', 'malysh', 'sobaka'],
 };
-const SHRIFT = 'PT Sans dlya semi';
 
 let D = null;
 let lyudi = [];
@@ -122,41 +122,11 @@ for (const n of ['nazvanie', 'fon', 'cvet', 'podpisi']) el[n].addEventListener('
 
 /* ---------- Файлы ---------- */
 
-const shrift = async () => { const r = await fetch(new URL('../fonts/PTSans-Bold.ttf', import.meta.url)); if (!r.ok) throw new Error('шрифт'); return r.arrayBuffer(); };
 async function vPdf(imya) {
-  const [{ semyaPdf }, b] = await Promise.all([import('./engine/semya-pdf.js'), shrift()]);
+  const [{ semyaPdf }, b] = await Promise.all([import('./engine/semya-pdf.js'), shrift('Bold')]);
   return semyaPdf(list(), cvetno(), b, imya);
 }
-async function vKartinku() {
-  document.fonts.add(await new FontFace(SHRIFT, await shrift(), { weight: '700' }).load());
-  const k = 8; // точек в миллиметре: 2376 × 1680, лист А4 печатается чётко
-  const c = Object.assign(document.createElement('canvas'), { width: W * k, height: H * k });
-  const g = c.getContext('2d');
-  g.fillStyle = '#ffffff';
-  g.fillRect(0, 0, c.width, c.height);
-  g.lineJoin = 'round';
-  g.lineCap = 'round';
-  g.textAlign = 'center';
-  for (const q of list()) {
-    if (q.d) {
-      const [x, y, m] = q.m;
-      g.setTransform(k * m, 0, 0, k * m, k * x, k * y);
-      const d = new Path2D(q.d);
-      if (q.fill) { g.fillStyle = q.fill; g.fill(d); }
-      if (q.stroke) { g.strokeStyle = q.stroke; g.lineWidth = q.lw / m; g.stroke(d); }
-      continue;
-    }
-    const { vnutri, kray, lw } = bukvy(q, cvetno());
-    g.setTransform(k, 0, 0, k, 0, 0);
-    g.font = `700 ${q.size}px "${SHRIFT}"`;
-    g.strokeStyle = kray;
-    g.lineWidth = lw;
-    g.strokeText(q.t, q.x, q.y);
-    g.fillStyle = vnutri;
-    g.fillText(q.t, q.x, q.y);
-  }
-  return c;
-}
+const vKartinku = () => holst(list(), { okno: [0, 0, W, H], k: 8, fon: '#ffffff', vid: (q) => bukvy(q, cvetno()) }); // 8 точек в миллиметре: лист А4 печатается чётко
 async function skachat(kuda) {
   const knopki = form.querySelectorAll('[type="submit"], [data-png]');
   knopki.forEach((b) => (b.disabled = true));

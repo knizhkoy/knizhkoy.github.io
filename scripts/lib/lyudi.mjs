@@ -174,7 +174,7 @@ export const KTO = {
 };
 
 const f = (n) => Math.round(n * 100) / 100;
-const chasti = (vse) => (vse ?? []).flat(9).map(({ d, c, lc, ch: chern, cvet: cv, blik, zapl }) => ({ d: d.replace(/-?\d*\.\d+/g, (n) => String(f(n))), ...(c ? { c } : {}), ...(lc ? { lc } : {}), ...(chern ? { ch: true } : {}), ...(cv ? { cvet: true } : {}), ...(blik ? { blik: true } : {}), ...(zapl ? { zapl: true } : {}) }));
+export const chasti = (vse) => (vse ?? []).flat(9).map(({ d, c, lc, ch: chern, cvet: cv, blik, zapl }) => ({ d: d.replace(/-?\d*\.\d+/g, (n) => String(f(n))), ...(c ? { c } : {}), ...(lc ? { lc } : {}), ...(chern ? { ch: true } : {}), ...(cv ? { cvet: true } : {}), ...(blik ? { blik: true } : {}), ...(zapl ? { zapl: true } : {}) }));
 const kazhdyy = (o, kak) => Object.fromEntries(Object.entries(o).map(([k, q]) => [k, kak(q)]));
 /** Всё, что нужно странице: ложится рядом с ней файлом lyudi.json. */
 export const dannye = () => ({

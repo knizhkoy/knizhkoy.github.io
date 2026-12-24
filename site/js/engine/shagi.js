@@ -7,7 +7,10 @@ function chast(q, vid, lw) {
   const c = (vid === 'gotovo' && q.lc) || TON[vid];
   const zaliv = (vid === 'gotovo' && q.c) || '#fff';
   if (q.blik) return `<path d="${q.d}" fill="#fff"/>`;
-  if (q.s) return `<text x="${q.x}" y="${q.y}" font-size="${q.size}" text-anchor="middle" font-weight="700" style="fill:${zaliv};stroke:${c};stroke-width:${f(lw * 0.8)};paint-order:stroke;stroke-linejoin:round">${q.s}</text>`;
+  if (q.s) {
+    const bukvy = q.size < 12 && (vid !== 'gotovo' || !q.c) ? c : zaliv; // обводка съедает мелкие буквы, они сплошные
+    return `<text x="${q.x}" y="${q.y}" font-size="${q.size}" text-anchor="middle" font-weight="700" style="fill:${bukvy}${bukvy === c ? '' : `;stroke:${c};stroke-width:${f(lw * 0.8)};paint-order:stroke;stroke-linejoin:round`}">${q.s}</text>`;
+  }
   if (q.cvet) return vid === 'gotovo' && q.c ? `<path d="${q.d}" fill="${q.c}"/>` : '';
   if (q.zapl) return `<path d="${q.d}" fill="${zaliv}"/>`;
   if (q.ch) return `<path d="${q.d}" fill="${(vid === 'gotovo' && q.c) || c}"/>`;
