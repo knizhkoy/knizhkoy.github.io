@@ -213,7 +213,6 @@ for (const [set, title, kind, ids] of SETS) {
     });
     (cards[set] ??= []).push(card(file, `${name}: ${labels.length} ${word(labels.length)}`, `Математическая раскраска ${title.replace('В пределах', 'в пределах').replace(/^(Умножение|Деление)$/, (m) => 'на ' + m.toLowerCase())}: ${name.toLowerCase().replace('дед мороз', 'Дед Мороз')}`));
   }
-  if (!process.env.STAT) jobs.push((p) => writePdf(p, `${N}${set}-vse.pdf`, `Математические раскраски: ${title.toLowerCase()}`, [...all.map((x) => x[0]), ...all.map((x) => x[1])]));
 }
 if (!process.env.STAT) {
   await run(jobs);

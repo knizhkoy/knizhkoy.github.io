@@ -226,16 +226,7 @@ const ALL = [...new Map(Object.values(THEMES).flatMap(([, list]) => list)).entri
 const queue = ALL.filter(([n]) => !only.length || only.includes(n));
 await Promise.all(Array.from({ length: 4 }, () => worker(queue)));
 await browser.close();
-// Вся тема одним файлом
-for (const [key, [title, list]] of Object.entries(THEMES)) {
-  if (only.length && !list.some(([n]) => only.includes(n))) continue;
-  const doc = await PDFDocument.create();
-  doc.setTitle(`Раскраски: ${title}`);
-  for (const [n] of list) doc.addPage((await doc.copyPages(await PDFDocument.load(pdfs[n] ?? readFileSync(`${OUT}raskraska-${n}.pdf`)), [0]))[0]);
-  const bytes = await doc.save();
-  writeFileSync(`${OUT}raskraski-${key}.pdf`, bytes);
-  console.log(`  ${title}: ${list.length} л., ${Math.round(bytes.length / 1024)} КБ`);
-}
+// Вся тема одним файлом складывается в браузере: site/js/sobrat.js
 console.log('  листов по одному:', ALL.length, Math.round(total / 1024), 'КБ');
 
 // Карточки на страницах: между метками <!-- raskraski:тема --> … <!-- /raskraski:тема -->
@@ -245,7 +236,7 @@ for (const file of ['index.html', ...Object.keys(PAGES).map((p) => `${p}/index.h
   const html = readFileSync(OUT + file, 'utf8').replace(/<!-- raskraski:(\w+)( \d+)? -->[\s\S]*?<!-- \/raskraski:\1 -->/g, (_, key, max = '') => {
     const [title, list] = THEMES[key];
     const items = (max ? list.slice(0, Number(max)) : list).map(([n, t]) => `    <li><a href="${up}raskraska-${n}.pdf" download><img src="${up}raskraska-${n}.webp" width="320" height="320" alt="Раскраска ${label(t)}" loading="lazy"><span>${t}</span></a><label><input type="checkbox" value="${n}"> в альбом</label></li>`).join('\n');
-    return `<!-- raskraski:${key}${max} -->\n  <ul class="pics">\n${items}\n  </ul>\n  <p><a class="btn" href="${up}raskraski-${key}.pdf" download>Скачать все ${list.length} одним файлом</a>${max && pageOf(key) ? ` <a class="btn" href="${up}${pageOf(key)}/">Посмотреть все ${list.length}</a>` : ''}</p>\n  <!-- /raskraski:${key} -->`;
+    return `<!-- raskraski:${key}${max} -->\n  <ul class="pics">\n${items}\n  </ul>\n  <p><button type="button" class="btn" data-put="${up}raskraska-" data-imya="raskraski-${key}" data-sobrat="${list.map(([n]) => n).join(' ')}">Скачать все ${list.length} одним файлом</button>${max && pageOf(key) ? ` <a class="btn" href="${up}${pageOf(key)}/">Посмотреть все ${list.length}</a>` : ''}</p>\n  <!-- /raskraski:${key} -->`;
   });
   writeFileSync(OUT + file, html);
   console.log('  страница', file);

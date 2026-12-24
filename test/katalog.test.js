@@ -31,6 +31,18 @@ test('на страницах раскрасок нет пустых серий'
   }
 });
 
+test('«скачать все одним файлом»: каждый лист из списка есть', () => {
+  let knopok = 0;
+  for (const p of readdirSync('site/shablony', { recursive: true }).map(String).filter((x) => x.endsWith('index.html'))) {
+    const html = readFileSync(`site/shablony/${p}`, 'utf8');
+    for (const [, put, , list] of html.matchAll(/data-put="([^"]+)" data-imya="([^"]+)" data-sobrat="([^"]+)">Скачать все/g)) {
+      knopok++;
+      for (const n of list.split(' ')) assert.ok(existsSync(new URL(`${put}${n}.pdf`, new URL(`../site/shablony/${p.replaceAll('\\', '/')}`, import.meta.url))), `${p}: ${n}`);
+    }
+  }
+  assert.ok(knopok > 100);
+});
+
 test('поиск находит по обычным словам', () => {
   for (const [q, word] of [
     ['как нарисовать ласточку', 'ласточку поэтапно'], ['как нарисовать герб', 'Как нарисовать герб семьи'], ['шаблон щита', 'Шаблон герба'], ['раскраска кот', 'Кот'], ['раскраски с машинами', 'машина'], ['календарь на январь 2027', 'Январь'], ['производственный календарь', 'Производственный'],

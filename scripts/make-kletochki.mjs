@@ -217,8 +217,6 @@ for (const level of Object.keys(UROVNI)) {
       await writeWebp(p, `${M}primery-${level}-${k.id}.webp`, mini(k, primery(k, level)));
     });
   }
-  const all = list.map((k) => primerSheets(k, level));
-  jobs.push((p) => writePdf(p, `${M}primery-${level}-vse.pdf`, `Раскраски с примерами: ${UROVNI[level][0].toLowerCase()}`, [...all.map((x) => x[0]), ...all.map((x) => x[1])]));
 }
 for (const s of [5, 7, 10]) {
   jobs.push(async (p) => {

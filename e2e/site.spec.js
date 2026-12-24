@@ -1544,6 +1544,20 @@ test('раскраски: выбранные листы скачиваются �
   await expect(page.locator('#albom')).toBeHidden();
 });
 
+test('«скачать все одним файлом» складывается на месте, ответы в конце', async ({ page }) => {
+  await page.goto('shablony/matematicheskie-raskraski/');
+  const knopka = page.locator('button[data-imya="uchastki-10-vse"]');
+  const wait = page.waitForEvent('download');
+  await knopka.click();
+  const d = await wait;
+  expect(d.suggestedFilename()).toBe('uchastki-10-vse.pdf');
+  expect((await PDFDocument.load(readFileSync(await d.path()))).getPageCount()).toBe(16); // восемь заданий и восемь ответов
+  await expect(knopka).toHaveText('Скачать все 8 одним файлом');
+  await page.route('**/uchastki-10-cvetok.pdf', (r) => r.abort());
+  await knopka.click();
+  await expect(page.locator('.ne-sobralos')).toHaveText('Не получилось. Проверьте интернет и попробуйте ещё раз.');
+});
+
 test('размер рисунка: 4 на листе, большой; «все» и альбом тоже', async ({ page }) => {
   await page.goto('shablony/raskraski/mashiny/');
   const get = async (what) => {
@@ -1553,7 +1567,7 @@ test('размер рисунка: 4 на листе, большой; «все»
     return [d.suggestedFilename(), (await PDFDocument.load(readFileSync(await d.path()))).getPageCount()];
   };
   const card = page.locator('.pics a[href$="raskraska-pozharnaya-mashina.pdf"]').first();
-  const vse = page.locator('main > p a.btn[download][href$="raskraski-mashiny.pdf"]');
+  const vse = page.locator('main > p button[data-imya="raskraski-mashiny"]');
   expect((await get(card))[0]).toBe('raskraska-pozharnaya-mashina.pdf');
   await page.getByLabel('4 на листе').check();
   expect(await get(card)).toEqual(['raskraska-pozharnaya-mashina-4-na-liste.pdf', 1]);

@@ -2,6 +2,7 @@
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
+import { legche } from './legche.mjs';
 import { CSS } from './listy.mjs';
 
 const total = { listov: 0, kb: 0 };
@@ -14,7 +15,7 @@ export async function writePdf(page, file, title, sheets) {
   while (doc.getPageCount() > sheets.length) doc.removePage(doc.getPageCount() - 1); // последний разрыв страницы даёт пустой лист
   if (doc.getPageCount() !== sheets.length) throw new Error(`${file}: страниц ${doc.getPageCount()}, а листов ${sheets.length}`);
   doc.setTitle(title);
-  const bytes = await doc.save();
+  const bytes = await legche(await doc.save());
   writeFileSync(file, bytes);
   total.listov += sheets.length;
   total.kb += bytes.length / 1024;

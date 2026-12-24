@@ -132,7 +132,7 @@ if (first) {
     try {
       const r = await fetch(a.href);
       if (!r.ok) throw new Error(a.href);
-      const name = a.href.split('/').pop().replace('.pdf', way === 'big' ? '-bolshaya.pdf' : `-${way}-na-liste.pdf`);
+      const name = a.href.split('/').pop().replace('.pdf', `${hvost()}.pdf`);
       savePdf(await resize(await r.arrayBuffer(), !nabor && !a.href.includes('-nabor') && !!a.closest('.pics, dialog')), name, a.closest('p, .pics li') || a);
       goal('download', { mode: 'razmer', kind: way });
     } catch (err) {
@@ -143,6 +143,9 @@ if (first) {
     }
   }, true);
 }
+
+/** Хвост к имени файла по выбранному размеру. */
+export const hvost = () => (way === '1' ? '' : way === 'big' ? '-bolshaya' : `-${way}-na-liste`);
 
 /** Разложить PDF так, как сейчас выбрано. copies — на листе одно и то же (карточка), иначе страницы подряд (альбом, «все»). */
 export async function resize(bytes, copies = false) {

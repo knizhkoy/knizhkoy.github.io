@@ -1,5 +1,6 @@
 // Альбом раскрасок: отметить картинки и скачать их одним PDF. Всё в браузере.
 import { resize } from './razmer.js';
+import { slozhit } from './sobrat.js';
 import { savePdf } from './save-pdf.js';
 import { goal } from './stats.js';
 
@@ -33,17 +34,8 @@ load.addEventListener('click', async () => {
   load.disabled = true;
   note.textContent = 'Собираю…';
   try {
-    const { PDFDocument } = await import('pdf-lib');
-    const out = await PDFDocument.create();
+    const out = await slozhit(chosen.map((n) => new URL(`../shablony/raskraski/raskraska-${n}.pdf`, import.meta.url)));
     out.setTitle('Альбом раскрасок');
-    const files = await Promise.all(
-      chosen.map(async (n) => {
-        const r = await fetch(new URL(`../shablony/raskraski/raskraska-${n}.pdf`, import.meta.url));
-        if (!r.ok) throw new Error(n);
-        return r.arrayBuffer();
-      }),
-    );
-    for (const f of files) out.addPage((await out.copyPages(await PDFDocument.load(f), [0]))[0]);
     savePdf(await resize(await out.save()), `Мой альбом раскрасок — ${chosen.length} ${word(chosen.length)}.pdf`, bar);
     note.textContent = 'Готово';
     goal('download', { mode: 'raskraski', kind: 'albom', pages: chosen.length });

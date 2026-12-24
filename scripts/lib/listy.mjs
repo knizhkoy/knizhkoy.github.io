@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
+import { legche } from './legche.mjs';
 import { PIC } from './risunki.mjs';
 import { placeWord } from '../../site/js/propisi-bukvy.js';
 import { composeMiniBook8 } from '../../site/js/engine/compose.js';
@@ -52,7 +53,7 @@ export async function publish(dir, sets, only, special = {}) {
       doc.addPage((await doc.copyPages(one, [0]))[0]);
     }
     const own = special[name];
-    const bytes = own ? await own.pdf(await doc.save()) : await doc.save();
+    const bytes = await legche(own ? await own.pdf(await doc.save()) : await doc.save());
     writeFileSync(`${dir}${name}.pdf`, bytes);
     // Картинка: альбомный лист — один, книжные — до двух рядом
     const tall = sheets[0].includes('height="297mm"');

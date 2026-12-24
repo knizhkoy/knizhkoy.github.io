@@ -50,7 +50,7 @@ let bar;
 addEventListener(
   'click',
   (e) => {
-    if (bar || !e.target.closest?.('a[download], a[data-pdf]') || !firstTime()) return;
+    if (bar || !e.target.closest?.('a[download], a[data-pdf], button[data-sobrat]') || !firstTime()) return;
     bar = document.createElement('div');
     bar.className = 'albom otpravit';
     bar.innerHTML = `<b>Пригодится и другим?</b><button class="btn" type="button">Отправить страницу</button>${menu ? '' : `<span>${soc}</span>`}<button class="btn" type="button" aria-label="Закрыть">✕</button>`;
@@ -61,6 +61,8 @@ addEventListener(
   },
   true, // раньше остальных: выбор размера и айфон забирают нажатие себе
 );
+
+if (document.querySelector('[data-sobrat]')) import('./sobrat.js'); // «Скачать все одним файлом»
 
 // Карточки с листами: лупа, чтобы рассмотреть лист до скачивания
 if (document.querySelector('.pics a[download]')) {
