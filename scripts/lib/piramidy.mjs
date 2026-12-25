@@ -37,25 +37,25 @@ const poluploskosti = (p) => {
 const mezhdu = (a, b, u, v) => a.map((q, k) => q + ((b[k] - q) * u) / (u - v));
 const srez = (p, s) => p.flatMap((a, i) => { const b = p[(i + 1) % p.length]; const [u, v] = [s(a), s(b)]; return [...(u >= 0 ? [a] : []), ...(u * v < 0 ? [mezhdu(a, b, u, v)] : [])]; });
 /** Линия внутри грани. По самому краю не ведём: там лежит сгиб, его пунктир должен быть виден. */
-const srezLin = (l, s) => {
+const srezLin = (l, s, otstup) => {
   const out = [];
   let tek = [];
   l.forEach((a, i) => {
-    const u = s(a) - 0.25;
-    if (i) { const b = l[i - 1]; const v = s(b) - 0.25; if (u * v < 0) tek.push(mezhdu(b, a, v, u)); if (u < 0 && tek.length) { out.push(tek); tek = []; } }
+    const u = s(a) - otstup;
+    if (i) { const b = l[i - 1]; const v = s(b) - otstup; if (u * v < 0) tek.push(mezhdu(b, a, v, u)); if (u < 0 && tek.length) { out.push(tek); tek = []; } }
     if (u >= 0) tek.push(a);
   });
   out.push(tek);
   return out.filter((q) => q.length > 1);
 };
 /** Фигуры рисунка → заливки и линии внутри грани g; m переводит рисунок на лист. */
-function polozhit(fig, m, kontur, chb) {
+export function polozhit(fig, m, kontur, chb, otstup = 0.25) {
   const storony = poluploskosti(kontur);
   return fig.flatMap((q) => {
     if (chb && q.stroke === '#fffefe') return [];
     const P = (q.p ?? q.l).map(m);
     const zalivka = q.p ? storony.reduce((s, f) => (s.length ? srez(s, f) : s), P) : [];
-    const linii = q.lw ? storony.reduce((s, f) => s.flatMap((l) => srezLin(l, f)), [q.p ? [...P, P[0]] : P]) : [];
+    const linii = q.lw ? storony.reduce((s, f) => s.flatMap((l) => srezLin(l, f, otstup)), [q.p ? [...P, P[0]] : P]) : [];
     return [...(zalivka.length > 2 ? [{ p: zalivka, fill: chb && q.fill !== CH ? '#ffffff' : q.fill }] : []), ...linii.map((l) => ({ l, stroke: chb ? CH : q.stroke, lw: chb ? min(q.lw, 0.8) : q.lw }))];
   });
 }
@@ -86,12 +86,12 @@ const cm = (v) => String(v / 10).replace('.', ',');
 
 /* ---------- Чем рисуем ---------- */
 /** Пояс поперёк грани; край niz(x) одинаков слева и справа, поэтому на соседних гранях линии сходятся. */
-const poyas = (y1, y2, fill, { verh = () => 0, niz = () => 0, lw = 0.5 } = {}) => { const X = pari(61).map((i) => -60 + i * 2); return mn([...X.map((x) => [x, y1 + verh(x)]), ...X.map((x) => [x, y2 + niz(x)]).reverse()], fill, lw); };
-const volny = (shag, h, f = 0) => (x) => h * abs(cos((PI * x) / shag + f));
-const zub = (shag, h) => (x) => { const u = (((x / shag) % 1) + 1) % 1; return h * abs(2 * u - 1); };
+export const poyas = (y1, y2, fill, { verh = () => 0, niz = () => 0, lw = 0.5 } = {}) => { const X = pari(61).map((i) => -60 + i * 2); return mn([...X.map((x) => [x, y1 + verh(x)]), ...X.map((x) => [x, y2 + niz(x)]).reverse()], fill, lw); };
+export const volny = (shag, h, f = 0) => (x) => h * abs(cos((PI * x) / shag + f));
+export const zub = (shag, h) => (x) => { const u = (((x / shag) % 1) + 1) % 1; return h * abs(2 * u - 1); };
 const nadp = (t, y, size, cvet = CH) => ({ t, x: 0, y, size, cvet });
-const glaz = (x, y, r = 2.6) => [kr(x, y, r, CH, 0.3), kr(x - r * 0.3, y - r * 0.35, r * 0.34, SP, 0)];
-const pryam = (x, y, w, h, fill, lw) => mn([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], fill, lw);
+export const glaz = (x, y, r = 2.6) => [kr(x, y, r, CH, 0.3), kr(x - r * 0.3, y - r * 0.35, r * 0.34, SP, 0)];
+export const pryam = (x, y, w, h, fill, lw) => mn([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], fill, lw);
 const fonG = (cvet) => mn([[-200, -5], [200, -5], [200, 400], [-200, 400]], cvet, 0);
 
 const LICA = [

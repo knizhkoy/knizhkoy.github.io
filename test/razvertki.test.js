@@ -6,6 +6,11 @@ import * as FIG from '../scripts/lib/razvertki-figur.mjs';
 import * as KON from '../scripts/lib/razvertki-konus.mjs';
 import * as KOR from '../scripts/lib/razvertki-korobki.mjs';
 import * as PIR from '../scripts/lib/razvertki-piramida.mjs';
+import * as CIL from '../scripts/lib/razvertki-cilindr.mjs';
+import * as PRI from '../scripts/lib/razvertki-prizma.mjs';
+import * as PAR from '../scripts/lib/razvertki-paral.mjs';
+import { CILINDRY, listCilindra, listShlyapy } from '../scripts/lib/cilindry.mjs';
+import { listKorpusa, PRIZMY, YASHCHIKI } from '../scripts/lib/korpusa.mjs';
 import { listPiramidy, PIRAMIDKI } from '../scripts/lib/piramidy.mjs';
 import { faktyKorobki, KOROBKI, korobkaNaA4, listyKorobki, sobratKorobku, UZORY } from '../site/js/engine/korobki.js';
 import { FIGURKI, KOLPAKI, listKonusa } from '../scripts/lib/konusy.mjs';
@@ -46,7 +51,7 @@ test('листы: чертёж не вылезает за край, большо
 });
 
 test('готовые листы и задания рисуются, а ответы верны', () => {
-  for (const { SPISOK, SHAGI, SCENA } of [KUB, FIG, KON, KOR, PIR]) {
+  for (const { SPISOK, SHAGI, SCENA } of [KUB, FIG, KON, KOR, PIR, CIL, PRI, PAR]) {
     for (const [, id, delat, kart] of SPISOK) assert.ok(!/NaN|undefined|Infinity/.test(delat().join('') + kart()), id);
     assert.ok(!/NaN|undefined/.test(SCENA[1]() + SHAGI.flatMap(([, f]) => f()).join('')));
     const alty = SPISOK.map((q) => q[5]);
@@ -112,5 +117,24 @@ test('пирамида: ответы «сложится ли», размеры �
     const l = listPiramidy(k, chb);
     assert.equal(l.length, 1, id);
     if (chb) for (const [, c] of l[0].matchAll(/(?:fill|stroke)[=:]"?(#[0-9a-f]{6})/g)) { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); assert.ok(Math.max(...v) - Math.min(...v) < 3, `${id}: на раскраске цвет ${c}`); }
+  }
+});
+
+test('цилиндр, призма, параллелепипед: стаканчик, 54 развёртки, размеры из текста, рисунки на одном листе', () => {
+  // Стаканчик: полоса и одно дно
+  const [cel, stakan, truba] = [true, 'niz', false].map((dno) => sobrat('cilindr', { d: 70, h: 100 }, { dno }));
+  assert.deepEqual([cel, stakan, truba].map((n) => n.chert.zalivka.length), [3, 2, 1]);
+  assert.match(svoystva(stakan).join('; '), /Площадь дна и боковой поверхности/);
+  // Коробка с тремя разными рёбрами: 54 развёртки, площадь у каждой одна и та же
+  const vse = [...PAR.vseRazvertki().values()];
+  assert.equal(vse.length, 54);
+  for (const l of vse) assert.equal(l.reduce((s, [, , w, h]) => s + w * h, 0), 22);
+  // «Самая большая из одного листа А4»
+  for (const [id, r, o] of [['cilindr', { d: 83, h: 83 }], ['cilindr', { d: 86, h: 86 }, { dno: 'niz' }], ['prizma', { n: 3, a: 80, h: 80 }], ['prizma', { n: 6, a: 48, h: 48 }], ['paral', { a: 96, b: 48, h: 48 }]]) assert.equal(listy(sobrat(id, r, o).chert).length, 1, id);
+  const risunki = [...Object.entries(CILINDRY).map(([id, k]) => [id, listCilindra, k]), ...Object.entries({ ...PRIZMY, ...YASHCHIKI }).map(([id, k]) => [id, listKorpusa, k]), ['shlyapa', (_, chb) => listShlyapy(chb), null]];
+  for (const [id, delat, k] of risunki) for (const chb of [false, true]) {
+    const l = delat(k, chb);
+    assert.equal(l.length, id === 'shlyapa' ? 2 : 1, id);
+    if (chb) for (const [, c] of l.join('').matchAll(/(?:fill|stroke)[=:]"?(#[0-9a-f]{6})/g)) { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); assert.ok(Math.max(...v) - Math.min(...v) < 3, `${id}: на раскраске цвет ${c}`); }
   }
 });

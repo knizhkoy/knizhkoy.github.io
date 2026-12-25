@@ -146,7 +146,7 @@ export function naprotiv(kletki) {
 export const shestaya = (pyat) => [...new Map(pyat.flatMap(krugom4).filter((c) => !pyat.some((q) => q[0] === c[0] && q[1] === c[1])).map((c) => [String(c), c])).values()].filter((c) => !nalozhilis([...pyat, c]).length);
 
 // ── Плоская раскладка: грани на листе и петли, по которым они складываются
-function razvernut({ V, F }, derevo) {
+export function razvernut({ V, F }, derevo) {
   const c = sred(V);
   const G = F.map((k) => {
     let p = k.map((i) => V[i]);
@@ -356,7 +356,8 @@ function pristroit(kontur, krugi) {
   }
   return c;
 }
-/** Боковая поверхность и круги. l — образующая, R — до мысленной вершины, r1 и r2 — основания; у цилиндра R нет. */
+/** Боковая поверхность и круги. l — образующая, R — до мысленной вершины, r1 и r2 — основания; у цилиндра R нет.
+    dno: true — оба круга, 'niz' — только нижний, как у стаканчика, false — ни одного. */
 function kruglyy({ r1, r2, l, R }, sKlapanami, dno = true) {
   const L = 2 * PI * r1;
   const det = { zalivka: [], rez: [], sgib: [], slova: [], tochki: [] };
@@ -367,15 +368,16 @@ function kruglyy({ r1, r2, l, R }, sKlapanami, dno = true) {
     det.zalivka.push(lomanaya(pryam, true));
     if (sKlapanami) {
       const k = min(9, l * 0.3);
-      const verh = dno ? zubcy(L, (s) => [s, 0], () => [0, -1]) : [[0, 0], [L, 0]];
+      const verh = dno === true ? zubcy(L, (s) => [s, 0], () => [0, -1]) : [[0, 0], [L, 0]];
       const niz = dno ? zubcy(L, (s) => [L - s, l], () => [0, 1]) : [[L, l], [0, l]];
       kontur = [...verh, [L + 9, k], [L + 9, l - k], ...niz];
       det.rez.push(lomanaya(kontur, true));
-      det.sgib.push(...[[[L, 0], [L, l]], ...(dno ? [[[0, 0], [L, 0]], [[0, l], [L, l]]] : [])].map((q) => lomanaya(q)));
+      det.sgib.push(...[[[L, 0], [L, l]], ...(dno === true ? [[[0, 0], [L, 0]]] : []), ...(dno ? [[[0, l], [L, l]]] : [])].map((q) => lomanaya(q)));
     } else {
       kontur = pryam;
       det.rez.push(lomanaya(pryam, true));
-      okruzhnosti.push({ c: [L / 2, -r1], r: r1 }, { c: [L / 2, l + r1], r: r1 });
+      if (dno !== 'niz') okruzhnosti.push({ c: [L / 2, -r1], r: r1 });
+      okruzhnosti.push({ c: [L / 2, l + r1], r: r1 });
     }
     det.slova.push({ t: `${cm(L)} см`, p: [L * 0.3, l - 5], ug: 0 }, { t: `${cm(l)} см`, p: [6, l / 2], ug: -90 });
   } else {
@@ -391,7 +393,7 @@ function kruglyy({ r1, r2, l, R }, sKlapanami, dno = true) {
     det.zalivka.push(sektor);
     if (sKlapanami) {
       const niz = dno ? zubcy(fi * R, (s) => na(O, R, a + s / R), (s) => na([0, 0], 1, a + s / R)) : duga(R, a, b);
-      const verh = ostryy ? [O] : !dno ? duga(Rm, b, a) : zubcy(fi * Rm, (s) => na(O, Rm, b - s / Rm), (s) => mul(na([0, 0], 1, b - s / Rm), -1), min(6, Rm * 0.3));
+      const verh = ostryy ? [O] : dno !== true ? duga(Rm, b, a) : zubcy(fi * Rm, (s) => na(O, Rm, b - s / Rm), (s) => mul(na([0, 0], 1, b - s / Rm), -1), min(6, Rm * 0.3));
       // Клапан вдоль прямого края: у вершины он начинается там, где не заденет другой край
       const zazor = sin(max(0.12, min(PI / 2, 2 * PI - fi)));
       const k = min(9, l * 0.25);
@@ -404,12 +406,12 @@ function kruglyy({ r1, r2, l, R }, sKlapanami, dno = true) {
       det.rez.push(lomanaya(kontur, true));
       det.sgib.push(lomanaya([na(O, R, b), nach]));
       if (dno) det.sgib.push([['M', na(O, R, a)], ['A', R, bolshoy, 1, na(O, R, b)]]);
-      if (dno && !ostryy) det.sgib.push([['M', na(O, Rm, b)], ['A', Rm, bolshoy, 0, na(O, Rm, a)]]);
+      if (dno === true && !ostryy) det.sgib.push([['M', na(O, Rm, b)], ['A', Rm, bolshoy, 0, na(O, Rm, a)]]);
     } else {
       kontur = [...(ostryy ? [O] : duga(Rm, b, a)), ...duga(R, a, b)];
       det.rez.push(sektor);
       okruzhnosti.push({ c: [0, R + r1], r: r1 });
-      if (!ostryy) okruzhnosti.push({ c: [0, Rm - r2], r: r2 });
+      if (!ostryy && dno !== 'niz') okruzhnosti.push({ c: [0, Rm - r2], r: r2 });
     }
     // Подпись образующей идёт вдоль правого края, угол стоит у вершины
     const sr = na(O, Rm + l * 0.55, a);
@@ -421,7 +423,7 @@ function kruglyy({ r1, r2, l, R }, sKlapanami, dno = true) {
     if (ostryy) det.slova.push({ t: `${chislo((fi * 180) / PI)}°`, p: [0, min(l * 0.45, 16 / max(0.3, sin(min(PI / 2, fi / 2))))], ug: 0 });
   }
   if (!dno) okruzhnosti.length = 0;
-  else if (sKlapanami) okruzhnosti.push(...pristroit(kontur, R && R - l < 0.5 ? [r1] : [r1, r2]));
+  else if (sKlapanami) okruzhnosti.push(...pristroit(kontur, dno === 'niz' || (R && R - l < 0.5) ? [r1] : [r1, r2]));
   for (const { c, r } of okruzhnosti) {
     det.zalivka.push(krugD(c, r));
     det.rez.push(krugD(c, r));
@@ -438,8 +440,8 @@ const mnogo = (n, a) => a / (2 * sin(PI / n)); // радиус окружнос�
 const vpis = (n, a) => a / (2 * tan(PI / n));
 const UGLY = { 3: 'треугольн', 4: 'четырёхугольн', 5: 'пятиугольн', 6: 'шестиугольн', 7: 'семиугольн', 8: 'восьмиугольн' };
 const pole = (id, imya, znach) => ({ id, imya, znach });
-/** Какой гранью готовая фигура стоит на столе; «v» — стоит на вершине, её так и рисуют в учебниках. Куб и коробка сложены уже прямо. */
-const NIZ_GRAN = { prizma: ({ n }) => n, piramida: ({ n }) => n, uspiramida: ({ n }) => n, cilindr: () => GLADKO, konus: () => GLADKO, uskonus: () => GLADKO, tetraedr: () => 0, dodekaedr: () => 0, oktaedr: () => 'v', ikosaedr: () => 'v' };
+/** Какой гранью готовая фигура стоит на столе; «v» — стоит на вершине, её так и рисуют в учебниках. Куб сложен уже прямо. */
+const NIZ_GRAN = { paral: () => 5, prizma: ({ n }) => n, piramida: ({ n }) => n, uspiramida: ({ n }) => n, cilindr: () => GLADKO, konus: () => GLADKO, uskonus: () => GLADKO, tetraedr: () => 0, dodekaedr: () => 0, oktaedr: () => 'v', ikosaedr: () => 'v' };
 const N = { id: 'n', imya: 'Сколько углов в основании', znach: 4, uglov: true };
 export const FIGURY = {
   kub: { imya: 'Куб', polya: [pole('a', 'Ребро', 50)] },
@@ -501,7 +503,7 @@ export function sobrat(id, svoi, { sKlapanami = true, variant = 0, dno = true } 
     const [r1, r2] = [r.d / 2, id === 'konus' ? 0 : (r.d2 ?? r.d) / 2];
     const l = hypot(r1 - r2, r.h);
     const R = r1 - r2 > 0.3 ? (l * r1) / (r1 - r2) : 0;
-    return { id, r, niz, G: vershinoyVverh(varianty[0], niz), gladko: GLADKO, chert: kruglyy({ r1, r2: r2 || r1, l, R }, sKlapanami, dno), skryt: dno ? [] : varianty[0].map((_, i) => i).slice(GLADKO), krug: { r1, r2, l, R, ugol: R ? (360 * r1) / R : 0 } };
+    return { id, r, niz, G: vershinoyVverh(varianty[0], niz), gladko: GLADKO, chert: kruglyy({ r1, r2: r2 || r1, l, R }, sKlapanami, dno), skryt: dno === 'niz' && id !== 'konus' ? [GLADKO + 1] : dno ? [] : varianty[0].map((_, i) => i).slice(GLADKO), krug: { r1, r2, l, R, ugol: R ? (360 * r1) / R : 0 } };
   }
   // Из раскладок берём ту, что просит меньше места
   const s = varianty.map((G) => ({ id, r, niz, G, chert: chertezh(G, sKlapanami) }));
@@ -509,8 +511,8 @@ export function sobrat(id, svoi, { sKlapanami = true, variant = 0, dno = true } 
   const pervyy = nuzhno.findIndex((m) => m >= 1);
   return s[pervyy >= 0 ? pervyy : nuzhno.indexOf(max(...nuzhno))];
 }
-/** Линии гранёной фигуры. */
-export function chertezh(G, sKlapanami) {
+/** Линии гранёной фигуры. dlin — сколько разных рёбер подписать. */
+export function chertezh(G, sKlapanami, dlin = 4) {
   const kl = sKlapanami ? klapany(G) : [];
   // У очень низкой широкой фигуры щели между гранями бывают уже любого клапана
   const det = { bezKlapana: sKlapanami ? pary(G).length - kl.length : 0, zalivka: G.map((g) => lomanaya(g.p, true)), rez: [], sgib: [], slova: [], nomera: [], oblasti: [...G, ...kl].map((g) => g.p), tochki: [...G, ...kl].flatMap((g) => g.p) };
@@ -533,7 +535,7 @@ export function chertezh(G, sKlapanami) {
     if (ug < -89.99) ug += 180;
     return { p: add(p, mul(n, otstup)), ug };
   };
-  for (const { l, a, b, c } of dliny.slice(0, 4)) det.slova.push({ t: `${cm(l)} см`, ...vnutr(a, b, c, 0.5, l < 22 ? 3.4 : 5), melko: l < 22 });
+  for (const { l, a, b, c } of dliny.slice(0, dlin)) det.slova.push({ t: `${cm(l)} см`, ...vnutr(a, b, c, 0.5, l < 22 ? 3.4 : 5), melko: l < 22 });
   kl.forEach((q, i) => {
     const [g, j] = q.para.find(([x, y]) => x !== q.g || y !== q.i);
     const [a, b] = rebroNa(G, g, j);
@@ -547,7 +549,7 @@ export function svoystva({ id, r, G, krug: q, skryt = [] }) {
   let [S, V] = [0, 0];
   const lishnee = [];
   if (q) {
-    S = (skryt.length ? 0 : PI * (q.r1 * q.r1 + q.r2 * q.r2)) + PI * q.l * (q.r1 + q.r2);
+    S = (skryt.includes(GLADKO) ? 0 : PI * (q.r1 * q.r1 + (skryt.length ? 0 : q.r2 * q.r2))) + PI * q.l * (q.r1 + q.r2);
     V = (PI * r.h * (q.r1 * q.r1 + q.r1 * q.r2 + q.r2 * q.r2)) / 3;
     if (id === 'cilindr') lishnee.push(`Боковая поверхность: прямоугольник ${cm(2 * PI * q.r1)} × ${cm(r.h)} см`);
     else lishnee.push(`Образующая ${cm(q.l)} см`, `Угол сектора ${chislo(q.ugol)}°`);
@@ -561,7 +563,7 @@ export function svoystva({ id, r, G, krug: q, skryt = [] }) {
       lishnee.push(`Апофема ${cm(ap)} см`, `Боковое ребро ${cm(reb)} см`);
     }
   }
-  return [...lishnee, `Площадь ${skryt.length ? 'боковой ' : ''}поверхности ${chislo(S / 100)} см²`, `Объём ${chislo(V / 1000)} см³`];
+  return [...lishnee, `Площадь ${skryt.includes(GLADKO) ? 'боковой ' : skryt.length ? 'дна и боковой ' : ''}поверхности ${chislo(S / 100)} см²`, `Объём ${chislo(V / 1000)} см³`];
 }
 /** «Куб, ребро 5 см» — подпись на листе и имя файла. */
 export function podpis({ id, r }) {

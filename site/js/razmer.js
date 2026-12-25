@@ -12,7 +12,7 @@ const HINT = {
 // Схемы и шаблоны сгибов уменьшать незачем: у лягушки и коробочки выбор стоит ниже, над цветными листами
 const cvetnye = /(lyagushka|korobochka)-iz/.test(location.pathname) && document.querySelector('#cvetnye');
 // У рисунков по шагам размер не нужен. У масок, букв и цифр для вырезания он свой, а лист в клетку и в линейку должен остаться в точном размере
-const first = /\/(maski|konvert-iz-bumagi|konus-iz-bumagi|piramida-iz-bumagi|kormushka-dlya-ptic|razvertk\w+-\w+|list-v-\w+|(bukvy|cifry)-dlya-\w+)\//.test(location.pathname) || document.querySelector('[data-risuem]') ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]') && !(cvetnye && ul.compareDocumentPosition(cvetnye) & 4));
+const first = /\/(maski|konvert-iz-bumagi|konus-iz-bumagi|cilindr-iz-bumagi|piramida-iz-bumagi|kormushka-dlya-ptic|razvertk\w+-\w+|list-v-\w+|(bukvy|cifry)-dlya-\w+)\//.test(location.pathname) || document.querySelector('[data-risuem]') ? null : [...document.querySelectorAll('.pics')].find((ul) => ul.querySelector('a[download][href$=".pdf"]') && !(cvetnye && ul.compareDocumentPosition(cvetnye) & 4));
 let nabor = false;
 // Кукла с нарядами — один набор на нескольких страницах; большая там своя, целиком на листе, без швов
 if (/bumazhnaya-kukla/.test(location.pathname)) {

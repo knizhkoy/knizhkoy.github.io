@@ -1486,6 +1486,22 @@ test('пирамида: частый размер заполняет чертё�
   expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(1);
 });
 
+test('цилиндр: стаканчик с одним донышком по ссылке, список донышек, PDF', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('shablony/cilindr-iz-bumagi/', { waitUntil: 'networkidle' });
+  await expect(page.locator('input[name="razmer"]')).toHaveCount(0);
+  await expect(page.locator('#razv-fakty')).toContainText('Площадь поверхности');
+  await page.getByRole('link', { name: 'стаканчик 7 × 10' }).click();
+  await expect(page.locator('#razvertka [name="d"]')).toHaveValue('7');
+  await expect(page.locator('#razvertka [name="dno"]')).toHaveValue('niz');
+  await expect(page.locator('#razv-fakty')).toContainText('Площадь дна и боковой поверхности');
+  const wait = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Скачать PDF' }).click();
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(1);
+  await page.locator('#razvertka [name="dno"]').selectOption('net');
+  await expect(page.locator('#razv-fakty')).not.toContainText('Площадь дна');
+});
+
 test('коробка по своим размерам: чертёж, узор с надписью, PDF, уменьшить до А4', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('shablony/razvertka-korobki/', { waitUntil: 'networkidle' });

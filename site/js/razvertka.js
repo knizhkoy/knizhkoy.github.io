@@ -16,7 +16,9 @@ const id = () => pole('figura').value;
 /** «5,5» из поля → миллиметры; пусто или не число — размер по умолчанию. */
 const chislo = (t) => Number(String(t).trim().replace(',', '.')) * 10;
 const svoi = () => Object.fromEntries(FIGURY[id()].polya.map((p) => [p.id, p.uglov ? Number(pole(p.id).value) : chislo(pole(p.id).value)]));
-const nastroyki = () => ({ sKlapanami: pole('klapany').checked, variant: Number(pole('variant')?.value ?? 0), dno: pole('dno')?.checked ?? true });
+/** Дно: галочка на странице про конус, список «два, одно, ни одного» на странице про цилиндр. */
+const dno = () => { const p = pole('dno'); return p?.type === 'checkbox' ? p.checked : { niz: 'niz', net: false }[p?.value] ?? true; };
+const nastroyki = () => ({ sKlapanami: pole('klapany').checked, variant: Number(pole('variant')?.value ?? 0), dno: dno() });
 
 function pokazat() {
   const { t, yaw, pitch } = scena;
@@ -114,6 +116,7 @@ const p = new URLSearchParams(location.search);
 const iz = [...form.querySelectorAll('input[name="figura"]')].find((r) => r.value === p.get('f'));
 if (iz) {
   iz.checked = true;
+  if (p.get('dno') && pole('dno')?.options) pole('dno').value = p.get('dno');
   polya.innerHTML = polyaHtml(iz.value, razmery(iz.value, Object.fromEntries(FIGURY[iz.value].polya.map((q) => [q.id, q.uglov ? p.get(q.id) : chislo(p.get(q.id) ?? '')]))));
 }
 chertit();
