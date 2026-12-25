@@ -8,24 +8,24 @@ import { L, P, rule, sheet, text } from './listy.mjs';
 import { karandash, listok, stol } from './stol.mjs';
 import { SCENY } from './alfavit-stihi.mjs';
 
-const f1 = (v) => Number(v.toFixed(2));
-const cvetom = (c) => ` style="fill:${c}"`;
+export const f1 = (v) => Number(v.toFixed(2));
+export const cvetom = (c) => ` style="fill:${c}"`;
 /** Гласные красные, согласные синие, знаки серые: [буква, подложка, рамка]. */
 const VID = { g: ['#d81e45', '#fdecef', '#f0a9b7'], s: ['#2462bd', '#eaf1fc', '#a9c3ea'], z: ['#5d6673', '#eff1f4', '#bcc3cd'] };
 const BELO = ['#222', '#fff', '#777'];
 const kraski = (q, cvetno) => (cvetno ? VID[q.vid] : BELO);
 /** Самый крупный размер, при котором строка входит в ширину. */
-const vmesti = (t, size, w) => f1(Math.min(size, w / shirina(t, 1, true)));
+export const vmesti = (t, size, w) => f1(Math.min(size, w / shirina(t, 1, true)));
 /** Общий размер для всех пар «Аа»: самые широкие тоже входят, и строка ровная. */
 const rovno = (size, w) => Math.min(...ALFAVIT.map((q) => vmesti(q.b + q.m, size, w)));
 const ris = (slovo, x, y, w, h, cvetno = true, lw = 0.35) => vSvg(narisovat([{ k: slovo, a: 0, b: 0 }], RVSE, [x, y, w, h], { bolshe: Math.max(w, h), cvetno, lw }));
 /** Слово, в котором нужная буква жирная и цветная. */
 const slovoS = (slovo, q, x, y, size, c) => { const i = slovo.indexOf(q.m); return `<text x="${x}" y="${y}" font-size="${size}">${slovo.slice(0, i)}<tspan font-weight="700" style="fill:${c}">${q.m}</tspan>${slovo.slice(i + 1)}</text>`; };
-const pole = (x, y, w, h, [, fon, ramka], r = 2.5, lw = 0.5) => `<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="${r}" fill="${fon}" stroke="${ramka}" stroke-width="${lw}"/>`;
+export const pole = (x, y, w, h, [, fon, ramka], r = 2.5, lw = 0.5) => `<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="${r}" fill="${fon}" stroke="${ramka}" stroke-width="${lw}"/>`;
 const vStroki = (t, n) => t.split(' ').reduce((a, s) => { const p = a.at(-1); if (p && `${p} ${s}`.length <= n) a[a.length - 1] = `${p} ${s}`; else a.push(s); return a; }, []);
-const abzac = (t, x, y, size, n, cls = 'l', shag = 1.35, extra = '') => vStroki(t, n).map((s, i) => text(s, x, f1(y + i * size * shag), size, cls, extra)).join('');
-const zagolovok = (t, podpis = '', w = 210, size = 10) => text(t, w / 2, 22, vmesti(t, size, w - 24)) + (podpis ? text(podpis, w / 2, 30.5, f1(Math.min(4.8, (w - 24) / shirina(podpis, 1, false))), 's') : '');
-const zvezda = (x, y, r, c = '#ffd34d', k = '#c99700') => `<path d="${Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5 - Math.PI / 2; const q = i % 2 ? r * 0.45 : r; return `${i ? 'L' : 'M'}${f1(x + q * Math.cos(a))} ${f1(y + q * Math.sin(a))}`; }).join('')}Z" fill="${c}" stroke="${k}" stroke-width=".5" stroke-linejoin="round"/>`;
+export const abzac = (t, x, y, size, n, cls = 'l', shag = 1.35, extra = '') => vStroki(t, n).map((s, i) => text(s, x, f1(y + i * size * shag), size, cls, extra)).join('');
+export const zagolovok = (t, podpis = '', w = 210, size = 10) => text(t, w / 2, 22, vmesti(t, size, w - 24)) + (podpis ? text(podpis, w / 2, 30.5, f1(Math.min(4.8, (w - 24) / shirina(podpis, 1, false))), 's') : '');
+export const zvezda = (x, y, r, c = '#ffd34d', k = '#c99700') => `<path d="${Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5 - Math.PI / 2; const q = i % 2 ? r * 0.45 : r; return `${i ? 'L' : 'M'}${f1(x + q * Math.cos(a))} ${f1(y + q * Math.sin(a))}`; }).join('')}Z" fill="${c}" stroke="${k}" stroke-width=".5" stroke-linejoin="round"/>`;
 const bukvy = (ot, do_) => ALFAVIT.slice(nomer(ot) - 1, nomer(do_));
 
 /* ---------- Плакаты ---------- */
@@ -91,8 +91,8 @@ export function zakladki() {
 export const naPartu = () => sheet(L, Array.from({ length: 5 }, (_, k) => { const y = 10 + k * 37.500; return `<rect x="10" y="${y}" width="277" height="37.500" class="cut"/>${ALFAVIT.map((q, i) => { const [r, n] = [i < 17 ? 0 : 1, i < 17 ? i : i - 17]; const [x, yy] = [f1(14 + n * 16.300 + r * 8), y + 13 + r * 17.500]; return text(q.b + q.m, f1(x + 4.6), yy, 8.6, 'b', cvetom(VID[q.vid][0])) + text(q.n, f1(x + 4.6), yy + 4.2, 3, 's'); }).join('')}`; }).join(''), false);
 
 /* ---------- Задания ---------- */
-const kvadrat = (x, y, w, h = w) => `<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="2" fill="#fff" stroke="#8b96b8" stroke-width=".5" stroke-dasharray="1.800 1.500"/>`;
-const otvetom = (t, x, y, size) => text(t, x, y, size, 'b', cvetom('#d81e45'));
+export const kvadrat = (x, y, w, h = w) => `<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="2" fill="#fff" stroke="#8b96b8" stroke-width=".5" stroke-dasharray="1.800 1.500"/>`;
+export const otvetom = (t, x, y, size) => text(t, x, y, size, 'b', cvetom('#d81e45'));
 export function propuski() {
   const list = (zag, podp, v, net, zerno) => {
     const r = sluchay(zerno); const pusto = new Set();
@@ -207,7 +207,7 @@ export const LISTY = [
 
 /* ---------- Картинки страницы ---------- */
 const vnutri = (s) => s.replace(/<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-const naStole = (s, x, y, h, ug, [w0, h0] = [210, 297]) => { const k = h / h0; return listok(x, y, w0 * k, h, ug, `<g transform="translate(${f1((-w0 * k) / 2)} ${f1(-h / 2)}) scale(${f1(k * 1000) / 1000})">${vnutri(s)}</g>`); };
+export const naStole = (s, x, y, h, ug, [w0, h0] = [210, 297]) => { const k = h / h0; return listok(x, y, w0 * k, h, ug, `<g transform="translate(${f1((-w0 * k) / 2)} ${f1(-h / 2)}) scale(${f1(k * 1000) / 1000})">${vnutri(s)}</g>`); };
 export const svgGlavnaya = () => stol(`${naStole(listSceny(ALFAVIT[0]), 432, 176, 268, 5)}${naStole(kartochki(true)[2], 318, 206, 236, -5)}${naStole(plakatKartinki(true), 146, 178, 322, -3)}${karandash(236, 334, -6, '#e2574c', 88)}${karandash(392, 330, 7, '#3b7dc4', 74)}`);
 export function svgKarty() {
   const kubik = (q, x, y, ug, s) => `<g transform="translate(${x} ${y}) rotate(${ug})"><rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" rx="5" fill="${VID[q.vid][1]}" stroke="${VID[q.vid][0]}" stroke-width="1.600"/><text x="0" y="${f1(s * 0.29)}" font-size="${f1(s * 0.82)}" font-weight="700" style="fill:${VID[q.vid][0]}">${q.b}</text></g>`;

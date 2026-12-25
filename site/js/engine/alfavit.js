@@ -81,14 +81,14 @@ export const VIDY_ZAPISI = {
 export const sluchay = (zerno) => { let h = zerno >>> 0 || 1; return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; h = (h + 0x9e3779b9) >>> 0; return h / 4294967296; }; };
 export const peremeshat = (a, r = Math.random) => { const s = [...a]; for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } return s; };
 
-/** Лабиринт из букв: дорога от А до Я идёт по соседним клеткам, ложных поворотов на нужную букву рядом нет. */
-export function labirint(w, h, zerno) {
+/** Лабиринт из букв: дорога от первой до последней идёт по соседним клеткам, ложных поворотов на нужную букву рядом нет. */
+export function labirint(w, h, zerno, ryad = ALFAVIT.map((q) => q.b)) {
   const r = sluchay(zerno);
   const sosedi = (k) => { const [x, y] = [k % w, Math.floor(k / w)]; return [x > 0 && k - 1, x < w - 1 && k + 1, y > 0 && k - w, y < h - 1 && k + w].filter((v) => v !== false); };
   for (let popytka = 0; popytka < 4000; popytka++) {
     const put = [Math.floor(r() * w)];
     const byli = new Set(put);
-    while (put.length < 33) {
+    while (put.length < ryad.length) {
       const kuda = sosedi(put.at(-1)).filter((k) => !byli.has(k));
       if (!kuda.length) break;
       // где меньше свободных клеток вокруг, туда и идём: дорога реже упирается в угол
@@ -96,12 +96,12 @@ export function labirint(w, h, zerno) {
       const k = kuda.sort((a, b) => svobodno(a) - svobodno(b) + (r() - 0.5) * 3)[0];
       put.push(k); byli.add(k);
     }
-    if (put.length < 33 || Math.floor(put.at(-1) / w) !== h - 1) continue;
+    if (put.length < ryad.length || Math.floor(put.at(-1) / w) !== h - 1) continue;
     const pole = Array(w * h).fill('');
-    put.forEach((k, i) => { pole[k] = ALFAVIT[i].b; });
-    const verno = (k) => sosedi(k).every((q) => !pole[q] || Math.abs(nomer(pole[q]) - nomer(pole[k])) !== 1 || (byli.has(k) && byli.has(q) && Math.abs(put.indexOf(k) - put.indexOf(q)) === 1));
+    put.forEach((k, i) => { pole[k] = ryad[i]; });
+    const verno = (k) => sosedi(k).every((q) => !pole[q] || Math.abs(ryad.indexOf(pole[q]) - ryad.indexOf(pole[k])) !== 1 || (byli.has(k) && byli.has(q) && Math.abs(put.indexOf(k) - put.indexOf(q)) === 1));
     if (!put.every(verno)) continue;
-    for (let k = 0; k < pole.length; k++) if (!pole[k]) for (const q of peremeshat(ALFAVIT, r)) { pole[k] = q.b; if (q.n > 1 && q.n < 33 && verno(k)) break; }
+    for (let k = 0; k < pole.length; k++) if (!pole[k]) for (const b of peremeshat(ryad, r)) { pole[k] = b; if (b !== ryad[0] && b !== ryad.at(-1) && verno(k)) break; }
     return { pole, put };
   }
   throw new Error('лабиринт не сложился');

@@ -2,6 +2,13 @@
 .azbuka { margin: 14px 0 22px; padding: 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
 .azbuka-bukvy { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; }
 .azbuka-bukvy button { min-height: 46px; padding: 0; border: 2px solid transparent; border-radius: 4px; font: 700 24px "PT Sans", Onest, sans-serif; cursor: pointer; }
+.azbuka-bukvy.abc { grid-template-columns: repeat(13, 1fr); }
+#azbuka-kartochka .kart-slova b, #azbuka-kartochka .kart-slova small { display: block; }
+.alf-form input[type="text"] { width: 100%; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-size: 20px; box-sizing: border-box; }
+.spell { display: flex; flex-wrap: wrap; gap: 6px; min-height: 92px; }
+.spell span { display: grid; min-width: 58px; padding: 4px 8px 6px; border-radius: 4px; text-align: center; }
+.spell b { font: 700 30px/1.2 "PT Sans", Onest, sans-serif; }
+.spell i { font-style: normal; font-size: 14.5px; color: #333; }
 .bv-g { background: #fdecef; color: #c4163b; }
 .bv-s { background: #eaf1fc; color: #2059ad; }
 .bv-z { background: #eceff3; color: #4f5865; }
@@ -37,7 +44,7 @@
 .stihi-bukv dd + dd { color: #5b5b5b; font-size: .94em; }
 @media (max-width: 640px) {
   .azbuka { padding: 8px; }
-  .azbuka-bukvy { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .azbuka-bukvy, .azbuka-bukvy.abc { grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .azbuka-bukvy button { min-height: 42px; font-size: 21px; }
   #azbuka-kartochka { grid-template-columns: 1fr; padding: 10px; }
   #azbuka-kartochka .para { font-size: 82px; padding: 0 0 6px; }
@@ -47,5 +54,8 @@
   .azbuka .hod .btn { padding-inline: 6px; text-align: center; }
   .azbuka .hod [data-golos] { grid-column: 1 / -1; order: 3; }
   .alf-form .btn { margin: 0 8px 8px 0; }
-  .alf-tablica th, .alf-tablica td { padding: 6px 4px; font-size: 14px; letter-spacing: 0; }
+  table.alf-tablica.sheets :is(th, td) { padding: 6px 4px; font-size: 14px; letter-spacing: 0; }
+  table.alf-tablica.sheets th { padding-inline: 2px; font-size: 11px; }
+  .alf-tablica td { overflow-wrap: anywhere; }
+  .alf-tablica :is(th, td):first-child, .alf-tablica.abc :is(th, td):nth-child(5) { display: none; } /* номер и звуки на телефоне не помещаются, они есть в карточке буквы */
 }
