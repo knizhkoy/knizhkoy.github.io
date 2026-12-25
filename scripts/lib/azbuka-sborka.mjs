@@ -10,7 +10,7 @@ export async function sobrat(papka, imya, tolko, { KARTINKI, LISTY, svgGlavnaya,
   const nado = (chto) => !tolko || tolko === chto;
   const P = `site/shablony/${papka}/`;
   mkdirSync(P, { recursive: true });
-  if (nado('json')) writeFileSync(`${P}kartinki.json`, JSON.stringify(KARTINKI));
+  if (KARTINKI && nado('json')) writeFileSync(`${P}kartinki.json`, JSON.stringify(KARTINKI));
   const pdf = LISTY.flatMap((q) => [[q.id, q.n, q.listy], ...(q.raskraska ? [[`${q.id}-chb`, `${q.n}: ${q.slovo.toLowerCase()}`, q.raskraska]] : [])]);
   await run([
     ...(nado('listy') ? pdf.map(([id, n, f]) => (page) => writePdf(page, `${P}${id}.pdf`, n, f())) : []),

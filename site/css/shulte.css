@@ -1,0 +1,32 @@
+/* Таблицы Шульте: тренажёр на экране и предпросмотр своих листов */
+.shulte { margin: 14px 0 22px; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.shulte-vybor { display: grid; gap: 10px; margin: 0 0 10px; }
+.shulte-vybor label { display: grid; gap: 4px; font-weight: 600; }
+.shulte-vybor select { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+.shulte-galki { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; }
+.shulte-galki label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.shulte-galki input { width: 22px; height: 22px; margin: 0; accent-color: #b30062; }
+#sh-schet { margin: 12px 0 10px; text-align: center; font-size: 1.2em; font-weight: 700; min-height: 1.5em; }
+#sh-pole { --n: 5; display: grid; margin-inline: auto; grid-template-columns: repeat(var(--n), 1fr); width: 100%; max-width: 560px; aspect-ratio: 1; box-sizing: border-box; border: 2px solid #121212; background: #121212; gap: 1px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#sh-pole [data-i] { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: #121212; font: 700 calc(min(560px, 100vw - 76px) / var(--n) * .46) / 1 "PT Sans", Onest, sans-serif; cursor: pointer; }
+#sh-pole .kr { background: #fdecef; color: #d81e45; }
+#sh-pole.s-centrom .centr { background: #ffe27a; }
+#sh-pole.s-zakraskoy .est { background: #d9efdd; color: #8aa892; }
+#sh-pole [data-i]:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+#sh-pole .mimo { animation: sh-mimo .5s; }
+@keyframes sh-mimo { 0%, 60% { background: #f6b3c0; } }
+.shulte-start { grid-column: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; background: #fffdf3; text-align: center; font-size: 1.15em; }
+.article .shulte .btn { margin: 0; }
+.article .shulte-niz { margin: 12px 0 0; text-align: center; }
+#sh-itog { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; }
+#sh-itog p { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
+#sh-itog ul { margin: 8px 0 0; padding-left: 20px; }
+.shulte-listy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 620px; margin: 16px 0; padding: 0; list-style: none; }
+.article .shulte-listy li { margin: 0; }
+.shulte-listy svg { display: block; width: 100%; height: auto; border: 1px solid #c9c5b8; background: #fff; font-family: "PT Sans", Onest, sans-serif; }
+.shulte-knopki { display: flex; flex-wrap: wrap; gap: 10px; }
+.article .shulte-knopki > .btn { margin: 0; }
+table.normy { width: auto; }
+@media (min-width: 720px) { .shulte-vybor { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .shulte { padding: 10px; } .shulte-galki { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { #sh-pole .mimo { animation-timing-function: step-end; } }

@@ -2227,6 +2227,35 @@ test('Найди отличия: нажатие по картинке, пром�
   await expect(karta.first().locator('img')).toHaveAttribute('src', 'kosmos.webp');
 });
 
+test('Таблицы Шульте: таймер, ошибка, серия из пяти с подсчётом, свои листы в PDF', async ({ page }) => {
+  await page.goto('shablony/tablicy-shulte/');
+  const schet = page.locator('#sh-schet');
+  const proyti = async () => { await page.click('[data-start]'); const n = await page.locator('#sh-pole [data-i]').count(); for (let i = 0; i < n; i++) await page.click(`#sh-pole [data-i="${i}"]`); };
+  await page.selectOption('#sh-vid', 'chisla-3');
+  await page.click('[data-start]');
+  await expect(schet).toHaveText('Ищите: 1');
+  await page.click('#sh-pole [data-i="8"]'); // девятка вместо единицы
+  await expect(schet).toHaveText('Ищите: 1');
+  for (let i = 0; i < 9; i++) await page.click(`#sh-pole [data-i="${i}"]`);
+  await expect(schet).toContainText('ошибок: 1');
+  await page.selectOption('#sh-seriya', '5');
+  for (let k = 0; k < 5; k++) await proyti();
+  await expect(page.locator('#sh-itog')).toContainText('Среднее время (ЭР)');
+  await expect(page.locator('[data-start]')).toHaveText('Ещё одна серия');
+  await page.selectOption('#sh-vid', 'gorbov-7');
+  await page.click('[data-start]');
+  await page.click('#sh-pole [data-i="0"]');
+  await expect(schet).toHaveText('Ищите: 24 красную');
+  await page.selectOption('#shulte-form [name="vid"]', 'rus-5');
+  await page.fill('#shulte-form [name="listov"]', '3');
+  await expect(page.locator('#shulte-note')).toContainText('Таблиц: 12');
+  const wait = page.waitForEvent('download');
+  await page.click('#shulte-form [type="submit"]');
+  const file = await wait;
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Таблица Шульте с буквами.pdf');
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(3);
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
