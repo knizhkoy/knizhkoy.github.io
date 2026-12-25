@@ -2390,6 +2390,42 @@ test('Разбор слова: поиск, шаги с подсказкой, с�
   expect((await wait).suggestedFilename()).toBe('Разбор слова по составу.pdf');
 });
 
+test('Фонетический разбор: слово из словарика, своё слово с ударением, тренажёр и лист', async ({ page }) => {
+  await page.goto('shablony/foneticheskiy-razbor/');
+  await expect(page.locator('#fn-schet')).toHaveText('Слово 1 из 5');
+  const karta = page.locator('#fn-karta');
+  await page.fill('#fn-slovo', 'Солнце');
+  await page.click('#fn-poisk button');
+  await expect(karta).toContainText('солн-це, 2 слога');
+  await expect(karta).toContainText('6 б., 5 зв.');
+  await expect(karta.locator('tr')).toHaveCount(6);
+  await page.check('#fn-polno');
+  await expect(karta).toContainText('согласный, глухой парный, твёрдый парный');
+  await page.fill('#fn-slovo', 'барсучок');
+  await page.click('#fn-poisk button');
+  await expect(karta).toContainText('Где ударение');
+  await page.click('#fn-karta [data-u="6"]');
+  await expect(karta).toContainText('бар-су-чок, 3 слога');
+  await page.fill('#fn-slovo', 'вьЮга');
+  await page.click('#fn-poisk button');
+  await page.click('[data-samomu]');
+  await expect(page.locator('#fn-schet')).toHaveText('Разбираем слово');
+  await page.click('#fn-pole [data-u="4"]');
+  await expect(page.locator('#fn-otvet')).toContainText('Не совсем');
+  await page.click('#fn-pole [data-u="2"]');
+  await page.click('#fn-varianty [data-v="[в’]"]');
+  await page.click('#fn-varianty [data-v="[й’у]"]');
+  await page.click('#fn-varianty [data-v="5"]');
+  await expect(page.locator('#fn-otvet')).toHaveText('Верно, хоть и не с первого раза.');
+  await expect(page.locator('#fn-itog')).toContainText('5 б., 5 зв.');
+  await page.selectOption('#fonetika-form [name="nabor"]', 'svoi');
+  await page.fill('#fonetika-form [name="svoi"]', 'солнце, барсучок');
+  await expect(page.locator('#fonetika-note')).toContainText('Поставьте ударение большой буквой');
+  const wait = page.waitForEvent('download');
+  await page.click('#fonetika-form [type="submit"]');
+  expect((await wait).suggestedFilename()).toBe('Фонетический разбор.pdf');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2649,7 +2685,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

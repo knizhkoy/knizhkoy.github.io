@@ -14,7 +14,7 @@ const slov = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'слово' : [2, 
 let nachato = false;
 const nachali = () => { if (!nachato) { nachato = true; goal('play', { igra: 'sostav' }); } };
 
-const karta = (q) => `<p>${shemaHtml(q.r, q.ch)}</p><p>${opisanie(q.r)[0].toUpperCase()}${opisanie(q.r).slice(1)}.</p>${q.o ? `<p>Однокоренные слова: ${q.o}.</p>` : ''}${q.p ? `<p>${q.p}.</p>` : ''}${q.r2 ? `<p>Бывает и так${q.p2 ? ` (${q.p2})` : ''}: ${opisanie(q.r2)}.</p>` : ''}`;
+const karta = (q) => `<p>${shemaHtml(q.r, q.ch)}</p><p>${opisanie(q.r)[0].toUpperCase()}${opisanie(q.r).slice(1)}.</p>${q.f ? `<p>Начальная форма: ${q.f}.</p>` : ''}${q.o ? `<p>Однокоренные слова: ${q.o}.</p>` : ''}${q.p ? `<p>${q.p}.</p>` : ''}${q.r2 ? `<p>Бывает и так${q.p2 ? ` (${q.p2})` : ''}: ${opisanie(q.r2)}.</p>` : ''}`;
 
 /* ---------- Найти слово ---------- */
 const [poisk, vvod, otvetPoiska] = [$('ss-poisk'), $('ss-slovo'), $('ss-karta')];

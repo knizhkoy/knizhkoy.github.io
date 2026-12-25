@@ -1,0 +1,42 @@
+/* Фонетический разбор: карточка как в тетради, буквы тренажёра. Рамки, поля и листы берутся из sostav.css */
+/* Знак ударения есть не во всех шрифтах сайта, системный ставит его ровно над буквой */
+.fon-slovo b, .fon-tr, .fon-zvuki, .fon-slovar, .fon-udar { font-family: "PT Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.fon-slovo { margin: 0; }
+.fon-slovo b { font-size: clamp(1.6rem, 8vw, 2.5rem); line-height: 1.15; }
+.fon-slovo span { color: #595959; white-space: nowrap; }
+.sostav-otvet .fon-tr, .fon-tr { margin: 2px 0 8px; font-size: 1.35em; font-weight: 700; color: #b30062; }
+.article .fon-zvuki { width: auto; margin: 0; border-collapse: collapse; font-size: 1em; }
+.article .fon-zvuki td { padding: 3px 10px 3px 0; border: 0; border-bottom: 1px solid #e4dfd0; background: none; vertical-align: top; }
+.article .fon-zvuki td:first-child { min-width: 1.1em; font-weight: 700; }
+.article .fon-zvuki td:nth-last-child(2) { font-weight: 700; white-space: nowrap; }
+.sostav-otvet .fon-itog, .fon-itog { margin: 8px 0; font-weight: 700; }
+.fon-pochemu { margin: 0 0 8px; padding-left: 1.2em; }
+.article .fon-pochemu li { margin: 0 0 2px; }
+.fon-galka { display: flex !important; grid-template-columns: none; align-items: center; gap: 8px; margin: 10px 0 0; font-weight: 400 !important; }
+.sostav .fon-galka input { flex: none; width: 22px; min-height: 22px; height: 22px; margin: 0; }
+.fon-bukvy { display: flex; justify-content: center; width: 100%; }
+.fon-bukvy > * { flex: 0 1 46px; min-width: 0; min-height: 62px; margin: 0; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: #121212; font: 700 clamp(1.25rem, 6.6vw, 2.5rem) / 62px "PT Sans", Onest, sans-serif; text-align: center; }
+.fon-bukvy button { border-color: #d8b800; background: #fff6d6; cursor: pointer; }
+.fon-bukvy button:hover, .fon-bukvy button:focus-visible { background: #ffe9a6; }
+.fon-bukvy .eta { border-color: #b30062; background: #fdecef; }
+.fon-bukvy .ud { position: relative; }
+.fon-bukvy .ud::after { content: ""; position: absolute; left: 50%; top: 5px; width: 3px; height: 11px; background: #b30062; transform: rotate(28deg); }
+#fn-schet { margin: 14px 0 6px; font-weight: 700; text-align: center; }
+#fn-pole { display: grid; align-content: center; min-height: 96px; padding: 10px 4px; background: #fffdf3; }
+#fn-pole[hidden], #fn-vopros[hidden], #fn-varianty[hidden] { display: none; }
+#fn-vopros { min-height: 3.1em; margin: 10px 0; }
+#fn-varianty { display: flex; flex-wrap: wrap; gap: 10px; min-height: 52px; margin: 0 0 10px; }
+.article #fn-varianty .btn { min-width: 64px; margin: 0; }
+#fn-otvet { min-height: 1.6em; margin: 0 0 10px; font-weight: 600; }
+#fn-otvet.net { color: #c4183c; }
+#fn-otvet.da { color: #1d7a37; }
+.fon-obrazcy { display: grid; gap: 14px; margin: 14px 0 20px; padding: 0; list-style: none; }
+.article .fon-obrazcy li.karta { min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid #d8d3c4; border-radius: 4px; background: #fff; }
+.fon-obrazcy .fon-pochemu { font-size: .95em; }
+#fn-itog { margin-bottom: 14px; }
+.fon-slovar { margin: 0 0 16px; padding: 0; list-style: none; }
+.article .fon-slovar li { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; padding: 5px 0; border-bottom: 1px solid #e4dfd0; }
+.fon-slovar b { color: #b30062; }
+.fon-slovar span { color: #595959; }
+@media (min-width: 720px) { .fon-obrazcy { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .fon-obrazcy { grid-template-columns: 1fr 1fr 1fr; } }
