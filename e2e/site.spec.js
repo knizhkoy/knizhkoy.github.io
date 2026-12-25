@@ -2295,6 +2295,37 @@ test('Словарные слова: вставить буквы, ошибка �
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(2);
 });
 
+test('Диктанты: голос диктует по шагам, проверка находит ошибки, свой текст', async ({ page }) => {
+  // Настоящего русского голоса на проверочном сервере нет: поддельный записывает, что ему дали прочитать
+  await page.addInitScript(() => {
+    window.skazano = [];
+    window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+    Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [{ lang: 'ru-RU' }], cancel() { clearTimeout(this.t); }, speak(f) { window.skazano.push(f.text); this.t = setTimeout(() => f.onend?.(), 10); }, addEventListener() {} } });
+  });
+  await page.goto('shablony/diktanty-2-klass/');
+  await expect(page.locator('#dk-klass')).toHaveValue('2');
+  const schet = page.locator('#dk-schet');
+  await expect(schet).toContainText('Чудеса в лесу');
+  await page.click('#dk-diktovat');
+  await expect(schet).toContainText('Предложение 1 из 5');
+  for (let i = 0; i < 40 && await page.locator('#dk-dalshe').isVisible(); i++) await page.locator('#dk-dalshe').click();
+  await expect(schet).toContainText('Диктант записан');
+  expect(await page.evaluate(() => window.skazano[0])).toBe('Ваня и Катя шли в чащу.');
+  await page.fill('#dk-pole', 'Ваня и Катя шли в чящу. У реки шумели камыши. На пеньке прыгала птичка. У ёлки дети нашли шишки. Чудесный был день!');
+  await page.click('#dk-proverit');
+  const itog = page.locator('#dk-itog');
+  await expect(itog).toContainText('1 ошибка в словах, 0 в знаках препинания.');
+  await expect(itog).toContainText('«4»');
+  await expect(itog.locator('del')).toHaveText('чящу');
+  await page.click('a[data-diktant="2-3-2"]');
+  await expect(schet).toContainText('Подарок');
+  await page.selectOption('#dk-klass', 'svoi');
+  await page.fill('#dk-svoi textarea', 'Пошёл дождь.');
+  await page.fill('#dk-pole', 'Пошёл дождь.');
+  await page.click('#dk-proverit');
+  await expect(itog).toContainText('Без ошибок!');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2554,7 +2585,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

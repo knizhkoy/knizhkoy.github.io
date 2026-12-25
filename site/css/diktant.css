@@ -1,0 +1,26 @@
+/* Диктанты: тренажёр с голосом, тексты и проверка */
+.dik { margin: 14px 0 22px; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.dik label { display: grid; gap: 4px; font-weight: 600; }
+.dik label[hidden] { display: none; }
+.dik-vybor { display: grid; gap: 10px; margin-bottom: 10px; }
+.dik select, .dik textarea { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+.dik textarea { resize: vertical; line-height: 1.6; }
+#dk-pole { font-size: 1.15em; }
+#dk-schet { min-height: 3em; margin: 12px 0 6px; font-weight: 700; }
+.dik-vremya { height: 6px; margin: 0 0 10px; border-radius: 3px; background: #f0ece0; overflow: hidden; }
+.dik-vremya i { display: block; width: 0; height: 100%; background: #2f7d4f; }
+@keyframes dik-polosa { from { width: 100%; } to { width: 0; } }
+.article .dik-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.article .dik-knopki[hidden] { display: none; }
+.article .dik-knopki .btn { margin: 0; }
+.article .dik-niz { margin: 12px 0 0; }
+#dk-itog { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; }
+#dk-itog p { margin: 0 0 8px; }
+.dik-tekst { font: 1.2em / 1.75 "PT Sans", Onest, sans-serif; overflow-wrap: anywhere; }
+.dik-tekst b { color: #1d7a37; }
+.dik-tekst del { color: #c4183c; }
+.dik-tekst .znak { padding: 0 .18em; background: #ffe9a6; }
+.dik-karta { display: flex; gap: 16px; align-items: flex-start; }
+.dik-karta img { flex: none; width: 130px; height: 130px; border-radius: 8px; }
+@media (min-width: 720px) { .dik-vybor { grid-template-columns: 1fr 1.7fr 1fr; } #dk-schet { min-height: 1.5em; } }
+@media (max-width: 640px) { .dik { padding: 10px; } .dik-karta { display: flow-root; } .dik-karta img { float: right; width: 104px; height: 104px; margin: 0 0 8px 12px; } }
