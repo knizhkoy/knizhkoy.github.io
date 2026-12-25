@@ -12,10 +12,10 @@ import { abzac as abz, f1, kartinka, naStole, vpisat, zagolovok, zagruzit } from
 const abzac = (t, ...o) => abz(t.replace(/ – /g, '\u00a0– '), ...o);
 const [KR, SIN, ZEL] = ['#c2185b', '#1f5fae', '#1d7a37'];
 const cvet = (c) => ` style="fill:${c}"`;
-const ramka = (x, y, w, h, fon) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="3" fill="${fon}"/>`;
-const krug = (t, x, y, r = 5.2) => `<circle cx="${x}" cy="${f1(y)}" r="${r}" fill="#ffd200" stroke="#222" stroke-width=".5"/>${text(t, x, f1(y + r * 0.4), f1(r * 1.15))}`;
+export const ramka = (x, y, w, h, fon) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="3" fill="${fon}"/>`;
+export const krug = (t, x, y, r = 5.2) => `<circle cx="${x}" cy="${f1(y)}" r="${r}" fill="#ffd200" stroke="#222" stroke-width=".5"/>${text(t, x, f1(y + r * 0.4), f1(r * 1.15))}`;
 const bol = (t) => t[0].toUpperCase() + t.slice(1);
-const imya = (otv, y = 35) => (otv ? '' : `${text('Имя', 15, y, 4.6, 's l')}${rule(25, 108, y + 0.6)}${text('Дата', 118, y, 4.6, 's l')}${rule(130, 195, y + 0.6)}`);
+export const imya = (otv, y = 35) => (otv ? '' : `${text('Имя', 15, y, 4.6, 's l')}${rule(25, 108, y + 0.6)}${text('Дата', 118, y, 4.6, 's l')}${rule(130, 195, y + 0.6)}`);
 const Z = Object.fromEntries(ZONY.map((z) => [z.id, z]));
 const SEM = ZONY.filter((z) => z.id !== 'gory').map((z) => z.id);
 export const CVET = { arktika: '#e3f1fa', tundra: '#eaf1e2', tayga: '#dcefe0', les: '#e6f4d6', step: '#fdf3cd', pustynya: '#fde6cc', subtropiki: '#fbdde6', gory: '#ebe6f5' };
@@ -45,7 +45,7 @@ const lenta = () => sheet(P, `${zagolovok('Природные зоны с сев
 ${SEM.map((id, i) => { const y = 24 + i * 37; const k = KRATKO[id]; return `${ramka(17, y, 181, 35.4, CVET[id])}${scena(id, 19, y + 1.6, 43)}${krug(i + 1, 12, y + 17.700, 4.200)}${vpisat(Z[id].n, 66, y + 9.4, 6.6, 128, 'b l')}${abzac(k.lenta, 66, y + 16.6, 130, 4.9, 5.8)[0]}${vpisat(`Здесь живут: ${k.zhiv.split(', ').slice(0, 4).map((t) => t.toLowerCase()).join(', ')}.`, 66, y + 30.6, 4.5, 130, 'l')}`; }).join('')}`);
 
 /* ---------- Карточки ---------- */
-const setka = (n, kol, [w, h], y0, risovat) => { const ryadov = Math.ceil(n / kol); return `${Array.from({ length: kol - 1 }, (_, i) => `<path class="cut" d="M${f1((210 - w * kol) / 2 + (i + 1) * w)} ${f1(y0)}V${f1(y0 + ryadov * h)}"/>`).join('')}${Array.from({ length: ryadov + 1 }, (_, i) => `<path class="cut" d="M8 ${f1(y0 + i * h)}H202"/>`).join('')}${Array.from({ length: n }, (_, i) => risovat(i, (210 - w * kol) / 2 + (i % kol) * w, y0 + Math.floor(i / kol) * h)).join('')}`; };
+export const setka = (n, kol, [w, h], y0, risovat) => { const ryadov = Math.ceil(n / kol); return `${Array.from({ length: kol - 1 }, (_, i) => `<path class="cut" d="M${f1((210 - w * kol) / 2 + (i + 1) * w)} ${f1(y0)}V${f1(y0 + ryadov * h)}"/>`).join('')}${Array.from({ length: ryadov + 1 }, (_, i) => `<path class="cut" d="M8 ${f1(y0 + i * h)}H202"/>`).join('')}${Array.from({ length: n }, (_, i) => risovat(i, (210 - w * kol) / 2 + (i % kol) * w, y0 + Math.floor(i / kol) * h)).join('')}`; };
 const PO12 = [0, 12, 24, 36, 48, 60].map((n) => sluchay(VSE, 7).slice(n, n + 12));
 const kartKto = () => [
   ...PO12.map((c) => sheet(P, setka(c.length, 3, [64, 68], 12.5, (i, x, y) => `${kartinka(c[i].k, f1(x + 7), f1(y + 2.500), 50)}${vpisat(c[i].n, f1(x + 32), f1(y + 61), 5.6, 58)}`))),
@@ -72,7 +72,7 @@ const BUKVY = ['а', 'б', 'в'];
 const varianty = (q, n) => { const v = [q.da, ...q.net]; const s = (n * 2 + q.v.length) % 3; return [...v.slice(s), ...v.slice(0, s)]; };
 const galka = (o, j, x, y) => `<rect x="${f1(x)}" y="${f1(y - 3.3)}" width="3.800" height="3.800" fill="#fff" stroke="#555" stroke-width=".4"/>${text(`${BUKVY[j]}) ${o}`, f1(x + 6), f1(y), 4.8, 'l')}`;
 /** Короткие варианты стоят в строку, длинные столбиком; свободное место делим между вопросами поровну. */
-const testLista = (vse, nazv, chto) => [false, true].map((otv) => {
+export const testLista = (vse, nazv, chto) => [false, true].map((otv) => {
   const bloki = vse.map((q, i) => {
     const v = varianty(q, i); const dl = v.map((o) => shirina(`а) ${o}`, 4.8) + 13);
     return (y) => {

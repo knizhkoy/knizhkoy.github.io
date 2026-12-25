@@ -1,0 +1,30 @@
+/* Цепи питания. Тренажёр и поля берутся из sostav.css и chasti.css */
+.cp-cep { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 10px 0; padding: 0 28px 0 0; list-style: none; }
+.article .cp-cep li { position: relative; flex: 0 1 124px; min-width: 88px; margin: 0; padding: 0 0 6px; border: 2px solid #121212; border-radius: 4px; background: #fff; text-align: center; }
+.cp-cep li:not(:last-child)::after { content: "→"; position: absolute; right: -28px; top: 34px; width: 24px; font: 700 24px/1 Onest, sans-serif; text-align: center; }
+.cp-cep img { display: block; width: 100%; height: auto; }
+.cp-cep b { display: block; padding: 0 4px; font-size: 15px; line-height: 1.25; }
+.cp-cep small { display: block; padding: 2px 4px 0; font-size: 12.5px; line-height: 1.25; color: #555; }
+.article .cp-cep .cp-pusto { border-style: dashed; background: #fffdf3; }
+.cp-pusto i { display: grid; place-items: center; aspect-ratio: 1; font: 700 44px/1 Onest, sans-serif; }
+.cp-vybor { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.cp-vybor button { padding: 0 0 6px; border: 2px solid #121212; border-radius: 4px; background: #fff; color: inherit; font: 600 15px/1.25 Onest, sans-serif; cursor: pointer; }
+.cp-vybor button:is(:hover, :focus-visible) { background: #ffe9a6; }
+.cp-vybor img { display: block; width: 100%; height: auto; }
+.cp-vybor span { display: block; padding: 2px 4px 0; }
+#cp-vopros { margin: 12px 0 6px; }
+#cp-slova:empty, #cp-note:empty { display: none; }
+#tr-pole .cp-cep { justify-content: center; width: 100%; }
+#tr-pole .cp-cep li { flex-basis: 112px; }
+.cp-odin img { display: block; width: 180px; height: auto; margin: 0 auto; }
+.cp-primery { margin: 12px 0 20px; padding: 0; list-style: none; }
+.article .cp-primery > li { margin: 0; padding: 12px 0; border-bottom: 1px solid #e4dfd0; }
+.cp-primery p { margin: 6px 0 0; }
+.cp-primery .cp-cep { margin: 0; }
+.article .cp-primery .cp-cep li { flex-basis: 104px; }
+.cp-primery button { margin: 6px 0 0; padding: 4px 0; border: 0; background: none; color: #1f5fae; font: inherit; text-decoration: underline; cursor: pointer; }
+.cp-roli { display: grid; gap: 12px; margin: 14px 0; padding: 0; list-style: none; }
+.article .cp-roli li { display: grid; grid-template-columns: 96px 1fr; gap: 4px 14px; align-items: center; margin: 0; padding: 8px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.cp-roli img { display: block; width: 96px; height: auto; }
+.cp-roli b { display: block; }
+@media (max-width: 480px) { .cp-cep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 22px; padding-right: 22px; } .article .cp-cep li { min-width: 0; } .cp-cep li:not(:last-child)::after { right: -23px; top: 26px; width: 20px; font-size: 20px; } .cp-cep b { padding: 0 1px; font-size: 13px; } .cp-cep small { padding: 2px 1px 0; font-size: 11.5px; } }

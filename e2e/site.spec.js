@@ -2589,6 +2589,39 @@ test('Природные зоны: тренажёр проходится до к
   }
 });
 
+test('Цепи питания: своя цепь собирается и скачивается, тренажёр проходится в каждом виде заданий', async ({ page }) => {
+  await page.goto('shablony/cepi-pitaniya/');
+  await expect(async () => { await page.selectOption('#cp-mesto', { label: 'Арктика' }); await expect(page.locator('#cp-vybor button').first()).toBeVisible({ timeout: 1000 }); }).toPass();
+  for (let i = 0; i < 6 && await page.locator('#cp-vybor button').count(); i++) await page.locator('#cp-vybor button').first().click();
+  await expect(page.locator('#cp-vopros')).toContainText('Цепь готова');
+  expect(await page.locator('#cp-pole li').count()).toBeGreaterThan(2);
+  const wait = page.waitForEvent('download');
+  await page.click('#cp-skachat');
+  const file = await wait;
+  expect(file.suggestedFilename()).toBe('Цепь питания Арктики.pdf');
+  const pdf = await PDFDocument.load(readFileSync(await file.path()));
+  expect(pdf.getPageCount()).toBe(2);
+  // Готовая цепь из примеров открывается в конструкторе
+  await page.locator('#lug + ul [data-cep]').first().click();
+  await expect(page.locator('#cp-mesto')).toHaveValue('1');
+  await expect(page.locator('#cp-pole li')).toHaveCount(3);
+
+  const [itog, schet] = [page.locator('#tr-itog'), page.locator('#tr-schet')];
+  for (const vid of ['propusk', 'oshibka', 'pitanie', 'sobrat']) {
+    await expect(async () => { await page.selectOption('#tr-skolko', '5'); await page.selectOption('#tr-nabor', vid); await expect(schet).toHaveText('Задание 1 из 5', { timeout: 1000 }); }).toPass();
+    for (let i = 0; i < 5; i++) {
+      for (let n = 0; n < 20 && await itog.isHidden(); n++) { // пробуем варианты, пока вопрос не сменится
+        const bylo = await page.locator('#tr-pole').innerHTML();
+        const v = page.locator('#tr-varianty button');
+        for (let j = 0; j < await v.count(); j++) { await v.nth(j).click(); if (await itog.isVisible() || await page.locator('#tr-pole').innerHTML() !== bylo) break; }
+      }
+      await expect(itog).toBeVisible();
+      await page.click('#tr-knopki [data-k="dalshe"]');
+    }
+    await expect(schet).toContainText('Готово');
+  }
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2848,7 +2881,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях
