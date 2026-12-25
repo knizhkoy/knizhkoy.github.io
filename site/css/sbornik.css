@@ -1,0 +1,22 @@
+/* Фразеологизмы, загадки, пословицы, скороговорки. Рамки, поля и тренажёр берутся из sostav.css и chasti.css */
+.sostav form { margin: 0; }
+.sostav form .sostav-knopki { margin-top: 12px; }
+#sb-note, #sk-itog { min-height: 1.6em; margin: 10px 0 0; }
+.sb-zagadki { display: grid; gap: 12px; margin: 14px 0 22px; padding: 0; list-style: none; }
+.article .sb-zagadki li { min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid #d8d3c4; border-radius: 4px; background: #fff; }
+.article .sb-zagadki li[hidden], .article .mr-slovar li[hidden] { display: none; }
+.sb-zagadki p, #sb-karta p { margin: 0 0 8px; }
+.article .sb-zagadki details, .article #sb-karta details { margin: 0; padding: 0; border: 0; background: none; }
+.sb-zagadki summary, #sb-karta summary { display: inline-block; min-height: 32px; padding: 4px 0; color: #1f5fae; cursor: pointer; }
+.sb-zagadki img, #sb-karta img { display: block; width: min(100%, 170px); height: auto; margin: 6px 0; }
+.article .pics li { min-width: 0; }
+.pics li > span { padding: 8px 10px 10px; line-height: 1.3; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+.pics span b { display: block; }
+#sb-karta { font-size: 1.12em; }
+#sb-karta span { display: block; margin-top: 4px; }
+.sb-odin img { display: block; width: min(70%, 220px); height: auto; margin: 0 auto; }
+#tr-varianty .btn:has(img) { flex: 1 1 calc(50% - 4px); max-width: calc(50% - 4px); padding: 8px; text-align: center; }
+#tr-varianty .btn img { display: block; width: min(100%, 140px); height: auto; margin: 0 auto 4px; }
+#sk-tekst { min-height: 3.9em; text-align: center; }
+@media (min-width: 640px) { .sb-zagadki { grid-template-columns: 1fr 1fr; } #tr-varianty .btn:has(img) { flex-basis: calc(25% - 6px); max-width: calc(25% - 6px); } }
+@media (min-width: 960px) { .sb-zagadki { grid-template-columns: 1fr 1fr 1fr; } }
