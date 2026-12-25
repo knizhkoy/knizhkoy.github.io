@@ -2569,6 +2569,26 @@ test('Синонимы, антонимы, омонимы: поиск слова,
   }
 });
 
+test('Природные зоны: тренажёр проходится до конца в каждом виде заданий', async ({ page }) => {
+  const itog = page.locator('#tr-itog');
+  const otvetit = async () => { // перебираем варианты, пока не появится разбор
+    await expect(page.locator('#tr-varianty button').first()).toBeVisible();
+    for (let j = 0; j < 4 && await itog.isHidden(); j++) await page.locator('#tr-varianty button').nth(j).click();
+    await expect(itog).toBeVisible();
+  };
+  await page.goto('shablony/prirodnye-zony/');
+  await expect(async () => { await page.selectOption('#tr-zona', 'gory'); await page.selectOption('#tr-skolko', '5'); await expect(page.locator('#tr-schet')).toHaveText('Задание 1 из 5', { timeout: 1000 }); }).toPass();
+  await otvetit(); await expect(itog).toContainText('горы');
+  await page.selectOption('#tr-nabor', 'opis'); // на горы описаний нет: остаются животные
+  await expect(page.locator('#tr-nabor')).toHaveValue('kto');
+  await page.goto('shablony/tundra/');
+  for (const vid of ['voprosy', 'zdes', 'opis']) {
+    await expect(async () => { await page.selectOption('#tr-skolko', '5'); await page.selectOption('#tr-nabor', vid); await expect(page.locator('#tr-schet')).toHaveText('Задание 1 из 5', { timeout: 1000 }); }).toPass();
+    for (let i = 0; i < 5; i++) { await otvetit(); await page.click('#tr-knopki [data-k="dalshe"]'); }
+    await expect(page.locator('#tr-schet')).toContainText('Готово');
+  }
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
