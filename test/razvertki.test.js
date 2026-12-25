@@ -5,6 +5,8 @@ import * as KUB from '../scripts/lib/razvertki-kub.mjs';
 import * as FIG from '../scripts/lib/razvertki-figur.mjs';
 import * as KON from '../scripts/lib/razvertki-konus.mjs';
 import * as KOR from '../scripts/lib/razvertki-korobki.mjs';
+import * as PIR from '../scripts/lib/razvertki-piramida.mjs';
+import { listPiramidy, PIRAMIDKI } from '../scripts/lib/piramidy.mjs';
 import { faktyKorobki, KOROBKI, korobkaNaA4, listyKorobki, sobratKorobku, UZORY } from '../site/js/engine/korobki.js';
 import { FIGURKI, KOLPAKI, listKonusa } from '../scripts/lib/konusy.mjs';
 
@@ -44,7 +46,7 @@ test('листы: чертёж не вылезает за край, большо
 });
 
 test('готовые листы и задания рисуются, а ответы верны', () => {
-  for (const { SPISOK, SHAGI, SCENA } of [KUB, FIG, KON, KOR]) {
+  for (const { SPISOK, SHAGI, SCENA } of [KUB, FIG, KON, KOR, PIR]) {
     for (const [, id, delat, kart] of SPISOK) assert.ok(!/NaN|undefined|Infinity/.test(delat().join('') + kart()), id);
     assert.ok(!/NaN|undefined/.test(SCENA[1]() + SHAGI.flatMap(([, f]) => f()).join('')));
     const alty = SPISOK.map((q) => q[5]);
@@ -98,5 +100,17 @@ test('коробки: числа из текста страницы верны, 
   assert.ok(korobkaNaA4('samosbor', { a: 260, b: 170, h: 80 }) < 1);
   for (const id of Object.keys(KOROBKI)) for (const uzor of Object.keys(UZORY)) for (const l of listyKorobki(sobratKorobku(id, {}, { uzor, nadpis: 'Самому лучшему дедушке' }))) for (const q of l.chto) {
     for (const [, x, y] of (q.d ?? '').matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)) assert.ok(x >= 7.9 && x <= l.W - 7.9 && y >= 7.9 && y <= l.H - 6, `${id} ${uzor}: ${x} ${y}`);
+  }
+});
+
+test('пирамида: ответы «сложится ли», размеры из текста и рисунки на одном листе', () => {
+  assert.deepEqual(PIR.SLOZHITSYA.map(PIR.skladyvaetsya), [true, true, true, true, true, false, false, false]);
+  // «Самая большая из одного листа А4»
+  for (const [id, r] of [['piramida', { n: 4, a: 85, h: 85 }], ['piramida', { n: 3, a: 100, h: 100 }], ['tetraedr', { a: 120 }]]) assert.equal(listy(sobrat(id, r).chert).length, 1, id);
+  assert.match(svoystva(sobrat('piramida', { n: 4, a: 50, h: 60 })).join('; '), /Боковое ребро 6,96 см/);
+  for (const [id, k] of Object.entries(PIRAMIDKI)) for (const chb of [false, true]) {
+    const l = listPiramidy(k, chb);
+    assert.equal(l.length, 1, id);
+    if (chb) for (const [, c] of l[0].matchAll(/(?:fill|stroke)[=:]"?(#[0-9a-f]{6})/g)) { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); assert.ok(Math.max(...v) - Math.min(...v) < 3, `${id}: на раскраске цвет ${c}`); }
   }
 });

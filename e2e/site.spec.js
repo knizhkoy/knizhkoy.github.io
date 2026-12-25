@@ -1473,6 +1473,19 @@ test('развёртки: чертёж по своим размерам, скл�
   expect(imya).toBe('Развёртка. Конус, диаметр 10,5 см, высота 20,33 см.pdf');
 });
 
+test('пирамида: частый размер заполняет чертёж, PDF скачивается', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('shablony/piramida-iz-bumagi/', { waitUntil: 'networkidle' });
+  await expect(page.locator('input[name="razmer"]')).toHaveCount(0); // «2 на листе» испортит размер пирамиды
+  await expect(page.locator('#razv-fakty')).toContainText('Апофема 6,5 см');
+  await page.getByRole('link', { name: 'пирамида Хеопса 9,2 и 5,9' }).click();
+  await expect(page.locator('#razvertka [name="a"]')).toHaveValue('9,2');
+  await expect(page.locator('#razv-fakty')).toContainText('Апофема 7,48 см');
+  const wait = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Скачать PDF' }).click();
+  expect((await PDFDocument.load(readFileSync(await (await wait).path()))).getPageCount()).toBe(1);
+});
+
 test('коробка по своим размерам: чертёж, узор с надписью, PDF, уменьшить до А4', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('shablony/razvertka-korobki/', { waitUntil: 'networkidle' });

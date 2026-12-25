@@ -18,7 +18,7 @@ export const listFigury = (id, r, m, o = {}) => {
 export const kartFigury = (id, r, m, o = {}) => {
   const net = sobrat(id, r, o);
   const c = m === C ? (o.cvet ?? TSVET[id]) : '#ffffff';
-  return `<rect width="100" height="100" fill="${m === C ? '#eef4f8' : '#f6f5f1'}"/><g transform="rotate(-4 32 32)"><rect x="6.6" y="6.600" width="52" height="52" rx="1" fill="#00000018"/><rect x="5" y="5" width="52" height="52" rx="1" fill="#fff" stroke="#222" stroke-width=".5"/>${telo(net, 8, 8, 46, 46, { t: 0, yaw: 0, pitch: 0, cvet: c })}</g><ellipse cx="65" cy="93" rx="27" ry="4" fill="#0000001c"/>${telo(net, 33, 32, 64, 63, { cvet: c })}`;
+  return `<rect width="100" height="100" fill="${m === C ? '#eef4f8' : '#f6f5f1'}"/><g transform="rotate(-4 32 32)"><rect x="6.6" y="6.600" width="52" height="52" rx="1" fill="#00000018"/><rect x="5" y="5" width="52" height="52" rx="1" fill="#fff" stroke="#222" stroke-width=".5"/>${telo(net, 8, 8, 46, 46, { t: 0, yaw: 0, pitch: 0, cvet: c })}</g><ellipse cx="65" cy="93" rx="27" ry="4" fill="#0000001c"/>${telo(net, 33, 32, 64, 63, { cvet: c, ...o.vid })}`;
 };
 
 /** Плакат: тела и их развёртки на одном листе. */
@@ -55,11 +55,11 @@ export const SOEDINI = [
 ];
 
 /* ---------- Как склеить: четыре картинки ---------- */
-const klej = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-5" y="-20" width="10" height="22" rx="1.6" fill="#e5484d" stroke="#222" stroke-width=".7"/><rect x="-5" y="-14" width="10" height="9" fill="#fff" stroke="#222" stroke-width=".6"/><rect x="-3.6" y="2" width="7.2" height="4.4" fill="#fdf6d8" stroke="#222" stroke-width=".7"/></g>`;
-const linejka = (x, y, a, dl) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect width="${dl}" height="11" fill="#ffd95a" stroke="#222" stroke-width=".7"/>${Array.from({ length: Math.floor(dl / 4) }, (_, i) => `<path d="M${2 + i * 4} 0v${i % 5 ? 2.6 : 4.6}" stroke="#222" stroke-width=".5"/>`).join('')}</g>`;
-const ruchka = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0L-2 -7V-34Q0 -37 2 -34V-7Z" fill="#4a86c8" stroke="#222" stroke-width=".7" stroke-linejoin="round"/><path d="M0 0L-2 -7H2Z" fill="#eee" stroke="#222" stroke-width=".6"/></g>`;
+export const klej = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-5" y="-20" width="10" height="22" rx="1.6" fill="#e5484d" stroke="#222" stroke-width=".7"/><rect x="-5" y="-14" width="10" height="9" fill="#fff" stroke="#222" stroke-width=".6"/><rect x="-3.6" y="2" width="7.2" height="4.4" fill="#fdf6d8" stroke="#222" stroke-width=".7"/></g>`;
+export const linejka = (x, y, a, dl) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect width="${dl}" height="11" fill="#ffd95a" stroke="#222" stroke-width=".7"/>${Array.from({ length: Math.floor(dl / 4) }, (_, i) => `<path d="M${2 + i * 4} 0v${i % 5 ? 2.6 : 4.6}" stroke="#222" stroke-width=".5"/>`).join('')}</g>`;
+export const ruchka = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0L-2 -7V-34Q0 -37 2 -34V-7Z" fill="#4a86c8" stroke="#222" stroke-width=".7" stroke-linejoin="round"/><path d="M0 0L-2 -7H2Z" fill="#eee" stroke="#222" stroke-width=".6"/></g>`;
 /** Чертёж куска A4 в поле 100 × 100; o.k — масштаб. */
-const cherch = (net, cvet, k, x, y, bezRazm) => { const l = listy(net.chert, { cvet, sRazmerami: !bezRazm })[0]; return `<g transform="translate(${x} ${y}) scale(${k})">${svgLista({ chto: l.chto.slice(0, -1).map((q) => ({ ...q, lw: q.lw && q.lw * 2, dash: q.dash?.map((v) => v * 2) })), slova: [] }, nomer++)}</g>`; };
+export const cherch = (net, cvet, k, x, y, bezRazm) => { const l = listy(net.chert, { cvet, sRazmerami: !bezRazm })[0]; return `<g transform="translate(${x} ${y}) scale(${k})">${svgLista({ chto: l.chto.slice(0, -1).map((q) => ({ ...q, lw: q.lw && q.lw * 2, dash: q.dash?.map((v) => v * 2) })), slova: [] }, nomer++)}</g>`; };
 export function shagi() {
   const net = sobrat('kub', { a: 50 });
   const fon = (inner) => `<rect width="100" height="100" fill="#fff"/>${inner}`;
