@@ -18,7 +18,7 @@ const NE_VO = /^(много|немного|намного|ненамного|с�
 const G_V_H = /(мягк|мягч|легк|лёгк|легч|лёгч)/;
 // удвоенные согласные: долгий звук слышен после ударной гласной и на стыке приставки с корнем
 const STYK = /^(бе[зс]|ра[зс]|и[зс]|во[зс]|от|под|над)$/;
-const DOLGIE = /^(бассейн|шоссе|тоннел|туннел)/;
+const DOLGIE = /^(бассейн|шоссе)/;
 const KRATKIE = /^(суффикс|одиннадц|россия|россий)/;
 const NEMAYA = [ // буквосочетание, номер немой буквы, где не действует
   [/стн/g, 1, /^(постн[ыоа]|хвостн)/], [/здн/g, 1, /^(бездн|без?здн)/], [/стл/g, 1, /(костляв|постла|разостла|застла|посла)/], [/лнц/g, 0, /^$/], [/рдц/g, 1, /^$/], [/нтск/g, 1, /^$/], [/ндск/g, 1, /^$/], [/стск/g, 1, /^$/], [/ндц/g, 1, /^$/], [/рдч/g, 1, /^$/], [/стц/g, 1, /^$/], [/здц/g, 1, /^$/],
@@ -55,7 +55,7 @@ export function slogi(s) {
 
 /**
  * Разбор: s — слово, u — номер ударной буквы.
- * → { bukvy: [{ b, zv: [«с’»…] }], nemye — буквы без своего звука, zvuki: [{ z, i, gl, ud, zvonkiy, para, myagkiy, paraM, dolgiy }], slogi }
+ * → { bukvy: [{ b, zv: [«с’»…] }], nemye — буквы без своего звука, slito — из них те, что дают звук вместе с соседней (1 со следующей, -1 с предыдущей), zvuki: [{ z, i, gl, ud, zvonkiy, para, myagkiy, paraM, dolgiy }], slogi }
  */
 export function razbor(slovo, u) {
   const s = slovo.toLowerCase(); const n = s.length;
@@ -66,17 +66,19 @@ export function razbor(slovo, u) {
   for (const [re, k, krome] of NEMAYA) if (!krome.test(s)) for (const m of s.matchAll(re)) nemye.add(m.index + k);
   if (/чувств|здравств|безмолвств/.test(s)) nemye.add(s.search(/вств/));
   if (s === 'пожалуйста') nemye.add(s.indexOf('й'));
+  const [propali, slito] = [new Set(nemye), new Map()];
   const tsya = s.match(/(тся|ться)$/);
   const osobo = new Map(); // буква → готовый звук
-  if (tsya) { const i = tsya.index; for (let j = i; j < n - 1; j++) nemye.add(j); nemye.delete(i); osobo.set(i, 'ц:'); osobo.set(n - 1, 'а'); }
+  if (tsya) { const i = tsya.index; for (let j = i + 1; j < n - 1; j++) { nemye.add(j); slito.set(j, -1); } osobo.set(i, 'ц:'); osobo.set(n - 1, 'а'); }
   for (const m of s.matchAll(/(сч|зч|жч)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'щ’:'); }
   for (const m of s.matchAll(/(тч|дч)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ч’:'); }
   for (const m of s.matchAll(/(?<=[аеёиоуыэюя])(тц|дц)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ц:'); }
   for (const m of s.matchAll(/[тд]с(?=к|тв)/g)) if (!nemye.has(m.index)) { nemye.add(m.index); osobo.set(m.index + 1, 'ц'); }
   for (const m of s.matchAll(/(сш|зш)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ш:'); }
   for (const m of s.matchAll(/(сж|зж)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ж:'); }
+  if (/^председа/.test(s)) osobo.set(3, 'ц');
   // удвоенные: между гласными долгий звук, иначе обычный
-  for (let i = 0; i + 1 < n; i++) if (s[i] === pr(i) && !gl(s[i]) && !nemye.has(i)) { nemye.add(i); if (gl(s[i + 2]) && !KRATKIE.test(s) && (!i || i - 1 === u || STYK.test(s.slice(0, i + 1)) || DOLGIE.test(s))) dolgie.add(i + 1); }
+  for (let i = 0; i + 1 < n; i++) if (s[i] === pr(i) && !gl(s[i]) && !nemye.has(i)) { nemye.add(i); if (/^расс[вк]/.test(s) || (gl(s[i + 2]) && !KRATKIE.test(s) && (!i || i - 1 === u || STYK.test(s.slice(0, i + 1)) || DOLGIE.test(s)))) dolgie.add(i + 1); }
   // тройные «сс» + согласная уже учтены выше
   const govorit_v = /(^|[^-])[оеё]го$/.test(s) && !NE_VO.test(s) ? n - 2 : -1;
   const segodnya = s.search(/сегодня/); const itogo = s === 'итого' ? 3 : -1;
@@ -120,6 +122,7 @@ export function razbor(slovo, u) {
     const q = soglasnye[k]; const d = soglasnye[k + 1];
     if (d.i === q.i + 1 && q.z === d.z && s[q.i] !== s[d.i] && !d.d && !d.gotov) { d.d = true; nemye.add(q.i); soglasnye.splice(k, 1); }
   }
+  for (const i of nemye) if (!propali.has(i) && !slito.has(i)) slito.set(i, 1);
   for (const q of soglasnye) z[q.i].zv = [`${q.z}${q.m ? '’' : ''}${q.d ? ':' : ''}`];
 
   // гласные
@@ -143,7 +146,7 @@ export function razbor(slovo, u) {
     z[i].zv = yot ? ['й’', v] : [v];
   }
   const zvuki = z.flatMap((q, i) => q.zv.map((t) => opisat(t, i, i === u && !t.startsWith('й'))));
-  return { s: slovo, u, bukvy: z, nemye, zvuki, slogi: slogi(slovo) };
+  return { s: slovo, u, bukvy: z, nemye, slito, zvuki, slogi: slogi(slovo) };
 }
 
 const NEPARNYE_ZV = 'лмнрй';
@@ -168,9 +171,9 @@ export function pochemu({ s: slovo, u, bukvy }) {
   const spisok = (usl) => [...new Set([...s].map((b, i) => (usl(b, i) ? B(b) : '')).filter(Boolean))];
   // безударные
   const aa = spisok((b, i) => i !== u && b === 'о' && zv(i) === 'а');
-  if (aa.length) skazat('о', 'Без ударения О читается как [а].');
+  if (aa.length) skazat('о', 'Без ударения О записываем как [а].');
   const ii = spisok((b, i) => i !== u && 'ея'.includes(b) && bukvy[i].zv.length === 1 && zv(i) === 'и');
-  if (ii.length) skazat('и', `Без ударения ${ii.join(' и ')} после мягкого согласного ${ii.length > 1 ? 'читаются' : 'читается'} как [и].`);
+  if (ii.length) skazat('и', `Без ударения ${ii.join(' и ')} после мягкого согласного записываем как [и].`);
   if ([...s].some((b, i) => i !== u && b === 'а' && zv(i) === 'и')) skazat('ча', 'Без ударения А после Ч и Щ ближе к [и]. В начальной школе часто пишут [а].');
   if (s[0] === 'э' && u !== 0) skazat('э', 'Без ударения Э в начале слова ближе к [и]. В начальной школе часто пишут [э].');
   // Е, Ё, Ю, Я и мягкий знак
@@ -195,6 +198,7 @@ export function pochemu({ s: slovo, u, bukvy }) {
     }
     const z = bukvy[i].zv[0]; const c = z[0];
     if (c === b) return;
+    if (b === 'д' && c === 'ц') { skazat('дц', 'Д перед С читается как [ц].'); return; }
     if (b === 'ч' && c === 'ш') { skazat('чш', 'Ч здесь читается как [ш].'); return; }
     if (b === 'щ' && c === 'ш') { skazat('щш', 'Щ здесь читается как [ш].'); return; }
     if (b === 'г' && c === 'в') { skazat('гв', 'Г здесь читается как [в].'); return; }

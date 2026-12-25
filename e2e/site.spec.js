@@ -2069,8 +2069,11 @@ test('кроссворд на экране: ошибка, буква, верно
   await expect(page.locator('#igra [type="submit"]')).toBeDisabled();
   await page.click('[data-setka]');
   await expect(schet).toHaveText('Отгадано: 0 из 16');
-  await page.locator('[data-igra="kartinki-odezhda"]').click();
-  await expect(page.locator('#igra [name="kto"]')).toHaveValue('kartinki-odezhda');
+  // Safari на сервере иногда теряет нажатие: пока страница едет к кнопке, подгружаются картинки
+  await expect(async () => {
+    await page.locator('[data-igra="kartinki-odezhda"]').click();
+    await expect(page.locator('#igra [name="kto"]')).toHaveValue('kartinki-odezhda', { timeout: 1500 });
+  }).toPass();
   await expect(page.locator('#igra-spisok .kartinkami svg')).toHaveCount(12);
 });
 

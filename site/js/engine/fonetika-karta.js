@@ -8,14 +8,19 @@ export const sUdareniem = (s, u) => (u < 0 || s[u].toLowerCase() === 'ё' || mes
 export const skolko = (n, [odin, dva, pyat]) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? odin : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? dva : pyat}`;
 const NET = '[–]';
 
-/** Строки разбора: { b — буква (пусто у второго звука), z — «[с]», h — характеристика, dva — у буквы два звука }. */
+/** Строки разбора: { b — буква (пусто у второго звука; «сч», «сс», если буквы дают звук вместе), z — «[с]», h — характеристика, dva — у буквы два звука }. */
 export const stroki = (r, polno = false) => {
-  const s = [...r.s];
-  return s.flatMap((b, i) => {
+  const out = []; let pered = '';
+  [...r.s].forEach((bukva, i) => {
+    const kuda = r.slito.get(i);
+    if (kuda === 1) { pered += bukva; return; }
+    if (kuda === -1) { out.at(-1).b += bukva; return; }
+    const b = pered + bukva; pered = '';
     const zv = r.zvuki.filter((q) => q.i === i);
-    if (!zv.length) return [{ b, z: NET, h: 'ьъ'.includes(b.toLowerCase()) ? 'звука не обозначает' : 'звука нет' }];
-    return zv.map((q, j) => ({ b: j ? '' : b, z: `[${q.ud && r.slogi.length > 1 ? q.z[0] + ZNAK : q.z}]`, h: harakteristika(q, polno), dva: zv.length > 1 }));
+    if (!zv.length) { out.push({ b, z: NET, h: 'ьъ'.includes(b.toLowerCase()) ? 'звука не обозначает' : 'звука нет' }); return; }
+    out.push(...zv.map((q, j) => ({ b: j ? '' : b, z: `[${q.ud && r.slogi.length > 1 ? q.z[0] + ZNAK : q.z}]`, h: harakteristika(q, polno), dva: zv.length > 1 })));
   });
+  return out;
 };
 export const itog = (r) => `${r.s.length} б., ${r.zvuki.length} зв.`;
 export const transkripciya = (r) => `[${r.zvuki.map((q) => (q.ud && r.slogi.length > 1 ? q.z + ZNAK : q.z)).join('')}]`;
