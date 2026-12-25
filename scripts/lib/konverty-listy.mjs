@@ -18,7 +18,7 @@ const SHR = {
 };
 const shirina = (t, shr) => { const q = SHR[shr]; return q.f.layout(t, q.os).advanceWidth / q.f.unitsPerEm; };
 /** Слово красивым шрифтом не шире w. Для раскраски буквы пустые, тонкие «завитки» — чёрные. */
-const nazvanie = (t, x, y, size, w, shr, m, c) => { const s = f(Math.min(size, w / shirina(t, shr))); const slovo = (st) => `<text x="${x}" y="${y}" font-size="${s}" style="${SHR[shr].st};stroke-linejoin:round;${st}">${t}</text>`; return shr === 'zavitki' ? slovo(`fill:${m === C ? c : '#222'}`) : m === C ? slovo(`fill:${c}`) : slovo(`fill:#222;stroke:#222;stroke-width:${f(s / 7.5)}`) + slovo(`fill:#fff;stroke:#fff;stroke-width:${f(s / 14)}`); };
+export const nazvanie = (t, x, y, size, w, shr, m, c) => { const s = f(Math.min(size, w / shirina(t, shr))); const slovo = (st) => `<text x="${x}" y="${y}" font-size="${s}" style="${SHR[shr].st};stroke-linejoin:round;${st}">${t}</text>`; return shr === 'zavitki' ? slovo(`fill:${m === C ? c : '#222'}`) : m === C ? slovo(`fill:${c}`) : slovo(`fill:#222;stroke:#222;stroke-width:${f(s / 7.5)}`) + slovo(`fill:#fff;stroke:#fff;stroke-width:${f(s / 14)}`); };
 /** Рисунок из набора или свой в квадрате: x, y — левый верхний угол. */
 const kart = (r, x, y, w, m, zer) => { const v = typeof r === 'function' ? r(m) : (m === C ? gotovo : kontur)(ris(r), w > 40 ? 1.3 : 1.6); return `<g transform="translate(${f(zer ? x + w : x)} ${f(y)}) scale(${f(zer ? -w / 100 : w / 100)} ${f(w / 100)})">${v}</g>`; };
 

@@ -1946,6 +1946,36 @@ test('письмо от Деда Мороза: имя, свой текст, вс
   await expect(list).toContainText('Меня зовут Ваня');
 });
 
+test('письмо солдату: текст, рисунок и заголовок меняются вместе, пример с кнопкой, PDF', async ({ page }) => {
+  await page.goto('shablony/pismo-soldatu/');
+  const list = page.locator('#pismo-view');
+  const pole = (n) => page.locator(`[name="${n}"]`);
+  await expect(list).toContainText('Письмо солдату');
+  await pole('imya').fill('Тимофей');
+  await expect(list).toContainText('Пишет тебе Тимофей');
+  await page.locator('button[data-tekst="pape"]').click(); // пример внизу страницы
+  await expect(pole('komu')).toHaveValue('pape');
+  await expect(pole('obr')).toHaveValue('Здравствуй, папа!');
+  await expect(list).toContainText('Письмо папе');
+  await expect(list, 'имя остаётся').toContainText('Тимофей');
+  await pole('komu').selectOption('ng');
+  await expect(list.locator('image')).toHaveAttribute('href', 'fon-zima.webp');
+  await pole('fon').selectOption('nebo');
+  await pole('zag').selectOption('Привет из дома!');
+  await pole('komu').selectOption('k2');
+  await expect(list.locator('image'), 'рисунок выбран руками').toHaveAttribute('href', 'fon-nebo.webp');
+  await expect(list).toContainText('Привет из дома!');
+  await pole('cvet').selectOption('chb');
+  const wait = page.waitForEvent('download');
+  await page.click('#pismo [type="submit"]');
+  const file = await wait;
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Письмо солдату — Тимофей.pdf');
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(1);
+  await pole('komu').selectOption('pusto');
+  await pole('zag').selectOption('');
+  await expect(list.locator('text')).toHaveCount(0);
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2205,7 +2235,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях
