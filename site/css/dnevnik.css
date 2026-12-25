@@ -1,0 +1,32 @@
+/* Читательский дневник: форма с листом рядом, обложка, пересказы */
+.dn-blok { margin: 14px 0 22px; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.dn-setka { display: grid; gap: 18px; }
+.dn-polya { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.dn-blok label { display: grid; gap: 4px; font-weight: 600; }
+.dn-blok input:not([type="checkbox"]), .dn-blok select, .dn-blok textarea { width: 100%; min-width: 0; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+.dn-blok textarea { resize: vertical; line-height: 1.45; }
+.dn-blok label.dn-galka { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.dn-galka input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; }
+.dn-blok details { padding: 10px 14px; }
+.dn-blok details > div { display: grid; gap: 12px; padding-top: 10px; }
+.article .dn-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.article .dn-knopki .btn { margin: 0; }
+.dn-blok [role="status"] { margin: 0; min-height: 1.5em; }
+.dn-list svg { display: block; width: 100%; height: auto; border: 1px solid #c9c5b8; background: #fff; font-family: "PT Sans", Onest, sans-serif; }
+#dn-knigi { display: grid; gap: 6px; margin: 0; padding-left: 1.6em; }
+.article #dn-knigi li { margin: 0; }
+#dn-knigi li span { overflow-wrap: anywhere; margin-right: 10px; }
+.article #dn-knigi .btn { margin: 0; padding: 4px 10px; font-size: .9em; }
+.dn-kniga { margin: 0 0 10px; border: 1px solid #d8d3c4; border-radius: 6px; background: #fff; scroll-margin-top: 12px; }
+.dn-kniga > summary { display: flex; align-items: center; gap: 12px; padding: 8px 12px; cursor: pointer; list-style: none; }
+.dn-kniga > summary::-webkit-details-marker { display: none; }
+.dn-kniga > summary::after { content: "+"; margin-left: auto; font: 700 1.5em / 1 sans-serif; color: #777; }
+.dn-kniga[open] > summary::after { content: "–"; }
+.dn-kniga > summary:hover, .dn-kniga > summary:focus-visible { background: #fffdf3; }
+.dn-kniga img { flex: none; width: 72px; height: 72px; border-radius: 6px; }
+.dn-kniga h3 { margin: 0; font-size: 1.08em; }
+.dn-kniga summary span { display: block; color: #666; font-size: .92em; font-weight: 400; }
+.dn-kniga > div { padding: 2px 14px 14px; }
+.dn-kniga > div p, .dn-kniga > div ol, .dn-kniga > div ul { margin: 0 0 8px; }
+.article .dn-kniga > div li { margin: 0 0 3px; }
+@media (min-width: 860px) { .dn-setka { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } .dn-list { position: sticky; top: 12px; align-self: start; } }

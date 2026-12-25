@@ -5,10 +5,14 @@ import { narisovat } from './semya-pdf.js';
 
 const MM = 72 / 25.4;
 const [W, H] = [210, 297];
-/** vse — списки листов; shrifty — байты PT Sans, обычного и жирного. */
-export async function listyPdf(vse, shrifty, nazvanie) {
+/** vse — списки листов; shrifty — байты PT Sans, обычного и жирного; fony — картинки под словами: { номер листа: { jpg, x, y, w, h } }. */
+export async function listyPdf(vse, shrifty, nazvanie, fony = {}) {
   const { doc, font, bold } = await createDocWithFont(...shrifty);
   doc.setTitle(nazvanie);
-  for (const list of vse) narisovat(doc.addPage([W * MM, H * MM]), list, { font, bold, vid: cvetBukv });
+  for (const [i, list] of vse.entries()) {
+    const page = doc.addPage([W * MM, H * MM]);
+    if (fony[i]) { const { jpg, x, y, w, h } = fony[i]; page.drawImage(await doc.embedJpg(jpg), { x: x * MM, y: (H - y - h) * MM, width: w * MM, height: h * MM }); }
+    narisovat(page, list, { font, bold, vid: cvetBukv });
+  }
   return doc.save();
 }
