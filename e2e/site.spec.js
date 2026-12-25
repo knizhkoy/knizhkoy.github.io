@@ -2678,6 +2678,43 @@ for (const [papka, slovo, imya, vidy] of [['frazeologizmy', 'вода', 'Фра�
   }
 });
 
+for (const [papka, vidy, imya] of [['drobi', ['sokratit', 'sravnit', 'raznye', 'vse'], 'Сложение и вычитание, знаменатели разные'], ['uravneniya', ['2', '3', '5', '8'], 'Уравнения, 7 класс']]) test(`Математика «${papka}»: решение по шагам, тренажёр до конца, свои листы`, async ({ page }) => {
+  await page.goto(`shablony/${papka}/`);
+  const itog = page.locator('#mt-itog');
+  await expect(itog).toContainText('Ответ:'); // пример на странице решён сразу
+  const reshit = async (t) => { await page.fill('#mt-vvod', t); await page.press('#mt-vvod', 'Enter'); };
+  if (papka === 'drobi') {
+    await page.fill('[name="c1"]', '1'); await page.fill('[name="z1"]', '2'); await page.fill('[name="c2"]', '1'); await page.fill('[name="z2"]', '3'); await page.selectOption('[name="dey"]', '+');
+    await page.click('#mt-polya button, #mt-form [type="submit"] >> nth=0');
+    await expect(itog.locator('.mt-itog')).toContainText('5/6'); await expect(itog.locator('.mt-poloski')).toBeVisible();
+    await page.selectOption('[name="dey"]', '?'); await page.click('#mt-form [type="submit"] >> nth=0'); await expect(itog.locator('.mt-itog')).toContainText('>');
+    await reshit('(1/2 + 1/3) · 6'); await expect(itog.locator('.mt-itog')).toContainText('5');
+    await reshit('1/0'); await expect(itog).not.toContainText('Ответ:'); await expect(page.locator('#mt-kopiya')).toBeHidden();
+  } else {
+    await reshit('45 - х = 27'); await expect(itog.locator('.mt-itog')).toContainText('x = 18'); await expect(itog).toContainText('Проверка');
+    await reshit('x^2 - 5x + 6 = 0'); await expect(itog.locator('.mt-itog')).toContainText('3');
+    await reshit('x + 5'); await expect(itog).not.toContainText('Ответ:');
+    await page.locator('[data-primer]').first().click(); await expect(itog).toContainText('Ответ:');
+  }
+  const [tr, schet, varianty] = [page.locator('#tr-itog'), page.locator('#tr-schet'), page.locator('#tr-varianty button')];
+  for (const vid of vidy) {
+    await expect(async () => { await page.selectOption('#tr-skolko', '5'); await page.selectOption('#tr-nabor', vid); await expect(schet).toHaveText('Задание 1 из 5', { timeout: 1000 }); }).toPass();
+    for (let i = 0; i < 5; i++) {
+      for (let n = 0; n < 4 && await tr.isHidden(); n++) { // у простых уравнений три вопроса подряд
+        const bylo = await page.locator('#tr-vopros').textContent();
+        for (let j = 0; j < await varianty.count(); j++) { await varianty.nth(j).click(); if (await tr.isVisible() || await page.locator('#tr-vopros').textContent() !== bylo) break; }
+      }
+      await expect(tr).toBeVisible(); await page.click('#tr-knopki [data-k="dalshe"]');
+    }
+    await expect(schet).toContainText('Готово');
+  }
+  await page.selectOption('#mt-listy-form [name="nabor"]', papka === 'drobi' ? 'raznye' : '7'); await page.selectOption('#mt-listy-form [name="skolko"]', '2');
+  await expect(page.locator('#mt-note')).toContainText('Листов вместе с ответами: 4');
+  const wait = page.waitForEvent('download'); await page.click('#mt-listy-form [type="submit"]'); const file = await wait;
+  expect(file.suggestedFilename()).toBe(`${imya}.pdf`);
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(4);
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2937,7 +2974,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

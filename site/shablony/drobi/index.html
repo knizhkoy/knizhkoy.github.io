@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор дробей с решением по шагам, правила и задания | Книжкой</title>
+<meta name="description" content="Сложение, вычитание, умножение, деление и сравнение дробей онлайн: каждый шаг с объяснением и записью в тетрадь. Правила, тренажёр, листы с ответами для 5 и 6 класса. Бесплатно.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/matematika.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/drobi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/drobi/">
+<meta property="og:title" content="Калькулятор дробей с решением по шагам, правила и задания">
+<meta property="og:description" content="Сложение, вычитание, умножение, деление и сравнение дробей онлайн: каждый шаг с объяснением и записью в тетрадь. Правила, тренажёр, листы с ответами для 5 и 6 класса. Бесплатно.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-drobi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор дробей с решением","item":"https://xn--f1adebcpk.xn--p1ai/shablony/drobi/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор дробей с&nbsp;решением</h1>
+  <p>Впишите дроби, и страница покажет не только ответ, но и весь ход: общий знаменатель, действие, сокращение, целую часть. Готовую запись можно переписать в тетрадь. Ниже правила с примерами, тренажёр и листы А4 с ответами. Бесплатно и без регистрации.</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#trenazher">тренажёр</a>, <a href="#pravila">правила</a>, <a href="#listy">листы с примерами</a>, <a href="#zadachi">задачи</a>, <a href="#svoi-listy">свои листы</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <h2 id="kalkulyator">Калькулятор обыкновенных дробей</h2>
+  <div class="sostav" data-razdel="drobi">
+    <form id="mt-form" autocomplete="off">
+      <div id="mt-polya">
+        <span class="mt-chislo" role="group" aria-label="Первое число"><input name="w1" inputmode="numeric" maxlength="6" aria-label="Целая часть"><span class="mt-stolb"><input name="c1" inputmode="numeric" maxlength="6" aria-label="Числитель" value="3"><input name="z1" inputmode="numeric" maxlength="6" aria-label="Знаменатель" value="4"></span></span>
+        <select name="dey" aria-label="Действие"><option value="+">+</option><option value="−">−</option><option value="·">·</option><option value=":">:</option><option value="?" aria-label="сравнить">?</option></select>
+        <span class="mt-chislo" role="group" aria-label="Второе число"><input name="w2" inputmode="numeric" maxlength="6" aria-label="Целая часть"><span class="mt-stolb"><input name="c2" inputmode="numeric" maxlength="6" aria-label="Числитель" value="5"><input name="z2" inputmode="numeric" maxlength="6" aria-label="Знаменатель" value="6"></span></span>
+        <button class="btn primary" type="submit">Решить</button>
+      </div>
+      <p class="hint">Слева от дроби целая часть, если она есть. Знак «?» сравнивает дроби.</p>
+      <div class="sostav-poisk">
+        <label>Или весь пример строкой <input type="text" id="mt-vvod" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="(1/2 + 1/3) · 6"></label>
+        <button class="btn" type="submit" data-chto="stroka">Решить</button>
+      </div>
+    </form>
+    <div id="mt-itog" class="sostav-otvet" role="status"><p>Загружаем…</p></div>
+    <p class="sostav-knopki"><button type="button" class="btn" id="mt-kopiya" hidden>Скопировать решение</button></p>
+  </div>
+  <p>Попробуйте: </p>
+  <p class="mt-primery"><button type="button" class="btn" data-primer="3/4 + 5/6"><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> + <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span></button> <button type="button" class="btn" data-primer="4 1/8 − 1 1/2"><span class="dr">4 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>8</span></span></span> − <span class="dr">1 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span></button> <button type="button" class="btn" data-primer="2/3 · 9/10"><span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>3</span></span></span> · <span class="dr"><span class="dr-d"><span>9</span><span class="dr-ch">/</span><span>10</span></span></span></button> <button type="button" class="btn" data-primer="3/4 : 2/5"><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> : <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>5</span></span></span></button> <button type="button" class="btn" data-primer="5/8 и 7/12"><span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>8</span></span></span> и <span class="dr"><span class="dr-d"><span>7</span><span class="dr-ch">/</span><span>12</span></span></span>: что больше</button> <button type="button" class="btn" data-primer="84/126"><span class="dr"><span class="dr-d"><span>84</span><span class="dr-ch">/</span><span>126</span></span></span>: сократить</button> <button type="button" class="btn" data-primer="17/5"><span class="dr"><span class="dr-d"><span>17</span><span class="dr-ch">/</span><span>5</span></span></span>: выделить целую часть</button> <button type="button" class="btn" data-primer="0,375">0,375 в обыкновенную</button> <button type="button" class="btn" data-primer="(1/2 + 1/3) · 6">(<span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span> + <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span>) · 6</button></p>
+  <p>Строкой можно ввести несколько действий, скобки, целые и десятичные числа. Смешанное число пишите через пробел: 2&nbsp;1/3.</p>
+
+  <h2 id="trenazher">Тренажёр по дробям</h2>
+  <p>Выберите тему и отвечайте. После ошибки будет подсказка, что именно пошло не так, а в конце задания полное решение.</p>
+  <div class="sostav">
+    <div class="sostav-vybor">
+      <label>Что решаем <select id="tr-nabor"><option value="sokratit">Сократить дробь</option><option value="smeshannoe">Выделить целую часть</option><option value="nepravilnaya">Записать неправильной дробью</option><option value="sravnit">Сравнить дроби</option><option value="odinakovye">Сложение и вычитание, знаменатели одинаковые</option><option value="raznye" selected>Сложение и вычитание, знаменатели разные</option><option value="smeshannye">Сложение и вычитание смешанных чисел</option><option value="umnozhenie">Умножение дробей</option><option value="delenie">Деление дробей</option><option value="ot_chisla">Дробь от числа</option><option value="chislo_po">Число по его дроби</option><option value="vse">Всё вперемешку</option></select></label>
+      <label>Сколько <select id="tr-skolko"><option value="5" selected>5</option><option value="10">10</option><option value="20">20</option></select></label>
+    </div>
+    <p id="tr-schet" role="status">Загружаем задания…</p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+
+  <h2 id="pravila">Дроби: правила с примерами</h2>
+  <h3 id="chto-takoe-drob">Что показывает дробь</h3>
+  <p>Знаменатель под чертой говорит, на сколько равных частей разделили целое. Числитель над чертой говорит, сколько таких частей взяли. Черта дроби означает деление, поэтому знаменатель не бывает нулём.</p>
+  <p class="mt-primer">Пирог разрезали на 8 равных кусков и съели 3. Съели <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span> пирога, осталось <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>8</span></span></span>.</p>
+  <p class="mt-oshibka"><b>Частая ошибка.</b> Меняют числа местами или считают неравные куски. Спросите себя: на сколько равных частей разделили всё целое?</p>
+
+  <h3 id="nepravilnaya-drob">Правильная и неправильная дробь</h3>
+  <p>У правильной дроби числитель меньше знаменателя, она меньше единицы. У неправильной числитель больше знаменателя или равен ему.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>5</span></span></span> – правильная, <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>5</span></span></span> и <span class="dr"><span class="dr-d"><span>7</span><span class="dr-ch">/</span><span>5</span></span></span> – неправильные: <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>5</span></span></span> = 1, а <span class="dr"><span class="dr-d"><span>7</span><span class="dr-ch">/</span><span>5</span></span></span> больше единицы.</p>
+
+  <h3 id="smeshannoe-chislo">Как выделить целую часть и вернуть её обратно</h3>
+  <p>Разделите числитель на знаменатель с остатком. Частное – целая часть, остаток – новый числитель, знаменатель не меняется. Обратно: целую часть умножьте на знаменатель и прибавьте числитель.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>17</span><span class="dr-ch">/</span><span>5</span></span></span> = <span class="dr">3 <span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>5</span></span></span>, потому что 17 : 5 = 3 (ост. 2). Обратно: 3 · 5 + 2 = 17, значит <span class="dr">3 <span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>5</span></span></span> = <span class="dr"><span class="dr-d"><span>17</span><span class="dr-ch">/</span><span>5</span></span></span>.</p>
+  <p class="mt-oshibka"><b>Частая ошибка.</b> Знаменателем пишут старый числитель. Доли остались пятыми, поэтому и знаменатель остаётся 5.</p>
+
+  <h3 id="sokratit-drob">Как сократить дробь</h3>
+  <p>Найдите число, на которое делятся и числитель, и знаменатель, и разделите на него оба. Повторяйте, пока общих делителей не останется. Быстрее сразу взять наибольший общий делитель.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>18</span><span class="dr-ch">/</span><span>24</span></span></span>: оба числа делятся на 6. 18 : 6 = 3, 24 : 6 = 4, получаем <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span>.</p>
+  <p class="mt-oshibka"><b>Частая ошибка.</b> Делят только верх или только низ. Дробь не меняется, лишь когда оба числа делят на одно и то же.</p>
+
+  <h3 id="sravnit-drobi">Как сравнить дроби</h3>
+  <p>Знаменатели одинаковые: больше та дробь, у которой больше числитель. Числители одинаковые: больше та, у которой меньше знаменатель, ведь доли крупнее. Всё разное: приведите к общему знаменателю.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>8</span></span></span> &gt; <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span>. <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> &gt; <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>8</span></span></span>. <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> и <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span>: это <span class="dr"><span class="dr-d"><span>9</span><span class="dr-ch">/</span><span>12</span></span></span> и <span class="dr"><span class="dr-d"><span>10</span><span class="dr-ch">/</span><span>12</span></span></span>, значит <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> &lt; <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span>.</p>
+
+  <h3 id="slozhenie-i-vychitanie">Как складывать и вычитать дроби</h3>
+  <p>Если знаменатели одинаковые, складывайте или вычитайте только числители. Если разные, сначала найдите общий знаменатель: число, которое делится на оба. Подойдёт и произведение знаменателей, но с наименьшим общим кратным числа меньше.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> + <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span> = <span class="dr"><span class="dr-d"><span>9</span><span class="dr-ch">/</span><span>12</span></span></span> + <span class="dr"><span class="dr-d"><span>10</span><span class="dr-ch">/</span><span>12</span></span></span> = <span class="dr"><span class="dr-d"><span>19</span><span class="dr-ch">/</span><span>12</span></span></span> = <span class="dr">1 <span class="dr-d"><span>7</span><span class="dr-ch">/</span><span>12</span></span></span>.</p>
+  <p class="mt-oshibka"><b>Частая ошибка.</b> Складывают знаменатели: <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span> + <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> = <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>5</span></span></span>. Проверьте: <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>5</span></span></span> меньше половины, а мы к половине ещё и прибавили.</p>
+
+  <h3 id="smeshannye-chisla">Как вычесть смешанные числа</h3>
+  <p>Целые части считайте отдельно, дробные отдельно. Если дробь уменьшаемого меньше, займите единицу у целой части и превратите её в доли.</p>
+  <p class="mt-primer"><span class="dr">4 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>8</span></span></span> − <span class="dr">1 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span> = <span class="dr">4 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>8</span></span></span> − <span class="dr">1 <span class="dr-d"><span>4</span><span class="dr-ch">/</span><span>8</span></span></span> = <span class="dr">3 <span class="dr-d"><span>9</span><span class="dr-ch">/</span><span>8</span></span></span> − <span class="dr">1 <span class="dr-d"><span>4</span><span class="dr-ch">/</span><span>8</span></span></span> = <span class="dr">2 <span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>8</span></span></span>.</p>
+
+  <h3 id="umnozhenie-drobey">Как умножать дроби</h3>
+  <p>Числитель умножьте на числитель, знаменатель на знаменатель. Общий знаменатель искать не нужно. Смешанные числа сначала запишите неправильными дробями. Сокращать удобно до умножения.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>3</span></span></span> · <span class="dr"><span class="dr-d"><span>9</span><span class="dr-ch">/</span><span>10</span></span></span> = <span class="dr"><span class="dr-d"><span>2 · 9</span><span class="dr-ch">/</span><span>3 · 10</span></span></span> = <span class="dr"><span class="dr-d"><span>18</span><span class="dr-ch">/</span><span>30</span></span></span> = <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>5</span></span></span>.</p>
+  <p class="mt-oshibka"><b>Частая ошибка.</b> Умножают целые части отдельно, а дробные отдельно. Для смешанных чисел так нельзя: <span class="dr">1 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span> · <span class="dr">2 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span> = <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>2</span></span></span> · <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>2</span></span></span> = <span class="dr"><span class="dr-d"><span>15</span><span class="dr-ch">/</span><span>4</span></span></span> = <span class="dr">3 <span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span>.</p>
+
+  <h3 id="delenie-drobey">Как делить дроби</h3>
+  <p>Первую дробь оставьте как есть, вторую переверните и умножьте.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> : <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>5</span></span></span> = <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> · <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>2</span></span></span> = <span class="dr"><span class="dr-d"><span>15</span><span class="dr-ch">/</span><span>8</span></span></span> = <span class="dr">1 <span class="dr-d"><span>7</span><span class="dr-ch">/</span><span>8</span></span></span>.</p>
+  <p class="mt-oshibka"><b>Частая ошибка.</b> Переворачивают первую дробь. Переворачивается только та, на которую делят.</p>
+
+  <h3 id="drob-ot-chisla">Как найти дробь от числа</h3>
+  <p>Разделите число на знаменатель, это одна доля. Умножьте её на числитель. Или сразу умножьте число на дробь.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span> от 56: 56 : 8 = 7, 7 · 3 = 21.</p>
+
+  <h3 id="chislo-po-drobi">Как найти число по его дроби</h3>
+  <p>Известная часть делится на числитель, так узнают одну долю. Долю умножают на знаменатель. Или число делят на дробь.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span> пути – это 20 км. 20 : 5 = 4 км в одной доле, 4 · 6 = 24 км весь путь.</p>
+  <p class="mt-oshibka"><b>Частая ошибка.</b> Путают с предыдущей задачей. Спросите: известно всё целое или только его часть?</p>
+
+  <h3 id="drob-v-desyatichnuyu">Как перевести дробь в десятичную и обратно</h3>
+  <p>Разделите числитель на знаменатель столбиком. Деление закончится, если у сокращённой дроби знаменатель состоит только из двоек и пятёрок: 2, 4, 5, 8, 10, 16, 20, 25. Иначе цифры начнут повторяться, и повтор записывают в скобках.</p>
+  <p class="mt-primer"><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span> = 0,375. <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> = 0,333… = 0,(3). Обратно: 0,375 = <span class="dr"><span class="dr-d"><span>375</span><span class="dr-ch">/</span><span>1000</span></span></span> = <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span>.</p>
+
+  <figure>
+    <img src="drobi.webp" width="1200" height="800" alt="На столе стена дробей, круги с долями и лист с примерами" loading="lazy">
+    <figcaption>Стена дробей помогает увидеть, почему одна вторая больше одной третьей.</figcaption>
+  </figure>
+
+  <h2 id="listy">Памятки и наглядные листы</h2>
+  <p>С них удобно начинать: дробь видно глазами, её можно закрасить и вырезать.</p>
+  <!-- kletki:pamyatki -->
+  <ul class="pics tituly">
+    <li id="pamyatka-drobi"><a href="pamyatka-drobi.pdf" download><img src="pamyatka-drobi.webp" width="480" height="679" alt="Памятка: все правила о дробях: десять правил с примерами на двух листах" loading="lazy"><span>Все правила о дробях</span></a></li>
+    <li id="stena-drobey"><a href="stena-drobey.pdf" download><img src="stena-drobey.webp" width="480" height="679" alt="Стена дробей: цветные полоски от целого до двенадцатых долей" loading="lazy"><span>Стена дробей</span></a></li>
+    <li id="krugi-s-dolyami"><a href="krugi-s-dolyami.pdf" download><img src="krugi-s-dolyami.webp" width="480" height="679" alt="Круги с долями: вырезать: двенадцать цветных кругов, разделённых на равные доли" loading="lazy"><span>Круги с долями</span></a></li>
+    <li id="zakras-drob"><a href="zakras-drob.pdf" download><img src="zakras-drob.webp" width="480" height="679" alt="Закрась дробь: двенадцать фигур и дробь под каждой" loading="lazy"><span>Закрась дробь</span></a></li>
+    <li id="zapishi-drob"><a href="zapishi-drob.pdf" download><img src="zapishi-drob.webp" width="480" height="679" alt="Запиши дробь по рисунку: двенадцать фигур с закрашенными частями и место для записи" loading="lazy"><span>Запиши дробь по рисунку</span></a></li>
+    <li id="drobi-na-luche"><a href="drobi-na-luche.pdf" download><img src="drobi-na-luche.webp" width="480" height="679" alt="Дроби на числовом луче: восемь лучей с делениями, на которых нужно отметить дроби" loading="lazy"><span>Дроби на числовом луче</span></a></li>
+  </ul>
+  <!-- /kletki:pamyatki -->
+
+  <h2 id="primery">Дроби: примеры с ответами</h2>
+  <p>На каждый вид по два листа заданий и столько же ответов. Там, где есть действия, ответы с ходом решения.</p>
+  <!-- kletki:zadaniya -->
+  <ul class="pics tituly">
+    <li id="ravnye-drobi"><a href="ravnye-drobi.pdf" download><img src="ravnye-drobi.webp" width="480" height="679" alt="Равные дроби: впиши число: двадцать четыре равенства с пропуском и ответы" loading="lazy"><span>Равные дроби</span></a></li>
+    <li id="sokrashchenie-drobey"><a href="sokrashchenie-drobey.pdf" download><img src="sokrashchenie-drobey.webp" width="480" height="679" alt="Сокращение дробей: 54 примера: два листа заданий, ответы" loading="lazy"><span>Сокращение дробей</span></a></li>
+    <li id="vydelit-celuyu-chast"><a href="vydelit-celuyu-chast.pdf" download><img src="vydelit-celuyu-chast.webp" width="480" height="679" alt="Выдели целую часть: 54 примера: два листа заданий, ответы" loading="lazy"><span>Выдели целую часть</span></a></li>
+    <li id="nepravilnaya-drob"><a href="nepravilnaya-drob.pdf" download><img src="nepravilnaya-drob.webp" width="480" height="679" alt="Запиши неправильной дробью: 54 примера: два листа заданий, ответы" loading="lazy"><span>Запиши неправильной дробью</span></a></li>
+    <li id="sravnenie-drobey"><a href="sravnenie-drobey.pdf" download><img src="sravnenie-drobey.webp" width="480" height="679" alt="Сравнение дробей: 54 примера: два листа заданий, ответы" loading="lazy"><span>Сравнение дробей</span></a></li>
+    <li id="slozhenie-odinakovye-znamenateli"><a href="slozhenie-odinakovye-znamenateli.pdf" download><img src="slozhenie-odinakovye-znamenateli.webp" width="480" height="679" alt="Дроби с одинаковыми знаменателями: 32 примера: два листа заданий, ответы с решением" loading="lazy"><span>Дроби с одинаковыми знаменателями</span></a></li>
+    <li id="slozhenie-raznye-znamenateli"><a href="slozhenie-raznye-znamenateli.pdf" download><img src="slozhenie-raznye-znamenateli.webp" width="480" height="679" alt="Дроби с разными знаменателями: 32 примера: два листа заданий, ответы с решением" loading="lazy"><span>Дроби с разными знаменателями</span></a></li>
+    <li id="smeshannye-chisla"><a href="smeshannye-chisla.pdf" download><img src="smeshannye-chisla.webp" width="480" height="679" alt="Сложение и вычитание смешанных чисел: 32 примера: два листа заданий, ответы с решением" loading="lazy"><span>Сложение и вычитание смешанных чисел</span></a></li>
+    <li id="umnozhenie-drobey"><a href="umnozhenie-drobey.pdf" download><img src="umnozhenie-drobey.webp" width="480" height="679" alt="Умножение дробей: 32 примера: два листа заданий, ответы с решением" loading="lazy"><span>Умножение дробей</span></a></li>
+    <li id="delenie-drobey"><a href="delenie-drobey.pdf" download><img src="delenie-drobey.webp" width="480" height="679" alt="Деление дробей: 32 примера: два листа заданий, ответы с решением" loading="lazy"><span>Деление дробей</span></a></li>
+    <li id="drob-ot-chisla"><a href="drob-ot-chisla.pdf" download><img src="drob-ot-chisla.webp" width="480" height="679" alt="Дробь от числа: 32 примера: два листа заданий, ответы с решением" loading="lazy"><span>Дробь от числа</span></a></li>
+    <li id="chislo-po-ego-drobi"><a href="chislo-po-ego-drobi.pdf" download><img src="chislo-po-ego-drobi.webp" width="480" height="679" alt="Число по его дроби: 32 примера: два листа заданий, ответы с решением" loading="lazy"><span>Число по его дроби</span></a></li>
+    <li id="vse-deystviya-s-drobyami"><a href="vse-deystviya-s-drobyami.pdf" download><img src="vse-deystviya-s-drobyami.webp" width="480" height="679" alt="Все действия с дробями: 48 примеров: три листа вперемешку, ответы с решением" loading="lazy"><span>Все действия с дробями</span></a></li>
+  </ul>
+  <!-- /kletki:zadaniya -->
+
+  <h2 id="zadachi">Задачи на дроби</h2>
+  <p>По десять задач с местом в клетку. Решения на отдельных листах, их можно не печатать.</p>
+  <!-- kletki:zadachi -->
+  <ul class="pics tituly">
+    <li id="zadachi-drob-ot-chisla"><a href="zadachi-drob-ot-chisla.pdf" download><img src="zadachi-drob-ot-chisla.webp" width="480" height="679" alt="Задачи: найти дробь от числа: десять задач с местом для решения и решения" loading="lazy"><span>Задачи: найти дробь от числа</span></a></li>
+    <li id="zadachi-chislo-po-drobi"><a href="zadachi-chislo-po-drobi.pdf" download><img src="zadachi-chislo-po-drobi.webp" width="480" height="679" alt="Задачи: найти число по его дроби: десять задач с местом для решения и решения" loading="lazy"><span>Задачи: найти число по его дроби</span></a></li>
+    <li id="zadachi-kakuyu-chast"><a href="zadachi-kakuyu-chast.pdf" download><img src="zadachi-kakuyu-chast.webp" width="480" height="679" alt="Задачи: какую часть составляет: десять задач с местом для решения и решения" loading="lazy"><span>Задачи: какую часть составляет</span></a></li>
+    <li id="zadachi-slozhenie-drobey"><a href="zadachi-slozhenie-drobey.pdf" download><img src="zadachi-slozhenie-drobey.webp" width="480" height="679" alt="Задачи на сложение и вычитание дробей: десять задач с местом для решения и решения" loading="lazy"><span>Задачи на сложение и вычитание дробей</span></a></li>
+    <li id="zadachi-dvizhenie-drobi"><a href="zadachi-dvizhenie-drobi.pdf" download><img src="zadachi-dvizhenie-drobi.webp" width="480" height="679" alt="Задачи на движение и работу с дробями: десять задач с местом для решения и решения" loading="lazy"><span>Задачи на движение и работу с дробями</span></a></li>
+    <li id="zadachi-na-drobi-slozhnye"><a href="zadachi-na-drobi-slozhnye.pdf" download><img src="zadachi-na-drobi-slozhnye.webp" width="480" height="679" alt="Задачи на дроби в несколько действий: десять задач с местом для решения и решения" loading="lazy"><span>Задачи на дроби в несколько действий</span></a></li>
+  </ul>
+  <!-- /kletki:zadachi -->
+
+  <h2 id="svoi-listy">Свои листы с заданиями</h2>
+  <p>Программа придумает новые примеры, а к ним сразу ответы с решением. Два одинаковых листа почти невозможны, поэтому хватит на весь класс.</p>
+  <form id="mt-listy-form" class="sostav" autocomplete="off">
+    <div class="sostav-vybor">
+      <label>Что решаем <select name="nabor"><option value="sokratit">Сократить дробь</option><option value="smeshannoe">Выделить целую часть</option><option value="nepravilnaya">Записать неправильной дробью</option><option value="sravnit">Сравнить дроби</option><option value="odinakovye">Сложение и вычитание, знаменатели одинаковые</option><option value="raznye" selected>Сложение и вычитание, знаменатели разные</option><option value="smeshannye">Сложение и вычитание смешанных чисел</option><option value="umnozhenie">Умножение дробей</option><option value="delenie">Деление дробей</option><option value="ot_chisla">Дробь от числа</option><option value="chislo_po">Число по его дроби</option><option value="vse">Всё вперемешку</option></select></label>
+      <label>Листов с заданиями <select name="skolko"><option selected>1</option><option>2</option><option>3</option><option>5</option></select></label>
+    </div>
+    <p class="sostav-knopki"><button class="btn primary" type="submit">Скачать PDF</button> <button class="btn" type="button" data-drugie>Другие задания</button></p>
+    <p class="hint" id="mt-note" role="status"></p>
+    <ul class="sostav-listy" id="mt-listy"></ul>
+  </form>
+
+  <h2 id="voprosy">Частые вопросы о дробях</h2>
+  <dl class="faq">
+    <dt>Почему нельзя сложить числители и знаменатели?</dt>
+    <dd>Потому что доли разного размера. Половина и треть – как метр и сантиметр: сначала нужна общая мерка. Для <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span> и <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> это шестые доли: <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>6</span></span></span> + <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>6</span></span></span> = <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span>.</dd>
+
+    <dt>Как вычесть дробь из целого числа?</dt>
+    <dd>Займите у числа единицу и запишите её дробью с нужным знаменателем. 5 − <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span> = <span class="dr">4 <span class="dr-d"><span>8</span><span class="dr-ch">/</span><span>8</span></span></span> − <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span> = <span class="dr">4 <span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>8</span></span></span>.</dd>
+
+    <dt>Как умножить или разделить дробь на целое число?</dt>
+    <dd>Запишите число дробью со знаменателем 1. <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>7</span></span></span> · 3 = <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>7</span></span></span> · <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>1</span></span></span> = <span class="dr"><span class="dr-d"><span>6</span><span class="dr-ch">/</span><span>7</span></span></span>. При делении эта дробь перевернётся: <span class="dr"><span class="dr-d"><span>6</span><span class="dr-ch">/</span><span>7</span></span></span> : 3 = <span class="dr"><span class="dr-d"><span>6</span><span class="dr-ch">/</span><span>7</span></span></span> · <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> = <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>7</span></span></span>.</dd>
+
+    <dt>Обязательно ли сокращать ответ и выделять целую часть?</dt>
+    <dd>Дробь <span class="dr"><span class="dr-d"><span>10</span><span class="dr-ch">/</span><span>12</span></span></span> и дробь <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span> равны, поэтому ошибки в счёте тут нет. Но в школе ответ обычно просят записать короче: сократить и выделить целую часть. Калькулятор так и делает.</dd>
+
+    <dt>Почему дробь не всегда переводится в десятичную до конца?</dt>
+    <dd>Десятичная дробь – это десятые, сотые, тысячные. Их знаменатели состоят из двоек и пятёрок. Если в знаменателе после сокращения есть тройка или семёрка, ровно не поделится, и цифры пойдут по кругу: <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>7</span></span></span> = 0,(142857).</dd>
+
+    <dt>Что делать, если в примере есть и обыкновенная, и десятичная дробь?</dt>
+    <dd>Приведите к одному виду. Обычно проще перевести десятичную: 0,5 + <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> = <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span> + <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> = <span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>6</span></span></span>. Калькулятор поступает так же.</dd>
+
+    <dt>В каком классе проходят дроби?</dt>
+    <dd>С долями знакомятся в начальной школе: половина, треть, четверть. Обыкновенные дроби и действия с ними изучают в 5 классе, а в 6 классе добавляются наименьшее общее кратное, проценты, отношения и отрицательные числа. Порядок тем в разных учебниках отличается.</dd>
+
+    <dt>Можно ли списать решение?</dt>
+    <dd>Можно, но пользы мало. Попробуйте иначе: решите сами, потом сверьте каждый шаг. Место, где пути разошлись, и есть то, что стоит повторить.</dd>
+  </dl>
+
+  <p>Что и в каком классе проходят, сверено с программой по математике для <a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_matematika_1-4.pdf" rel="nofollow">1–4</a> и <a href="https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf" rel="nofollow">5–9 классов</a>.</p>
+  <p>Рядом: <a href="../uravneniya/">уравнения с решением</a>, <a href="../tablica-umnozheniya/">таблица умножения</a>, <a href="../primery-1-klass/">примеры для первоклассников</a>, <a href="../matematicheskie-raskraski/">математические раскраски</a>, <a href="../tablicy-shulte/">таблицы Шульте</a>.</p>
+
+  <div class="cta">
+    <p>Отправьте страницу однокласснику: с пошаговым решением дроби становятся понятнее.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/matematika.js"></script>
+</body>
+</html>

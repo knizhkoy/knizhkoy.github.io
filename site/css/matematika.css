@@ -1,0 +1,45 @@
+/* Дроби и уравнения: дробь с чертой, шаги решения, поля калькулятора. Рамки и листы берутся из sostav.css и chasti.css */
+.dr { white-space: nowrap; }
+.dr-d { position: relative; display: inline-flex; flex-direction: column; margin: 0 .08em; font-size: .86em; line-height: 1.15; text-align: center; vertical-align: middle; }
+.dr-d > span:first-child { padding: 0 .2em .05em; border-bottom: .08em solid currentColor; }
+.dr-d > span:last-child { padding: .05em .2em 0; }
+.dr-d > .dr-ch { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#mt-polya { display: grid; grid-template-columns: 1fr 62px 1fr; gap: 10px 8px; align-items: center; }
+#mt-polya .btn { grid-column: 1 / -1; margin: 0; }
+.mt-chislo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: center; }
+.mt-stolb { display: grid; }
+.mt-stolb input:first-child { margin-bottom: 5px; }
+.mt-stolb input:last-child { position: relative; margin-top: 6px; }
+.mt-stolb { background: linear-gradient(#121212, #121212) center / 100% 3px no-repeat; }
+.sostav #mt-polya input { min-width: 0; padding: 8px 2px; font-size: 1.15rem; text-align: center; }
+.sostav #mt-polya select { padding: 8px 4px; font-size: 1.4rem; font-weight: 700; text-align: center; }
+#mt-form .hint { margin: 8px 0 12px; }
+@media (min-width: 720px) { #mt-polya { grid-template-columns: 170px 74px 170px auto; justify-content: start; } #mt-polya .btn { grid-column: auto; margin-left: 10px; } }
+
+#mt-znaki { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+#mt-znaki button { flex: 1 0 44px; max-width: 64px; min-height: 44px; border: 2px solid #121212; border-radius: 4px; background: #fff6d6; color: inherit; font: 700 1.1rem / 1 "PT Sans", Onest, sans-serif; cursor: pointer; }
+#mt-znaki button:hover, #mt-znaki button:focus-visible { background: #ffe08a; }
+.article .mt-primery { display: flex; flex-wrap: wrap; gap: 8px; }
+.article .mt-primery .btn { margin: 0; padding: 7px 12px; font-weight: 400; }
+
+.mt-st, .mt-usl, .mt-itog, .mt-tetrad { font-family: "PT Sans", "Segoe UI", Roboto, Arial, sans-serif; }
+.sostav-otvet .mt-st { margin: 4px 0; font-size: 1.22em; line-height: 1.75; }
+.article .mt-shagi { margin: 0 0 10px; padding-left: 1.3em; }
+.article .mt-shagi li { margin: 0 0 10px; }
+.article .mt-shagi .hint { margin: 0; }
+.mt-tetrad { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 4px 0 12px; padding: 8px 16px; background: #fff linear-gradient(#cfe0ef 1px, transparent 1px) 0 0 / 14px 14px; background-image: linear-gradient(#dbe8f3 1px, transparent 1px), linear-gradient(90deg, #dbe8f3 1px, transparent 1px); background-size: 14px 14px; border: 1px solid #cfe0ef; }
+.sostav-otvet .mt-itog { margin: 8px 0 4px; font-size: 1.3em; font-weight: 700; line-height: 1.75; }
+.mt-itog .hint { font-weight: 400; }
+.mt-poloski { display: block; width: 100%; max-width: 460px; height: auto; margin: 6px 0 12px; font: 700 14px "PT Sans", Onest, sans-serif; }
+.mt-poloski rect { stroke: #222; stroke-width: 1; }
+.article .mt-usl { margin: 0; font-size: clamp(1.3rem, 6.4vw, 2rem); line-height: 1.5; text-align: center; }
+#tr-varianty .dr, #tr-varianty .btn { line-height: 1.5; }
+.article .mt-primer { padding: 6px 12px; border-left: 4px solid #ffd200; background: #fffdf3; line-height: 1.8; }
+.article .mt-oshibka { padding-left: 16px; }
+
+.mt-pravila { display: grid; gap: 12px; margin: 14px 0 18px; padding: 0; list-style: none; }
+.article .mt-pravila li { display: grid; gap: 6px; align-content: start; min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid #d8d3c4; border-radius: 4px; background: #fff; }
+.article .mt-pravila .mt-st { margin: 0; font-size: 1.2em; line-height: 1.5; }
+.article .mt-pravila .btn { justify-self: start; margin: 4px 0 0; padding: 7px 12px; font-weight: 400; }
+@media (min-width: 720px) { .mt-pravila { grid-template-columns: 1fr 1fr 1fr; } .mt-pravila li { grid-template-rows: auto 1fr auto auto; } }
