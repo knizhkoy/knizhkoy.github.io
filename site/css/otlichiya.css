@@ -1,0 +1,31 @@
+/* «Найди отличия»: игра на экране */
+.otl { margin: 14px 0 22px; padding: 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.otl-vybor { display: flex; gap: 8px; margin: 0 0 12px; padding: 0 0 8px; overflow-x: auto; }
+.otl-vybor button { flex: none; width: 104px; padding: 0 0 4px; border: 2px solid #c9c5b8; border-radius: 4px; background: #fff; font: inherit; font-size: 13px; line-height: 1.2; color: inherit; cursor: pointer; }
+.otl-vybor img { display: block; width: 100%; height: auto; margin-bottom: 4px; border-radius: 2px 2px 0 0; }
+.otl-vybor button[aria-pressed="true"] { border-color: #121212; background: #ffd200; }
+.otl-vybor .est::after { content: " ✓"; color: #1a7440; font-weight: 700; }
+.otl-pole { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.otl-kart { position: relative; border-radius: 3px; overflow: hidden; cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.otl-kart img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #f1f1ee; pointer-events: none; }
+.otl-kart svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.otl-kart ellipse { fill: none; stroke: #e5007d; stroke-width: 6; }
+.otl-kart ellipse.fon { stroke: #fff; stroke-width: 12; }
+.otl-kart ellipse.namek { stroke: #ffd200; stroke-width: 8; animation: otl-namek 1.6s ease-out forwards; }
+.otl-kart path { fill: none; stroke: #d81e45; stroke-width: 7; stroke-linecap: round; animation: otl-mimo .9s ease-out forwards; }
+@keyframes otl-namek { from { opacity: 1; } 60% { opacity: 1; } to { opacity: 0; } }
+@keyframes otl-mimo { from { opacity: 1; } to { opacity: 0; } }
+#otl-schet { margin: 12px 0 8px; font-size: 1.15em; font-weight: 700; min-height: 1.5em; }
+.otl .otl-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.otl .otl-knopki > .btn { margin: 0; }
+#otl-spisok { margin: 10px 0 0; padding-left: 22px; columns: 2 220px; font-size: 15.5px; }
+#otl-spisok:empty { display: none; }
+.pics.tituly button.word { width: 100%; border: 0; border-top: 2px solid #121212; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+@media (max-width: 640px) {
+  .otl { padding: 8px; }
+  .otl-pole { grid-template-columns: 1fr; gap: 6px; }
+  .otl .otl-knopki { display: grid; grid-template-columns: 1fr 1fr; }
+  .otl .otl-knopki .btn { padding-inline: 6px; text-align: center; }
+  .otl .otl-knopki .btn:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .otl-kart ellipse.namek, .otl-kart path { animation-duration: 3s; } }

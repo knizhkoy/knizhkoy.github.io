@@ -19,8 +19,8 @@ Q|A quiet queen has a quilt.|У тихой королевы есть одеял�
 R|A rabbit races a rocket.|Кролик бежит наперегонки с ракетой.|rabbit/ˈræbɪt/кролик robot/ˈrəʊbɒt/робот rocket/ˈrɒkɪt/ракета rainbow/ˈreɪnbəʊ/радуга river/ˈrɪvə/река roses/ˈrəʊzɪz/розы
 S|Six snails see seven snakes.|Шесть улиток видят семь змей.|snake/sneɪk/змея sock/sɒk/носок sheep/ʃiːp/овца snail/sneɪl/улитка strawberry/ˈstrɔːbəri/клубника ship/ʃɪp/корабль sun/sʌn/солнце
 T|Two tigers take ten tomatoes.|Два тигра берут десять помидоров.|tiger/ˈtaɪɡə/тигр train/treɪn/поезд tortoise/ˈtɔːtəs/черепаха tree/triː/дерево table/ˈteɪbəl/стол teapot/ˈtiːpɒt/чайник_для_заварки tomatoes/təˈmɑːtəʊz/помидоры
-U|A unicorn uses a unicycle.|Единорог катается на моноцикле.|unicorn/ˈjuːnɪkɔːn/единорог umbrella/ʌmˈbrelə/зонт ukulele/ˌjuːkəˈleɪli/укулеле unicycle/ˈjuːnɪsaɪkəl/моноцикл
-V|Vicky visits a volcano.|Вики едет к вулкану.|violin/ˌvaɪəˈlɪn/скрипка van/væn/фургон vegetables/ˈvedʒtəbəlz/овощи vase/vɑːz/ваза volcano/vɒlˈkeɪnəʊ/вулкан
+U|A unicorn uses a unicycle.|Единорог катается на одноколёсном велосипеде.|unicorn/ˈjuːnɪkɔːn/единорог umbrella/ʌmˈbrelə/зонт ukulele/ˌjuːkəˈleɪli/укулеле unicycle/ˈjuːnɪsaɪkəl/моноцикл
+V|Vicky visits a volcano.|Вики посещает вулкан.|violin/ˌvaɪəˈlɪn/скрипка van/væn/фургон vegetables/ˈvedʒtəbəlz/овощи vase/vɑːz/ваза volcano/vɒlˈkeɪnəʊ/вулкан
 W|A wolf watches a whale.|Волк смотрит на кита.|wolf/wʊlf/волк watermelon/ˈwɔːtəmelən/арбуз whale/weɪl/кит windmill/ˈwɪndmɪl/мельница watch/wɒtʃ/часы water/ˈwɔːtə/вода
 X|A fox has six boxes.|У лисы шесть коробок.|xylophone/ˈzaɪləfəʊn/ксилофон box/bɒks/коробка fox/fɒks/лиса taxi/ˈtæksi/такси
 Y|Your yak likes your yo-yo.|Твоему яку нравится твой йо-йо.|yak/jæk/як yarn/jɑːn/пряжа yo-yo/ˈjəʊjəʊ/йо-йо yogurt/ˈjɒɡət/йогурт yacht/jɒt/яхта

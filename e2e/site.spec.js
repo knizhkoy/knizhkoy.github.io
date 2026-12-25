@@ -2198,6 +2198,35 @@ test('Английский алфавит: азбука, слово по бук�
   await expect(page.locator('#igra-alf-schet')).toContainText('Вопрос 2 из 10');
 });
 
+test('Найди отличия: нажатие по картинке, промах, подсказка, все ответы, другая картинка', async ({ page }) => {
+  await page.goto('shablony/naydi-otlichiya/');
+  const schet = page.locator('#otl-schet');
+  await expect(schet).toHaveText('Найдено 0 из 5');
+  const karta = page.locator('.otl-kart');
+  await karta.first().scrollIntoViewIfNeeded();
+  const nazhat = async (n, x, y) => { const r = await karta.nth(n).boundingBox(); await karta.nth(n).click({ position: { x: (r.width * x) / 800, y: (r.height * y) / 600 } }); };
+  await nazhat(0, 700, 470); // цветок на первой картинке
+  await expect(schet).toHaveText('Найдено 1 из 5');
+  await nazhat(1, 400, 390); // шарф на второй
+  await expect(schet).toHaveText('Найдено 2 из 5');
+  await nazhat(0, 400, 60); // пустое небо
+  await expect(schet).toHaveText('Найдено 2 из 5');
+  await expect(page.locator('#otl-spisok li')).toHaveCount(2);
+  await page.click('[data-podskazka]');
+  await expect(page.locator('.otl-kart ellipse.namek')).toHaveCount(2);
+  await nazhat(0, 630, 280);
+  await nazhat(0, 183, 320);
+  await nazhat(0, 110, 210);
+  await expect(schet).toContainText('Все 5 отличий на месте');
+  await page.click('[data-dalshe]');
+  await expect(schet).toHaveText('Найдено 0 из 5');
+  await page.click('[data-vse]');
+  await expect(page.locator('#otl-spisok li')).toHaveCount(5);
+  await page.locator('[data-igrat="kosmos"]').click();
+  await expect(schet).toHaveText('Найдено 0 из 8');
+  await expect(karta.first().locator('img')).toHaveAttribute('src', 'kosmos.webp');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
