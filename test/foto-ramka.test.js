@@ -52,11 +52,15 @@ test('на лист встают одно, два или четыре фото �
   }
 });
 
+// подложка браузера: белый прямоугольник во весь лист; порядок записи свой у браузера и у szhat-pdf.py
+const PODLOZHKA = /(?:^|\s)1 1 1 rg\s+(?:\/G\d+ gs\s+)?0 0 (?:794 1123|1123 794) re\s+f/;
+
 test('рамка в PDF без белой подложки: иначе она закроет снимок', async () => {
+  assert.match('1 1 1 RG 1 1 1 rg\n/G3 gs\n0 0 794 1123 re\nf\n', PODLOZHKA);
   for (const id of Object.keys(RAMKI)) for (const lezha of [false, true]) {
     const doc = await PDFDocument.load(readFileSync(new URL(`../site/shablony/ramki-a4/${fayl(id, { lezha })}.pdf`, import.meta.url)), { updateMetadata: false });
-    const list = doc.context.enumerateIndirectObjects().filter(([, x]) => x instanceof PDFRawStream).map(([, x]) => { try { return inflateSync(x.contents).toString('latin1'); } catch { return ''; } }).find((t) => t.startsWith('.23999999 '));
+    const list = doc.context.enumerateIndirectObjects().filter(([, x]) => x instanceof PDFRawStream).map(([, x]) => { try { return inflateSync(x.contents).toString('latin1'); } catch { return ''; } }).find((t) => /^\.2[34]\d* 0 0 -\.2[34]\d* 0 /.test(t));
     assert.ok(list, `${id}: рисунок прочитан`);
-    assert.ok(!/^1 1 1 rg\n\/G\d+ gs\n0 0 (794 1123|1123 794) re\nf/m.test(list.replace(/1 1 1 RG 1 1 1 rg/, '1 1 1 rg')), `${id}: ${lezha ? 'лёжа' : 'стоя'}`);
+    assert.doesNotMatch(list, PODLOZHKA, `${id}: ${lezha ? 'лёжа' : 'стоя'}`);
   }
 });
