@@ -1,12 +1,12 @@
-// Страницы «Фразеологизмы», «Загадки», «Пословицы», «Скороговорки», «Физминутки», «Пальчиковая гимнастика», «Артикуляционная гимнастика», «Викторины»: отбор по теме и слову, случайная карточка, свой лист PDF, тренажёр.
+// Страницы «Фразеологизмы», «Загадки», «Пословицы», «Скороговорки», «Физминутки», «Пальчиковая гимнастика», «Артикуляционная гимнастика», «Викторины», «Консультации для родителей»: отбор по теме и слову, случайная карточка, свой лист PDF, тренажёр.
 import { peremeshat } from './engine/alfavit.js';
 import { FRAZ, POSL, bezSlova, bol, otgadki, sPropuskom, triVarianta } from './engine/sbornik.js';
 import { goal } from './stats.js';
 
 const $ = (id) => document.getElementById(id);
-const forma = $('sb-forma'); const razdel = forma.dataset.razdel; // fraz | zag | posl | skor | fizm | palch | art | vikt
-const { VSE, TEMY, VOZRAST, KOMPLEKSY } = await import(`./engine/${{ fraz: 'frazeologizmy', zag: 'zagadki', posl: 'poslovicy', skor: 'skorogovorki', fizm: 'fizminutki', palch: 'palchikovaya', art: 'artikulyaciya', vikt: 'viktoriny' }[razdel]}.js`);
-const NAZV = { fraz: 'Фразеологизмы', zag: 'Загадки', posl: 'Пословицы', skor: 'Скороговорки', fizm: 'Физминутки', palch: 'Пальчиковая гимнастика', art: 'Артикуляционная гимнастика', vikt: 'Викторина' }[razdel];
+const forma = $('sb-forma'); const razdel = forma.dataset.razdel; // fraz | zag | posl | skor | fizm | palch | art | vikt | kons
+const { VSE, TEMY, VOZRAST, KOMPLEKSY } = await import(`./engine/${{ fraz: 'frazeologizmy', zag: 'zagadki', posl: 'poslovicy', skor: 'skorogovorki', fizm: 'fizminutki', palch: 'palchikovaya', art: 'artikulyaciya', vikt: 'viktoriny', kons: 'konsultacii' }[razdel]}.js`);
+const NAZV = { fraz: 'Фразеологизмы', zag: 'Загадки', posl: 'Пословицы', skor: 'Скороговорки', fizm: 'Физминутки', palch: 'Пальчиковая гимнастика', art: 'Артикуляционная гимнастика', vikt: 'Викторина', kons: 'Консультации для родителей' }[razdel];
 let igral = false;
 const nachali = () => { if (!igral) { igral = true; goal('play', { igra: `sbornik-${razdel}` }); } };
 
@@ -21,14 +21,14 @@ function otobrat() {
   vidno = [];
   // Сначала ищем в самом выражении, а если там слова нет, то и в объяснении
   const gde = slova.length && glavnoe.some((t) => slova.every((s) => t.includes(s))) ? glavnoe : tekst;
-  spisok.forEach((li, i) => { const q = VSE[li.dataset.n]; const da = (el.t.value === 'vse' || q.t === Number(el.t.value) || q.z?.includes?.(Number(el.t.value))) && (el.k.value === 'vse' || (q.k ?? q.u) === Number(el.k.value)) && slova.every((s) => gde[i].includes(s)); li.hidden = !da; if (da) vidno.push(Number(li.dataset.n)); });
+  spisok.forEach((li, i) => { const q = VSE[li.dataset.n]; const da = (el.t.value === 'vse' || q.t === Number(el.t.value) || q.z?.includes?.(Number(el.t.value))) && (el.k.value === 'vse' || (q.k ?? q.u) === Number(el.k.value) || q.g?.includes(Number(el.k.value))) && slova.every((s) => gde[i].includes(s)); li.hidden = !da; if (da) vidno.push(Number(li.dataset.n)); });
   for (const r of razdely) r.hidden = !r.querySelector('[data-n]:not([hidden])');
   note.textContent = vidno.length === spisok.length ? `Всего: ${spisok.length}.` : vidno.length ? `Подошло: ${vidno.length}. Смотрите ниже, в списке.` : 'Ничего не нашлось. Попробуйте другое слово или другую тему.';
   $('sb-pdf').disabled = !vidno.length; $('sb-sluchay').disabled = !vidno.length;
 }
 forma.addEventListener('input', () => { karta.hidden = true; otobrat(); });
 forma.addEventListener('submit', (e) => { e.preventDefault(); nachali(); otobrat(); (razdely.find((r) => !r.hidden) ?? note).scrollIntoView({ behavior: 'smooth' }); });
-const pokazat = (n) => { karta.hidden = false; karta.innerHTML = spisok.find((li) => li.dataset.n === String(n)).innerHTML; };
+const pokazat = (n) => { karta.hidden = false; karta.innerHTML = spisok.find((li) => li.dataset.n === String(n)).innerHTML; if (razdel === 'kons') for (const d of karta.querySelectorAll('details')) d.open = true; };
 let ochered = [];
 $('sb-sluchay').addEventListener('click', () => { nachali(); ochered = ochered.filter((n) => vidno.includes(n)); if (!ochered.length) ochered = peremeshat(vidno); pokazat(ochered.pop()); });
 $('sb-pdf').addEventListener('click', async (e) => {
@@ -43,6 +43,13 @@ $('sb-pdf').addEventListener('click', async (e) => {
   } catch { note.textContent = 'Не получилось собрать файл. Проверьте интернет и попробуйте ещё раз.'; } finally { knopka.disabled = !vidno.length; }
 });
 otobrat();
+
+/* ---------- Текст консультации в чат ---------- */
+if (razdel === 'kons') document.addEventListener('click', async (e) => {
+  const knopka = e.target.closest('[data-kopiya]'); if (!knopka) return;
+  const q = VSE[knopka.dataset.kopiya]; const { skopirovat } = await import('./azbuka-obshchee.js');
+  skopirovat([q.n, q.v, q.s.map((t, i) => `${i + 1}. ${t}`).join('\n'), `Чего не делать. ${q.ne}`, `Вместе с ребёнком. ${q.i}`, 'Источник: книжкой.рф'].join('\n\n'), knopka); nachali();
+});
 
 /* ---------- Тренажёр ---------- */
 const foto = (r, alt = '') => `<img src="kartinki/${r}.webp" width="400" height="400" alt="${alt}">`;

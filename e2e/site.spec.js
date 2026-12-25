@@ -2622,7 +2622,7 @@ test('Цепи питания: своя цепь собирается и ска�
   }
 });
 
-for (const [papka, slovo, imya, vidy] of [['frazeologizmy', 'вода', 'Фразеологизмы', ['kartinka', 'slovo', 'zamena', 'znach']], ['zagadki', 'сова', 'Загадки', ['']], ['poslovicy', 'друг', 'Пословицы', ['smysl', 'sluchay', 'kartinka', 'konec']], ['skorogovorki', 'рак', 'Скороговорки', []], ['fizminutki', 'снег', 'Физминутки', []], ['palchikovaya-gimnastika', 'капуста', 'Пальчиковая гимнастика', []], ['artikulyacionnaya-gimnastika', 'лошадка', 'Артикуляционная гимнастика', []], ['viktoriny', 'планета', 'Викторина', ['14', '4']]]) test(`Сборник «${imya}»: отбор по слову, свой лист, тренажёр до конца`, async ({ page }) => {
+for (const [papka, slovo, imya, vidy] of [['frazeologizmy', 'вода', 'Фразеологизмы', ['kartinka', 'slovo', 'zamena', 'znach']], ['zagadki', 'сова', 'Загадки', ['']], ['poslovicy', 'друг', 'Пословицы', ['smysl', 'sluchay', 'kartinka', 'konec']], ['skorogovorki', 'рак', 'Скороговорки', []], ['fizminutki', 'снег', 'Физминутки', []], ['palchikovaya-gimnastika', 'капуста', 'Пальчиковая гимнастика', []], ['artikulyacionnaya-gimnastika', 'лошадка', 'Артикуляционная гимнастика', []], ['viktoriny', 'планета', 'Викторина', ['14', '4']], ['konsultacii-dlya-roditeley', 'сон', 'Консультации для родителей', []]]) test(`Сборник «${imya}»: отбор по слову, свой лист, тренажёр до конца`, async ({ page }) => {
   await page.goto(`shablony/${papka}/`);
   const [note, spisok] = [page.locator('#sb-note'), page.locator('[data-n]')];
   await expect(note).toContainText('Всего');
@@ -2652,6 +2652,11 @@ for (const [papka, slovo, imya, vidy] of [['frazeologizmy', 'вода', 'Фра�
       await page.click('#tr-knopki [data-k="dalshe"]');
     }
     await expect(schet).toContainText('Готово');
+  }
+  if (/konsult/.test(papka)) { // отбор по группе, раскрытые советы в карточке, лист А4 на месте
+    await page.fill('#sb-forma [name=q]', ''); await page.selectOption('#sb-forma [name=k]', '1'); await expect(page.locator('#sb-note')).toContainText('Подошло');
+    await page.click('#sb-sluchay'); await expect(page.locator('#sb-karta details')).toHaveAttribute('open', ''); await expect(page.locator('#sb-karta ol li')).toHaveCount(5);
+    expect((await page.request.get(`/shablony/${papka}/${await page.locator('#sb-karta a[download]').getAttribute('href')}`)).status()).toBe(200);
   }
   if (/artikul/.test(papka)) { // комплекс на экране: упражнение за упражнением
     await expect(async () => { await page.selectOption('#fm-temp', '0'); await expect(page.locator('#fm-ekran b').first()).not.toBeEmpty({ timeout: 1000 }); }).toPass();
@@ -2932,7 +2937,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

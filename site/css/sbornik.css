@@ -31,7 +31,7 @@
 .sb-igry dd, #sb-karta dd { margin: 0; color: #595959; font-size: .92em; }
 .article .sb-igry button { margin-top: 6px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-size: .95em; cursor: pointer; }
 .sb-igry button:hover, .sb-igry button:focus-visible { background: #ffe9a6; }
-#sb-karta button { display: none; }
+#sb-karta button:not([data-kopiya]) { display: none; }
 @media (min-width: 720px) { .sb-igry { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 640px) { .sb-zagadki { grid-template-columns: 1fr 1fr; } #tr-varianty .btn:has(img) { flex-basis: calc(25% - 6px); max-width: calc(25% - 6px); } }
 @media (min-width: 960px) { .sb-zagadki { grid-template-columns: 1fr 1fr 1fr; } }
@@ -44,3 +44,11 @@
 .article .sb-lenta li { margin: 0; padding: 0; min-width: 0; font-size: .92em; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .sb-lenta img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
 .sb-viktorina p, .sb-viktorina details { font-size: .97em; }
+/* Консультации для родителей: рисунок сбоку, советы под раскрывашкой */
+.sb-foto { float: right; width: 34%; max-width: 130px; height: auto; margin: 0 0 6px 10px; }
+#sb-karta .sb-foto { width: 34%; }
+.article .sb-igry details { clear: both; margin: 0; padding: 0; border: 0; background: none; }
+.sb-igry summary { min-height: 32px; padding: 4px 0; color: #1f5fae; cursor: pointer; }
+.article .sb-igry details ol, .article #sb-karta ol { margin: 4px 0 8px; padding-left: 22px; }
+.article .sb-igry details li, .article #sb-karta details li { margin: 0 0 6px; padding: 0; border: 0; background: none; }
+.sb-dela { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
