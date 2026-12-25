@@ -1,0 +1,35 @@
+/* Солнечная система: модель на экране, карточка планеты, счёт веса и возраста */
+.nebo { margin: 14px 0 22px; padding: 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+#nebo-pole { aspect-ratio: 800 / 520; border-radius: 3px; background: #0d1a3f; overflow: hidden; }
+#nebo-pole svg { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#nebo-pole ellipse { fill: none; stroke: #4d62a6; stroke-width: 1.2; }
+#nebo-pole ellipse.vybrana { stroke: #ffd200; stroke-width: 2; }
+#nebo-pole text { fill: #dfe6ff; font-family: "PT Sans", Onest, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #0d1a3f; stroke-width: 3px; }
+#nebo-pole .vybrana text { fill: #ffd200; font-weight: 700; }
+.nebo .nebo-data { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 10px 0; }
+#nebo-data { font-size: 1.15em; font-weight: 700; min-width: 9.5em; }
+#nebo-krugi { min-height: 1.5em; color: #5b5b5b; font-size: 15px; }
+.nebo .nebo-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.nebo .nebo-knopki > .btn { margin: 0; }
+.nebo select { min-height: 46px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+#nebo-kartochka { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 18px; align-items: start; margin-top: 14px; padding: 14px; border-radius: 4px; background: #e6edfb; }
+#nebo-kartochka > svg { width: 100%; height: auto; }
+#nebo-kartochka h3 { margin: 0 0 8px; }
+#nebo-kartochka dl { margin: 0; }
+#nebo-kartochka dl div { display: grid; grid-template-columns: 8em 1fr; gap: 10px; padding: 4px 0; border-bottom: 1px solid #c3cfea; font-size: 15.5px; }
+#nebo-kartochka dt { font-weight: 700; }
+#nebo-kartochka dd { margin: 0; }
+#nebo-kartochka p { margin: 10px 0 0; }
+#raschet-view td:nth-child(n + 2) { white-space: nowrap; }
+#raschet-view td[colspan] { white-space: normal; }
+@media (max-width: 640px) {
+  .nebo { padding: 8px; }
+  #nebo-pole { aspect-ratio: 480 / 600; }
+  .nebo .chips { margin-right: 0; }
+  #nebo-kartochka { grid-template-columns: 1fr; gap: 8px; padding: 10px; }
+  #nebo-kartochka > svg { width: 130px; margin: 0 auto; }
+  #nebo-kartochka dl div { grid-template-columns: 7em 1fr; gap: 8px; }
+  .nebo .nebo-knopki { display: grid; grid-template-columns: 1fr 1fr; }
+  .nebo .nebo-knopki select { grid-column: 1 / -1; order: 3; }
+  .nebo .nebo-knopki .btn { padding-inline: 6px; text-align: center; }
+}

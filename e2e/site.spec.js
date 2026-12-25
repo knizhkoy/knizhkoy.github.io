@@ -2112,6 +2112,39 @@ test('составитель кроссвордов: свои слова, гот
   await expect(note).toContainText('Впишите слова');
 });
 
+test('Солнечная система: планеты идут, останавливаются, карточка, вес и возраст, день рождения на модели', async ({ page }) => {
+  await page.goto('shablony/solnechnaya-sistema/');
+  const [hod, data, karta] = [page.locator('[data-hod]'), page.locator('#nebo-data'), page.locator('#nebo-kartochka')];
+  await expect(page.locator('#nebo-pole [data-telo]')).toHaveCount(8);
+  await expect(hod).toHaveText('Стоп');
+  await page.locator('#nebo-krugi').scrollIntoViewIfNeeded(); // пока модели не видно, она стоит
+  const gde = () => page.locator('[data-telo="merkuriy"]').getAttribute('transform');
+  const bylo = await gde();
+  await expect.poll(gde, 'Меркурий идёт').not.toBe(bylo);
+  await hod.click();
+  await expect(hod).toHaveText('Пуск');
+  const stoit = await gde();
+  await page.waitForTimeout(300);
+  expect(await gde()).toBe(stoit);
+  await expect(karta).toContainText('Земля: наша планета');
+  await page.locator('#nebo-pole').click(); // середина поля: Солнце
+  await expect(karta).toContainText('Солнце: звезда');
+  await page.click('[data-planeta="saturn"]');
+  await expect(karta).toContainText('больше 280');
+  await expect(karta.locator('a[download]')).toHaveCount(2);
+  await expect(page.locator('#raschet-view tbody tr')).toHaveCount(9);
+  await page.fill('#raschet [name="ves"]', '60');
+  await expect(page.locator('#raschet-view tr', { hasText: 'Луна' })).toContainText('10,2 кг');
+  await page.fill('#raschet [name="data"]', '2010-05-09');
+  await page.click('[data-rozhdenie]');
+  await expect(data).toHaveText('9 мая 2010');
+  await page.fill('#raschet [name="data"]', '');
+  await expect(page.locator('[data-rozhdenie]')).toBeDisabled();
+  await expect(page.locator('#raschet-view th')).toHaveCount(2);
+  await page.click('[data-segodnya]');
+  await expect(data).toContainText(String(new Date().getFullYear()));
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2371,7 +2404,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

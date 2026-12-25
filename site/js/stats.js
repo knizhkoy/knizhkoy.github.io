@@ -26,7 +26,7 @@ function remember(value) {
 // и вписанные слова он не записывает — таков смысл этих двух классов у Метрики. Новое место с личным — сюда.
 export const LICHNOE =
   '#file-info, #error, #images, #preview, #fold, #open-last, #memo, #check-text, #tpl-title, #tpl-author, ' +
-  '#name-form, #name-view, #gramota, #pismo, #nadpis, #foto, #foto-view, #drevo, #titul, #ramki, #gost, #proekt, #proekt-view, #semya, #semya-view, #gerb, #gerb-view, #foto-ramka, #valentinka, #v-scena, #korobka, #igra, #generator, #generator-view, #sostavitel, #sostavitel-view, .gramota-view, .nadpis-view';
+  '#name-form, #name-view, #gramota, #pismo, #nadpis, #foto, #foto-view, #drevo, #titul, #ramki, #gost, #proekt, #proekt-view, #semya, #semya-view, #gerb, #gerb-view, #foto-ramka, #valentinka, #v-scena, #korobka, #igra, #generator, #generator-view, #sostavitel, #sostavitel-view, #raschet, #nebo-data, #nebo-krugi, .gramota-view, .nadpis-view';
 
 let loaded = false;
 function loadMetrika() {
