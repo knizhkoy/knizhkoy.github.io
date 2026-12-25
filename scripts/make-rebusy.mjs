@@ -44,10 +44,10 @@ if (nado('json')) {
 
 const zadanie = (l, cvetno) => listy(l.rebusy, R, { nazvanie: zagolovok(l), cvetno })[0];
 if (nado('listy')) {
-  const { rebusPdf } = await import('../site/js/engine/rebus-pdf.js');
+  const { listyPdf } = await import('../site/js/engine/list-pdf.js');
   const shrifty = ['Regular', 'Bold'].map((n) => new Uint8Array(readFileSync(`site/fonts/PTSans-${n}.ttf`)));
   let ves = 0;
-  const pishi = async (f, vse, nazvanie) => { const b = await rebusPdf(vse, shrifty, nazvanie); writeFileSync(`${REBUSY}${f}.pdf`, b); ves += b.length; };
+  const pishi = async (f, vse, nazvanie) => { const b = await listyPdf(vse, shrifty, nazvanie); writeFileSync(`${REBUSY}${f}.pdf`, b); ves += b.length; };
   for (const l of LISTY) for (const cvetno of [true, false]) await pishi(`rebusy-${l.id}${cvetno ? '' : '-chb'}`, [zadanie(l, cvetno), otvety(l.rebusy, R, { nazvanie: zagolovok(l), cvetno })[0]], `${zagolovok(l)}${cvetno ? '' : ', чёрно-белые'}`);
   for (const cvetno of [true, false]) await pishi(`kak-razgadyvat-rebusy${cvetno ? '' : '-chb'}`, [pamyatka(cvetno)], 'Как разгадывать ребусы: памятка');
   console.log('PDF', LISTY.length * 2 + 2, 'штук', Math.round(ves / 1024), 'КБ');

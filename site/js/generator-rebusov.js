@@ -103,9 +103,9 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!sostav.length) return;
   rabota(e.submitter ?? form.querySelector('[type="submit"]'), async () => {
-    const [{ rebusPdf }, ...shrifty] = await Promise.all([import('./engine/rebus-pdf.js'), shrift('Regular'), shrift('Bold')]);
+    const [{ listyPdf }, ...shrifty] = await Promise.all([import('./engine/list-pdf.js'), shrift('Regular'), shrift('Bold')]);
     const vse = [...listyZadaniy(), ...(el.otvety.checked ? otvety(sostav.map((q) => ({ slovo: q.slovo, chasti: chasti(q) })), R, { nazvanie: nazvanie(), cvetno: cvetno() }) : [])];
-    savePdf(await rebusPdf(vse, shrifty, nazvanie()), `${imyaFayla(nazvanie())}.pdf`, form);
+    savePdf(await listyPdf(vse, shrifty, nazvanie()), `${imyaFayla(nazvanie())}.pdf`, form);
     goal('download', { mode: 'rebusy', fayl: 'pdf', skolko: sostav.length, uroven: el.uroven.value });
   });
 });

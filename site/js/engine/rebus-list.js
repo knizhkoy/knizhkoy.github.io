@@ -1,6 +1,8 @@
 // Лист с ребусами и лист с ответами, А4 стоя. Один и тот же список частей идёт на экран, в PNG и в PDF: и у готовых листов, и в генераторе.
 import { CHISLA, narisovat, norm, prochitat } from './rebus.js';
+import { stroki } from './list.js';
 import { shirina } from './shirina.js';
+export { stroki };
 
 export const [W, H] = [210, 297];
 export const NA_LISTE = 6; // больше ребусов на лист — картинки мельчают
@@ -57,7 +59,6 @@ export const poyasnit = (chasti) => chasti.map(slovami).join(' + ');
 /** Подсказка: что нарисовано, без самого ответа. */
 export const chtoNarisovano = (chasti) => chasti.flatMap((q) => (q.k ? [q.k] : [q.na, q.pod, q.x].filter(Boolean).flatMap((x) => (x.k ? [x.k] : []))));
 
-export const stroki = (t, w, size) => { const out = ['']; for (const slovo of t.split(' ')) { const proba = `${out.at(-1)} ${slovo}`.trim(); if (out.at(-1) && shirina(proba, size) > w) out.push(slovo); else out[out.length - 1] = proba; } return out; };
 /** Лист с ответами: маленький ребус, слово и как оно получилось. */
 export function otvety(rebusy, R, { nazvanie = 'Ребусы', cvetno = true } = {}) {
   const zag = `${nazvanie}: ответы`;

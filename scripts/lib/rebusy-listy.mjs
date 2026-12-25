@@ -19,7 +19,7 @@ export const PRAVILA = [
 ].map(([id, n, t, z, slovo]) => ({ id, n, t, z, slovo, chasti: razbor(z) }));
 
 /** На странице съёмки у text свои стили, атрибуты им уступают. */
-const tekst = (s) => s.replace(/text-anchor="(\w+)" font-weight="(\d+)" fill="([^"]+)"/g, 'style="text-anchor:$1;font-weight:$2;fill:$3"');
+export const tekst = (s) => s.replace(/text-anchor="(\w+)" font-weight="(\d+)" fill="([^"]+)"/g, 'style="text-anchor:$1;font-weight:$2;fill:$3"');
 const svg = (list, okno, w, h, cherez = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${okno.join(' ')}" style="font-family:PT">${cherez}${tekst(vSvg(list))}</svg>`;
 export const svgLista = (list, w = 480, h = 679) => svg(list, [0, 0, W, H], w, h, `<rect width="${W}" height="${H}" fill="#fff"/>`);
 /** Пример к правилу: ребус и ответ под ним, 640 × 360. */

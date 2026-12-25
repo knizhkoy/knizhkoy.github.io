@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Составить кроссворд онлайн из своих слов бесплатно | Книжкой</title>
+<meta name="description" content="Впишите слова и вопросы, сетка соберётся сама. Кроссворд с ответами, с ключевым словом, на готовую тему. PDF и картинка. И как составить кроссворд в тетради.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/rebus.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/sostavit-krossvord/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/sostavit-krossvord/">
+<meta property="og:title" content="Составить кроссворд онлайн из своих слов бесплатно">
+<meta property="og:description" content="Впишите слова и вопросы, сетка соберётся сама. Кроссворд с ответами, с ключевым словом, на готовую тему. PDF и картинка. И как составить кроссворд в тетради.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-sostavit-krossvord.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Составить кроссворд онлайн из своих слов","item":"https://xn--f1adebcpk.xn--p1ai/shablony/sostavit-krossvord/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Составить кроссворд онлайн из&nbsp;своих слов</h1>
+  <p>Впишите слова и вопросы, сетка соберётся сама: номера, лист А4 и лист с ответами. Нет своих слов, возьмите готовую тему, их 53. Бесплатно и без регистрации.</p>
+
+  <form id="sostavitel" class="gramota" data-krossvordy="../krossvordy/krossvordy.json">
+    <label class="full">Готовая тема, если нужна
+      <select name="tema">
+        <option value="">Выбрать тему</option>
+        <optgroup label="История">
+          <option value="pervobytnye-lyudi">Первобытные люди</option>
+          <option value="drevniy-egipet">Древний Египет</option>
+          <option value="drevnyaya-greciya">Древняя Греция</option>
+          <option value="drevniy-rim">Древний Рим</option>
+          <option value="drevnyaya-rus">Древняя Русь</option>
+          <option value="srednie-veka">Средние века</option>
+          <option value="petr-pervyy">Пётр Первый</option>
+        </optgroup>
+        <optgroup label="Русский язык">
+          <option value="zvuki-i-bukvy">Звуки и буквы</option>
+          <option value="chasti-rechi">Части речи</option>
+          <option value="sostav-slova">Состав слова</option>
+          <option value="leksika">Лексика</option>
+          <option value="predlozhenie">Предложение</option>
+        </optgroup>
+        <optgroup label="Литература">
+          <option value="literaturnye-terminy">Литературные термины</option>
+          <option value="skazki">Сказки</option>
+          <option value="noch-pered-rozhdestvom">Ночь перед Рождеством</option>
+          <option value="mumu">Муму</option>
+        </optgroup>
+        <optgroup label="Биология">
+          <option value="kletka">Клетка</option>
+          <option value="rasteniya">Растения</option>
+          <option value="zhivotnye">Животные</option>
+          <option value="chelovek">Тело человека</option>
+        </optgroup>
+        <optgroup label="География">
+          <option value="gidrosfera">Гидросфера</option>
+          <option value="okeany-i-materiki">Океаны и материки</option>
+          <option value="rossiya">Россия</option>
+          <option value="plan-i-karta">План и карта</option>
+          <option value="pogoda">Погода и климат</option>
+        </optgroup>
+        <optgroup label="Математика, физика, химия, информатика">
+          <option value="matematika">Математика</option>
+          <option value="fizika">Физика</option>
+          <option value="himiya">Химия</option>
+          <option value="informatika">Информатика</option>
+        </optgroup>
+        <optgroup label="Музыка и искусство">
+          <option value="muzykalnye-instrumenty">Музыкальные инструменты</option>
+          <option value="muzyka">Музыка</option>
+          <option value="opera-i-balet">Опера и балет</option>
+          <option value="zhivopis">Живопись</option>
+        </optgroup>
+        <optgroup label="Физкультура и спорт">
+          <option value="sport">Спорт</option>
+          <option value="gimnastika">Гимнастика</option>
+          <option value="basketbol">Баскетбол</option>
+          <option value="futbol">Футбол</option>
+        </optgroup>
+        <optgroup label="Праздники и времена года">
+          <option value="novyy-god">Новый год</option>
+          <option value="rozhdestvo">Рождество</option>
+          <option value="zima">Зима</option>
+          <option value="vesna">Весна</option>
+          <option value="osen">Осень</option>
+        </optgroup>
+        <optgroup label="Детям на разные темы">
+          <option value="shkola">Школа</option>
+          <option value="eda">Еда</option>
+          <option value="professii">Профессии</option>
+          <option value="bezopasnost">Дорожная безопасность</option>
+          <option value="kosmos">Космос</option>
+          <option value="semya">Семья</option>
+        </optgroup>
+        <optgroup label="Английский язык">
+          <option value="english-animals">Английский: животные</option>
+          <option value="english-food">Английский: еда</option>
+          <option value="english-school">Английский: школа</option>
+          <option value="english-family">Английский: семья и дом</option>
+          <option value="english-colours">Английский: цвета и погода</option>
+        </optgroup>
+      </select></label>
+    <label class="full">Слова и вопросы: каждое слово с новой строки, после тире вопрос
+      <textarea name="slova" rows="10" maxlength="6000" autocapitalize="off" spellcheck="false">снеговик - Его лепят из трёх комов
+метель - Снег с сильным ветром
+коньки - В них катаются по льду
+мороз - Он щиплет щёки и нос
+санки - На них съезжают с горки
+лёд - Замёрзшая вода
+варежки - Греют руки, пальцы в них вместе
+январь - Первый месяц года
+каток - Ледяная площадка
+сугроб - Куча снега у дороги</textarea></label>
+    <label>Сколько слов взять
+      <select name="skolko">
+        <option value="">Все</option>
+        <option value="8">8 слов</option>
+        <option value="10">10 слов</option>
+        <option value="12">12 слов</option>
+        <option value="15">15 слов</option>
+        <option value="20">20 слов</option>
+      </select></label>
+    <label>Ключевое слово, если задали <input name="klyuch" maxlength="20" autocomplete="off" placeholder="например, снег"></label>
+    <label class="full">Заголовок листа <input name="nazvanie" value="Кроссворд «Зима»" maxlength="70" autocomplete="off"></label>
+    <label class="galka"><input type="checkbox" name="voprosy" checked> Напечатать вопросы под сеткой</label>
+    <label class="galka"><input type="checkbox" name="otvety" checked> Добавить лист с ответами</label>
+    <p class="full kross-knopki"><button class="btn primary" type="submit" disabled>Скачать PDF</button> <button class="btn" type="button" data-deystvie="variant" disabled>Другой вариант</button> <button class="btn" type="button" data-deystvie="setka" disabled>Сетка картинкой</button> <button class="btn" type="button" data-deystvie="otvety" disabled>Ответы картинкой</button> <button class="btn" type="button" data-deystvie="tekst" disabled>Скопировать вопросы</button></p>
+    <p id="sostavitel-note" class="full name-note" role="status"></p>
+  </form>
+  <ul id="sostavitel-view" class="rebus-spisok kross-listy"></ul>
+  <p>За один раз можно взять до 40 слов. Они остаются на вашем устройстве: сетка собирается прямо в браузере.</p>
+
+  <h2 id="kak">Как пользоваться</h2>
+  <figure>
+    <img src="sostavit-krossvord.webp" width="1200" height="800" alt="Слева список слов с вопросами о зиме, справа готовый лист кроссворда" loading="lazy">
+    <figcaption>Слева слова и вопросы, справа лист, который получится.</figcaption>
+  </figure>
+  <ol>
+    <li>Впишите слова столбиком. После слова поставьте тире и напишите вопрос.</li>
+    <li>Без вопроса тоже можно. Для школьных слов вопрос подберётся из готовых тем, проверьте его.</li>
+    <li>Не нравится сетка, нажмите «Другой вариант». Слова останутся те же, рисунок станет другим.</li>
+    <li>Скачайте PDF для печати. Для презентации или документа удобнее картинка сетки и скопированные вопросы.</li>
+  </ol>
+
+  <h2 id="zadali">Что задали и что нажать</h2>
+  <div class="table-wrap"><table class="sheets kto-chto">
+    <thead><tr><th>Задание</th><th>Как сделать</th></tr></thead>
+    <tbody>
+      <tr><td>Кроссворд из 10 слов на тему</td><td>Выберите тему и «10 слов». «Другой вариант» возьмёт другие слова той же темы.</td></tr>
+      <tr><td>Кроссворд по параграфу</td><td>Выпишите выделенные слова, вопросы возьмите из определений и сократите до одной строки.</td></tr>
+      <tr><td>Кроссворд по рассказу</td><td>Подойдут герои, места и важные предметы. Вопрос отвечает на «кто это?», «где это было?», «что потерял герой?».</td></tr>
+      <tr><td>Кроссворд по английскому</td><td>Слово впишите по-английски, вопрос по-русски. Русские и английские слова в одной сетке не смешивайте.</td></tr>
+      <tr><td>Кроссворд с ключевым словом</td><td>Впишите его в поле «Ключевое слово». Программа подберёт по слову на каждую букву.</td></tr>
+      <tr><td>Кроссворд к проекту или докладу</td><td>Скачайте сетку картинкой, а ответы уберите в конец работы.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="v-tetradi">Как составить кроссворд самому в тетради</h2>
+  <p>Нужны лист в клетку, карандаш и ластик. На десять слов уходит минут двадцать.</p>
+  <ul class="steps-pics shest pravila">
+    <li><img src="shag-slova.webp" width="640" height="480" alt="Выпишите слова: шаг составления кроссворда о зиме" loading="lazy"><p><b>Выпишите слова.</b> Десять-пятнадцать слов по теме: существительные в единственном числе, от трёх до двенадцати букв. Самые длинные поставьте первыми.</p></li>
+    <li><img src="shag-pervoe.webp" width="640" height="480" alt="Начните с длинного: шаг составления кроссворда о зиме" loading="lazy"><p><b>Начните с длинного.</b> Самое длинное слово впишите в середину листа в клетку, по букве в клетке.</p></li>
+    <li><img src="shag-peresecheniya.webp" width="640" height="480" alt="Ищите общие буквы: шаг составления кроссворда о зиме" loading="lazy"><p><b>Ищите общие буквы.</b> Следующее слово ставьте поперёк через букву, которая есть в обоих. Пишите карандашом: слова придётся двигать.</p></li>
+    <li><img src="shag-sosedi.webp" width="640" height="480" alt="Не ставьте слова вплотную: шаг составления кроссворда о зиме" loading="lazy"><p><b>Не ставьте слова вплотную.</b> Между соседними словами нужна пустая клетка. Иначе по вертикали прочитается набор букв.</p></li>
+    <li><img src="shag-nomera.webp" width="640" height="480" alt="Обведите и пронумеруйте: шаг составления кроссворда о зиме" loading="lazy"><p><b>Обведите и пронумеруйте.</b> Перечертите сетку на чистый лист без букв. Номера ставьте по порядку: слева направо, строка за строкой.</p></li>
+    <li><img src="shag-voprosy.webp" width="640" height="480" alt="Напишите вопросы: шаг составления кроссворда о зиме" loading="lazy"><p><b>Напишите вопросы.</b> Отдельно по горизонтали и по вертикали. Ответы уберите на другой лист или на обратную сторону.</p></li>
+  </ul>
+  <p>Нет тетради под рукой, распечатайте <a href="../list-v-kletku/">лист в клетку</a>. Крупная клетка удобнее: в ней помещается и номер, и буква.</p>
+
+  <h2 id="voprosy">Как придумать вопросы</h2>
+  <ul>
+    <li><b>Определение.</b> «Наука о растениях»: ботаника.</li>
+    <li><b>Примета.</b> «Полосатая лошадь из Африки»: зебра.</li>
+    <li><b>Пропуск в пословице.</b> «Старый … лучше новых двух»: друг.</li>
+    <li><b>Имя или место.</b> «Город, где стоит Кремль с Царь-пушкой»: Москва.</li>
+    <li><b>Противоположность.</b> «Не друг, а …»: враг.</li>
+    <li><b>Рисунок вместо вопроса.</b> Для тех, кто ещё медленно читает.</li>
+  </ul>
+  <p>Проверьте три вещи. У вопроса один ответ. Однокоренных слов в нём нет: к слову «снеговик» не пишите «фигура из снега». И вопрос короткий, иначе он не поместится под сеткой.</p>
+
+  <h2 id="klyuchevoe">Кроссворд с ключевым словом</h2>
+  <figure>
+    <img src="klyuchevoe-slovo.webp" width="1200" height="700" alt="Кроссворд о России: Эрмитаж, Москва, Калининград, Сочи, гимн, Камчатка, в жёлтом столбце читается «родина»" loading="lazy">
+    <figcaption>Ответы идут строками, а в жёлтом столбце читается «Родина».</figcaption>
+  </figure>
+  <p>Такой кроссворд проще составить руками. Напишите ключевое слово столбиком и к каждой букве подберите ответ, в котором она есть. Им удобно открывать тему урока или прятать поздравление: «мама», «победа», имя именинника.</p>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Сколько слов нужно для школьного кроссворда?</dt>
+    <dd>Обычно просят от десяти до пятнадцати. Меньше восьми слов сетка почти не пересекается, больше двадцати трудно уместить на листе с вопросами.</dd>
+
+    <dt>Почему слово не встало в сетку?</dt>
+    <dd>В нём нет букв, общих с другими словами. Нажмите «Другой вариант» или добавьте ещё одно слово.</dd>
+
+    <dt>Как писать «ё», дефис и пробел?</dt>
+    <dd>В клетках «ё» становится «е», а дефис и пробел пропускаются. «Санкт-Петербург» займёт 14 клеток.</dd>
+
+    <dt>Какие части речи брать?</dt>
+    <dd>Существительные в именительном падеже и единственном числе. Множественное число годится, если единственного нет: «ножницы», «каникулы».</dd>
+
+    <dt>Можно ли вставить кроссворд в Word?</dt>
+    <dd>Да. Скачайте сетку картинкой, добавьте её в документ, а вопросы вставьте кнопкой «Скопировать вопросы».</dd>
+
+    <dt>Видит ли кто-нибудь мои слова?</dt>
+    <dd>Нет. Всё собирается в браузере, список никуда не отправляется.</dd>
+  </dl>
+
+  <p>Рядом: <a href="../krossvordy/">готовые кроссворды с ответами</a>, <a href="../generator-rebusov/">генератор ребусов</a>, <a href="../rebusy/">ребусы по классам</a>, <a href="../titulnyy-list-proekta/">титульный лист проекта</a>, <a href="../ramki-a4/">рамки А4</a>.</p>
+
+  <div class="cta">
+    <p>Составьте кроссворд из имён и семейных словечек. Получится подарок, который решают всей семьёй.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/sostavit-krossvord.js"></script>
+</body>
+</html>

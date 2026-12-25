@@ -2041,6 +2041,77 @@ test('генератор ребусов: слова, другой вариант
   await expect(page.locator('#generator [type="submit"]')).toBeDisabled();
 });
 
+test('кроссворд на экране: ошибка, буква, верное слово, нажатие на клетку, все ответы, тема в картинках', async ({ page }) => {
+  await page.goto('shablony/krossvordy/');
+  const [note, otvet, schet, vopros] = [page.locator('#igra-note'), page.locator('#igra [name="otvet"]'), page.locator('#igra-schet'), page.locator('#igra-vopros')];
+  await expect(vopros).toContainText('2 по горизонтали, 5 букв. Бессмертный злодей');
+  await otvet.press('Enter');
+  await expect(note).toContainText('Впишите слово');
+  await otvet.fill('маг');
+  await otvet.press('Enter');
+  await expect(note).toContainText('Здесь 5 букв, а в вашем слове 3 буквы');
+  await otvet.fill('велес');
+  await otvet.press('Enter');
+  await expect(note).toContainText('Пока не то');
+  await page.click('[data-bukva]');
+  await expect(note).toContainText('Открыли букву «К»');
+  await otvet.fill('кощей');
+  await otvet.press('Enter');
+  await expect(note).toHaveText('Верно: КОЩЕЙ.');
+  await expect(schet).toHaveText('Отгадано: 1 из 16');
+  await expect(vopros).not.toContainText('Бессмертный');
+  await page.locator('#igra-view [data-k]').last().click();
+  await expect(page.locator('#igra-spisok [aria-current]')).toHaveCount(1);
+  await page.click('[data-slovom]');
+  await expect(schet).toHaveText('Отгадано: 2 из 16');
+  await page.click('[data-otvety]');
+  await expect(schet).toHaveText('Отгадано: 16 из 16');
+  await expect(page.locator('#igra [type="submit"]')).toBeDisabled();
+  await page.click('[data-setka]');
+  await expect(schet).toHaveText('Отгадано: 0 из 16');
+  await page.locator('[data-igra="kartinki-odezhda"]').click();
+  await expect(page.locator('#igra [name="kto"]')).toHaveValue('kartinki-odezhda');
+  await expect(page.locator('#igra-spisok .kartinkami svg')).toHaveCount(12);
+});
+
+test('составитель кроссвордов: свои слова, готовая тема, ключевое слово, PDF с ответами, картинка, вопросы', async ({ page }) => {
+  await page.goto('shablony/sostavit-krossvord/');
+  const pole = (n) => page.locator(`#sostavitel [name="${n}"]`);
+  const [listov, note] = [page.locator('#sostavitel-view li'), page.locator('#sostavitel-note')];
+  await expect(listov).toHaveCount(2);
+  await expect(note).toContainText('В сетке 10 слов');
+  await pole('tema').selectOption('drevniy-egipet');
+  await expect(pole('nazvanie')).toHaveValue('Кроссворд «Древний Египет»');
+  await expect(note).toContainText('В сетке 15 слов');
+  await pole('skolko').selectOption('10');
+  await expect(note).toContainText('В сетке 10 слов');
+  await pole('klyuch').fill('нил');
+  await expect(note).toContainText('Остались в запасе');
+  await pole('klyuch').fill('');
+  await pole('skolko').selectOption('');
+  await pole('slova').fill('самовар - Кипятит воду\nСамара - Город на Волге\nшкола\nъъъ');
+  await expect(note).toContainText('Не встали: «ЪЪЪ»');
+  await expect(note).toContainText('«ШКОЛА»');
+  await pole('nazvanie').fill('Мой <кроссворд>');
+  await expect(listov.first()).toContainText('Мой <кроссворд>');
+  const bylo = await listov.first().innerHTML();
+  await page.click('[data-deystvie="variant"]');
+  await expect.poll(() => listov.first().innerHTML()).not.toBe(bylo);
+  let wait = page.waitForEvent('download');
+  await page.click('[data-deystvie="setka"]');
+  expect((await wait).suggestedFilename().replace(/_/g, ' ')).toBe('Мой кроссворд.png');
+  wait = page.waitForEvent('download');
+  await page.click('#sostavitel [type="submit"]');
+  const file = await wait;
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Мой кроссворд.pdf');
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount(), 'лист и ответы').toBe(2);
+  await page.click('[data-deystvie="tekst"]');
+  await expect(note).toContainText(/Вопросы скопированы|не дал скопировать/);
+  await pole('slova').fill('');
+  await expect(page.locator('#sostavitel [type="submit"]')).toBeDisabled();
+  await expect(note).toContainText('Впишите слова');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2300,7 +2371,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

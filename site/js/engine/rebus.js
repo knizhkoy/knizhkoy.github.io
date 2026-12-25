@@ -5,6 +5,7 @@
 //   { t: 'шк' } — буквы; { n: 100 } — число; { nota: 'ми' }
 //   { v: 'о', x: часть } — «в О»: часть внутри буквы; { na: X, x: часть } — «на X»: часть стоит на X; { pod: X, x: часть } — «под X»: часть под X
 import { shirina } from './shirina.js';
+export { cvetBukv, vSvg } from './list.js';
 import { spiskom } from './semya.js';
 
 export const CHISLA = { 1: 'один', 2: 'два', 3: 'три', 5: 'пять', 6: 'шесть', 7: 'семь', 8: 'восемь', 10: 'десять', 40: 'сорок', 100: 'сто' };
@@ -205,10 +206,3 @@ export function otdelno(chasti, R, { cvetno = true } = {}) {
   const [W, H] = [w * 40 + 6, h * 40 + 6];
   return { w: W, h: H, list: narisovat(chasti, R, [3, 3, w * 40, h * 40], { cvetno, bolshe: 40, lw: 0.75 }) };
 }
-
-const f = (n) => String(Math.round(n * 1000) / 1000);
-export const cvetBukv = (q) => ({ vnutri: q.c ?? TUSH });
-/** Для экрана и листов: только разметка внутри <svg>. */
-export const vSvg = (list) => list.map((q) => (q.t
-  ? `<text x="${f(q.x)}" y="${f(q.y)}" font-size="${f(q.size)}" textLength="${f(shirina(q.t, q.size, !q.sleva || q.zhirno))}" lengthAdjust="spacingAndGlyphs" text-anchor="${q.sleva ? 'start' : 'middle'}" font-weight="${q.sleva && !q.zhirno ? 400 : 700}" fill="${q.c ?? TUSH}">${q.t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</text>`
-  : `<path d="${q.d}" transform="translate(${f(q.m[0])} ${f(q.m[1])}) scale(${Math.round(q.m[2] * 1e5) / 1e5})" fill="${q.fill ?? 'none'}"${q.stroke ? ` stroke="${q.stroke}" stroke-width="${f(q.lw / Math.abs(q.m[2]))}" stroke-linejoin="round" stroke-linecap="round"` : ''}/>`)).join('');

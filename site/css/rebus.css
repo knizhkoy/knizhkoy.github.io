@@ -1,4 +1,4 @@
-/* Ребусы: игра на странице и генератор */
+/* Ребусы и кроссворды: игра на странице, генератор, составитель */
 .rebus-igra { display: grid; gap: 12px; margin: 14px 0 22px; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
 .rebus-igra label { display: grid; gap: 4px; font-weight: 600; }
 .rebus-igra :is(select, input) { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
@@ -16,3 +16,32 @@
 .article .rebus-igra p > .btn, .article p.rebus-knopki > .btn { margin: 0; }
 @media (max-width: 480px) { .rebus-igra p:has(.btn), .rebus-spisok .rebus-knopki { display: grid; grid-template-columns: 1fr 1fr; } :is(.rebus-igra, .rebus-knopki) .btn { padding-inline: 4px; font-size: 15px; } }
 .steps-pics.pravila img { border-bottom: 1px solid #dcd9cd; }
+.rebus-igra .shiroko { grid-column: 1 / -1; }
+.rebus-igra #igra-vopros { display: block; min-height: 3em; font-size: 1.08em; }
+#igra-vopros svg { display: block; width: 104px; height: 104px; margin-top: 6px; }
+.kross-otvet { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+.article .kross-otvet .btn { min-height: 46px; margin: 0; }
+@media (max-width: 480px) { #igra-view.kross { margin-inline: -10px; } }
+.kross svg { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.kross g { cursor: pointer; }
+.kross rect { stroke: #121212; stroke-width: .35; }
+.kross .n { font-size: 3.2px; }
+.kross .b { font-size: 7.6px; font-weight: 700; text-anchor: middle; }
+.kross .pishut { fill: #b30062; }
+#igra-spisok { display: grid; gap: 14px 22px; }
+#igra-spisok h3 { margin: 0 0 6px; font-size: 1.05em; }
+#igra-spisok ul { margin: 0; padding: 0; list-style: none; }
+.article #igra-spisok li { margin: 0; }
+#igra-spisok button { width: 100%; padding: 7px 8px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#igra-spisok button:hover { background: #f5f4ef; }
+#igra-spisok [aria-current] { background: #ffe27a; }
+#igra-spisok .gotovo { color: #6d6a60; }
+#igra-spisok em { color: #1d7a37; font-style: normal; font-weight: 700; }
+#igra-spisok .kartinkami { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
+#igra-spisok .kartinkami svg { display: block; width: 100%; height: auto; }
+#igra-spisok .kartinkami em { display: block; font-size: 13px; overflow-wrap: anywhere; }
+@media (min-width: 720px) { #igra-spisok { grid-template-columns: 1fr 1fr; } }
+.article .kross-listy li { padding: 0; overflow: hidden; }
+.kross-knopki { display: flex; flex-wrap: wrap; gap: 10px; }
+.article p.kross-knopki > .btn { margin: 0; }
+@media (max-width: 480px) { .kross-knopki { display: grid; grid-template-columns: 1fr 1fr; } .kross-knopki .btn { padding-inline: 4px; font-size: 15px; } .kross-knopki .btn:last-child:nth-child(odd) { grid-column: 1 / -1; } }
