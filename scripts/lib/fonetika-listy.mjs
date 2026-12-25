@@ -12,10 +12,10 @@ import { f1, naStole, vpisat, zagolovok } from './listy-teksta.mjs';
 
 export const vz = (s) => { const q = nayti(s); if (!q || q.s.toLowerCase() !== s) throw new Error(`нет слова ${s}`); return q; };
 const sl = (t) => t.split(' ').map(vz);
-const list = (l) => sheet(P, tekst(vSvg(l.filter((q) => q.t !== 'книжкой.рф'))));
+export const list = (l) => sheet(P, tekst(vSvg(l.filter((q) => q.t !== 'книжкой.рф'))));
 const ZNAK = '\u0301';
 /** Строка со знаком ударения на листе. */
-const ud = (t, x, y, size, w = 200, o = {}) => tekst(vSvg(sZnakom(t, x, y, f1(Math.min(size, (size * w) / shirina(t.replaceAll(ZNAK, ''), size, true))), o)));
+export const ud = (t, x, y, size, w = 200, o = {}) => tekst(vSvg(sZnakom(t, x, y, f1(Math.min(size, (size * w) / shirina(t.replaceAll(ZNAK, ''), size, true))), o)));
 const [KR, SIN, ZEL] = ['#c2185b', '#1f5fae', '#1d7a37'];
 const tr = (s) => { const q = vz(s); return transkripciya(razbor(q.s, q.u)); };
 

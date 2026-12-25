@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверочное слово онлайн: подбор и тренажёр | Книжкой</title>
+<meta name="description" content="Впишите слово и узнайте, какую букву проверять и чем. Словарик на 1415 слов, тренажёр, пять способов подбора и карточки для 2, 3 и 4 класса с ответами. Бесплатно.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/fonetika.css">
+<link rel="stylesheet" href="../../css/proverka.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/proverochnoe-slovo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/proverochnoe-slovo/">
+<meta property="og:title" content="Проверочное слово онлайн: подбор и тренажёр">
+<meta property="og:description" content="Впишите слово и узнайте, какую букву проверять и чем. Словарик на 1415 слов, тренажёр, пять способов подбора и карточки для 2, 3 и 4 класса с ответами. Бесплатно.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-proverochnoe-slovo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Проверочное слово","item":"https://xn--f1adebcpk.xn--p1ai/shablony/proverochnoe-slovo/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Проверочное слово</h1>
+  <p>Впишите слово: страница покажет, в каких буквах легко ошибиться, и подскажет проверочные слова. Ниже тренажёр, памятки и карточки для печати с ответами. Бесплатно и без регистрации.</p>
+  <p>Сразу к нужному: <a href="#nayti">найти проверочное слово</a>, <a href="#trenazher">тренажёр</a>, <a href="#sposoby">пять способов подбора</a>, <a href="#nelzya">когда проверить нельзя</a>, <a href="#kartochki">карточки для 2, 3 и 4&nbsp;класса</a>, <a href="#svoi-listy">свои листы</a>, <a href="#slovarik">словарик на 1415 слов</a>.</p>
+
+  <h2 id="nayti">Найти проверочное слово</h2>
+  <div class="sostav">
+    <form id="pv-poisk" class="sostav-poisk" autocomplete="off">
+      <label>Слово <input type="text" id="pv-slovo" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="вода"></label>
+      <button class="btn primary" type="submit">Проверить</button>
+    </form>
+    <div id="pv-karta" class="sostav-otvet" role="status" hidden></div>
+  </div>
+  <p>Сомневаетесь в букве, поставьте вместо неё чёрточку: в_да. Можно вписать и с ошибкой, «вада» страница тоже узнает. Если слова нет в словарике, страница отметит слабые места и подскажет, как искать проверку самим.</p>
+  <p>Часто ищут: <a href="#nayti" data-prov="вода">вода</a>, <a href="#nayti" data-prov="долина">долина</a>, <a href="#nayti" data-prov="скворец">скворец</a>, <a href="#nayti" data-prov="отворить">отворить</a>, <a href="#nayti" data-prov="трава">трава</a>, <a href="#nayti" data-prov="сидит">сидит</a>, <a href="#nayti" data-prov="весна">весна</a>, <a href="#nayti" data-prov="салазки">салазки</a>, <a href="#nayti" data-prov="окрестность">окрестность</a>, <a href="#nayti" data-prov="ковёр">ковёр</a>, <a href="#nayti" data-prov="широкий">широкий</a>, <a href="#nayti" data-prov="письмо">письмо</a>, <a href="#nayti" data-prov="мороз">мороз</a>, <a href="#nayti" data-prov="озеро">озеро</a>, <a href="#nayti" data-prov="далёкий">далёкий</a>, <a href="#nayti" data-prov="земля">земля</a>, <a href="#nayti" data-prov="цветок">цветок</a>, <a href="#nayti" data-prov="паром">паром</a>, <a href="#nayti" data-prov="пчела">пчела</a>, <a href="#nayti" data-prov="зима">зима</a>, <a href="#nayti" data-prov="гриб">гриб</a>, <a href="#nayti" data-prov="дуб">дуб</a>, <a href="#nayti" data-prov="снег">снег</a>, <a href="#nayti" data-prov="лодка">лодка</a>, <a href="#nayti" data-prov="сказка">сказка</a>, <a href="#nayti" data-prov="солнце">солнце</a>, <a href="#nayti" data-prov="сердце">сердце</a>, <a href="#nayti" data-prov="поздний">поздний</a>.</p>
+
+  <h2 id="trenazher">Тренажёр: подбери проверочное слово</h2>
+  <div id="proverka" class="sostav">
+    <div class="sostav-vybor">
+      <label>Слова <select id="fn-nabor"><option value="g2" selected>Безударная гласная: короткие слова</option><option value="g3">Безударная гласная: слова длиннее</option><option value="g4">Две безударные гласные</option><option value="p2">Парная согласная на конце</option><option value="p3">Парная согласная в середине</option><option value="n3">Непроизносимая согласная</option><option value="raz">В слове разные орфограммы</option><option value="vse">Все вперемешку</option></select></label>
+      <label>Сколько <select id="fn-skolko"><option value="5" selected>5 слов</option><option value="10">10 слов</option><option value="20">20 слов</option></select></label>
+    </div>
+    <p id="fn-schet" role="status">Загружаем слова…</p>
+    <div id="fn-pole"></div>
+    <p id="fn-vopros"></p>
+    <div id="fn-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="fn-otvet" role="status"></p>
+    <div id="fn-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="fn-knopki"></p>
+  </div>
+  <p>Сначала выбираем проверочное слово из трёх, потом букву. Среди ответов бывает родственное слово, которое не помогает: ударение в нём снова не там. Слова с ошибками можно повторить или напечатать отдельным листом.</p>
+
+  <h2 id="chto">Что такое проверочное слово</h2>
+  <p>Проверочное слово – это другая форма того же слова или родственное слово, в котором нужный звук слышен ясно. Проверяют три вида букв:</p>
+  <table class="sheets kto-chto">
+    <thead><tr><th>Что проверяем</th><th>Что нужно</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../bezudarnye-glasnye/">Безударная гласная</a></td><td>ударение на этой гласной</td><td>тр<mark>а</mark>ва – <span class="fon-udar">тра́вы</span></td></tr>
+      <tr><td><a href="../parnye-soglasnye/">Парная согласная</a></td><td>после неё гласная</td><td>ду<mark>б</mark> – <span class="fon-udar">дубы́</span></td></tr>
+      <tr><td><a href="../neproiznosimye-soglasnye/">Непроизносимая согласная</a></td><td>звук слышен</td><td>со<mark>л</mark>нце – <span class="fon-udar">со́лнышко</span></td></tr>
+    </tbody>
+  </table>
+  <!-- kletki:pamyatki -->
+  <ul class="pics tituly">
+    <li id="proverka-pamyatka"><a href="proverka-pamyatka.pdf" download><img src="proverka-pamyatka.webp" width="480" height="679" alt="Памятка «Как проверить букву в корне»: гласная, парная и непроизносимая согласная с примерами" loading="lazy"><span>Памятка: как проверить букву в корне</span></a></li>
+    <li id="proverka-sposoby"><a href="proverka-sposoby.pdf" download><img src="proverka-sposoby.webp" width="480" height="679" alt="Пять способов найти проверочное слово: измени число, назови ласково, задай вопрос" loading="lazy"><span>Пять способов найти проверочное слово</span></a></li>
+    <li id="proverka-tablica"><a href="proverka-tablica.pdf" download><img src="proverka-tablica.webp" width="480" height="679" alt="Таблица проверочных слов: слова по алфавиту и проверочные к ним" loading="lazy"><span>Таблица: 88 слов, которые проверяют чаще всего</span></a></li>
+  </ul>
+  <!-- /kletki:pamyatki -->
+
+  <h2 id="sposoby">Как подобрать проверочное слово: пять способов</h2>
+  <ol>
+    <li><b>Измените число.</b> Один и много, много и один: гора – <span class="fon-udar">го́ры</span>, слоны – слон, сугроб – <span class="fon-udar">сугро́бы</span>.</li>
+    <li><b>Назовите ласково.</b> Трава – <span class="fon-udar">тра́вка</span>, ложка – <span class="fon-udar">ло́жечка</span>.</li>
+    <li><b>Спросите «нет чего?».</b> Хлеб – нет <span class="fon-udar">хле́ба</span>, мороз – нет <span class="fon-udar">моро́за</span>.</li>
+    <li><b>Спросите «что делает?».</b> Ходить – <span class="fon-udar">хо́дит</span>, носить – <span class="fon-udar">но́сит</span>, делить – <span class="fon-udar">де́лит</span>.</li>
+    <li><b>Спросите «какой?».</b> Зима – <span class="fon-udar">зи́мний</span>, низкий – <span class="fon-udar">ни́зок</span>.</li>
+  </ol>
+  <p>Перед тем как писать букву, проверьте смысл. «Гора» и «горе» похожи, но не родня. У родственных слов общий корень и общее значение: гора, горка, горный.</p>
+
+  <h2 id="nelzya">Когда проверить не получится</h2>
+  <ul>
+    <li><b>Словарное слово.</b> Собака, берёза, вокзал: гласную проверить нечем, её запоминают. Они собраны на странице <a href="../slovarnye-slova/">словарных слов</a>.</li>
+    <li><b>Глагол на -ывать, -ивать.</b> Опоздать нельзя проверять словом «опаздывать»: в некоторых таких глаголах О меняется на А. Верная проверка: <span class="fon-udar">по́здно</span>.</li>
+    <li><b>Корень с чередованием.</b> Расти и росток, касаться и коснуться, загар и загореть. Буква зависит от правила, его проходят в пятом классе.</li>
+    <li><b>Приставка, суффикс, окончание.</b> У них свои правила: приставки запоминают, окончание проверяют склонением или спряжением. Проверочное слово ищут прежде всего для корня.</li>
+  </ul>
+
+  <h2 id="kartochki">Карточки: 2, 3 и 4 класс</h2>
+  <p>Во втором классе проверяют безударные гласные и парные согласные, в третьем добавляются непроизносимые, в четвёртом слова с двумя и тремя слабыми местами. На листе четыре карточки, на каждую нужно пять минут.</p>
+  <!-- kletki:kartochki -->
+  <ul class="pics tituly">
+    <li id="proverka-kartochki-2"><a href="proverka-kartochki-2.pdf" download><img src="proverka-kartochki-2.webp" width="480" height="679" alt="Карточки «Проверочное слово», 2 класс: слова с пропусками и строки для проверочных" loading="lazy"><span>2 класс: 8 карточек на гласные и парные согласные, с ответами</span></a></li>
+    <li id="proverka-kartochki-3"><a href="proverka-kartochki-3.pdf" download><img src="proverka-kartochki-3.webp" width="480" height="679" alt="Карточки «Проверочное слово», 3 класс: слова с пропусками и строки для проверочных" loading="lazy"><span>3 класс: 8 карточек, есть непроизносимые, с ответами</span></a></li>
+    <li id="proverka-kartochki-4"><a href="proverka-kartochki-4.pdf" download><img src="proverka-kartochki-4.webp" width="480" height="679" alt="Карточки «Проверочное слово», 4 класс: слова с пропусками и строки для проверочных" loading="lazy"><span>4 класс: 4 карточки со словами-ловушками, с ответами</span></a></li>
+    <li id="proverka-pary-1"><a href="proverka-pary-1.pdf" download><img src="proverka-pary-1.webp" width="480" height="679" alt="Соедини слово с проверочным: гласные: слева слова с пропуском, справа проверочные в другом порядке" loading="lazy"><span>Соедини пары: безударные гласные, с ответами</span></a></li>
+    <li id="proverka-pary-2"><a href="proverka-pary-2.pdf" download><img src="proverka-pary-2.webp" width="480" height="679" alt="Соедини слово с проверочным: согласные: слева слова с пропуском, справа проверочные в другом порядке" loading="lazy"><span>Соедини пары: согласные, с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:kartochki -->
+
+  <figure>
+    <img src="proverochnoe-slovo.webp" width="1200" height="800" alt="На столе памятка «Как проверить букву в корне», лист «Соедини пары» и пять способов подбора" loading="lazy">
+    <figcaption>Памятку можно вклеить в тетрадь, карточки разрезать по линиям.</figcaption>
+  </figure>
+
+  <h2 id="svoi-listy">Лист со своими словами</h2>
+  <p>Выберите набор или впишите слова из домашнего задания. К каждому листу добавятся ответы.</p>
+  <form id="proverka-form" class="gramota">
+    <label>Слова
+      <select name="nabor"><option value="g2" selected>Безударная гласная: короткие слова</option><option value="g3">Безударная гласная: слова длиннее</option><option value="g4">Две безударные гласные</option><option value="p2">Парная согласная на конце</option><option value="p3">Парная согласная в середине</option><option value="n3">Непроизносимая согласная</option><option value="raz">В слове разные орфограммы</option><option value="vse">Все вперемешку</option><option value="svoi">Свои слова</option></select>
+    </label>
+    <label>Вид листа
+      <select name="vid"><option value="kartochki" selected>Карточки, 4 на листе</option><option value="propuski">Слова со строкой для проверки</option><option value="pary">Соедини пары</option></select>
+    </label>
+    <label>Сколько слов
+      <select name="skolko"><option value="24" selected>24</option><option value="12">12</option><option value="15">15</option><option value="30">30</option><option value="48">48</option></select>
+    </label>
+    <label id="proverka-svoi" class="full" hidden>Свои слова, до 60
+      <textarea name="svoi" rows="5" maxlength="2000" placeholder="вода, дуб, солнце"></textarea>
+    </label>
+    <p class="full sostav-knopki"><button class="btn primary" type="submit">Скачать PDF</button> <button class="btn" type="button" data-drugie>Другие слова</button></p>
+    <p class="full hint" id="proverka-note" role="status"></p>
+    <div class="full"><ul class="sostav-listy" id="proverka-listy"></ul></div>
+  </form>
+
+  <h2 id="slovarik">Словарик проверочных слов: 1415 слов</h2>
+  <p>Нажмите на букву. Слева слово, трудные буквы выделены, справа проверочные. Нажмите на слово, и откроется пояснение.</p>
+  <details class="bukva" id="bukva-a">
+    <summary>А: 12 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="автомобиль"><mark>а</mark>вт<mark>о</mark>м<mark>о</mark>биль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="агроном"><mark>а</mark>гр<mark>о</mark>ном</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="адрес">адр<mark>е</mark><mark>с</mark></a> <span class="fon-udar">запомнить; адреса́</span></li>
+    <li><a href="#nayti" data-prov="акация"><mark>а</mark>кац<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="аккуратно"><mark>а</mark>ккуратн<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="аккуратный"><mark>а</mark>ккуратный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="аллея"><mark>а</mark>ллея</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="алфавит"><mark>а</mark>лф<mark>а</mark>ви<mark>т</mark></a> <span class="fon-udar">запомнить; алфави́ты</span></li>
+    <li><a href="#nayti" data-prov="альбом"><mark>а</mark>льбом</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="анализ"><mark>а</mark>нал<mark>и</mark><mark>з</mark></a> <span class="fon-udar">запомнить; ана́лизы</span></li>
+    <li><a href="#nayti" data-prov="аппетит"><mark>а</mark>пп<mark>е</mark>ти<mark>т</mark></a> <span class="fon-udar">запомнить; аппети́ты</span></li>
+    <li><a href="#nayti" data-prov="апрель"><mark>а</mark>прель</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-b">
+    <summary>Б: 64 слова</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="бабочка">баб<mark>о</mark>чка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="бабушка">бабушка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="багаж">б<mark>а</mark>га<mark>ж</mark></a> <span class="fon-udar">запомнить; багажи́</span></li>
+    <li><a href="#nayti" data-prov="бантик">бантик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="беда">б<mark>е</mark>да</a> <span class="fon-udar">бе́ды</span></li>
+    <li><a href="#nayti" data-prov="бежать">б<mark>е</mark>жать</a> <span class="fon-udar">бег, бе́гать</span></li>
+    <li><a href="#nayti" data-prov="безвестный">безвес<mark>т</mark>ный</a> <span class="fon-udar">ве́сти</span></li>
+    <li><a href="#nayti" data-prov="безвкусный">безвкусный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="безводный">безводный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="безвредный">безвредный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="беззвёздный">беззвёз<mark>д</mark>ный</a> <span class="fon-udar">звёзды</span></li>
+    <li><a href="#nayti" data-prov="безоблачный">безобл<mark>а</mark>чный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="безопасный">без<mark>о</mark>пасный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="безрадостный">безрадос<mark>т</mark>ный</a> <span class="fon-udar">ра́достен</span></li>
+    <li><a href="#nayti" data-prov="беленький">беленький</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="белеть">б<mark>е</mark>леть</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="белизна">б<mark>е</mark>лизна</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="белить">б<mark>е</mark>лить</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="белка">белка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="бело">б<mark>е</mark>ло</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="беловатый">б<mark>е</mark>ловатый</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="белочка">белочка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="белый">белый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="бельё">б<mark>е</mark>льё</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="бельчонок">б<mark>е</mark>льчонок</a> <span class="fon-udar">бе́лка</span></li>
+    <li><a href="#nayti" data-prov="берег">бер<mark>е</mark><mark>г</mark></a> <span class="fon-udar">побере́жье; берега́</span></li>
+    <li><a href="#nayti" data-prov="берега">б<mark>е</mark>р<mark>е</mark>га</a> <span class="fon-udar">бе́рег; побере́жье</span></li>
+    <li><a href="#nayti" data-prov="бережок">б<mark>е</mark>р<mark>е</mark>жок</a> <span class="fon-udar">бе́рег; побере́жье</span></li>
+    <li><a href="#nayti" data-prov="берёза">б<mark>е</mark>рёза</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="берёзка">б<mark>е</mark>рё<mark>з</mark>ка</a> <span class="fon-udar">запомнить; берёзы</span></li>
+    <li><a href="#nayti" data-prov="березняк">б<mark>е</mark>р<mark>е</mark>зняк</a> <span class="fon-udar">запомнить; берёза</span></li>
+    <li><a href="#nayti" data-prov="беречь">б<mark>е</mark>речь</a> <span class="fon-udar">бе́режно</span></li>
+    <li><a href="#nayti" data-prov="беседа">б<mark>е</mark>седа</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="беседовать">б<mark>е</mark>сед<mark>о</mark>вать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="бескорыстно">беск<mark>о</mark>рыс<mark>т</mark>но</a> <span class="fon-udar">запомнить; коры́сти</span></li>
+    <li><a href="#nayti" data-prov="бескорыстный">беск<mark>о</mark>рыс<mark>т</mark>ный</a> <span class="fon-udar">запомнить; коры́сти</span></li>
+    <li><a href="#nayti" data-prov="бескрайний">бескрайний</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="бесполезный">бесп<mark>о</mark>лезный</a> <span class="fon-udar">по́льза</span></li>
+    <li><a href="#nayti" data-prov="бесснежный">бесснежный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="бесчестный">бесчес<mark>т</mark>ный</a> <span class="fon-udar">че́стен</span></li>
+    <li><a href="#nayti" data-prov="бечёвка">б<mark>е</mark>ч<mark>ё</mark><mark>в</mark>ка</a> <span class="fon-udar">запомнить; бечева́</span></li>
+    <li><a href="#nayti" data-prov="библиотека">б<mark>и</mark>бл<mark>и</mark><mark>о</mark>тека</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="библиотекарь">б<mark>и</mark>бл<mark>и</mark><mark>о</mark>тек<mark>а</mark>рь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="билет">б<mark>и</mark>ле<mark>т</mark></a> <span class="fon-udar">запомнить; биле́ты</span></li>
+    <li><a href="#nayti" data-prov="блеснуть">бл<mark>е</mark>снуть</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="близкий">бли<mark>з</mark>кий</a> <span class="fon-udar">бли́зок</span></li>
+    <li><a href="#nayti" data-prov="блюдце">блю<mark>д</mark>це</a> <span class="fon-udar">блю́да</span></li>
+    <li><a href="#nayti" data-prov="бобы">б<mark>о</mark>бы</a> <span class="fon-udar">боб</span></li>
+    <li><a href="#nayti" data-prov="богатство">б<mark>о</mark>гатство</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="бодрить">б<mark>о</mark>дрить</a> <span class="fon-udar">бо́дрый</span></li>
+    <li><a href="#nayti" data-prov="болезненный">б<mark>о</mark>лезненный</a> <span class="fon-udar">боль</span></li>
+    <li><a href="#nayti" data-prov="больница">б<mark>о</mark>льница</a> <span class="fon-udar">боль</span></li>
+    <li><a href="#nayti" data-prov="больной">б<mark>о</mark>льной</a> <span class="fon-udar">боль</span></li>
+    <li><a href="#nayti" data-prov="большой">б<mark>о</mark>льшой</a> <span class="fon-udar">бо́льше, бо́льший</span></li>
+    <li><a href="#nayti" data-prov="борода">б<mark>о</mark>р<mark>о</mark>да</a> <span class="fon-udar">бо́роды; боро́дка</span></li>
+    <li><a href="#nayti" data-prov="борозда">б<mark>о</mark>р<mark>о</mark>зда</a> <span class="fon-udar">бо́розды; боро́здка</span></li>
+    <li><a href="#nayti" data-prov="ботинки">б<mark>о</mark>тинки</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="брат">бра<mark>т</mark></a> <span class="fon-udar">бра́та</span></li>
+    <li><a href="#nayti" data-prov="братишка">бр<mark>а</mark>тишка</a> <span class="fon-udar">брат</span></li>
+    <li><a href="#nayti" data-prov="бродить">бр<mark>о</mark>дить</a> <span class="fon-udar">бро́дит</span></li>
+    <li><a href="#nayti" data-prov="булочная">бул<mark>о</mark>чная</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="бывшая">бывшая</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="быстро">быстр<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="бьёт">бьёт</a> <span class="fon-udar">проверять нечего</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-v">
+    <summary>В: 92 слова</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="вагон">в<mark>а</mark>гон</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ванна">ванна</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="варежка">вар<mark>е</mark><mark>ж</mark>ка</a> <span class="fon-udar">запомнить; ва́режек</span></li>
+    <li><a href="#nayti" data-prov="варежки">вар<mark>е</mark><mark>ж</mark>ки</a> <span class="fon-udar">запомнить; ва́режек</span></li>
+    <li><a href="#nayti" data-prov="варёный">в<mark>а</mark>рёный</a> <span class="fon-udar">ва́рит</span></li>
+    <li><a href="#nayti" data-prov="варенье">в<mark>а</mark>ренье</a> <span class="fon-udar">ва́рка, ва́рит</span></li>
+    <li><a href="#nayti" data-prov="вариант">в<mark>а</mark>р<mark>и</mark>ан<mark>т</mark></a> <span class="fon-udar">запомнить; вариа́нты</span></li>
+    <li><a href="#nayti" data-prov="варить">в<mark>а</mark>рить</a> <span class="fon-udar">ва́рит, ва́рка</span></li>
+    <li><a href="#nayti" data-prov="ввозить">вв<mark>о</mark>зить</a> <span class="fon-udar">во́зит</span></li>
+    <li><a href="#nayti" data-prov="вдалеке">вд<mark>а</mark>л<mark>е</mark>ке</a> <span class="fon-udar">даль; далёкий</span></li>
+    <li><a href="#nayti" data-prov="ведёт">в<mark>е</mark>дёт</a> <span class="fon-udar">вёл</span></li>
+    <li><a href="#nayti" data-prov="веду">в<mark>е</mark>ду</a> <span class="fon-udar">вёл</span></li>
+    <li><a href="#nayti" data-prov="везде">в<mark>е</mark>зде</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="везу">в<mark>е</mark>зу</a> <span class="fon-udar">вёз</span></li>
+    <li><a href="#nayti" data-prov="вели">в<mark>е</mark>ли</a> <span class="fon-udar">вёл</span></li>
+    <li><a href="#nayti" data-prov="великан">в<mark>е</mark>л<mark>и</mark>кан</a> <span class="fon-udar">запомнить; вели́кий</span></li>
+    <li><a href="#nayti" data-prov="велосипед">в<mark>е</mark>л<mark>о</mark>с<mark>и</mark>пе<mark>д</mark></a> <span class="fon-udar">запомнить; велосипе́ды</span></li>
+    <li><a href="#nayti" data-prov="веник">вен<mark>и</mark><mark>к</mark></a> <span class="fon-udar">запомнить; ве́ника</span></li>
+    <li><a href="#nayti" data-prov="верный">верный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="верхушка">в<mark>е</mark>рхушка</a> <span class="fon-udar">верх</span></li>
+    <li><a href="#nayti" data-prov="вершина">в<mark>е</mark>ршина</a> <span class="fon-udar">верх</span></li>
+    <li><a href="#nayti" data-prov="весело">вес<mark>е</mark>ло</a> <span class="fon-udar">весёлый</span></li>
+    <li><a href="#nayti" data-prov="весенний">в<mark>е</mark>сенний</a> <span class="fon-udar">вёсны</span></li>
+    <li><a href="#nayti" data-prov="весна">в<mark>е</mark>сна</a> <span class="fon-udar">вёсны, ве́шний</span></li>
+    <li><a href="#nayti" data-prov="весовой">в<mark>е</mark>совой</a> <span class="fon-udar">вес</span></li>
+    <li><a href="#nayti" data-prov="вести">в<mark>е</mark>сти</a> <span class="fon-udar">вёл</span></li>
+    <li><a href="#nayti" data-prov="вестник">вес<mark>т</mark>ни<mark>к</mark></a> <span class="fon-udar">ве́сти; ве́стники</span></li>
+    <li><a href="#nayti" data-prov="весы">в<mark>е</mark>сы</a> <span class="fon-udar">вес, ве́сит</span></li>
+    <li><a href="#nayti" data-prov="ветер">вет<mark>е</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ветерок">в<mark>е</mark>т<mark>е</mark>ро<mark>к</mark></a> <span class="fon-udar">ве́тер; запомнить; ветерки́</span></li>
+    <li><a href="#nayti" data-prov="ветка">ве<mark>т</mark>ка</a> <span class="fon-udar">ве́ток, ве́точка</span></li>
+    <li><a href="#nayti" data-prov="веточка">веточка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ветровой">в<mark>е</mark>тровой</a> <span class="fon-udar">ве́тер</span></li>
+    <li><a href="#nayti" data-prov="вечер">веч<mark>е</mark>р</a> <span class="fon-udar">вече́рний</span></li>
+    <li><a href="#nayti" data-prov="вечерний">в<mark>е</mark>черний</a> <span class="fon-udar">ве́чер</span></li>
+    <li><a href="#nayti" data-prov="взломщик">взломщик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="видео">вид<mark>е</mark><mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="видна">в<mark>и</mark>дна</a> <span class="fon-udar">ви́дный</span></li>
+    <li><a href="#nayti" data-prov="висит">в<mark>и</mark>сит</a> <span class="fon-udar">ви́снуть, ви́слый</span></li>
+    <li><a href="#nayti" data-prov="вишнёвый">в<mark>и</mark>шнёвый</a> <span class="fon-udar">ви́шня</span></li>
+    <li><a href="#nayti" data-prov="вкусный">вкусный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="властный">влас<mark>т</mark>ный</a> <span class="fon-udar">вла́сти</span></li>
+    <li><a href="#nayti" data-prov="вместе">вмест<mark>е</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="вода">в<mark>о</mark>да</a> <span class="fon-udar">во́ды, во́дный</span></li>
+    <li><a href="#nayti" data-prov="водитель">в<mark>о</mark>дитель</a> <span class="fon-udar">во́дит</span></li>
+    <li><a href="#nayti" data-prov="водить">в<mark>о</mark>дить</a> <span class="fon-udar">во́дит</span></li>
+    <li><a href="#nayti" data-prov="водичка">в<mark>о</mark>дичка</a> <span class="fon-udar">во́ды</span></li>
+    <li><a href="#nayti" data-prov="водянистый">в<mark>о</mark>дянистый</a> <span class="fon-udar">во́ды</span></li>
+    <li><a href="#nayti" data-prov="водяной">в<mark>о</mark>дяной</a> <span class="fon-udar">во́ды</span></li>
+    <li><a href="#nayti" data-prov="воздушный">в<mark>о</mark>здушный</a> <span class="fon-udar">во́здух</span></li>
+    <li><a href="#nayti" data-prov="вокзал">в<mark>о</mark>кзал</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="вокруг">вокру<mark>г</mark></a> <span class="fon-udar">кру́га</span></li>
+    <li><a href="#nayti" data-prov="волна">в<mark>о</mark>лна</a> <span class="fon-udar">во́лны</span></li>
+    <li><a href="#nayti" data-prov="волнистый">в<mark>о</mark>лнистый</a> <span class="fon-udar">во́лны</span></li>
+    <li><a href="#nayti" data-prov="волосок">в<mark>о</mark>л<mark>о</mark>со<mark>к</mark></a> <span class="fon-udar">во́лосы; воло́с; волоски́</span></li>
+    <li><a href="#nayti" data-prov="волосы">вол<mark>о</mark>сы</a> <span class="fon-udar">воло́с</span></li>
+    <li><a href="#nayti" data-prov="волчонок">в<mark>о</mark>лчонок</a> <span class="fon-udar">волк</span></li>
+    <li><a href="#nayti" data-prov="волы">в<mark>о</mark>лы</a> <span class="fon-udar">вол</span></li>
+    <li><a href="#nayti" data-prov="воробей">в<mark>о</mark>р<mark>о</mark>бей</a> <span class="fon-udar">запомнить; воро́бышек</span></li>
+    <li><a href="#nayti" data-prov="воробьи">в<mark>о</mark>р<mark>о</mark>бьи</a> <span class="fon-udar">запомнить; воро́бышек</span></li>
+    <li><a href="#nayti" data-prov="ворона">в<mark>о</mark>рона</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ворота">в<mark>о</mark>рота</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="восемь">вос<mark>е</mark>мь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="воскресенье">в<mark>о</mark>скр<mark>е</mark>сенье</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="восток">в<mark>о</mark>сто<mark>к</mark></a> <span class="fon-udar">запомнить; восто́ка</span></li>
+    <li><a href="#nayti" data-prov="восхищение">в<mark>о</mark>сх<mark>и</mark>щение</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="восход">восхо<mark>д</mark></a> <span class="fon-udar">восхо́ды</span></li>
+    <li><a href="#nayti" data-prov="впереди">вп<mark>е</mark>р<mark>е</mark>ди</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="впечатление">вп<mark>е</mark>ч<mark>а</mark>тление</a> <span class="fon-udar">запомнить; печа́ть</span></li>
+    <li><a href="#nayti" data-prov="враги">вр<mark>а</mark>ги</a> <span class="fon-udar">враг</span></li>
+    <li><a href="#nayti" data-prov="врачи">вр<mark>а</mark>чи</a> <span class="fon-udar">врач</span></li>
+    <li><a href="#nayti" data-prov="вредитель">вр<mark>е</mark>дитель</a> <span class="fon-udar">вред</span></li>
+    <li><a href="#nayti" data-prov="вредить">вр<mark>е</mark>дить</a> <span class="fon-udar">вред</span></li>
+    <li><a href="#nayti" data-prov="времена">вр<mark>е</mark>м<mark>е</mark>на</a> <span class="fon-udar">вре́мя; времён</span></li>
+    <li><a href="#nayti" data-prov="вставлен">вставлен</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="встречай">встр<mark>е</mark>чай</a> <span class="fon-udar">встре́ча</span></li>
+    <li><a href="#nayti" data-prov="вторник">вторн<mark>и</mark><mark>к</mark></a> <span class="fon-udar">запомнить; вто́рники</span></li>
+    <li><a href="#nayti" data-prov="второй">вт<mark>о</mark>рой</a> <span class="fon-udar">вто́рник</span></li>
+    <li><a href="#nayti" data-prov="вход">вхо<mark>д</mark></a> <span class="fon-udar">вхо́ды</span></li>
+    <li><a href="#nayti" data-prov="вчера">вч<mark>е</mark>ра</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="въехал">въехал</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="выбегут">выб<mark>е</mark>гут</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="выпечка">вып<mark>е</mark>чка</a> <span class="fon-udar">печь</span></li>
+    <li><a href="#nayti" data-prov="вырасти">выр<mark>а</mark>сти</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="вырастить">выр<mark>а</mark>стить</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="высокий">в<mark>ы</mark>сокий</a> <span class="fon-udar">высь</span></li>
+    <li><a href="#nayti" data-prov="высоко">в<mark>ы</mark>с<mark>о</mark>ко</a> <span class="fon-udar">высь; высо́кий</span></li>
+    <li><a href="#nayti" data-prov="выставка">выст<mark>а</mark><mark>в</mark>ка</a> <span class="fon-udar">ста́вить; вы́ставить</span></li>
+    <li><a href="#nayti" data-prov="выход">вых<mark>о</mark><mark>д</mark></a> <span class="fon-udar">ход; вы́ходы</span></li>
+    <li><a href="#nayti" data-prov="выходной">вых<mark>о</mark>дной</a> <span class="fon-udar">ход</span></li>
+    <li><a href="#nayti" data-prov="выходят">выходят</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="вязать">в<mark>я</mark>зать</a> <span class="fon-udar">вя́жет, вя́зка</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-g">
+    <summary>Г: 60 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="газета">г<mark>а</mark>зета</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="гвоздика">гв<mark>о</mark>здика</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="герб">гер<mark>б</mark></a> <span class="fon-udar">гербы́</span></li>
+    <li><a href="#nayti" data-prov="герой">г<mark>е</mark>рой</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="гибкий">ги<mark>б</mark>кий</a> <span class="fon-udar">ги́бок</span></li>
+    <li><a href="#nayti" data-prov="гигантский">г<mark>и</mark>ган<mark>т</mark>ский</a> <span class="fon-udar">запомнить; гига́нты</span></li>
+    <li><a href="#nayti" data-prov="главный">главный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="гладкий">гла<mark>д</mark>кий</a> <span class="fon-udar">гла́док</span></li>
+    <li><a href="#nayti" data-prov="глаз">гла<mark>з</mark></a> <span class="fon-udar">глаза́</span></li>
+    <li><a href="#nayti" data-prov="глаза">гл<mark>а</mark>за</a> <span class="fon-udar">глаз, гла́зки</span></li>
+    <li><a href="#nayti" data-prov="глазки">гла<mark>з</mark>ки</a> <span class="fon-udar">глаза́</span></li>
+    <li><a href="#nayti" data-prov="глазной">гл<mark>а</mark>зной</a> <span class="fon-udar">глаз</span></li>
+    <li><a href="#nayti" data-prov="глиняный">глиняный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="глоток">гл<mark>о</mark>ток</a> <span class="fon-udar">гло́тка</span></li>
+    <li><a href="#nayti" data-prov="глоточек">гл<mark>о</mark>точек</a> <span class="fon-udar">гло́тка</span></li>
+    <li><a href="#nayti" data-prov="глухость">глухос<mark>т</mark>ь</a> <span class="fon-udar">глу́хости</span></li>
+    <li><a href="#nayti" data-prov="глядеть">гл<mark>я</mark>деть</a> <span class="fon-udar">гля́дя</span></li>
+    <li><a href="#nayti" data-prov="гнездо">гн<mark>е</mark>здо</a> <span class="fon-udar">гнёзда</span></li>
+    <li><a href="#nayti" data-prov="говорить">г<mark>о</mark>в<mark>о</mark>рить</a> <span class="fon-udar">го́вор; разгово́р</span></li>
+    <li><a href="#nayti" data-prov="говоришь">г<mark>о</mark>в<mark>о</mark>ришь</a> <span class="fon-udar">го́вор; разгово́р</span></li>
+    <li><a href="#nayti" data-prov="говорливый">г<mark>о</mark>в<mark>о</mark>рливый</a> <span class="fon-udar">го́вор; разгово́р</span></li>
+    <li><a href="#nayti" data-prov="голова">г<mark>о</mark>л<mark>о</mark>ва</a> <span class="fon-udar">го́ловы; голо́вка</span></li>
+    <li><a href="#nayti" data-prov="головка">г<mark>о</mark>ло<mark>в</mark>ка</a> <span class="fon-udar">го́ловы; голо́вок</span></li>
+    <li><a href="#nayti" data-prov="голодать">г<mark>о</mark>л<mark>о</mark>дать</a> <span class="fon-udar">го́лод; голо́дный</span></li>
+    <li><a href="#nayti" data-prov="голодные">г<mark>о</mark>лодные</a> <span class="fon-udar">го́лод</span></li>
+    <li><a href="#nayti" data-prov="голос">гол<mark>о</mark><mark>с</mark></a> <span class="fon-udar">безголо́сый; голоса́</span></li>
+    <li><a href="#nayti" data-prov="голосок">г<mark>о</mark>л<mark>о</mark>сок</a> <span class="fon-udar">го́лос; безголо́сый</span></li>
+    <li><a href="#nayti" data-prov="голубка">г<mark>о</mark>лу<mark>б</mark>ка</a> <span class="fon-udar">го́лубь; го́луби</span></li>
+    <li><a href="#nayti" data-prov="голубок">г<mark>о</mark>лубо<mark>к</mark></a> <span class="fon-udar">го́лубь; голубка́</span></li>
+    <li><a href="#nayti" data-prov="голубь">голу<mark>б</mark>ь</a> <span class="fon-udar">го́луби</span></li>
+    <li><a href="#nayti" data-prov="гора">г<mark>о</mark>ра</a> <span class="fon-udar">го́ры, го́рка</span></li>
+    <li><a href="#nayti" data-prov="гореть">г<mark>о</mark>реть</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="горизонт">г<mark>о</mark>р<mark>и</mark>зон<mark>т</mark></a> <span class="fon-udar">запомнить; горизо́нты</span></li>
+    <li><a href="#nayti" data-prov="горка">горка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="горный">горный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="город">гор<mark>о</mark><mark>д</mark></a> <span class="fon-udar">иногоро́дний; города́</span></li>
+    <li><a href="#nayti" data-prov="городской">г<mark>о</mark>р<mark>о</mark><mark>д</mark>ской</a> <span class="fon-udar">го́род; иногоро́дний; города́</span></li>
+    <li><a href="#nayti" data-prov="горох">г<mark>о</mark>рох</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="горошек">г<mark>о</mark>рошек</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="грамотный">грам<mark>о</mark>тный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="граница">гр<mark>а</mark>ница</a> <span class="fon-udar">грань</span></li>
+    <li><a href="#nayti" data-prov="грачи">гр<mark>а</mark>чи</a> <span class="fon-udar">грач</span></li>
+    <li><a href="#nayti" data-prov="гребешок">гр<mark>е</mark>б<mark>е</mark>шо<mark>к</mark></a> <span class="fon-udar">гре́бень; гребёнка; гребешки́</span></li>
+    <li><a href="#nayti" data-prov="гриб">гри<mark>б</mark></a> <span class="fon-udar">грибы́</span></li>
+    <li><a href="#nayti" data-prov="грибки">гр<mark>и</mark><mark>б</mark>ки</a> <span class="fon-udar">гриб; грибы́</span></li>
+    <li><a href="#nayti" data-prov="грибник">гр<mark>и</mark>бник</a> <span class="fon-udar">гриб</span></li>
+    <li><a href="#nayti" data-prov="грибной">гр<mark>и</mark>бной</a> <span class="fon-udar">гриб</span></li>
+    <li><a href="#nayti" data-prov="грибок">гр<mark>и</mark>бок</a> <span class="fon-udar">гриб</span></li>
+    <li><a href="#nayti" data-prov="грибочек">гр<mark>и</mark>бочек</a> <span class="fon-udar">гриб</span></li>
+    <li><a href="#nayti" data-prov="грибы">гр<mark>и</mark>бы</a> <span class="fon-udar">гриб</span></li>
+    <li><a href="#nayti" data-prov="гроза">гр<mark>о</mark>за</a> <span class="fon-udar">гро́зы</span></li>
+    <li><a href="#nayti" data-prov="грозить">гр<mark>о</mark>зить</a> <span class="fon-udar">гро́зы, гро́зный</span></li>
+    <li><a href="#nayti" data-prov="грозовой">гр<mark>о</mark>зовой</a> <span class="fon-udar">гро́зы</span></li>
+    <li><a href="#nayti" data-prov="громоздкий">гр<mark>о</mark>моз<mark>д</mark>кий</a> <span class="fon-udar">запомнить; громо́здок</span></li>
+    <li><a href="#nayti" data-prov="груз">гру<mark>з</mark></a> <span class="fon-udar">гру́зы, грузи́ть</span></li>
+    <li><a href="#nayti" data-prov="грузчик">гру<mark>з</mark>чик</a> <span class="fon-udar">гру́зы</span></li>
+    <li><a href="#nayti" data-prov="грустно">грус<mark>т</mark>но</a> <span class="fon-udar">грусти́ть</span></li>
+    <li><a href="#nayti" data-prov="грустный">грус<mark>т</mark>ный</a> <span class="fon-udar">грусти́ть</span></li>
+    <li><a href="#nayti" data-prov="гряда">гр<mark>я</mark>да</a> <span class="fon-udar">гря́ды</span></li>
+    <li><a href="#nayti" data-prov="грядка">гря<mark>д</mark>ка</a> <span class="fon-udar">гря́док</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-d">
+    <summary>Д: 70 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="далёкий">д<mark>а</mark>лёкий</a> <span class="fon-udar">даль, да́льний</span></li>
+    <li><a href="#nayti" data-prov="далеко">д<mark>а</mark>л<mark>е</mark>ко</a> <span class="fon-udar">даль; далёкий</span></li>
+    <li><a href="#nayti" data-prov="дальний">дальний</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дары">д<mark>а</mark>ры</a> <span class="fon-udar">дар</span></li>
+    <li><a href="#nayti" data-prov="двенадцать">дв<mark>е</mark>надцать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="дверной">дв<mark>е</mark>рной</a> <span class="fon-udar">дверь</span></li>
+    <li><a href="#nayti" data-prov="дворник">дворник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дворняжка">дв<mark>о</mark>рняжка</a> <span class="fon-udar">двор</span></li>
+    <li><a href="#nayti" data-prov="дворы">дв<mark>о</mark>ры</a> <span class="fon-udar">двор</span></li>
+    <li><a href="#nayti" data-prov="девочка">дев<mark>о</mark>чка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="дедушка">дедушка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дежурный">д<mark>е</mark>журный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="декабрь">д<mark>е</mark>кабрь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="делегация">д<mark>е</mark>л<mark>е</mark>гац<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="делить">д<mark>е</mark>лить</a> <span class="fon-udar">де́лит</span></li>
+    <li><a href="#nayti" data-prov="денёк">д<mark>е</mark>нё<mark>к</mark></a> <span class="fon-udar">день; деньки́</span></li>
+    <li><a href="#nayti" data-prov="деревенька">д<mark>е</mark>р<mark>е</mark>венька</a> <span class="fon-udar">запомнить; дере́вня</span></li>
+    <li><a href="#nayti" data-prov="деревня">д<mark>е</mark>ревня</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="деревья">д<mark>е</mark>ревья</a> <span class="fon-udar">де́рево</span></li>
+    <li><a href="#nayti" data-prov="деревянный">д<mark>е</mark>р<mark>е</mark>вянный</a> <span class="fon-udar">де́рево; дере́вья</span></li>
+    <li><a href="#nayti" data-prov="детёныш">д<mark>е</mark>тёныш</a> <span class="fon-udar">де́ти</span></li>
+    <li><a href="#nayti" data-prov="дешевизна">д<mark>е</mark>ш<mark>е</mark>визна</a> <span class="fon-udar">дёшево; дешёвый</span></li>
+    <li><a href="#nayti" data-prov="дикция">дикц<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="директор">д<mark>и</mark>рект<mark>о</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="длинный">длинный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дневник">дн<mark>е</mark>вник</a> <span class="fon-udar">день</span></li>
+    <li><a href="#nayti" data-prov="добела">доб<mark>е</mark>ла</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="доблестный">добл<mark>е</mark>с<mark>т</mark>ный</a> <span class="fon-udar">запомнить; до́блести</span></li>
+    <li><a href="#nayti" data-prov="доблесть">добл<mark>е</mark>с<mark>т</mark>ь</a> <span class="fon-udar">запомнить; до́блести</span></li>
+    <li><a href="#nayti" data-prov="добро">д<mark>о</mark>бро</a> <span class="fon-udar">до́брый</span></li>
+    <li><a href="#nayti" data-prov="добрый">добрый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="добыть">добыть</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дождевой">д<mark>о</mark>ждевой</a> <span class="fon-udar">дождь</span></li>
+    <li><a href="#nayti" data-prov="дожди">д<mark>о</mark>жди</a> <span class="fon-udar">дождь</span></li>
+    <li><a href="#nayti" data-prov="дождик">дождик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дождинка">д<mark>о</mark>ждинка</a> <span class="fon-udar">дождь</span></li>
+    <li><a href="#nayti" data-prov="дождливый">д<mark>о</mark>ждливый</a> <span class="fon-udar">дождь</span></li>
+    <li><a href="#nayti" data-prov="дождь">дож<mark>д</mark>ь</a> <span class="fon-udar">дожди́</span></li>
+    <li><a href="#nayti" data-prov="доказать">д<mark>о</mark>к<mark>а</mark>зать</a> <span class="fon-udar">запомнить; дока́жет</span></li>
+    <li><a href="#nayti" data-prov="долина">д<mark>о</mark>лина</a> <span class="fon-udar">дол</span></li>
+    <li><a href="#nayti" data-prov="домашний">д<mark>о</mark>машний</a> <span class="fon-udar">дом</span></li>
+    <li><a href="#nayti" data-prov="домик">домик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="домишко">д<mark>о</mark>мишко</a> <span class="fon-udar">дом</span></li>
+    <li><a href="#nayti" data-prov="домище">д<mark>о</mark>мище</a> <span class="fon-udar">дом</span></li>
+    <li><a href="#nayti" data-prov="домовой">д<mark>о</mark>мовой</a> <span class="fon-udar">дом</span></li>
+    <li><a href="#nayti" data-prov="дописать">доп<mark>и</mark>сать</a> <span class="fon-udar">пи́шет</span></li>
+    <li><a href="#nayti" data-prov="дорога">д<mark>о</mark>рога</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="дорогой">д<mark>о</mark>р<mark>о</mark>гой</a> <span class="fon-udar">до́рого; доро́же</span></li>
+    <li><a href="#nayti" data-prov="дороженька">д<mark>о</mark>роженька</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="дорожка">д<mark>о</mark>ро<mark>ж</mark>ка</a> <span class="fon-udar">запомнить; доро́жек</span></li>
+    <li><a href="#nayti" data-prov="дорожный">д<mark>о</mark>рожный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="доска">д<mark>о</mark>ска</a> <span class="fon-udar">до́ски</span></li>
+    <li><a href="#nayti" data-prov="дочиста">доч<mark>и</mark>ста</a> <span class="fon-udar">чи́стый</span></li>
+    <li><a href="#nayti" data-prov="дочка">дочка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дочурка">д<mark>о</mark>чурка</a> <span class="fon-udar">дочь</span></li>
+    <li><a href="#nayti" data-prov="дошкольник">дошкольник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дошкольный">дошкольный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дощечка">д<mark>о</mark>щечка</a> <span class="fon-udar">до́ски</span></li>
+    <li><a href="#nayti" data-prov="дрова">др<mark>о</mark>ва</a> <span class="fon-udar">дров</span></li>
+    <li><a href="#nayti" data-prov="дровишки">др<mark>о</mark>вишки</a> <span class="fon-udar">дров</span></li>
+    <li><a href="#nayti" data-prov="дрожит">др<mark>о</mark>жит</a> <span class="fon-udar">дрожь</span></li>
+    <li><a href="#nayti" data-prov="дрозд">дроз<mark>д</mark></a> <span class="fon-udar">дрозды́</span></li>
+    <li><a href="#nayti" data-prov="дрозды">др<mark>о</mark>зды</a> <span class="fon-udar">дрозд</span></li>
+    <li><a href="#nayti" data-prov="друг">дру<mark>г</mark></a> <span class="fon-udar">дру́га</span></li>
+    <li><a href="#nayti" data-prov="дружит">дружит</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дружок">дружок</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дружочек">дружочек</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дуб">ду<mark>б</mark></a> <span class="fon-udar">дубы́</span></li>
+    <li><a href="#nayti" data-prov="дубок">дубок</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="дубы">дубы</a> <span class="fon-udar">проверять нечего</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-e">
+    <summary>Е: 8 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="едок"><mark>е</mark>док</a> <span class="fon-udar">ест</span></li>
+    <li><a href="#nayti" data-prov="ёж">ё<mark>ж</mark></a> <span class="fon-udar">ежи́</span></li>
+    <li><a href="#nayti" data-prov="ёжик">ёжик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ежонок"><mark>е</mark>жонок</a> <span class="fon-udar">ёж</span></li>
+    <li><a href="#nayti" data-prov="еловые"><mark>е</mark>ловые</a> <span class="fon-udar">ель</span></li>
+    <li><a href="#nayti" data-prov="еловый"><mark>е</mark>ловый</a> <span class="fon-udar">ель, ёлка</span></li>
+    <li><a href="#nayti" data-prov="ельник">ельник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ещё"><mark>е</mark>щё</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-zh">
+    <summary>Ж: 19 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="жадность">жадность</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="жара">ж<mark>а</mark>ра</a> <span class="fon-udar">жар, жа́ркий</span></li>
+    <li><a href="#nayti" data-prov="желать">ж<mark>е</mark>лать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="железным">ж<mark>е</mark>лезным</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="железо">ж<mark>е</mark>лез<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="желтеть">ж<mark>е</mark>лтеть</a> <span class="fon-udar">жёлтый</span></li>
+    <li><a href="#nayti" data-prov="желтизна">ж<mark>е</mark>лтизна</a> <span class="fon-udar">жёлтый</span></li>
+    <li><a href="#nayti" data-prov="желток">ж<mark>е</mark>лток</a> <span class="fon-udar">жёлтый</span></li>
+    <li><a href="#nayti" data-prov="жёлтый">ж<mark>ё</mark>лтый</a> <span class="fon-udar">желте́ть</span></li>
+    <li><a href="#nayti" data-prov="жёлудь">жёлу<mark>д</mark>ь</a> <span class="fon-udar">жёлуди</span></li>
+    <li><a href="#nayti" data-prov="жёрдочка">ж<mark>ё</mark>рдочка</a> <span class="fon-udar">жердь</span></li>
+    <li><a href="#nayti" data-prov="жёрнов">ж<mark>ё</mark>рн<mark>о</mark><mark>в</mark></a> <span class="fon-udar">жернова́; запомнить</span></li>
+    <li><a href="#nayti" data-prov="жёсткий">жёс<mark>т</mark>кий</a> <span class="fon-udar">жёсток</span></li>
+    <li><a href="#nayti" data-prov="жестянка">ж<mark>е</mark>стянка</a> <span class="fon-udar">жесть</span></li>
+    <li><a href="#nayti" data-prov="животное">ж<mark>и</mark>вотн<mark>о</mark>е</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="жонглёр">ж<mark>о</mark>нглёр</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="журавлиная">жур<mark>а</mark>влиная</a> <span class="fon-udar">жура́вль</span></li>
+    <li><a href="#nayti" data-prov="журналист">журн<mark>а</mark>лист</a> <span class="fon-udar">журна́л</span></li>
+    <li><a href="#nayti" data-prov="жуткий">жу<mark>т</mark>кий</a> <span class="fon-udar">жу́ток</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-z">
+    <summary>З: 80 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="забег">забе<mark>г</mark></a> <span class="fon-udar">бега́</span></li>
+    <li><a href="#nayti" data-prov="забежал">заб<mark>е</mark>жал</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="заборчик">з<mark>а</mark>борчик</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="заботливый">з<mark>а</mark>ботливый</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="заварка">заварка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="завод">з<mark>а</mark>во<mark>д</mark></a> <span class="fon-udar">запомнить; заво́ды</span></li>
+    <li><a href="#nayti" data-prov="заводь">зав<mark>о</mark><mark>д</mark>ь</a> <span class="fon-udar">запомнить; за́води</span></li>
+    <li><a href="#nayti" data-prov="завтра">завтр<mark>а</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="завтрак">завтр<mark>а</mark><mark>к</mark></a> <span class="fon-udar">запомнить; за́втраки</span></li>
+    <li><a href="#nayti" data-prov="загадка">зага<mark>д</mark>ка</a> <span class="fon-udar">загада́ть</span></li>
+    <li><a href="#nayti" data-prov="заглянул">загл<mark>я</mark>нул</a> <span class="fon-udar">гля́нул</span></li>
+    <li><a href="#nayti" data-prov="загородный">заг<mark>о</mark>р<mark>о</mark>дный</a> <span class="fon-udar">го́род; иногоро́дний</span></li>
+    <li><a href="#nayti" data-prov="зайчик">зайчик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="зайчонок">з<mark>а</mark>йчонок</a> <span class="fon-udar">за́йка</span></li>
+    <li><a href="#nayti" data-prov="закладка">закла<mark>д</mark>ка</a> <span class="fon-udar">закла́док</span></li>
+    <li><a href="#nayti" data-prov="заколка">заколка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="закрасить">закрасить</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="закрой">закрой</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="залезать">зал<mark>е</mark>зать</a> <span class="fon-udar">лезть, зале́з</span></li>
+    <li><a href="#nayti" data-prov="зализать">зал<mark>и</mark>зать</a> <span class="fon-udar">ли́жет, зали́зывает</span></li>
+    <li><a href="#nayti" data-prov="замазка">зама<mark>з</mark>ка</a> <span class="fon-udar">зама́зать</span></li>
+    <li><a href="#nayti" data-prov="замереть">зам<mark>е</mark>реть</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="замёрз">замёр<mark>з</mark></a> <span class="fon-udar">замёрзла</span></li>
+    <li><a href="#nayti" data-prov="заметить">заметить</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="заметный">заметный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="замечать">зам<mark>е</mark>чать</a> <span class="fon-udar">заме́тить</span></li>
+    <li><a href="#nayti" data-prov="заморозить">зам<mark>о</mark>розить</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="заморозки">зам<mark>о</mark>р<mark>о</mark><mark>з</mark>ки</a> <span class="fon-udar">запомнить; моро́зит</span></li>
+    <li><a href="#nayti" data-prov="заморский">заморский</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="замочек">з<mark>а</mark>мочек</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="заново">зан<mark>о</mark>во</a> <span class="fon-udar">но́вый</span></li>
+    <li><a href="#nayti" data-prov="запас">з<mark>а</mark>па<mark>с</mark></a> <span class="fon-udar">запомнить; запа́сы</span></li>
+    <li><a href="#nayti" data-prov="запах">зап<mark>а</mark>х</a> <span class="fon-udar">па́хнет</span></li>
+    <li><a href="#nayti" data-prov="запахло">запахло</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="запахнет">запахнет</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="запевать">зап<mark>е</mark>вать</a> <span class="fon-udar">пе́сня, пе́вчий</span></li>
+    <li><a href="#nayti" data-prov="запивать">зап<mark>и</mark>вать</a> <span class="fon-udar">запи́ть, пить</span></li>
+    <li><a href="#nayti" data-prov="записать">зап<mark>и</mark>сать</a> <span class="fon-udar">пи́шет</span></li>
+    <li><a href="#nayti" data-prov="записка">запи<mark>с</mark>ка</a> <span class="fon-udar">записа́ть</span></li>
+    <li><a href="#nayti" data-prov="заплыв">заплы<mark>в</mark></a> <span class="fon-udar">заплыва́ть</span></li>
+    <li><a href="#nayti" data-prov="заря">з<mark>а</mark>ря</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="заснеженный">заснеженный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="заяц">за<mark>я</mark>ц</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="звезда">зв<mark>е</mark><mark>з</mark>да</a> <span class="fon-udar">звёзды; звёздный</span></li>
+    <li><a href="#nayti" data-prov="звёздный">звёз<mark>д</mark>ный</a> <span class="fon-udar">звёзды</span></li>
+    <li><a href="#nayti" data-prov="звенит">зв<mark>е</mark>нит</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="зверей">зв<mark>е</mark>рей</a> <span class="fon-udar">зверь</span></li>
+    <li><a href="#nayti" data-prov="зверёк">зв<mark>е</mark>рёк</a> <span class="fon-udar">зверь</span></li>
+    <li><a href="#nayti" data-prov="звонки">зв<mark>о</mark>нки</a> <span class="fon-udar">звон</span></li>
+    <li><a href="#nayti" data-prov="звонкий">звонкий</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="звонкость">звонкос<mark>т</mark>ь</a> <span class="fon-udar">зво́нкости</span></li>
+    <li><a href="#nayti" data-prov="звонок">зв<mark>о</mark>но<mark>к</mark></a> <span class="fon-udar">звон; звонки́</span></li>
+    <li><a href="#nayti" data-prov="здание">здание</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="здоровье">зд<mark>о</mark>ровье</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="здравствуй">здра<mark>в</mark>ствуй</a> <span class="fon-udar">здра́вие, здра́вый</span></li>
+    <li><a href="#nayti" data-prov="зеленеть">з<mark>е</mark>л<mark>е</mark>неть</a> <span class="fon-udar">зе́лень; зелёный</span></li>
+    <li><a href="#nayti" data-prov="зеленоватый">з<mark>е</mark>л<mark>е</mark>новатый</a> <span class="fon-udar">зе́лень; зелёный</span></li>
+    <li><a href="#nayti" data-prov="зелёный">з<mark>е</mark>лёный</a> <span class="fon-udar">зе́лень</span></li>
+    <li><a href="#nayti" data-prov="зелень">зел<mark>е</mark>нь</a> <span class="fon-udar">зелёный</span></li>
+    <li><a href="#nayti" data-prov="земля">з<mark>е</mark>мля</a> <span class="fon-udar">зе́мли</span></li>
+    <li><a href="#nayti" data-prov="земляника">з<mark>е</mark>мляника</a> <span class="fon-udar">зе́мли</span></li>
+    <li><a href="#nayti" data-prov="земляничный">з<mark>е</mark>мляничный</a> <span class="fon-udar">зе́мли</span></li>
+    <li><a href="#nayti" data-prov="земляной">з<mark>е</mark>мляной</a> <span class="fon-udar">зе́мли</span></li>
+    <li><a href="#nayti" data-prov="зеркала">з<mark>е</mark>рк<mark>а</mark>ла</a> <span class="fon-udar">зе́ркало; зерка́льный</span></li>
+    <li><a href="#nayti" data-prov="зеркало">зерк<mark>а</mark>ло</a> <span class="fon-udar">зерка́льный</span></li>
+    <li><a href="#nayti" data-prov="зернистым">з<mark>е</mark>рнистым</a> <span class="fon-udar">зёрна</span></li>
+    <li><a href="#nayti" data-prov="зерно">з<mark>е</mark>рно</a> <span class="fon-udar">зёрна, зёрнышко</span></li>
+    <li><a href="#nayti" data-prov="зерновой">з<mark>е</mark>рновой</a> <span class="fon-udar">зёрна</span></li>
+    <li><a href="#nayti" data-prov="зима">з<mark>и</mark>ма</a> <span class="fon-udar">зи́мы, зи́мний</span></li>
+    <li><a href="#nayti" data-prov="зимние">зимние</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="зимний">зимний</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="зимовать">з<mark>и</mark>мовать</a> <span class="fon-udar">зи́мы</span></li>
+    <li><a href="#nayti" data-prov="зимой">з<mark>и</mark>мой</a> <span class="fon-udar">зи́мы</span></li>
+    <li><a href="#nayti" data-prov="зимушка">зимушка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="змея">зм<mark>е</mark>я</a> <span class="fon-udar">зме́и</span></li>
+    <li><a href="#nayti" data-prov="золото">зол<mark>о</mark>то</a> <span class="fon-udar">позоло́та</span></li>
+    <li><a href="#nayti" data-prov="золотой">з<mark>о</mark>л<mark>о</mark>той</a> <span class="fon-udar">зо́лото; позоло́та</span></li>
+    <li><a href="#nayti" data-prov="зуб">зу<mark>б</mark></a> <span class="fon-udar">зу́бы</span></li>
+    <li><a href="#nayti" data-prov="зубок">зубок</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="зяблик">зябл<mark>и</mark><mark>к</mark></a> <span class="fon-udar">запомнить; зя́блика</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-i">
+    <summary>И: 19 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="иголочка"><mark>и</mark>голочка</a> <span class="fon-udar">и́глы</span></li>
+    <li><a href="#nayti" data-prov="игра"><mark>и</mark>гра</a> <span class="fon-udar">и́гры</span></li>
+    <li><a href="#nayti" data-prov="играть"><mark>и</mark>грать</a> <span class="fon-udar">и́гры</span></li>
+    <li><a href="#nayti" data-prov="играют"><mark>и</mark>грают</a> <span class="fon-udar">и́гры</span></li>
+    <li><a href="#nayti" data-prov="игривый"><mark>и</mark>гривый</a> <span class="fon-udar">и́гры</span></li>
+    <li><a href="#nayti" data-prov="игрушка"><mark>и</mark>грушка</a> <span class="fon-udar">и́гры</span></li>
+    <li><a href="#nayti" data-prov="избушка"><mark>и</mark>збушка</a> <span class="fon-udar">и́збы</span></li>
+    <li><a href="#nayti" data-prov="известность">извес<mark>т</mark>ность</a> <span class="fon-udar">изве́стие</span></li>
+    <li><a href="#nayti" data-prov="известный"><mark>и</mark>звес<mark>т</mark>ный</a> <span class="fon-udar">запомнить; изве́стие</span></li>
+    <li><a href="#nayti" data-prov="извините"><mark>и</mark>зв<mark>и</mark>ните</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="издалека">изд<mark>а</mark>л<mark>е</mark>ка</a> <span class="fon-udar">даль; далёкий</span></li>
+    <li><a href="#nayti" data-prov="изменить">изм<mark>е</mark>нить</a> <span class="fon-udar">изме́на, изме́нит</span></li>
+    <li><a href="#nayti" data-prov="имя">имя</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="иней">ин<mark>е</mark>й</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="инженер"><mark>и</mark>нж<mark>е</mark>нер</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="интересно"><mark>и</mark>нт<mark>е</mark>ресно</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="интересный"><mark>и</mark>нт<mark>е</mark>ресный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="искусный">искусный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="июнь"><mark>и</mark>юнь</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-k">
+    <summary>К: 94 слова</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="каждый">каждый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="календарь">к<mark>а</mark>л<mark>е</mark>ндарь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="каменный">кам<mark>е</mark>нный</a> <span class="fon-udar">каме́нья</span></li>
+    <li><a href="#nayti" data-prov="каменщик">кам<mark>е</mark>нщик</a> <span class="fon-udar">каме́нья</span></li>
+    <li><a href="#nayti" data-prov="камушкам">камушкам</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="камыш">к<mark>а</mark>мы<mark>ш</mark></a> <span class="fon-udar">запомнить; камыши́</span></li>
+    <li><a href="#nayti" data-prov="канавка">к<mark>а</mark>на<mark>в</mark>ка</a> <span class="fon-udar">запомнить; кана́ва</span></li>
+    <li><a href="#nayti" data-prov="каникулы">к<mark>а</mark>ник<mark>у</mark>лы</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="капуста">к<mark>а</mark>пуста</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="капюшон">к<mark>а</mark>пюшон</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="карандаш">к<mark>а</mark>р<mark>а</mark>нда<mark>ш</mark></a> <span class="fon-udar">запомнить; карандаши́</span></li>
+    <li><a href="#nayti" data-prov="картина">к<mark>а</mark>ртина</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="картинный">к<mark>а</mark>ртинный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="картофель">к<mark>а</mark>ртоф<mark>е</mark>ль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="кастрюля">к<mark>а</mark>стрюля</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="каток">к<mark>а</mark>то<mark>к</mark></a> <span class="fon-udar">ка́тит; катки́</span></li>
+    <li><a href="#nayti" data-prov="качели">к<mark>а</mark>чели</a> <span class="fon-udar">ка́чка</span></li>
+    <li><a href="#nayti" data-prov="квартира">кв<mark>а</mark>ртира</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="кенгуру">к<mark>е</mark>нгуру</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="килограмм">к<mark>и</mark>л<mark>о</mark>грамм</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="километр">к<mark>и</mark>л<mark>о</mark>метр</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="кино">к<mark>и</mark>но</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="киты">к<mark>и</mark>ты</a> <span class="fon-udar">кит</span></li>
+    <li><a href="#nayti" data-prov="клесты">кл<mark>е</mark>сты</a> <span class="fon-udar">клёст</span></li>
+    <li><a href="#nayti" data-prov="клюв">клю<mark>в</mark></a> <span class="fon-udar">клю́вы</span></li>
+    <li><a href="#nayti" data-prov="ключик">ключик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="книга">книга</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="книжка">кни<mark>ж</mark>ка</a> <span class="fon-udar">кни́жек, кни́жечка</span></li>
+    <li><a href="#nayti" data-prov="ковёр">к<mark>о</mark>вёр</a> <span class="fon-udar">ко́врик</span></li>
+    <li><a href="#nayti" data-prov="коврик">коври<mark>к</mark></a> <span class="fon-udar">ко́врики</span></li>
+    <li><a href="#nayti" data-prov="когти">ко<mark>г</mark>ти</a> <span class="fon-udar">ко́готь</span></li>
+    <li><a href="#nayti" data-prov="кожаный">кожаный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="коза">к<mark>о</mark>за</a> <span class="fon-udar">ко́зы</span></li>
+    <li><a href="#nayti" data-prov="козлёнок">к<mark>о</mark>злёнок</a> <span class="fon-udar">ко́зы</span></li>
+    <li><a href="#nayti" data-prov="коллектив">к<mark>о</mark>лл<mark>е</mark>кти<mark>в</mark></a> <span class="fon-udar">запомнить; коллекти́вы</span></li>
+    <li><a href="#nayti" data-prov="коллекция">к<mark>о</mark>ллекция</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="колос">кол<mark>о</mark><mark>с</mark></a> <span class="fon-udar">коло́сья</span></li>
+    <li><a href="#nayti" data-prov="колосок">к<mark>о</mark>л<mark>о</mark>со<mark>к</mark></a> <span class="fon-udar">ко́лос; коло́сья; колоски́</span></li>
+    <li><a href="#nayti" data-prov="кольцо">к<mark>о</mark>льцо</a> <span class="fon-udar">ко́льца</span></li>
+    <li><a href="#nayti" data-prov="колючий">к<mark>о</mark>лючий</a> <span class="fon-udar">ко́лет, ко́лкий</span></li>
+    <li><a href="#nayti" data-prov="командир">к<mark>о</mark>м<mark>а</mark>ндир</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="комбайн">к<mark>о</mark>мбайн</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="комбайнёр">к<mark>о</mark>мб<mark>а</mark>йнёр</a> <span class="fon-udar">запомнить; комба́йн</span></li>
+    <li><a href="#nayti" data-prov="комната">комн<mark>а</mark>та</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="компьютер">к<mark>о</mark>мпьют<mark>е</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="коньки">к<mark>о</mark>ньки</a> <span class="fon-udar">конь</span></li>
+    <li><a href="#nayti" data-prov="кора">к<mark>о</mark>ра</a> <span class="fon-udar">ко́рка</span></li>
+    <li><a href="#nayti" data-prov="кораблик">к<mark>о</mark>рабли<mark>к</mark></a> <span class="fon-udar">запомнить; кора́блики</span></li>
+    <li><a href="#nayti" data-prov="корабль">к<mark>о</mark>рабль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="кормила">к<mark>о</mark>рмила</a> <span class="fon-udar">корм</span></li>
+    <li><a href="#nayti" data-prov="кормит">кормит</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="кормить">к<mark>о</mark>рмить</a> <span class="fon-udar">корм</span></li>
+    <li><a href="#nayti" data-prov="кормушка">к<mark>о</mark>рмушка</a> <span class="fon-udar">корм</span></li>
+    <li><a href="#nayti" data-prov="коробка">к<mark>о</mark>ро<mark>б</mark>ка</a> <span class="fon-udar">ко́роб; коро́бок</span></li>
+    <li><a href="#nayti" data-prov="коробок">к<mark>о</mark>р<mark>о</mark>бок</a> <span class="fon-udar">ко́роб; коро́бка</span></li>
+    <li><a href="#nayti" data-prov="корова">к<mark>о</mark>рова</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="короткий">к<mark>о</mark>ро<mark>т</mark>кий</a> <span class="fon-udar">ко́роток</span></li>
+    <li><a href="#nayti" data-prov="корыстный">к<mark>о</mark>рыс<mark>т</mark>ный</a> <span class="fon-udar">запомнить; коры́сти</span></li>
+    <li><a href="#nayti" data-prov="коса">к<mark>о</mark>са</a> <span class="fon-udar">ко́сы</span></li>
+    <li><a href="#nayti" data-prov="косить">к<mark>о</mark>сить</a> <span class="fon-udar">ко́сит</span></li>
+    <li><a href="#nayti" data-prov="космонавт">к<mark>о</mark>см<mark>о</mark>нав<mark>т</mark></a> <span class="fon-udar">запомнить; космона́вты</span></li>
+    <li><a href="#nayti" data-prov="косой">к<mark>о</mark>сой</a> <span class="fon-udar">ко́со</span></li>
+    <li><a href="#nayti" data-prov="костёр">к<mark>о</mark>стёр</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="костюм">к<mark>о</mark>стюм</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="костяной">к<mark>о</mark>стяной</a> <span class="fon-udar">кость</span></li>
+    <li><a href="#nayti" data-prov="косьба">к<mark>о</mark><mark>с</mark>ьба</a> <span class="fon-udar">ко́сит; коси́ть</span></li>
+    <li><a href="#nayti" data-prov="кот">ко<mark>т</mark></a> <span class="fon-udar">коты́</span></li>
+    <li><a href="#nayti" data-prov="котёнок">к<mark>о</mark>тёнок</a> <span class="fon-udar">кот</span></li>
+    <li><a href="#nayti" data-prov="коты">к<mark>о</mark>ты</a> <span class="fon-udar">кот</span></li>
+    <li><a href="#nayti" data-prov="кофе">коф<mark>е</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="кофта">кофта</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="кошка">ко<mark>ш</mark>ка</a> <span class="fon-udar">ко́шечка</span></li>
+    <li><a href="#nayti" data-prov="краешек">краешек</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="красивый">кр<mark>а</mark>сивый</a> <span class="fon-udar">кра́сен</span></li>
+    <li><a href="#nayti" data-prov="краснеть">кр<mark>а</mark>снеть</a> <span class="fon-udar">кра́сный, кра́сен</span></li>
+    <li><a href="#nayti" data-prov="красноватый">кр<mark>а</mark>сноватый</a> <span class="fon-udar">кра́сный</span></li>
+    <li><a href="#nayti" data-prov="краснота">кр<mark>а</mark>снота</a> <span class="fon-udar">кра́сный</span></li>
+    <li><a href="#nayti" data-prov="красный">красный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="красота">кр<mark>а</mark>сота</a> <span class="fon-udar">кра́сный</span></li>
+    <li><a href="#nayti" data-prov="края">кр<mark>а</mark>я</a> <span class="fon-udar">край</span></li>
+    <li><a href="#nayti" data-prov="крепить">кр<mark>е</mark>пить</a> <span class="fon-udar">кре́пкий</span></li>
+    <li><a href="#nayti" data-prov="крепкий">кре<mark>п</mark>кий</a> <span class="fon-udar">кре́пок</span></li>
+    <li><a href="#nayti" data-prov="крикливый">кр<mark>и</mark>кливый</a> <span class="fon-udar">крик</span></li>
+    <li><a href="#nayti" data-prov="кричат">кр<mark>и</mark>чат</a> <span class="fon-udar">крик</span></li>
+    <li><a href="#nayti" data-prov="кричать">кр<mark>и</mark>чать</a> <span class="fon-udar">крик, кри́кнуть</span></li>
+    <li><a href="#nayti" data-prov="кроватка">кр<mark>о</mark>ва<mark>т</mark>ка</a> <span class="fon-udar">запомнить; крова́ток</span></li>
+    <li><a href="#nayti" data-prov="кровать">кр<mark>о</mark>ва<mark>т</mark>ь</a> <span class="fon-udar">запомнить; крова́ти</span></li>
+    <li><a href="#nayti" data-prov="кровь">кро<mark>в</mark>ь</a> <span class="fon-udar">кро́вью</span></li>
+    <li><a href="#nayti" data-prov="крот">кро<mark>т</mark></a> <span class="fon-udar">кроты́</span></li>
+    <li><a href="#nayti" data-prov="кроты">кр<mark>о</mark>ты</a> <span class="fon-udar">крот</span></li>
+    <li><a href="#nayti" data-prov="кружка">кру<mark>ж</mark>ка</a> <span class="fon-udar">кру́жек</span></li>
+    <li><a href="#nayti" data-prov="крыжовник">крыжовни<mark>к</mark></a> <span class="fon-udar">крыжо́вника</span></li>
+    <li><a href="#nayti" data-prov="крючок">крючок</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="кувшинчик">кувшинчик</a> <span class="fon-udar">проверять нечего</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-l">
+    <summary>Л: 58 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="лагерь">лаг<mark>е</mark>рь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="лазейка">л<mark>а</mark>зейка</a> <span class="fon-udar">ла́зить</span></li>
+    <li><a href="#nayti" data-prov="лапка">ла<mark>п</mark>ка</a> <span class="fon-udar">ла́па</span></li>
+    <li><a href="#nayti" data-prov="ласковый">ласковый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ласточка">ласт<mark>о</mark>чка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="лебедь">леб<mark>е</mark><mark>д</mark>ь</a> <span class="fon-udar">лебёдушка; ле́беди</span></li>
+    <li><a href="#nayti" data-prov="лев">ле<mark>в</mark></a> <span class="fon-udar">львы, льви́ный</span></li>
+    <li><a href="#nayti" data-prov="лёгкий">лё<mark>г</mark>кий</a> <span class="fon-udar">лёгок</span></li>
+    <li><a href="#nayti" data-prov="легко">л<mark>е</mark><mark>г</mark>ко</a> <span class="fon-udar">лёгкий; лёгок</span></li>
+    <li><a href="#nayti" data-prov="лёд">лё<mark>д</mark></a> <span class="fon-udar">льды, ледо́к</span></li>
+    <li><a href="#nayti" data-prov="ледник">л<mark>е</mark>дник</a> <span class="fon-udar">лёд</span></li>
+    <li><a href="#nayti" data-prov="ледяной">л<mark>е</mark>дяной</a> <span class="fon-udar">лёд</span></li>
+    <li><a href="#nayti" data-prov="лежал">л<mark>е</mark>жал</a> <span class="fon-udar">лёжа</span></li>
+    <li><a href="#nayti" data-prov="лежит">л<mark>е</mark>жит</a> <span class="fon-udar">лёжа</span></li>
+    <li><a href="#nayti" data-prov="ленивый">л<mark>е</mark>нивый</a> <span class="fon-udar">лень</span></li>
+    <li><a href="#nayti" data-prov="лепить">л<mark>е</mark>пить</a> <span class="fon-udar">ле́пка, ле́пит</span></li>
+    <li><a href="#nayti" data-prov="лес">ле<mark>с</mark></a> <span class="fon-udar">леса́</span></li>
+    <li><a href="#nayti" data-prov="леса">л<mark>е</mark>са</a> <span class="fon-udar">лес</span></li>
+    <li><a href="#nayti" data-prov="лесистый">л<mark>е</mark>систый</a> <span class="fon-udar">лес</span></li>
+    <li><a href="#nayti" data-prov="лесище">л<mark>е</mark>сище</a> <span class="fon-udar">лес</span></li>
+    <li><a href="#nayti" data-prov="леска">леска</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="лесник">л<mark>е</mark>сни<mark>к</mark></a> <span class="fon-udar">лес; лесники́</span></li>
+    <li><a href="#nayti" data-prov="лесной">л<mark>е</mark>сной</a> <span class="fon-udar">лес, ле́сом</span></li>
+    <li><a href="#nayti" data-prov="лесок">л<mark>е</mark>сок</a> <span class="fon-udar">лес</span></li>
+    <li><a href="#nayti" data-prov="лесочек">л<mark>е</mark>сочек</a> <span class="fon-udar">лес</span></li>
+    <li><a href="#nayti" data-prov="лестница">лес<mark>т</mark>ница</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="летит">л<mark>е</mark>тит</a> <span class="fon-udar">полёт, лётчик</span></li>
+    <li><a href="#nayti" data-prov="летний">летний</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="лётчик">лё<mark>т</mark>чик</a> <span class="fon-udar">лета́ть</span></li>
+    <li><a href="#nayti" data-prov="лечить">л<mark>е</mark>чить</a> <span class="fon-udar">ле́чит</span></li>
+    <li><a href="#nayti" data-prov="лимонный">л<mark>и</mark>монный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="линейка">л<mark>и</mark>нейка</a> <span class="fon-udar">ли́ния</span></li>
+    <li><a href="#nayti" data-prov="линия">лин<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="липовый">липовый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="лиса">л<mark>и</mark>са</a> <span class="fon-udar">ли́сы, ли́сий</span></li>
+    <li><a href="#nayti" data-prov="лисёнок">л<mark>и</mark>сёнок</a> <span class="fon-udar">ли́сий</span></li>
+    <li><a href="#nayti" data-prov="лисица">л<mark>и</mark>сица</a> <span class="fon-udar">ли́сы, ли́сий</span></li>
+    <li><a href="#nayti" data-prov="лисичка">л<mark>и</mark>сичка</a> <span class="fon-udar">ли́сы</span></li>
+    <li><a href="#nayti" data-prov="лист">лис<mark>т</mark></a> <span class="fon-udar">листы́</span></li>
+    <li><a href="#nayti" data-prov="листва">л<mark>и</mark>ства</a> <span class="fon-udar">лист</span></li>
+    <li><a href="#nayti" data-prov="листик">листик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="листок">л<mark>и</mark>сто<mark>к</mark></a> <span class="fon-udar">лист; листки́</span></li>
+    <li><a href="#nayti" data-prov="листочек">л<mark>и</mark>сточек</a> <span class="fon-udar">лист</span></li>
+    <li><a href="#nayti" data-prov="листы">л<mark>и</mark>сты</a> <span class="fon-udar">лист</span></li>
+    <li><a href="#nayti" data-prov="листья">листья</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="лицо">л<mark>и</mark>цо</a> <span class="fon-udar">ли́ца</span></li>
+    <li><a href="#nayti" data-prov="ловить">л<mark>о</mark>вить</a> <span class="fon-udar">ло́вит</span></li>
+    <li><a href="#nayti" data-prov="ловкий">ло<mark>в</mark>кий</a> <span class="fon-udar">ло́вок</span></li>
+    <li><a href="#nayti" data-prov="ловлю">л<mark>о</mark>влю</a> <span class="fon-udar">ло́вит, ло́вля</span></li>
+    <li><a href="#nayti" data-prov="лодка">ло<mark>д</mark>ка</a> <span class="fon-udar">ло́док, ло́дочка</span></li>
+    <li><a href="#nayti" data-prov="ложка">ло<mark>ж</mark>ка</a> <span class="fon-udar">ло́жек, ло́жечка</span></li>
+    <li><a href="#nayti" data-prov="локти">ло<mark>к</mark>ти</a> <span class="fon-udar">ло́коть</span></li>
+    <li><a href="#nayti" data-prov="лопата">л<mark>о</mark>пата</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="лошадка">л<mark>о</mark>ша<mark>д</mark>ка</a> <span class="fon-udar">запомнить; ло́шади</span></li>
+    <li><a href="#nayti" data-prov="лошадь">лош<mark>а</mark><mark>д</mark>ь</a> <span class="fon-udar">лоша́дка; ло́шади</span></li>
+    <li><a href="#nayti" data-prov="лучше">лучш<mark>е</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="любить">любить</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="лягушка">л<mark>я</mark>гушка</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-m">
+    <summary>М: 62 слова</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="магазин">м<mark>а</mark>г<mark>а</mark>зин</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="майка">майка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="макушка">м<mark>а</mark>кушка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="маленький">маленький</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="малина">м<mark>а</mark>лина</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="малыш">м<mark>а</mark>лы<mark>ш</mark></a> <span class="fon-udar">ма́лый; малыши́</span></li>
+    <li><a href="#nayti" data-prov="масло">масло</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="мастер">маст<mark>е</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="мастерица">м<mark>а</mark>ст<mark>е</mark>рица</a> <span class="fon-udar">ма́стер; запомнить</span></li>
+    <li><a href="#nayti" data-prov="матросский">м<mark>а</mark>тро<mark>с</mark>ский</a> <span class="fon-udar">запомнить; матро́сы</span></li>
+    <li><a href="#nayti" data-prov="машина">м<mark>а</mark>шина</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="машинка">м<mark>а</mark>шинка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="машинный">м<mark>а</mark>шинный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="мебель">меб<mark>е</mark>ль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="мёд">мё<mark>д</mark></a> <span class="fon-udar">мёда</span></li>
+    <li><a href="#nayti" data-prov="медведица">м<mark>е</mark>дведица</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="медведь">м<mark>е</mark>две<mark>д</mark>ь</a> <span class="fon-udar">запомнить; медве́ди</span></li>
+    <li><a href="#nayti" data-prov="медвежата">м<mark>е</mark>дв<mark>е</mark>жата</a> <span class="fon-udar">запомнить; медве́дь</span></li>
+    <li><a href="#nayti" data-prov="медвежонок">м<mark>е</mark>дв<mark>е</mark>жонок</a> <span class="fon-udar">запомнить; медве́дь</span></li>
+    <li><a href="#nayti" data-prov="медленно">медл<mark>е</mark>нн<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="мелки">м<mark>е</mark>лки</a> <span class="fon-udar">мел</span></li>
+    <li><a href="#nayti" data-prov="мелкий">мелкий</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="мелок">м<mark>е</mark>лок</a> <span class="fon-udar">мел</span></li>
+    <li><a href="#nayti" data-prov="мелькает">м<mark>е</mark>лькает</a> <span class="fon-udar">ме́льком</span></li>
+    <li><a href="#nayti" data-prov="мельчайший">м<mark>е</mark>льчайший</a> <span class="fon-udar">ме́лкий</span></li>
+    <li><a href="#nayti" data-prov="места">м<mark>е</mark>ста</a> <span class="fon-udar">ме́сто</span></li>
+    <li><a href="#nayti" data-prov="местность">мес<mark>т</mark>нос<mark>т</mark>ь</a> <span class="fon-udar">ме́сто; ме́стности</span></li>
+    <li><a href="#nayti" data-prov="местный">мес<mark>т</mark>ный</a> <span class="fon-udar">ме́сто</span></li>
+    <li><a href="#nayti" data-prov="месяц">мес<mark>я</mark>ц</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="металл">м<mark>е</mark>талл</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="метель">м<mark>е</mark>тель</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="меткий">ме<mark>т</mark>кий</a> <span class="fon-udar">ме́ток</span></li>
+    <li><a href="#nayti" data-prov="метро">м<mark>е</mark>тро</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="минута">м<mark>и</mark>нута</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="младше">мла<mark>д</mark>ше</a> <span class="fon-udar">младе́нец</span></li>
+    <li><a href="#nayti" data-prov="молоденький">м<mark>о</mark>лоденький</a> <span class="fon-udar">мо́лодость</span></li>
+    <li><a href="#nayti" data-prov="молодой">м<mark>о</mark>л<mark>о</mark>дой</a> <span class="fon-udar">мо́лодость; моло́денький</span></li>
+    <li><a href="#nayti" data-prov="молодость">мол<mark>о</mark>дос<mark>т</mark>ь</a> <span class="fon-udar">моло́денький; мо́лодости</span></li>
+    <li><a href="#nayti" data-prov="молоко">м<mark>о</mark>л<mark>о</mark>ко</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="молоток">м<mark>о</mark>л<mark>о</mark>то<mark>к</mark></a> <span class="fon-udar">мо́лот; запомнить; молотки́</span></li>
+    <li><a href="#nayti" data-prov="молотьба">м<mark>о</mark>л<mark>о</mark>тьба</a> <span class="fon-udar">мо́лот; моло́тит</span></li>
+    <li><a href="#nayti" data-prov="молчун">м<mark>о</mark>лчун</a> <span class="fon-udar">мо́лча</span></li>
+    <li><a href="#nayti" data-prov="море">море</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="морковка">м<mark>о</mark>рко<mark>в</mark>ка</a> <span class="fon-udar">запомнить; морко́вью</span></li>
+    <li><a href="#nayti" data-prov="морковный">м<mark>о</mark>рковный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="морковь">м<mark>о</mark>рко<mark>в</mark>ь</a> <span class="fon-udar">запомнить; морко́вью</span></li>
+    <li><a href="#nayti" data-prov="мороз">м<mark>о</mark>ро<mark>з</mark></a> <span class="fon-udar">запомнить; моро́зы, моро́зный</span></li>
+    <li><a href="#nayti" data-prov="морозец">м<mark>о</mark>розец</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="морозный">м<mark>о</mark>розный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="морской">м<mark>о</mark>рской</a> <span class="fon-udar">мо́ре</span></li>
+    <li><a href="#nayti" data-prov="моря">м<mark>о</mark>ря</a> <span class="fon-udar">мо́ре</span></li>
+    <li><a href="#nayti" data-prov="моряк">м<mark>о</mark>ря<mark>к</mark></a> <span class="fon-udar">мо́ре; моряки́</span></li>
+    <li><a href="#nayti" data-prov="мост">мос<mark>т</mark></a> <span class="fon-udar">мосты́</span></li>
+    <li><a href="#nayti" data-prov="мостик">мостик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="мосты">м<mark>о</mark>сты</a> <span class="fon-udar">мост</span></li>
+    <li><a href="#nayti" data-prov="муравей">мур<mark>а</mark>вей</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="муравьи">мур<mark>а</mark>вьи</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="мышонок">м<mark>ы</mark>шонок</a> <span class="fon-udar">мышь</span></li>
+    <li><a href="#nayti" data-prov="мягкий">мя<mark>г</mark>кий</a> <span class="fon-udar">мя́гок</span></li>
+    <li><a href="#nayti" data-prov="мясной">м<mark>я</mark>сной</a> <span class="fon-udar">мя́со</span></li>
+    <li><a href="#nayti" data-prov="мячи">м<mark>я</mark>чи</a> <span class="fon-udar">мяч</span></li>
+    <li><a href="#nayti" data-prov="мячик">мячик</a> <span class="fon-udar">проверять нечего</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-n">
+    <summary>Н: 40 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="набережная">наб<mark>е</mark>р<mark>е</mark>жная</a> <span class="fon-udar">бе́рег; побере́жье</span></li>
+    <li><a href="#nayti" data-prov="награда">н<mark>а</mark>града</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="надводный">надводный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="наездник">наез<mark>д</mark>ник</a> <span class="fon-udar">езда́</span></li>
+    <li><a href="#nayti" data-prov="назад">н<mark>а</mark>зад</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="наземный">наземный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="налево">н<mark>а</mark>лев<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="написала">нап<mark>и</mark>сала</a> <span class="fon-udar">пи́шет</span></li>
+    <li><a href="#nayti" data-prov="направо">н<mark>а</mark>прав<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="напрасный">напрасный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="нарисовать">нар<mark>и</mark>совать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="народ">н<mark>а</mark>ро<mark>д</mark></a> <span class="fon-udar">запомнить; наро́ды</span></li>
+    <li><a href="#nayti" data-prov="нарцисс">н<mark>а</mark>рцис<mark>с</mark></a> <span class="fon-udar">запомнить; нарци́ссы</span></li>
+    <li><a href="#nayti" data-prov="настенный">настенный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="настольный">настольный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="наступила">наступила</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="наушник">наушник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="находка">нахо<mark>д</mark>ка</a> <span class="fon-udar">находи́ть</span></li>
+    <li><a href="#nayti" data-prov="начальный">н<mark>а</mark>чальный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="небеса">н<mark>е</mark>б<mark>е</mark>са</a> <span class="fon-udar">не́бо; небе́сный</span></li>
+    <li><a href="#nayti" data-prov="небесный">н<mark>е</mark>бесный</a> <span class="fon-udar">не́бо</span></li>
+    <li><a href="#nayti" data-prov="небольшой">неб<mark>о</mark>льшой</a> <span class="fon-udar">бо́льше</span></li>
+    <li><a href="#nayti" data-prov="нежность">нежность</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ненастный">ненас<mark>т</mark>ный</a> <span class="fon-udar">нена́стен</span></li>
+    <li><a href="#nayti" data-prov="необъятный">необъятный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="несу">н<mark>е</mark>су</a> <span class="fon-udar">нёс</span></li>
+    <li><a href="#nayti" data-prov="низкий">ни<mark>з</mark>кий</a> <span class="fon-udar">ни́зок</span></li>
+    <li><a href="#nayti" data-prov="нитка">ни<mark>т</mark>ка</a> <span class="fon-udar">ни́ток</span></li>
+    <li><a href="#nayti" data-prov="новый">новый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="нога">н<mark>о</mark>га</a> <span class="fon-udar">но́ги, но́жка</span></li>
+    <li><a href="#nayti" data-prov="ногти">но<mark>г</mark>ти</a> <span class="fon-udar">но́готь</span></li>
+    <li><a href="#nayti" data-prov="ножка">но<mark>ж</mark>ка</a> <span class="fon-udar">но́жек, но́женька</span></li>
+    <li><a href="#nayti" data-prov="нора">н<mark>о</mark>ра</a> <span class="fon-udar">но́ры</span></li>
+    <li><a href="#nayti" data-prov="нос">но<mark>с</mark></a> <span class="fon-udar">носы́</span></li>
+    <li><a href="#nayti" data-prov="носить">н<mark>о</mark>сить</a> <span class="fon-udar">но́сит</span></li>
+    <li><a href="#nayti" data-prov="носы">н<mark>о</mark>сы</a> <span class="fon-udar">нос</span></li>
+    <li><a href="#nayti" data-prov="ночка">ночка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ночной">н<mark>о</mark>чной</a> <span class="fon-udar">ночь</span></li>
+    <li><a href="#nayti" data-prov="ношу">н<mark>о</mark>шу</a> <span class="fon-udar">но́сит, но́ша</span></li>
+    <li><a href="#nayti" data-prov="ноябрь">н<mark>о</mark>ябрь</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-o">
+    <summary>О: 66 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="обаяние"><mark>о</mark>б<mark>а</mark>яние</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="обед"><mark>о</mark>бе<mark>д</mark></a> <span class="fon-udar">запомнить; обе́ды</span></li>
+    <li><a href="#nayti" data-prov="обежать">об<mark>е</mark>жать</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="обезьяна"><mark>о</mark>б<mark>е</mark>зьяна</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="обещать"><mark>о</mark>б<mark>е</mark>щать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="обжора">обжора</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="обижать"><mark>о</mark>б<mark>и</mark>жать</a> <span class="fon-udar">запомнить; оби́да</span></li>
+    <li><a href="#nayti" data-prov="облако">обл<mark>а</mark>ко</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="областной"><mark>о</mark>бл<mark>а</mark>с<mark>т</mark>ной</a> <span class="fon-udar">о́бласть; запомнить; о́бласти</span></li>
+    <li><a href="#nayti" data-prov="облачко">обл<mark>а</mark>чко</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="облачный">обл<mark>а</mark>чный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="оборона"><mark>о</mark>б<mark>о</mark>рона</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="объединить"><mark>о</mark>бъ<mark>е</mark>д<mark>и</mark>нить</a> <span class="fon-udar">запомнить; еди́ный</span></li>
+    <li><a href="#nayti" data-prov="объявление">объ<mark>я</mark>вление</a> <span class="fon-udar">объя́вит</span></li>
+    <li><a href="#nayti" data-prov="овёс"><mark>о</mark>вё<mark>с</mark></a> <span class="fon-udar">запомнить; овса́</span></li>
+    <li><a href="#nayti" data-prov="овощи">ов<mark>о</mark>щ<mark>и</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="овражек"><mark>о</mark>вражек</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="огоньки"><mark>о</mark>г<mark>о</mark>ньки</a> <span class="fon-udar">о́гненный; ого́нь</span></li>
+    <li><a href="#nayti" data-prov="огород"><mark>о</mark>г<mark>о</mark>ро<mark>д</mark></a> <span class="fon-udar">запомнить; огоро́ды</span></li>
+    <li><a href="#nayti" data-prov="огурец"><mark>о</mark>гурец</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="огурчик"><mark>о</mark>гурчик</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="одежда"><mark>о</mark>дежда</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="одиннадцать"><mark>о</mark>диннадцать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="одинокий"><mark>о</mark>д<mark>и</mark>нокий</a> <span class="fon-udar">запомнить; оди́н</span></li>
+    <li><a href="#nayti" data-prov="однажды"><mark>о</mark>днажд<mark>ы</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="одуванчик"><mark>о</mark>дуванч<mark>и</mark>к</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="озеро">оз<mark>е</mark>ро</a> <span class="fon-udar">озёра</span></li>
+    <li><a href="#nayti" data-prov="окно"><mark>о</mark>кно</a> <span class="fon-udar">о́кна</span></li>
+    <li><a href="#nayti" data-prov="около">ок<mark>о</mark>л<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="окрестность"><mark>о</mark>крес<mark>т</mark>нос<mark>т</mark>ь</a> <span class="fon-udar">запомнить; окре́ст; окре́стности</span></li>
+    <li><a href="#nayti" data-prov="окрестный"><mark>о</mark>крес<mark>т</mark>ный</a> <span class="fon-udar">запомнить; окре́ст</span></li>
+    <li><a href="#nayti" data-prov="октябрь"><mark>о</mark>ктябрь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="оленёнок"><mark>о</mark>л<mark>е</mark>нёнок</a> <span class="fon-udar">запомнить; оле́нь</span></li>
+    <li><a href="#nayti" data-prov="опасаться"><mark>о</mark>п<mark>а</mark>саться</a> <span class="fon-udar">запомнить; опа́сный</span></li>
+    <li><a href="#nayti" data-prov="опасность"><mark>о</mark>паснос<mark>т</mark>ь</a> <span class="fon-udar">запомнить; опа́сности</span></li>
+    <li><a href="#nayti" data-prov="опасный"><mark>о</mark>пасный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="опилки">опилки</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="опоздать">оп<mark>о</mark>здать</a> <span class="fon-udar">по́здно</span></li>
+    <li><a href="#nayti" data-prov="опушка"><mark>о</mark>пушка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="орех"><mark>о</mark>рех</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="оросить">ор<mark>о</mark>сить</a> <span class="fon-udar">ро́сы</span></li>
+    <li><a href="#nayti" data-prov="орфография"><mark>о</mark>рфография</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="осветить">осв<mark>е</mark>тить</a> <span class="fon-udar">свет</span></li>
+    <li><a href="#nayti" data-prov="освещают">осв<mark>е</mark>щают</a> <span class="fon-udar">свет</span></li>
+    <li><a href="#nayti" data-prov="освятить">осв<mark>я</mark>тить</a> <span class="fon-udar">свя́то</span></li>
+    <li><a href="#nayti" data-prov="осенние"><mark>о</mark>сенние</a> <span class="fon-udar">о́сень</span></li>
+    <li><a href="#nayti" data-prov="осенний"><mark>о</mark>сенний</a> <span class="fon-udar">о́сень</span></li>
+    <li><a href="#nayti" data-prov="осень">ос<mark>е</mark>нь</a> <span class="fon-udar">осе́нний</span></li>
+    <li><a href="#nayti" data-prov="осина"><mark>о</mark>сина</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="осинка"><mark>о</mark>синка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="осинник"><mark>о</mark>синник</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="оставляет">ост<mark>а</mark>вляет</a> <span class="fon-udar">оста́вить</span></li>
+    <li><a href="#nayti" data-prov="отварить">отв<mark>а</mark>рить</a> <span class="fon-udar">ва́рит, ва́рка</span></li>
+    <li><a href="#nayti" data-prov="отворить">отв<mark>о</mark>рить</a> <span class="fon-udar">ство́рка</span></li>
+    <li><a href="#nayti" data-prov="отгадать">отг<mark>а</mark>дать</a> <span class="fon-udar">отга́дка</span></li>
+    <li><a href="#nayti" data-prov="отгадка">отга<mark>д</mark>ка</a> <span class="fon-udar">отгада́ть</span></li>
+    <li><a href="#nayti" data-prov="отгрызть">отгры<mark>з</mark>ть</a> <span class="fon-udar">грызу́</span></li>
+    <li><a href="#nayti" data-prov="отдать">отдать</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="отец"><mark>о</mark>тец</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="охотник"><mark>о</mark>хотник</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="охрана">охрана</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="оценка">оценка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="очарование">оч<mark>а</mark>рование</a> <span class="fon-udar">ча́ры</span></li>
+    <li><a href="#nayti" data-prov="очаровательный">оч<mark>а</mark>ровательный</a> <span class="fon-udar">ча́ры</span></li>
+    <li><a href="#nayti" data-prov="очаровать">оч<mark>а</mark>ровать</a> <span class="fon-udar">ча́ры</span></li>
+    <li><a href="#nayti" data-prov="ошибка"><mark>о</mark>ши<mark>б</mark>ка</a> <span class="fon-udar">запомнить; ошиби́ться</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-p">
+    <summary>П: 219 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="пальто">п<mark>а</mark>льто</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="панцирь">панц<mark>и</mark>рь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="папоротник">пап<mark>о</mark>р<mark>о</mark>тни<mark>к</mark></a> <span class="fon-udar">запомнить; па́поротника</span></li>
+    <li><a href="#nayti" data-prov="паром">п<mark>а</mark>ром</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="парус">пару<mark>с</mark></a> <span class="fon-udar">паруса́</span></li>
+    <li><a href="#nayti" data-prov="пассажир">п<mark>а</mark>сс<mark>а</mark>жир</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="пассажирский">п<mark>а</mark>сс<mark>а</mark>жирский</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="пастбище">па<mark>с</mark>тбище</a> <span class="fon-udar">пасу́</span></li>
+    <li><a href="#nayti" data-prov="пасти">п<mark>а</mark><mark>с</mark>ти</a> <span class="fon-udar">пас; пасу́</span></li>
+    <li><a href="#nayti" data-prov="пастух">п<mark>а</mark><mark>с</mark>тух</a> <span class="fon-udar">пас; пасу́</span></li>
+    <li><a href="#nayti" data-prov="пахучий">п<mark>а</mark>хучий</a> <span class="fon-udar">па́хнет</span></li>
+    <li><a href="#nayti" data-prov="певец">п<mark>е</mark>вец</a> <span class="fon-udar">пе́ние, петь</span></li>
+    <li><a href="#nayti" data-prov="пейзаж">п<mark>е</mark>йза<mark>ж</mark></a> <span class="fon-udar">запомнить; пейза́жи</span></li>
+    <li><a href="#nayti" data-prov="пенал">п<mark>е</mark>нал</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="первые">первые</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="первый">первый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="переводчик">перево<mark>д</mark>чик</a> <span class="fon-udar">переводи́ть</span></li>
+    <li><a href="#nayti" data-prov="перевозчик">перево<mark>з</mark>чик</a> <span class="fon-udar">перевози́ть</span></li>
+    <li><a href="#nayti" data-prov="перегородка">перег<mark>о</mark>ро<mark>д</mark>ка</a> <span class="fon-udar">запомнить; перегороди́ть</span></li>
+    <li><a href="#nayti" data-prov="переезд">переез<mark>д</mark></a> <span class="fon-udar">перее́зды</span></li>
+    <li><a href="#nayti" data-prov="перекличка">перекличка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="перекрёсток">перекрёсток</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="перелёт">перелё<mark>т</mark></a> <span class="fon-udar">перелёты</span></li>
+    <li><a href="#nayti" data-prov="переносица">переносица</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="переписали">переп<mark>и</mark>сали</a> <span class="fon-udar">пи́шет</span></li>
+    <li><a href="#nayti" data-prov="переписать">переп<mark>и</mark>сать</a> <span class="fon-udar">пи́шет</span></li>
+    <li><a href="#nayti" data-prov="переписка">перепи<mark>с</mark>ка</a> <span class="fon-udar">переписа́ть</span></li>
+    <li><a href="#nayti" data-prov="перерыв">переры<mark>в</mark></a> <span class="fon-udar">перерыва́ть</span></li>
+    <li><a href="#nayti" data-prov="переулок">переулок</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="переход">перехо<mark>д</mark></a> <span class="fon-udar">перехо́ды</span></li>
+    <li><a href="#nayti" data-prov="переходит">переходит</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="перечитать">переч<mark>и</mark>тать</a> <span class="fon-udar">чи́тка</span></li>
+    <li><a href="#nayti" data-prov="перешагнул">переш<mark>а</mark>гнул</a> <span class="fon-udar">шаг</span></li>
+    <li><a href="#nayti" data-prov="перо">п<mark>е</mark>ро</a> <span class="fon-udar">пе́рья</span></li>
+    <li><a href="#nayti" data-prov="перрон">п<mark>е</mark>ррон</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="перчатка">п<mark>е</mark>рча<mark>т</mark>ка</a> <span class="fon-udar">запомнить; перча́ток</span></li>
+    <li><a href="#nayti" data-prov="песок">п<mark>е</mark>со<mark>к</mark></a> <span class="fon-udar">запомнить; пески́</span></li>
+    <li><a href="#nayti" data-prov="песчаный">п<mark>е</mark><mark>с</mark>чаный</a> <span class="fon-udar">запомнить; песо́к</span></li>
+    <li><a href="#nayti" data-prov="петрушка">п<mark>е</mark>трушка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="петух">п<mark>е</mark>тух</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="печём">п<mark>е</mark>чём</a> <span class="fon-udar">печь</span></li>
+    <li><a href="#nayti" data-prov="печёт">п<mark>е</mark>чёт</a> <span class="fon-udar">печь</span></li>
+    <li><a href="#nayti" data-prov="пила">п<mark>и</mark>ла</a> <span class="fon-udar">пи́лит</span></li>
+    <li><a href="#nayti" data-prov="пирог">п<mark>и</mark>ро<mark>г</mark></a> <span class="fon-udar">запомнить; пироги́</span></li>
+    <li><a href="#nayti" data-prov="пирожок">п<mark>и</mark>р<mark>о</mark>жо<mark>к</mark></a> <span class="fon-udar">запомнить; пиро́г; пирожки́</span></li>
+    <li><a href="#nayti" data-prov="писатель">п<mark>и</mark>сатель</a> <span class="fon-udar">пи́шет, пи́сьма</span></li>
+    <li><a href="#nayti" data-prov="писать">п<mark>и</mark>сать</a> <span class="fon-udar">пи́шет</span></li>
+    <li><a href="#nayti" data-prov="письменный">письменный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="письмо">п<mark>и</mark>сьмо</a> <span class="fon-udar">пи́сьма, пи́сьменный</span></li>
+    <li><a href="#nayti" data-prov="платок">пл<mark>а</mark>ток</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="плетёт">пл<mark>е</mark>тёт</a> <span class="fon-udar">плёл, плеть</span></li>
+    <li><a href="#nayti" data-prov="плечо">пл<mark>е</mark>чо</a> <span class="fon-udar">пле́чи</span></li>
+    <li><a href="#nayti" data-prov="плита">пл<mark>и</mark>та</a> <span class="fon-udar">пли́ты</span></li>
+    <li><a href="#nayti" data-prov="плод">пло<mark>д</mark></a> <span class="fon-udar">плоды́</span></li>
+    <li><a href="#nayti" data-prov="плоды">пл<mark>о</mark>ды</a> <span class="fon-udar">плод</span></li>
+    <li><a href="#nayti" data-prov="площадка">пл<mark>о</mark>ща<mark>д</mark>ка</a> <span class="fon-udar">пло́щадь; пло́щади</span></li>
+    <li><a href="#nayti" data-prov="площадь">площ<mark>а</mark><mark>д</mark>ь</a> <span class="fon-udar">площа́дка; пло́щади</span></li>
+    <li><a href="#nayti" data-prov="плясать">пл<mark>я</mark>сать</a> <span class="fon-udar">пляс, пля́шет</span></li>
+    <li><a href="#nayti" data-prov="пляска">пля<mark>с</mark>ка</a> <span class="fon-udar">пляса́ть</span></li>
+    <li><a href="#nayti" data-prov="плясун">пл<mark>я</mark>сун</a> <span class="fon-udar">пля́шет, пля́ска</span></li>
+    <li><a href="#nayti" data-prov="плясунья">пл<mark>я</mark>сунья</a> <span class="fon-udar">пля́шет, пля́ска</span></li>
+    <li><a href="#nayti" data-prov="побегут">поб<mark>е</mark>гут</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="победа">п<mark>о</mark>беда</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="победит">п<mark>о</mark>б<mark>е</mark>дит</a> <span class="fon-udar">запомнить; побе́да</span></li>
+    <li><a href="#nayti" data-prov="победить">п<mark>о</mark>б<mark>е</mark>дить</a> <span class="fon-udar">запомнить; побе́да</span></li>
+    <li><a href="#nayti" data-prov="побежал">поб<mark>е</mark>жал</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="побелеть">поб<mark>е</mark>леть</a> <span class="fon-udar">бе́лый</span></li>
+    <li><a href="#nayti" data-prov="побелка">побелка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="побережье">поб<mark>е</mark>режье</a> <span class="fon-udar">бе́рег</span></li>
+    <li><a href="#nayti" data-prov="повар">пов<mark>а</mark>р</a> <span class="fon-udar">ва́рит</span></li>
+    <li><a href="#nayti" data-prov="поварёнок">пов<mark>а</mark>рёнок</a> <span class="fon-udar">ва́рит</span></li>
+    <li><a href="#nayti" data-prov="поварёшка">пов<mark>а</mark>рёшка</a> <span class="fon-udar">ва́рит</span></li>
+    <li><a href="#nayti" data-prov="повезти">пов<mark>е</mark><mark>з</mark>ти</a> <span class="fon-udar">вёз; везу́</span></li>
+    <li><a href="#nayti" data-prov="повторить">п<mark>о</mark>вт<mark>о</mark>рить</a> <span class="fon-udar">запомнить; повто́р</span></li>
+    <li><a href="#nayti" data-prov="поглощать">погл<mark>о</mark>щать</a> <span class="fon-udar">гло́тка</span></li>
+    <li><a href="#nayti" data-prov="погода">п<mark>о</mark>года</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="подарок">подарок</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="подбежал">подб<mark>е</mark>жал</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="подбородок">подб<mark>о</mark>родок</a> <span class="fon-udar">бо́роды</span></li>
+    <li><a href="#nayti" data-prov="подводник">подводник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="подводный">подводный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="поделка">поделка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="подземный">подземный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="подоконник">под<mark>о</mark>конник</a> <span class="fon-udar">о́кна</span></li>
+    <li><a href="#nayti" data-prov="подорожник">под<mark>о</mark>рожник</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="подосиновик">под<mark>о</mark>синовик</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="подписал">подп<mark>и</mark>сал</a> <span class="fon-udar">пи́шет</span></li>
+    <li><a href="#nayti" data-prov="подписка">подпи<mark>с</mark>ка</a> <span class="fon-udar">подписа́ть</span></li>
+    <li><a href="#nayti" data-prov="подписывала">подписывала</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="подписывать">подписывать</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="подружка">подру<mark>ж</mark>ка</a> <span class="fon-udar">подру́жек</span></li>
+    <li><a href="#nayti" data-prov="подсказка">подска<mark>з</mark>ка</a> <span class="fon-udar">сказа́ть</span></li>
+    <li><a href="#nayti" data-prov="подснежник">подснежник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="подставка">подста<mark>в</mark>ка</a> <span class="fon-udar">ста́вить</span></li>
+    <li><a href="#nayti" data-prov="подушка">п<mark>о</mark>ду<mark>ш</mark>ка</a> <span class="fon-udar">запомнить; поду́шек</span></li>
+    <li><a href="#nayti" data-prov="подъезд">подъез<mark>д</mark></a> <span class="fon-udar">подъе́зды</span></li>
+    <li><a href="#nayti" data-prov="подъехать">подъехать</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="поезд">по<mark>е</mark>з<mark>д</mark></a> <span class="fon-udar">е́здить; поезда́</span></li>
+    <li><a href="#nayti" data-prov="поездка">поез<mark>д</mark>ка</a> <span class="fon-udar">поезда́</span></li>
+    <li><a href="#nayti" data-prov="поёт">п<mark>о</mark>ёт</a> <span class="fon-udar">пой</span></li>
+    <li><a href="#nayti" data-prov="поехать">поехать</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="пожалеть">п<mark>о</mark>ж<mark>а</mark>леть</a> <span class="fon-udar">запомнить; жа́лко, жа́лость</span></li>
+    <li><a href="#nayti" data-prov="пожалуйста">п<mark>о</mark>жал<mark>у</mark>йст<mark>а</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="позвонит">позв<mark>о</mark>нит</a> <span class="fon-udar">звон</span></li>
+    <li><a href="#nayti" data-prov="поздний">поз<mark>д</mark>ний</a> <span class="fon-udar">опозда́ть</span></li>
+    <li><a href="#nayti" data-prov="поздно">поз<mark>д</mark>но</a> <span class="fon-udar">опозда́ть</span></li>
+    <li><a href="#nayti" data-prov="позолота">поз<mark>о</mark>лота</a> <span class="fon-udar">зо́лото</span></li>
+    <li><a href="#nayti" data-prov="покраснеть">покр<mark>а</mark>снеть</a> <span class="fon-udar">кра́сный</span></li>
+    <li><a href="#nayti" data-prov="поле">поле</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="полевой">п<mark>о</mark>левой</a> <span class="fon-udar">по́ле</span></li>
+    <li><a href="#nayti" data-prov="полёт">полё<mark>т</mark></a> <span class="fon-udar">полёты</span></li>
+    <li><a href="#nayti" data-prov="полететь">пол<mark>е</mark>теть</a> <span class="fon-udar">полёт</span></li>
+    <li><a href="#nayti" data-prov="ползти">п<mark>о</mark>л<mark>з</mark>ти</a> <span class="fon-udar">по́лзать; ползёт</span></li>
+    <li><a href="#nayti" data-prov="полив">поли<mark>в</mark></a> <span class="fon-udar">полива́ть</span></li>
+    <li><a href="#nayti" data-prov="поливают">пол<mark>и</mark>вают</a> <span class="fon-udar">поли́в</span></li>
+    <li><a href="#nayti" data-prov="полный">полный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="положил">пол<mark>о</mark>жил</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="полоса">п<mark>о</mark>л<mark>о</mark>са</a> <span class="fon-udar">по́лосы; поло́ска</span></li>
+    <li><a href="#nayti" data-prov="полосатая">п<mark>о</mark>л<mark>о</mark>сатая</a> <span class="fon-udar">по́лосы; поло́ска</span></li>
+    <li><a href="#nayti" data-prov="полосатый">п<mark>о</mark>л<mark>о</mark>сатый</a> <span class="fon-udar">по́лосы; поло́ска</span></li>
+    <li><a href="#nayti" data-prov="полоска">п<mark>о</mark>ло<mark>с</mark>ка</a> <span class="fon-udar">по́лосы</span></li>
+    <li><a href="#nayti" data-prov="полоскать">п<mark>о</mark>л<mark>о</mark>скать</a> <span class="fon-udar">запомнить; поло́щет</span></li>
+    <li><a href="#nayti" data-prov="полотенце">п<mark>о</mark>л<mark>о</mark>тенце</a> <span class="fon-udar">запомнить; поло́тна</span></li>
+    <li><a href="#nayti" data-prov="полотно">п<mark>о</mark>л<mark>о</mark>тно</a> <span class="fon-udar">запомнить; поло́тна</span></li>
+    <li><a href="#nayti" data-prov="полюшко">полюшко</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="поля">п<mark>о</mark>ля</a> <span class="fon-udar">по́ле</span></li>
+    <li><a href="#nayti" data-prov="поляна">п<mark>о</mark>ляна</a> <span class="fon-udar">по́ле</span></li>
+    <li><a href="#nayti" data-prov="полянка">п<mark>о</mark>лянка</a> <span class="fon-udar">по́ле</span></li>
+    <li><a href="#nayti" data-prov="помидор">п<mark>о</mark>м<mark>и</mark>дор</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="помогать">пом<mark>о</mark>гать</a> <span class="fon-udar">помо́жет, помо́чь</span></li>
+    <li><a href="#nayti" data-prov="помощник">помощник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="помощь">пом<mark>о</mark>щь</a> <span class="fon-udar">помо́щник</span></li>
+    <li><a href="#nayti" data-prov="понедельник">п<mark>о</mark>н<mark>е</mark>дельник</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="поплавок">попл<mark>а</mark>вок</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="пора">п<mark>о</mark>ра</a> <span class="fon-udar">по́ры</span></li>
+    <li><a href="#nayti" data-prov="пороша">п<mark>о</mark>роша</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="портрет">п<mark>о</mark>ртре<mark>т</mark></a> <span class="fon-udar">запомнить; портре́ты</span></li>
+    <li><a href="#nayti" data-prov="посадить">пос<mark>а</mark>дить</a> <span class="fon-udar">сад</span></li>
+    <li><a href="#nayti" data-prov="посадка">поса<mark>д</mark>ка</a> <span class="fon-udar">посади́ть</span></li>
+    <li><a href="#nayti" data-prov="посветить">посв<mark>е</mark>тить</a> <span class="fon-udar">свет</span></li>
+    <li><a href="#nayti" data-prov="посвятить">посв<mark>я</mark>тить</a> <span class="fon-udar">свя́тость, свя́то</span></li>
+    <li><a href="#nayti" data-prov="поседел">пос<mark>е</mark>дел</a> <span class="fon-udar">сед, се́денький</span></li>
+    <li><a href="#nayti" data-prov="поседеть">пос<mark>е</mark>деть</a> <span class="fon-udar">сед, се́денький</span></li>
+    <li><a href="#nayti" data-prov="посидеть">пос<mark>и</mark>деть</a> <span class="fon-udar">си́дя</span></li>
+    <li><a href="#nayti" data-prov="посильнее">пос<mark>и</mark>льнее</a> <span class="fon-udar">си́льный</span></li>
+    <li><a href="#nayti" data-prov="последний">п<mark>о</mark>следний</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="пословица">пословица</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="посмотрел">посм<mark>о</mark>трел</a> <span class="fon-udar">смо́трит</span></li>
+    <li><a href="#nayti" data-prov="посты">п<mark>о</mark>сты</a> <span class="fon-udar">пост</span></li>
+    <li><a href="#nayti" data-prov="посуда">п<mark>о</mark>суда</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="потом">п<mark>о</mark>том</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="поход">похо<mark>д</mark></a> <span class="fon-udar">похо́ды</span></li>
+    <li><a href="#nayti" data-prov="походка">похо<mark>д</mark>ка</a> <span class="fon-udar">походи́ть</span></li>
+    <li><a href="#nayti" data-prov="походный">походный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="почёт">поч<mark>ё</mark>т</a> <span class="fon-udar">по́чести</span></li>
+    <li><a href="#nayti" data-prov="поэт">п<mark>о</mark>э<mark>т</mark></a> <span class="fon-udar">запомнить; поэ́ты</span></li>
+    <li><a href="#nayti" data-prov="прабабушка">прабабушка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="правильный">прав<mark>и</mark>льный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="правительство">пр<mark>а</mark>вит<mark>е</mark>льств<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="праздник">праз<mark>д</mark>ни<mark>к</mark></a> <span class="fon-udar">пра́зден; пра́здника</span></li>
+    <li><a href="#nayti" data-prov="празднично">праз<mark>д</mark>нично</a> <span class="fon-udar">пра́зден</span></li>
+    <li><a href="#nayti" data-prov="прачечная">прач<mark>е</mark>чная</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="предложить">предл<mark>о</mark>жить</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="председатель">пр<mark>е</mark>дс<mark>е</mark>дат<mark>е</mark>ль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="прекрасный">прекрасный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="прелестный">прелес<mark>т</mark>ный</a> <span class="fon-udar">преле́стен</span></li>
+    <li><a href="#nayti" data-prov="пресный">пресный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="прибежать">приб<mark>е</mark>жать</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="прибрежный">прибрежный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="привезут">прив<mark>е</mark>зут</a> <span class="fon-udar">вёз</span></li>
+    <li><a href="#nayti" data-prov="приветливо">пр<mark>и</mark>ветл<mark>и</mark>в<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="приветливый">пр<mark>и</mark>ветливый</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="пригород">приг<mark>о</mark>р<mark>о</mark><mark>д</mark></a> <span class="fon-udar">го́род; иногоро́дний; города́</span></li>
+    <li><a href="#nayti" data-prov="пригородный">приг<mark>о</mark>р<mark>о</mark>дный</a> <span class="fon-udar">го́род; иногоро́дний</span></li>
+    <li><a href="#nayti" data-prov="пригорок">пригорок</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="пригоршня">приг<mark>о</mark>ршня</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="приготовить">приг<mark>о</mark>товить</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="придворный">придворный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="придорожный">прид<mark>о</mark>рожный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="приехать">приехать</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="прилетели">прил<mark>е</mark>тели</a> <span class="fon-udar">прилёт, лётчик</span></li>
+    <li><a href="#nayti" data-prov="прилетят">прил<mark>е</mark>тят</a> <span class="fon-udar">прилёт</span></li>
+    <li><a href="#nayti" data-prov="примерять">пр<mark>и</mark>м<mark>е</mark>рять</a> <span class="fon-udar">запомнить; ме́ра, приме́рка</span></li>
+    <li><a href="#nayti" data-prov="примирять">пр<mark>и</mark>м<mark>и</mark>рять</a> <span class="fon-udar">запомнить; мир</span></li>
+    <li><a href="#nayti" data-prov="приморский">приморский</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="принесли">прин<mark>е</mark>сли</a> <span class="fon-udar">нёс</span></li>
+    <li><a href="#nayti" data-prov="природа">пр<mark>и</mark>рода</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="приходи">прих<mark>о</mark>ди</a> <span class="fon-udar">хо́дит</span></li>
+    <li><a href="#nayti" data-prov="приходит">приходит</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="приходить">прих<mark>о</mark>дить</a> <span class="fon-udar">хо́дит, ход</span></li>
+    <li><a href="#nayti" data-prov="пришкольный">пришкольный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="пробежал">проб<mark>е</mark>жал</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="пробежка">пробе<mark>ж</mark>ка</a> <span class="fon-udar">пробежа́ть</span></li>
+    <li><a href="#nayti" data-prov="проверить">проверить</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="проводить">пров<mark>о</mark>дить</a> <span class="fon-udar">во́дит</span></li>
+    <li><a href="#nayti" data-prov="прописка">пропи<mark>с</mark>ка</a> <span class="fon-udar">прописа́ть</span></li>
+    <li><a href="#nayti" data-prov="пропускает">пропускает</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="просить">пр<mark>о</mark>сить</a> <span class="fon-udar">про́сит</span></li>
+    <li><a href="#nayti" data-prov="простой">пр<mark>о</mark>стой</a> <span class="fon-udar">про́сто</span></li>
+    <li><a href="#nayti" data-prov="просьба">про<mark>с</mark>ьба</a> <span class="fon-udar">проси́ть</span></li>
+    <li><a href="#nayti" data-prov="проходить">прох<mark>о</mark>дить</a> <span class="fon-udar">хо́дит</span></li>
+    <li><a href="#nayti" data-prov="прочитал">проч<mark>и</mark>тал</a> <span class="fon-udar">чи́тка</span></li>
+    <li><a href="#nayti" data-prov="прочитать">проч<mark>и</mark>тать</a> <span class="fon-udar">чи́тка</span></li>
+    <li><a href="#nayti" data-prov="прощай">пр<mark>о</mark>щай</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="прут">пру<mark>т</mark></a> <span class="fon-udar">пру́тик</span></li>
+    <li><a href="#nayti" data-prov="прямой">пр<mark>я</mark>мой</a> <span class="fon-udar">пря́мо</span></li>
+    <li><a href="#nayti" data-prov="птенец">пт<mark>е</mark>нец</a> <span class="fon-udar">пте́нчик</span></li>
+    <li><a href="#nayti" data-prov="птенчик">птенчик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="птица">птица</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="птичка">птичка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="путешественник">пут<mark>е</mark>шеств<mark>е</mark>нник</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="путешествие">пут<mark>е</mark>шеств<mark>и</mark>е</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="пушистый">пушистый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="пчела">пч<mark>е</mark>ла</a> <span class="fon-udar">пчёлы</span></li>
+    <li><a href="#nayti" data-prov="пчелиный">пч<mark>е</mark>линый</a> <span class="fon-udar">пчёлы</span></li>
+    <li><a href="#nayti" data-prov="пшеница">пш<mark>е</mark>ница</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="пятнистый">п<mark>я</mark>тнистый</a> <span class="fon-udar">пя́тна</span></li>
+    <li><a href="#nayti" data-prov="пятница">пятн<mark>и</mark>ца</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="пятно">п<mark>я</mark>тно</a> <span class="fon-udar">пя́тна</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-r">
+    <summary>Р: 58 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="работа">р<mark>а</mark>бота</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="работник">р<mark>а</mark>ботник</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="рабочий">р<mark>а</mark>бочий</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="радио">рад<mark>и</mark><mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="радостный">радос<mark>т</mark>ный</a> <span class="fon-udar">ра́достен</span></li>
+    <li><a href="#nayti" data-prov="радость">радость</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="разбежались">разб<mark>е</mark>жались</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="разбирать">разб<mark>и</mark>рать</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="развеваться">разв<mark>е</mark>ваться</a> <span class="fon-udar">ве́ет, ве́ял</span></li>
+    <li><a href="#nayti" data-prov="развиваться">разв<mark>и</mark>ваться</a> <span class="fon-udar">разви́тие, разви́т</span></li>
+    <li><a href="#nayti" data-prov="разгадка">разга<mark>д</mark>ка</a> <span class="fon-udar">разгада́ть</span></li>
+    <li><a href="#nayti" data-prov="разговор">разг<mark>о</mark>вор</a> <span class="fon-udar">го́вор</span></li>
+    <li><a href="#nayti" data-prov="раздевать">разд<mark>е</mark>вать</a> <span class="fon-udar">разде́ть</span></li>
+    <li><a href="#nayti" data-prov="раздражать">раздр<mark>а</mark>жать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="разные">разные</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ракета">р<mark>а</mark>кета</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ракетчики">р<mark>а</mark>ке<mark>т</mark>чики</a> <span class="fon-udar">запомнить; раке́ты</span></li>
+    <li><a href="#nayti" data-prov="ранний">ранний</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="рассада">рассада</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="рассвет">рассве<mark>т</mark></a> <span class="fon-udar">рассве́ты</span></li>
+    <li><a href="#nayti" data-prov="рассказ">расска<mark>з</mark></a> <span class="fon-udar">расска́зы</span></li>
+    <li><a href="#nayti" data-prov="рассказать">расск<mark>а</mark>зать</a> <span class="fon-udar">расска́з</span></li>
+    <li><a href="#nayti" data-prov="рассказчик">расска<mark>з</mark>чик</a> <span class="fon-udar">расска́зы</span></li>
+    <li><a href="#nayti" data-prov="расстояние">р<mark>а</mark>сст<mark>о</mark>ян<mark>и</mark>е</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="растение">р<mark>а</mark>стение</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="растёт">р<mark>а</mark>стёт</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="расцвела">расцв<mark>е</mark>ла</a> <span class="fon-udar">расцвёл</span></li>
+    <li><a href="#nayti" data-prov="расчёска">расч<mark>ё</mark>ска</a> <span class="fon-udar">чеса́ть</span></li>
+    <li><a href="#nayti" data-prov="расчёт">расчё<mark>т</mark></a> <span class="fon-udar">расчёты</span></li>
+    <li><a href="#nayti" data-prov="ребёнок">р<mark>е</mark>бёнок</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ребята">р<mark>е</mark>бята</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="редкий">ре<mark>д</mark>кий</a> <span class="fon-udar">ре́док</span></li>
+    <li><a href="#nayti" data-prov="резкий">ре<mark>з</mark>кий</a> <span class="fon-udar">ре́зок</span></li>
+    <li><a href="#nayti" data-prov="резьба">р<mark>е</mark><mark>з</mark>ьба</a> <span class="fon-udar">ре́зать</span></li>
+    <li><a href="#nayti" data-prov="река">р<mark>е</mark>ка</a> <span class="fon-udar">ре́ки, ре́чка</span></li>
+    <li><a href="#nayti" data-prov="речка">речка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="речной">р<mark>е</mark>чной</a> <span class="fon-udar">ре́чка, ре́ки</span></li>
+    <li><a href="#nayti" data-prov="речушка">р<mark>е</mark>чушка</a> <span class="fon-udar">ре́чка</span></li>
+    <li><a href="#nayti" data-prov="решать">р<mark>е</mark>шать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="решётка">реш<mark>ё</mark>тка</a> <span class="fon-udar">решето́</span></li>
+    <li><a href="#nayti" data-prov="рисовать">р<mark>и</mark>совать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="рисунок">р<mark>и</mark>суно<mark>к</mark></a> <span class="fon-udar">запомнить; рису́нка</span></li>
+    <li><a href="#nayti" data-prov="робкий">ро<mark>б</mark>кий</a> <span class="fon-udar">ро́бок</span></li>
+    <li><a href="#nayti" data-prov="рога">р<mark>о</mark>га</a> <span class="fon-udar">рог</span></li>
+    <li><a href="#nayti" data-prov="родина">род<mark>и</mark>на</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="родители">р<mark>о</mark>дители</a> <span class="fon-udar">род</span></li>
+    <li><a href="#nayti" data-prov="ромашка">р<mark>о</mark>машка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="роса">р<mark>о</mark>са</a> <span class="fon-udar">ро́сы</span></li>
+    <li><a href="#nayti" data-prov="росинка">р<mark>о</mark>синка</a> <span class="fon-udar">ро́сы</span></li>
+    <li><a href="#nayti" data-prov="рука">рука</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="рукав">рука<mark>в</mark></a> <span class="fon-udar">рукава́</span></li>
+    <li><a href="#nayti" data-prov="ручей">ручей</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="рыбак">р<mark>ы</mark>бак</a> <span class="fon-udar">ры́бы</span></li>
+    <li><a href="#nayti" data-prov="рыбка">ры<mark>б</mark>ка</a> <span class="fon-udar">ры́бы</span></li>
+    <li><a href="#nayti" data-prov="рысёнок">р<mark>ы</mark>сёнок</a> <span class="fon-udar">рысь</span></li>
+    <li><a href="#nayti" data-prov="рябина">р<mark>я</mark>бина</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="рябчик">ря<mark>б</mark>чик</a> <span class="fon-udar">ря́бенький</span></li>
+    <li><a href="#nayti" data-prov="ряды">р<mark>я</mark>ды</a> <span class="fon-udar">ряд</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-s">
+    <summary>С: 179 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="сад">са<mark>д</mark></a> <span class="fon-udar">сады́</span></li>
+    <li><a href="#nayti" data-prov="садик">садик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="садовник">с<mark>а</mark>довни<mark>к</mark></a> <span class="fon-udar">сад; садо́вники</span></li>
+    <li><a href="#nayti" data-prov="садовый">с<mark>а</mark>довый</a> <span class="fon-udar">сад</span></li>
+    <li><a href="#nayti" data-prov="сады">с<mark>а</mark>ды</a> <span class="fon-udar">сад</span></li>
+    <li><a href="#nayti" data-prov="салазки">с<mark>а</mark>ла<mark>з</mark>ки</a> <span class="fon-udar">запомнить; сала́зок</span></li>
+    <li><a href="#nayti" data-prov="салют">с<mark>а</mark>лю<mark>т</mark></a> <span class="fon-udar">запомнить; салю́ты</span></li>
+    <li><a href="#nayti" data-prov="самолёт">с<mark>а</mark>м<mark>о</mark>лё<mark>т</mark></a> <span class="fon-udar">запомнить; самолёты</span></li>
+    <li><a href="#nayti" data-prov="сапог">с<mark>а</mark>по<mark>г</mark></a> <span class="fon-udar">запомнить; сапоги́</span></li>
+    <li><a href="#nayti" data-prov="сапоги">с<mark>а</mark>п<mark>о</mark>ги</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сапожок">с<mark>а</mark>п<mark>о</mark>жо<mark>к</mark></a> <span class="fon-udar">запомнить; сапо́г; сапожки́</span></li>
+    <li><a href="#nayti" data-prov="сахар">сах<mark>а</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сахарница">сах<mark>а</mark>рница</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сахарный">сах<mark>а</mark>рный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="свадьба">сва<mark>д</mark>ьба</a> <span class="fon-udar">сва́дебный</span></li>
+    <li><a href="#nayti" data-prov="сварщик">сварщик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="свежесть">свежесть</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="сверкает">св<mark>е</mark>ркает</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сверкать">св<mark>е</mark>ркать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сверстник">сверс<mark>т</mark>ни<mark>к</mark></a> <span class="fon-udar">запомнить; све́рстники</span></li>
+    <li><a href="#nayti" data-prov="светило">св<mark>е</mark>тило</a> <span class="fon-udar">свет</span></li>
+    <li><a href="#nayti" data-prov="светить">св<mark>е</mark>тить</a> <span class="fon-udar">свет</span></li>
+    <li><a href="#nayti" data-prov="светлый">светлый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="светлячок">св<mark>е</mark>тлячо<mark>к</mark></a> <span class="fon-udar">свет; светлячки́</span></li>
+    <li><a href="#nayti" data-prov="световой">св<mark>е</mark>товой</a> <span class="fon-udar">свет</span></li>
+    <li><a href="#nayti" data-prov="свеча">св<mark>е</mark>ча</a> <span class="fon-udar">све́чи, све́чка</span></li>
+    <li><a href="#nayti" data-prov="свист">свис<mark>т</mark></a> <span class="fon-udar">свисте́ть</span></li>
+    <li><a href="#nayti" data-prov="свистеть">св<mark>и</mark>стеть</a> <span class="fon-udar">свист</span></li>
+    <li><a href="#nayti" data-prov="свисток">св<mark>и</mark>сто<mark>к</mark></a> <span class="fon-udar">свист; свистки́</span></li>
+    <li><a href="#nayti" data-prov="свитер">свит<mark>е</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="свобода">св<mark>о</mark>бода</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="север">сев<mark>е</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="северное">сев<mark>е</mark>рное</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сегодня">с<mark>е</mark>годня</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="седой">с<mark>е</mark>дой</a> <span class="fon-udar">сед, се́денький</span></li>
+    <li><a href="#nayti" data-prov="сейчас">с<mark>е</mark>йчас</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="секция">секц<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="село">с<mark>е</mark>ло</a> <span class="fon-udar">сёла</span></li>
+    <li><a href="#nayti" data-prov="семена">с<mark>е</mark>м<mark>е</mark>на</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="семья">с<mark>е</mark>мья</a> <span class="fon-udar">се́мьи</span></li>
+    <li><a href="#nayti" data-prov="сентябрь">с<mark>е</mark>нтябрь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сердце">сер<mark>д</mark>це</a> <span class="fon-udar">серде́чный</span></li>
+    <li><a href="#nayti" data-prov="серебристый">с<mark>е</mark>р<mark>е</mark>бристый</a> <span class="fon-udar">запомнить; сере́бряный</span></li>
+    <li><a href="#nayti" data-prov="серебряный">с<mark>е</mark>ребряный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сероватый">с<mark>е</mark>роватый</a> <span class="fon-udar">се́рый</span></li>
+    <li><a href="#nayti" data-prov="серый">серый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="серьёзный">с<mark>е</mark>рьёзный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сестра">с<mark>е</mark>стра</a> <span class="fon-udar">сёстры</span></li>
+    <li><a href="#nayti" data-prov="сеялка">се<mark>я</mark>лка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сзади">сзади</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="сигнал">с<mark>и</mark>гнал</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сидит">с<mark>и</mark>дит</a> <span class="fon-udar">си́дя</span></li>
+    <li><a href="#nayti" data-prov="сильный">сильный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="синева">с<mark>и</mark>нева</a> <span class="fon-udar">си́ний</span></li>
+    <li><a href="#nayti" data-prov="синеватый">с<mark>и</mark>неватый</a> <span class="fon-udar">си́ний</span></li>
+    <li><a href="#nayti" data-prov="синеть">с<mark>и</mark>неть</a> <span class="fon-udar">си́ний</span></li>
+    <li><a href="#nayti" data-prov="синий">синий</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="синица">син<mark>и</mark>ца</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сирень">с<mark>и</mark>рень</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сказать">ск<mark>а</mark>зать</a> <span class="fon-udar">сказ</span></li>
+    <li><a href="#nayti" data-prov="сказка">ска<mark>з</mark>ка</a> <span class="fon-udar">ска́зок, сказа́ть</span></li>
+    <li><a href="#nayti" data-prov="скала">ск<mark>а</mark>ла</a> <span class="fon-udar">ска́лы</span></li>
+    <li><a href="#nayti" data-prov="скворец">скв<mark>о</mark>рец</a> <span class="fon-udar">скво́рушка</span></li>
+    <li><a href="#nayti" data-prov="скворечник">скв<mark>о</mark>речни<mark>к</mark></a> <span class="fon-udar">скво́рушка; скворе́чники</span></li>
+    <li><a href="#nayti" data-prov="скворушка">скворушка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="скворцов">скв<mark>о</mark>рцов</a> <span class="fon-udar">скво́рушка</span></li>
+    <li><a href="#nayti" data-prov="скворцы">скв<mark>о</mark>рцы</a> <span class="fon-udar">скво́рушка</span></li>
+    <li><a href="#nayti" data-prov="скворчиха">скв<mark>о</mark>рчиха</a> <span class="fon-udar">скво́рушка</span></li>
+    <li><a href="#nayti" data-prov="складка">скла<mark>д</mark>ка</a> <span class="fon-udar">скла́док</span></li>
+    <li><a href="#nayti" data-prov="сковородка">ск<mark>о</mark>в<mark>о</mark>ро<mark>д</mark>ка</a> <span class="fon-udar">запомнить; сковоро́док</span></li>
+    <li><a href="#nayti" data-prov="скользить">ск<mark>о</mark>льзить</a> <span class="fon-udar">ско́льзкий</span></li>
+    <li><a href="#nayti" data-prov="скользкий">сколь<mark>з</mark>кий</a> <span class="fon-udar">скользи́т</span></li>
+    <li><a href="#nayti" data-prov="скоро">скор<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="скрепить">скр<mark>е</mark>пить</a> <span class="fon-udar">кре́пкий, скре́пка</span></li>
+    <li><a href="#nayti" data-prov="скрипачка">скр<mark>и</mark>пачка</a> <span class="fon-udar">скрип</span></li>
+    <li><a href="#nayti" data-prov="скрипеть">скр<mark>и</mark>петь</a> <span class="fon-udar">скрип</span></li>
+    <li><a href="#nayti" data-prov="скрипит">скр<mark>и</mark>пит</a> <span class="fon-udar">скрип</span></li>
+    <li><a href="#nayti" data-prov="слабеть">сл<mark>а</mark>беть</a> <span class="fon-udar">сла́бый</span></li>
+    <li><a href="#nayti" data-prov="сладкий">сла<mark>д</mark>кий</a> <span class="fon-udar">сла́док</span></li>
+    <li><a href="#nayti" data-prov="след">сле<mark>д</mark></a> <span class="fon-udar">следы́</span></li>
+    <li><a href="#nayti" data-prov="следы">сл<mark>е</mark>ды</a> <span class="fon-udar">след</span></li>
+    <li><a href="#nayti" data-prov="слеза">сл<mark>е</mark>за</a> <span class="fon-udar">слёзы</span></li>
+    <li><a href="#nayti" data-prov="слезал">сл<mark>е</mark>зал</a> <span class="fon-udar">лезть</span></li>
+    <li><a href="#nayti" data-prov="слепить">сл<mark>е</mark>пить</a> <span class="fon-udar">ле́пит</span></li>
+    <li><a href="#nayti" data-prov="слова">сл<mark>о</mark>ва</a> <span class="fon-udar">сло́во</span></li>
+    <li><a href="#nayti" data-prov="слонёнок">сл<mark>о</mark>нёнок</a> <span class="fon-udar">слон</span></li>
+    <li><a href="#nayti" data-prov="слоны">сл<mark>о</mark>ны</a> <span class="fon-udar">слон</span></li>
+    <li><a href="#nayti" data-prov="смелость">смелость</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="смешить">см<mark>е</mark>шить</a> <span class="fon-udar">смех</span></li>
+    <li><a href="#nayti" data-prov="смешной">см<mark>е</mark>шной</a> <span class="fon-udar">смех</span></li>
+    <li><a href="#nayti" data-prov="смола">см<mark>о</mark>ла</a> <span class="fon-udar">смо́лы</span></li>
+    <li><a href="#nayti" data-prov="смотреть">см<mark>о</mark>треть</a> <span class="fon-udar">смо́трит, смотр</span></li>
+    <li><a href="#nayti" data-prov="смотрит">смотрит</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="снег">сне<mark>г</mark></a> <span class="fon-udar">снега́</span></li>
+    <li><a href="#nayti" data-prov="снега">сн<mark>е</mark>га</a> <span class="fon-udar">снег</span></li>
+    <li><a href="#nayti" data-prov="снегирь">сн<mark>е</mark>гирь</a> <span class="fon-udar">снег</span></li>
+    <li><a href="#nayti" data-prov="снеговик">сн<mark>е</mark>гови<mark>к</mark></a> <span class="fon-udar">снег; снеговики́</span></li>
+    <li><a href="#nayti" data-prov="снеговой">сн<mark>е</mark>говой</a> <span class="fon-udar">снег</span></li>
+    <li><a href="#nayti" data-prov="снегурочка">сн<mark>е</mark>гурочка</a> <span class="fon-udar">снег</span></li>
+    <li><a href="#nayti" data-prov="снежинка">сн<mark>е</mark>жинка</a> <span class="fon-udar">сне́жный, снег</span></li>
+    <li><a href="#nayti" data-prov="снежки">сн<mark>е</mark><mark>ж</mark>ки</a> <span class="fon-udar">снег; сне́жный</span></li>
+    <li><a href="#nayti" data-prov="снежную">снежную</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="снежный">снежный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="снежок">сн<mark>е</mark>жо<mark>к</mark></a> <span class="fon-udar">сне́жный; снежки́</span></li>
+    <li><a href="#nayti" data-prov="сноп">сно<mark>п</mark></a> <span class="fon-udar">снопы́</span></li>
+    <li><a href="#nayti" data-prov="собака">с<mark>о</mark>бака</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сова">с<mark>о</mark>ва</a> <span class="fon-udar">со́вы</span></li>
+    <li><a href="#nayti" data-prov="совестливый">сов<mark>е</mark>с<mark>т</mark>ливый</a> <span class="fon-udar">запомнить; со́вести</span></li>
+    <li><a href="#nayti" data-prov="совесть">сов<mark>е</mark>с<mark>т</mark>ь</a> <span class="fon-udar">запомнить; со́вести</span></li>
+    <li><a href="#nayti" data-prov="соколёнок">с<mark>о</mark>к<mark>о</mark>лёнок</a> <span class="fon-udar">со́кол; запомнить</span></li>
+    <li><a href="#nayti" data-prov="солдат">с<mark>о</mark>лда<mark>т</mark></a> <span class="fon-udar">запомнить; солда́ты</span></li>
+    <li><a href="#nayti" data-prov="солёный">с<mark>о</mark>лёный</a> <span class="fon-udar">соль</span></li>
+    <li><a href="#nayti" data-prov="солил">с<mark>о</mark>лил</a> <span class="fon-udar">соль</span></li>
+    <li><a href="#nayti" data-prov="солить">с<mark>о</mark>лить</a> <span class="fon-udar">соль</span></li>
+    <li><a href="#nayti" data-prov="солнечный">солн<mark>е</mark>чный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="солнце">со<mark>л</mark>нце</a> <span class="fon-udar">со́лнечный</span></li>
+    <li><a href="#nayti" data-prov="солнышко">солнышко</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="соловей">с<mark>о</mark>л<mark>о</mark>вей</a> <span class="fon-udar">запомнить; соло́вушка</span></li>
+    <li><a href="#nayti" data-prov="соловьёв">с<mark>о</mark>л<mark>о</mark>вьёв</a> <span class="fon-udar">запомнить; соло́вушка</span></li>
+    <li><a href="#nayti" data-prov="солома">с<mark>о</mark>лома</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="солонка">с<mark>о</mark>лонка</a> <span class="fon-udar">соль</span></li>
+    <li><a href="#nayti" data-prov="соревнование">с<mark>о</mark>р<mark>е</mark>вн<mark>о</mark>вание</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сорить">с<mark>о</mark>рить</a> <span class="fon-udar">сор</span></li>
+    <li><a href="#nayti" data-prov="сорока">с<mark>о</mark>рока</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="сосна">с<mark>о</mark>сна</a> <span class="fon-udar">со́сны</span></li>
+    <li><a href="#nayti" data-prov="сосновый">с<mark>о</mark>сновый</a> <span class="fon-udar">со́сны</span></li>
+    <li><a href="#nayti" data-prov="сохранять">сохр<mark>а</mark>нять</a> <span class="fon-udar">охра́на</span></li>
+    <li><a href="#nayti" data-prov="сочинение">с<mark>о</mark>ч<mark>и</mark>нение</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="спасибо">сп<mark>а</mark>сиб<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="спешит">сп<mark>е</mark>шит</a> <span class="fon-udar">спе́шка</span></li>
+    <li><a href="#nayti" data-prov="спешить">сп<mark>е</mark>шить</a> <span class="fon-udar">спе́шка</span></li>
+    <li><a href="#nayti" data-prov="спина">сп<mark>и</mark>на</a> <span class="fon-udar">спи́ны</span></li>
+    <li><a href="#nayti" data-prov="списать">сп<mark>и</mark>сать</a> <span class="fon-udar">спи́сывает</span></li>
+    <li><a href="#nayti" data-prov="среда">ср<mark>е</mark>да</a> <span class="fon-udar">сре́ды, сре́ду</span></li>
+    <li><a href="#nayti" data-prov="ссора">ссора</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="стакан">ст<mark>а</mark>кан</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="стали">стали</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="стальной">ст<mark>а</mark>льной</a> <span class="fon-udar">сталь</span></li>
+    <li><a href="#nayti" data-prov="становится">ст<mark>а</mark>новится</a> <span class="fon-udar">ста́нет</span></li>
+    <li><a href="#nayti" data-prov="старик">ст<mark>а</mark>ри<mark>к</mark></a> <span class="fon-udar">ста́рый; старики́</span></li>
+    <li><a href="#nayti" data-prov="стебелёк">ст<mark>е</mark>б<mark>е</mark>лё<mark>к</mark></a> <span class="fon-udar">сте́бель; запомнить; стебельки́</span></li>
+    <li><a href="#nayti" data-prov="стебель">стеб<mark>е</mark>ль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="стекают">ст<mark>е</mark>кают</a> <span class="fon-udar">течь, тёк</span></li>
+    <li><a href="#nayti" data-prov="стекло">ст<mark>е</mark>кло</a> <span class="fon-udar">стёкла</span></li>
+    <li><a href="#nayti" data-prov="стекольщик">ст<mark>е</mark>кольщик</a> <span class="fon-udar">стёкла</span></li>
+    <li><a href="#nayti" data-prov="стена">ст<mark>е</mark>на</a> <span class="fon-udar">сте́ны, сте́нка</span></li>
+    <li><a href="#nayti" data-prov="стенка">стенка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="стоит">ст<mark>о</mark>ит</a> <span class="fon-udar">сто́я</span></li>
+    <li><a href="#nayti" data-prov="столик">столик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="столица">ст<mark>о</mark>лица</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="столовая">ст<mark>о</mark>ловая</a> <span class="fon-udar">стол</span></li>
+    <li><a href="#nayti" data-prov="столовый">ст<mark>о</mark>ловый</a> <span class="fon-udar">стол</span></li>
+    <li><a href="#nayti" data-prov="столы">ст<mark>о</mark>лы</a> <span class="fon-udar">стол</span></li>
+    <li><a href="#nayti" data-prov="столяр">ст<mark>о</mark>ляр</a> <span class="fon-udar">стол</span></li>
+    <li><a href="#nayti" data-prov="сторож">стор<mark>о</mark><mark>ж</mark></a> <span class="fon-udar">сторо́жка; сторожа́</span></li>
+    <li><a href="#nayti" data-prov="сторожить">ст<mark>о</mark>р<mark>о</mark>жить</a> <span class="fon-udar">сто́рож; сторо́жка</span></li>
+    <li><a href="#nayti" data-prov="сторожка">ст<mark>о</mark>ро<mark>ж</mark>ка</a> <span class="fon-udar">сто́рож; сторо́жек</span></li>
+    <li><a href="#nayti" data-prov="сторона">ст<mark>о</mark>р<mark>о</mark>на</a> <span class="fon-udar">сто́роны; сторо́нка</span></li>
+    <li><a href="#nayti" data-prov="стояла">ст<mark>о</mark>яла</a> <span class="fon-udar">сто́я</span></li>
+    <li><a href="#nayti" data-prov="страна">стр<mark>а</mark>на</a> <span class="fon-udar">стра́ны</span></li>
+    <li><a href="#nayti" data-prov="страстный">страс<mark>т</mark>ный</a> <span class="fon-udar">стра́сти</span></li>
+    <li><a href="#nayti" data-prov="стрела">стр<mark>е</mark>ла</a> <span class="fon-udar">стре́лы, стре́лка</span></li>
+    <li><a href="#nayti" data-prov="стрелка">стрелка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="стрелок">стр<mark>е</mark>ло<mark>к</mark></a> <span class="fon-udar">стре́лы; стрелки́</span></li>
+    <li><a href="#nayti" data-prov="стрижи">стр<mark>и</mark>жи</a> <span class="fon-udar">стриж</span></li>
+    <li><a href="#nayti" data-prov="строитель">стр<mark>о</mark>итель</a> <span class="fon-udar">стро́ит</span></li>
+    <li><a href="#nayti" data-prov="строительство">стр<mark>о</mark>ительство</a> <span class="fon-udar">стро́ит</span></li>
+    <li><a href="#nayti" data-prov="строить">строить</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="стройка">стройка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="строка">стр<mark>о</mark>ка</a> <span class="fon-udar">стро́ки</span></li>
+    <li><a href="#nayti" data-prov="стульчик">стульчик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="сугроб">сугро<mark>б</mark></a> <span class="fon-udar">сугро́бы</span></li>
+    <li><a href="#nayti" data-prov="суп">су<mark>п</mark></a> <span class="fon-udar">супы́</span></li>
+    <li><a href="#nayti" data-prov="супчик">су<mark>п</mark>чик</a> <span class="fon-udar">супы́</span></li>
+    <li><a href="#nayti" data-prov="счастливец">сч<mark>а</mark>с<mark>т</mark>ливец</a> <span class="fon-udar">сча́стье</span></li>
+    <li><a href="#nayti" data-prov="счастливый">сч<mark>а</mark>с<mark>т</mark>ливый</a> <span class="fon-udar">сча́стье</span></li>
+    <li><a href="#nayti" data-prov="сыр">сыр</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="сыроежка">сыр<mark>о</mark>е<mark>ж</mark>ка</a> <span class="fon-udar">запомнить; сырое́жек</span></li>
+    <li><a href="#nayti" data-prov="сырой">с<mark>ы</mark>рой</a> <span class="fon-udar">сы́рость, сы́ро</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-t">
+    <summary>Т: 51 слово</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="таз">та<mark>з</mark></a> <span class="fon-udar">тазы́</span></li>
+    <li><a href="#nayti" data-prov="такси">т<mark>а</mark>кси</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="танцовщица">т<mark>а</mark>нцовщица</a> <span class="fon-udar">та́нцы</span></li>
+    <li><a href="#nayti" data-prov="тарелка">т<mark>а</mark>релка</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="тащить">т<mark>а</mark>щить</a> <span class="fon-udar">та́щит</span></li>
+    <li><a href="#nayti" data-prov="творог">тв<mark>о</mark>ро<mark>г</mark></a> <span class="fon-udar">запомнить; творога́</span></li>
+    <li><a href="#nayti" data-prov="телевизор">т<mark>е</mark>л<mark>е</mark>виз<mark>о</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="телепередача">т<mark>е</mark>л<mark>е</mark>п<mark>е</mark>р<mark>е</mark>дача</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="телефон">т<mark>е</mark>л<mark>е</mark>фон</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="темнота">т<mark>е</mark>мнота</a> <span class="fon-udar">тёмный</span></li>
+    <li><a href="#nayti" data-prov="теперь">т<mark>е</mark>перь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="теплее">т<mark>е</mark>плее</a> <span class="fon-udar">тёплый</span></li>
+    <li><a href="#nayti" data-prov="тепло">т<mark>е</mark>пло</a> <span class="fon-udar">тёплый</span></li>
+    <li><a href="#nayti" data-prov="тепловоз">т<mark>е</mark>пл<mark>о</mark>во<mark>з</mark></a> <span class="fon-udar">тёплый; запомнить; теплово́зы</span></li>
+    <li><a href="#nayti" data-prov="тёплый">тёплый</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="тесный">тесный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="тест">тес<mark>т</mark></a> <span class="fon-udar">те́сты</span></li>
+    <li><a href="#nayti" data-prov="тесто">тесто</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="тетеревята">т<mark>е</mark>т<mark>е</mark>р<mark>е</mark>вята</a> <span class="fon-udar">те́терев; запомнить</span></li>
+    <li><a href="#nayti" data-prov="тетрадь">т<mark>е</mark>тра<mark>д</mark>ь</a> <span class="fon-udar">запомнить; тетра́ди</span></li>
+    <li><a href="#nayti" data-prov="тигрёнок">т<mark>и</mark>грёнок</a> <span class="fon-udar">тигр</span></li>
+    <li><a href="#nayti" data-prov="тигрица">т<mark>и</mark>грица</a> <span class="fon-udar">тигр</span></li>
+    <li><a href="#nayti" data-prov="тихо">тихо</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="тихонький">тихонький</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="тишина">т<mark>и</mark>шина</a> <span class="fon-udar">ти́хий</span></li>
+    <li><a href="#nayti" data-prov="товарищ">т<mark>о</mark>вар<mark>и</mark>щ</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="тоненький">тоненький</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="топор">т<mark>о</mark>пор</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="трава">тр<mark>а</mark>ва</a> <span class="fon-udar">тра́вы, тра́вка</span></li>
+    <li><a href="#nayti" data-prov="травинка">тр<mark>а</mark>винка</a> <span class="fon-udar">тра́вы</span></li>
+    <li><a href="#nayti" data-prov="травка">тра<mark>в</mark>ка</a> <span class="fon-udar">тра́вы</span></li>
+    <li><a href="#nayti" data-prov="травушка">травушка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="травяной">тр<mark>а</mark>вяной</a> <span class="fon-udar">тра́вы</span></li>
+    <li><a href="#nayti" data-prov="трактор">тракт<mark>о</mark>р</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="тракторист">тр<mark>а</mark>кт<mark>о</mark>рис<mark>т</mark></a> <span class="fon-udar">тра́ктор; запомнить; трактори́сты</span></li>
+    <li><a href="#nayti" data-prov="трамвай">тр<mark>а</mark>мвай</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="трепетать">тр<mark>е</mark>п<mark>е</mark>тать</a> <span class="fon-udar">тре́пет; трепе́щет</span></li>
+    <li><a href="#nayti" data-prov="третий">третий</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="трещать">тр<mark>е</mark>щать</a> <span class="fon-udar">треск</span></li>
+    <li><a href="#nayti" data-prov="тропа">тр<mark>о</mark>па</a> <span class="fon-udar">тро́пы</span></li>
+    <li><a href="#nayti" data-prov="тропинка">тр<mark>о</mark>пинка</a> <span class="fon-udar">тро́пы</span></li>
+    <li><a href="#nayti" data-prov="тростник">тр<mark>о</mark>с<mark>т</mark>ни<mark>к</mark></a> <span class="fon-udar">трость; тро́сти; тростники́</span></li>
+    <li><a href="#nayti" data-prov="тростниковый">тр<mark>о</mark>с<mark>т</mark>никовый</a> <span class="fon-udar">трость; тро́сти</span></li>
+    <li><a href="#nayti" data-prov="трубка">тру<mark>б</mark>ка</a> <span class="fon-udar">тру́бок, труба́</span></li>
+    <li><a href="#nayti" data-prov="труженик">труженик</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="трущоба">трущоба</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="тряпка">тря<mark>п</mark>ка</a> <span class="fon-udar">тря́пок</span></li>
+    <li><a href="#nayti" data-prov="трясина">тр<mark>я</mark>сина</a> <span class="fon-udar">тря́ска, тряс</span></li>
+    <li><a href="#nayti" data-prov="тяжёлый">т<mark>я</mark>жёлый</a> <span class="fon-udar">тя́жесть</span></li>
+    <li><a href="#nayti" data-prov="тяжесть">тяжес<mark>т</mark>ь</a> <span class="fon-udar">тя́жести</span></li>
+    <li><a href="#nayti" data-prov="тянуть">т<mark>я</mark>нуть</a> <span class="fon-udar">тя́нет</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-u">
+    <summary>У: 42 слова</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="убегу">уб<mark>е</mark>гу</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="убежать">уб<mark>е</mark>жать</a> <span class="fon-udar">бег</span></li>
+    <li><a href="#nayti" data-prov="убирает">уб<mark>и</mark>рает</a> <span class="fon-udar">по правилу</span></li>
+    <li><a href="#nayti" data-prov="уборка">уборка</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="увидал">ув<mark>и</mark>дал</a> <span class="fon-udar">ви́деть</span></li>
+    <li><a href="#nayti" data-prov="увидел">увидел</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="увядал">ув<mark>я</mark>дал</a> <span class="fon-udar">вя́нет</span></li>
+    <li><a href="#nayti" data-prov="увядать">ув<mark>я</mark>дать</a> <span class="fon-udar">вя́нет, увя́дший</span></li>
+    <li><a href="#nayti" data-prov="угощать">уг<mark>о</mark>щать</a> <span class="fon-udar">гость</span></li>
+    <li><a href="#nayti" data-prov="удалец">уд<mark>а</mark>лец</a> <span class="fon-udar">уда́лый</span></li>
+    <li><a href="#nayti" data-prov="ударение">уд<mark>а</mark>рение</a> <span class="fon-udar">уда́р</span></li>
+    <li><a href="#nayti" data-prov="удивительный">уд<mark>и</mark>вительный</a> <span class="fon-udar">ди́во, ди́вный</span></li>
+    <li><a href="#nayti" data-prov="удивить">уд<mark>и</mark>вить</a> <span class="fon-udar">ди́во</span></li>
+    <li><a href="#nayti" data-prov="удивлённый">уд<mark>и</mark>влённый</a> <span class="fon-udar">ди́во, ди́вный</span></li>
+    <li><a href="#nayti" data-prov="удивлять">уд<mark>и</mark>влять</a> <span class="fon-udar">ди́во, ди́вный</span></li>
+    <li><a href="#nayti" data-prov="удивляться">уд<mark>и</mark>вляться</a> <span class="fon-udar">ди́во, ди́вный</span></li>
+    <li><a href="#nayti" data-prov="ужасный">ужасный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ужин">уж<mark>и</mark>н</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="узкий">у<mark>з</mark>кий</a> <span class="fon-udar">у́зок</span></li>
+    <li><a href="#nayti" data-prov="узнаваемый">узн<mark>а</mark>ваемый</a> <span class="fon-udar">зна́ет</span></li>
+    <li><a href="#nayti" data-prov="узнавать">узн<mark>а</mark>вать</a> <span class="fon-udar">зна́ет</span></li>
+    <li><a href="#nayti" data-prov="узнать">узнать</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="указка">ука<mark>з</mark>ка</a> <span class="fon-udar">указа́ть</span></li>
+    <li><a href="#nayti" data-prov="украсят">украсят</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="украшать">укр<mark>а</mark>шать</a> <span class="fon-udar">укра́сит, кра́сочный</span></li>
+    <li><a href="#nayti" data-prov="украшение">укр<mark>а</mark>шение</a> <span class="fon-udar">кра́сить</span></li>
+    <li><a href="#nayti" data-prov="укроп">укро<mark>п</mark></a> <span class="fon-udar">укро́па</span></li>
+    <li><a href="#nayti" data-prov="улетят">ул<mark>е</mark>тят</a> <span class="fon-udar">улёт</span></li>
+    <li><a href="#nayti" data-prov="улица">ул<mark>и</mark>ца</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="умолять">ум<mark>о</mark>лять</a> <span class="fon-udar">мо́лит</span></li>
+    <li><a href="#nayti" data-prov="урожай">ур<mark>о</mark>жай</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="урок">уро<mark>к</mark></a> <span class="fon-udar">уро́ки</span></li>
+    <li><a href="#nayti" data-prov="устный">ус<mark>т</mark>ный</a> <span class="fon-udar">уста́</span></li>
+    <li><a href="#nayti" data-prov="уходит">уходит</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="участвовал">участвовал</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="участливый">учас<mark>т</mark>ливый</a> <span class="fon-udar">уча́стие</span></li>
+    <li><a href="#nayti" data-prov="участник">учас<mark>т</mark>ни<mark>к</mark></a> <span class="fon-udar">уча́стие; уча́стники</span></li>
+    <li><a href="#nayti" data-prov="ученик">учени<mark>к</mark></a> <span class="fon-udar">ученики́</span></li>
+    <li><a href="#nayti" data-prov="ученица">уч<mark>е</mark>ница</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="учитель">учит<mark>е</mark>ль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="учительница">учит<mark>е</mark>льн<mark>и</mark>ца</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="учить">учить</a> <span class="fon-udar">проверять нечего</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-f">
+    <summary>Ф: 4 слова</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="фамилия">ф<mark>а</mark>мил<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="февраль">ф<mark>е</mark>враль</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="флаг">фла<mark>г</mark></a> <span class="fon-udar">фла́ги</span></li>
+    <li><a href="#nayti" data-prov="футболист">футб<mark>о</mark>лист</a> <span class="fon-udar">футбо́л</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-h">
+    <summary>Х: 26 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="хвалебный">хв<mark>а</mark>лебный</a> <span class="fon-udar">хва́лит</span></li>
+    <li><a href="#nayti" data-prov="хвалить">хв<mark>а</mark>лить</a> <span class="fon-udar">хва́лит</span></li>
+    <li><a href="#nayti" data-prov="хвост">хвос<mark>т</mark></a> <span class="fon-udar">хвосты́</span></li>
+    <li><a href="#nayti" data-prov="хвосты">хв<mark>о</mark>сты</a> <span class="fon-udar">хвост</span></li>
+    <li><a href="#nayti" data-prov="хлеб">хле<mark>б</mark></a> <span class="fon-udar">хле́ба, хле́бный</span></li>
+    <li><a href="#nayti" data-prov="хлебница">хлебница</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="хлебный">хлебный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="хлебороб">хл<mark>е</mark>б<mark>о</mark>ро<mark>б</mark></a> <span class="fon-udar">хлеб; запомнить; хлеборо́бы</span></li>
+    <li><a href="#nayti" data-prov="хлопотать">хл<mark>о</mark>п<mark>о</mark>тать</a> <span class="fon-udar">хло́поты; хлопо́чет</span></li>
+    <li><a href="#nayti" data-prov="ходит">ходит</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="ходьба">х<mark>о</mark><mark>д</mark>ьба</a> <span class="fon-udar">ход; ходи́ть</span></li>
+    <li><a href="#nayti" data-prov="хожу">х<mark>о</mark>жу</a> <span class="fon-udar">хо́дит, ход</span></li>
+    <li><a href="#nayti" data-prov="хозяин">х<mark>о</mark>зя<mark>и</mark>н</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="хозяйство">х<mark>о</mark>зяйств<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="хоккеист">х<mark>о</mark>кк<mark>е</mark>ист</a> <span class="fon-udar">запомнить; хокке́й</span></li>
+    <li><a href="#nayti" data-prov="холмик">холми<mark>к</mark></a> <span class="fon-udar">хо́лмики</span></li>
+    <li><a href="#nayti" data-prov="холмистый">х<mark>о</mark>лмистый</a> <span class="fon-udar">холм</span></li>
+    <li><a href="#nayti" data-prov="холмы">х<mark>о</mark>лмы</a> <span class="fon-udar">холм</span></li>
+    <li><a href="#nayti" data-prov="холод">хол<mark>о</mark><mark>д</mark></a> <span class="fon-udar">холо́дный; холода́</span></li>
+    <li><a href="#nayti" data-prov="холодный">х<mark>о</mark>лодный</a> <span class="fon-udar">хо́лод</span></li>
+    <li><a href="#nayti" data-prov="холодок">х<mark>о</mark>л<mark>о</mark>док</a> <span class="fon-udar">хо́лод; холо́дный</span></li>
+    <li><a href="#nayti" data-prov="хорошо">х<mark>о</mark>р<mark>о</mark>шо</a> <span class="fon-udar">запомнить; хоро́ший</span></li>
+    <li><a href="#nayti" data-prov="храбрость">храбрость</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="хранить">хр<mark>а</mark>нить</a> <span class="fon-udar">охра́на</span></li>
+    <li><a href="#nayti" data-prov="хрупкий">хру<mark>п</mark>кий</a> <span class="fon-udar">хру́пок</span></li>
+    <li><a href="#nayti" data-prov="хрустальные">хрустальные</a> <span class="fon-udar">проверять нечего</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-c">
+    <summary>Ц: 13 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="цвели">цв<mark>е</mark>ли</a> <span class="fon-udar">цвёл, цвет</span></li>
+    <li><a href="#nayti" data-prov="цветёт">цв<mark>е</mark>тёт</a> <span class="fon-udar">цвет</span></li>
+    <li><a href="#nayti" data-prov="цветник">цв<mark>е</mark>тни<mark>к</mark></a> <span class="fon-udar">цвет, цве́тик; цветники́</span></li>
+    <li><a href="#nayti" data-prov="цветной">цв<mark>е</mark>тной</a> <span class="fon-udar">цвет</span></li>
+    <li><a href="#nayti" data-prov="цветок">цв<mark>е</mark>то<mark>к</mark></a> <span class="fon-udar">цвет, цве́тик; цветки́</span></li>
+    <li><a href="#nayti" data-prov="цветочек">цв<mark>е</mark>точек</a> <span class="fon-udar">цвет</span></li>
+    <li><a href="#nayti" data-prov="цветочный">цв<mark>е</mark>точный</a> <span class="fon-udar">цвет</span></li>
+    <li><a href="#nayti" data-prov="цветущий">цв<mark>е</mark>тущий</a> <span class="fon-udar">цвет</span></li>
+    <li><a href="#nayti" data-prov="цветы">цв<mark>е</mark>ты</a> <span class="fon-udar">цвет, цве́тик</span></li>
+    <li><a href="#nayti" data-prov="цена">ц<mark>е</mark>на</a> <span class="fon-udar">це́ны</span></li>
+    <li><a href="#nayti" data-prov="циновка">ц<mark>и</mark>но<mark>в</mark>ка</a> <span class="fon-udar">запомнить; цино́вок</span></li>
+    <li><a href="#nayti" data-prov="циркуль">циркуль</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="цыплёнок">ц<mark>ы</mark>плёнок</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-ch">
+    <summary>Ч: 30 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="чайник">чайник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="час">ча<mark>с</mark></a> <span class="fon-udar">часы́</span></li>
+    <li><a href="#nayti" data-prov="часовщик">ч<mark>а</mark>совщи<mark>к</mark></a> <span class="fon-udar">час; часовщики́</span></li>
+    <li><a href="#nayti" data-prov="часы">ч<mark>а</mark>сы</a> <span class="fon-udar">час</span></li>
+    <li><a href="#nayti" data-prov="чёлка">ч<mark>ё</mark>лка</a> <span class="fon-udar">чело́</span></li>
+    <li><a href="#nayti" data-prov="челнок">ч<mark>е</mark>лно<mark>к</mark></a> <span class="fon-udar">чёлн; челноки́</span></li>
+    <li><a href="#nayti" data-prov="человек">ч<mark>е</mark>л<mark>о</mark>ве<mark>к</mark></a> <span class="fon-udar">запомнить; челове́ка</span></li>
+    <li><a href="#nayti" data-prov="черника">ч<mark>е</mark>рника</a> <span class="fon-udar">чёрный</span></li>
+    <li><a href="#nayti" data-prov="чёрный">ч<mark>ё</mark>рный</a> <span class="fon-udar">черне́ть</span></li>
+    <li><a href="#nayti" data-prov="чёрствый">ч<mark>ё</mark>рствый</a> <span class="fon-udar">черстве́ть</span></li>
+    <li><a href="#nayti" data-prov="чертёж">ч<mark>е</mark>ртё<mark>ж</mark></a> <span class="fon-udar">че́ртит; чертежи́</span></li>
+    <li><a href="#nayti" data-prov="чертить">ч<mark>е</mark>ртить</a> <span class="fon-udar">че́ртит</span></li>
+    <li><a href="#nayti" data-prov="чеснок">ч<mark>е</mark>сно<mark>к</mark></a> <span class="fon-udar">запомнить; чеснока́</span></li>
+    <li><a href="#nayti" data-prov="честность">чес<mark>т</mark>ность</a> <span class="fon-udar">че́стен</span></li>
+    <li><a href="#nayti" data-prov="честный">чес<mark>т</mark>ный</a> <span class="fon-udar">че́стен</span></li>
+    <li><a href="#nayti" data-prov="четверг">ч<mark>е</mark>твер<mark>г</mark></a> <span class="fon-udar">запомнить; четверга́</span></li>
+    <li><a href="#nayti" data-prov="чёткий">чё<mark>т</mark>кий</a> <span class="fon-udar">чёток</span></li>
+    <li><a href="#nayti" data-prov="четыре">ч<mark>е</mark>тыр<mark>е</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="чиж">чи<mark>ж</mark></a> <span class="fon-udar">чижи́</span></li>
+    <li><a href="#nayti" data-prov="чижи">ч<mark>и</mark>жи</a> <span class="fon-udar">чиж</span></li>
+    <li><a href="#nayti" data-prov="число">ч<mark>и</mark>сло</a> <span class="fon-udar">чи́сла</span></li>
+    <li><a href="#nayti" data-prov="чистота">ч<mark>и</mark>стота</a> <span class="fon-udar">чи́стый</span></li>
+    <li><a href="#nayti" data-prov="читаем">ч<mark>и</mark>таем</a> <span class="fon-udar">чи́тка</span></li>
+    <li><a href="#nayti" data-prov="читала">ч<mark>и</mark>тала</a> <span class="fon-udar">чи́тка</span></li>
+    <li><a href="#nayti" data-prov="читатель">ч<mark>и</mark>татель</a> <span class="fon-udar">чи́тка</span></li>
+    <li><a href="#nayti" data-prov="читать">ч<mark>и</mark>тать</a> <span class="fon-udar">чи́тка</span></li>
+    <li><a href="#nayti" data-prov="чопорный">чоп<mark>о</mark>рный</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="чувство">чу<mark>в</mark>ство</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="чудесный">чудесный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="чуткий">чу<mark>т</mark>кий</a> <span class="fon-udar">чу́ток</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-sh">
+    <summary>Ш: 25 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="шаги">ш<mark>а</mark>ги</a> <span class="fon-udar">шаг</span></li>
+    <li><a href="#nayti" data-prov="шалаш">ш<mark>а</mark>ла<mark>ш</mark></a> <span class="fon-udar">запомнить; шалаши́</span></li>
+    <li><a href="#nayti" data-prov="шалун">ш<mark>а</mark>лун</a> <span class="fon-udar">ша́лость</span></li>
+    <li><a href="#nayti" data-prov="шапка">ша<mark>п</mark>ка</a> <span class="fon-udar">ша́пок, ша́почка</span></li>
+    <li><a href="#nayti" data-prov="шары">ш<mark>а</mark>ры</a> <span class="fon-udar">шар</span></li>
+    <li><a href="#nayti" data-prov="шахматистка">ш<mark>а</mark>хм<mark>а</mark>тистка</a> <span class="fon-udar">ша́хматы; запомнить</span></li>
+    <li><a href="#nayti" data-prov="шахтёр">ш<mark>а</mark>хтёр</a> <span class="fon-udar">ша́хта</span></li>
+    <li><a href="#nayti" data-prov="шелестеть">ш<mark>е</mark>л<mark>е</mark>стеть</a> <span class="fon-udar">ше́лест; запомнить</span></li>
+    <li><a href="#nayti" data-prov="шёпот">ш<mark>ё</mark>п<mark>о</mark>т</a> <span class="fon-udar">шепта́ть; запомнить</span></li>
+    <li><a href="#nayti" data-prov="шёрстка">ш<mark>ё</mark>рстка</a> <span class="fon-udar">шерсть</span></li>
+    <li><a href="#nayti" data-prov="шерстяным">ш<mark>е</mark>рстяным</a> <span class="fon-udar">шерсть</span></li>
+    <li><a href="#nayti" data-prov="шестнадцать">ш<mark>е</mark>стнадцать</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="шиповник">ш<mark>и</mark>повни<mark>к</mark></a> <span class="fon-udar">шип; шипо́вники</span></li>
+    <li><a href="#nayti" data-prov="широкий">ш<mark>и</mark>рокий</a> <span class="fon-udar">ширь</span></li>
+    <li><a href="#nayti" data-prov="шкаф">шка<mark>ф</mark></a> <span class="fon-udar">шкафы́</span></li>
+    <li><a href="#nayti" data-prov="шкафы">шк<mark>а</mark>фы</a> <span class="fon-udar">шкаф</span></li>
+    <li><a href="#nayti" data-prov="школа">школа</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="школьник">школьник</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="школьница">школьница</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="школьный">школьный</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="шорох">шор<mark>о</mark>х</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="шоссе">ш<mark>о</mark>ссе</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="шофёр">ш<mark>о</mark>фёр</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="шубка">шу<mark>б</mark>ка</a> <span class="fon-udar">шу́ба</span></li>
+    <li><a href="#nayti" data-prov="шумит">шумит</a> <span class="fon-udar">проверять нечего</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-shch">
+    <summary>Щ: 7 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="щавель">щ<mark>а</mark>вель</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="щебечут">щ<mark>е</mark>бечут</a> <span class="fon-udar">ще́бет</span></li>
+    <li><a href="#nayti" data-prov="щеголять">щ<mark>е</mark>г<mark>о</mark>лять</a> <span class="fon-udar">щёголь; запомнить</span></li>
+    <li><a href="#nayti" data-prov="щека">щ<mark>е</mark>ка</a> <span class="fon-udar">щёки</span></li>
+    <li><a href="#nayti" data-prov="щекастый">щ<mark>е</mark>кастый</a> <span class="fon-udar">щёки</span></li>
+    <li><a href="#nayti" data-prov="щёки">щ<mark>ё</mark>ки</a> <span class="fon-udar">щека́</span></li>
+    <li><a href="#nayti" data-prov="щётка">щ<mark>ё</mark>тка</a> <span class="fon-udar">щети́на</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-eh">
+    <summary>Э: 4 слова</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="экскурсия"><mark>э</mark>кскурс<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="электричество"><mark>э</mark>л<mark>е</mark>ктрич<mark>е</mark>ств<mark>о</mark></a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="электровоз"><mark>э</mark>л<mark>е</mark>ктр<mark>о</mark>во<mark>з</mark></a> <span class="fon-udar">запомнить; электрово́зы</span></li>
+    <li><a href="#nayti" data-prov="электростанция"><mark>э</mark>л<mark>е</mark>ктр<mark>о</mark>станц<mark>и</mark>я</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-yu">
+    <summary>Ю: 1 слово</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="юг">ю<mark>г</mark></a> <span class="fon-udar">ю́га</span></li>
+    </ul>
+  </details>
+  <details class="bukva" id="bukva-ya">
+    <summary>Я: 12 слов</summary>
+    <ul class="fon-slovar">
+    <li><a href="#nayti" data-prov="яблоко">ябл<mark>о</mark>ко</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="яблонька">ябл<mark>о</mark>нька</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="яблоня">ябл<mark>о</mark>ня</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ягода">яг<mark>о</mark>да</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ягодка">яг<mark>о</mark><mark>д</mark>ка</a> <span class="fon-udar">запомнить; я́года</span></li>
+    <li><a href="#nayti" data-prov="ядовитый"><mark>я</mark>довитый</a> <span class="fon-udar">яд</span></li>
+    <li><a href="#nayti" data-prov="язык"><mark>я</mark>зы<mark>к</mark></a> <span class="fon-udar">запомнить; языки́</span></li>
+    <li><a href="#nayti" data-prov="яйца">яйца</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="январь"><mark>я</mark>нварь</a> <span class="fon-udar">запомнить</span></li>
+    <li><a href="#nayti" data-prov="ярко">ярко</a> <span class="fon-udar">проверять нечего</span></li>
+    <li><a href="#nayti" data-prov="яростный">ярос<mark>т</mark>ный</a> <span class="fon-udar">я́ростен</span></li>
+    <li><a href="#nayti" data-prov="ящерица">ящ<mark>е</mark>рица</a> <span class="fon-udar">запомнить</span></li>
+    </ul>
+  </details>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Какое проверочное слово к слову «вода»?</dt>
+    <dd>Во́ды или во́дный. Ударение падает на О, значит, в слове «вода» пишем О.</dd>
+
+    <dt>Сколько проверочных слов нужно подобрать?</dt>
+    <dd>Хватит одного, в котором буква слышна ясно. Если в корне две безударные гласные, как в слове «голова», слов понадобится два: го́ловы и голо́вка.</dd>
+
+    <dt>Можно ли проверять слово его же другой формой?</dt>
+    <dd>Да, это самый быстрый способ. Гора и го́ры, дуб и дубы́ – формы одного слова: в первой паре помогло ударение, во второй гласная после Б. Если форма не помогла, ищите родственное слово.</dd>
+
+    <dt>Чем проверить букву Е, если в проверочном слове слышится Ё?</dt>
+    <dd>Тем же словом: пчела и пчёлы, село и сёла. Под ударением Ё, без ударения Е.</dd>
+
+    <dt>Как записывать проверочное слово в тетради?</dt>
+    <dd>Обычно его пишут рядом в скобках, ставят ударение и подчёркивают проверяемую букву: в<u>о</u>да (во́ды). Если на уроке принято иначе, пишите так, как просит учитель.</dd>
+
+    <dt>Что делать, если слова нет в словарике?</dt>
+    <dd>Впишите его и нажмите на ударную гласную. Страница отметит слабые места и подскажет, какой способ попробовать. Сомневаетесь в родстве слов, загляните в словарь.</dd>
+  </dl>
+
+  <p>Рядом: <a href="../bezudarnye-glasnye/">безударные гласные</a>, <a href="../parnye-soglasnye/">парные согласные</a>, <a href="../neproiznosimye-soglasnye/">непроизносимые согласные</a>, <a href="../orfogrammy/">таблица орфограмм</a>, <a href="../slovarnye-slova/">словарные слова</a>, <a href="../razbor-slova-po-sostavu/">разбор слова по составу</a>, <a href="../foneticheskiy-razbor/">фонетический разбор</a>, <a href="../diktanty/">диктанты по классам</a>, <a href="../zadaniya/">задания по возрасту</a>.</p>
+
+  <div class="cta">
+    <p>Отправьте страницу в родительский чат: проверочное слово нужно почти в каждом домашнем задании.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/proverka.js"></script>
+</body>
+</html>

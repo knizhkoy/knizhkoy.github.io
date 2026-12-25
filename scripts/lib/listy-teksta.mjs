@@ -14,12 +14,12 @@ export const abzac = (t, x, y, w, size, shag, cls = 'l') => { const r = razbit(t
 export const VPRAVO = ' style="text-anchor:end"';
 
 const jpeg = new Map();
-/** Картинки webp из папки страницы в PDF превращаются в JPEG. */
+/** Картинки webp из папки страницы (или по полному пути) в PDF превращаются в JPEG. */
 export async function zagruzit(papka, imena) {
   const { chromium } = createRequire(import.meta.url)('@playwright/test');
   const b = await chromium.launch({ channel: 'msedge' });
   const p = await b.newPage();
-  for (const r of new Set(imena)) jpeg.set(r, await p.evaluate(async (src) => { const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 400, 400); g.drawImage(im, 0, 0, 400, 400); return c.toDataURL('image/jpeg', 0.8); }, `data:image/webp;base64,${readFileSync(`site/shablony/${papka}/kartinki/${r}.webp`).toString('base64')}`));
+  for (const r of new Set(imena)) jpeg.set(r, await p.evaluate(async (src) => { const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 400, 400); g.drawImage(im, 0, 0, 400, 400); return c.toDataURL('image/jpeg', 0.8); }, `data:image/webp;base64,${readFileSync(`${papka.includes('/') ? papka : `site/shablony/${papka}/kartinki`}/${r}.webp`).toString('base64')}`));
   await b.close();
 }
 export const kartinka = (r, x, y, a) => `<image href="${jpeg.get(r)}" x="${x}" y="${y}" width="${a}" height="${a}"/>`;

@@ -12,9 +12,9 @@ export const linejka = (x1, x2, y, c = '#8a8a8a') => chast(`M${ok(x1)} ${ok(y)}H
 /** Строка, где знак ударения U+0301 рисуется чёрточкой над буквой: шрифту он не нужен. */
 export function sZnakom(t, x, y, size, { zhirno = true, c = TUSH } = {}) {
   const chisto = t.replaceAll(ZNAK, '');
-  const n = t.indexOf(ZNAK);
   const out = [{ t: chisto, x: ok(x), y: ok(y), size: ok(size), c, sleva: true, zhirno }];
-  if (n > 0) { const cx = x + shirina(chisto.slice(0, n), size, zhirno) - shirina(chisto[n - 1], size, zhirno) / 2; const v = chisto[n - 1] === chisto[n - 1].toLowerCase() ? 0.57 : 0.76; out.push(chast(`M${ok(cx - size * 0.03)} ${ok(y - size * v)}L${ok(cx + size * 0.09)} ${ok(y - size * (v + 0.13))}`, { stroke: CVET, lw: ok(size * 0.055) })); }
+  // Знаков может быть несколько: в строке «бе́рег; побережье» свой у каждого слова.
+  for (let i = t.indexOf(ZNAK), do_ = 0; i > 0; i = t.indexOf(ZNAK, i + 1), do_ += 1) { const n = i - do_; const cx = x + shirina(chisto.slice(0, n), size, zhirno) - shirina(chisto[n - 1], size, zhirno) / 2; const v = chisto[n - 1] === chisto[n - 1].toLowerCase() ? 0.57 : 0.76; out.push(chast(`M${ok(cx - size * 0.03)} ${ok(y - size * v)}L${ok(cx + size * 0.09)} ${ok(y - size * (v + 0.13))}`, { stroke: CVET, lw: ok(size * 0.055) })); }
   return out;
 }
 const slovoZ = ({ s, u }) => (u < 0 || 'ёЁ'.includes(s[u]) || mestaGlasnyh(s).length < 2 ? s : `${s.slice(0, u + 1)}${ZNAK}${s.slice(u + 1)}`);
