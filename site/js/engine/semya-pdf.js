@@ -16,13 +16,13 @@ export function narisovat(page, list, { font, bold = font, vid }) {
     if (q.d) {
       const [x, y, k] = q.m;
       if (q.zerkalo) page.pushOperators(pushGraphicsState(), concatTransformationMatrix(-1, 0, 0, 1, 2 * x * MM, 0));
-      page.drawSvgPath(q.d, { x: x * MM, y: (H - y) * MM, scale: k * MM, ...(q.fill ? { color: cvet(q.fill) } : {}), ...(q.stroke ? { borderColor: cvet(q.stroke), borderWidth: q.lw / k } : {}) });
+      page.drawSvgPath(q.d, { x: x * MM, y: (H - y) * MM, scale: k * MM, ...(q.fill ? { color: cvet(q.fill) } : {}), ...(q.stroke ? { borderColor: cvet(q.stroke), borderWidth: q.lw / Math.abs(k) } : {}) });
       if (q.zerkalo) page.pushOperators(popGraphicsState());
       continue;
     }
     const { vnutri, kray, lw } = vid(q);
     const size = q.size * MM;
-    const shrift = q.sleva ? font : bold;
+    const shrift = q.sleva && !q.zhirno ? font : bold;
     const ug = (-(q.ug ?? 0) * Math.PI) / 180;
     const sdvig = q.sleva ? 0 : shrift.widthOfTextAtSize(q.t, size) / 2;
     const mesto = { x: q.x * MM - sdvig * Math.cos(ug), y: (H - q.y) * MM - sdvig * Math.sin(ug), size, font: shrift, ...(q.ug ? { rotate: degrees(-q.ug) } : {}) };

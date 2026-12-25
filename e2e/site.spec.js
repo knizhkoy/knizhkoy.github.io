@@ -1976,6 +1976,71 @@ test('письмо солдату: текст, рисунок и заголов�
   await expect(list.locator('text')).toHaveCount(0);
 });
 
+test('ребусы на экране: ошибка, подсказки, верный ответ, счёт, раздел по ссылке', async ({ page }) => {
+  const rebusy = JSON.parse(readFileSync('site/shablony/rebusy/rebusy.json', 'utf8'));
+  await page.goto('shablony/rebusy/');
+  const note = page.locator('#igra-note');
+  const otvet = page.locator('#igra [name="otvet"]');
+  await expect(page.locator('#igra-view svg')).toBeVisible();
+  await page.click('#igra [type="submit"]');
+  await expect(note).toContainText('Впишите слово');
+  await otvet.fill('абракадабра');
+  await otvet.press('Enter');
+  await expect(note).toContainText('Пока не то');
+  await page.click('[data-podskazka]');
+  await expect(note).toContainText(/На картинк/);
+  await page.click('[data-podskazka]');
+  const [, a, z] = (await note.textContent()).match(/Первая буква «(.)», последняя «(.)»/);
+  const dlina = Number((await otvet.getAttribute('placeholder')).match(/\d+/)[0]);
+  // слово узнаём перебором: первая и последняя буквы и длина известны
+  for (const [slovo] of rebusy['2-klass'].filter(([s]) => s.length === dlina && s[0].toUpperCase() === a && s.at(-1).toUpperCase() === z)) {
+    await otvet.fill(slovo.toUpperCase());
+    await otvet.press('Enter');
+    if ((await note.textContent()).startsWith('Верно!')) break;
+  }
+  await expect(note).toContainText('Верно!');
+  await expect(page.locator('#igra-schet')).toHaveText('Отгадано: 1');
+  await expect(page.locator('[data-pokazat]')).toBeDisabled();
+  await page.click('[data-dalshe]');
+  await expect(note).toHaveText('');
+  await page.click('[data-pokazat]');
+  await expect(note).toContainText('Ответ.');
+  await page.locator('[data-igra="matematika"]').click();
+  await expect(page.locator('#igra [name="kto"]')).toHaveValue('matematika');
+  await expect(page.locator('#igra-view svg')).toBeVisible();
+});
+
+test('генератор ребусов: слова, другой вариант, уровень, примеры, PDF с ответами и PNG', async ({ page }) => {
+  await page.goto('shablony/generator-rebusov/');
+  const spisok = page.locator('#generator-view li');
+  const pole = (n) => page.locator(`#generator [name="${n}"]`);
+  await expect(spisok).toHaveCount(3);
+  await pole('slova').fill('Ракушка, домик; снегурочка\nъъъ, ракушка');
+  await expect(spisok).toHaveCount(3);
+  await expect(spisok.first()).toContainText('Ракушка');
+  await expect(page.locator('#generator-note')).toContainText('«ъъъ»');
+  const bylo = await spisok.first().locator('p').first().textContent();
+  await spisok.first().locator('[data-drugoy]').click();
+  await expect(spisok.first().locator('p').first()).not.toHaveText(bylo);
+  let wait = page.waitForEvent('download');
+  await spisok.nth(1).locator('[data-png]').click();
+  expect((await wait).suggestedFilename().replace(/_/g, ' ')).toBe('Ребус 2.png');
+  await page.click('[data-primer^="понедельник"]');
+  await expect(spisok).toHaveCount(6);
+  await expect(pole('nazvanie')).toHaveValue('Ребусы: дни недели');
+  await pole('slova').fill('понедельник, вторник, среда, четверг, пятница, суббота, неделя');
+  await expect(spisok).toHaveCount(7);
+  await pole('uroven').selectOption('3');
+  await expect(spisok).toHaveCount(7);
+  wait = page.waitForEvent('download');
+  await page.click('#generator [type="submit"]');
+  const file = await wait;
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Ребусы дни недели.pdf');
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount(), 'два листа с ребусами и ответы').toBe(3);
+  await pole('slova').fill('');
+  await expect(page.locator('#generator [type="submit"]')).toBeDisabled();
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2235,7 +2300,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор ребусов: составить ребус из слова онлайн | Книжкой</title>
+<meta name="description" content="Впишите слово, и ребус в картинках составится сам. Три уровня, другой вариант одной кнопкой, лист А4 с клетками и ответами, PDF и картинка. Бесплатно.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/rebus.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/generator-rebusov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/generator-rebusov/">
+<meta property="og:title" content="Генератор ребусов: составить ребус из слова онлайн">
+<meta property="og:description" content="Впишите слово, и ребус в картинках составится сам. Три уровня, другой вариант одной кнопкой, лист А4 с клетками и ответами, PDF и картинка. Бесплатно.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-generator-rebusov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Генератор ребусов: составьте ребус из своего слова","item":"https://xn--f1adebcpk.xn--p1ai/shablony/generator-rebusov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Генератор ребусов: составьте ребус из&nbsp;своего слова</h1>
+  <p>Впишите слово или целый список. Картинки, запятые и буквы подберутся сами, останется скачать лист А4 или картинку. Бесплатно и без регистрации.</p>
+
+  <form id="generator" class="gramota" data-kartinki="kartinki.json">
+    <label class="full">Слова через запятую или с новой строки
+      <textarea name="slova" rows="3" maxlength="600" autocapitalize="off">праздник, подарок, школа</textarea></label>
+    <p class="full chips" aria-label="Примеры"><button type="button" data-primer="снегурочка, подарок, гирлянда, хоровод, мандарин, снежинка" data-zag="Новогодние ребусы">Новый год</button> <button type="button" data-primer="школа, тетрадь, учебник, карандаш, перемена, каникулы" data-zag="Ребусы: школа">Школа</button> <button type="button" data-primer="информация, хранение, передача, обработка, кодирование, компьютер" data-zag="Ребусы по информатике">Информатика</button> <button type="button" data-primer="понедельник, вторник, среда, четверг, пятница, суббота" data-zag="Ребусы: дни недели">Дни недели</button> <button type="button" data-primer="ракета, планета, комета, космонавт, звезда, орбита" data-zag="Ребусы: космос">Космос</button> <button type="button" data-primer="Вера, Соня, Егор, Тимур, Полина, Кирилл" data-zag="Ребусы: имена">Имена</button> <button type="button" data-primer="подушка, балкон, холодильник, коробка, шкаф, корзина" data-zag="Где искать подарок?">Квест</button></p>
+    <label>Уровень
+      <select name="uroven">
+        <option value="1">Лёгкие: одна-две запятые</option>
+        <option value="2" selected>Средние</option>
+        <option value="3">Трудные: замена букв, перевёртыши</option>
+      </select></label>
+    <label>Место для ответа
+      <select name="otvet">
+        <option value="kletki">Клетки по числу букв</option>
+        <option value="liniya">Строчка</option>
+        <option value="">Не нужно</option>
+      </select></label>
+    <label>Заголовок листа <input name="nazvanie" value="Ребусы" maxlength="60" autocomplete="off"></label>
+    <label>Печать
+      <select name="cvet">
+        <option value="cvet">Цветная</option>
+        <option value="chb">Чёрно-белая</option>
+      </select></label>
+    <label class="full galka"><input type="checkbox" name="otvety" checked> Добавить лист с ответами</label>
+    <p class="full"><button class="btn primary" type="submit" disabled>Скачать PDF</button> <button class="btn" type="button" data-list disabled>Лист картинкой</button></p>
+    <p id="generator-note" class="full name-note" role="status"></p>
+  </form>
+  <ul id="generator-view" class="rebus-spisok"></ul>
+  <p>За один раз можно вписать до 24 слов, на листе помещается шесть. Слова остаются на вашем устройстве: всё собирается прямо в браузере.</p>
+
+  <h2 id="kak">Как пользоваться</h2>
+  <figure>
+    <img src="generator-rebusov.webp" width="1200" height="800" alt="Слово «снегурочка» превращается в ребус: буквы СНЕ, огурец и бочка с запятыми" loading="lazy">
+    <figcaption>Снегурочка: СНЕ, огурец без первой буквы и двух последних, бочка без первой.</figcaption>
+  </figure>
+  <ol>
+    <li>Впишите слова. Лучше всего получаются существительные от четырёх до десяти букв.</li>
+    <li>Не нравится ребус, нажмите «Другой вариант»: картинки сменятся.</li>
+    <li>Для дошкольников выберите лёгкий уровень, для 4–6 класса трудный.</li>
+    <li>Скачайте PDF для печати. Для презентации, открытки или сообщения удобнее картинка: «Скачать PNG» под нужным ребусом.</li>
+  </ol>
+
+  <h2 id="samomu">Как составить ребус самому</h2>
+  <p>Попробуйте без генератора на слове «ракушка».</p>
+  <ol>
+    <li>Разделите слово на куски, которые похожи на другие слова: рак и ушка.</li>
+    <li>Найдите, что легко нарисовать. Рак готов, а «ушка» прячется в сушке.</li>
+    <li>Лишние буквы уберите запятыми. У сушки лишняя первая, значит, запятая встаёт слева.</li>
+    <li>Если картинки не нашлось, впишите одну-две буквы. Когда букв больше, чем картинок, разгадывать скучно.</li>
+    <li>Дайте ребус тому, кто не знает ответа. Назовёт картинку иначе, замените рисунок.</li>
+  </ol>
+  <p>Рисовать удобно на <a href="../list-v-kletku/">листе в клетку</a>. Если не получается сам рисунок, помогут <a href="../legkie-risunki/">лёгкие рисунки по шагам</a>.</p>
+
+  <h2 id="pravila">Какие приёмы бывают в ребусах</h2>
+  <ul class="steps-pics shest pravila">
+    <li><img src="../rebusy/pravilo-kartinka.webp" width="640" height="360" alt="Ребус «домик»: картинка и буквы" loading="lazy"><p><b>Картинка и буквы.</b> Назовите картинку и читайте всё подряд, слева направо.</p></li>
+    <li><img src="../rebusy/pravilo-zapyataya-szadi.webp" width="640" height="360" alt="Ребус «горка»: запятая после картинки" loading="lazy"><p><b>Запятая после картинки.</b> Уберите букву в конце слова. Две запятые убирают две буквы.</p></li>
+    <li><img src="../rebusy/pravilo-zapyataya-speredi.webp" width="640" height="360" alt="Ребус «ракушка»: запятая перед картинкой" loading="lazy"><p><b>Запятая перед картинкой.</b> Уберите букву в начале слова: из сушки остаётся «ушка».</p></li>
+    <li><img src="../rebusy/pravilo-chislo.webp" width="640" height="360" alt="Ребус «семья»: число" loading="lazy"><p><b>Число.</b> Читайте его словом: 7 это «семь», 100 это «сто», 40 это «сорок».</p></li>
+    <li><img src="../rebusy/pravilo-zamena.webp" width="640" height="360" alt="Ребус «пустыня»: знак равенства" loading="lazy"><p><b>Знак равенства.</b> К = П: в слове «куст» вместо «к» читайте «п».</p></li>
+    <li><img src="../rebusy/pravilo-vverh-nogami.webp" width="640" height="360" alt="Ребус «поток»: картинка вверх ногами" loading="lazy"><p><b>Картинка вверх ногами.</b> Читайте слово с конца: из «кот» выходит «ток».</p></li>
+    <li><img src="../rebusy/pravilo-vnutri.webp" width="640" height="360" alt="Ребус «воротник»: что-то внутри буквы" loading="lazy"><p><b>Что-то внутри буквы.</b> Добавьте «в»: рот нарисован в букве О, выходит «в-о-рот».</p></li>
+    <li><img src="../rebusy/pravilo-na-i-pod.webp" width="640" height="360" alt="Ребус «подушка»: одно над другим" loading="lazy"><p><b>Одно над другим.</b> Добавьте «под» или «на»: под У стоит ШКА, выходит «под-у-шка».</p></li>
+    <li><img src="../rebusy/pravilo-noty.webp" width="640" height="360" alt="Ребус «дорога»: ноты" loading="lazy"><p><b>Ноты.</b> Читайте название ноты. Нота на нижней добавочной линейке зовётся «до».</p></li>
+  </ul>
+  <p>Подробнее о каждом приёме, памятка с нотами и готовые листы: <a href="../rebusy/">ребусы для детей с ответами</a>.</p>
+
+  <h2 id="kuda">Куда пригодится свой ребус</h2>
+  <ul>
+    <li>Урок: зашифруйте тему, и класс назовёт её сам.</li>
+    <li>День рождения: имена гостей на карточках за столом.</li>
+    <li>Квест дома: слова «подушка», «балкон», «коробка» подскажут, где искать подарок.</li>
+    <li>Стенгазета и <a href="../otkrytki-raskraski/">открытка</a>: поздравление, которое надо разгадать.</li>
+    <li>Проект по русскому языку или информатике: десять ребусов по теме с ответами.</li>
+  </ul>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Почему ребус получился не для всех слов?</dt>
+    <dd>Для редких сочетаний букв картинок может не хватить. Попробуйте уровень «Трудные», единственное число или близкое по смыслу слово.</dd>
+
+    <dt>Можно ли составить ребус из фразы?</dt>
+    <dd>Впишите фразу целиком: каждое слово станет отдельным ребусом под своим номером. Короткие слова вроде «и» пропускаются.</dd>
+
+    <dt>Можно ли печатать и раздавать эти ребусы?</dt>
+    <dd>Да: в классе, в саду, на празднике, в стенгазете. Рисунки наши, платить за них не нужно.</dd>
+
+    <dt>Работает ли генератор на телефоне?</dt>
+    <dd>Да. PDF сохранится в загрузки, его можно сразу отправить в чат или на принтер.</dd>
+  </dl>
+
+  <p>Рядом: <a href="../rebusy/">готовые ребусы по классам и темам</a>, <a href="../lishnee-slovo/">найди лишнее слово</a>, <a href="../labirinty/">лабиринты</a>, <a href="../bukvy-dlya-vyrezaniya/">буквы для вырезания</a>, <a href="../risunki-po-kletochkam/">рисунки по клеточкам</a>.</p>
+
+  <div class="cta">
+    <p>Составьте ребус из имени ребёнка и отправьте родным. Пусть отгадают.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/generator-rebusov.js"></script>
+</body>
+</html>
