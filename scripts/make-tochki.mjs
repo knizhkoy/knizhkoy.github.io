@@ -13,7 +13,10 @@ export const LEVELS = {
   do25: ['До 25, с 5 лет', [['mishka', 24, 'Мишка'], ['homyak', 24, 'Хомяк'], ['kit', 25, 'Кит'], ['elka', 25, 'Ёлка'], ['medved', 25, 'Медвежонок с мёдом']]],
   do40: ['До 40, с 6 лет', [['shchenok', 36, 'Щенок с косточкой'], ['dinozavrik', 38, 'Динозаврик'], ['snegovik', 40, 'Снеговик'], ['kotenok', 40, 'Котёнок']]],
   do60: ['До 60, с 7 лет', [['pingvin', 50, 'Пингвины'], ['akula', 55, 'Акула'], ['osminog', 58, 'Осьминог'], ['tirannozavr', 60, 'Тираннозавр'], ['drakon', 60, 'Дракончик у замка']]],
+  // у каждой точки буква вместо числа: от А до Я
+  bukvy: ['От А до Я, с 6 лет', [['raketa', 33, 'Ракета'], ['zamok', 33, 'Замок'], ['slon', 33, 'Слон'], ['delfin', 33, 'Дельфин']]],
 };
+const ALFAVIT = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
 const read = (n) => {
   const svg = readFileSync(new URL(`./risunki/raskraski/${n}.svg`, import.meta.url), 'utf8');
   const [w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
@@ -69,7 +72,7 @@ const outline = (page, j) => page.evaluate(async ({ w, h, inner }) => {
 const n1 = (v) => Math.round(v * 10) / 10;
 const path = (pts) => `M${pts.map((p) => p.map(n1).join(' ')).join('L')}Z`;
 /** Лист: рисунок в поле 190 × 232 мм. */
-function make(j, line, n, name) {
+function make(j, line, n, name, bukvy) {
   const xs = line.pts.map((p) => p[0]);
   const ys = line.pts.map((p) => p[1]);
   const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
@@ -82,17 +85,17 @@ function make(j, line, n, name) {
   const tries = [1, 0.85, 1.15, 0.7, 1.3, 0.6].map((k) => pickPoints(mm, n, gap * k)).filter((d) => d.length === n);
   const dots = tries.find((d) => !crosses(d));
   if (!dots) { if (process.argv[2] !== 'obzor') throw new Error(`${name}: линии между точками пересекаются`); console.log('не вышло:', name); return { sheets: [sheet(P, text(name, 105, 100, 12))] }; }
-  const size = n <= 15 ? 6.5 : n <= 25 ? 5.4 : n <= 40 ? 4.5 : 3.9;
-  const labels = placeLabels(dots, mm, size);
+  const size = n <= 15 ? 6.5 : n <= 25 ? 5.4 : n <= 40 ? (bukvy ? 5.2 : 4.5) : 3.9;
+  const labels = placeLabels(dots, mm, size, bukvy ? () => 0.4 : undefined);
   const art = `<g transform="translate(${ox} ${oy}) scale(${s})">${j.inner}</g>`;
   const id = `k${name.length}${n}`;
   const shape = path(mm);
   const wipe = (line.stroke * s * 1.35 + 1.1) * 2; // с запасом: местами контур толще
   const task = `<clipPath id="${id}"><path d="${shape}"/></clipPath><g clip-path="url(#${id})">${art}</g><path d="${shape}" fill="none" stroke="#fff" stroke-width="${wipe}" stroke-linejoin="round"/>` +
-    dots.map(([x, y], i) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${i ? (n > 40 ? 0.75 : 0.95) : 1.7}" fill="${i ? '#111' : '#e5007d'}"/>`).join('') + labels.map(([x, y], i) => text(i + 1, n1(x), n1(y + size * 0.36), size, i ? '' : 'b', ' style="paint-order:stroke;stroke:#fff;stroke-width:1.1;stroke-linejoin:round"')).join('');
+    dots.map(([x, y], i) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${i ? (n > 40 ? 0.75 : 0.95) : 1.7}" fill="${i ? '#111' : '#e5007d'}"/>`).join('') + labels.map(([x, y], i) => text(bukvy ? ALFAVIT[i] : i + 1, n1(x), n1(y + size * 0.36), size, i ? '' : 'b', ' style="paint-order:stroke;stroke:#fff;stroke-width:1.1;stroke-linejoin:round"')).join('');
   const answer = `<clipPath id="${id}"><path d="${shape}" stroke="#000"/></clipPath><g clip-path="url(#${id})">${art}</g><path d="${path(dots)}" fill="none" stroke="#e5007d" stroke-width=".7" stroke-linejoin="round"/>` + dots.map(([x, y]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r=".8" fill="#e5007d"/>`).join('');
   return { dots, task, answer, sheets: [
-    sheet(P, text('СОЕДИНИ ПО ТОЧКАМ', 105, 17, 8) + text(`Начни с розовой точки. От 1 до ${n}, а потом снова к первой.`, 105, 25.5, 4.8, '') + task),
+    sheet(P, text('СОЕДИНИ ПО ТОЧКАМ', 105, 17, 8) + text(bukvy ? 'Начни с буквы А. Веди линию по алфавиту до Я, а потом снова к А.' : `Начни с розовой точки. От 1 до ${n}, а потом снова к первой.`, 105, 25.5, 4.8, '') + task),
     sheet(P, text(`Ответ: ${name.toLowerCase()}`, 105, 17, 7) + answer),
   ] };
 }
@@ -102,7 +105,7 @@ const page = await browser.newPage();
 const done = {};
 for (const [key, [, list]] of Object.entries(LEVELS)) {
   done[key] = [];
-  for (const [file, n, name] of list) { const j = read(file); done[key].push([file, n, name, make(j, await outline(page, j), n, name)]); }
+  for (const [file, n, name] of list) { const j = read(file); done[key].push([file, n, name, make(j, await outline(page, j), n, name, key === 'bukvy')]); }
 }
 if (process.argv[2] === 'obzor') {
   const all = Object.values(done).flat();
@@ -119,14 +122,14 @@ const jobs = [];
 const cards = {};
 for (const [key, list] of Object.entries(done)) {
   for (const [file, n, name, m] of list) {
-    const f = `tochki-${file}`;
+    const f = key === 'bukvy' ? `tochki-alfavit-${file}` : `tochki-${file}`;
     jobs.push(async (p) => {
       await writePdf(p, `${DIR}${f}.pdf`, `Соедини по точкам: ${name.toLowerCase()}`, m.sheets);
       await writeWebp(p, `${DIR}${f}.webp`, `<svg width="100" height="100" viewBox="-22 30 254 254">${m.task}</svg>`);
     });
-    (cards[key] ??= []).push(card(f, `${name}, до ${n}`, `Соедини по точкам от 1 до ${n}: ${name.toLowerCase()}`));
+    (cards[key] ??= []).push(key === 'bukvy' ? card(f, `${name}, от А до Я`, `Соедини буквы от А до Я: ${name.toLowerCase()}`) : card(f, `${name}, до ${n}`, `Соедини по точкам от 1 до ${n}: ${name.toLowerCase()}`));
   }
-  jobs.push((p) => writePdf(p, `${DIR}tochki-${key}-vse.pdf`, `Соедини по точкам: ${LEVELS[key][0].toLowerCase()}`, [...list.map((x) => x[3].sheets[0]), ...list.map((x) => x[3].sheets[1])]));
+  jobs.push((p) => writePdf(p, `${DIR}tochki-${key === 'bukvy' ? 'alfavit' : key}-vse.pdf`, `Соедини по точкам: ${LEVELS[key][0].toLowerCase()}`, [...list.map((x) => x[3].sheets[0]), ...list.map((x) => x[3].sheets[1])]));
 }
 await run(jobs);
 if (existsSync(`${DIR}index.html`)) fillPics(`${DIR}index.html`, cards);

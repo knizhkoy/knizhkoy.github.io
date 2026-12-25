@@ -2145,6 +2145,38 @@ test('Солнечная система: планеты идут, останав
   await expect(data).toContainText(String(new Date().getFullYear()));
 });
 
+test('Русский алфавит: азбука, слова по порядку, шифр в обе стороны, игра', async ({ page }) => {
+  await page.goto('shablony/alfavit/');
+  const karta = page.locator('#azbuka-kartochka');
+  await expect(karta.locator('svg')).toHaveCount(3);
+  await page.click('[data-nazad]'); // перед А стоит Я
+  await expect(karta).toContainText('33-я по счёту, гласная');
+  await page.locator('.azbuka-bukvy button', { hasText: /^Ъ$/ }).click();
+  await expect(karta).toContainText('Своего звука нет');
+  await expect(karta).toContainText('К подъезду подъехал кран');
+  await page.selectOption('#kopiya [name="vid"]', 'nomera');
+  await expect(page.locator('#kopiya-view')).toHaveValue(/^1\. А\n2\. Б[\s\S]*33\. Я$/);
+  await page.fill('#slova-form [name="slova"]', 'ель, Ёлка, енот, арбуз, арбуз');
+  await expect(page.locator('#slova-view')).toHaveValue('арбуз\nарбуз\nЁлка\nель\nенот');
+  await page.check('#slova-form [name="povtory"]');
+  await page.check('#slova-form [name="nomera"]');
+  await expect(page.locator('#slova-view')).toHaveValue('1. арбуз\n2. Ёлка\n3. ель\n4. енот');
+  await page.fill('#shifr-form [name="tekst"]', 'мой кот');
+  await expect(page.locator('#shifr-form [name="chisla"]')).toHaveValue('14-16-11 / 12-16-20');
+  await page.fill('#shifr-form [name="chisla"]', '19-16-3-1');
+  await expect(page.locator('#shifr-form [name="tekst"]')).toHaveValue('сова');
+  const knopki = page.locator('#igra-alf-pole button');
+  await expect(knopki).toHaveCount(10);
+  const PORYADOK = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+  const ryad = (await knopki.allTextContents()).sort((a, b) => PORYADOK.indexOf(a) - PORYADOK.indexOf(b));
+  await page.click(`#igra-alf-pole [data-b="${ryad[1]}"]`); // не по порядку: ошибка
+  for (const b of ryad) await page.click(`#igra-alf-pole [data-b="${b}"]`);
+  await expect(page.locator('#igra-alf-schet')).toContainText('ошибок 1');
+  await page.click('[data-igra="sosed"]');
+  await expect(knopki).toHaveCount(4);
+  await expect(page.locator('#igra-alf-schet')).toContainText('Вопрос 1 из 10');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2404,7 +2436,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

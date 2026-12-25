@@ -1,0 +1,51 @@
+/* Русский алфавит: азбука на экране, порядок слов, шифр, игра */
+.azbuka { margin: 14px 0 22px; padding: 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.azbuka-bukvy { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; }
+.azbuka-bukvy button { min-height: 46px; padding: 0; border: 2px solid transparent; border-radius: 4px; font: 700 24px "PT Sans", Onest, sans-serif; cursor: pointer; }
+.bv-g { background: #fdecef; color: #c4163b; }
+.bv-s { background: #eaf1fc; color: #2059ad; }
+.bv-z { background: #eceff3; color: #4f5865; }
+.azbuka-bukvy button[aria-pressed="true"] { border-color: #121212; background: #ffd200; color: #121212; }
+#azbuka-kartochka { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 6px 20px; margin-top: 12px; padding: 14px; border-radius: 4px; background: #fbf9f2; }
+#azbuka-kartochka .para { grid-row: span 2; align-self: start; margin: 0; padding: 6px 4px 12px; border-radius: 4px; font: 700 clamp(84px, 13vw, 128px)/1.15 "PT Sans", Onest, sans-serif; text-align: center; white-space: nowrap; }
+#azbuka-kartochka h3 { margin: 0 0 4px; }
+#azbuka-kartochka p { margin: 0 0 6px; }
+#azbuka-kartochka .kart-slova { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0; padding: 0; list-style: none; text-align: center; }
+#azbuka-kartochka .kart-slova svg { display: block; width: 92px; height: 92px; margin: 0 auto; }
+#azbuka-kartochka .stih { grid-column: 1 / -1; margin-top: 4px; }
+.azbuka .hod { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.azbuka .hod > .btn { margin: 0; }
+.alf-form { display: grid; gap: 14px 22px; margin: 14px 0 20px; }
+@media (min-width: 720px) { .alf-form { grid-template-columns: 1fr 1fr; } .alf-form .full { grid-column: 1 / -1; } }
+.alf-form label { display: grid; gap: 6px; align-content: start; }
+.alf-form label.v-stroku { display: flex; align-items: center; gap: 10px; }
+.alf-form label.v-stroku input { width: 22px; height: 22px; }
+.alf-form textarea { width: 100%; min-height: 168px; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+.alf-form p { margin: 0; }
+.alf-form .btn { margin: 0 10px 0 0; }
+#kopiya-view { min-height: 118px; }
+#igra-alf-pole { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 7px; min-height: 130px; margin: 12px 0; }
+#igra-alf-pole button { min-height: 58px; padding: 0; border: 2px solid #121212; border-radius: 4px; background: #f5f3ec; color: #121212; font: 700 28px "PT Sans", Onest, sans-serif; cursor: pointer; touch-action: manipulation; }
+#igra-alf-pole button.est { border-color: transparent; background: #dff1e4; color: #1a7440; }
+#igra-alf-pole button.net { background: #fdd5dc; }
+#igra-alf-pole p { grid-column: 1 / -1; margin: 6px 0; font-size: 20px; font-weight: 700; }
+#igra-alf-schet { min-height: 1.5em; margin: 0; }
+.stihi-bukv { columns: 3 250px; column-gap: 26px; margin: 14px 0; }
+.stihi-bukv div { break-inside: avoid; margin: 0 0 14px; }
+.stihi-bukv dt { font-weight: 700; }
+.stihi-bukv dd { margin: 2px 0 0; }
+.stihi-bukv dd + dd { color: #5b5b5b; font-size: .94em; }
+@media (max-width: 640px) {
+  .azbuka { padding: 8px; }
+  .azbuka-bukvy { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .azbuka-bukvy button { min-height: 42px; font-size: 21px; }
+  #azbuka-kartochka { grid-template-columns: 1fr; padding: 10px; }
+  #azbuka-kartochka .para { font-size: 82px; padding: 0 0 6px; }
+  #azbuka-kartochka .kart-slova { justify-content: space-between; gap: 4px 6px; }
+  #azbuka-kartochka .kart-slova svg { width: 78px; height: 78px; }
+  .azbuka .hod { display: grid; grid-template-columns: 1fr 1fr; }
+  .azbuka .hod .btn { padding-inline: 6px; text-align: center; }
+  .azbuka .hod [data-golos] { grid-column: 1 / -1; order: 3; }
+  .alf-form .btn { margin: 0 8px 8px 0; }
+  .alf-tablica th, .alf-tablica td { padding: 6px 4px; font-size: 14px; letter-spacing: 0; }
+}

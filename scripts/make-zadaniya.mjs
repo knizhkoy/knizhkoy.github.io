@@ -114,7 +114,7 @@ const SETS = [
   ['list-primery-do-10', 'До 10: вперемешку', 'Примеры до 10: сложение и вычитание', '10', 'mix', false],
   ['list-primery-do-10-s-okoshkami', 'До 10: с окошками', 'Примеры до 10 с окошками', '10', 'mix', true],
   ['list-primery-do-20', 'До 20, без перехода', 'Примеры до 20 без перехода через десяток', '20', 'mix', false],
-  ['list-primery-do-20-perehod', 'До 20, через десяток', 'Примеры до 20 с переходом через десяток', 'perehod', 'mix', false],
+  ['list-primery-do-20-perehod', 'До 20 через десяток, 1–2 класс', 'Примеры до 20 с переходом через десяток', 'perehod', 'mix', false],
   ['list-primery-do-100', 'До 100, 2 класс', 'Примеры до 100: сложение и вычитание', '100', 'mix', false],
 ];
 SETS.forEach(([file, label, name, range, op, gap], k) => {

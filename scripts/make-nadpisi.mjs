@@ -147,8 +147,8 @@ const CIFRY_VSE = [
   ['trafaret', 'cifry-trafaret-18-sm', CIFRY, 'kruglye', { vid: 'trafaret', vysota: 180 }, 'Цифры 18 см', 'Трафарет цифр от 0 до 9, 18 см', LIST],
   ['trafaret', 'cifry-trafaret-9-sm', CIFRY, 'kruglye', { vid: 'trafaret', vysota: 90 }, 'Цифры 9 см', 'Трафарет цифр от 0 до 9, 9 см', R10],
   ['trafaret', 'cifry-trafaret-4-sm', CIFRY.repeat(2), 'kruglye', { vid: 'trafaret', vysota: 40 }, 'Цифры 4 см', 'Трафарет цифр от 0 до 9 на одном листе, 4 см', LIST],
-  ...['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '0'].map((c) => ['prazdnik', `vyrez-cifra-${c}-prazdnik`, c, 'kruglye', { vid: 'uzor', vysota: c === '10' ? 190 : 240, uzor: c === '1' ? 'goroh' : UZ[1 + (Number(c) * 3) % 7], cvet: c === '10' ? 'raznye' : CV[c] }, `Цифра ${c}`, `Цифра ${c} на день рождения: шаблон А4`, [c]]),
-  ...[...CIFRY, '10'].map((c) => ['otdelno', `vyrez-cifra-${c}`, c, 'kruglye', { vid: 'kontur', vysota: c === '10' ? 190 : 240 }, `Цифра ${c}`, `Цифра ${c} для вырезания: шаблон А4`, [c]]),
+  ...['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '0'].map((c) => ['prazdnik', `vyrez-cifra-${c}-prazdnik`, c, 'kruglye', { vid: 'uzor', vysota: c === '10' ? 190 : 240, uzor: c === '1' ? 'goroh' : UZ[1 + (Number(c) * 3) % 7], cvet: c === '10' ? 'raznye' : CV[c] }, `${c === '10' ? 'Число' : 'Цифра'} ${c}`, `${c === '10' ? 'Число' : 'Цифра'} ${c} на день рождения: шаблон А4`, [c]]),
+  ...[...CIFRY, '10'].map((c) => ['otdelno', `vyrez-cifra-${c}`, c, 'kruglye', { vid: 'kontur', vysota: c === '10' ? 190 : 240 }, `${c === '10' ? 'Число' : 'Цифра'} ${c}`, `${c === '10' ? 'Число' : 'Цифра'} ${c} для вырезания: шаблон А4`, [c]]),
 ];
 
 /* ---------- Шаги и большие картинки ---------- */

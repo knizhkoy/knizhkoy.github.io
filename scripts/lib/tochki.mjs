@@ -47,11 +47,11 @@ export function crosses(p) {
 
 const inside = ([x, y], poly) => { let r = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) if ((poly[i][1] > y) !== (poly[j][1] > y) && x < ((poly[j][0] - poly[i][0]) * (y - poly[i][1])) / (poly[j][1] - poly[i][1]) + poly[i][0]) r = !r; return r; };
 /** Середины номеров: рядом со своей точкой, снаружи рисунка, не на чужих точках и номерах. */
-export function placeLabels(dots, line, size) {
+export function placeLabels(dots, line, size, polshiriny = (i) => String(i + 1).length * 0.27) {
   const poly = line.filter((_, i) => i % 6 === 0);
   const placed = [];
   const put = ([x, y], i) => {
-    const half = [String(i + 1).length * size * 0.27, size * 0.38];
+    const half = [polshiriny(i) * size, size * 0.38];
     let best = null;
     for (const r of [1.6, 2.6, 4, 5.5]) for (let a = 0; a < 16; a++) {
       const [c, s] = [Math.cos((a * Math.PI) / 8), Math.sin((a * Math.PI) / 8)];
