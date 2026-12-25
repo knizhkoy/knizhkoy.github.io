@@ -273,7 +273,9 @@ function soderzhanie(l, { akcent }) {
   })];
 }
 function spisok(l, { akcent }) {
-  const size = l.kegl ? 6.4 : 5.6;
+  let size = l.kegl ? 6.4 : 5.6;
+  const vysota = () => l.punkty.reduce((s, t) => s + abzac([[t, false]], size, SH - 9).length * ((size * 7.6) / 5.6) + 3.4, 6 + (l.eshche ? 24 : 0));
+  while (vysota() > NIZ - VERH && size > 4) size -= 0.1; // строк много — буквы мельче
   const shag = (size * 7.6) / 5.6;
   const out = zagolovok(l.zag, SH, akcent);
   let y = VERH + 6;
@@ -312,7 +314,24 @@ function oblozhka(l, { cvetno, akcent }) {
   if (gde) out.push(tekst(gde, cx, 279, 5.4, { gde: 'c' }));
   return out;
 }
-const LISTY = { rasskaz, karty, cveta: cvetaStranic, soderzhanie, spisok, oblozhka, drevo: semeynoeDrevo, padezhi, bukvy };
+/** Карточки на вырезание, по 12 на листе: [название группы, цвет, что сделать]. Пустые впишут сами. */
+export const NA_LISTE = 12;
+function banka(l, { cvetno, akcent }) {
+  const [w, h, x0, y0] = [62, 66, 12, 14];
+  return [
+    { d: `M${f(x0)} ${f(y0)}H${f(x0 + w * 3)}V${f(y0 + h * 4)}H${f(x0)}Z${[1, 2].map((i) => `M${f(x0 + w * i)} ${f(y0)}V${f(y0 + h * 4)}`).join('')}${[1, 2, 3].map((i) => `M${f(x0)} ${f(y0 + h * i)}H${f(x0 + w * 3)}`).join('')}`, l: LINIYA, lw: 0.35 },
+    ...l.karty.flatMap(([gruppa, cvet, chto], i) => {
+      const [x, y] = [x0 + w * (i % 3), y0 + h * Math.floor(i / 3)];
+      const out = [korobka(x + 3, y + 3, w - 6, h - 6, 5, '#ffffff'), korobka(x + 3, y + 3, w - 6, 13, 5, cvetno ? cvet : '#ffffff')];
+      if (gruppa) out.push(tekst(gruppa, x + w / 2, y + 11.4, poShirine(gruppa, 5, w - 12), { b: true, gde: 'c' }));
+      if (!chto) return [...out, ...ryad(x + 8, x + w - 8, y + 29, 3, 11)];
+      const [a, size] = vmestit(chto, 5.4, w - 13, 5);
+      const verh = y + 39.5 - ((a.length - 1) * size * 1.25) / 2 + size * 0.35;
+      return [...out, ...a.map((s, j) => tekst(s[0].t, x + w / 2, verh + j * size * 1.25, size, { gde: 'c' }))];
+    }),
+  ];
+}
+const LISTY = { banka, rasskaz, karty, cveta: cvetaStranic, soderzhanie, spisok, oblozhka, drevo: semeynoeDrevo, padezhi, bukvy };
 
 /** Лист из sobrat() → [{ t, x, y, size, b, c, w, kontur? } | { d, c?, l?, lw, m? } | { kart, x, y, w, h, klip? }].
  *  m — сдвиг и масштаб [x, y, k]; klip — видна только часть картинки: круг [x, y, r] или прямоугольник [x, y, w, h].

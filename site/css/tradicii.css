@@ -1,0 +1,18 @@
+/* Сто семейных традиций: список с галочками */
+.tradicii { margin: 14px 0; }
+.tradicii fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin: 14px 0; padding: 12px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.tradicii legend { padding: 0 8px; font-weight: 700; font-size: 19px; }
+.tradicii .galka { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; line-height: 1.35; }
+.tradicii .galka input { flex: none; width: 22px; height: 22px; margin: 0; }
+.tradicii-sluchay { padding: 14px 18px; border: 3px solid #121212; border-radius: 4px; background: #ffd200; font-size: 21px; line-height: 1.3; }
+.tradicii-sluchay .btn { margin-left: 8px; font-size: 16px; }
+.tradicii-itog { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border: 2px solid #121212; border-radius: 4px; background: #f5f4ef; }
+.tradicii-itog p { margin: 0 auto 0 0; font-weight: 700; }
+/* На телефоне панель внизу в две строки, а пока ничего не отмечено, в одну */
+@media (max-width: 640px) {
+  .tradicii fieldset { grid-template-columns: 1fr; }
+  .tradicii-itog p { flex: 1 1 0; }
+  .tradicii-itog .btn { order: 1; padding: 8px 12px; font-size: 15.5px; }
+  .tradicii-itog [data-sbros] { order: 0; }
+  .tradicii-itog [data-nado]:disabled { display: none; }
+}

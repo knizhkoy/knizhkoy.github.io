@@ -1,4 +1,4 @@
-// Школьный проект из готовых листов: node scripts/make-proekt.mjs <krasnaya | semya | professii | imena> [что сделать]
+// Школьный проект из готовых листов: node scripts/make-proekt.mjs <krasnaya | semya | professii | imena | tradicii> [что сделать]
 // Что сделать: kart — картинки для сборщика, listy — листы по одному, celikom — проекты целиком, vid — картинки страницы, karty — только карточки; без слова — всё.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CSS } from './lib/listy.mjs';
@@ -57,6 +57,8 @@ const svgLista = (l, cvetno, gotovo, razmer) => `<svg xmlns="http://www.w3.org/2
 /** Лист сам по себе: без номера страницы. */
 const odin = (id, pravka) => ({ ...sobrat(D, { ...KTO, listy: [id], vidy: D.vidy[id] ? [id] : P.NA_DREVE ?? [], pravki: { ...P.PRAVKI_LISTOV, ...(pravka && { [id]: pravka }) } }).find((l) => l.id === id), nomer: 0 });
 const pustoj = (vid) => ({ ...sobrat(D, { ...KTO, svoi: [{ id: vid, chto: vid }], pravki: { [vid]: { zag: P.PUSTYE[vid] } } })[0], nomer: 0 });
+/** «Лепим пельмени» → «лепим пельмени», но Новый год и Пасха остаются с большой буквы. */
+const strochnoe = (t) => t.toLowerCase().replace(/новый год|масленицу|пасху|день (победы|семьи)/g, (m) => m[0].toUpperCase() + m.slice(1)).replace('День победы', 'День Победы');
 /** Вторые ссылки под листом: [конец имени файла, подпись, лист, цветной ли и готов ли текст]. */
 const ssylki = (list, id, slova) => [
   ...(P.LICHNYY && P.VIDY[id]?.ramka && P.VIDY[id].ramka !== D.vidy[id].kart ? [['-ramka', 'Рамка для фото', () => odin(id, { kart: P.VIDY[id].ramka }), true]] : []),
@@ -64,7 +66,7 @@ const ssylki = (list, id, slova) => [
 ];
 /** Готовые листы: [имя файла, подпись, описание картинки, лист, раздел, вторые ссылки]. */
 const GOTOVYE = [
-  ...Object.keys(P.VIDY).map((id) => [`${P.FAYL}-${P.FAYLY[id] ?? id}`, D.vidy[id].korotko ?? D.vidy[id].zag, `${P.SLOVA_LISTA}: ${D.vidy[id].zag.toLowerCase()}`, () => odin(id), D.vidy[id].razdel, ssylki(() => odin(id), id, 'Раскраска')]),
+  ...Object.keys(P.VIDY).map((id) => [`${P.FAYL}-${P.FAYLY[id] ?? id}`, D.vidy[id].korotko ?? D.vidy[id].zag, `${P.SLOVA_LISTA}: ${strochnoe(D.vidy[id].zag)}`, () => odin(id), D.vidy[id].razdel, ssylki(() => odin(id), id, 'Раскраска')]),
   ...P.OBSHCHIE_LISTY.map(([id, f, podpis, slova = 'Раскраска']) => { const list = () => (P.PUSTYE[id] ? pustoj(id) : odin(id)); return [`${P.FAYL}-${f}`, podpis, `${P.SLOVA_LISTA}: ${podpis.toLowerCase()}`, list, 'obshchie', ssylki(list, id, slova)]; }),
 ];
 if (nado('listy')) {
