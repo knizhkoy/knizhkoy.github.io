@@ -1,0 +1,53 @@
+/* Разбор слова по составу: знаки над словом, тренажёр, словарик */
+.mz { display: inline-block; padding: .42em .1em .3em 0; font: 700 1em / 1.1 "PT Sans", Onest, sans-serif; white-space: nowrap; letter-spacing: .01em; }
+.mz b { position: relative; display: inline-block; font-weight: inherit; }
+.mz u { position: relative; display: inline-block; text-decoration: none; }
+.mz u::after { content: ""; position: absolute; left: .03em; right: .03em; bottom: -.18em; height: .12em; border: solid #b30062; border-width: 0 .055em .055em; }
+.mz .pr::before, .mz .ko::before, .mz .su::before { content: ""; position: absolute; left: .03em; right: .03em; top: -.24em; height: .28em; }
+.mz .pr::before { height: .2em; border: solid #b30062; border-width: .055em .055em 0 0; }
+.mz .ko::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2 28Q50-22 98 28' fill='none' stroke='%23b30062' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mz .su::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2 28L50 3 98 28' fill='none' stroke='%23b30062' stroke-width='1.6' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.mz .ok { margin: 0 .04em 0 .09em; padding: 0 .05em; box-shadow: 0 0 0 .055em #b30062; color: inherit; }
+.mz .ok:empty { width: .42em; height: .95em; margin-left: .14em; vertical-align: -.14em; }
+
+.sostav { margin: 14px 0 22px; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.sostav label { display: grid; gap: 4px; font-weight: 600; }
+.sostav select, .sostav input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+.sostav-vybor { display: grid; gap: 10px; }
+.sostav-poisk { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin: 0; }
+.article .sostav-poisk .btn { min-height: 48px; margin: 0; }
+.sostav-otvet { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.sostav-otvet p { margin: 0 0 8px; }
+.sostav-otvet .mz { font-size: clamp(1.7rem, 8.4vw, 3rem); }
+#ss-schet { margin: 14px 0 6px; font-weight: 700; text-align: center; }
+#ss-pole { display: grid; align-content: center; justify-items: center; gap: 8px; min-height: 150px; padding: 12px 4px; background: #fffdf3; text-align: center; }
+#ss-pole[hidden], #ss-vopros[hidden] { display: none; }
+#ss-bukvy { display: flex; justify-content: center; width: 100%; }
+#ss-bukvy button { flex: 0 1 46px; min-width: 0; min-height: 62px; margin: 0; padding: 0; border: 0; border-bottom: 3px solid #d8d3c4; background: none; color: #121212; font: 700 clamp(1.25rem, 6.6vw, 2.5rem) / 1 "PT Sans", Onest, sans-serif; cursor: pointer; }
+#ss-bukvy button:hover, #ss-bukvy button:focus-visible { background: #ffe9a6; }
+#ss-bukvy .ok { border-color: #b30062; color: inherit; background: #fdecef; }
+#ss-bukvy .ko { border-color: #1d7a37; background: #e6f5ea; }
+#ss-bukvy .pr { border-color: #2a5db0; background: #e7effb; }
+#ss-bukvy .su { border-color: #b36b00; background: #fff1d6; }
+#ss-bukvy .so { border-color: #777; background: #eee; }
+#ss-bukvy .rez { box-shadow: -3px 0 0 #121212; }
+#ss-vopros { min-height: 4.6em; margin: 10px 0; }
+#ss-otvet { min-height: 1.6em; margin: 0 0 10px; font-weight: 600; }
+#ss-otvet.net { color: #c4183c; }
+#ss-otvet.da { color: #1d7a37; }
+.article .sostav-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.article .sostav-knopki .btn { margin: 0; }
+.znaki { display: grid; gap: 8px 18px; margin: 14px 0 18px; padding: 0; list-style: none; }
+.article .znaki li { display: flex; align-items: center; gap: 14px; margin: 0; }
+.znaki .mz { flex: none; min-width: 3.4em; font-size: 1.7em; }
+.morfemy { margin: 0 0 18px; padding: 0; list-style: none; }
+.article .morfemy li { margin: 0; padding: 4px 0 9px; border-bottom: 1px solid #e4dfd0; }
+.morfemy .mz { font-size: 1.55em; }
+.morfemy p { margin: 2px 0 0; font-size: .95em; }
+.morfemy li:target { background: #fff3c9; }
+.article details.bukva { margin: 0 0 8px; }
+.sostav-listy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 620px; margin: 16px 0; padding: 0; list-style: none; }
+.article .sostav-listy li { margin: 0; }
+.sostav-listy svg { display: block; width: 100%; height: auto; border: 1px solid #c9c5b8; background: #fff; font-family: "PT Sans", Onest, sans-serif; }
+@media (min-width: 720px) { .sostav-vybor { grid-template-columns: 1fr 1fr; } .znaki { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .sostav { padding: 10px; } }
