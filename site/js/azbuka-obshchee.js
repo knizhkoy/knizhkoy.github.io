@@ -22,7 +22,7 @@ export function zapisAlfavita(vidy) {
 /** Кнопка «Послушать»: видна только там, где есть голос нужного языка. chto() отдаёт текст. */
 export function golos(knopka, yazyk, chto) {
   if (!('speechSynthesis' in window)) return;
-  const nash = () => { const v = speechSynthesis.getVoices(); return v.find((q) => q.lang.replace('_', '-') === yazyk) ?? v.find((q) => q.lang.startsWith(yazyk.slice(0, 2))); };
+  const nash = () => { const v = speechSynthesis.getVoices().sort((a, b) => b.localService - a.localService); return v.find((q) => q.lang.replace('_', '-') === yazyk) ?? v.find((q) => q.lang.startsWith(yazyk.slice(0, 2))); };
   const proverit = () => { knopka.hidden = !nash(); };
   proverit();
   speechSynthesis.addEventListener?.('voiceschanged', proverit);

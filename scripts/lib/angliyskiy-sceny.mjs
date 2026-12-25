@@ -7,7 +7,7 @@ E|Every elephant sees an egg.|Каждый слон видит яйцо.|elephan
 F|Five frogs find fresh flowers.|Пять лягушек находят свежие цветы.|fox/fɒks/лиса fish/fɪʃ/рыба fishing_rod/ˈfɪʃɪŋ_rɒd/удочка frog/frɒɡ/лягушка flowers/ˈflaʊəz/цветы flag/flæɡ/флаг
 G|A goat guards green grapes.|Коза охраняет зелёный виноград.|goat/ɡəʊt/коза guitar/ɡɪˈtɑː/гитара garden/ˈɡɑːdən/сад grapes/ɡreɪps/виноград glass/ɡlɑːs/стакан goose/ɡuːs/гусь gate/ɡeɪt/калитка
 H|A happy hen hugs a hedgehog.|Весёлая курица обнимает ежа.|horse/hɔːs/лошадь hat/hæt/шляпа house/haʊs/дом hen/hen/курица hedgehog/ˈhedʒhɒɡ/ёж helicopter/ˈhelɪkɒptə/вертолёт heart/hɑːt/сердце
-I|An iguana is in an igloo.|Игуана сидит в иглу.|iguana/ɪˈɡwɑːnə/игуана ice_cream/ˌaɪs_ˈkriːm/мороженое island/ˈaɪlənd/остров igloo/ˈɪɡluː/иглу iron/ˈaɪən/утюг insect/ˈɪnsekt/насекомое
+I|An iguana is in an igloo.|Игуана в снежном домике-иглу.|iguana/ɪˈɡwɑːnə/игуана ice_cream/ˌaɪs_ˈkriːm/мороженое island/ˈaɪlənd/остров igloo/ˈɪɡluː/иглу iron/ˈaɪən/утюг insect/ˈɪnsekt/насекомое
 J|Jack juggles jugs of juice.|Джек жонглирует кувшинами с соком.|jug/dʒʌɡ/кувшин juice/dʒuːs/сок jam/dʒæm/варенье jelly/ˈdʒeli/желе jacket/ˈdʒækɪt/куртка jellyfish/ˈdʒelifɪʃ/медуза jigsaw/ˈdʒɪɡsɔː/пазл
 K|A kitten kicks a kite.|Котёнок пинает воздушного змея.|kangaroo/ˌkæŋɡəˈruː/кенгуру kite/kaɪt/воздушный_змей key/kiː/ключ kitten/ˈkɪtən/котёнок kettle/ˈketəl/чайник
 L|A little lion likes lemons.|Маленький лев любит лимоны.|lion/ˈlaɪən/лев lamp/læmp/лампа lemons/ˈlemənz/лимоны ladder/ˈlædə/лестница ladybird/ˈleɪdibɜːd/божья_коровка leaf/liːf/лист

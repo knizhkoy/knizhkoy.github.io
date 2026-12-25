@@ -15,7 +15,7 @@ let nachato = false;
 const nachali = () => { if (!nachato) { nachato = true; goal('play', { igra: 'diktant' }); } };
 
 /* ---------- Голос ---------- */
-const golos = () => ('speechSynthesis' in window ? speechSynthesis.getVoices().find((v) => /^ru/i.test(v.lang)) : null);
+const golos = () => { const v = 'speechSynthesis' in window ? speechSynthesis.getVoices().filter((q) => /^ru/i.test(q.lang)) : []; return v.find((q) => q.localService) ?? v[0] ?? null; }; // сначала голос самого устройства: он не отправляет текст в интернет
 const estGolos = () => { golosa.hidden = !golos(); net.hidden = Boolean(golos()); };
 let hod = 0; // растёт при каждой остановке: отложенные шаги прежней диктовки больше не срабатывают
 let taymer = 0;

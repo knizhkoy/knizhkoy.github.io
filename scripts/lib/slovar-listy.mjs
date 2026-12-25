@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { vSvg } from '../../site/js/engine/list.js';
 import { shirina } from '../../site/js/engine/shirina.js';
+import { slovV } from '../../site/js/engine/zamer.js';
 import { SLOVA, VYRAZHENIYA, klass, poNedelyam } from '../../site/js/engine/slovar.js';
 import { diktant, kartochki, propuski, shirinaSlova, slovo, spisok } from '../../site/js/engine/slovar-list.js';
 import { DIKTANTY } from './slovar-diktanty.mjs';
@@ -71,7 +72,7 @@ function teksty(k, m = 1) {
   const [size, shag] = [5.4 * m, 7.6 * m];
   const bloki = DIKTANTY.filter((d) => d.k === k).map((d) => {
     const [stroki, slova] = [razbit(d.t, 180, size), razbit(`Словарные слова: ${d.slova.join(', ')}.`, 180, 4.4)];
-    const out = `${text(d.n, 15, y, 6.4, 'b l')}${text(`${d.t.split(/\s+/).length} слов`, 195, y, 4.4, 's', ' style="text-anchor:end"')}${stroki.map((s, i) => text(s, 15, f1(y + 9 + i * shag), f1(size), 'l')).join('')}${slova.map((s, i) => text(s, 15, f1(y + 9 + stroki.length * shag + 1 + i * 6), 4.4, 's l')).join('')}`;
+    const out = `${text(d.n, 15, y, 6.4, 'b l')}${text(`${slovV(d.t.split(/\s+/).length)}`, 195, y, 4.4, 's', ' style="text-anchor:end"')}${stroki.map((s, i) => text(s, 15, f1(y + 9 + i * shag), f1(size), 'l')).join('')}${slova.map((s, i) => text(s, 15, f1(y + 9 + stroki.length * shag + 1 + i * 6), 4.4, 's l')).join('')}`;
     y += 9 + stroki.length * shag + slova.length * 6 + 13 * m;
     return out;
   }).join('');
@@ -112,7 +113,7 @@ const poKlassu = (k) => {
     { id: `slovar-${k}`, r: `k${k}`, n: `${imya}: список`, alt: 'слова по алфавиту с ударениями, трудные буквы выделены цветом', t: `Список: ${SKOLKO[k]} слов на одном листе`, listy: () => spisok(slova, imya).map(list) },
     { id: `slovar-${k}-nedeli`, r: `k${k}`, n: `${imya} по неделям`, alt: 'таблица: номер недели, слова и клетка для отметки', t: `По неделям: ${nedel} недель, по ${k === 1 ? 'пять' : k === 3 ? 'пять-шесть' : 'шесть'} слов`, listy: () => [nedeli(k, V_NEDELYU[k])] },
     { id: `slovar-${k}-propuski`, r: `k${k}`, n: `${imya} с пропущенными буквами`, alt: 'слова с пропусками и строки, чтобы написать слово целиком', t: (n) => `Вставь буквы: ${SKOLKO[k]} слов, ${listov(n)} с ответами`, listy: () => propuski(slova, imya).map(list) },
-    { id: `slovar-${k}-kartinki`, r: `k${k}`, n: `${imya} в картинках`, alt: 'цветные картинки, под каждой слово с выделенной буквой', t: (n) => `Карточки с картинками: ${kart} слов, ${listov(n)}`, listy: () => sKartinkami(k) },
+    { id: `slovar-${k}-kartinki`, r: `k${k}`, n: `${imya} в картинках`, alt: 'цветные картинки, под каждой слово с выделенной буквой', t: (n) => `Карточки с картинками: ${slovV(kart)}, ${listov(n)}`, listy: () => sKartinkami(k) },
     { id: `slovar-${k}-podpishi`, r: `k${k}`, n: `Подпиши картинки, ${k} класс`, alt: 'те же картинки, под каждой пустая строка', t: (n) => `Подпиши картинки: ${listov(n)}`, listy: () => sKartinkami(k, true) },
     { id: `slovar-${k}-kartochki`, r: `k${k}`, n: `${imya}: карточки`, alt: 'двадцать четыре карточки с крупными словами', t: (n) => `Двусторонние карточки: слово и пропуск, ${listov(n)}`, listy: () => kartochki(slova).map(list) },
     { id: `slovar-${k}-diktant`, r: `k${k}`, n: `Словарный диктант, ${k} класс`, alt: 'пронумерованные строки, место для отметки и работы над ошибками', t: (n) => `Словарный диктант: бланки и слова с предложениями, ${listov(n)}`, listy: () => diktant(slova, imya).map(list) },
