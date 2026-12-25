@@ -1,0 +1,37 @@
+/* Словарные слова: тренажёр, списки по классам и предпросмотр своих листов */
+.slovar { margin: 14px 0 22px; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.slovar-vybor { display: grid; gap: 10px; }
+.slovar-vybor label { display: grid; gap: 4px; font-weight: 600; }
+.slovar-vybor select { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+#sl-schet { margin: 14px 0 6px; text-align: center; font-weight: 700; }
+#sl-pole { display: grid; align-content: center; justify-items: center; gap: 10px; min-height: 330px; padding: 12px; background: #fffdf3; text-align: center; }
+#sl-pole p { margin: 0; }
+#sl-pole img { display: block; width: 160px; height: 160px; border-radius: 8px; background: #fff; }
+#sl-pole .slovo { font: 700 clamp(1.7rem, 8vw, 3rem) / 1.25 "PT Sans", Onest, sans-serif; letter-spacing: .02em; overflow-wrap: anywhere; }
+#sl-pole .slovo b, #sl-itog b, .slova b { color: #b30062; }
+.slova i, #sl-pole .slovo i, #sl-itog i { position: relative; font-style: normal; }
+.slova i::after, #sl-pole .slovo i::after, #sl-itog i::after { content: ""; position: absolute; left: 50%; top: .1em; width: .07em; height: .2em; background: #121212; transform: rotate(35deg); }
+#sl-pole .pusto { display: inline-block; min-width: .8em; margin: 0 .06em; border-bottom: 3px solid #8a8a8a; color: transparent; line-height: 1; }
+#sl-pole .teper { border-color: #b30062; background: #ffe9a6; }
+#sl-pole .da { color: #1d7a37; }
+#sl-pole .vybor { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.article #sl-pole .btn { margin: 0; }
+#sl-pole [data-b] { min-width: 72px; min-height: 60px; font-size: 1.7em; font-weight: 700; }
+#sl-pole .mimo { border-color: #d81e45; background: #fdecef; color: #d81e45; opacity: 1; }
+.napisat { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 10px; }
+.napisat label { display: grid; gap: 4px; font-weight: 600; text-align: left; }
+.napisat input { width: min(300px, 62vw); box-sizing: border-box; min-height: 50px; padding: 6px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: 700 1.35em "PT Sans", Onest, sans-serif; }
+#sl-otvet { min-height: 1.6em; margin: 10px 0 0; text-align: center; }
+.article .slovar-niz { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0 0; }
+.article .slovar-niz .btn, .article #sl-itog .btn { margin: 0; }
+#sl-itog { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; }
+#sl-itog p { margin: 0 0 8px; }
+.slova { columns: 7.8em 5; column-gap: 18px; margin: 14px 0 18px; padding: 0; list-style: none; font: 1.12em / 1.7 "PT Sans", Onest, sans-serif; }
+.article .slova li { margin: 0; break-inside: avoid; }
+.slovar-listy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 620px; margin: 16px 0; padding: 0; list-style: none; }
+.article .slovar-listy li { margin: 0; }
+.slovar-listy svg { display: block; width: 100%; height: auto; border: 1px solid #c9c5b8; background: #fff; font-family: "PT Sans", Onest, sans-serif; }
+.slovar-knopki { display: flex; flex-wrap: wrap; gap: 10px; }
+.article .slovar-knopki > .btn { margin: 0; }
+@media (min-width: 720px) { .slovar-vybor { grid-template-columns: 1fr 1.4fr 1fr; } }
+@media (max-width: 640px) { .slovar { padding: 10px; } #sl-pole { min-height: 300px; padding: 10px 6px; } }

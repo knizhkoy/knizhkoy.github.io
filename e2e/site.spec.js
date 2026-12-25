@@ -2256,6 +2256,45 @@ test('Таблицы Шульте: таймер, ошибка, серия из �
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(3);
 });
 
+test('Словарные слова: вставить буквы, ошибка остаётся в трудных, написать по памяти, свои слова в PDF', async ({ page }) => {
+  const { SLOVA, mesta } = await import('../site/js/engine/slovar.js');
+  await page.goto('shablony/slovarnye-slova/?klass=1');
+  await expect(page.locator('#sl-klass')).toHaveValue('1');
+  await page.selectOption('#sl-skolko', '5');
+  const [schet, pole] = [page.locator('#sl-schet'), page.locator('#sl-pole')];
+  for (let n = 1; n <= 5; n++) {
+    await expect(schet).toHaveText(`Слово ${n} из 5`);
+    // Слово узнаём по виду с пропусками: у похожих слов набор кнопок и буквы вокруг разные
+    const vid = async () => (await pole.locator('.slovo').innerHTML()).replace(/<span[^>]*>\?<\/span>/g, '?').replace(/<[^>]+>/g, '');
+    const maska = await vid();
+    const q = SLOVA.filter((s) => s.k === 1).find((s) => { let t = ''; for (let i = 0; i < s.s.length; i++) { const m = mesta(s).find((x) => i >= x.i && i < x.i + x.n); if (!m) t += s.s[i]; else if (i === m.i) t += '?'; } return t === maska; });
+    for (const [i, m] of mesta(q).entries()) {
+      if (n === 1 && !i) { await pole.locator('[data-b]').filter({ hasNotText: new RegExp(`^${m.verno}$`) }).first().click(); await expect(page.locator('#sl-otvet')).toContainText('Не эта.'); }
+      await pole.locator(`[data-b="${m.verno}"]`).click();
+    }
+    await pole.locator('[data-dalshe]').click();
+  }
+  await expect(schet).toHaveText('Готово: верно 4 из 5');
+  await expect(page.locator('#sl-itog')).toContainText('«4»');
+  await expect(page.locator('#sl-klass option[value="moi"]')).toHaveText('Мои трудные слова (1)');
+  await page.selectOption('#sl-klass', 'moi');
+  await page.selectOption('#sl-kak', 'zapomnit');
+  await expect(schet).toHaveText('Слово 1 из 1');
+  const slovo = (await pole.locator('.slovo').innerText()).trim();
+  await pole.locator('input').fill(slovo, { timeout: 9000 });
+  await pole.locator('[type="submit"]').click();
+  await expect(page.locator('#sl-otvet')).toContainText('Верно!');
+  await page.selectOption('#slovar-form [name="klass"]', 'svoi');
+  await page.selectOption('#slovar-form [name="vid"]', 'kartochki');
+  await page.fill('#slovar-form [name="svoi"]', 'корова\nк(о)мпьютер');
+  await expect(page.locator('#slovar-note')).toContainText('2 слова');
+  const wait = page.waitForEvent('download');
+  await page.click('#slovar-form [type="submit"]');
+  const file = await wait;
+  expect(file.suggestedFilename().replace(/_/g, ' ')).toBe('Словарные слова. Карточки.pdf');
+  expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(2);
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2515,7 +2554,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях
