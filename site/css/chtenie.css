@@ -1,0 +1,35 @@
+/* Техника чтения: секундомер, текст по словам, результат */
+.cht { margin: 14px 0 22px; padding: 14px 16px 16px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.cht label { display: grid; gap: 4px; font-weight: 600; }
+.cht label[hidden], .cht form[hidden] { display: none; }
+.cht-vybor { display: grid; gap: 10px; margin-bottom: 10px; }
+.cht select, .cht textarea, .cht input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+.cht textarea { resize: vertical; line-height: 1.6; }
+.cht-vremya { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+#ch-vremya { min-width: 2.6em; font-size: 1.7em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cht-vremya div { flex: 1; height: 8px; border-radius: 4px; background: #f0ece0; overflow: hidden; }
+.cht-vremya i { display: block; width: 0; height: 100%; background: #2f7d4f; }
+#ch-schet { min-height: 3em; margin: 0 0 10px; font-weight: 700; }
+.article .cht-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.article .cht-knopki .btn { margin: 0; }
+#ch-pole { padding: 6px 0; font: 1.35em / 1.85 "PT Sans", Onest, sans-serif; overflow-wrap: anywhere; }
+#ch-pole[data-klass="1"] { font-size: 1.75em; }
+#ch-pole[data-klass="2"] { font-size: 1.5em; }
+#ch-pole p { margin: 0 0 .6em; }
+#ch-pole .sl { padding: .1em 0; border-radius: 4px; }
+#ch-pole .sl { cursor: pointer; }
+#ch-pole[data-hod="vybor"] { background: #fffdf3; box-shadow: 0 0 0 8px #fffdf3; }
+#ch-pole .oshibka { background: #ffd9df; box-shadow: inset 0 -3px #c4183c; }
+#ch-pole .posle { color: #767676; }
+#ch-rukoy { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 0 0 12px; }
+#ch-rukoy label { flex: 1 1 12em; }
+#ch-rukoy .btn { margin: 0; }
+#ch-itog { margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; }
+#ch-itog p { margin: 0 0 8px; }
+.ch-chislo b { font-size: 2em; line-height: 1; }
+#ch-zapisi { margin: 14px 0 0; }
+.ch-tekst { font: 1.2em / 1.75 "PT Sans", Onest, sans-serif; }
+.ch-karta { display: flex; gap: 16px; align-items: flex-start; }
+.ch-karta img { flex: none; width: 130px; height: 130px; border-radius: 8px; }
+@media (min-width: 720px) { .cht-vybor { grid-template-columns: 1fr 2fr; } #ch-schet { min-height: 1.5em; } }
+@media (max-width: 640px) { .cht { padding: 10px; } .ch-karta { display: flow-root; } .ch-karta img { float: right; width: 104px; height: 104px; margin: 0 0 8px 12px; } #ch-pole[data-klass="1"] { font-size: 1.55em; } }

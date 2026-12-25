@@ -1,29 +1,10 @@
 // Листы страниц «Диктанты»: к каждому тексту лист взрослому (текст, трудные слова, ответы) и лист ученику (линейки и задания); отдельно бланки.
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { shirina } from '../../site/js/engine/shirina.js';
 import { DIKTANTY } from '../../site/js/engine/diktanty-teksty.js';
 import { P, rule, sheet, text } from './listy.mjs';
-import { karandash, listok, stol } from './stol.mjs';
+import { karandash, stol } from './stol.mjs';
+import { SHAPKA, VPRAVO, abzac, f1, kartinka, naStole, slov, tablica, vpisat, zagolovok, zagruzit } from './listy-teksta.mjs';
 
-const f1 = (v) => Number(v.toFixed(2));
-const slov = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'слово' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'слова' : 'слов'}`;
-const vpisat = (t, x, y, size, w, cls = 'b') => text(t, x, y, f1(Math.min(size, (size * w) / shirina(t, size, /b/.test(cls)))), cls);
-const razbit = (t, w, size) => { const out = ['']; for (const s of t.split(' ')) { const proba = `${out.at(-1)} ${s}`.trim(); if (out.at(-1) && shirina(proba, size) > w) out.push(s); else out[out.length - 1] = proba; } return out; };
-/** Абзац: рисунок и нижняя граница. */
-const abzac = (t, x, y, w, size, shag, cls = 'l') => { const r = razbit(t.replace(/(^| )([А-ЯЁа-яё]{1,2}) /g, '$1$2\u00a0'), w, size); return [r.map((s, i) => text(s, x, f1(y + i * shag), size, cls)).join(''), y + r.length * shag]; };
-const VPRAVO = ' style="text-anchor:end"';
-
-/* ---------- Картинки: webp со страницы в PDF превращаются в JPEG ---------- */
-const jpeg = new Map();
-export async function gotovit() {
-  const { chromium } = createRequire(import.meta.url)('@playwright/test');
-  const b = await chromium.launch({ channel: 'msedge' });
-  const p = await b.newPage();
-  for (const r of new Set(DIKTANTY.map((d) => d.r))) jpeg.set(r, await p.evaluate(async (src) => { const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 400, 400); g.drawImage(im, 0, 0, 400, 400); return c.toDataURL('image/jpeg', 0.8); }, `data:image/webp;base64,${readFileSync(`site/shablony/diktanty/kartinki/${r}.webp`).toString('base64')}`));
-  await b.close();
-}
-const kartinka = (r, x, y, a) => `<image href="${jpeg.get(r)}" x="${x}" y="${y}" width="${a}" height="${a}"/>`;
+export const gotovit = () => zagruzit('diktanty', DIKTANTY.map((d) => d.r));
 
 /* ---------- Лист взрослому ---------- */
 const KAK = ['Прочитайте весь текст: ребёнок слушает и не пишет.', 'Диктуйте по предложению, длинное делите на части.', 'Записал предложение, прочитайте его ещё раз.', 'В конце прочитайте всё с паузами и дайте время проверить.'];
@@ -70,7 +51,6 @@ function lineika(y, n, uzkaya) {
   }).join('');
   return [`${uzkaya ? `<path d="${kosye}" fill="none" stroke="#c9d8ea" stroke-width=".25"/>` : ''}<path d="${linii}" fill="none" stroke="#8fa9c9" stroke-width=".3"/>`, niz];
 }
-const SHAPKA = `${text('Имя', 12, 18, 5, 'l')}${rule(22, 128, 18.6)}${text('Дата', 136, 18, 5, 'l')}${rule(148, 198, 18.6)}`;
 const podval = (otmetka = true) => `${text('Ошибок', 12, 284, 5, 'l')}${rule(30, 60, 284.6)}${otmetka ? `${text('Отметка', 68, 284, 5, 'l')}${rule(88, 118, 284.6)}` : ''}`;
 function ucheniku(d) {
   const uzkaya = d.k < 3;
@@ -90,16 +70,7 @@ function ucheniku(d) {
 }
 
 /* ---------- Бланки ---------- */
-const zagolovok = (t, chto) => `${vpisat(t, 105, 18, 8.6, 184)}${chto ? vpisat(chto, 105, 25.6, 4.6, 184, 's') : ''}`;
 const blank = (uzkaya) => sheet(P, `${SHAPKA}${text('Диктант', 105, 30, 7)}${lineika(34, uzkaya ? 19 : 26, uzkaya)[0]}${podval()}`);
-function tablica(t, chto, kol, strok, h) {
-  const [x0, y0, w] = [12, 34, kol.reduce((s, q) => s + q[1], 0)];
-  let x = x0;
-  const verh = kol.map((q) => { x += q[1]; return vpisat(q[0], f1(x - q[1] / 2), y0 + 6.6, 4.4, q[1] - 3); }).join('');
-  x = x0;
-  const vert = kol.slice(0, -1).map((q) => { x += q[1]; return `M${x} ${y0}v${f1(10 + h * strok)}`; }).join('');
-  return sheet(P, `${zagolovok(t, chto)}<rect x="${x0}" y="${y0}" width="${w}" height="10" fill="#fff3c9"/><path d="M${x0} ${y0}h${w}v${f1(10 + h * strok)}h${-w}Z${Array.from({ length: strok }, (_, i) => `M${x0} ${f1(y0 + 10 + i * h)}h${w}`).join('')}${vert}" fill="none" stroke="#8a8a8a" stroke-width=".3"/>${verh}`);
-}
 const oshibki = () => tablica('Работа над ошибками', 'Напиши слово верно, вспомни правило и придумай ещё два слова на это же правило', [['Слово без ошибки', 46], ['Какое правило', 52], ['Проверочное слово', 40], ['Мои примеры', 48]], 12, 19.6);
 const dnevnik = () => tablica('Дневник диктантов', 'Записывай каждый диктант: сразу видно, что ошибок становится меньше', [['Дата', 24], ['Диктант', 58], ['Слов', 16], ['Ошибок', 18], ['Отметка', 20], ['Что повторить', 50]], 22, 10.8);
 const SHAGI = [
@@ -125,7 +96,6 @@ const BLANKI = [
   { id: 'diktant-dnevnik', r: 'blanki', n: 'Дневник диктантов', alt: 'таблица на двадцать два диктанта: дата, ошибки, отметка, что повторить', t: 'Дневник диктантов на 22 записи', listy: () => [dnevnik()] },
 ];
 const po = (id) => DIKTANTY.find((q) => q.id === id);
-const naStole = (x, y, w, ug, svg) => listok(x, y, w, (w * 297) / 210, ug, `<g transform="translate(${-w / 2} ${(-w * 297) / 420}) scale(${w / 210})">${svg.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`);
 const glavnaya = (a, b, c) => () => stol(`${naStole(436, 190, 188, 6, ucheniku(po(b)))}${naStole(106, 192, 186, -6, vzroslomu(po(c)))}${naStole(272, 186, 220, 1, vzroslomu(po(a)))}${karandash(18, 330, -14, '#2f7d4f')}`);
 const karta = (r, podpis) => () => `<svg width="480" height="480" viewBox="0 0 120 120"><rect width="120" height="120" fill="#ffd200"/><rect x="10" y="10" width="100" height="100" rx="3" fill="#fff" stroke="#222" stroke-width="1"/>${kartinka(r, 29, 13, 62)}<path d="M18 84H102M18 101H102" stroke="#8fa9c9" stroke-width=".8"/>${text(podpis, 60, 98, 16)}</svg>`;
 /** Четыре страницы: папка → листы и картинки. */
