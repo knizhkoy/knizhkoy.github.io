@@ -7,6 +7,9 @@ const lishnie = (vse, n, mozhno, nadpis, uzhe) => { const est = new Set([uzhe]);
 const varianty = (da, net, nadpis, h) => peremeshat([{ t: nadpis(da), verno: true }, ...net.map((q) => ({ t: nadpis(q), verno: false, h: h(q) }))]);
 const obshchee = (a = [], b = []) => a.some((x) => b.includes(x));
 
+/** Викторина: верный ответ стоит то первым, то вторым, то третьим, но для одного вопроса всегда одинаково. */
+export const triVarianta = (q) => { const v = [q.da, ...q.net]; const s = (q.v.length + q.f.length) % 3; return [...v.slice(s), ...v.slice(0, s)]; };
+
 /* ---------- Фразеологизмы ---------- */
 const drugoySmysl = (q) => (x) => x.f !== q.f && x.s !== q.s && !obshchee(x.g, q.g);
 /** Последнее слово и всё, что перед ним. Короткое начало («на совесть») для задания не годится. */

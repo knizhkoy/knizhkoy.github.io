@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Викторина для детей с вопросами и ответами: 15 тем | Книжкой</title>
+<meta name="description" content="225 вопросов с тремя вариантами, ответами и пояснениями: животные, космос, сказки, Россия, Новый год. Для детей 5–11 лет, игра на экране и листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/sbornik.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/viktoriny/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/viktoriny/">
+<meta property="og:title" content="Викторина для детей с вопросами и ответами: 15 тем">
+<meta property="og:description" content="225 вопросов с тремя вариантами, ответами и пояснениями: животные, космос, сказки, Россия, Новый год. Для детей 5–11 лет, игра на экране и листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-viktoriny.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Викторина для детей с ответами","item":"https://xn--f1adebcpk.xn--p1ai/shablony/viktoriny/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Викторина для детей с ответами</h1>
+  <p>225 вопросов на 15 тем. К каждому три варианта, верный ответ и короткий интересный факт. Можно играть прямо на экране, читать вопросы вслух или распечатать листы для класса и праздника. Для детей от 5 до 11 лет, бесплатно и без регистрации.</p>
+  <p>Скоро праздник: <a href="#novyy-god">новогодняя викторина</a>, 15 вопросов с ответами.</p>
+  <p>Сразу к нужному: <a href="#igrat">играть на экране</a>, <a href="#temy">темы</a>, <a href="#nayti">собрать свою викторину</a>, <a href="#spisok">все вопросы</a>, <a href="#kak">как провести</a>, <a href="#igry">пять игр</a>, <a href="#listy">листы для печати</a>.</p>
+
+  <h2 id="igrat">Играть на экране</h2>
+  <div class="sostav">
+    <div class="sostav-vybor">
+      <label>Тема <select id="tr-nabor"><option value="vse" selected>Все темы</option><option value="14">Новый год</option><option value="0">Животные</option><option value="1">Птицы</option><option value="2">Растения</option><option value="3">Море</option><option value="4">Космос</option><option value="5">Россия</option><option value="6">Города и страны</option><option value="7">Народные сказки</option><option value="8">Сказки Пушкина</option><option value="9">Русский язык</option><option value="10">Математика и смекалка</option><option value="11">Тело человека и здоровье</option><option value="12">Профессии</option><option value="13">Времена года и праздники</option></select></label>
+      <label>Возраст <select id="tr-klass"><option value="vse" selected>Любой</option><option value="1">5–7 лет</option><option value="2">7–9 лет</option><option value="3">9–11 лет</option></select></label>
+      <label>Сколько <select id="tr-skolko"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label>
+    </div>
+    <p id="tr-schet" role="status">Загружаем вопросы…</p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+  <p>После ответа видно, почему он верный. В конце можно повторить только те вопросы, где вышла ошибка.</p>
+
+  <h2 id="temy">Викторины по темам</h2>
+  <ul class="pics">
+    <li><img src="kartinki/yolka.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#novyy-god">Новогодняя викторина</a></span></li>
+    <li><img src="kartinki/lisa.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#zhivotnye">Викторина о животных</a></span></li>
+    <li><img src="kartinki/snegir.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#pticy">Викторина о птицах</a></span></li>
+    <li><img src="kartinki/romashka.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#rasteniya">Викторина о растениях</a></span></li>
+    <li><img src="kartinki/rybka.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#more">Викторина о море</a></span></li>
+    <li><img src="kartinki/raketa.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#kosmos">Викторина о космосе</a></span></li>
+    <li><img src="kartinki/matryoshka.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#rossiya">Викторина о России</a></span></li>
+    <li><img src="kartinki/globus.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#goroda-i-strany">Викторина о городах и странах</a></span></li>
+    <li><img src="kartinki/kniga-skazok.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#narodnye-skazki">Викторина по народным сказкам</a></span></li>
+    <li><img src="kartinki/pero.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#skazki-pushkina">Викторина по сказкам Пушкина</a></span></li>
+    <li><img src="kartinki/tetrad.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#russkiy-yazyk">Викторина по русскому языку</a></span></li>
+    <li><img src="kartinki/schyoty.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#matematika">Викторина по математике</a></span></li>
+    <li><img src="kartinki/serdce.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#telo-i-zdorovye">Викторина о здоровье</a></span></li>
+    <li><img src="kartinki/vrach.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#professii">Викторина о профессиях</a></span></li>
+    <li><img src="kartinki/osen.webp" width="400" height="400" alt="" loading="lazy"><span><a href="#vremena-goda">Викторина о временах года</a></span></li>
+  </ul>
+
+  <h2 id="nayti">Собрать свою викторину</h2>
+  <div class="sostav">
+    <form id="sb-forma" data-razdel="vikt" autocomplete="off">
+      <div class="sostav-vybor">
+        <label>Слово <input type="text" name="q" maxlength="40" autocapitalize="none" placeholder="планета"></label>
+        <label>Тема <select name="t"><option value="vse" selected>Все темы</option><option value="0">Животные</option><option value="1">Птицы</option><option value="2">Растения</option><option value="3">Море</option><option value="4">Космос</option><option value="5">Россия</option><option value="6">Города и страны</option><option value="7">Народные сказки</option><option value="8">Сказки Пушкина</option><option value="9">Русский язык</option><option value="10">Математика и смекалка</option><option value="11">Тело человека и здоровье</option><option value="12">Профессии</option><option value="13">Времена года и праздники</option><option value="14">Новый год</option></select></label>
+        <label>Возраст <select name="k"><option value="vse" selected>Любой</option><option value="1">5–7 лет</option><option value="2">7–9 лет</option><option value="3">9–11 лет</option></select></label>
+      </div>
+      <p class="sostav-knopki"><button type="submit" class="btn primary">Показать в списке</button> <button type="button" class="btn" id="sb-sluchay">Случайный вопрос</button> <button type="button" class="btn" id="sb-pdf">Скачать лист PDF</button></p>
+    </form>
+    <div><p id="sb-note" role="status">Загружаем…</p></div>
+    <div id="sb-karta" class="sostav-otvet" role="status" hidden></div>
+  </div>
+  <p>Выберите тему и возраст или впишите слово. «Скачать лист PDF» соберёт все подошедшие вопросы, а ответы положит на отдельный лист для ведущего.</p>
+
+  <h2 id="spisok">Вопросы викторины с ответами</h2>
+  <p>В каждой теме 15 вопросов: первые пять для детей 5–7 лет, следующие для 7–9 и последние для 9–11 лет.</p>
+  <section data-razd>
+    <h3 id="novyy-god">Новогодняя викторина для детей</h3>
+    <p><a href="viktorina-novyy-god.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="210"><p><b>Кто приносит детям подарки под Новый год в России?</b></p><p>а) Домовой<br>б) Дед Мороз<br>в) Водяной</p><details><summary>Ответ</summary><p><b>Дед Мороз</b>. Вместе с Дедом Морозом на праздник приходит его внучка Снегурочка.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="211"><p><b>Из чего лепят снеговика?</b></p><p>а) Из песка<br>б) Из ваты<br>в) Из снега</p><details><summary>Ответ</summary><p><b>Из снега</b>. Лучше всего лепится влажный снег: он немного подтаял, и снежинки держатся друг за друга.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="212"><p><b>Какой месяц идёт сразу после декабря?</b></p><p>а) Февраль<br>б) Ноябрь<br>в) Январь</p><details><summary>Ответ</summary><p><b>Январь</b>. С первого дня января начинается новый календарный год.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="213"><p><b>Чем украшают новогоднюю ёлку?</b></p><p>а) Ложками и вилками<br>б) Валенками<br>в) Шарами и гирляндами</p><details><summary>Ответ</summary><p><b>Шарами и гирляндами</b>. Раньше на ветки вешали яблоки, орехи и пряники.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="214"><p><b>Кто такая Снегурочка в народной сказке?</b></p><p>а) Дочка Водяного<br>б) Подруга Бабы-Яги<br>в) Девочка из снега</p><details><summary>Ответ</summary><p><b>Девочка из снега</b>. В сказке бездетные старик и старуха слепили себе дочку из снега.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="215"><p><b>Какой город называют родиной Деда Мороза?</b></p><p>а) Суздаль<br>б) Тулу<br>в) Великий Устюг</p><details><summary>Ответ</summary><p><b>Великий Устюг</b>. Великий Устюг находится в Вологодской области, туда приходят письма со всей страны.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="216"><p><b>Сколько раз бьют кремлёвские куранты в полночь?</b></p><p>а) Десять<br>б) Двадцать четыре<br>в) Двенадцать</p><details><summary>Ответ</summary><p><b>Двенадцать</b>. Куранты – это часы на Спасской башне Московского Кремля.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="217"><p><b>Какие цветы падчерица искала зимой в сказке С. Я. Маршака «Двенадцать месяцев»?</b></p><p>а) Подснежники<br>б) Ромашки<br>в) Васильки</p><details><summary>Ответ</summary><p><b>Подснежники</b>. Братья-месяцы ненадолго уступили место Апрелю, и на поляне расцвели цветы.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="218"><p><b>Кто сочинил музыку к балету «Щелкунчик»?</b></p><p>а) П. И. Чайковский<br>б) М. И. Глинка<br>в) С. С. Прокофьев</p><details><summary>Ответ</summary><p><b>П. И. Чайковский</b>. Впервые балет показали в Петербурге в декабре 1892 года.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="219"><p><b>Какое хвойное дерево на зиму сбрасывает иголки?</b></p><p>а) Сосна<br>б) Лиственница<br>в) Ель</p><details><summary>Ответ</summary><p><b>Лиственница</b>. Осенью её мягкая хвоя желтеет и опадает, а весной вырастает новая.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="220"><p><b>Какой царь велел праздновать Новый год 1 января?</b></p><p>а) Иван Грозный<br>б) Александр Второй<br>в) Пётр Первый</p><details><summary>Ответ</summary><p><b>Пётр Первый</b>. По его указу 1 января встретили 1700 год, а раньше в России год начинался 1 сентября.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="221"><p><b>В какой стране подарки детям приносит старушка Бефана?</b></p><p>а) В Норвегии<br>б) В Мексике<br>в) В Италии</p><details><summary>Ответ</summary><p><b>В Италии</b>. Она приходит в ночь на 6 января и оставляет подарки в чулках.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="222"><p><b>Как зовут финского Деда Мороза?</b></p><p>а) Пер-Ноэль<br>б) Синтерклаас<br>в) Йоулупукки</p><details><summary>Ответ</summary><p><b>Йоулупукки</b>. Пер-Ноэль приходит к детям во Франции, а Синтерклаас – в Нидерландах.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="223"><p><b>Что по обычаю съедают в Испании под бой часов в новогоднюю ночь?</b></p><p>а) 12 блинов<br>б) 12 мандаринов<br>в) 12 виноградин</p><details><summary>Ответ</summary><p><b>12 виноградин</b>. По одной ягоде на каждый удар часов.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="224"><p><b>Какая из этих стран встречает Новый год раньше остальных?</b></p><p>а) Кирибати<br>б) Исландия<br>в) Бразилия</p><details><summary>Ответ</summary><p><b>Кирибати</b>. Часть островов Кирибати в Тихом океане живёт на 14 часов впереди всемирного времени.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="zhivotnye">Викторина о животных</h3>
+    <p><a href="viktorina-zhivotnye.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="0"><p><b>Кого легко узнать по очень длинной шее?</b></p><p>а) Бегемота<br>б) Жирафа<br>в) Зебру</p><details><summary>Ответ</summary><p><b>Жирафа</b>. Жираф может доставать листья высоко над землёй благодаря длинной шее и ногам.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="1"><p><b>У какого зверя на спине иголки, а на животе нет иголок?</b></p><p>а) У крота<br>б) У зайца<br>в) У ежа</p><details><summary>Ответ</summary><p><b>У ежа</b>. Брюшко ежа покрыто волосами, а иглы растут на спине и боках.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="2"><p><b>Кто может построить плотину из веток на речке?</b></p><p>а) Выдра<br>б) Ондатра<br>в) Бобр</p><details><summary>Ответ</summary><p><b>Бобр</b>. Бобры сооружают плотины из веток, древесины и грязи, чтобы поддерживать подходящий уровень воды.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="3"><p><b>Какое растение особенно любит большая панда?</b></p><p>а) Клён<br>б) Крапиву<br>в) Бамбук</p><details><summary>Ответ</summary><p><b>Бамбук</b>. Большая панда питается преимущественно бамбуком, хотя относится к семейству медвежьих.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="4"><p><b>Какой зверь передвигается по земле большими прыжками на мощных задних лапах?</b></p><p>а) Кабан<br>б) Кенгуру<br>в) Носорог</p><details><summary>Ответ</summary><p><b>Кенгуру</b>. У многих кенгуру длинные задние ступни помогают отталкиваться от земли при прыжке.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="5"><p><b>У кого из этих кошек полосы, а не пятна на шерсти?</b></p><p>а) У гепарда<br>б) У тигра<br>в) У леопарда</p><details><summary>Ответ</summary><p><b>У тигра</b>. Рисунок полос у каждого тигра свой, поэтому по нему можно различать зверей.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="6"><p><b>У кого из этих диких кошек есть заметные чёрные кисточки на ушах?</b></p><p>а) У рыси<br>б) У пумы<br>в) У льва</p><details><summary>Ответ</summary><p><b>У рыси</b>. У обыкновенной рыси широкие покрытые шерстью лапы помогают ходить по глубокому снегу.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="7"><p><b>Кто быстрее всех из перечисленных зверей бегает на короткой дистанции?</b></p><p>а) Гепард<br>б) Волк<br>в) Зебра</p><details><summary>Ответ</summary><p><b>Гепард</b>. При коротком рывке гепард способен разогнаться примерно до 100 км/ч.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="8"><p><b>Какой из этих зверей запасает орехи и семена в укромных местах?</b></p><p>а) Хорёк<br>б) Белка<br>в) Лиса</p><details><summary>Ответ</summary><p><b>Белка</b>. Некоторые беличьи делают запасы пищи в земле или других укрытиях.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="9"><p><b>Какого цвета кожа белого медведя под шерстью?</b></p><p>а) Чёрная<br>б) Белая<br>в) Розовая</p><details><summary>Ответ</summary><p><b>Чёрная</b>. Волоски его меха не содержат красящего пигмента, хотя зверь выглядит белым.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="10"><p><b>Какое из этих млекопитающих способно к настоящему машущему полёту?</b></p><p>а) Летучая мышь<br>б) Белка-летяга<br>в) Шерстокрыл</p><details><summary>Ответ</summary><p><b>Летучая мышь</b>. Летяги планируют, а рукокрылые активно машут крыльями.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="11"><p><b>С каким животным жираф состоит в одном семействе?</b></p><p>а) Антилопа гну<br>б) Верблюд<br>в) Окапи</p><details><summary>Ответ</summary><p><b>Окапи</b>. У окапи нет столь длинной шеи, как у жирафа, хотя они близкие родственники.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="12"><p><b>Как иначе называют североамериканского чёрного медведя?</b></p><p>а) Гималайский медведь<br>б) Гризли<br>в) Барибал</p><details><summary>Ответ</summary><p><b>Барибал</b>. У барибалов встречается также бурая и даже светлая окраска шерсти.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="13"><p><b>Какой из этих зверей не относится к семейству медвежьих?</b></p><p>а) Малая панда<br>б) Бурый медведь<br>в) Белый медведь</p><details><summary>Ответ</summary><p><b>Малая панда</b>. Малая панда тоже ест много бамбука, но принадлежит к своему семейству пандовых.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="14"><p><b>Зачем бобру особенно густой подшёрсток?</b></p><p>а) Чтобы уменьшать потерю тепла в воде<br>б) Чтобы удерживать ветки<br>в) Чтобы громче подавать голос</p><details><summary>Ответ</summary><p><b>Чтобы уменьшать потерю тепла в воде</b>. Вода отводит тепло от тела быстрее воздуха, и плотный мех помогает полуводным зверям сохранять его.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="pticy">Викторина о птицах</h3>
+    <p><a href="viktorina-pticy.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="15"><p><b>Что покрывает тело птицы?</b></p><p>а) Шерсть<br>б) Чешуя по всему телу<br>в) Перья</p><details><summary>Ответ</summary><p><b>Перья</b>. Перья помогают птице не только летать, но и сохранять тепло.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="16"><p><b>Какая очень крупная птица не умеет летать, зато отлично бегает?</b></p><p>а) Аист<br>б) Страус<br>в) Журавль</p><details><summary>Ответ</summary><p><b>Страус</b>. Страус не прячет голову в песок при опасности, хотя существует такая легенда.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="17"><p><b>Какая из этих птиц хорошо плавает и ныряет за рыбой?</b></p><p>а) Воробей<br>б) Синица<br>в) Пингвин</p><details><summary>Ответ</summary><p><b>Пингвин</b>. Пингвины гребут крыльями, похожими на ласты, а за воздухом всплывают.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="18"><p><b>Кого можно узнать по розовым перьям и длинной изогнутой шее?</b></p><p>а) Цаплю<br>б) Пеликана<br>в) Фламинго</p><details><summary>Ответ</summary><p><b>Фламинго</b>. Фламинго часто опускает голову в воду необычным образом, перевернув клюв.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="19"><p><b>Какая птица выдалбливает отверстия в древесине для гнезда?</b></p><p>а) Снегирь<br>б) Галка<br>в) Дятел</p><details><summary>Ответ</summary><p><b>Дятел</b>. Старые дупла дятлов потом становятся домом для синиц, скворцов и маленьких зверьков.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="20"><p><b>Какая маленькая птица может лететь назад?</b></p><p>а) Колибри<br>б) Воробей<br>в) Ласточка</p><details><summary>Ответ</summary><p><b>Колибри</b>. Колибри способен зависать в воздухе и точно менять направление полёта.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="21"><p><b>Чем питаются колибри, посещая цветы?</b></p><p>а) Корой<br>б) Желудями<br>в) Нектаром</p><details><summary>Ответ</summary><p><b>Нектаром</b>. Кроме нектара широкохвостый колибри поедает маленьких насекомых.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="22"><p><b>Какую из этих птиц можно узнать по заметным перьевым пучкам, похожим на уши?</b></p><p>а) Виргинский филин<br>б) Домовый сыч<br>в) Белая сова</p><details><summary>Ответ</summary><p><b>Виргинский филин</b>. Пучки перьев на голове филина не являются настоящими ушами.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="23"><p><b>Какая птица носит яйцо на лапах под складкой кожи вместо обычного гнезда?</b></p><p>а) Страус<br>б) Лебедь-шипун<br>в) Императорский пингвин</p><details><summary>Ответ</summary><p><b>Императорский пингвин</b>. У императорского пингвина самец согревает яйцо в антарктическую зиму.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="24"><p><b>У самца красного кардинала вокруг клюва чёрные перья. Какого цвета остальное оперение?</b></p><p>а) Красное<br>б) Синее<br>в) Зелёное</p><details><summary>Ответ</summary><p><b>Красное</b>. Самка красного кардинала окрашена скромнее самца, в буроватые тона.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="25"><p><b>Что отличает силуэт ворона от американской вороны при полёте?</b></p><p>а) Круглая голова без клюва<br>б) Белые крылья<br>в) Клиновидный хвост</p><details><summary>Ответ</summary><p><b>Клиновидный хвост</b>. У обыкновенного ворона хвост в полёте выглядит заострённым, а у американской вороны скорее веерообразным.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="26"><p><b>Почему перья фламинго приобретают розоватый оттенок?</b></p><p>а) Из-за пигментов в пище<br>б) Из-за соли на перьях<br>в) Из-за отражения заката</p><details><summary>Ответ</summary><p><b>Из-за пигментов в пище</b>. Рачки и водоросли содержат природные красящие вещества, каротиноиды.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="27"><p><b>Какая птица имеет белую голову только по мере взросления, а не сразу после вылупления?</b></p><p>а) Чёрный дрозд<br>б) Белоголовый орлан<br>в) Красный кардинал</p><details><summary>Ответ</summary><p><b>Белоголовый орлан</b>. У молодых белоголовых орланов на голове и теле преобладают тёмные перья.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="28"><p><b>Чем дятел упирается в ствол, когда добывает корм?</b></p><p>а) Жёсткими перьями хвоста<br>б) Крылом<br>в) Клювом вместо опоры</p><details><summary>Ответ</summary><p><b>Жёсткими перьями хвоста</b>. Жёсткий хвост работает как подпорка: дятел опирается на него и не съезжает вниз.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="29"><p><b>Какая океанская птица имеет размах крыльев более трёх метров?</b></p><p>а) Тупик<br>б) Странствующий альбатрос<br>в) Морская чайка</p><details><summary>Ответ</summary><p><b>Странствующий альбатрос</b>. Длинные крылья альбатроса позволяют ему подолгу парить над волнами.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="rasteniya">Викторина о растениях</h3>
+    <p><a href="viktorina-rasteniya.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="30"><p><b>Какая часть моркови прячется в земле и обычно попадает к нам в салат?</b></p><p>а) Цветок<br>б) Корень<br>в) Листья</p><details><summary>Ответ</summary><p><b>Корень</b>. У моркови утолщённый главный корень служит хранилищем запасов.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="31"><p><b>Чем большинство растений впитывает воду из почвы?</b></p><p>а) Корнями<br>б) Плодами<br>в) Лепестками</p><details><summary>Ответ</summary><p><b>Корнями</b>. Корни не только поглощают воду, но и закрепляют растение в земле.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="32"><p><b>Что летит с белого пушистого одуванчика, когда подует ветер?</b></p><p>а) Плоды с семенами<br>б) Лепестки<br>в) Почки</p><details><summary>Ответ</summary><p><b>Плоды с семенами</b>. Ветер уносит лёгкие плоды одуванчика довольно далеко от материнского растения.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="33"><p><b>На каком дереве можно найти жёлуди?</b></p><p>а) На дубе<br>б) На берёзе<br>в) На липе</p><details><summary>Ответ</summary><p><b>На дубе</b>. У жёлудя есть особая чашечка, которую называют плюской.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="34"><p><b>Что находится внутри обычного яблока и может дать начало новому растению?</b></p><p>а) Семечки<br>б) Лепестки<br>в) Корневые волоски</p><details><summary>Ответ</summary><p><b>Семечки</b>. Плод помогает защищать развивающиеся семена.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="35"><p><b>Какая часть цветкового растения участвует в образовании семян?</b></p><p>а) Корневая шейка<br>б) Листовая пластинка<br>в) Цветок</p><details><summary>Ответ</summary><p><b>Цветок</b>. После опыления и оплодотворения из части цветка развивается плод.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="36"><p><b>Где у сосны находятся семена, пока они созревают?</b></p><p>а) В ягодах<br>б) В колючих иголках<br>в) В женских шишках</p><details><summary>Ответ</summary><p><b>В женских шишках</b>. У сосны есть отдельные шишки, образующие пыльцу, и шишки, в которых развиваются семена.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="37"><p><b>Что использует зелёное растение как источник энергии для образования сахаров?</b></p><p>а) Притяжение Луны<br>б) Солнечный свет<br>в) Звук дождя</p><details><summary>Ответ</summary><p><b>Солнечный свет</b>. При фотосинтезе растения используют воду и углекислый газ и выделяют кислород.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="38"><p><b>Из чего состоит большая жёлтая корзинка подсолнечника?</b></p><p>а) Из пучка листьев без цветков<br>б) Из множества мелких цветков<br>в) Из одного огромного лепестка</p><details><summary>Ответ</summary><p><b>Из множества мелких цветков</b>. В середине корзинки расположены маленькие трубчатые цветки.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="39"><p><b>Какой подземный запасающий орган есть у репчатого лука?</b></p><p>а) Корнеплод<br>б) Луковица<br>в) Клубень</p><details><summary>Ответ</summary><p><b>Луковица</b>. Луковица содержит запас питательных веществ, необходимых растению для роста.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="40"><p><b>Как называется зелёное вещество, которое помогает листьям использовать свет?</b></p><p>а) Целлюлоза<br>б) Хлорофилл<br>в) Крахмал</p><details><summary>Ответ</summary><p><b>Хлорофилл</b>. Хлорофилл расположен внутри клеточных структур, называемых хлоропластами.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="41"><p><b>Что на самом деле представляет собой клубень картофеля?</b></p><p>а) Изменённый стебель<br>б) Утолщённый корень<br>в) Подземный плод</p><details><summary>Ответ</summary><p><b>Изменённый стебель</b>. Из почек на клубне, которые называют глазками, могут вырасти новые побеги.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="42"><p><b>Чем папоротник размножается без цветков и семян?</b></p><p>а) Спорами<br>б) Пыльцой<br>в) Шишками с семенами</p><details><summary>Ответ</summary><p><b>Спорами</b>. У многих папоротников скопления спорангиев видны на нижней стороне листьев.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="43"><p><b>Как называется процесс переноса пыльцы, например пчелой с цветка на цветок?</b></p><p>а) Листопад<br>б) Опыление<br>в) Прорастание</p><details><summary>Ответ</summary><p><b>Опыление</b>. Пчёлы могут улучшать образование семян у подсолнечника, перенося пыльцу между растениями.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="44"><p><b>Какая часть цветной капусты составляет съедобную головку?</b></p><p>а) Молодое соцветие<br>б) Корни<br>в) Спелые плоды</p><details><summary>Ответ</summary><p><b>Молодое соцветие</b>. Съедобная головка цветной капусты состоит из плотно расположенных зачатков соцветий.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="more">Викторина о море</h3>
+    <p><a href="viktorina-more.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="45"><p><b>Сколько рук с присосками у осьминога?</b></p><p>а) Десять<br>б) Восемь<br>в) Шесть</p><details><summary>Ответ</summary><p><b>Восемь</b>. У только что вылупившегося гигантского осьминога на каждой руке уже есть присоски.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="46"><p><b>Какая на вкус вода в большинстве морей?</b></p><p>а) Солёная<br>б) Сладкая<br>в) Кислая как лимон</p><details><summary>Ответ</summary><p><b>Солёная</b>. Часть растворённых солей реки приносят в океан из горных пород.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="47"><p><b>Где морские черепахи обычно откладывают яйца?</b></p><p>а) На водорослях у поверхности<br>б) В песке на берегу<br>в) В открытой воде</p><details><summary>Ответ</summary><p><b>В песке на берегу</b>. Самка морской черепахи роет гнездо в песке задними ластами.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="48"><p><b>Какое из этих морских животных кормит детёнышей молоком?</b></p><p>а) Медуза<br>б) Морская звезда<br>в) Калан</p><details><summary>Ответ</summary><p><b>Калан</b>. Калан использует камешки как орудия, чтобы раскалывать раковины моллюсков.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="49"><p><b>Кто из этих морских животных выглядит как прозрачный купол со щупальцами?</b></p><p>а) Краб<br>б) Морской конёк<br>в) Медуза</p><details><summary>Ответ</summary><p><b>Медуза</b>. У медуз нет костей и сердца, а щупальца помогают ловить добычу.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="50"><p><b>Какая рыба является самой крупной в мире?</b></p><p>а) Большая белая акула<br>б) Тунец<br>в) Китовая акула</p><details><summary>Ответ</summary><p><b>Китовая акула</b>. Китовая акула процеживает воду через специальные структуры во рту, добывая пищу.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="51"><p><b>Как называют регулярный подъём уровня воды у морского берега?</b></p><p>а) Прилив<br>б) Отлив<br>в) Течение</p><details><summary>Ответ</summary><p><b>Прилив</b>. Приливы и отливы связаны с притяжением Луны и Солнца.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="52"><p><b>Какой океан самый большой по площади?</b></p><p>а) Тихий<br>б) Атлантический<br>в) Индийский</p><details><summary>Ответ</summary><p><b>Тихий</b>. Тихий океан больше по площади, чем вся суша Земли.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="53"><p><b>Кого можно встретить в океане с сумкой для вынашивания потомства у самца?</b></p><p>а) Ската<br>б) Рыбу-клоуна<br>в) Морского конька</p><details><summary>Ответ</summary><p><b>Морского конька</b>. Самец морского конька вынашивает развивающиеся яйца в особой выводковой сумке.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="54"><p><b>Какое из этих морских животных может вырасти до 30 метров в длину?</b></p><p>а) Косатка<br>б) Синий кит<br>в) Китовая акула</p><details><summary>Ответ</summary><p><b>Синий кит</b>. Синий кит способен достигать длины около 30 метров и более.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="55"><p><b>Где находится глубочайшая известная часть Мирового океана?</b></p><p>а) В Персидском заливе<br>б) В Марианском жёлобе<br>в) В Балтийском море</p><details><summary>Ответ</summary><p><b>В Марианском жёлобе</b>. Самая глубокая область Марианского жёлоба называется Бездной Челленджера.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="56"><p><b>К какой группе относятся коралловые полипы?</b></p><p>а) К растениям<br>б) К грибам<br>в) К животным</p><details><summary>Ответ</summary><p><b>К животным</b>. Колонии каменистых кораллов постепенно создают известковые постройки рифов.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="57"><p><b>Как называется способность живого организма самостоятельно излучать свет благодаря химической реакции?</b></p><p>а) Биолюминесценция<br>б) Испарение<br>в) Отражение</p><details><summary>Ответ</summary><p><b>Биолюминесценция</b>. Некоторые морские организмы используют свечение для поиска добычи или общения.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="58"><p><b>Чем усатые киты процеживают добычу из воды?</b></p><p>а) Китовым усом<br>б) Челюстями с большими зубами<br>в) Жабрами</p><details><summary>Ответ</summary><p><b>Китовым усом</b>. Пластины китового уса задерживают мелких морских животных, например криль.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="59"><p><b>Где находится примерно 97% всей воды Земли?</b></p><p>а) В пресных озёрах<br>б) В океане<br>в) В ледниках</p><details><summary>Ответ</summary><p><b>В океане</b>. Океан покрывает более 70% поверхности нашей планеты.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="kosmos">Викторина о космосе</h3>
+    <p><a href="viktorina-kosmos.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="60"><p><b>Что освещает Землю днём?</b></p><p>а) Солнце<br>б) Луна<br>в) Марс</p><details><summary>Ответ</summary><p><b>Солнце</b>. Солнце состоит главным образом из водорода и гелия.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="61"><p><b>Как называется естественный спутник Земли?</b></p><p>а) Венера<br>б) Меркурий<br>в) Луна</p><details><summary>Ответ</summary><p><b>Луна</b>. На Луне есть светлые возвышенности и тёмные равнины.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="62"><p><b>Какая планета известна своими яркими широкими кольцами?</b></p><p>а) Сатурн<br>б) Марс<br>в) Земля</p><details><summary>Ответ</summary><p><b>Сатурн</b>. Сатурн является второй по величине планетой Солнечной системы.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="63"><p><b>Какую планету называют Красной?</b></p><p>а) Венеру<br>б) Марс<br>в) Нептун</p><details><summary>Ответ</summary><p><b>Марс</b>. Красноватый цвет Марсу придают оксиды железа в его грунте.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="64"><p><b>На какой планете есть океаны, острова и города, построенные людьми?</b></p><p>а) Уран<br>б) Земля<br>в) Юпитер</p><details><summary>Ответ</summary><p><b>Земля</b>. Большая часть поверхности Земли покрыта водой.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="65"><p><b>Какая планета находится ближе всего к Солнцу?</b></p><p>а) Венера<br>б) Марс<br>в) Меркурий</p><details><summary>Ответ</summary><p><b>Меркурий</b>. В Солнечной системе восемь планет.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="66"><p><b>Какая планета самая большая в Солнечной системе?</b></p><p>а) Нептун<br>б) Юпитер<br>в) Сатурн</p><details><summary>Ответ</summary><p><b>Юпитер</b>. Сутки на Юпитере длятся около десяти земных часов.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="67"><p><b>Почему на Земле сменяются день и ночь?</b></p><p>а) Солнце гаснет на ночь<br>б) Земля каждый день облетает Солнце<br>в) Земля вращается вокруг своей оси</p><details><summary>Ответ</summary><p><b>Земля вращается вокруг своей оси</b>. Один оборот Земли вокруг оси длится примерно 24 часа.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="68"><p><b>Почему мы видим то круглый диск Луны, то узкий серп?</b></p><p>а) Видим разную часть освещённой Солнцем Луны<br>б) Луна меняет форму<br>в) Луна по частям исчезает</p><details><summary>Ответ</summary><p><b>Видим разную часть освещённой Солнцем Луны</b>. Полный цикл смены лунных фаз длится примерно 29,5 суток.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="69"><p><b>Из чего в основном состоят кольца Сатурна?</b></p><p>а) Из расплавленного железа<br>б) Из сплошного облака водяного пара<br>в) Из частиц льда и камней</p><details><summary>Ответ</summary><p><b>Из частиц льда и камней</b>. Частицы в кольцах Сатурна различаются по размеру от пылинок до крупных глыб.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="70"><p><b>На какой планете самая высокая средняя температура поверхности?</b></p><p>а) Венера<br>б) Меркурий<br>в) Марс</p><details><summary>Ответ</summary><p><b>Венера</b>. Плотная атмосфера Венеры удерживает тепло благодаря сильному парниковому эффекту.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="71"><p><b>Какая планета вращается словно лёжа на боку?</b></p><p>а) Юпитер<br>б) Меркурий<br>в) Уран</p><details><summary>Ответ</summary><p><b>Уран</b>. Ось вращения Урана наклонена примерно на 98 градусов.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="72"><p><b>Между орбитами каких планет лежит главный пояс астероидов?</b></p><p>а) Марса и Юпитера<br>б) Земли и Венеры<br>в) Сатурна и Урана</p><details><summary>Ответ</summary><p><b>Марса и Юпитера</b>. Астероиды являются остатками вещества, из которого формировалась Солнечная система.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="73"><p><b>Что собой представляет Большое Красное Пятно на Юпитере?</b></p><p>а) Действующий вулкан<br>б) Огромный атмосферный вихрь<br>в) Скалистый материк</p><details><summary>Ответ</summary><p><b>Огромный атмосферный вихрь</b>. Этот гигантский вихрь наблюдают уже очень давно.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="74"><p><b>В каком году люди впервые высадились на Луну?</b></p><p>а) 1969<br>б) 1957<br>в) 1981</p><details><summary>Ответ</summary><p><b>1969</b>. В экспедиции «Аполлон-11» к Луне отправились три астронавта.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="rossiya">Викторина о России</h3>
+    <p><a href="viktorina-rossiya.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="75"><p><b>В каком городе находится Красная площадь?</b></p><p>а) Москва<br>б) Казань<br>в) Владимир</p><details><summary>Ответ</summary><p><b>Москва</b>. Московский Кремль и Красная площадь входят в Список всемирного наследия ЮНЕСКО.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="76"><p><b>На какой реке стоит Санкт-Петербург?</b></p><p>а) Дон<br>б) Нева<br>в) Волга</p><details><summary>Ответ</summary><p><b>Нева</b>. Исторический центр Санкт-Петербурга знаменит своими водными путями и мостами.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="77"><p><b>Какое российское озеро самое глубокое в мире?</b></p><p>а) Байкал<br>б) Ладожское<br>в) Онежское</p><details><summary>Ответ</summary><p><b>Байкал</b>. Возраст Байкала оценивают примерно в 25 миллионов лет.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="78"><p><b>На каком полуострове можно увидеть множество вулканов?</b></p><p>а) Камчатка<br>б) Ямал<br>в) Кольский полуостров</p><details><summary>Ответ</summary><p><b>Камчатка</b>. В реках Камчатки обитает много видов лососёвых рыб.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="79"><p><b>Как называется самая высокая гора России?</b></p><p>а) Белуха<br>б) Казбек<br>в) Эльбрус</p><details><summary>Ответ</summary><p><b>Эльбрус</b>. У Эльбруса две вершины, и более высокая достигает 5642 метров.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="80"><p><b>Какая река впадает в Каспийское море?</b></p><p>а) Нева<br>б) Лена<br>в) Волга</p><details><summary>Ответ</summary><p><b>Волга</b>. Волга является самой длинной рекой Европы.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="81"><p><b>Как называется крупнейший по площади остров России?</b></p><p>а) Врангеля<br>б) Котлин<br>в) Сахалин</p><details><summary>Ответ</summary><p><b>Сахалин</b>. Сахалин омывают воды Охотского и Японского морей.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="82"><p><b>На каком острове расположен знаменитый ансамбль деревянных храмов в Карелии?</b></p><p>а) Кижи<br>б) Сахалин<br>в) Валаам</p><details><summary>Ответ</summary><p><b>Кижи</b>. В состав Кижского погоста входят две деревянные церкви и колокольня.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="83"><p><b>В каком городе находится башня Сююмбике?</b></p><p>а) Казань<br>б) Псков<br>в) Смоленск</p><details><summary>Ответ</summary><p><b>Казань</b>. Башня входит в архитектурный ансамбль Казанского Кремля, включённый в Список всемирного наследия ЮНЕСКО.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="84"><p><b>Какое пресноводное озеро самое большое в Европе по площади?</b></p><p>а) Ладожское<br>б) Онежское<br>в) Чудское</p><details><summary>Ответ</summary><p><b>Ладожское</b>. Из Ладожского озера вытекает Нева.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="85"><p><b>Каким годом датируется первое известное летописное упоминание Москвы?</b></p><p>а) 1147<br>б) 988<br>в) 1240</p><details><summary>Ответ</summary><p><b>1147</b>. Летописная запись связана со встречей князя Юрия Долгорукого со Святославом Ольговичем.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="86"><p><b>Какая единственная река вытекает из Байкала?</b></p><p>а) Баргузин<br>б) Ангара<br>в) Селенга</p><details><summary>Ответ</summary><p><b>Ангара</b>. Ангара впадает в Енисей.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="87"><p><b>В каком регионе России расположены Ленские столбы?</b></p><p>а) Якутия<br>б) Карелия<br>в) Калмыкия</p><details><summary>Ответ</summary><p><b>Якутия</b>. Ленские столбы представляют собой высокие скальные образования вдоль реки Лены.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="88"><p><b>Какой горный край представлен в Списке ЮНЕСКО объектом «Золотые горы»?</b></p><p>а) Хибины<br>б) Алтай<br>в) Урал</p><details><summary>Ответ</summary><p><b>Алтай</b>. В горах Алтая находятся истоки важных рек Сибири.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="89"><p><b>На какой возвышенности берёт начало Волга?</b></p><p>а) Среднерусской<br>б) Приволжской<br>в) Валдайской</p><details><summary>Ответ</summary><p><b>Валдайской</b>. Кама и Ока относятся к крупнейшим притокам Волги.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="goroda-i-strany">Викторина о городах и странах</h3>
+    <p><a href="viktorina-goroda-i-strany.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="90"><p><b>В каком городе стоит Эйфелева башня?</b></p><p>а) Париж<br>б) Лондон<br>в) Рим</p><details><summary>Ответ</summary><p><b>Париж</b>. Эйфелеву башню возвели к Всемирной выставке 1889 года.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="91"><p><b>В какой стране находятся древние пирамиды Гизы?</b></p><p>а) Египет<br>б) Греция<br>в) Индия</p><details><summary>Ответ</summary><p><b>Египет</b>. В Гизе сохранились знаменитые пирамиды, построенные для египетских фараонов.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="92"><p><b>В какой стране находится Великая стена, протянувшаяся на тысячи километров?</b></p><p>а) Япония<br>б) Монголия<br>в) Китай</p><details><summary>Ответ</summary><p><b>Китай</b>. Разные участки Великой Китайской стены возводили на протяжении многих веков.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="93"><p><b>Какой итальянский город известен своими каналами и гондолами?</b></p><p>а) Венеция<br>б) Милан<br>в) Флоренция</p><details><summary>Ответ</summary><p><b>Венеция</b>. Историческая Венеция построена на множестве островов.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="94"><p><b>Как называется столица Японии?</b></p><p>а) Токио<br>б) Киото<br>в) Осака</p><details><summary>Ответ</summary><p><b>Токио</b>. В центральной части Токио выделяют 23 специальных района.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="95"><p><b>Какая река течёт через Лондон?</b></p><p>а) Сена<br>б) Тибр<br>в) Темза</p><details><summary>Ответ</summary><p><b>Темза</b>. Темза протекает по южной части Великобритании.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="96"><p><b>В каком городе можно увидеть Колизей?</b></p><p>а) Афины<br>б) Мадрид<br>в) Рим</p><details><summary>Ответ</summary><p><b>Рим</b>. Колизей представляет собой огромный древнеримский амфитеатр.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="97"><p><b>В какой стране находится беломраморный Тадж-Махал?</b></p><p>а) Пакистан<br>б) Турция<br>в) Индия</p><details><summary>Ответ</summary><p><b>Индия</b>. Тадж-Махал находится в городе Агра.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="98"><p><b>Как называется столица Китая?</b></p><p>а) Гуанчжоу<br>б) Пекин<br>в) Шанхай</p><details><summary>Ответ</summary><p><b>Пекин</b>. Пекин имеет многовековую историю.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="99"><p><b>В какой стране находится Сиднейский оперный театр?</b></p><p>а) Канада<br>б) Австралия<br>в) Новая Зеландия</p><details><summary>Ответ</summary><p><b>Австралия</b>. Здание этого театра было открыто в 1973 году.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="100"><p><b>Какой город является столицей Австралии?</b></p><p>а) Канберра<br>б) Сидней<br>в) Мельбурн</p><details><summary>Ответ</summary><p><b>Канберра</b>. Канберра расположена в юго-восточной части Австралии.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="101"><p><b>Какой город является столицей Канады?</b></p><p>а) Торонто<br>б) Ванкувер<br>в) Оттава</p><details><summary>Ответ</summary><p><b>Оттава</b>. Оттава расположена на одноимённой реке.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="102"><p><b>Как называется столица Бразилии?</b></p><p>а) Бразилиа<br>б) Рио-де-Жанейро<br>в) Сан-Паулу</p><details><summary>Ответ</summary><p><b>Бразилиа</b>. План Бразилиа напоминает силуэт летящей птицы.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="103"><p><b>В какой стране находится древний город инков Мачу-Пикчу?</b></p><p>а) Перу<br>б) Мексика<br>в) Чили</p><details><summary>Ответ</summary><p><b>Перу</b>. Мачу-Пикчу расположен в Андах на высоте более 2400 метров.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="104"><p><b>В какой европейской столице находится античный Акрополь с Парфеноном?</b></p><p>а) Вена<br>б) Афины<br>в) Лиссабон</p><details><summary>Ответ</summary><p><b>Афины</b>. На афинском Акрополе сохранились памятники древнегреческой архитектуры.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="narodnye-skazki">Викторина по народным сказкам</h3>
+    <p><a href="viktorina-narodnye-skazki.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="105"><p><b>Кто сумел перехитрить Колобка в конце сказки?</b></p><p>а) Лиса<br>б) Волк<br>в) Заяц</p><details><summary>Ответ</summary><p><b>Лиса</b>. В записи Афанасьева старуха собирает остатки муки, чтобы испечь Колобка.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="106"><p><b>Кто посадил репку в одноимённой сказке?</b></p><p>а) Внучка<br>б) Дед<br>в) Бабка</p><details><summary>Ответ</summary><p><b>Дед</b>. В записи Афанасьева дед первым зовёт бабку на помощь.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="107"><p><b>Кто пытается обмануть козлят в сказке о волке и козе?</b></p><p>а) Лиса<br>б) Волк<br>в) Медведь</p><details><summary>Ответ</summary><p><b>Волк</b>. Когда коза уходила, козлята запирали избушку.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="108"><p><b>Кто в известном варианте сказки «Курочка Ряба» разбивает яичко хвостиком?</b></p><p>а) Кошка<br>б) Собака<br>в) Мышка</p><details><summary>Ответ</summary><p><b>Мышка</b>. У сказки о курочке Рябе есть несколько записанных вариантов с разными подробностями.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="109"><p><b>Кто унёс маленького братца героини сказки «Гуси-лебеди»?</b></p><p>а) Гуси-лебеди<br>б) Вороны<br>в) Журавли</p><details><summary>Ответ</summary><p><b>Гуси-лебеди</b>. В сказке девочка по дороге встречает печку, яблоню и молочную реку.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="110"><p><b>В какой посуде журавль подал угощение лисе?</b></p><p>а) На плоской тарелке<br>б) В широкой сковороде<br>в) В кувшине с узким горлышком</p><details><summary>Ответ</summary><p><b>В кувшине с узким горлышком</b>. Лиса перед этим угостила журавля кашей, размазанной по тарелке.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="111"><p><b>Какую говорящую рыбу поймал Емеля?</b></p><p>а) Карася<br>б) Окуня<br>в) Щуку</p><details><summary>Ответ</summary><p><b>Щуку</b>. В сказке волшебная сила позволяет вёдрам идти без помощи Емели.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="112"><p><b>Куда угодила стрела Ивана-царевича в известном варианте сказки «Царевна-лягушка»?</b></p><p>а) В царский сад<br>б) На морской берег<br>в) В болото</p><details><summary>Ответ</summary><p><b>В болото</b>. В одном из вариантов записи Афанасьева старшие братья находят невест из боярской и купеческой семей.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="113"><p><b>В кого превратился братец Иванушка?</b></p><p>а) В козлёнка<br>б) В ягнёнка<br>в) В телёнка</p><details><summary>Ответ</summary><p><b>В козлёнка</b>. В сказке Иванушка не послушался предупреждения сестры и выпил воды.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="114"><p><b>Кого Морозко наградил в известной сказке?</b></p><p>а) Старухину дочь<br>б) Злую мачеху<br>в) Вежливую падчерицу</p><details><summary>Ответ</summary><p><b>Вежливую падчерицу</b>. В сказке падчерица отвечает Морозко приветливо, даже когда сильно мёрзнет.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="115"><p><b>Кого баран первым встретил в лесу в сказке «Зимовье зверей»?</b></p><p>а) Петуха<br>б) Быка<br>в) Свинью</p><details><summary>Ответ</summary><p><b>Быка</b>. Потом к ним присоединились свинья, гусь и петух, а избу на зиму построил бык.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="116"><p><b>Кто помогал Крошечке-Хаврошечке справляться с работой?</b></p><p>а) Лошадь<br>б) Коза<br>в) Корова</p><details><summary>Ответ</summary><p><b>Корова</b>. В этой сказке у хозяйки три дочери с необычными именами: Одноглазка, Двуглазка и Триглазка.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="117"><p><b>Кто похищал золотые яблоки в сказке об Иване-царевиче и сером волке?</b></p><p>а) Жар-птица<br>б) Змей Горыныч<br>в) Серый волк</p><details><summary>Ответ</summary><p><b>Жар-птица</b>. Царь отправил сыновей искать похитителя яблок из своего сада.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="118"><p><b>Что досталось мужику, когда они с медведем вырастили репу в сказке «Мужик и медведь»?</b></p><p>а) Цветки<br>б) Корешки<br>в) Вершки</p><details><summary>Ответ</summary><p><b>Корешки</b>. Медведю достались вершки репы, потому что он согласился на такой раздел урожая.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="119"><p><b>Что солдат попросил добавить в кашу в сказке «Каша из топора», чтобы она стала вкуснее, когда в котелке уже была крупа?</b></p><p>а) Мёд<br>б) Молоко<br>в) Масло</p><details><summary>Ответ</summary><p><b>Масло</b>. Солдат добыл продукты для каши хитростью, убедив хозяйку, что начнёт варить её из топора.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="skazki-pushkina">Викторина по сказкам Пушкина</h3>
+    <p><a href="viktorina-skazki-pushkina.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="120"><p><b>Кто поймал золотую рыбку?</b></p><p>а) Садовник<br>б) Старик-рыбак<br>в) Царевич</p><details><summary>Ответ</summary><p><b>Старик-рыбак</b>. Рыбка попалась в сеть старика лишь тогда, когда он забросил её в третий раз.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="121"><p><b>Что старуха сначала велела попросить у золотой рыбки?</b></p><p>а) Новое корыто<br>б) Новый дом<br>в) Золотой сундук</p><details><summary>Ответ</summary><p><b>Новое корыто</b>. У старухи было разбитое корыто.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="122"><p><b>Сколько богатырей приютили молодую царевну в лесу?</b></p><p>а) Двенадцать<br>б) Семь<br>в) Девять</p><details><summary>Ответ</summary><p><b>Семь</b>. Царевна прибрала в доме богатырей, прежде чем они вернулись.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="123"><p><b>Кто грыз орешки с золотыми скорлупками в сказке о царе Салтане?</b></p><p>а) Мышка<br>б) Бурундук<br>в) Белка</p><details><summary>Ответ</summary><p><b>Белка</b>. Внутри золотых скорлупок у сказочных орехов были изумруды.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="124"><p><b>Какая золотая птица охраняла царство Дадона?</b></p><p>а) Петушок<br>б) Сокол<br>в) Орёл</p><details><summary>Ответ</summary><p><b>Петушок</b>. Золотого петушка посадили на высокий шпиль.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="125"><p><b>Как звали сына царя Салтана?</b></p><p>а) Елисей<br>б) Дадон<br>в) Гвидон</p><details><summary>Ответ</summary><p><b>Гвидон</b>. Мать и сын оказались на острове после путешествия по морю в бочке.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="126"><p><b>От какой хищной птицы Гвидон спас царевну Лебедь?</b></p><p>а) От филина<br>б) От ястреба<br>в) От коршуна</p><details><summary>Ответ</summary><p><b>От коршуна</b>. Спасённая птица позднее открывает князю, что она царевна.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="127"><p><b>Какой волшебный предмет отвечал царице на вопросы о красоте?</b></p><p>а) Зеркальце<br>б) Кольцо<br>в) Гребешок</p><details><summary>Ответ</summary><p><b>Зеркальце</b>. Царица спрашивала зеркальце, красивее ли она всех остальных.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="128"><p><b>Как звали жениха, отправившегося искать пропавшую царевну в сказке о семи богатырях?</b></p><p>а) Елисей<br>б) Гвидон<br>в) Руслан</p><details><summary>Ответ</summary><p><b>Елисей</b>. В поисках царевны Елисей обращался к солнцу, месяцу и ветру.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="129"><p><b>Из какой крупы Балда согласился есть варёную кашу, когда нанимался на работу?</b></p><p>а) Из полбы<br>б) Из риса<br>в) Из пшена</p><details><summary>Ответ</summary><p><b>Из полбы</b>. Поп искал одного работника, который мог бы выполнять обязанности повара, конюха и плотника.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="130"><p><b>Сколько лет жили старик и старуха у моря до встречи с золотой рыбкой?</b></p><p>а) 30 лет<br>б) 23 года<br>в) 33 года</p><details><summary>Ответ</summary><p><b>33 года</b>. Старик со старухой в начале сказки жили в старой землянке.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="131"><p><b>Какие три облика насекомых принимал князь Гвидон?</b></p><p>а) Комар, оса, бабочка<br>б) Муха, пчела, жук<br>в) Комар, муха, шмель</p><details><summary>Ответ</summary><p><b>Комар, муха, шмель</b>. В превращениях князю помогала царевна Лебедь.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="132"><p><b>От кого Дадон получил золотого петушка?</b></p><p>а) От мудреца-звездочёта<br>б) От купца<br>в) От богатыря</p><details><summary>Ответ</summary><p><b>От мудреца-звездочёта</b>. Петушок должен был предупреждать царя, с какой стороны приближается опасность.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="133"><p><b>Как звали собаку семи богатырей?</b></p><p>а) Соколко<br>б) Жучка<br>в) Трезор</p><details><summary>Ответ</summary><p><b>Соколко</b>. Соколко лаял и не подпускал старуху к царевне.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="134"><p><b>Какого зверька Балда выдал за своего младшего брата в состязании с бесёнком?</b></p><p>а) Зайца<br>б) Лисёнка<br>в) Волчонка</p><details><summary>Ответ</summary><p><b>Зайца</b>. Балда придумал хитрость, чтобы ему не пришлось самому соревноваться с бесёнком в беге.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="russkiy-yazyk">Викторина по русскому языку</h3>
+    <p><a href="viktorina-russkiy-yazyk.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="135"><p><b>Какая из этих букв обозначает гласный звук?</b></p><p>а) Н<br>б) К<br>в) У</p><details><summary>Ответ</summary><p><b>У</b>. Гласные звуки можно произносить голосом без преграды для воздуха во рту.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="136"><p><b>Сколько слогов в слове «машина»?</b></p><p>а) Три<br>б) Два<br>в) Четыре</p><details><summary>Ответ</summary><p><b>Три</b>. В русском слове столько слогов, сколько гласных звуков.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="137"><p><b>Какая буква в алфавите стоит сразу после буквы Д?</b></p><p>а) Ж<br>б) Е<br>в) Ё</p><details><summary>Ответ</summary><p><b>Е</b>. Буква Ё в русском алфавите следует после Е.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="138"><p><b>Какой знак стоит в конце слова «конь», чтобы показать мягкость Н?</b></p><p>а) Ъ<br>б) Й<br>в) Ь</p><details><summary>Ответ</summary><p><b>Ь</b>. Мягкий знак сам по себе звука не обозначает.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="139"><p><b>Какое слово противоположно по значению слову «высокий»?</b></p><p>а) Низкий<br>б) Большой<br>в) Длинный</p><details><summary>Ответ</summary><p><b>Низкий</b>. Слова с противоположными значениями называют антонимами.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="140"><p><b>Какое слово отвечает на вопрос «какой?» и называет признак предмета?</b></p><p>а) Пушится<br>б) Пушистый<br>в) Пушинка</p><details><summary>Ответ</summary><p><b>Пушистый</b>. Имя прилагательное может изменяться по родам и числам.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="141"><p><b>Какое из этих слов является глаголом?</b></p><p>а) Летит<br>б) Полёт<br>в) Лётный</p><details><summary>Ответ</summary><p><b>Летит</b>. Глагол обозначает действие или состояние.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="142"><p><b>Какое слово близко по значению к слову «храбрый»?</b></p><p>а) Осторожный<br>б) Грустный<br>в) Смелый</p><details><summary>Ответ</summary><p><b>Смелый</b>. Слова с близкими значениями называют синонимами.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="143"><p><b>Какое слово поможет проверить первую гласную в слове «трава»?</b></p><p>а) Травинка<br>б) Травяной<br>в) Тра́вы</p><details><summary>Ответ</summary><p><b>Тра́вы</b>. Проверочное слово подбирают так, чтобы нужная гласная оказалась под ударением.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="144"><p><b>Сколько букв в современном русском алфавите?</b></p><p>а) 33<br>б) 32<br>в) 36</p><details><summary>Ответ</summary><p><b>33</b>. В русский алфавит входят буквы Ъ и Ь.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="145"><p><b>В какой паре слова одинаково пишутся и произносятся, но называют совершенно разные предметы?</b></p><p>а) Лук (овощ) и лук (оружие)<br>б) Лук и луч<br>в) Лук и луковица</p><details><summary>Ответ</summary><p><b>Лук (овощ) и лук (оружие)</b>. Такие слова называют омонимами: пишутся и звучат одинаково, а значения у них не связаны.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="146"><p><b>Какой общий корень у слов «лес», «лесник», «лесной»?</b></p><p>а) Ле<br>б) Лес<br>в) Лесн</p><details><summary>Ответ</summary><p><b>Лес</b>. Корень объединяет родственные слова по основному значению.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="147"><p><b>Сколько в русском алфавите букв для обозначения гласных?</b></p><p>а) Десять<br>б) Шесть<br>в) Двенадцать</p><details><summary>Ответ</summary><p><b>Десять</b>. Под ударением в русском языке различают шесть основных гласных звуков.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="148"><p><b>Какое из этих слов является неодушевлённым существительным?</b></p><p>а) Воробей<br>б) Берёза<br>в) Собака</p><details><summary>Ответ</summary><p><b>Берёза</b>. В грамматике названия растений обычно относятся к неодушевлённым существительным.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="149"><p><b>В каком слове мягкость последнего согласного показана мягким знаком?</b></p><p>а) Уголь<br>б) Угол<br>в) Уголок</p><details><summary>Ответ</summary><p><b>Уголь</b>. Мягкий знак в конце слова может менять его значение, например превращать «мел» в «мель».</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="matematika">Викторина по математике</h3>
+    <p><a href="viktorina-matematika.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="150"><p><b>У тебя семь одинаковых носков. Сколько останется без пары, если разложить их по два?</b></p><p>а) Один<br>б) Два<br>в) Ни одного</p><details><summary>Ответ</summary><p><b>Один</b>. Нечётное число предметов нельзя полностью разделить на пары.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="151"><p><b>На ветке сидели четыре воробья, к ним прилетели ещё три. Сколько теперь воробьёв?</b></p><p>а) Шесть<br>б) Восемь<br>в) Семь</p><details><summary>Ответ</summary><p><b>Семь</b>. Сложение помогает узнать, сколько предметов получилось после объединения групп.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="152"><p><b>Сколько сторон нужно нарисовать, чтобы получился треугольник?</b></p><p>а) Пять<br>б) Три<br>в) Четыре</p><details><summary>Ответ</summary><p><b>Три</b>. У любого треугольника также три вершины.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="153"><p><b>Три кота показали все свои лапы. Сколько лап у них вместе?</b></p><p>а) 10<br>б) 12<br>в) 9</p><details><summary>Ответ</summary><p><b>12</b>. Умножение может заменить сложение одинаковых слагаемых.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="154"><p><b>Восемь пуговиц разложили поровну в две коробки. Сколько пуговиц в каждой?</b></p><p>а) Три<br>б) Шесть<br>в) Четыре</p><details><summary>Ответ</summary><p><b>Четыре</b>. При делении поровну все группы содержат одинаковое количество предметов.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="155"><p><b>В четырёх пакетах лежит по шесть яблок. Сколько яблок всего?</b></p><p>а) 20<br>б) 28<br>в) 24</p><details><summary>Ответ</summary><p><b>24</b>. Если поменять множители местами, произведение останется прежним.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="156"><p><b>Разрежем пирог на 12 одинаковых кусочков. Сколько кусочков составляет четверть пирога?</b></p><p>а) Четыре<br>б) Шесть<br>в) Три</p><details><summary>Ответ</summary><p><b>Три</b>. Четверть представляет собой одну из четырёх равных частей целого.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="157"><p><b>Мультфильм идёт 25 минут. Сколько минут останется от целого часа после его окончания, если он начался ровно в начале часа?</b></p><p>а) 35<br>б) 25<br>в) 45</p><details><summary>Ответ</summary><p><b>35</b>. В одной минуте 60 секунд.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="158"><p><b>Сторона квадратной рамки равна 5 см. Какова длина всех четырёх сторон вместе?</b></p><p>а) 25 см<br>б) 15 см<br>в) 20 см</p><details><summary>Ответ</summary><p><b>20 см</b>. Сумму длин сторон многоугольника называют периметром.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="159"><p><b>Робот каждый раз прибавляет три: 2, 5, 8, 11. Какое число он назовёт следующим?</b></p><p>а) 15<br>б) 14<br>в) 13</p><details><summary>Ответ</summary><p><b>14</b>. Последовательность чисел может строиться по постоянному правилу прибавления.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="160"><p><b>Прямоугольник составлен из четырёх рядов по шесть квадратов со стороной 1 см. Какова его площадь?</b></p><p>а) 10 кв. см<br>б) 24 кв. см<br>в) 20 кв. см</p><details><summary>Ответ</summary><p><b>24 кв. см</b>. Площадь прямоугольника находят умножением длины на ширину.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="161"><p><b>Сколько вершин у кубика?</b></p><p>а) Двенадцать<br>б) Восемь<br>в) Шесть</p><details><summary>Ответ</summary><p><b>Восемь</b>. У куба шесть квадратных граней и двенадцать рёбер.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="162"><p><b>Сумма трёх углов треугольника равна 180 градусам. Два угла равны 70 и 50 градусам. Чему равен третий?</b></p><p>а) 50 градусов<br>б) 70 градусов<br>в) 60 градусов</p><details><summary>Ответ</summary><p><b>60 градусов</b>. Сумма внутренних углов треугольника на плоскости равна 180 градусам.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="163"><p><b>Из 20 бусин три четверти синие. Сколько синих бусин?</b></p><p>а) 15<br>б) 10<br>в) 12</p><details><summary>Ответ</summary><p><b>15</b>. Знаменатель дроби показывает число равных частей целого, а числитель – сколько таких частей взято.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="164"><p><b>По скольким разным прямым можно перегнуть квадратный лист так, чтобы половинки полностью совпали?</b></p><p>а) Две<br>б) Восемь<br>в) Четыре</p><details><summary>Ответ</summary><p><b>Четыре</b>. У квадрата есть две диагонали, и обе служат осями симметрии.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="telo-i-zdorovye">Викторина о здоровье</h3>
+    <p><a href="viktorina-telo-i-zdorovye.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="165"><p><b>Какой орган гонит кровь по всему телу?</b></p><p>а) Желудок<br>б) Почки<br>в) Сердце</p><details><summary>Ответ</summary><p><b>Сердце</b>. Сердце представляет собой мышечный орган.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="166"><p><b>Какие органы помогают получать кислород из воздуха?</b></p><p>а) Печень<br>б) Желудок<br>в) Лёгкие</p><details><summary>Ответ</summary><p><b>Лёгкие</b>. В лёгких кислород из вдыхаемого воздуха поступает в кровь.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="167"><p><b>Какая часть тела помогает нам услышать тихий шорох?</b></p><p>а) Нос<br>б) Уши<br>в) Глаза</p><details><summary>Ответ</summary><p><b>Уши</b>. Внутри уха находятся очень маленькие косточки, которые передают звуковые колебания.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="168"><p><b>Что нужно сделать с руками перед едой, если мы только что играли на улице?</b></p><p>а) Вымыть с мылом<br>б) Вытереть о брюки<br>в) Ополоснуть на секунду без мыла</p><details><summary>Ответ</summary><p><b>Вымыть с мылом</b>. Рекомендуется намыливать и тереть руки не менее двадцати секунд.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="169"><p><b>Сколько раз в день обычно рекомендуют чистить зубы?</b></p><p>а) Один раз<br>б) Один раз в два дня<br>в) Два раза</p><details><summary>Ответ</summary><p><b>Два раза</b>. Зубной налёт представляет собой липкую плёнку из бактерий.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="170"><p><b>Какая костная часть головы защищает головной мозг?</b></p><p>а) Позвоночник<br>б) Грудная клетка<br>в) Череп</p><details><summary>Ответ</summary><p><b>Череп</b>. Череп состоит из нескольких костей.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="171"><p><b>Какие кости образуют защитную клетку вокруг сердца и лёгких?</b></p><p>а) Бедренные кости<br>б) Кости предплечья<br>в) Рёбра</p><details><summary>Ответ</summary><p><b>Рёбра</b>. Грудная клетка защищает внутренние органы и участвует в дыхании.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="172"><p><b>Почему выступивший на коже пот помогает остывать?</b></p><p>а) Пот согревает кожу<br>б) Пот охлаждает кожу при испарении<br>в) Пот превращается в лёд</p><details><summary>Ответ</summary><p><b>Пот охлаждает кожу при испарении</b>. Кожа помогает телу поддерживать подходящую температуру.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="173"><p><b>По каким структурам тела сигналы передаются между головным мозгом и другими частями тела?</b></p><p>а) По нервам<br>б) По волосам<br>в) По сухожилиям</p><details><summary>Ответ</summary><p><b>По нервам</b>. Головной и спинной мозг образуют центральную нервную систему.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="174"><p><b>Как называются подвижные соединения костей, позволяющие согнуть локоть или колено?</b></p><p>а) Суставы<br>б) Рёбра<br>в) Позвонки</p><details><summary>Ответ</summary><p><b>Суставы</b>. Суставы позволяют костям двигаться относительно друг друга.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="175"><p><b>Что прикрепляет большинство скелетных мышц к костям?</b></p><p>а) Нервы<br>б) Сухожилия<br>в) Артерии</p><details><summary>Ответ</summary><p><b>Сухожилия</b>. Связки соединяют кости и помогают укреплять суставы.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="176"><p><b>В каком органе всасывается основная часть питательных веществ из пищи?</b></p><p>а) Тонкий кишечник<br>б) Пищевод<br>в) Желудок</p><details><summary>Ответ</summary><p><b>Тонкий кишечник</b>. Пищеварение начинается уже во рту, где пища пережёвывается и смешивается со слюной.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="177"><p><b>Как называются сосуды, по которым кровь направляется от сердца?</b></p><p>а) Вены<br>б) Нервы<br>в) Артерии</p><details><summary>Ответ</summary><p><b>Артерии</b>. Капилляры являются мельчайшими кровеносными сосудами, через стенки которых происходит обмен веществ.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="178"><p><b>В какой части тела находится вестибулярный аппарат, помогающий сохранять равновесие?</b></p><p>а) В носу<br>б) В поверхностном слое кожи<br>в) Во внутреннем ухе</p><details><summary>Ответ</summary><p><b>Во внутреннем ухе</b>. Во внутреннем ухе имеются заполненные жидкостью каналы, участвующие в восприятии движений головы.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="179"><p><b>Сколько часов сна в сутки обычно рекомендуют детям 6–12 лет?</b></p><p>а) 15–17 часов<br>б) 9–12 часов<br>в) 5–6 часов</p><details><summary>Ответ</summary><p><b>9–12 часов</b>. Детям школьного возраста обычно нужно больше сна, чем подросткам.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="professii">Викторина о профессиях</h3>
+    <p><a href="viktorina-professii.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="180"><p><b>Кто лечит заболевшего котёнка?</b></p><p>а) Ветеринар<br>б) Пекарь<br>в) Флорист</p><details><summary>Ответ</summary><p><b>Ветеринар</b>. Ветеринары также занимаются профилактикой болезней животных.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="181"><p><b>Кто тушит пожары и помогает спасать людей из горящих зданий?</b></p><p>а) Фотограф<br>б) Пожарный<br>в) Почтальон</p><details><summary>Ответ</summary><p><b>Пожарный</b>. Пожарные могут участвовать в спасательных работах и при других чрезвычайных ситуациях.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="182"><p><b>Кто по профессии готовит и выпекает хлеб, булочки и батоны?</b></p><p>а) Слесарь<br>б) Садовник<br>в) Пекарь</p><details><summary>Ответ</summary><p><b>Пекарь</b>. Пекари следят не только за рецептом, но и за временем выпечки.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="183"><p><b>Кто на кухне готовит обеды по меню?</b></p><p>а) Повар<br>б) Парикмахер<br>в) Водитель</p><details><summary>Ответ</summary><p><b>Повар</b>. Повар проверяет качество продуктов перед приготовлением блюд.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="184"><p><b>К какому специалисту идут, чтобы проверить состояние зубов?</b></p><p>а) Стоматолог<br>б) Офтальмолог<br>в) Ветеринар</p><details><summary>Ответ</summary><p><b>Стоматолог</b>. Стоматологи осматривают не только зубы, но и другие ткани полости рта.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="185"><p><b>Кто помогает посетителям библиотеки найти нужную книгу?</b></p><p>а) Библиотекарь<br>б) Архитектор<br>в) Почтальон</p><details><summary>Ответ</summary><p><b>Библиотекарь</b>. Библиотекари помогают искать информацию в бумажных и электронных ресурсах.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="186"><p><b>Кто проектирует здания и продумывает расположение помещений?</b></p><p>а) Переводчик<br>б) Архитектор<br>в) Фотограф</p><details><summary>Ответ</summary><p><b>Архитектор</b>. Архитекторы учитывают назначение здания при создании его проекта.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="187"><p><b>Кто занимается монтажом и ремонтом электрической проводки в зданиях?</b></p><p>а) Электрик<br>б) Штукатур<br>в) Плотник</p><details><summary>Ответ</summary><p><b>Электрик</b>. Электрики используют разные приборы для проверки электрических систем.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="188"><p><b>Кто переводит устную речь с одного языка на другой?</b></p><p>а) Редактор<br>б) Диктор<br>в) Устный переводчик</p><details><summary>Ответ</summary><p><b>Устный переводчик</b>. Письменный переводчик работает с текстом, а устный – с речью.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="189"><p><b>Кто профессионально делает снимки портретов и пейзажей?</b></p><p>а) Фотограф<br>б) Иллюстратор<br>в) Радиоведущий</p><details><summary>Ответ</summary><p><b>Фотограф</b>. Фотографы могут использовать освещение, чтобы получить нужное изображение.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="190"><p><b>Кто составляет географические карты местности?</b></p><p>а) Археолог<br>б) Картограф<br>в) Метеоролог</p><details><summary>Ответ</summary><p><b>Картограф</b>. Картографы могут использовать спутниковые снимки при создании карт.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="191"><p><b>Кто изучает атмосферу и составляет прогнозы погоды?</b></p><p>а) Метеоролог<br>б) Геолог<br>в) Зоолог</p><details><summary>Ответ</summary><p><b>Метеоролог</b>. Метеорологи анализируют данные спутников и других приборов наблюдения за погодой.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="192"><p><b>Кто изучает состав горных пород, строение и историю Земли?</b></p><p>а) Геолог<br>б) Лингвист<br>в) Биолог</p><details><summary>Ответ</summary><p><b>Геолог</b>. Геологи проводят наблюдения и собирают образцы горных пород в экспедициях.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="193"><p><b>Кто исследует прошлое людей по древним предметам и остаткам сооружений?</b></p><p>а) Ветеринар<br>б) Археолог<br>в) Астроном</p><details><summary>Ответ</summary><p><b>Археолог</b>. Археологи документируют находки, чтобы сохранить сведения о месте и обстоятельствах их обнаружения.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="194"><p><b>Кто из специалистов изучает именно птиц, их поведение и распространение?</b></p><p>а) Энтомолог<br>б) Орнитолог<br>в) Ихтиолог</p><details><summary>Ответ</summary><p><b>Орнитолог</b>. Орнитологи изучают поведение, распространение и строение птиц.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+  <section data-razd>
+    <h3 id="vremena-goda">Викторина о временах года</h3>
+    <p><a href="viktorina-vremena-goda.pdf" download>Скачать для печати</a>: два листа с вопросами и два с ответами.</p>
+    <ul class="sb-zagadki sb-viktorina">
+      <li data-n="195"><p><b>Какой из этих месяцев относится к календарной зиме в России?</b></p><p>а) Апрель<br>б) Август<br>в) Январь</p><details><summary>Ответ</summary><p><b>Январь</b>. К календарной зиме относятся декабрь, январь и февраль.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="196"><p><b>Какой из этих месяцев осенний?</b></p><p>а) Июнь<br>б) Октябрь<br>в) Март</p><details><summary>Ответ</summary><p><b>Октябрь</b>. Календарная осень в России состоит из сентября, октября и ноября.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="197"><p><b>Какое дерево традиционно наряжают к Новому году?</b></p><p>а) Берёзу<br>б) Осину<br>в) Ель</p><details><summary>Ответ</summary><p><b>Ель</b>. Украшать хвойные деревья к зимнему празднику начали в Европе.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="198"><p><b>Какое угощение чаще всего связывают с Масленицей?</b></p><p>а) Пасхальные яйца<br>б) Блины<br>в) Куличи</p><details><summary>Ответ</summary><p><b>Блины</b>. В некоторых местностях на Масленицу традиционно пекли гречневые блины.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="199"><p><b>Какого числа в России отмечают День знаний?</b></p><p>а) 1 октября<br>б) 1 августа<br>в) 1 сентября</p><details><summary>Ответ</summary><p><b>1 сентября</b>. В прошлом учебные занятия в разных школах могли начинаться в разные дни.</p></details><span class="hint">5–7 лет</span></li>
+      <li data-n="200"><p><b>Какого числа отмечают День космонавтики?</b></p><p>а) 12 июня<br>б) 12 апреля<br>в) 1 апреля</p><details><summary>Ответ</summary><p><b>12 апреля</b>. Праздник посвящён первому полёту человека в космос, который состоялся в 1961 году.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="201"><p><b>Когда отмечают Международный женский день?</b></p><p>а) 1 марта<br>б) 8 марта<br>в) 8 мая</p><details><summary>Ответ</summary><p><b>8 марта</b>. В России этот праздник впервые отметили в 1913 году в Петербурге.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="202"><p><b>Какого числа отмечают Пушкинский день России?</b></p><p>а) 6 сентября<br>б) 6 июня<br>в) 6 июля</p><details><summary>Ответ</summary><p><b>6 июня</b>. Дата праздника совпадает с днём рождения Александра Сергеевича Пушкина.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="203"><p><b>Сколько основных лучей обычно у снежинки в форме звёздочки?</b></p><p>а) Пять<br>б) Восемь<br>в) Шесть</p><details><summary>Ответ</summary><p><b>Шесть</b>. Шестилучевая симметрия снежных кристаллов связана со строением льда.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="204"><p><b>Сколько дней в високосном году?</b></p><p>а) 364<br>б) 366<br>в) 365</p><details><summary>Ответ</summary><p><b>366</b>. В високосном году в феврале 29 дней вместо 28.</p></details><span class="hint">7–9 лет</span></li>
+      <li data-n="205"><p><b>Какое зелёное вещество осенью разрушается в листьях многих деревьев, открывая другие цвета?</b></p><p>а) Сахар<br>б) Хлорофилл<br>в) Крахмал</p><details><summary>Ответ</summary><p><b>Хлорофилл</b>. Жёлтые и оранжевые краски листьев связаны с присутствием каротиноидов.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="206"><p><b>Что главным образом вызывает смену времён года на Земле?</b></p><p>а) Вращение Луны вокруг Земли<br>б) Наклон земной оси при движении вокруг Солнца<br>в) Изменение размеров Солнца</p><details><summary>Ответ</summary><p><b>Наклон земной оси при движении вокруг Солнца</b>. Летом полушарие получает больше солнечного света, чем зимой.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="207"><p><b>Как называют астрономическое событие, во время которого продолжительность дня и ночи почти одинакова?</b></p><p>а) Солнечное затмение<br>б) Равноденствие<br>в) Солнцестояние</p><details><summary>Ответ</summary><p><b>Равноденствие</b>. Весеннее и осеннее равноденствия в Северном полушарии происходят в марте и сентябре.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="208"><p><b>Как называется событие, около которого в России наблюдают самый длинный день года?</b></p><p>а) Осеннее равноденствие<br>б) Летнее солнцестояние<br>в) Зимнее солнцестояние</p><details><summary>Ответ</summary><p><b>Летнее солнцестояние</b>. В Северном полушарии летнее солнцестояние приходится на июнь.</p></details><span class="hint">9–11 лет</span></li>
+      <li data-n="209"><p><b>Какое время года на юге Австралии, когда в России декабрь и зима?</b></p><p>а) Лето<br>б) Весна<br>в) Осень</p><details><summary>Ответ</summary><p><b>Лето</b>. Времена года в Северном и Южном полушариях противоположны.</p></details><span class="hint">9–11 лет</span></li>
+    </ul>
+  </section>
+
+  <h2 id="kak">Как провести викторину</h2>
+  <ol>
+    <li>Выберите тему и возраст. Начните с пяти вопросов подходящего уровня; если они даются легко, возьмите несколько из следующей группы.</li>
+    <li>Подготовьте карточки или экран. Показывайте только вопрос и три варианта, правильный ответ и факт оставьте у ведущего. Меняйте порядок вариантов.</li>
+    <li>Объясните правила. За верный ответ можно давать один балл, но ошибка не отнимает уже набранные баллы.</li>
+    <li>Дайте время подумать. Дома предложите ответить ребёнку самому, в классе попросите всех поднять карточку с буквой ответа одновременно.</li>
+    <li>Читайте спокойно. Если ребёнку трудно читать, произнесите вопрос и все варианты вслух; при необходимости повторите.</li>
+    <li>После выбора назовите ответ и расскажите короткий факт. Сложное слово поясните простыми словами или покажите на картинке.</li>
+    <li>Следите за настроением. Не превращайте викторину в проверочную работу: можно сделать паузу, сменить тему или вместе разобрать трудный вопрос.</li>
+    <li>В конце вспомните два-три новых факта. Дома пусть ребёнок задаст вопрос взрослому, в классе можно составить общий плакат с находками.</li>
+  </ol>
+
+  <h2 id="igry">Пять игр с этими вопросами</h2>
+  <ul>
+    <li><b>Карточки А, Б, В.</b> Ведущий читает вопрос и три варианта, дети одновременно поднимают карточку с буквой выбранного ответа.</li>
+    <li><b>Угадай тему.</b> Ребёнок выбирает тему из закрытых карточек, затем отвечает на вопрос; можно один раз поменять тему.</li>
+    <li><b>Команда знатоков.</b> Дети в небольшой группе обсуждают вопрос и договариваются об одном ответе; каждый по очереди становится представителем команды.</li>
+    <li><b>Объясни другу.</b> После ответа игрок своими словами пересказывает интересный факт, а партнёр пытается придумать к этому факту новый вопрос.</li>
+    <li><b>Собери пять открытий.</b> Все вместе выбирают пять разных тем и стараются узнать по одному новому факту из каждой; команда побеждает, когда может вспомнить все пять.</li>
+  </ul>
+
+  <h2 id="vozrast">Готовые викторины по возрасту</h2>
+  <p>По одному вопросу из каждой темы: так интереснее, когда у детей разные увлечения. Карточки с буквами нужны, чтобы отвечали все сразу.</p>
+  <!-- kletki:vozrast -->
+  <ul class="pics tituly">
+    <li id="viktorina-5-7-let"><a href="viktorina-5-7-let.pdf" download><img src="viktorina-5-7-let.webp" width="480" height="679" alt="Викторина для детей 5–7 лет: 15 вопросов обо всём на свете и ответы для ведущего" loading="lazy"><span>5–7 лет: 15 вопросов обо всём</span></a></li>
+    <li id="viktorina-7-9-let"><a href="viktorina-7-9-let.pdf" download><img src="viktorina-7-9-let.webp" width="480" height="679" alt="Викторина для детей 7–9 лет: 15 вопросов обо всём на свете и ответы для ведущего" loading="lazy"><span>7–9 лет: 15 вопросов обо всём</span></a></li>
+    <li id="viktorina-9-11-let"><a href="viktorina-9-11-let.pdf" download><img src="viktorina-9-11-let.webp" width="480" height="679" alt="Викторина для детей 9–11 лет: 15 вопросов обо всём на свете и ответы для ведущего" loading="lazy"><span>9–11 лет: 15 вопросов обо всём</span></a></li>
+    <li id="viktorina-bukvy"><a href="viktorina-bukvy.pdf" download><img src="viktorina-bukvy.webp" width="480" height="679" alt="Карточки А, Б, В для ответов: дети поднимают карточку с буквой верного ответа" loading="lazy"><span>Карточки А, Б, В, чтобы отвечать всем сразу</span></a></li>
+  </ul>
+  <!-- /kletki:vozrast -->
+
+  <h2 id="listy">Листы для печати по темам</h2>
+  <p>В каждом файле четыре листа: два с вопросами для детей и два с ответами для ведущего.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="viktorina-zhivotnye"><a href="viktorina-zhivotnye.pdf" download><img src="viktorina-zhivotnye.webp" width="480" height="679" alt="Викторина о животных: 15 вопросов: кого легко узнать по очень длинной шее?" loading="lazy"><span>Животные: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-pticy"><a href="viktorina-pticy.pdf" download><img src="viktorina-pticy.webp" width="480" height="679" alt="Викторина о птицах: 15 вопросов: что покрывает тело птицы?" loading="lazy"><span>Птицы: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-rasteniya"><a href="viktorina-rasteniya.pdf" download><img src="viktorina-rasteniya.webp" width="480" height="679" alt="Викторина о растениях: 15 вопросов: какая часть моркови прячется в земле и обычно попадает к нам в салат?" loading="lazy"><span>Растения: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-more"><a href="viktorina-more.pdf" download><img src="viktorina-more.webp" width="480" height="679" alt="Викторина о море: 15 вопросов: сколько рук с присосками у осьминога?" loading="lazy"><span>Море: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-kosmos"><a href="viktorina-kosmos.pdf" download><img src="viktorina-kosmos.webp" width="480" height="679" alt="Викторина о космосе: 15 вопросов: что освещает Землю днём?" loading="lazy"><span>Космос: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-rossiya"><a href="viktorina-rossiya.pdf" download><img src="viktorina-rossiya.webp" width="480" height="679" alt="Викторина о России: 15 вопросов: в каком городе находится Красная площадь?" loading="lazy"><span>Россия: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-goroda-i-strany"><a href="viktorina-goroda-i-strany.pdf" download><img src="viktorina-goroda-i-strany.webp" width="480" height="679" alt="Викторина о городах и странах: 15 вопросов: в каком городе стоит Эйфелева башня?" loading="lazy"><span>Города и страны: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-narodnye-skazki"><a href="viktorina-narodnye-skazki.pdf" download><img src="viktorina-narodnye-skazki.webp" width="480" height="679" alt="Викторина по народным сказкам: 15 вопросов: кто сумел перехитрить Колобка в конце сказки?" loading="lazy"><span>Народные сказки: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-skazki-pushkina"><a href="viktorina-skazki-pushkina.pdf" download><img src="viktorina-skazki-pushkina.webp" width="480" height="679" alt="Викторина по сказкам Пушкина: 15 вопросов: кто поймал золотую рыбку?" loading="lazy"><span>Сказки Пушкина: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-russkiy-yazyk"><a href="viktorina-russkiy-yazyk.pdf" download><img src="viktorina-russkiy-yazyk.webp" width="480" height="679" alt="Викторина по русскому языку: 15 вопросов: какая из этих букв обозначает гласный звук?" loading="lazy"><span>Русский язык: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-matematika"><a href="viktorina-matematika.pdf" download><img src="viktorina-matematika.webp" width="480" height="679" alt="Викторина по математике: 15 вопросов: у тебя семь одинаковых носков. Сколько останется без пары, если разложить их по два?" loading="lazy"><span>Математика и смекалка: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-telo-i-zdorovye"><a href="viktorina-telo-i-zdorovye.pdf" download><img src="viktorina-telo-i-zdorovye.webp" width="480" height="679" alt="Викторина о здоровье: 15 вопросов: какой орган гонит кровь по всему телу?" loading="lazy"><span>Тело человека и здоровье: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-professii"><a href="viktorina-professii.pdf" download><img src="viktorina-professii.webp" width="480" height="679" alt="Викторина о профессиях: 15 вопросов: кто лечит заболевшего котёнка?" loading="lazy"><span>Профессии: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-vremena-goda"><a href="viktorina-vremena-goda.pdf" download><img src="viktorina-vremena-goda.webp" width="480" height="679" alt="Викторина о временах года: 15 вопросов: какой из этих месяцев относится к календарной зиме в России?" loading="lazy"><span>Времена года и праздники: 15 вопросов с ответами</span></a></li>
+    <li id="viktorina-novyy-god"><a href="viktorina-novyy-god.pdf" download><img src="viktorina-novyy-god.webp" width="480" height="679" alt="Новогодняя викторина: 15 вопросов: кто приносит детям подарки под Новый год в России?" loading="lazy"><span>Новый год: 15 вопросов с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <figure>
+    <img src="viktoriny.webp" width="1200" height="800" alt="На столе листы: викторина о космосе, новогодняя викторина и викторина для детей 7–9 лет" loading="lazy">
+    <figcaption>Листы с ответами держите у себя: в них есть короткий рассказ к каждому вопросу.</figcaption>
+  </figure>
+
+  <h2>Частые вопросы</h2>
+  <dl class="faq">
+    <dt>С какого возраста можно проводить викторины?</dt>
+    <dd>Примерно с пяти лет, а при желании ребёнка и раньше, если вопросы простые и ведущий читает их вслух.</dd>
+
+    <dt>Сколько вопросов нужно на одну игру?</dt>
+    <dd>Для дошкольников достаточно начать с пяти, школьникам можно предложить десять или пятнадцать, если им интересно.</dd>
+
+    <dt>Нужно ли ставить оценки?</dt>
+    <dd>Нет, проще считать баллы для игры или совсем отказаться от подсчёта.</dd>
+
+    <dt>Что делать, если ребёнок не знает ответа?</dt>
+    <dd>Предложить подумать, дать небольшую подсказку или вместе прочитать объяснение.</dd>
+
+    <dt>Можно ли отвечать без вариантов?</dt>
+    <dd>Да, если ребёнок хочет усложнить игру; варианты можно показать после первой попытки.</dd>
+
+    <dt>Можно ли смешивать темы?</dt>
+    <dd>Да, такая викторина подойдёт для семейного вечера или классного часа.</dd>
+
+    <dt>Как играть с детьми разного возраста?</dt>
+    <dd>Давайте каждому вопросы подходящего уровня или объедините детей в команды, где все смогут участвовать.</dd>
+
+    <dt>Что делать, если дети выкрикивают ответы?</dt>
+    <dd>Попросите их показывать карточки одновременно или договоритесь отвечать по очереди.</dd>
+
+    <dt>Как распечатать викторину?</dt>
+    <dd>Скачайте файл PDF с нужной темой. Первые два листа с вопросами отдайте детям, третий и четвёртый с ответами оставьте ведущему.</dd>
+
+    <dt>Как проверить ответ на спорный вопрос?</dt>
+    <dd>Откройте вместе энциклопедию или учебник и сверьте. С народной сказкой учитывайте, какой пересказ читали дети: в разных книгах герои и концовка бывают разными.</dd>
+  </dl>
+
+  <p>Рядом: <a href="../artikulyacionnaya-gimnastika/">артикуляционная гимнастика</a>, <a href="../skorogovorki/">скороговорки</a>, <a href="../palchikovaya-gimnastika/">пальчиковая гимнастика</a>, <a href="../fizminutki/">физминутки</a>, <a href="../zagadki/">загадки с ответами</a>, <a href="../rebusy/">ребусы</a>, <a href="../krossvordy/">кроссворды</a>, <a href="../detskiy-sad/">папка воспитателя</a>.</p>
+
+  <div class="cta">
+    <p>Отправьте викторину другу или учителю: пригодится на классный час и на день рождения.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/sbornik.js"></script>
+<script type="module" src="../../js/sobrat.js"></script>
+</body>
+</html>

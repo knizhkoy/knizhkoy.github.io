@@ -35,3 +35,12 @@
 @media (min-width: 720px) { .sb-igry { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 640px) { .sb-zagadki { grid-template-columns: 1fr 1fr; } #tr-varianty .btn:has(img) { flex-basis: calc(25% - 6px); max-width: calc(25% - 6px); } }
 @media (min-width: 960px) { .sb-zagadki { grid-template-columns: 1fr 1fr 1fr; } }
+/* Артикуляционная гимнастика: подсказка и лицо рядом; комплексы одной лентой */
+.sb-dve { display: flex; gap: 8px; margin: 8px 0; }
+.sb-dve img { width: calc(50% - 4px); max-width: 150px; height: auto; }
+#sb-karta .sb-dve img { width: calc(50% - 4px); margin: 0; }
+.sb-igry p, #sb-karta .hint { margin: 6px 0; }
+.sb-lenta { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 10px 0; padding: 0; list-style: none; counter-reset: l; }
+.article .sb-lenta li { margin: 0; padding: 0; min-width: 0; font-size: .92em; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.sb-lenta img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+.sb-viktorina p, .sb-viktorina details { font-size: .97em; }

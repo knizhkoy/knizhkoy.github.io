@@ -72,11 +72,12 @@ const BUKVY = ['а', 'б', 'в'];
 const varianty = (q, n) => { const v = [q.da, ...q.net]; const s = (n * 2 + q.v.length) % 3; return [...v.slice(s), ...v.slice(0, s)]; };
 const galka = (o, j, x, y) => `<rect x="${f1(x)}" y="${f1(y - 3.3)}" width="3.800" height="3.800" fill="#fff" stroke="#555" stroke-width=".4"/>${text(`${BUKVY[j]}) ${o}`, f1(x + 6), f1(y), 4.8, 'l')}`;
 /** Короткие варианты стоят в строку, длинные столбиком; свободное место делим между вопросами поровну. */
-export const testLista = (vse, nazv, chto) => [false, true].map((otv) => {
+/** s – сколько вопросов уже было, niz(y) – что нарисовать под вопросами. */
+export const testLista = (vse, nazv, chto, s = 0, niz = () => '') => [false, true].map((otv) => {
   const bloki = vse.map((q, i) => {
     const v = varianty(q, i); const dl = v.map((o) => shirina(`а) ${o}`, 4.8) + 13);
     return (y) => {
-      const [t, ny] = abzac(q.v, 26, y, 170, 5.3, 6.4, 'b l'); const nomer = krug(i + 1, 17.500, y - 1.8, 4.600);
+      const [t, ny] = abzac(q.v, 26, y, 170, 5.3, 6.4, 'b l'); const nomer = krug(s + i + 1, 17.500, y - 1.8, 4.600);
       if (otv) { const [o, k] = abzac(`${BUKVY[v.indexOf(q.da)]}) ${q.da}. ${q.p}`, 26, ny + 0.6, 170, 4.8, 6); return [`${nomer}${t}${o.replaceAll('<text ', `<text style="fill:${ZEL}" `)}`, k]; }
       if (dl.reduce((s, d) => s + d, 0) < 176) { let x = 26; return [`${nomer}${t}${v.map((o, j) => { const g = galka(o, j, x, ny + 0.8); x += dl[j]; return g; }).join('')}`, ny + 6.4]; }
       return [`${nomer}${t}${v.map((o, j) => galka(o, j, 26, ny + 0.6 + j * 5.7)).join('')}`, ny + 17.4];
@@ -84,7 +85,7 @@ export const testLista = (vse, nazv, chto) => [false, true].map((otv) => {
   });
   const y0 = otv ? 40 : 47; const zanyato = bloki.reduce((s, q) => s + q(0)[1], 0); const zazor = Math.min(8, (283 - y0 - zanyato) / (vse.length - 1));
   let y = y0; const telo = bloki.map((q) => { const [s, n] = q(y); y = n + zazor; return s; }).join('');
-  return sheet(P, `${zagolovok(otv ? `${nazv}, ответы` : nazv, otv ? 'Верные ответы с пояснением' : chto)}${imya(otv)}${telo}`);
+  return sheet(P, `${zagolovok(otv ? `${nazv}, ответы` : nazv, otv ? 'Верные ответы с пояснением' : chto)}${imya(otv)}${telo}${niz(y)}`);
 });
 const voprosyZony = (id) => () => testLista(VOPROSY.filter((q) => q.z === id), `${Z[id].n}: проверь себя`, 'Отметь один верный ответ');
 /** Два варианта: по вопросу-двум из каждой зоны. */

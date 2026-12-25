@@ -1,12 +1,12 @@
-// Страницы «Фразеологизмы», «Загадки», «Пословицы», «Скороговорки», «Физминутки», «Пальчиковая гимнастика»: отбор по теме и слову, случайная карточка, свой лист PDF, тренажёр.
+// Страницы «Фразеологизмы», «Загадки», «Пословицы», «Скороговорки», «Физминутки», «Пальчиковая гимнастика», «Артикуляционная гимнастика», «Викторины»: отбор по теме и слову, случайная карточка, свой лист PDF, тренажёр.
 import { peremeshat } from './engine/alfavit.js';
-import { FRAZ, POSL, bezSlova, bol, otgadki, sPropuskom } from './engine/sbornik.js';
+import { FRAZ, POSL, bezSlova, bol, otgadki, sPropuskom, triVarianta } from './engine/sbornik.js';
 import { goal } from './stats.js';
 
 const $ = (id) => document.getElementById(id);
-const forma = $('sb-forma'); const razdel = forma.dataset.razdel; // fraz | zag | posl | skor | fizm | palch
-const { VSE, TEMY, VOZRAST } = await import(`./engine/${{ fraz: 'frazeologizmy', zag: 'zagadki', posl: 'poslovicy', skor: 'skorogovorki', fizm: 'fizminutki', palch: 'palchikovaya' }[razdel]}.js`);
-const NAZV = { fraz: 'Фразеологизмы', zag: 'Загадки', posl: 'Пословицы', skor: 'Скороговорки', fizm: 'Физминутки', palch: 'Пальчиковая гимнастика' }[razdel];
+const forma = $('sb-forma'); const razdel = forma.dataset.razdel; // fraz | zag | posl | skor | fizm | palch | art | vikt
+const { VSE, TEMY, VOZRAST, KOMPLEKSY } = await import(`./engine/${{ fraz: 'frazeologizmy', zag: 'zagadki', posl: 'poslovicy', skor: 'skorogovorki', fizm: 'fizminutki', palch: 'palchikovaya', art: 'artikulyaciya', vikt: 'viktoriny' }[razdel]}.js`);
+const NAZV = { fraz: 'Фразеологизмы', zag: 'Загадки', posl: 'Пословицы', skor: 'Скороговорки', fizm: 'Физминутки', palch: 'Пальчиковая гимнастика', art: 'Артикуляционная гимнастика', vikt: 'Викторина' }[razdel];
 let igral = false;
 const nachali = () => { if (!igral) { igral = true; goal('play', { igra: `sbornik-${razdel}` }); } };
 
@@ -35,7 +35,7 @@ $('sb-pdf').addEventListener('click', async (e) => {
   const knopka = e.currentTarget; knopka.disabled = true; note.textContent = 'Собираю файл…';
   try {
     const [{ listySbornika }, { listyPdf }, { shrift }, { savePdf }] = await Promise.all([import('./engine/sbornik-list.js'), import('./engine/list-pdf.js'), import('./engine/holst.js'), import('./save-pdf.js')]);
-    const t = forma.elements.t.value; const imya = t === 'vse' ? NAZV : `${NAZV}: ${TEMY[t][1].toLowerCase()}`;
+    const t = forma.elements.t.value; const imya = t === 'vse' ? NAZV : `${NAZV}: ${TEMY[t][1][0].toLowerCase()}${TEMY[t][1].slice(1)}`;
     const listy = listySbornika(razdel, vidno.map((n) => VSE[n]), imya);
     savePdf(await listyPdf(listy, await Promise.all([shrift('Regular'), shrift('Bold')]), imya), `${imya.replace(':', ' –')}.pdf`, note.parentElement);
     note.textContent = `Готово, файл сохранён. Листов: ${listy.length}.`;
@@ -55,6 +55,8 @@ const VIDY = {
     slovo: [() => sPropuskom(VSE), (q) => ({ pole: fraza(`${bol(bezSlova(q.f)[0])} <b>…</b>`), vopros: 'Какое слово пропущено?', v: FRAZ.slovo(q, VSE) })],
     zamena: [() => VSE, (q) => ({ pole: fraza(q.p), vopros: `Каким словом можно объяснить <b>«${q.f}»</b>?`, v: FRAZ.zamena(q, VSE) })],
   },
+  /** Задания викторины – это темы: выбор темы и есть выбор задания. */
+  vikt: Object.fromEntries(['vse', ...TEMY.keys()].map((t) => [t, [() => VSE.filter((q) => t === 'vse' || q.t === t), (q) => ({ pole: fraza(`<b>${q.v}</b>`), vopros: '', v: triVarianta(q).map((x) => ({ t: x, verno: x === q.da, h: 'Подумайте ещё: осталось два варианта.' })) })]])),
   zag: { otgadka: [() => VSE, (q) => ({ pole: fraza(q.z.join('<br>')), vopros: 'Что это или кто это?', v: otgadki(q, VSE, foto) })] },
   posl: {
     konec: [() => VSE.filter((q) => q.n), (q) => ({ pole: fraza(`${q.n[0]} <b>…</b>`), vopros: 'Как заканчивается пословица?', v: POSL.konec(q, VSE) })],
@@ -66,9 +68,10 @@ const VIDY = {
 const KARTA = {
   fraz: (q) => `${q.r ? `<div class="sb-odin">${foto(q.r)}</div>` : ''}<p class="cr-slovo"><b>${bol(q.f)}</b></p><p>${bol(q.z)}.</p><p>${q.p}</p>`,
   zag: (q) => `<div class="sb-odin">${foto(q.r, bol(q.o))}</div><p>${q.z.join('<br>')}</p><p class="cr-slovo"><b>${bol(q.o)}</b></p>`,
+  vikt: (q) => `<p>${q.v}</p><p class="cr-slovo"><b>${q.da}</b></p><p>${q.f}</p>`,
   posl: (q) => `${q.r ? `<div class="sb-odin">${foto(q.r)}</div>` : ''}<p class="cr-slovo"><b>${q.p}</b></p><p>${q.o}</p><p>Например: ${q.s}</p>`,
 }[razdel];
-const IMYA = { fraz: (q) => `${bol(q.f)} – ${q.z}`, zag: (q) => bol(q.o), posl: (q) => q.p }[razdel];
+const IMYA = { fraz: (q) => `${bol(q.f)} – ${q.z}`, zag: (q) => bol(q.o), posl: (q) => q.p, vikt: (q) => `${q.v} <b>${q.da}</b>` }[razdel];
 if (VIDY) {
   const { trenazher } = await import('./engine/trenazher.js');
   const [nabor, klass, skolko] = [$('tr-nabor'), $('tr-klass'), $('tr-skolko')];
@@ -97,22 +100,24 @@ if (chas) {
 /* ---------- Показ на экране: строка за строкой, крупно ---------- */
 const ekran = $('fm-ekran');
 if (ekran) {
+  // В артикуляционной гимнастике по шагам идёт готовый комплекс, а не одно упражнение
+  const PO_SHAGAM = KOMPLEKSY?.map((k) => ({ n: k.n, d: k.d, z: k.z.map((i) => [VSE[i].n, `${VSE[i].kak} <b>${bol(VSE[i].s)}.</b>`, VSE[i].m ?? VSE[i].r]) })) ?? VSE;
   const [start, dalshe, temp, schet] = ['fm-start', 'fm-drugaya', 'fm-temp', 'fm-schet'].map($);
   let q = null; let shag = -1; let chasy = 0;
   const kadr = () => {
     const s = q.z[shag];
-    ekran.innerHTML = s ? `${s[2] ? `<div class="sb-odin">${foto(s[2])}</div>` : ''}<p class="mr-fraza"><b>${s[0]}</b></p><p>${s[1]}</p>` : `<p class="mr-fraza"><b>${q.n}</b></p><p>${VOZRAST[q.k - 1]}, ${TEMY[q.t][1].toLowerCase()}. ${shag < 0 ? 'Нажмите «Начать» и повторяйте движения.' : 'Молодцы! Можно повторить или взять другую.'}</p>`;
-    schet.textContent = s ? `Строка ${shag + 1} из ${q.z.length}` : '';
+    ekran.innerHTML = s ? `${s[2] ? `<div class="sb-odin">${foto(s[2])}</div>` : ''}<p class="mr-fraza"><b>${s[0]}</b></p><p>${s[1]}</p>` : `<p class="mr-fraza"><b>${q.n}</b></p><p>${bol(q.d ?? `${VOZRAST[q.k - 1]}, ${TEMY[q.t][1].toLowerCase()}`)}. ${shag < 0 ? 'Нажмите «Начать» и повторяйте движения.' : 'Молодцы! Можно повторить или взять другую.'}</p>`;
+    schet.textContent = s ? `${KOMPLEKSY ? 'Упражнение' : 'Строка'} ${shag + 1} из ${q.z.length}` : '';
   };
   const stop = () => { clearInterval(chasy); chasy = 0; start.textContent = 'Начать'; };
-  const nachalo = (n) => { stop(); q = VSE[n]; shag = -1; kadr(); };
-  const novaya = () => nachalo(peremeshat(vidno.length ? vidno : [...VSE.keys()])[0]);
+  const nachalo = (n) => { stop(); q = PO_SHAGAM[n]; shag = -1; kadr(); };
+  const novaya = () => nachalo(KOMPLEKSY ? (PO_SHAGAM.indexOf(q) + 1) % PO_SHAGAM.length : peremeshat(vidno.length ? vidno : [...VSE.keys()])[0]);
   const vpered = () => { shag++; if (shag >= q.z.length) { kadr(); shag = -1; stop(); return; } kadr(); };
   const pusk = () => { stop(); if (Number(temp.value)) { chasy = setInterval(vpered, Number(temp.value) * 1000); start.textContent = 'Пауза'; } else start.textContent = 'Дальше'; };
   start.addEventListener('click', () => { nachali(); if (chasy) { clearInterval(chasy); chasy = 0; start.textContent = 'Продолжить'; return; } vpered(); if (shag >= 0) pusk(); });
   temp.addEventListener('change', () => { if (chasy) pusk(); });
   dalshe.addEventListener('click', () => { nachali(); novaya(); });
-  forma.addEventListener('input', novaya);
+  if (!KOMPLEKSY) forma.addEventListener('input', novaya);
   document.addEventListener('click', (e) => { const n = e.target.closest('[data-ekran]')?.dataset.ekran; if (n === undefined) return; nachali(); nachalo(Number(n)); $('na-ekrane').scrollIntoView({ behavior: 'smooth' }); });
   novaya();
 }
