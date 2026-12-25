@@ -89,7 +89,7 @@ const svoyaS = () => [sheet(P, `${zagolovok('Сочиняю скороговор
 /* ================= Наборы ================= */
 const LISTY = {
   frazeologizmy: [
-    { id: 'frazeologizmy-kartinki', r: 'listy', n: 'Фразеологизмы в картинках', alt: 'муха и слон, кот с платком, белая ворона, черепаха с рюкзаком', t: `${FRAZ.filter((q) => q.r).length} карточек с картинками и значением`, listy: kartochki(FRAZ.filter((q) => q.r), (q) => bol(q.f), (q) => `${bol(q.z)}.`) },
+    { id: 'frazeologizmy-kartinki', r: 'listy', n: 'Фразеологизмы в картинках', alt: 'муха и слон, кот с платком, белая ворона, черепаха с рюкзаком', t: `Карточки с картинками и значением: ${FRAZ.filter((q) => q.r).length}`, listy: kartochki(FRAZ.filter((q) => q.r), (q) => bol(q.f), (q) => `${bol(q.z)}.`) },
     { id: 'frazeologizmy-slovar', r: 'listy', n: 'Словарик фразеологизмов', alt: 'выражения, значения и примеры списком', t: `Словарик: все ${FRAZ.length} с примерами`, listy: slovar([...FRAZ].sort((a, b) => a.t - b.t), 'Словарик фразеологизмов') },
     ...[2, 3, 4].map((k) => ({ id: `frazeologizmy-${k}-klass`, r: 'listy', n: `Фразеологизмы, ${k} класс`, alt: 'список с объяснением и предложением', t: `${k} класс: ${poKlassu(k).length} фразеологизмов с объяснением`, listy: slovar(poKlassu(k), `Фразеологизмы, ${k} класс`) })),
     ...[2, 3, 4].map((k) => ({ id: `frazeologizmy-soedini-${k}`, r: 'zadaniya', n: `Соедини фразеологизм и значение, ${k} класс`, alt: 'два столбика, которые нужно соединить линиями', t: `${k} класс: соедини с объяснением, с ответами`, listy: soediniFraz(k) })),
@@ -108,7 +108,7 @@ const LISTY = {
     { id: 'zagadki-zapishi', r: 'zadaniya', n: 'Отгадай загадку и запиши ответ', alt: 'двенадцать загадок и строки для ответа', t: 'Школьникам: впиши отгадку, с ответами', listy: zapishiZ },
   ],
   poslovicy: [
-    { id: 'poslovicy-kartinki', r: 'listy', n: 'Пословицы в картинках', alt: 'рыбак у пруда, кузнец, муравей, каравай', t: `${POSL.filter((q) => q.r).length} карточек с картинками и смыслом`, listy: kartochki(POSL.filter((q) => q.r), (q) => q.p, (q) => q.o) },
+    { id: 'poslovicy-kartinki', r: 'listy', n: 'Пословицы в картинках', alt: 'рыбак у пруда, кузнец, муравей, каравай', t: `Карточки с картинками и смыслом: ${POSL.filter((q) => q.r).length}`, listy: kartochki(POSL.filter((q) => q.r), (q) => q.p, (q) => q.o) },
     ...TEMY_POSL.map(([k, , o], i) => ({ id: `poslovicy-${k}`, r: 'listy', n: `Пословицы и поговорки ${o}`, alt: `список с объяснением: ${temaP(i)[0].p.replace(/[.!]$/, '').toLowerCase()}`, t: `${bol(o)}: ${temaP(i).length} ${[8, 10, 15, 20, 25].includes(temaP(i).length) ? 'пословиц' : 'пословиц'}`, listy: plakatP(i) })),
     { id: 'poslovicy-soberi', r: 'zadaniya', n: 'Собери пословицу из двух половинок', alt: 'начала и концы пословиц, чтобы разрезать', t: 'Вырежи и собери: 24 пословицы, с ответами', listy: soberiP },
     ...[[1, '1–2 класс'], [3, '3 класс'], [4, '4 класс']].map(([k, n]) => ({ id: `poslovicy-zakonchi-${k}`, r: 'zadaniya', n: `Закончи пословицу, ${n}`, alt: 'начала пословиц и строки для ответа', t: `${n}: закончи пословицу, с ответами`, listy: zakonchiP(k, n) })),
@@ -117,7 +117,7 @@ const LISTY = {
     { id: 'poslovicy-test', r: 'zadaniya', n: 'Тест «Пословицы»', alt: 'вопросы о смысле пословиц, три варианта ответа', t: 'Тест: что значит пословица, с ответами', listy: testP },
   ],
   skorogovorki: [
-    { id: 'skorogovorki-kartinki', r: 'listy', n: 'Скороговорки в картинках', alt: 'кораллы и кларнет, рак в реке, кукушка в капюшоне, корабли', t: `${SKOR.filter((q) => q.r).length} карточек с картинками`, listy: kartochki(SKOR.filter((q) => q.r), () => '', (q) => q.s) },
+    { id: 'skorogovorki-kartinki', r: 'listy', n: 'Скороговорки в картинках', alt: 'кораллы и кларнет, рак в реке, бык, корабли', t: `Карточки с картинками: ${SKOR.filter((q) => q.r).length}`, listy: kartochki(SKOR.filter((q) => q.r), () => '', (q) => q.s) },
     { id: 'skorogovorki-izvestnye', r: 'listy', n: 'Известные и народные скороговорки', alt: 'Карл у Клары, Шла Саша по шоссе, От топота копыт и другие', t: `Известные и народные: ${poZvuku(0).length}`, listy: spisokS(poZvuku(0), 'Известные и народные скороговорки') },
     { id: 'skorogovorki-dikciya', r: 'listy', n: 'Скороговорки для дикции', alt: 'трудные фразы для взрослых и старших школьников', t: 'Взрослым: для дикции', listy: spisokS(SKOR.filter((q) => q.k === 5 || (q.k === 4 && !q.t)), 'Скороговорки для дикции') },
     { id: 'skorogovorki-stupeni', r: 'listy', n: 'Плакат «Как говорить скороговорку»', alt: 'шесть ступенек: от чтения молча до быстрой речи', t: 'Плакат: шесть ступенек', listy: stupeni },

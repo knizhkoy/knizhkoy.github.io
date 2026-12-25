@@ -15,11 +15,13 @@ const PUNKT = {
   fraz: (q) => [...abzac(bol(q.f), 6.4).map((t) => [t, 6.4, true]), ...abzac(bol(q.z) + '.', 5).map((t) => [t, 5]), ...abzac(q.p, 4.6).map((t) => [t, 4.6, false, SER])],
   zag: (q) => q.z.flatMap((s) => abzac(s, 6.6).map((t) => [t, 6.6])),
   posl: (q) => [...abzac(q.p, 6.2).map((t) => [t, 6.2, true]), ...abzac(q.o, 5).map((t) => [t, 5])],
+  igra: (q) => [...abzac(q.n, 6.4).map((t) => [t, 6.4, true]), ...q.z.flatMap(([s, d]) => [...abzac(s, 5.8).map((t) => [t, 5.8]), ...abzac(bol(d) + '.', 4.2).map((t) => [t, 4.2, false, SER])])],
   skor: (q) => [...abzac(q.s, 7).map((t) => [t, 7]), ...(q.p ? abzac(q.p, 4.4).map((t) => [t, 4.4, false, SER]) : [])],
 };
-const CHTO = { fraz: 'Прочитай, объясни и придумай своё предложение', zag: 'Прочитай и отгадай. Ответы на последнем листе', posl: 'Прочитай и объясни своими словами', skor: 'Сначала медленно и чётко, потом быстрее' };
+const CHTO = { fraz: 'Прочитай, объясни и придумай своё предложение', zag: 'Прочитай и отгадай. Ответы на последнем листе', posl: 'Прочитай и объясни своими словами', skor: 'Сначала медленно и чётко, потом быстрее', igra: 'Читайте строку и показывайте движение, оно напечатано под ней' };
 
-export function listySbornika(razdel, vse, nazvanie) {
+export function listySbornika(vid, vse, nazvanie) {
+  const razdel = /^(fizm|palch)$/.test(vid) ? 'igra' : vid;
   const listy = []; let list; let y = NIZ;
   const novyy = () => { list = [...shapka(nazvanie, CHTO[razdel]), podval]; listy.push(list); y = VERH; };
   vse.forEach((q, n) => {

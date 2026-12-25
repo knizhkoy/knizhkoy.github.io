@@ -18,5 +18,20 @@
 #tr-varianty .btn:has(img) { flex: 1 1 calc(50% - 4px); max-width: calc(50% - 4px); padding: 8px; text-align: center; }
 #tr-varianty .btn img { display: block; width: min(100%, 140px); height: auto; margin: 0 auto 4px; }
 #sk-tekst { min-height: 3.9em; text-align: center; }
+#fm-ekran { min-height: 21em; display: grid; align-content: center; gap: 8px; padding: 12px 6px; background: #fffdf3; text-align: center; }
+#fm-ekran p { margin: 0; }
+#fm-ekran .mr-fraza + p { font-size: 1.1em; color: #444; }
+#fm-schet { min-height: 1.5em; margin: 8px 0; text-align: center; }
+.sb-igry { display: grid; gap: 14px; margin: 14px 0 22px; padding: 0; list-style: none; }
+.article .sb-igry li { min-width: 0; margin: 0; padding: 12px 14px 14px; border: 1px solid #d8d3c4; border-radius: 4px; background: #fff; }
+.article .sb-igry li[hidden] { display: none; }
+.sb-igry b.imya { display: block; font-size: 1.15em; }
+.sb-igry dl, #sb-karta dl { margin: 6px 0; }
+.sb-igry dt, #sb-karta dt { margin-top: 6px; font-weight: 600; }
+.sb-igry dd, #sb-karta dd { margin: 0; color: #595959; font-size: .92em; }
+.article .sb-igry button { margin-top: 6px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-size: .95em; cursor: pointer; }
+.sb-igry button:hover, .sb-igry button:focus-visible { background: #ffe9a6; }
+#sb-karta button { display: none; }
+@media (min-width: 720px) { .sb-igry { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 640px) { .sb-zagadki { grid-template-columns: 1fr 1fr; } #tr-varianty .btn:has(img) { flex-basis: calc(25% - 6px); max-width: calc(25% - 6px); } }
 @media (min-width: 960px) { .sb-zagadki { grid-template-columns: 1fr 1fr 1fr; } }

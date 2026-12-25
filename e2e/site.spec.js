@@ -2622,7 +2622,7 @@ test('Цепи питания: своя цепь собирается и ска�
   }
 });
 
-for (const [papka, slovo, imya, vidy] of [['frazeologizmy', 'вода', 'Фразеологизмы', ['kartinka', 'slovo', 'zamena', 'znach']], ['zagadki', 'сова', 'Загадки', ['']], ['poslovicy', 'друг', 'Пословицы', ['smysl', 'sluchay', 'kartinka', 'konec']], ['skorogovorki', 'рак', 'Скороговорки', []]]) test(`Сборник «${imya}»: отбор по слову, свой лист, тренажёр до конца`, async ({ page }) => {
+for (const [papka, slovo, imya, vidy] of [['frazeologizmy', 'вода', 'Фразеологизмы', ['kartinka', 'slovo', 'zamena', 'znach']], ['zagadki', 'сова', 'Загадки', ['']], ['poslovicy', 'друг', 'Пословицы', ['smysl', 'sluchay', 'kartinka', 'konec']], ['skorogovorki', 'рак', 'Скороговорки', []], ['fizminutki', 'снег', 'Физминутки', []], ['palchikovaya-gimnastika', 'капуста', 'Пальчиковая гимнастика', []]]) test(`Сборник «${imya}»: отбор по слову, свой лист, тренажёр до конца`, async ({ page }) => {
   await page.goto(`shablony/${papka}/`);
   const [note, spisok] = [page.locator('#sb-note'), page.locator('[data-n]')];
   await expect(note).toContainText('Всего');
@@ -2652,6 +2652,14 @@ for (const [papka, slovo, imya, vidy] of [['frazeologizmy', 'вода', 'Фра�
       await page.click('#tr-knopki [data-k="dalshe"]');
     }
     await expect(schet).toContainText('Готово');
+  }
+  if (/fizmin|palch/.test(papka)) { // показ на экране: по нажатию, строка за строкой
+    await expect(async () => { await page.selectOption('#fm-temp', '0'); await expect(page.locator('#fm-ekran b')).not.toBeEmpty({ timeout: 1000 }); }).toPass();
+    for (let i = 1; i <= 4; i++) { await page.click('#fm-start'); await expect(page.locator('#fm-schet')).toHaveText(`Строка ${i} из 4`); }
+    await page.click('#fm-start'); await expect(page.locator('#fm-ekran')).toContainText('Молодцы');
+    const n = await page.locator('[data-ekran]:visible').first().getAttribute('data-ekran');
+    await page.locator('[data-ekran]:visible').first().click();
+    await expect(page.locator('#fm-ekran b')).toHaveText(await page.locator(`[data-n="${n}"] b.imya`).textContent());
   }
   if (papka === 'skorogovorki') {
     await page.click('#sk-start'); await expect(page.locator('#sk-start')).toHaveText('Стоп');
@@ -2918,7 +2926,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

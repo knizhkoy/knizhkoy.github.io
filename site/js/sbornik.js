@@ -1,12 +1,12 @@
-// Страницы «Фразеологизмы», «Загадки», «Пословицы», «Скороговорки»: отбор по теме и слову, случайная карточка, свой лист PDF, тренажёр.
+// Страницы «Фразеологизмы», «Загадки», «Пословицы», «Скороговорки», «Физминутки», «Пальчиковая гимнастика»: отбор по теме и слову, случайная карточка, свой лист PDF, тренажёр.
 import { peremeshat } from './engine/alfavit.js';
 import { FRAZ, POSL, bezSlova, bol, otgadki, sPropuskom } from './engine/sbornik.js';
 import { goal } from './stats.js';
 
 const $ = (id) => document.getElementById(id);
-const forma = $('sb-forma'); const razdel = forma.dataset.razdel; // fraz | zag | posl | skor
-const { VSE, TEMY } = await import(`./engine/${{ fraz: 'frazeologizmy', zag: 'zagadki', posl: 'poslovicy', skor: 'skorogovorki' }[razdel]}.js`);
-const NAZV = { fraz: 'Фразеологизмы', zag: 'Загадки', posl: 'Пословицы', skor: 'Скороговорки' }[razdel];
+const forma = $('sb-forma'); const razdel = forma.dataset.razdel; // fraz | zag | posl | skor | fizm | palch
+const { VSE, TEMY, VOZRAST } = await import(`./engine/${{ fraz: 'frazeologizmy', zag: 'zagadki', posl: 'poslovicy', skor: 'skorogovorki', fizm: 'fizminutki', palch: 'palchikovaya' }[razdel]}.js`);
+const NAZV = { fraz: 'Фразеологизмы', zag: 'Загадки', posl: 'Пословицы', skor: 'Скороговорки', fizm: 'Физминутки', palch: 'Пальчиковая гимнастика' }[razdel];
 let igral = false;
 const nachali = () => { if (!igral) { igral = true; goal('play', { igra: `sbornik-${razdel}` }); } };
 
@@ -14,7 +14,7 @@ const nachali = () => { if (!igral) { igral = true; goal('play', { igra: `sborni
 const spisok = [...document.querySelectorAll('[data-n]')]; const razdely = [...document.querySelectorAll('[data-razd]')];
 const [note, karta] = [$('sb-note'), $('sb-karta')];
 const prosto = (t) => t.toLowerCase().replaceAll('ё', 'е').replace(/[\u0301\u00ad]/g, '');
-const tekst = spisok.map((li) => prosto(li.textContent)); const glavnoe = spisok.map((li) => prosto(li.querySelector('b').textContent));
+const tekst = spisok.map((li) => prosto(li.textContent)); const glavnoe = spisok.map((li) => prosto([...li.querySelectorAll('b, dt')].map((x) => x.textContent).join(' ')));
 let vidno = [];
 function otobrat() {
   const el = forma.elements; const slova = prosto(el.q.value).split(/[^а-яa-z0-9-]+/).filter(Boolean).map((s) => (s.length > 4 ? s.slice(0, -1) : s));
@@ -23,7 +23,7 @@ function otobrat() {
   const gde = slova.length && glavnoe.some((t) => slova.every((s) => t.includes(s))) ? glavnoe : tekst;
   spisok.forEach((li, i) => { const q = VSE[li.dataset.n]; const da = (el.t.value === 'vse' || q.t === Number(el.t.value) || q.z?.includes?.(Number(el.t.value))) && (el.k.value === 'vse' || (q.k ?? q.u) === Number(el.k.value)) && slova.every((s) => gde[i].includes(s)); li.hidden = !da; if (da) vidno.push(Number(li.dataset.n)); });
   for (const r of razdely) r.hidden = !r.querySelector('[data-n]:not([hidden])');
-  note.textContent = vidno.length === spisok.length ? `Всего: ${spisok.length}.` : vidno.length ? `Подошло: ${vidno.length}. Они ниже, в списке.` : 'Ничего не нашлось. Попробуйте другое слово или другую тему.';
+  note.textContent = vidno.length === spisok.length ? `Всего: ${spisok.length}.` : vidno.length ? `Подошло: ${vidno.length}. Смотрите ниже, в списке.` : 'Ничего не нашлось. Попробуйте другое слово или другую тему.';
   $('sb-pdf').disabled = !vidno.length; $('sb-sluchay').disabled = !vidno.length;
 }
 forma.addEventListener('input', () => { karta.hidden = true; otobrat(); });
@@ -92,4 +92,27 @@ if (chas) {
     luchshee = luchshee ? Math.min(luchshee, t) : t;
   });
   $('sk-drugaya').addEventListener('click', novaya); forma.addEventListener('input', novaya); novaya();
+}
+
+/* ---------- Показ на экране: строка за строкой, крупно ---------- */
+const ekran = $('fm-ekran');
+if (ekran) {
+  const [start, dalshe, temp, schet] = ['fm-start', 'fm-drugaya', 'fm-temp', 'fm-schet'].map($);
+  let q = null; let shag = -1; let chasy = 0;
+  const kadr = () => {
+    const s = q.z[shag];
+    ekran.innerHTML = s ? `${s[2] ? `<div class="sb-odin">${foto(s[2])}</div>` : ''}<p class="mr-fraza"><b>${s[0]}</b></p><p>${s[1]}</p>` : `<p class="mr-fraza"><b>${q.n}</b></p><p>${VOZRAST[q.k - 1]}, ${TEMY[q.t][1].toLowerCase()}. ${shag < 0 ? 'Нажмите «Начать» и повторяйте движения.' : 'Молодцы! Можно повторить или взять другую.'}</p>`;
+    schet.textContent = s ? `Строка ${shag + 1} из ${q.z.length}` : '';
+  };
+  const stop = () => { clearInterval(chasy); chasy = 0; start.textContent = 'Начать'; };
+  const nachalo = (n) => { stop(); q = VSE[n]; shag = -1; kadr(); };
+  const novaya = () => nachalo(peremeshat(vidno.length ? vidno : [...VSE.keys()])[0]);
+  const vpered = () => { shag++; if (shag >= q.z.length) { kadr(); shag = -1; stop(); return; } kadr(); };
+  const pusk = () => { stop(); if (Number(temp.value)) { chasy = setInterval(vpered, Number(temp.value) * 1000); start.textContent = 'Пауза'; } else start.textContent = 'Дальше'; };
+  start.addEventListener('click', () => { nachali(); if (chasy) { clearInterval(chasy); chasy = 0; start.textContent = 'Продолжить'; return; } vpered(); if (shag >= 0) pusk(); });
+  temp.addEventListener('change', () => { if (chasy) pusk(); });
+  dalshe.addEventListener('click', () => { nachali(); novaya(); });
+  forma.addEventListener('input', novaya);
+  document.addEventListener('click', (e) => { const n = e.target.closest('[data-ekran]')?.dataset.ekran; if (n === undefined) return; nachali(); nachalo(Number(n)); $('na-ekrane').scrollIntoView({ behavior: 'smooth' }); });
+  novaya();
 }

@@ -15,7 +15,7 @@ const PAPKI = { frazeologizmy: F, zagadki: Z, poslovicy: P, skorogovorki: S };
 const url = (p, f) => new URL(`../site/shablony/${p}/${f}`, import.meta.url);
 
 test('Сборники: всё на месте, картинки есть, в каждой теме есть записи', () => {
-  assert.deepEqual(Object.values(PAPKI).map((m) => m.VSE.length), [140, 178, 200, 274]);
+  assert.deepEqual(Object.values(PAPKI).map((m) => m.VSE.length), [141, 178, 200, 273]);
   for (const [papka, { VSE, TEMY }] of Object.entries(PAPKI)) {
     for (const i of TEMY.keys()) assert.ok(VSE.some((q) => q.t === i), `${papka}: пусто в «${TEMY[i][1]}»`);
     for (const q of VSE) {
