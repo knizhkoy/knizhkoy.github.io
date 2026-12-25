@@ -1,0 +1,11 @@
+/* Синонимы, антонимы, омонимы. Рамки, поля и тренажёр берутся из sostav.css и chasti.css */
+.lx { margin: 0; }
+.lx dt { margin: 10px 0 2px; color: #595959; font-size: .92em; }
+.lx dd { margin: 0 0 8px; }
+.lx dd > b { display: block; font-size: 1.12em; }
+.lx dd > span { display: block; margin-top: 2px; }
+.lx mark, .sostav-otvet p mark, .sostav-otvet li mark { padding: 0 .12em; border-radius: 3px; background: #ffe08a; color: inherit; }
+#tr-pole .mr-fraza + .mr-fraza { margin-top: 10px; }
+.article #tr-varianty .btn { text-align: left; }
+.pics span b { display: block; }
+.article li > .hint { display: block; }.article .pics li > span { padding: 8px 10px 10px; }

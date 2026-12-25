@@ -8,14 +8,14 @@ const [TUSH, SER, CVET, FON] = ['#222222', '#777777', '#c2185b', '#fff3c9'];
 const ok = (v) => Number(v.toFixed(2));
 const chast = (d, o) => ({ d, m: [0, 0, 1], ...o });
 export const nadpis = (t, x, y, size = 4.4, c = TUSH, zhirno = false) => ({ t, x: ok(x), y: ok(y), size: ok(size), c, sleva: true, zhirno });
-const vPole = (t, size, w, zhirno = false) => Math.min(size, (size * w) / shirina(t, size, zhirno));
-const podval = { t: 'книжкой.рф', x: 190, y: 289.6, size: 3, c: SER };
-const shapka = (nazvanie, chto) => [
+export const vPole = (t, size, w, zhirno = false) => Math.min(size, (size * w) / shirina(t, size, zhirno));
+export const podval = { t: 'книжкой.рф', x: 190, y: 289.6, size: 3, c: SER };
+export const shapka = (nazvanie, chto) => [
   { t: nazvanie, x: 105, y: 18, size: ok(Math.min(8.6, (8.6 * 184) / shirina(nazvanie, 8.6, true))), c: TUSH },
   { t: chto, x: 105, y: 25.6, size: ok(Math.min(4.6, (4.6 * 184) / shirina(chto, 4.6, true))), c: SER },
 ];
-const imya = (y) => [nadpis('Имя', 15, y, 4.6, SER), linejka(25, 108, y + 0.6), nadpis('Дата', 118, y, 4.6, SER), linejka(130, 195, y + 0.6)];
-const porcii = (a, n) => Array.from({ length: Math.max(1, Math.ceil(a.length / n)) }, (_, i) => a.slice(i * n, (i + 1) * n));
+export const imya = (y) => [nadpis('Имя', 15, y, 4.6, SER), linejka(25, 108, y + 0.6), nadpis('Дата', 118, y, 4.6, SER), linejka(130, 195, y + 0.6)];
+export const porcii = (a, n) => Array.from({ length: Math.max(1, Math.ceil(a.length / n)) }, (_, i) => a.slice(i * n, (i + 1) * n));
 
 /** Черта под членом предложения: одна, две, пунктир, волна, черта с точкой. */
 export function cherta(chl, x1, x2, y, c = CVET) {
