@@ -27,4 +27,4 @@
 @media (max-width: 520px) { #proizv:not([data-gotovo]) { min-height: 1810px; } }
 .pk-tabl { overflow-x: auto; }
 .pk-tabl table { background: #fff; }
-@media (max-width: 520px) { .pk-normy :is(th, td):nth-child(2) { display: none; } .pk-tabl table.pk-normy :is(th, td) { padding: 5px 4px; } .pk-tabl table.pk-normy th { font-size: 10.5px; } }
+@media (max-width: 520px) { .pk-normy :is(th, td):nth-child(2) { display: none; } .pk-tabl table.pk-normy :is(th, td) { padding: 5px 2px; font-size: 14px; } .pk-tabl table.pk-normy th { font-size: 10.5px; } }

@@ -1,0 +1,74 @@
+/* Таблица Менделеева: одна разметка, две формы. Длинная – 18 столбцов, короткая – 10; место каждого элемента задают переменные --r --c (длинная) и --p --q (короткая). */
+#mendeleev { margin: 14px 0 26px; }
+#mendeleev .mt-verh { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 0 0 12px; }
+#mt-forma { display: flex; gap: 6px; }
+#mt-forma button, .mt-el { font-family: inherit; color: #121212; cursor: pointer; }
+#mt-forma button { min-height: 48px; padding: 6px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; font-size: 1rem; font-weight: 600; }
+#mt-forma button[aria-pressed=true] { background: #ffd200; }
+#mendeleev label { display: grid; gap: 4px; flex: 0 1 300px; font-weight: 600; }
+#mt-poisk { min-height: 48px; padding: 8px 12px; box-sizing: border-box; width: 100%; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+#mt-skolko { min-height: 1.5em; align-self: center; font-weight: 600; }
+.mt-krutit { overflow-x: auto; padding: 3px; margin: -3px; }
+.mt-setka { display: grid; gap: 2px; grid-template-columns: 16px repeat(18, minmax(0, 1fr)); grid-template-rows: auto repeat(7, 62px) 12px repeat(2, 62px); min-width: 960px; font-family: "PT Sans", Onest, sans-serif; line-height: 1; }
+.mt-setka > span { display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.mt-setka > .mt-k, .mt-setka > .mt-podpis.k { display: none; }
+.mt-setka > .mt-mesto { background: #f4f2ea; border: 1px solid #b9b4a5; font-size: 12px; }
+.mt-setka > .mt-podpis { place-items: center start; }
+.mt-el { display: grid; grid-template-rows: 11px 1fr 11px 12px; justify-items: center; align-items: center; min-width: 0; margin: 0; padding: 2px 1px; border: 1px solid #8b8778; border-radius: 0; background: #fff; grid-row: var(--r); grid-column: var(--c); line-height: 1; overflow: hidden; }
+.mt-el i { justify-self: start; padding-left: 2px; font: 400 10px/1 "PT Sans", Onest, sans-serif; }
+.mt-el b { font-size: 21px; }
+.mt-el span { font-size: 9px; letter-spacing: -.02em; white-space: nowrap; }
+.mt-el small { font-size: 10px; }
+.mt-el:hover, .mt-el:focus-visible { outline: 3px solid #121212; outline-offset: -1px; z-index: 2; position: relative; }
+.mt-el[aria-pressed=true] { outline: 3px solid #b30062; outline-offset: -1px; z-index: 2; position: relative; }
+.ishchem .mt-el:not(.nashli) { opacity: .28; }
+.mt-t0 { background: #ffd9b0; } .mt-t1 { background: #fff0ae; } .mt-t2 { background: #d3e6f7; } .mt-t3 { background: #dfe6ea; } .mt-t4 { background: #cfe9d8; }
+.mt-t5 { background: #fff7d9; } .mt-t6 { background: #ffcfe0; } .mt-t7 { background: #e6d9f7; } .mt-t8 { background: #f3e2c9; } .mt-t9 { background: #e9d3ea; }
+#mt-karta { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-content: start; grid-row: 2 / 5; grid-column: 4 / 14; margin: 4px 14px 8px; overflow: hidden; font: 14px/1.25 Onest, system-ui, sans-serif; }
+.mt-znak { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border: 2px solid #121212; font-family: "PT Sans", Onest, sans-serif; }
+.mt-znak i { position: absolute; top: 3px; left: 5px; font: 400 13px/1 "PT Sans", Onest, sans-serif; }
+.mt-znak b { padding-top: 8px; font-size: 32px; line-height: 1; }
+.mt-imya { align-self: center; }
+.mt-imya b { display: block; font-size: 22px; line-height: 1.15; }
+#mt-karta dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 5px 14px; margin: 0; }
+#mt-karta dl div:last-child { grid-column: 2 / -1; }
+#mt-karta dt { color: #5a5a5a; font-size: 12px; font-weight: 400; }
+#mt-karta dd { margin: 0; font-weight: 600; }
+.mt-cveta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .9rem; }
+.mt-cveta li { display: flex; align-items: center; gap: 6px; margin: 0; }
+.mt-cveta i { width: 16px; height: 16px; border: 1px solid #8b8778; }
+
+/* Короткая форма: та же разметка, другие места. На телефоне она включена сразу. */
+.kor .mt-setka { grid-template-columns: 16px repeat(10, minmax(0, 1fr)); grid-template-rows: auto auto repeat(11, 50px) auto repeat(2, 50px) auto repeat(2, 50px); min-width: 0; }
+.kor .mt-setka > .mt-d, .kor .mt-setka > .mt-mesto, .kor .mt-setka > .mt-podpis:not(.k) { display: none; }
+.kor .mt-setka > .mt-k { display: grid; } .kor .mt-setka > .mt-podpis.k { display: grid; }
+.kor .mt-el { grid-row: var(--p); grid-column: var(--q); grid-template-rows: 10px 1fr 11px; }
+.kor .mt-el small { display: none; }
+.kor #mt-karta { grid-row: 1; grid-column: 1 / -1; margin: 0 0 8px; }
+@media (max-width: 640px) {
+  #mendeleev:not(.dlin) .mt-setka { grid-template-columns: 14px repeat(10, minmax(0, 1fr)); grid-template-rows: auto auto repeat(11, 42px) auto repeat(2, 42px) auto repeat(2, 42px); min-width: 0; }
+  #mendeleev:not(.dlin) .mt-setka > .mt-d, #mendeleev:not(.dlin) .mt-setka > .mt-mesto, #mendeleev:not(.dlin) .mt-setka > .mt-podpis:not(.k) { display: none; }
+  #mendeleev:not(.dlin) .mt-setka > .mt-k, #mendeleev:not(.dlin) .mt-setka > .mt-podpis.k { display: grid; }
+  #mendeleev:not(.dlin) .mt-el { grid-row: var(--p); grid-column: var(--q); grid-template-rows: 11px 1fr; padding: 2px 0; }
+  #mendeleev:not(.dlin) .mt-el :is(small, span) { display: none; }
+  #mendeleev:not(.dlin) .mt-el b { font-size: 18px; }
+  #mendeleev:not(.dlin) .mt-krutit { overflow: visible; }
+  #mendeleev:not(.dlin) #mt-karta { grid-row: 1; grid-column: 1 / -1; position: sticky; top: 0; z-index: 5; margin: 0 -4px 8px; padding: 6px 4px 8px; min-height: 236px; box-sizing: border-box; border-bottom: 2px solid #121212; background: #fffdf3; }
+  #mt-karta dl { grid-template-columns: 1fr 1fr; gap: 4px 12px; } #mt-karta dl div:last-child { grid-column: 1 / -1; }
+  .mt-znak { width: 52px; height: 52px; } .mt-znak b { font-size: 26px; }
+  #mt-forma { flex: 1 1 100%; } #mt-forma button { flex: 1; padding: 6px; }
+  #mendeleev label { flex: 1 1 160px; }
+}
+@media (max-width: 340px) { #mendeleev:not(.dlin) .mt-el b { font-size: 15px; } }
+
+.mt-m { font-size: 1.25rem; }
+.mt-m i { font-family: Georgia, serif; }
+.article .mt-doli { width: auto; min-width: min(100%, 420px); margin: 8px 0; border-collapse: collapse; background: #fff; font-size: .95rem; }
+.mt-doli :is(th, td) { padding: 5px 10px 5px 8px; border: 1px solid #d9d6cc; text-align: left; }
+.mt-doli td:nth-child(n+2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.article #mt-primery { margin: 10px 0 0; } .article #mt-primery .btn { min-height: 44px; margin: 0; padding: 6px 12px; }
+#mt-massa sub { font-size: .7em; line-height: 0; }
+.mt-krupno { font-size: 2.6rem; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+#mt-tr label { max-width: 320px; }
+.mt-tabl { overflow-x: auto; } .mt-tabl table { background: #fff; }
+#mt-massa:not([data-gotovo]) { min-height: 430px; } #mt-tr:not([data-gotovo]) { min-height: 420px; }

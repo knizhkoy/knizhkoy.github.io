@@ -2788,6 +2788,32 @@ test('Производственный календарь: регион, шес�
   const [f, n] = await skachat(page, page.locator('#pk-pechat button')); expect(f).toBe('Производственный календарь 2027.pdf'); expect(n).toBe(1);
 });
 
+test('Восточный календарь: год рождения, январские даты и тренажёр', async ({ page }) => {
+  await page.goto('shablony/vostochnyy-kalendar/');
+  const otvet = page.locator('#vk-otvet');
+  await expect(otvet).toContainText('1990 – год Белой Металлической Лошади');
+  await page.fill('#vk-god', '1991'); await expect(otvet).toContainText('Козы');
+  await page.selectOption('#vk-mes', '1'); await expect(otvet).toContainText('Лошади'); await expect(otvet).toContainText('начался позже');
+  await page.selectOption('#vk-mes', '2'); await page.selectOption('#vk-den', '15'); await expect(otvet.locator('.vk-znak')).toContainText('Козы');
+  await page.selectOption('#vk-den', '14'); await expect(otvet.locator('.vk-znak')).toContainText('Лошади');
+  await page.fill('#vk-god', '18'); await expect(otvet).toContainText('Введите год');
+  await expect(page.locator('.vk-goda li')).toHaveCount(12); await expect(page.locator('.vk-goda mark')).toHaveText('2027');
+  await expect(page.locator('#tr-varianty button')).toHaveCount(3);
+  await page.locator('#tr-knopki button').click(); await expect(page.locator('#tr-itog')).toContainText('–');
+});
+
+test('Таблица Менделеева: карточка, поиск, молярная масса и тренажёр', async ({ page }) => {
+  await page.goto('shablony/tablica-mendeleeva/');
+  await expect(page.locator('#mt-massa')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('.mt-el')).toHaveCount(118); await expect(page.locator('#mt-karta')).toContainText('Железо');
+  await page.locator('.mt-el[data-n="79"]').click(); await expect(page.locator('#mt-karta')).toContainText('аурум');
+  await page.fill('#mt-poisk', 'ртуть'); await expect(page.locator('#mt-skolko')).toHaveText('Ртуть'); await expect(page.locator('#mt-karta')).toContainText('Hydrargyrum');
+  await page.fill('#mt-formula', 'H2SO4'); await expect(page.locator('#mt-otvet')).toContainText('98 г/моль');
+  await page.fill('#mt-formula', 'Н2О'); await expect(page.locator('#mt-otvet')).toContainText('русские буквы');
+  await expect(page.locator('#tr-varianty button')).toHaveCount(4);
+  await page.locator('#tr-knopki button').click(); await expect(page.locator('#tr-itog')).toContainText('читают');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -3047,7 +3073,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

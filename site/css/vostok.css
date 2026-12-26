@@ -1,0 +1,44 @@
+/* Восточный календарь */
+.vk-glavnoe { display: grid; grid-template-columns: 210px 1fr; gap: 6px 24px; align-items: center; margin: 14px 0 22px; padding: 14px 18px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: 5px 5px 0 #ffd200; }
+.vk-glavnoe img { width: 100%; height: auto; }
+.vk-glavnoe p { margin: 0 0 8px; }
+.vk-glavnoe p:first-child { font-size: 1.35em; font-weight: 700; line-height: 1.3; }
+.vk-pole { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
+#vk-otvet { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; align-items: center; min-height: 226px; }
+#vk-otvet img { width: 100%; height: auto; mix-blend-mode: multiply; }
+#vk-otvet p { margin: 0 0 8px; }
+#vk-otvet .vk-znak { font-size: 1.3em; font-weight: 700; line-height: 1.3; }
+#vk-otvet .hint { grid-column: 1 / -1; }
+#vostochnyy:not([data-gotovo]) { min-height: 372px; }
+.vk-goda { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; padding: 0; list-style: none; }
+.article .vk-goda li { display: grid; grid-template-columns: 92px 1fr; gap: 0 12px; align-items: center; margin: 0; padding: 8px 12px 8px 8px; border: 1px solid #d8d3c4; border-radius: 4px; background: #fff; }
+.vk-goda img { width: 92px; height: 92px; }
+.vk-goda b { display: block; margin-bottom: 2px; }
+.vk-goda span { font-variant-numeric: tabular-nums; }
+.vk-goda mark { padding: 1px 4px; border-radius: 3px; background: #ffd200; font-weight: 700; }
+.vk-tabl { overflow-x: auto; }
+.vk-tabl table { background: #fff; }
+.vk-tabl tr.vk-god td { background: #fff3c9; }
+.vk-cvet { display: inline-block; width: 1em; height: 1em; margin-right: 6px; border: 1px solid #777; border-radius: 50%; vertical-align: -.12em; }
+#vk-tr:not([data-gotovo]) { min-height: 470px; }
+.vk-ryad { display: flex; justify-content: center; gap: 8px; }
+.vk-ryad > * { flex: 0 1 108px; min-width: 0; text-align: center; font-size: .92em; }
+.vk-ryad img, .vk-ryad i { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.vk-ryad i { display: grid; place-items: center; box-sizing: border-box; border: 2px dashed #b30062; border-radius: 6px; color: #b30062; font: 700 2.4em/1 Onest, sans-serif; }
+.vk-ryad img { mix-blend-mode: multiply; }
+#vk-tr #tr-varianty .btn { flex: 1 1 0; min-width: 0; padding: 6px 4px; text-align: center; }
+#vk-tr #tr-varianty img { display: block; width: 72px; height: 72px; margin: 0 auto 4px; }
+#vk-tr #tr-itog .vk-ryad { margin-top: 8px; }
+@media (max-width: 640px) {
+  .vk-glavnoe, #vk-otvet { display: flow-root; }
+  .vk-glavnoe { padding: 10px; }
+  .vk-glavnoe img { float: left; width: 104px; margin: 0 12px 4px 0; }
+  .vk-glavnoe p:first-child { font-size: 1.15em; }
+  .vk-goda { grid-template-columns: 1fr; }
+  .article .vk-goda li { grid-template-columns: 72px 1fr; }
+  .vk-goda img { width: 72px; height: 72px; }
+  #vk-otvet { min-height: 290px; }
+  #vk-otvet img { float: left; width: 88px; margin: 0 12px 4px 0; }
+  #vostochnyy:not([data-gotovo]) { min-height: 440px; }
+  .vk-pole select, .vk-pole input { padding: 8px 6px; }
+}

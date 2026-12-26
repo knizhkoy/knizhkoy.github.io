@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблица Менделеева: элементы, массы, распечатать на А4 | Книжкой</title>
+<meta name="description" content="Таблица Менделеева: нажмите на элемент и увидите массу, группу, электроны и чтение. Длинная и короткая форма, листы А4 для печати, молярная масса по формуле, тренажёр.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/mendeleev.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/tablica-mendeleeva/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/tablica-mendeleeva/">
+<meta property="og:title" content="Таблица Менделеева: элементы, массы, распечатать на А4">
+<meta property="og:description" content="Таблица Менделеева: нажмите на элемент и увидите массу, группу, электроны и чтение. Длинная и короткая форма, листы А4 для печати, молярная масса по формуле, тренажёр.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-tablica-mendeleeva.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Таблица Менделеева","item":"https://xn--f1adebcpk.xn--p1ai/shablony/tablica-mendeleeva/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Таблица Менделеева</h1>
+
+  <p>Все 118 элементов. Нажмите на любой: появятся масса, группа, электроны и как его читать. Сразу к нужному: <a href="#raspechatat">распечатать</a>, <a href="#massa">молярная масса</a>, <a href="#trenazher">тренажёр</a>, <a href="#nazvaniya">названия и чтение</a>.</p>
+
+  <div id="mendeleev">
+  <div class="mt-verh"><div id="mt-forma" role="group" aria-label="Форма таблицы"><button type="button" data-f="dlin" aria-pressed="true">Длинная</button><button type="button" data-f="kor" aria-pressed="false">Короткая</button></div><label>Найти элемент <input id="mt-poisk" type="text" autocomplete="off" placeholder="железо, Fe или 26"></label><span id="mt-skolko" role="status"></span></div>
+  <div class="mt-krutit"><div class="mt-setka">
+    <div id="mt-karta" aria-live="polite"><div class="mt-znak mt-t2"><i>26</i><b>Fe</b></div><div class="mt-imya"><b>Железо</b><span>Ferrum, читают «феррум»</span></div>
+<dl><div><dt>Атомная масса</dt><dd>55,845</dd></div><div><dt>Период</dt><dd>4</dd></div><div><dt>Группа</dt><dd>8 (VIII Б)</dd></div><div><dt>Что это</dt><dd>переходный металл</dd></div><div><dt>Электроны</dt><dd>[Ar] 3d⁶ 4s²</dd></div><div><dt>Электроотрицательность</dt><dd>1,83</dd></div><div><dt>Степени окисления</dt><dd>−2, +2, +3, +6</dd></div><div><dt>Где встречается</dt><dd>Сталь и чугун; есть в крови.</dd></div></dl></div>
+    <span class="mt-d" style="grid-row:1;grid-column:2">1</span>
+    <span class="mt-d" style="grid-row:1;grid-column:3">2</span>
+    <span class="mt-d" style="grid-row:1;grid-column:4">3</span>
+    <span class="mt-d" style="grid-row:1;grid-column:5">4</span>
+    <span class="mt-d" style="grid-row:1;grid-column:6">5</span>
+    <span class="mt-d" style="grid-row:1;grid-column:7">6</span>
+    <span class="mt-d" style="grid-row:1;grid-column:8">7</span>
+    <span class="mt-d" style="grid-row:1;grid-column:9">8</span>
+    <span class="mt-d" style="grid-row:1;grid-column:10">9</span>
+    <span class="mt-d" style="grid-row:1;grid-column:11">10</span>
+    <span class="mt-d" style="grid-row:1;grid-column:12">11</span>
+    <span class="mt-d" style="grid-row:1;grid-column:13">12</span>
+    <span class="mt-d" style="grid-row:1;grid-column:14">13</span>
+    <span class="mt-d" style="grid-row:1;grid-column:15">14</span>
+    <span class="mt-d" style="grid-row:1;grid-column:16">15</span>
+    <span class="mt-d" style="grid-row:1;grid-column:17">16</span>
+    <span class="mt-d" style="grid-row:1;grid-column:18">17</span>
+    <span class="mt-d" style="grid-row:1;grid-column:19">18</span>
+    <span class="mt-d" style="grid-row:2;grid-column:1">1</span>
+    <span class="mt-d" style="grid-row:3;grid-column:1">2</span>
+    <span class="mt-d" style="grid-row:4;grid-column:1">3</span>
+    <span class="mt-d" style="grid-row:5;grid-column:1">4</span>
+    <span class="mt-d" style="grid-row:6;grid-column:1">5</span>
+    <span class="mt-d" style="grid-row:7;grid-column:1">6</span>
+    <span class="mt-d" style="grid-row:8;grid-column:1">7</span>
+    <span class="mt-mesto" style="grid-row:7;grid-column:4">57–71</span>
+    <span class="mt-mesto" style="grid-row:8;grid-column:4">89–103</span>
+    <span class="mt-podpis" style="grid-row:10;grid-column:2 / 4">Лантаноиды</span>
+    <span class="mt-podpis" style="grid-row:11;grid-column:2 / 4">Актиноиды</span>
+    <span class="mt-k" style="grid-row:2;grid-column:2">I</span>
+    <span class="mt-k" style="grid-row:2;grid-column:3">II</span>
+    <span class="mt-k" style="grid-row:2;grid-column:4">III</span>
+    <span class="mt-k" style="grid-row:2;grid-column:5">IV</span>
+    <span class="mt-k" style="grid-row:2;grid-column:6">V</span>
+    <span class="mt-k" style="grid-row:2;grid-column:7">VI</span>
+    <span class="mt-k" style="grid-row:2;grid-column:8">VII</span>
+    <span class="mt-k" style="grid-row:2;grid-column:9 / 12">VIII</span>
+    <span class="mt-k" style="grid-row:3;grid-column:1">1</span>
+    <span class="mt-k" style="grid-row:4;grid-column:1">2</span>
+    <span class="mt-k" style="grid-row:5;grid-column:1">3</span>
+    <span class="mt-k" style="grid-row:6 / span 2;grid-column:1">4</span>
+    <span class="mt-k" style="grid-row:8 / span 2;grid-column:1">5</span>
+    <span class="mt-k" style="grid-row:10 / span 2;grid-column:1">6</span>
+    <span class="mt-k" style="grid-row:12 / span 2;grid-column:1">7</span>
+    <span class="mt-podpis k" style="grid-row:14;grid-column:2 / 12">Лантаноиды</span>
+    <span class="mt-podpis k" style="grid-row:17;grid-column:2 / 12">Актиноиды</span>
+    <button type="button" class="mt-el mt-t5" data-n="1" style="--r:2;--c:2;--p:3;--q:2" aria-pressed="false"><i>1</i><b>H</b><span>Водород</span><small>1,008</small></button>
+    <button type="button" class="mt-el mt-t7" data-n="2" style="--r:2;--c:19;--p:3;--q:9" aria-pressed="false"><i>2</i><b>He</b><span>Гелий</span><small>4,0026</small></button>
+    <button type="button" class="mt-el mt-t0" data-n="3" style="--r:3;--c:2;--p:4;--q:2" aria-pressed="false"><i>3</i><b>Li</b><span>Литий</span><small>6,94</small></button>
+    <button type="button" class="mt-el mt-t1" data-n="4" style="--r:3;--c:3;--p:4;--q:3" aria-pressed="false"><i>4</i><b>Be</b><span>Бериллий</span><small>9,0122</small></button>
+    <button type="button" class="mt-el mt-t4" data-n="5" style="--r:3;--c:14;--p:4;--q:4" aria-pressed="false"><i>5</i><b>B</b><span>Бор</span><small>10,81</small></button>
+    <button type="button" class="mt-el mt-t5" data-n="6" style="--r:3;--c:15;--p:4;--q:5" aria-pressed="false"><i>6</i><b>C</b><span>Углерод</span><small>12,011</small></button>
+    <button type="button" class="mt-el mt-t5" data-n="7" style="--r:3;--c:16;--p:4;--q:6" aria-pressed="false"><i>7</i><b>N</b><span>Азот</span><small>14,007</small></button>
+    <button type="button" class="mt-el mt-t5" data-n="8" style="--r:3;--c:17;--p:4;--q:7" aria-pressed="false"><i>8</i><b>O</b><span>Кислород</span><small>15,999</small></button>
+    <button type="button" class="mt-el mt-t6" data-n="9" style="--r:3;--c:18;--p:4;--q:8" aria-pressed="false"><i>9</i><b>F</b><span>Фтор</span><small>18,998</small></button>
+    <button type="button" class="mt-el mt-t7" data-n="10" style="--r:3;--c:19;--p:4;--q:9" aria-pressed="false"><i>10</i><b>Ne</b><span>Неон</span><small>20,180</small></button>
+    <button type="button" class="mt-el mt-t0" data-n="11" style="--r:4;--c:2;--p:5;--q:2" aria-pressed="false"><i>11</i><b>Na</b><span>Натрий</span><small>22,990</small></button>
+    <button type="button" class="mt-el mt-t1" data-n="12" style="--r:4;--c:3;--p:5;--q:3" aria-pressed="false"><i>12</i><b>Mg</b><span>Магний</span><small>24,305</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="13" style="--r:4;--c:14;--p:5;--q:4" aria-pressed="false"><i>13</i><b>Al</b><span>Алюминий</span><small>26,982</small></button>
+    <button type="button" class="mt-el mt-t4" data-n="14" style="--r:4;--c:15;--p:5;--q:5" aria-pressed="false"><i>14</i><b>Si</b><span>Кремний</span><small>28,085</small></button>
+    <button type="button" class="mt-el mt-t5" data-n="15" style="--r:4;--c:16;--p:5;--q:6" aria-pressed="false"><i>15</i><b>P</b><span>Фосфор</span><small>30,974</small></button>
+    <button type="button" class="mt-el mt-t5" data-n="16" style="--r:4;--c:17;--p:5;--q:7" aria-pressed="false"><i>16</i><b>S</b><span>Сера</span><small>32,06</small></button>
+    <button type="button" class="mt-el mt-t6" data-n="17" style="--r:4;--c:18;--p:5;--q:8" aria-pressed="false"><i>17</i><b>Cl</b><span>Хлор</span><small>35,45</small></button>
+    <button type="button" class="mt-el mt-t7" data-n="18" style="--r:4;--c:19;--p:5;--q:9" aria-pressed="false"><i>18</i><b>Ar</b><span>Аргон</span><small>39,95</small></button>
+    <button type="button" class="mt-el mt-t0" data-n="19" style="--r:5;--c:2;--p:6;--q:2" aria-pressed="false"><i>19</i><b>K</b><span>Калий</span><small>39,098</small></button>
+    <button type="button" class="mt-el mt-t1" data-n="20" style="--r:5;--c:3;--p:6;--q:3" aria-pressed="false"><i>20</i><b>Ca</b><span>Кальций</span><small>40,078</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="21" style="--r:5;--c:4;--p:6;--q:4" aria-pressed="false"><i>21</i><b>Sc</b><span>Скандий</span><small>44,956</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="22" style="--r:5;--c:5;--p:6;--q:5" aria-pressed="false"><i>22</i><b>Ti</b><span>Титан</span><small>47,867</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="23" style="--r:5;--c:6;--p:6;--q:6" aria-pressed="false"><i>23</i><b>V</b><span>Ванадий</span><small>50,942</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="24" style="--r:5;--c:7;--p:6;--q:7" aria-pressed="false"><i>24</i><b>Cr</b><span>Хром</span><small>51,996</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="25" style="--r:5;--c:8;--p:6;--q:8" aria-pressed="false"><i>25</i><b>Mn</b><span>Марганец</span><small>54,938</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="26" style="--r:5;--c:9;--p:6;--q:9" aria-pressed="true"><i>26</i><b>Fe</b><span>Железо</span><small>55,845</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="27" style="--r:5;--c:10;--p:6;--q:10" aria-pressed="false"><i>27</i><b>Co</b><span>Кобальт</span><small>58,933</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="28" style="--r:5;--c:11;--p:6;--q:11" aria-pressed="false"><i>28</i><b>Ni</b><span>Никель</span><small>58,693</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="29" style="--r:5;--c:12;--p:7;--q:2" aria-pressed="false"><i>29</i><b>Cu</b><span>Медь</span><small>63,546</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="30" style="--r:5;--c:13;--p:7;--q:3" aria-pressed="false"><i>30</i><b>Zn</b><span>Цинк</span><small>65,38</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="31" style="--r:5;--c:14;--p:7;--q:4" aria-pressed="false"><i>31</i><b>Ga</b><span>Галлий</span><small>69,723</small></button>
+    <button type="button" class="mt-el mt-t4" data-n="32" style="--r:5;--c:15;--p:7;--q:5" aria-pressed="false"><i>32</i><b>Ge</b><span>Германий</span><small>72,630</small></button>
+    <button type="button" class="mt-el mt-t4" data-n="33" style="--r:5;--c:16;--p:7;--q:6" aria-pressed="false"><i>33</i><b>As</b><span>Мышьяк</span><small>74,922</small></button>
+    <button type="button" class="mt-el mt-t5" data-n="34" style="--r:5;--c:17;--p:7;--q:7" aria-pressed="false"><i>34</i><b>Se</b><span>Селен</span><small>78,971</small></button>
+    <button type="button" class="mt-el mt-t6" data-n="35" style="--r:5;--c:18;--p:7;--q:8" aria-pressed="false"><i>35</i><b>Br</b><span>Бром</span><small>79,904</small></button>
+    <button type="button" class="mt-el mt-t7" data-n="36" style="--r:5;--c:19;--p:7;--q:9" aria-pressed="false"><i>36</i><b>Kr</b><span>Криптон</span><small>83,798</small></button>
+    <button type="button" class="mt-el mt-t0" data-n="37" style="--r:6;--c:2;--p:8;--q:2" aria-pressed="false"><i>37</i><b>Rb</b><span>Рубидий</span><small>85,468</small></button>
+    <button type="button" class="mt-el mt-t1" data-n="38" style="--r:6;--c:3;--p:8;--q:3" aria-pressed="false"><i>38</i><b>Sr</b><span>Стронций</span><small>87,62</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="39" style="--r:6;--c:4;--p:8;--q:4" aria-pressed="false"><i>39</i><b>Y</b><span>Иттрий</span><small>88,906</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="40" style="--r:6;--c:5;--p:8;--q:5" aria-pressed="false"><i>40</i><b>Zr</b><span>Цирконий</span><small>91,222</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="41" style="--r:6;--c:6;--p:8;--q:6" aria-pressed="false"><i>41</i><b>Nb</b><span>Ниобий</span><small>92,906</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="42" style="--r:6;--c:7;--p:8;--q:7" aria-pressed="false"><i>42</i><b>Mo</b><span>Молибден</span><small>95,95</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="43" style="--r:6;--c:8;--p:8;--q:8" aria-pressed="false"><i>43</i><b>Tc</b><span>Технеций</span><small>[97]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="44" style="--r:6;--c:9;--p:8;--q:9" aria-pressed="false"><i>44</i><b>Ru</b><span>Рутений</span><small>101,07</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="45" style="--r:6;--c:10;--p:8;--q:10" aria-pressed="false"><i>45</i><b>Rh</b><span>Родий</span><small>102,91</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="46" style="--r:6;--c:11;--p:8;--q:11" aria-pressed="false"><i>46</i><b>Pd</b><span>Палладий</span><small>106,42</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="47" style="--r:6;--c:12;--p:9;--q:2" aria-pressed="false"><i>47</i><b>Ag</b><span>Серебро</span><small>107,87</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="48" style="--r:6;--c:13;--p:9;--q:3" aria-pressed="false"><i>48</i><b>Cd</b><span>Кадмий</span><small>112,41</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="49" style="--r:6;--c:14;--p:9;--q:4" aria-pressed="false"><i>49</i><b>In</b><span>Индий</span><small>114,82</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="50" style="--r:6;--c:15;--p:9;--q:5" aria-pressed="false"><i>50</i><b>Sn</b><span>Олово</span><small>118,71</small></button>
+    <button type="button" class="mt-el mt-t4" data-n="51" style="--r:6;--c:16;--p:9;--q:6" aria-pressed="false"><i>51</i><b>Sb</b><span>Сурьма</span><small>121,76</small></button>
+    <button type="button" class="mt-el mt-t4" data-n="52" style="--r:6;--c:17;--p:9;--q:7" aria-pressed="false"><i>52</i><b>Te</b><span>Теллур</span><small>127,60</small></button>
+    <button type="button" class="mt-el mt-t6" data-n="53" style="--r:6;--c:18;--p:9;--q:8" aria-pressed="false"><i>53</i><b>I</b><span>Йод</span><small>126,90</small></button>
+    <button type="button" class="mt-el mt-t7" data-n="54" style="--r:6;--c:19;--p:9;--q:9" aria-pressed="false"><i>54</i><b>Xe</b><span>Ксенон</span><small>131,29</small></button>
+    <button type="button" class="mt-el mt-t0" data-n="55" style="--r:7;--c:2;--p:10;--q:2" aria-pressed="false"><i>55</i><b>Cs</b><span>Цезий</span><small>132,91</small></button>
+    <button type="button" class="mt-el mt-t1" data-n="56" style="--r:7;--c:3;--p:10;--q:3" aria-pressed="false"><i>56</i><b>Ba</b><span>Барий</span><small>137,33</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="57" style="--r:10;--c:4;--p:10;--q:4" aria-pressed="false"><i>57</i><b>La</b><span>Лантан</span><small>138,91</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="58" style="--r:10;--c:5;--p:15;--q:2" aria-pressed="false"><i>58</i><b>Ce</b><span>Церий</span><small>140,12</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="59" style="--r:10;--c:6;--p:15;--q:3" aria-pressed="false"><i>59</i><b>Pr</b><span>Празеодим</span><small>140,91</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="60" style="--r:10;--c:7;--p:15;--q:4" aria-pressed="false"><i>60</i><b>Nd</b><span>Неодим</span><small>144,24</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="61" style="--r:10;--c:8;--p:15;--q:5" aria-pressed="false"><i>61</i><b>Pm</b><span>Прометий</span><small>[145]</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="62" style="--r:10;--c:9;--p:15;--q:6" aria-pressed="false"><i>62</i><b>Sm</b><span>Самарий</span><small>150,36</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="63" style="--r:10;--c:10;--p:15;--q:7" aria-pressed="false"><i>63</i><b>Eu</b><span>Европий</span><small>151,96</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="64" style="--r:10;--c:11;--p:15;--q:8" aria-pressed="false"><i>64</i><b>Gd</b><span>Гадолиний</span><small>157,25</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="65" style="--r:10;--c:12;--p:16;--q:2" aria-pressed="false"><i>65</i><b>Tb</b><span>Тербий</span><small>158,93</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="66" style="--r:10;--c:13;--p:16;--q:3" aria-pressed="false"><i>66</i><b>Dy</b><span>Диспрозий</span><small>162,50</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="67" style="--r:10;--c:14;--p:16;--q:4" aria-pressed="false"><i>67</i><b>Ho</b><span>Гольмий</span><small>164,93</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="68" style="--r:10;--c:15;--p:16;--q:5" aria-pressed="false"><i>68</i><b>Er</b><span>Эрбий</span><small>167,26</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="69" style="--r:10;--c:16;--p:16;--q:6" aria-pressed="false"><i>69</i><b>Tm</b><span>Тулий</span><small>168,93</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="70" style="--r:10;--c:17;--p:16;--q:7" aria-pressed="false"><i>70</i><b>Yb</b><span>Иттербий</span><small>173,05</small></button>
+    <button type="button" class="mt-el mt-t8" data-n="71" style="--r:10;--c:18;--p:16;--q:8" aria-pressed="false"><i>71</i><b>Lu</b><span>Лютеций</span><small>174,97</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="72" style="--r:7;--c:5;--p:10;--q:5" aria-pressed="false"><i>72</i><b>Hf</b><span>Гафний</span><small>178,49</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="73" style="--r:7;--c:6;--p:10;--q:6" aria-pressed="false"><i>73</i><b>Ta</b><span>Тантал</span><small>180,95</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="74" style="--r:7;--c:7;--p:10;--q:7" aria-pressed="false"><i>74</i><b>W</b><span>Вольфрам</span><small>183,84</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="75" style="--r:7;--c:8;--p:10;--q:8" aria-pressed="false"><i>75</i><b>Re</b><span>Рений</span><small>186,21</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="76" style="--r:7;--c:9;--p:10;--q:9" aria-pressed="false"><i>76</i><b>Os</b><span>Осмий</span><small>190,23</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="77" style="--r:7;--c:10;--p:10;--q:10" aria-pressed="false"><i>77</i><b>Ir</b><span>Иридий</span><small>192,22</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="78" style="--r:7;--c:11;--p:10;--q:11" aria-pressed="false"><i>78</i><b>Pt</b><span>Платина</span><small>195,08</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="79" style="--r:7;--c:12;--p:11;--q:2" aria-pressed="false"><i>79</i><b>Au</b><span>Золото</span><small>196,97</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="80" style="--r:7;--c:13;--p:11;--q:3" aria-pressed="false"><i>80</i><b>Hg</b><span>Ртуть</span><small>200,59</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="81" style="--r:7;--c:14;--p:11;--q:4" aria-pressed="false"><i>81</i><b>Tl</b><span>Таллий</span><small>204,38</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="82" style="--r:7;--c:15;--p:11;--q:5" aria-pressed="false"><i>82</i><b>Pb</b><span>Свинец</span><small>207,2</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="83" style="--r:7;--c:16;--p:11;--q:6" aria-pressed="false"><i>83</i><b>Bi</b><span>Висмут</span><small>208,98</small></button>
+    <button type="button" class="mt-el mt-t4" data-n="84" style="--r:7;--c:17;--p:11;--q:7" aria-pressed="false"><i>84</i><b>Po</b><span>Полоний</span><small>[209]</small></button>
+    <button type="button" class="mt-el mt-t6" data-n="85" style="--r:7;--c:18;--p:11;--q:8" aria-pressed="false"><i>85</i><b>At</b><span>Астат</span><small>[210]</small></button>
+    <button type="button" class="mt-el mt-t7" data-n="86" style="--r:7;--c:19;--p:11;--q:9" aria-pressed="false"><i>86</i><b>Rn</b><span>Радон</span><small>[222]</small></button>
+    <button type="button" class="mt-el mt-t0" data-n="87" style="--r:8;--c:2;--p:12;--q:2" aria-pressed="false"><i>87</i><b>Fr</b><span>Франций</span><small>[223]</small></button>
+    <button type="button" class="mt-el mt-t1" data-n="88" style="--r:8;--c:3;--p:12;--q:3" aria-pressed="false"><i>88</i><b>Ra</b><span>Радий</span><small>[226]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="89" style="--r:11;--c:4;--p:12;--q:4" aria-pressed="false"><i>89</i><b>Ac</b><span>Актиний</span><small>[227]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="90" style="--r:11;--c:5;--p:18;--q:2" aria-pressed="false"><i>90</i><b>Th</b><span>Торий</span><small>232,04</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="91" style="--r:11;--c:6;--p:18;--q:3" aria-pressed="false"><i>91</i><b>Pa</b><span>Протактиний</span><small>231,04</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="92" style="--r:11;--c:7;--p:18;--q:4" aria-pressed="false"><i>92</i><b>U</b><span>Уран</span><small>238,03</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="93" style="--r:11;--c:8;--p:18;--q:5" aria-pressed="false"><i>93</i><b>Np</b><span>Нептуний</span><small>[237]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="94" style="--r:11;--c:9;--p:18;--q:6" aria-pressed="false"><i>94</i><b>Pu</b><span>Плутоний</span><small>[244]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="95" style="--r:11;--c:10;--p:18;--q:7" aria-pressed="false"><i>95</i><b>Am</b><span>Америций</span><small>[243]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="96" style="--r:11;--c:11;--p:18;--q:8" aria-pressed="false"><i>96</i><b>Cm</b><span>Кюрий</span><small>[247]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="97" style="--r:11;--c:12;--p:19;--q:2" aria-pressed="false"><i>97</i><b>Bk</b><span>Берклий</span><small>[247]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="98" style="--r:11;--c:13;--p:19;--q:3" aria-pressed="false"><i>98</i><b>Cf</b><span>Калифорний</span><small>[251]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="99" style="--r:11;--c:14;--p:19;--q:4" aria-pressed="false"><i>99</i><b>Es</b><span>Эйнштейний</span><small>[252]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="100" style="--r:11;--c:15;--p:19;--q:5" aria-pressed="false"><i>100</i><b>Fm</b><span>Фермий</span><small>[257]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="101" style="--r:11;--c:16;--p:19;--q:6" aria-pressed="false"><i>101</i><b>Md</b><span>Менделевий</span><small>[258]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="102" style="--r:11;--c:17;--p:19;--q:7" aria-pressed="false"><i>102</i><b>No</b><span>Нобелий</span><small>[259]</small></button>
+    <button type="button" class="mt-el mt-t9" data-n="103" style="--r:11;--c:18;--p:19;--q:8" aria-pressed="false"><i>103</i><b>Lr</b><span>Лоуренсий</span><small>[266]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="104" style="--r:8;--c:5;--p:12;--q:5" aria-pressed="false"><i>104</i><b>Rf</b><span>Резерфордий</span><small>[267]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="105" style="--r:8;--c:6;--p:12;--q:6" aria-pressed="false"><i>105</i><b>Db</b><span>Дубний</span><small>[268]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="106" style="--r:8;--c:7;--p:12;--q:7" aria-pressed="false"><i>106</i><b>Sg</b><span>Сиборгий</span><small>[269]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="107" style="--r:8;--c:8;--p:12;--q:8" aria-pressed="false"><i>107</i><b>Bh</b><span>Борий</span><small>[270]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="108" style="--r:8;--c:9;--p:12;--q:9" aria-pressed="false"><i>108</i><b>Hs</b><span>Хассий</span><small>[271]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="109" style="--r:8;--c:10;--p:12;--q:10" aria-pressed="false"><i>109</i><b>Mt</b><span>Мейтнерий</span><small>[276]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="110" style="--r:8;--c:11;--p:12;--q:11" aria-pressed="false"><i>110</i><b>Ds</b><span>Дармштадтий</span><small>[282]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="111" style="--r:8;--c:12;--p:13;--q:2" aria-pressed="false"><i>111</i><b>Rg</b><span>Рентгений</span><small>[282]</small></button>
+    <button type="button" class="mt-el mt-t2" data-n="112" style="--r:8;--c:13;--p:13;--q:3" aria-pressed="false"><i>112</i><b>Cn</b><span>Коперниций</span><small>[286]</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="113" style="--r:8;--c:14;--p:13;--q:4" aria-pressed="false"><i>113</i><b>Nh</b><span>Нихоний</span><small>[286]</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="114" style="--r:8;--c:15;--p:13;--q:5" aria-pressed="false"><i>114</i><b>Fl</b><span>Флеровий</span><small>[291]</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="115" style="--r:8;--c:16;--p:13;--q:6" aria-pressed="false"><i>115</i><b>Mc</b><span>Московий</span><small>[286]</small></button>
+    <button type="button" class="mt-el mt-t3" data-n="116" style="--r:8;--c:17;--p:13;--q:7" aria-pressed="false"><i>116</i><b>Lv</b><span>Ливерморий</span><small>[293]</small></button>
+    <button type="button" class="mt-el mt-t6" data-n="117" style="--r:8;--c:18;--p:13;--q:8" aria-pressed="false"><i>117</i><b>Ts</b><span>Теннессин</span><small>[294]</small></button>
+    <button type="button" class="mt-el mt-t7" data-n="118" style="--r:8;--c:19;--p:13;--q:9" aria-pressed="false"><i>118</i><b>Og</b><span>Оганесон</span><small>[295]</small></button>
+  </div></div>
+  <ul class="mt-cveta"><li><i class="mt-t0"></i>щелочные металлы</li><li><i class="mt-t1"></i>щёлочноземельные</li><li><i class="mt-t2"></i>переходные металлы</li><li><i class="mt-t3"></i>другие металлы</li><li><i class="mt-t4"></i>полуметаллы</li><li><i class="mt-t5"></i>неметаллы</li><li><i class="mt-t6"></i>галогены</li><li><i class="mt-t7"></i>благородные газы</li><li><i class="mt-t8"></i>лантаноиды</li><li><i class="mt-t9"></i>актиноиды</li></ul>
+  </div>
+
+  <h2 id="raspechatat">Таблица Менделеева: распечатать</h2>
+  <p>PDF на листах А4. Для тетради удобна цветная или чёрно-белая, для стены – большая из четырёх листов.</p>
+  <!-- kletki:raspechatat -->
+  <ul class="pics tituly">
+    <li id="tablica-mendeleeva-a4"><a href="tablica-mendeleeva-a4.pdf" download><img src="tablica-mendeleeva-a4.webp" width="679" height="480" alt="Таблица Менделеева А4: длинная форма, цветная, все 118 элементов" loading="lazy"><span>Длинная, цветная</span></a></li>
+    <li id="tablica-mendeleeva-cherno-belaya"><a href="tablica-mendeleeva-cherno-belaya.pdf" download><img src="tablica-mendeleeva-cherno-belaya.webp" width="679" height="480" alt="Таблица Менделеева чёрно-белая: длинная форма на листе А4" loading="lazy"><span>Длинная, чёрно-белая</span></a></li>
+    <li id="tablica-mendeleeva-korotkaya"><a href="tablica-mendeleeva-korotkaya.pdf" download><img src="tablica-mendeleeva-korotkaya.webp" width="679" height="480" alt="Таблица Менделеева, короткая форма: восемь групп, цветная, лист А4" loading="lazy"><span>Короткая, цветная</span></a></li>
+    <li id="tablica-mendeleeva-korotkaya-cherno-belaya"><a href="tablica-mendeleeva-korotkaya-cherno-belaya.pdf" download><img src="tablica-mendeleeva-korotkaya-cherno-belaya.webp" width="679" height="480" alt="Таблица Менделеева, короткая форма, чёрно-белая: восемь групп, лист А4" loading="lazy"><span>Короткая, чёрно-белая</span></a></li>
+    <li id="tablica-mendeleeva-bolshaya"><a href="tablica-mendeleeva-bolshaya.pdf" download><img src="tablica-mendeleeva-bolshaya.webp" width="679" height="480" alt="Большая таблица Менделеева на стену: четыре листа А4, склеить" loading="lazy"><span>Большая, из 4 листов</span></a></li>
+    <li id="himicheskie-elementy-spisok"><a href="himicheskie-elementy-spisok.pdf" download><img src="himicheskie-elementy-spisok.webp" width="480" height="679" alt="Список химических элементов: знак, название и чтение, лист А4" loading="lazy"><span>Знаки, названия и чтение</span></a></li>
+    <li id="himicheskie-elementy-kartochki"><a href="himicheskie-elementy-kartochki.pdf" download><img src="himicheskie-elementy-kartochki.webp" width="480" height="679" alt="Карточки «Химические элементы»: сорок главных элементов, знак и название на обороте" loading="lazy"><span>Карточки, 40 элементов</span></a></li>
+    <li id="tablica-mendeleeva-pustaya"><a href="tablica-mendeleeva-pustaya.pdf" download><img src="tablica-mendeleeva-pustaya.webp" width="679" height="480" alt="Пустая таблица Менделеева: вписать знаки и названия, лист А4" loading="lazy"><span>Пустая, заполнить самим</span></a></li>
+  </ul>
+  <!-- /kletki:raspechatat -->
+
+  <figure>
+    <img src="tablica-mendeleeva.webp" width="1200" height="800" alt="На столе листы: таблица Менделеева длинная и короткая, список элементов с чтением" loading="lazy">
+    <figcaption>Длинная таблица, короткая и список элементов с чтением.</figcaption>
+  </figure>
+
+  <h2 id="massa">Молярная масса по формуле</h2>
+  <div id="mt-massa"><p class="hint">Загружаем расчёт…</p></div>
+  <p>Чтобы посчитать самому, умножьте массу каждого элемента на число его атомов и сложите. Число за скобкой относится ко всему, что внутри: в Ca(OH)<sub>2</sub> один кальций, два кислорода и два водорода.</p>
+
+  <h2 id="trenazher">Выучить элементы: тренажёр</h2>
+  <div id="mt-tr"><p class="hint">Загружаем задания…</p></div>
+
+  <h2 id="kletka">Что написано в клетке</h2>
+  <ul>
+    <li><b>Порядковый номер</b> – сколько протонов в ядре. Столько же электронов у атома.</li>
+    <li><b>Знак</b> – одна или две латинские буквы. Вторая всегда маленькая: Co – кобальт, а CO – угарный газ.</li>
+    <li><b>Относительная атомная масса</b> – во сколько раз атом тяжелее 1/12 атома углерода. В задачах её округляют до целых, только у хлора берут 35,5.</li>
+    <li><b>Число в квадратных скобках</b> – массовое число самого долгоживущего изотопа. Так пишут у радиоактивных элементов, у которых нет постоянной массы.</li>
+  </ul>
+  <p>Сколько нейтронов в ядре? Из округлённой массы вычтите номер. У натрия 23 − 11 = 12 нейтронов.</p>
+
+  <h2 id="periody">Периоды и группы</h2>
+  <p><b>Период</b> – строка. Его номер показывает, сколько электронных слоёв у атома. <b>Группа</b> – столбец с похожими по свойствам элементами. У элементов главных подгрупп (А) номер группы равен числу электронов на внешнем слое (кроме гелия): натрий стоит в I группе, и внешний электрон у него один.</p>
+  <p>В длинной форме 18 групп, так таблицу рисует Международный союз химиков. В короткой их восемь, и каждая делится на главную (А) и побочную (Б) подгруппы. Эта форма привычна по школьным кабинетам. Элементы и закон в обеих одни и те же.</p>
+  <div class="mt-tabl"><table class="sheets kto-chto">
+    <thead><tr><th scope="col">Длинная форма</th><th scope="col">Короткая форма</th><th scope="col">Кто там стоит</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>I А</td><td>водород и щелочные металлы: литий, натрий, калий</td></tr>
+      <tr><td><b>2</b></td><td>II А</td><td>магний, кальций и другие щёлочноземельные</td></tr>
+      <tr><td><b>3–7</b></td><td>III Б – VII Б</td><td>скандий, титан, ванадий, хром, марганец</td></tr>
+      <tr><td><b>8, 9, 10</b></td><td>VIII Б</td><td>железо, кобальт, никель</td></tr>
+      <tr><td><b>11, 12</b></td><td>I Б, II Б</td><td>медь и цинк</td></tr>
+      <tr><td><b>13–16</b></td><td>III А – VI А</td><td>бор, углерод, азот, кислород</td></tr>
+      <tr><td><b>17</b></td><td>VII А</td><td>галогены: фтор, хлор, бром, йод</td></tr>
+      <tr><td><b>18</b></td><td>VIII А</td><td>благородные газы: гелий, неон, аргон</td></tr>
+    </tbody>
+  </table></div>
+  <p>Как меняются свойства: по периоду слева направо металлы сменяются неметаллами, по главной подгруппе сверху вниз металлические свойства растут. Самый активный неметалл – фтор, он вверху справа.</p>
+
+  <h2 id="nazvaniya">Названия элементов и чтение знаков</h2>
+  <p>Большинство знаков читают просто по названию: Na – «натрий», Ca – «кальций». Исключения стоит выучить.</p>
+  <div class="mt-tabl"><table class="sheets kto-chto">
+    <thead><tr><th scope="col">Знак</th><th scope="col">Название</th><th scope="col">Как читают</th><th scope="col">По-латыни</th></tr></thead>
+    <tbody>
+      <tr><td><b>H</b></td><td>водород</td><td>аш</td><td>Hydrogenium</td></tr>
+      <tr><td><b>C</b></td><td>углерод</td><td>цэ</td><td>Carboneum</td></tr>
+      <tr><td><b>N</b></td><td>азот</td><td>эн</td><td>Nitrogenium</td></tr>
+      <tr><td><b>O</b></td><td>кислород</td><td>о</td><td>Oxygenium</td></tr>
+      <tr><td><b>Si</b></td><td>кремний</td><td>силициум</td><td>Silicium</td></tr>
+      <tr><td><b>P</b></td><td>фосфор</td><td>пэ</td><td>Phosphorus</td></tr>
+      <tr><td><b>S</b></td><td>сера</td><td>эс</td><td>Sulfur</td></tr>
+      <tr><td><b>Fe</b></td><td>железо</td><td>феррум</td><td>Ferrum</td></tr>
+      <tr><td><b>Cu</b></td><td>медь</td><td>купрум</td><td>Cuprum</td></tr>
+      <tr><td><b>As</b></td><td>мышьяк</td><td>арсеникум</td><td>Arsenicum</td></tr>
+      <tr><td><b>Ag</b></td><td>серебро</td><td>аргентум</td><td>Argentum</td></tr>
+      <tr><td><b>Sn</b></td><td>олово</td><td>станнум</td><td>Stannum</td></tr>
+      <tr><td><b>Sb</b></td><td>сурьма</td><td>стибиум</td><td>Stibium</td></tr>
+      <tr><td><b>Au</b></td><td>золото</td><td>аурум</td><td>Aurum</td></tr>
+      <tr><td><b>Hg</b></td><td>ртуть</td><td>гидраргирум</td><td>Hydrargyrum</td></tr>
+      <tr><td><b>Pb</b></td><td>свинец</td><td>плюмбум</td><td>Plumbum</td></tr>
+    </tbody>
+  </table></div>
+  <details>
+    <summary>Все 118 элементов по порядку</summary>
+  <div class="mt-tabl"><table class="sheets kto-chto">
+    <thead><tr><th scope="col">№</th><th scope="col">Знак</th><th scope="col">Название</th><th scope="col">Масса</th><th scope="col">Группа</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>H</td><td>водород</td><td>1,008</td><td>I А</td></tr>
+      <tr><td><b>2</b></td><td>He</td><td>гелий</td><td>4,0026</td><td>VIII А</td></tr>
+      <tr><td><b>3</b></td><td>Li</td><td>литий</td><td>6,94</td><td>I А</td></tr>
+      <tr><td><b>4</b></td><td>Be</td><td>бериллий</td><td>9,0122</td><td>II А</td></tr>
+      <tr><td><b>5</b></td><td>B</td><td>бор</td><td>10,81</td><td>III А</td></tr>
+      <tr><td><b>6</b></td><td>C</td><td>углерод</td><td>12,011</td><td>IV А</td></tr>
+      <tr><td><b>7</b></td><td>N</td><td>азот</td><td>14,007</td><td>V А</td></tr>
+      <tr><td><b>8</b></td><td>O</td><td>кислород</td><td>15,999</td><td>VI А</td></tr>
+      <tr><td><b>9</b></td><td>F</td><td>фтор</td><td>18,998</td><td>VII А</td></tr>
+      <tr><td><b>10</b></td><td>Ne</td><td>неон</td><td>20,180</td><td>VIII А</td></tr>
+      <tr><td><b>11</b></td><td>Na</td><td>натрий</td><td>22,990</td><td>I А</td></tr>
+      <tr><td><b>12</b></td><td>Mg</td><td>магний</td><td>24,305</td><td>II А</td></tr>
+      <tr><td><b>13</b></td><td>Al</td><td>алюминий</td><td>26,982</td><td>III А</td></tr>
+      <tr><td><b>14</b></td><td>Si</td><td>кремний</td><td>28,085</td><td>IV А</td></tr>
+      <tr><td><b>15</b></td><td>P</td><td>фосфор</td><td>30,974</td><td>V А</td></tr>
+      <tr><td><b>16</b></td><td>S</td><td>сера</td><td>32,06</td><td>VI А</td></tr>
+      <tr><td><b>17</b></td><td>Cl</td><td>хлор</td><td>35,45</td><td>VII А</td></tr>
+      <tr><td><b>18</b></td><td>Ar</td><td>аргон</td><td>39,95</td><td>VIII А</td></tr>
+      <tr><td><b>19</b></td><td>K</td><td>калий</td><td>39,098</td><td>I А</td></tr>
+      <tr><td><b>20</b></td><td>Ca</td><td>кальций</td><td>40,078</td><td>II А</td></tr>
+      <tr><td><b>21</b></td><td>Sc</td><td>скандий</td><td>44,956</td><td>III Б</td></tr>
+      <tr><td><b>22</b></td><td>Ti</td><td>титан</td><td>47,867</td><td>IV Б</td></tr>
+      <tr><td><b>23</b></td><td>V</td><td>ванадий</td><td>50,942</td><td>V Б</td></tr>
+      <tr><td><b>24</b></td><td>Cr</td><td>хром</td><td>51,996</td><td>VI Б</td></tr>
+      <tr><td><b>25</b></td><td>Mn</td><td>марганец</td><td>54,938</td><td>VII Б</td></tr>
+      <tr><td><b>26</b></td><td>Fe</td><td>железо</td><td>55,845</td><td>VIII Б</td></tr>
+      <tr><td><b>27</b></td><td>Co</td><td>кобальт</td><td>58,933</td><td>VIII Б</td></tr>
+      <tr><td><b>28</b></td><td>Ni</td><td>никель</td><td>58,693</td><td>VIII Б</td></tr>
+      <tr><td><b>29</b></td><td>Cu</td><td>медь</td><td>63,546</td><td>I Б</td></tr>
+      <tr><td><b>30</b></td><td>Zn</td><td>цинк</td><td>65,38</td><td>II Б</td></tr>
+      <tr><td><b>31</b></td><td>Ga</td><td>галлий</td><td>69,723</td><td>III А</td></tr>
+      <tr><td><b>32</b></td><td>Ge</td><td>германий</td><td>72,630</td><td>IV А</td></tr>
+      <tr><td><b>33</b></td><td>As</td><td>мышьяк</td><td>74,922</td><td>V А</td></tr>
+      <tr><td><b>34</b></td><td>Se</td><td>селен</td><td>78,971</td><td>VI А</td></tr>
+      <tr><td><b>35</b></td><td>Br</td><td>бром</td><td>79,904</td><td>VII А</td></tr>
+      <tr><td><b>36</b></td><td>Kr</td><td>криптон</td><td>83,798</td><td>VIII А</td></tr>
+      <tr><td><b>37</b></td><td>Rb</td><td>рубидий</td><td>85,468</td><td>I А</td></tr>
+      <tr><td><b>38</b></td><td>Sr</td><td>стронций</td><td>87,62</td><td>II А</td></tr>
+      <tr><td><b>39</b></td><td>Y</td><td>иттрий</td><td>88,906</td><td>III Б</td></tr>
+      <tr><td><b>40</b></td><td>Zr</td><td>цирконий</td><td>91,222</td><td>IV Б</td></tr>
+      <tr><td><b>41</b></td><td>Nb</td><td>ниобий</td><td>92,906</td><td>V Б</td></tr>
+      <tr><td><b>42</b></td><td>Mo</td><td>молибден</td><td>95,95</td><td>VI Б</td></tr>
+      <tr><td><b>43</b></td><td>Tc</td><td>технеций</td><td>[97]</td><td>VII Б</td></tr>
+      <tr><td><b>44</b></td><td>Ru</td><td>рутений</td><td>101,07</td><td>VIII Б</td></tr>
+      <tr><td><b>45</b></td><td>Rh</td><td>родий</td><td>102,91</td><td>VIII Б</td></tr>
+      <tr><td><b>46</b></td><td>Pd</td><td>палладий</td><td>106,42</td><td>VIII Б</td></tr>
+      <tr><td><b>47</b></td><td>Ag</td><td>серебро</td><td>107,87</td><td>I Б</td></tr>
+      <tr><td><b>48</b></td><td>Cd</td><td>кадмий</td><td>112,41</td><td>II Б</td></tr>
+      <tr><td><b>49</b></td><td>In</td><td>индий</td><td>114,82</td><td>III А</td></tr>
+      <tr><td><b>50</b></td><td>Sn</td><td>олово</td><td>118,71</td><td>IV А</td></tr>
+      <tr><td><b>51</b></td><td>Sb</td><td>сурьма</td><td>121,76</td><td>V А</td></tr>
+      <tr><td><b>52</b></td><td>Te</td><td>теллур</td><td>127,60</td><td>VI А</td></tr>
+      <tr><td><b>53</b></td><td>I</td><td>йод</td><td>126,90</td><td>VII А</td></tr>
+      <tr><td><b>54</b></td><td>Xe</td><td>ксенон</td><td>131,29</td><td>VIII А</td></tr>
+      <tr><td><b>55</b></td><td>Cs</td><td>цезий</td><td>132,91</td><td>I А</td></tr>
+      <tr><td><b>56</b></td><td>Ba</td><td>барий</td><td>137,33</td><td>II А</td></tr>
+      <tr><td><b>57</b></td><td>La</td><td>лантан</td><td>138,91</td><td>III Б</td></tr>
+      <tr><td><b>58</b></td><td>Ce</td><td>церий</td><td>140,12</td><td>III Б</td></tr>
+      <tr><td><b>59</b></td><td>Pr</td><td>празеодим</td><td>140,91</td><td>III Б</td></tr>
+      <tr><td><b>60</b></td><td>Nd</td><td>неодим</td><td>144,24</td><td>III Б</td></tr>
+      <tr><td><b>61</b></td><td>Pm</td><td>прометий</td><td>[145]</td><td>III Б</td></tr>
+      <tr><td><b>62</b></td><td>Sm</td><td>самарий</td><td>150,36</td><td>III Б</td></tr>
+      <tr><td><b>63</b></td><td>Eu</td><td>европий</td><td>151,96</td><td>III Б</td></tr>
+      <tr><td><b>64</b></td><td>Gd</td><td>гадолиний</td><td>157,25</td><td>III Б</td></tr>
+      <tr><td><b>65</b></td><td>Tb</td><td>тербий</td><td>158,93</td><td>III Б</td></tr>
+      <tr><td><b>66</b></td><td>Dy</td><td>диспрозий</td><td>162,50</td><td>III Б</td></tr>
+      <tr><td><b>67</b></td><td>Ho</td><td>гольмий</td><td>164,93</td><td>III Б</td></tr>
+      <tr><td><b>68</b></td><td>Er</td><td>эрбий</td><td>167,26</td><td>III Б</td></tr>
+      <tr><td><b>69</b></td><td>Tm</td><td>тулий</td><td>168,93</td><td>III Б</td></tr>
+      <tr><td><b>70</b></td><td>Yb</td><td>иттербий</td><td>173,05</td><td>III Б</td></tr>
+      <tr><td><b>71</b></td><td>Lu</td><td>лютеций</td><td>174,97</td><td>III Б</td></tr>
+      <tr><td><b>72</b></td><td>Hf</td><td>гафний</td><td>178,49</td><td>IV Б</td></tr>
+      <tr><td><b>73</b></td><td>Ta</td><td>тантал</td><td>180,95</td><td>V Б</td></tr>
+      <tr><td><b>74</b></td><td>W</td><td>вольфрам</td><td>183,84</td><td>VI Б</td></tr>
+      <tr><td><b>75</b></td><td>Re</td><td>рений</td><td>186,21</td><td>VII Б</td></tr>
+      <tr><td><b>76</b></td><td>Os</td><td>осмий</td><td>190,23</td><td>VIII Б</td></tr>
+      <tr><td><b>77</b></td><td>Ir</td><td>иридий</td><td>192,22</td><td>VIII Б</td></tr>
+      <tr><td><b>78</b></td><td>Pt</td><td>платина</td><td>195,08</td><td>VIII Б</td></tr>
+      <tr><td><b>79</b></td><td>Au</td><td>золото</td><td>196,97</td><td>I Б</td></tr>
+      <tr><td><b>80</b></td><td>Hg</td><td>ртуть</td><td>200,59</td><td>II Б</td></tr>
+      <tr><td><b>81</b></td><td>Tl</td><td>таллий</td><td>204,38</td><td>III А</td></tr>
+      <tr><td><b>82</b></td><td>Pb</td><td>свинец</td><td>207,2</td><td>IV А</td></tr>
+      <tr><td><b>83</b></td><td>Bi</td><td>висмут</td><td>208,98</td><td>V А</td></tr>
+      <tr><td><b>84</b></td><td>Po</td><td>полоний</td><td>[209]</td><td>VI А</td></tr>
+      <tr><td><b>85</b></td><td>At</td><td>астат</td><td>[210]</td><td>VII А</td></tr>
+      <tr><td><b>86</b></td><td>Rn</td><td>радон</td><td>[222]</td><td>VIII А</td></tr>
+      <tr><td><b>87</b></td><td>Fr</td><td>франций</td><td>[223]</td><td>I А</td></tr>
+      <tr><td><b>88</b></td><td>Ra</td><td>радий</td><td>[226]</td><td>II А</td></tr>
+      <tr><td><b>89</b></td><td>Ac</td><td>актиний</td><td>[227]</td><td>III Б</td></tr>
+      <tr><td><b>90</b></td><td>Th</td><td>торий</td><td>232,04</td><td>III Б</td></tr>
+      <tr><td><b>91</b></td><td>Pa</td><td>протактиний</td><td>231,04</td><td>III Б</td></tr>
+      <tr><td><b>92</b></td><td>U</td><td>уран</td><td>238,03</td><td>III Б</td></tr>
+      <tr><td><b>93</b></td><td>Np</td><td>нептуний</td><td>[237]</td><td>III Б</td></tr>
+      <tr><td><b>94</b></td><td>Pu</td><td>плутоний</td><td>[244]</td><td>III Б</td></tr>
+      <tr><td><b>95</b></td><td>Am</td><td>америций</td><td>[243]</td><td>III Б</td></tr>
+      <tr><td><b>96</b></td><td>Cm</td><td>кюрий</td><td>[247]</td><td>III Б</td></tr>
+      <tr><td><b>97</b></td><td>Bk</td><td>берклий</td><td>[247]</td><td>III Б</td></tr>
+      <tr><td><b>98</b></td><td>Cf</td><td>калифорний</td><td>[251]</td><td>III Б</td></tr>
+      <tr><td><b>99</b></td><td>Es</td><td>эйнштейний</td><td>[252]</td><td>III Б</td></tr>
+      <tr><td><b>100</b></td><td>Fm</td><td>фермий</td><td>[257]</td><td>III Б</td></tr>
+      <tr><td><b>101</b></td><td>Md</td><td>менделевий</td><td>[258]</td><td>III Б</td></tr>
+      <tr><td><b>102</b></td><td>No</td><td>нобелий</td><td>[259]</td><td>III Б</td></tr>
+      <tr><td><b>103</b></td><td>Lr</td><td>лоуренсий</td><td>[266]</td><td>III Б</td></tr>
+      <tr><td><b>104</b></td><td>Rf</td><td>резерфордий</td><td>[267]</td><td>IV Б</td></tr>
+      <tr><td><b>105</b></td><td>Db</td><td>дубний</td><td>[268]</td><td>V Б</td></tr>
+      <tr><td><b>106</b></td><td>Sg</td><td>сиборгий</td><td>[269]</td><td>VI Б</td></tr>
+      <tr><td><b>107</b></td><td>Bh</td><td>борий</td><td>[270]</td><td>VII Б</td></tr>
+      <tr><td><b>108</b></td><td>Hs</td><td>хассий</td><td>[271]</td><td>VIII Б</td></tr>
+      <tr><td><b>109</b></td><td>Mt</td><td>мейтнерий</td><td>[276]</td><td>VIII Б</td></tr>
+      <tr><td><b>110</b></td><td>Ds</td><td>дармштадтий</td><td>[282]</td><td>VIII Б</td></tr>
+      <tr><td><b>111</b></td><td>Rg</td><td>рентгений</td><td>[282]</td><td>I Б</td></tr>
+      <tr><td><b>112</b></td><td>Cn</td><td>коперниций</td><td>[286]</td><td>II Б</td></tr>
+      <tr><td><b>113</b></td><td>Nh</td><td>нихоний</td><td>[286]</td><td>III А</td></tr>
+      <tr><td><b>114</b></td><td>Fl</td><td>флеровий</td><td>[291]</td><td>IV А</td></tr>
+      <tr><td><b>115</b></td><td>Mc</td><td>московий</td><td>[286]</td><td>V А</td></tr>
+      <tr><td><b>116</b></td><td>Lv</td><td>ливерморий</td><td>[293]</td><td>VI А</td></tr>
+      <tr><td><b>117</b></td><td>Ts</td><td>теннессин</td><td>[294]</td><td>VII А</td></tr>
+      <tr><td><b>118</b></td><td>Og</td><td>оганесон</td><td>[295]</td><td>VIII А</td></tr>
+    </tbody>
+  </table></div>
+  </details>
+
+  <h2 id="istoriya">Кто и когда придумал таблицу</h2>
+  <p>Дмитрий Иванович Менделеев составил её в 1869 году, когда было известно всего 63 элемента. Он расставил их по возрастанию массы, заметил, что свойства повторяются, и смело оставил пустые клетки. Для трёх из них предсказал свойства, и вскоре эти элементы нашли: галлий в 1875 году, скандий в 1879-м, германий в 1886-м.</p>
+  <p>Позже выяснилось, что порядок задаёт не масса, а заряд ядра. Поэтому аргон (39,95) стоит раньше калия (39,10). Элемент № 101 назвали менделевием.</p>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Сколько элементов в таблице Менделеева?</dt>
+    <dd>118. Последний – оганесон, он назван в честь российского физика Юрия Оганесяна.</dd>
+
+    <dt>Почему массы отличаются от учебника?</dt>
+    <dd>Их иногда уточняют, а в учебниках округляют. В задаче берите те числа, что даны в условии или в вашей таблице.</dd>
+
+    <dt>Что значат цвета?</dt>
+    <dd>Группы похожих элементов. У разных изданий цвета свои, общего правила нет.</dd>
+
+    <dt>Водород – металл?</dt>
+    <dd>Нет, это неметалл. В первую группу его ставят, потому что у него один электрон.</dd>
+
+    <dt>Как понять, металл или неметалл?</dt>
+    <dd>Проведите в короткой таблице линию от бора к астату. Неметаллы стоят справа вверху, в главных подгруппах, все остальные – металлы.</dd>
+
+    <dt>Можно ли пользоваться таблицей на ОГЭ и ЕГЭ?</dt>
+    <dd>По химии её выдают вместе с вариантом. Там же таблица растворимости и ряд напряжений металлов.</dd>
+
+    <dt>Почему лантаноиды и актиноиды отдельно?</dt>
+    <dd>Чтобы таблица поместилась на лист. Они принадлежат шестому и седьмому периодам.</dd>
+  </dl>
+
+  <h2 id="istochniki">Откуда данные</h2>
+  <ul>
+    <li><a href="https://ciaaw.org/abridged-atomic-weights.htm" rel="nofollow">Комиссия по изотопному составу и атомным массам</a>: массы 2024 года, <a href="https://ciaaw.org/radioactive-elements.htm" rel="nofollow">изотопы радиоактивных элементов</a>;</li>
+    <li><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" rel="nofollow">Международный союз теоретической и прикладной химии</a>: состав таблицы и группы;</li>
+    <li><a href="https://periodic-table.rsc.org/" rel="nofollow">Королевское химическое общество</a> и <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" rel="nofollow">PubChem</a>: электроны, электроотрицательность, степени окисления;</li>
+    <li><a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_himiya_8-9_baza.pdf" rel="nofollow">федеральная программа по химии</a> для 8–9 классов.</li>
+  </ul>
+
+  <p>Рядом: <a href="../tablica-umnozheniya/">таблица умножения</a>, <a href="../rimskie-cifry/">римские цифры</a>, <a href="../titulnyy-list-proekta/">титульный лист проекта</a>, <a href="../raspisanie-urokov/">расписание уроков</a>.</p>
+
+  <div class="cta">
+    <p>Отправьте таблицу в чат класса.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/mendeleev-stranica.js"></script>
+</body>
+</html>
