@@ -1,0 +1,42 @@
+/* Дополнение к общим стилям и sostav.css. */
+#rimskie, #rimskie * { box-sizing: border-box; }
+#rimskie { min-width: 0; overflow-wrap: break-word; }
+#rimskie .rim-box { min-width: 0; margin: 16px 0; }
+#rimskie .rim-box h2 { margin-top: 4px; }
+#rimskie form { min-width: 0; }
+#rimskie label { display: block; margin: 8px 0 5px; }
+#rimskie input[type="text"], #rimskie select {
+  display: block; width: 100%; max-width: 100%; min-width: 0;
+  min-height: 44px; padding: 7px 10px; margin: 0 0 10px; font: inherit;
+}
+#rimskie .btn { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#rimskie .rim-symbols, #rimskie .rim-options {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0;
+}
+#rimskie .rim-symbols .btn, #rimskie .rim-options .btn { min-width: 0; width: 100%; margin: 0; padding: 7px 2px; }
+#rimskie .rim-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#rimskie .rim-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#rimskie .rim-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+#rimskie .rim-check input { flex: none; width: 20px; height: 20px; }
+#rimskie .rim-value { display: block; font-size: clamp(1.3rem, 5vw, 2rem); overflow-wrap: anywhere; }
+#rimskie .rim-result { min-width: 0; text-align: left; margin-top: 10px; overflow-wrap: anywhere; }
+#rimskie .rim-result:empty, #rimskie p:empty { display: none; }
+#rimskie .rim-result p { margin: 6px 0; }
+#rimskie .rim-result ol { margin: 8px 0; padding-left: 24px; }
+#rimskie .rim-correct { outline: 2px solid #236e36; outline-offset: -2px; background: #e8f6e9; color: #174723; opacity: 1; }
+#rimskie .rim-wrong { outline: 2px solid #a22535; outline-offset: -2px; background: #fbe9eb; color: #78202e; opacity: 1; }
+#rimskie :focus-visible { outline: 3px solid #2365a2; outline-offset: 2px; }
+#rimskie .sostav-listy { grid-template-columns: minmax(0, 1fr); }
+#rimskie .sostav-listy li, #rimskie .sostav-listy svg { min-width: 0; max-width: 100%; }
+#rimskie .rim-copy-temp { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+@media (min-width: 660px) {
+  #rimskie .rim-columns, #rimskie .sostav-listy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #rimskie .rim-symbols { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+#rimskie:not([data-rim-ready]) { min-height: 1300px; } /* страница не прыгает, пока грузится */
+@media (max-width: 480px) { #rimskie:not([data-rim-ready]) { min-height: 1500px; } }
+#rimskie ~ .rim-tab { width: 100%; table-layout: fixed; margin: 0 0 16px; } /* таблица «число – запись», четыре пары в строке */
+#rimskie ~ .rim-tab caption { padding: 0 0 6px; font-weight: 700; text-align: left; }
+#rimskie ~ .rim-tab td { padding: 5px 2px; overflow-wrap: anywhere; }
+#rimskie ~ .rim-tab td:nth-child(even) { background: var(--yellow-soft, #fff3c9); }
+@media (max-width: 400px) { #rimskie ~ .rim-tab { font-size: 13px; } #rimskie ~ .rim-tab td { letter-spacing: -.02em; } }

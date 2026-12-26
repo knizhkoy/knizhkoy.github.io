@@ -2751,6 +2751,26 @@ test('Японский кроссворд: подсказка, ответ, св�
   const [imya, listov] = await skachat(page, page.locator('#jp-form [type="submit"]')); expect(imya).toBe('Японские кроссворды.pdf'); expect(listov).toBeGreaterThan(1);
 });
 
+test('Римские цифры: перевод в обе стороны, век, дата, тренажёр', async ({ page }) => {
+  await page.goto('shablony/rimskie-cifry/');
+  const [pole, otvet] = [page.locator('#rim-input'), page.locator('#rim-conv-result')];
+  await expect(async () => { await pole.fill('24'); await expect(otvet).toContainText('XXIV', { timeout: 1000 }); }).toPass();
+  await pole.fill('xiv'); await expect(otvet).toContainText('14');
+  await pole.fill('XIY'); await expect(otvet).not.toContainText('14');
+  await page.fill('#rim-year', '1900'); await expect(page.locator('#rim-year-result')).toContainText('XIX');
+  await page.fill('#rim-year', '2027'); await expect(page.locator('#rim-year-result')).toContainText('XXI');
+  await page.click('#rimskie #tr-start'); const kartochki = page.locator('#rimskie #tr-options .btn'); await kartochki.first().click(); await expect(page.locator('#rimskie #tr-feedback')).not.toBeEmpty();
+});
+
+test('Число прописью: число, сумма, склонение с предметом, тренажёр', async ({ page }) => {
+  await page.goto('shablony/chislo-propisyu/');
+  const [pole, otvet] = [page.locator('#ch-number'), page.locator('#ch-output')];
+  await expect(async () => { await pole.fill('325'); await expect(otvet).toContainText(/триста двадцать пять/i, { timeout: 1000 }); }).toPass();
+  await page.selectOption('#ch-number-mode', 'money'); await pole.fill('125,40'); await expect(otvet).toContainText(/сто двадцать пять рублей 40 копеек|сто двадцать пять рублей сорок копеек/i);
+  await page.fill('#ch-decline-number', '235'); await expect(page.locator('#ch-decline-table')).toContainText(/двухсот тридцати пяти/i); await expect(page.locator('#ch-decline-table')).toContainText(/двумястами тридцатью пятью/i);
+  await page.click('#chislitelnye #tr-start'); await page.locator('#chislitelnye #tr-options .btn').first().click(); await expect(page.locator('#chislitelnye #tr-feedback')).not.toBeEmpty();
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -3010,7 +3030,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях
