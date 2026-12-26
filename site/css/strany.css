@@ -1,0 +1,21 @@
+#strany:not([data-gotovo]){min-height:340px}
+#strany{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#strany .sostav-vybor{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}
+#strany input,#strany select{min-width:0;width:100%;min-height:44px;font-size:1rem}
+#strany .strany-answer{font-weight:700;font-size:1.25rem;margin:0 0 .4em}
+#strany .strany-result p{margin:0 0 .45em}
+#strany .strany-result+.strany-result{margin-top:.7em;padding-top:.7em;border-top:1px solid #bdbdbd}
+#strany .strany-question{font-size:1.35rem;font-weight:700}
+#strany .strany-variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px}
+#strany .strany-variants .btn,#strany .sostav-knopki .btn{min-height:44px;margin:0;white-space:normal;overflow-wrap:anywhere}
+#strany .sostav-knopki{display:flex;flex-wrap:wrap;gap:8px}
+#strany [hidden]{display:none!important}
+.strany-table-wrap{max-width:100%;overflow-x:auto}
+.strany-table-wrap table{min-width:680px;width:100%;table-layout:auto}
+.strany-table-wrap th,.strany-table-wrap td{vertical-align:top;padding:8px;overflow-wrap:break-word}
+.strany-table-wrap td:first-child{min-width:154px}
+.strany-table-wrap td:nth-child(2){min-width:145px}
+.strany-table-wrap small{display:block;font-size:.82em;margin-top:4px}
+.strany-table-wrap.strany-neighbors table{min-width:0}
+.strany-table-wrap.strany-neighbors td:first-child,.strany-table-wrap.strany-neighbors td:nth-child(2){min-width:0}
+#strany :focus-visible,.strany-table-wrap:focus-visible{outline:3px solid #174d91;outline-offset:2px}
