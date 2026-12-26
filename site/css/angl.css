@@ -1,0 +1,30 @@
+@font-face{font-family:AnglIPA;src:url('../fonts/LiberationSerif-Regular.ttf') format('truetype');font-display:swap}
+#angl:not([data-gotovo]){min-height:520px}
+#angl .angl-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#angl input,#angl select,#angl .btn{min-height:44px;max-width:100%;box-sizing:border-box}
+#angl .angl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+#angl .angl-card{border:1px solid #ddd;border-radius:8px;padding:10px;display:grid;grid-template-columns:minmax(0,88px) minmax(0,1fr);gap:8px;align-items:start;overflow-wrap:anywhere}
+#angl .angl-card.no-pic{grid-template-columns:1fr}
+#angl .angl-card>img{width:100%;height:auto;object-fit:contain}
+#angl .angl-card strong{font-size:1.15rem} .angl-ipa{font-family:AnglIPA,serif;font-size:1.12rem}
+#angl .angl-card details{font-size:.91rem;margin:2px 0 0;padding:0;border:0;background:none} #angl .angl-card summary{font-weight:400;min-height:32px;display:flex;align-items:center;text-decoration:underline;text-decoration-color:#e5007d;text-underline-offset:4px} #angl .angl-card details[open] summary{margin:0} #angl .angl-card details p{margin:4px 0}
+#angl #angl-view{margin:8px 0 12px} #angl #angl-more{margin:12px 0 0} #angl #tr-knopki{margin-top:12px} #angl .angl-pair label[hidden]{display:none} #angl .angl-pair.odna{grid-template-columns:minmax(0,1fr)}
+#angl .angl-say{min-width:44px;padding:4px 9px} #angl button[hidden]{display:none!important}
+#angl .angl-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#angl .angl-variants button{white-space:normal;overflow-wrap:anywhere}
+.angl-tr-img img{display:block;width:min(220px,100%);height:auto;margin:auto}
+.angl-tr-word{font-size:1.7rem;font-weight:700;overflow-wrap:anywhere;text-align:center}
+#angl [role=status]{overflow-wrap:anywhere}
+.angl-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin:14px 0}
+.angl-links a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:10px;text-align:center;background:#fff;border:1px solid #ddd;border-radius:8px;text-decoration:none;font-weight:600;line-height:1.3}
+.angl-links a:hover{border-color:#e5007d}
+.angl-links img{width:110px;height:110px;object-fit:contain}
+.angl-links i{display:flex;align-items:center;justify-content:center;width:110px;height:110px;font:700 1.5rem/1.2 var(--display),sans-serif}
+.angl-gruppy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:4px 26px;align-items:start}
+.angl-gruppy h3{margin:14px 0 6px} .angl-gruppy>*{min-width:0}
+.angl-slova{width:100%;table-layout:fixed} .angl-slova td{overflow-wrap:anywhere}
+.angl-slova b{font-size:1.05em}
+@media(max-width:560px){.angl-links{grid-template-columns:repeat(2,minmax(0,1fr))} .angl-links img,.angl-links i{width:88px;height:88px}}
+@media(max-width:400px){#angl .angl-card{grid-template-columns:minmax(0,78px) minmax(0,1fr)} #angl .angl-pair label{min-width:0}}
+.angl-scroll{max-width:100%;overflow-x:auto}.angl-scroll table{min-width:300px}.angl-scroll td{overflow-wrap:anywhere}
+.angl-swatch{display:block;width:100%;aspect-ratio:1;border:1px solid #aaa;border-radius:6px}

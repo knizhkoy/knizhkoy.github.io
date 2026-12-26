@@ -1,0 +1,5 @@
+// Независимые файлы тем: отдельная страница не загружает общий словарь.
+export const PAGES={all:'angliyskie-slova',cveta:'cveta-na-angliyskom',chisla:'chisla-na-angliyskom',dni:'dni-nedeli-na-angliyskom',mesyacy:'mesyacy-na-angliyskom',semya:'semya-na-angliyskom',zhivotnye:'zhivotnye-na-angliyskom',eda:'eda-na-angliyskom',professii:'professii-na-angliyskom',odezhda:'odezhda-na-angliyskom',telo:'chasti-tela-na-angliyskom'};
+export const IDS=['cveta','chisla','dni','mesyacy','semya','zhivotnye','eda','professii','odezhda','telo','vremena','shkola','dom','mebel','posuda','tehnika','chuvstva','formy','igrushki','instrumenty','muzyka','pogoda','sport','transport','deystviya','predlogi'];
+export const IMG='../../shablony/angliyskie-slova/kart/';
+export async function zagruzit(id){if(id==='all'){return Promise.all(IDS.map(async x=>(await import('./angl-temy/'+x+'.js')).default));}if(!IDS.includes(id))throw Error('Неизвестная тема.');if(id==='mesyacy'){return [ (await import('./angl-temy/mesyacy.js')).default,(await import('./angl-temy/vremena.js')).default ];}return[(await import('./angl-temy/'+id+'.js')).default];}
