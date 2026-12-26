@@ -1,0 +1,20 @@
+
+#znaki .sostav-vybor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:.6rem}
+#znaki input,#znaki select{max-width:100%;min-width:0;width:100%}
+.zn-selected{display:grid;grid-template-columns:minmax(70px,120px) minmax(0,1fr);gap:12px;align-items:start}
+.zn-selected svg{width:100%;max-width:120px}.zn-selected p{margin:.35rem 0}
+.zn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr));gap:8px;max-height:440px;overflow:auto;padding:3px}
+#znaki .zn-tile{display:flex;min-width:0;flex-direction:column;align-items:center;white-space:normal;font-size:14px;hyphens:auto;overflow-wrap:anywhere;padding:6px}
+.zn-tile svg{width:70px;height:70px;display:block}
+#tr-pole svg{width:110px;height:110px;display:block;margin:auto}
+#tr-varianty{display:flex;flex-wrap:wrap;gap:6px}
+#tr-varianty[hidden]{display:none}#tr-varianty button{white-space:normal;max-width:100%;overflow-wrap:anywhere}#tr-varianty svg{width:75px;height:75px}
+.zn-scroll{overflow-x:auto}.zn-scroll svg{width:62px;height:62px}.zn-scroll td{vertical-align:middle}
+.zn-scene{display:block;width:min(100%,230px);height:auto;margin:auto}
+#znaki .zn-selected,#znaki label,#trening{min-width:0;overflow-wrap:anywhere}
+#znaki .zn-tile span{max-width:100%}
+.zn-scroll [data-sign]{display:block;width:62px;height:62px}
+@media(max-width:480px){.zn-selected{grid-template-columns:1fr}.zn-selected svg{width:90px;margin:auto}}
+/* Место под поиск и вопросы, пока страница загружается: чтобы текст ниже не прыгал */
+#znaki:not([data-gotovo]) { min-height: 1370px; }
+@media (max-width: 560px) { #znaki:not([data-gotovo]) { min-height: 1780px; } }
