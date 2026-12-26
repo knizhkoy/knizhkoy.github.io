@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {FRAZY,GRUPPY,CELI,RAZDELY,frazy,sobrat,rod,docx,wrapText} from '../site/js/engine/harakteristika.js';
+test('648 фраз и 18 разделов',()=>{assert.equal(FRAZY.length,648);assert.equal(RAZDELY.length,18);for(const g of GRUPPY)for(const s of RAZDELY)assert.equal(frazy(g,s).length,9);});
+test('Все фразы уникальны внутри строки',()=>assert.equal(new Set(FRAZY.map(x=>x.join('|'))).size,648));
+test('Черновик не приписывает наблюдений',()=>assert.ok(!sobrat().includes(frazy(GRUPPY[0],RAZDELY[0])[0].tekst)));
+test('Выбранная фраза и имя попадают в текст',()=>{const section=RAZDELY[1];let t=sobrat({imya:'Оля',pol:'ж',vybor:{[section]:[0]}});assert.ok(t.includes('Оля'));assert.ok(t.includes(frazy(GRUPPY[0],section)[0].tekst));});
+test('Не больше трёх фраз',()=>assert.throws(()=>sobrat({vybor:{[RAZDELY[0]]:[0,1,2,3]}})));
+test('Недопустимый индекс',()=>assert.throws(()=>sobrat({vybor:{[RAZDELY[0]]:[99]}})));
+test('Выбор группы и цели',()=>{for(const g of GRUPPY)for(const cel of CELI)assert.ok(sobrat({gruppa:g,cel}).toLowerCase().includes(cel.toLowerCase()));});
+test('Род меток',()=>assert.equal(rod('{он} {его} {ему} {сам} прочита{л}','ж'),'она её ей сама прочитала'));
+test('DOCX ZIP и XML экранирование',()=>{const bytes=docx('Оля & <текст>');assert.equal(new DataView(bytes.buffer).getUint32(0,true),0x04034b50);assert.ok(new TextDecoder().decode(bytes).includes('Оля &amp; &lt;текст&gt;'));});
+test('Перенос строк PDF',()=>assert.deepEqual(wrapText('абвг д\n\n123456',{widthOfTextAtSize:s=>s.length},1,4),['абвг','д','','1234','56']));

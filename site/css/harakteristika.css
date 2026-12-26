@@ -1,0 +1,14 @@
+#harakter:not([data-gotovo]){min-height:600px}
+#harakter>h2:first-child{margin-top:0}
+#harakter{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#harakter .harakter-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px}
+#harakter label,#harakter .harakter-label{display:block;min-width:0;margin:6px 0}
+#harakter input,#harakter select,#harakter textarea{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:44px;font:inherit}
+#harakter textarea{resize:vertical}
+#harakter .harakter-check{display:flex;align-items:flex-start;gap:9px;padding:6px 0}
+#harakter .harakter-check input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none}
+#harakter .harakter-check small{display:block;color:inherit}
+#harakter details{margin:8px 0}
+#harakter summary{cursor:pointer;min-height:44px;padding:8px 0}
+#harakter .sostav-knopki{display:flex;flex-wrap:wrap;gap:8px}
+#harakter button{min-height:44px}

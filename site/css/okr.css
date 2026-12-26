@@ -37,3 +37,4 @@
 
 .okr-scroll td img{width:96px;max-width:96px}.okr-row-name{display:flex;align-items:flex-start;gap:9px}.okr-row-name img{flex:0 0 96px}.okr-row-name div{min-width:0}.okr-row-name p{margin:.35em 0}
 @media(max-width:600px){.okr-static{overflow:visible}.okr-static table{min-width:0;display:block}.okr-static table thead{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.okr-static table tbody,.okr-static table tr{display:block}.okr-static table tr{margin-bottom:12px;border:1px solid #aaa}.okr-scroll td[data-label]{display:block;border:0;max-width:100%}.okr-scroll td[data-label]:not(:first-child)::before{content:attr(data-label) ': ';font-weight:700}}
+@media(max-width:480px){.okr-variants .btn{padding:8px 5px;font-size:.92rem;hyphens:auto}}
