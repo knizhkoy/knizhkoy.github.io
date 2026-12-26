@@ -1,0 +1,47 @@
+/* Судоку: дополнение к общим стилям сайта. */
+#sudoku { min-width:0; max-width:100%; }
+#sudoku [hidden] { display:none !important; }
+#sudoku .sudoku-panel { box-sizing:border-box; margin:14px 0 22px; padding:14px 16px 16px; border:2px solid var(--ink,#121212); border-radius:4px; background:var(--paper,#fff); box-shadow:5px 5px 0 var(--yellow,#ffd200); min-width:0; }
+#sudoku .sudoku-panel h2 { margin:0 0 12px; }
+#sudoku .sudoku-vybor { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 12px; }
+#sudoku .sudoku-vybor label { display:grid; gap:4px; font-weight:600; min-width:0; }
+#sudoku select,#sudoku input[type=number] { box-sizing:border-box; width:100%; min-height:44px; border:2px solid var(--ink,#121212); border-radius:4px; padding:6px; background:#fff; color:var(--ink,#121212); font:inherit; }
+#sudoku .sudoku-actions { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+#sudoku .btn { min-height:44px; min-width:44px; padding:7px 12px; margin:0; white-space:normal; overflow-wrap:anywhere; }
+#sudoku .btn[aria-pressed=true] { background:var(--yellow,#ffd200); color:var(--ink,#121212); box-shadow:inset 0 0 0 2px var(--ink,#121212); }
+#sudoku .sudoku-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin:10px 0; }
+#sudoku .sudoku-top label,#sudoku .sudoku-check { display:flex; min-height:44px; align-items:center; gap:8px; cursor:pointer; }
+#sudoku input[type=checkbox] { width:22px; height:22px; flex:none; accent-color:var(--accent-dark,#b30062); }
+#sudoku #su-time { font-variant-numeric:tabular-nums; font-weight:700; }
+#sudoku .sudoku-grid { --n:4; box-sizing:border-box; width:100%; max-width:450px; aspect-ratio:1; display:grid; grid-template-rows:repeat(var(--n),minmax(0,1fr)); border:3px solid var(--ink,#121212); margin:8px auto; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+#sudoku .sudoku-row { min-width:0; min-height:0; display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); }
+#sudoku .sudoku-cell { box-sizing:border-box; min-width:0; min-height:0; display:grid; place-content:center; position:relative; text-align:center; border-right:1px solid #a9a8a5; border-bottom:1px solid #a9a8a5; background:#fff; color:#155d88; font:600 clamp(.95rem,4.1vw,1.6rem)/1 var(--font,system-ui,sans-serif); cursor:pointer; overflow:hidden; }
+#sudoku .sudoku-row:last-child .sudoku-cell { border-bottom:0; }
+#sudoku .sudoku-cell:last-child { border-right:0; }
+#sudoku .sudoku-cell.v-block { border-right:3px solid var(--ink,#121212); }
+#sudoku .sudoku-cell.h-block { border-bottom:3px solid var(--ink,#121212); }
+#sudoku .sudoku-cell.given { font-weight:800; color:var(--ink,#121212); background:#f4f3ef; }
+#sudoku .sudoku-cell.related { background:var(--cyan-soft,#e2f3fc); }
+#sudoku .sudoku-cell.same { background:var(--yellow-soft,#fff5c2); color:var(--ink,#121212); }
+#sudoku .sudoku-cell.hinted { box-shadow:inset 0 0 0 2px #17713f; }
+#sudoku .sudoku-cell.hinted::before { content:'+'; position:absolute; left:1px; top:0; font-size:.55em; color:#17713f; }
+#sudoku .sudoku-cell.wrong { background:#fde4f1; color:#9b1947; box-shadow:inset 0 0 0 2px #b30062; }
+#sudoku .sudoku-cell.wrong::after { content:'!'; position:absolute; right:1px; top:0; font-size:.55em; font-weight:800; }
+#sudoku .sudoku-cell.chosen { outline:3px solid #0078ab; outline-offset:-3px; z-index:1; }
+#sudoku .sudoku-marks { font-size:clamp(.43rem,1.8vw,.75rem); color:#3e5361; line-height:1; width:100%; max-width:2.2em; white-space:normal; }
+#sudoku .sudoku-keypad { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:12px 0; }
+#sudoku .sudoku-keypad .btn { flex:0 0 44px; padding:4px; font-size:18px; font-weight:700; }
+#sudoku .sudoku-status { min-height:1.4em; overflow-wrap:anywhere; margin:10px 0 0; font-weight:600; }
+#sudoku .sudoku-preview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:620px; margin:12px 0; }
+#sudoku .sudoku-preview svg { display:block; width:100%; height:auto; border:1px solid #aaa; background:#fff; font-family:"PT Sans",Onest,sans-serif; box-sizing:border-box; }
+#sudoku button:focus-visible,#sudoku select:focus-visible,#sudoku input:focus-visible { outline:3px solid #0078ab; outline-offset:2px; }
+#sudoku .sudoku-cell:focus-visible { outline:3px solid #0078ab; outline-offset:-3px; z-index:2; }
+@media(max-width:480px) {
+ #sudoku .sudoku-panel { padding:8px; box-shadow:3px 3px 0 var(--yellow,#ffd200); }
+ #sudoku .sudoku-actions .btn { flex:1 1 auto; }
+ #sudoku .sudoku-keypad { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+ #sudoku .sudoku-keypad .btn { min-width:0; }
+ #sudoku .sudoku-preview { grid-template-columns:minmax(0,1fr); }
+}
+#sudoku:not([data-sudoku-init]) { min-height:1500px; } /* место под игру, чтобы страница не прыгала */
+@media (hover:none) and (pointer:coarse) { #sudoku .klav { display:none; } } /* подсказка про клавиши телефону не нужна */

@@ -2715,6 +2715,42 @@ for (const [papka, vidy, imya] of [['drobi', ['sokratit', 'sravnit', 'raznye', '
   expect((await PDFDocument.load(readFileSync(await file.path()))).getPageCount()).toBe(4);
 });
 
+const skachat = async (page, knopka) => { const wait = page.waitForEvent('download'); await knopka.click(); const file = await wait; return [file.suggestedFilename(), (await PDFDocument.load(readFileSync(await file.path()))).getPageCount()]; };
+
+test('Судоку: игра подсказками до конца, своё поле, листы', async ({ page }) => {
+  await page.goto('shablony/sudoku/');
+  await expect(page.locator('#su-grid [data-i]')).toHaveCount(81);
+  await expect(async () => { await page.selectOption('#su-size', '4'); await expect(page.locator('#su-grid [data-i]')).toHaveCount(16, { timeout: 1000 }); }).toPass();
+  const status = page.locator('#su-status');
+  for (let i = 0; i < 16 && !(await status.textContent()).includes('решено'); i++) await page.click('#su-hint');
+  await expect(status).toHaveText('Отлично! Судоку решено.');
+  await page.click('#su-new'); await page.click('#su-notes'); await page.locator('#su-grid .chosen').click(); await page.click('#su-keypad [data-number="2"]');
+  await expect(page.locator('#su-grid .sudoku-marks')).toHaveText('2');
+  await page.reload(); await expect(page.locator('#su-grid .sudoku-marks')).toHaveText('2'); // партия сохранилась
+  await page.click('#su-own'); await page.click('#su-solve'); await expect(status).toContainText('несколько решений');
+  await page.selectOption('#su-print-size', '6'); await expect(page.locator('#su-print-status')).toContainText('Листов с заданиями: 2');
+  expect(await skachat(page, page.locator('#su-form [type="submit"]'))).toEqual(['Судоку 6 × 6.pdf', 3]);
+});
+
+test('Филворд: слово находится нажатиями, свои слова, листы', async ({ page }) => {
+  await page.goto('shablony/filvordy/');
+  await expect(page.locator('#fv-grid [data-x]')).toHaveCount(36);
+  await page.click('#fv-hint'); await expect(page.locator('#filvord')).toContainText('Первая буква слова');
+  await expect(async () => { await page.selectOption('#fv-print-theme', { index: 3 }); await page.click('#fv-print-view'); await expect(page.locator('#fv-preview svg').first()).toBeVisible({ timeout: 2000 }); }).toPass();
+  const [imya, listov] = await skachat(page, page.locator('#fv-print-download')); expect(imya).toMatch(/\.pdf$/); expect(listov).toBeGreaterThan(1);
+});
+
+test('Японский кроссворд: подсказка, ответ, свой рисунок, листы', async ({ page }) => {
+  await page.goto('shablony/yaponskie-krossvordy/');
+  const kletki = page.locator('#jp-grid [data-x]'); await expect(kletki).toHaveCount(100);
+  await expect(async () => { await page.selectOption('#jp-size', '5'); await expect(kletki).toHaveCount(25, { timeout: 1000 }); }).toPass();
+  await page.click('#jp-hint'); await expect(page.locator('#jp-grid .black, #jp-grid .cross').first()).toBeVisible();
+  await page.click('#jp-answer'); await expect(page.locator('#yaponskiy')).toContainText('Ответ показан');
+  await page.locator('#jp-own-grid [data-x="2"][data-y="2"]').click(); await page.click('#jp-own-analyze'); await expect(page.locator('#jp-own-status')).toContainText('реш');
+  await page.selectOption('#jp-print-size', '5'); await expect(page.locator('#jp-preview svg').first()).toBeVisible();
+  const [imya, listov] = await skachat(page, page.locator('#jp-form [type="submit"]')); expect(imya).toBe('Японские кроссворды.pdf'); expect(listov).toBeGreaterThan(1);
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -2974,7 +3010,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

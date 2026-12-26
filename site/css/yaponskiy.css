@@ -1,0 +1,52 @@
+/* Японские кроссворды: только дополнения к общему style.css. */
+#yaponskiy { min-width:0;max-width:100%; }
+#yaponskiy [hidden]{display:none!important;}
+#yaponskiy .japan-panel{box-sizing:border-box;min-width:0;margin:14px 0 22px;padding:14px 16px 16px;border:2px solid var(--ink,#121212);border-radius:4px;background:var(--paper,#fff);box-shadow:5px 5px 0 var(--yellow,#ffd200);}
+#yaponskiy .japan-panel h2{margin:0 0 12px;}
+#yaponskiy .japan-vybor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;}
+#yaponskiy .japan-vybor label{display:grid;gap:4px;font-weight:600;min-width:0;}
+#yaponskiy select{width:100%;box-sizing:border-box;min-height:44px;border:2px solid var(--ink,#121212);border-radius:4px;background:#fff;color:var(--ink,#121212);font:inherit;padding:8px;}
+#yaponskiy .japan-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+#yaponskiy .btn{min-height:44px;min-width:44px;padding:7px 12px;margin:0;white-space:normal;overflow-wrap:anywhere;}
+#yaponskiy .btn[aria-pressed=true]{background:var(--yellow,#ffd200);color:var(--ink,#121212);box-shadow:inset 0 0 0 2px var(--ink,#121212);}
+#yaponskiy .japan-time{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0;}
+#yaponskiy .japan-time label,#yaponskiy .japan-check{display:flex;gap:8px;align-items:center;min-height:44px;}
+#yaponskiy input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--accent-dark,#b30062);}
+#yaponskiy #jp-time{font-variant-numeric:tabular-nums;font-weight:700;}
+#yaponskiy .japan-wrap{max-width:100%;overflow:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;padding:2px;box-sizing:border-box;border:1px solid #d9d6cc;}
+#yaponskiy .japan-grid{--n:5;--left:2;--top:2;--cell:clamp(22px,calc((100vw - 72px)/(var(--n) + var(--left))),34px);display:grid;margin:0 auto;width:max-content;min-width:0;border:2px solid #121212;box-sizing:border-box;color:#121212;background:#fff;user-select:none;-webkit-user-select:none;}
+#yaponskiy .japan-row,#yaponskiy .japan-head{display:grid;grid-template-columns:calc(var(--left)*var(--cell)) repeat(var(--n),var(--cell));}
+#yaponskiy .japan-head{height:calc(var(--top)*var(--cell));}
+#yaponskiy .japan-row{height:var(--cell);}
+#yaponskiy .japan-cnums,#yaponskiy .japan-rnums,#yaponskiy .japan-corner{box-sizing:border-box;background:#f5f4ef;font-size:clamp(.7rem,2.8vw,.93rem);line-height:1.15;color:#121212;font-weight:600;border-right:1px solid #c4c2ba;border-bottom:1px solid #c4c2ba;}
+#yaponskiy .japan-cnums{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;border-bottom:2px solid #121212;padding:2px 0;}
+#yaponskiy .japan-rnums{display:flex;justify-content:flex-end;align-items:center;white-space:nowrap;text-align:right;padding-right:4px;border-right:2px solid #121212;}
+#yaponskiy .japan-cnums.done,#yaponskiy .japan-rnums.done{color:#6f6f6f;background:#fff;text-decoration:line-through;}
+#yaponskiy .japan-cell{display:grid;place-items:center;position:relative;box-sizing:border-box;border-right:1px solid #aaa;border-bottom:1px solid #aaa;background:#fff;cursor:pointer;touch-action:none;}
+#yaponskiy .japan-wrap.pan .japan-cell{touch-action:auto;cursor:grab;}
+#yaponskiy .japan-cell.black{background:#121212;}
+#yaponskiy .japan-cell.cross::after{content:'×';font-weight:700;font-size:calc(var(--cell)*.85);line-height:1;color:#686868;}
+#yaponskiy .japan-cell.wrong{box-shadow:inset 0 0 0 3px #b30062;}
+#yaponskiy .japan-cell.wrong::before{content:'!';position:absolute;top:0;right:2px;color:#b30062;background:#fff;font-size:10px;line-height:1;}
+#yaponskiy .japan-cell.ambiguous{box-shadow:inset 0 0 0 3px #b30062;}
+#yaponskiy .japan-cell.unverified{box-shadow:inset 0 0 0 2px #b06e00;}
+#yaponskiy .japan-cell.ambiguous::after,#yaponskiy .japan-cell.unverified::after{content:'?';font-size:12px;color:#121212;background:#fff;padding:1px;line-height:1;}
+#yaponskiy .japan-cell.v5,#yaponskiy .japan-cnums.v5{border-right:3px solid #121212;}
+#yaponskiy .japan-cell.h5,#yaponskiy .japan-rnums.h5{border-bottom:3px solid #121212;}
+#yaponskiy .japan-row:last-child .japan-cell,#yaponskiy .japan-row:last-child .japan-rnums{border-bottom:0;}
+#yaponskiy .japan-cell:last-child,#yaponskiy .japan-cnums:last-child{border-right:0;}
+#yaponskiy .japan-cell:focus-visible{outline:3px solid #009fe3;outline-offset:-3px;z-index:1;}
+#yaponskiy button:focus-visible,#yaponskiy select:focus-visible,#yaponskiy input:focus-visible{outline:3px solid #009fe3;outline-offset:2px;}
+#yaponskiy .japan-status{min-height:1.4em;overflow-wrap:anywhere;font-weight:600;margin:10px 0;}
+#yaponskiy .japan-result{background:#fffdf3;border-left:4px solid var(--yellow,#ffd200);padding:10px 14px;margin:12px 0;}
+#yaponskiy .japan-result p{margin:0 0 8px;}
+#yaponskiy .japan-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:12px 0;}
+#yaponskiy .japan-preview svg{display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #aaa;background:#fff;font-family:"PT Sans",Onest,sans-serif;}
+@media(max-width:480px){#yaponskiy .japan-panel{padding:8px;box-shadow:3px 3px 0 var(--yellow,#ffd200);}#yaponskiy .japan-preview{grid-template-columns:minmax(0,1fr);}#yaponskiy .japan-actions .btn{flex:1 1 auto;}}
+
+#yaponskiy .japan-grid.completed .japan-cell.cross::after{display:none;}
+
+
+#yaponskiy .japan-grid[data-size="5"]{--cell:clamp(28px,9vw,42px);}
+#yaponskiy:not([data-japan-init]) { min-height:2300px; } /* место под игру, чтобы страница не прыгала */
+@media (hover:none) and (pointer:coarse) { #yaponskiy .klav { display:none; } } /* подсказка про клавиши телефону не нужна */
