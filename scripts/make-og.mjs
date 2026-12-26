@@ -78,7 +78,7 @@ function html(path) {
   const h1 = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<br>/g, ' ').replaceAll(' — ', '&nbsp;— ').replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
   // Первые картинки страницы: комплект (640 × 448) — одна или две, листы (320 × 320) — четыре
   const otkuda = SOSED[path] ?? path;
-  const imgs = [...mainOf(otkuda).matchAll(/<img src="([^"]+\.webp)" width="(\d+)" height="(\d+)"/g)].map(([, src, w, h]) => ({ file: posix.join(SITE, otkuda, src), square: w === h }));
+  const imgs = [...mainOf(otkuda).matchAll(/<img src="([^"]+\.(?:webp|jpg))" width="(\d+)" height="(\d+)"/g)].map(([, src, w, h]) => ({ file: posix.join(SITE, otkuda, src), square: w === h }));
   if (VTORAYA[path]) imgs.splice(1, 0, { file: posix.join(SITE, path, VTORAYA[path]), square: imgs[0].square });
   const list = [...new Map(imgs.filter((x) => x.square === imgs[0].square).map((x) => [x.file, x])).values()].slice(0, imgs[0]?.square ? 4 : 2);
   const karta = `${SITE}${path}/karta-${posix.basename(path)}.webp`; // своя карточка раздела: рамки веером

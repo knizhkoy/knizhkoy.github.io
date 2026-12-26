@@ -1,0 +1,20 @@
+/* Открытка картинкой: выбор рисунка и поля для слов. */
+.ok-vybor { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; padding: 0; list-style: none; }
+.ok-vybor li { margin: 0; }
+.ok-vybor img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ok-vybor a, .ok-vybor button { font: inherit; }
+.ok-vybor button { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 8px; border: 2px solid var(--soft-line); border-radius: 10px; background: var(--paper); color: inherit; cursor: pointer; }
+.ok-vybor button[aria-pressed="true"] { border-color: var(--accent); font-weight: 700; }
+#podpis-otkrytki { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: start; min-height: 580px; margin: 16px 0 28px; scroll-margin-top: 12px; }
+#podpis-otkrytki canvas { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 14px rgb(0 0 0 / .16); }
+.ok-polya label { display: block; margin: 12px 0 4px; font-weight: 700; }
+.ok-polya > label:first-child { margin-top: 0; }
+.ok-polya input, .ok-polya select, .ok-polya textarea { width: 100%; box-sizing: border-box; }
+.ok-polya p { margin: 0; }
+.ok-polya #ok-drugoe { margin-top: 8px; }
+.ok-polya .ok-delo { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+@media (max-width: 760px) {
+  .ok-vybor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #podpis-otkrytki { grid-template-columns: minmax(0, 1fr); min-height: 1080px; }
+  #podpis-otkrytki .ok-vid { max-width: 340px; margin: 0 auto; }
+}
