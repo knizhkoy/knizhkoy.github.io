@@ -1,0 +1,39 @@
+#okr:not([data-gotovo]){min-height:460px}
+#okr .okr-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:.6rem}
+#okr input,#okr select,#okr .btn{min-height:44px;max-width:100%;box-sizing:border-box}
+#okr .okr-pair label{min-width:0}
+#okr #tr-schet{margin-top:10px}
+#okr #tr-knopki{margin-top:12px}
+#okr .sostav-otvet{overflow-wrap:anywhere}
+.okr-card{display:grid;grid-template-columns:minmax(0,145px) minmax(0,1fr);gap:12px;align-items:start}
+.okr-card.no-pic{grid-template-columns:1fr}
+.okr-card img{display:block;width:100%;height:auto;border-radius:6px}
+.okr-card h3,#okr-answer h3{margin-top:0}
+.okr-card dl{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(0,1.6fr);gap:4px 10px;margin:.5em 0}
+.okr-card dt{font-weight:700}.okr-card dd{margin:0}
+.okr-scroll{overflow-x:auto;max-width:100%}
+.okr-scroll table{min-width:460px;width:100%;table-layout:auto}
+.okr-scroll td,.okr-scroll th{overflow-wrap:break-word}
+.okr-scroll td img{width:90px;height:auto;display:block}
+.okr-scroll table tbody td{vertical-align:top}
+.okr-scheme svg{display:block;width:100%;max-width:620px;height:auto;margin:auto}
+.okr-scheme [role=button]{cursor:pointer}
+.okr-scheme .okr-selected rect{stroke:#c2185b;stroke-width:1.5}
+.okr-scheme [role=button]:focus rect{stroke:#222;stroke-width:1.7}
+.okr-season-answer{display:grid;grid-template-columns:minmax(0,145px) minmax(0,1fr);gap:12px}
+.okr-season-answer img{width:100%;height:auto}
+.okr-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.okr-variants button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.okr-prompt{font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
+.okr-tr-img{width:min(220px,100%);height:auto;display:block;margin:auto}
+.okr-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.okr-gallery figure{margin:0;border:1px solid #ddd;border-radius:7px;padding:8px}
+.okr-gallery img{width:100%;height:auto}
+.okr-small-schemes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.okr-small-schemes svg{width:100%;height:auto}
+@media(max-width:480px){#okr .okr-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.okr-card{grid-template-columns:1fr}.okr-card img{width:min(130px,100%);margin:auto}.okr-card dl{grid-template-columns:1fr}.okr-card dd{margin-bottom:6px}.okr-season-answer{grid-template-columns:minmax(0,95px) minmax(0,1fr)}}
+
+#okr input[type=date]{display:block;width:100%;min-width:0;max-width:100%}
+
+.okr-scroll td img{width:96px;max-width:96px}.okr-row-name{display:flex;align-items:flex-start;gap:9px}.okr-row-name img{flex:0 0 96px}.okr-row-name div{min-width:0}.okr-row-name p{margin:.35em 0}
+@media(max-width:600px){.okr-static{overflow:visible}.okr-static table{min-width:0;display:block}.okr-static table thead{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.okr-static table tbody,.okr-static table tr{display:block}.okr-static table tr{margin-bottom:12px;border:1px solid #aaa}.okr-scroll td[data-label]{display:block;border:0;max-width:100%}.okr-scroll td[data-label]:not(:first-child)::before{content:attr(data-label) ': ';font-weight:700}}
