@@ -1,0 +1,30 @@
+/* Производственный календарь 2027 */
+.pk-pole { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 10px; align-items: end; }
+.pk-pole label { min-width: 0; }
+.pk-pole select, .pk-pole input { min-width: 0; padding: 8px; }
+.pk-pole [hidden] { display: none; }
+#pk-itog { margin: 12px 0 0; }
+#pk-reg ul { margin: 4px 0 8px; }
+#pk-reg p { margin: 10px 0 0; }
+.sostav h3 { margin: 2px 0 10px; }
+#proizv-raschet output { display: block; min-height: 5.4em; }
+.pk-prazdnik { background: #f9bcc8; color: #a31245; font-weight: 700; }
+.pk-vyhodnoy { background: #fde9ec; color: #a31245; font-weight: 700; }
+.pk-sokrashchennyy { background: #ffe88a; font-weight: 700; }
+.pk-legenda { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.pk-legenda span { display: inline-block; min-width: 1.9em; margin-left: 6px; padding: 1px 4px; text-align: center; }
+.pk-legenda span:first-child { margin-left: 0; }
+#pk-god { display: grid; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); gap: 18px 16px; margin: 0 0 26px; }
+#pk-god table { width: 100%; background: #fff; margin: 0; border-collapse: collapse; table-layout: fixed; align-self: start; font-variant-numeric: tabular-nums; }
+#pk-god caption { padding: 4px; background: #fff3c9; font-weight: 700; }
+#pk-god th, #pk-god td { padding: 3px 0; border: 1px solid #f0ede4; text-align: center; line-height: 1.35; }
+#pk-god th { color: #555; font-weight: 400; font-size: .85em; }
+#pk-god tfoot td { padding-top: 5px; font-size: .9em; }
+@media (max-width: 520px) { #pk-god { grid-template-columns: 1fr 1fr; gap: 16px 12px; font-size: .92rem; } #pk-god tfoot td { font-size: .86em; } }
+#proizv:not([data-gotovo]) { min-height: 1290px; }
+#proizv-raschet:empty { min-height: 640px; }
+#proizv-list:empty { min-height: 700px; }
+@media (max-width: 520px) { #proizv:not([data-gotovo]) { min-height: 1810px; } }
+.pk-tabl { overflow-x: auto; }
+.pk-tabl table { background: #fff; }
+@media (max-width: 520px) { .pk-normy :is(th, td):nth-child(2) { display: none; } .pk-tabl table.pk-normy :is(th, td) { padding: 5px 4px; } .pk-tabl table.pk-normy th { font-size: 10.5px; } }
