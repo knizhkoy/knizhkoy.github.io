@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Системы счисления: перевод чисел онлайн с решением | Книжкой</title>
+<meta name="description" content="Перевод из двоичной в десятичную, восьмеричную и шестнадцатеричную системы и обратно с решением по шагам. Дроби, сложение столбиком, таблица, задания с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/sistemy-schisleniya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/sistemy-schisleniya/">
+<meta property="og:title" content="Системы счисления: перевод чисел онлайн с решением">
+<meta property="og:description" content="Перевод из двоичной в десятичную, восьмеричную и шестнадцатеричную системы и обратно с решением по шагам. Дроби, сложение столбиком, таблица, задания с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-sistemy-schisleniya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Системы счисления: перевод чисел","item":"https://xn--f1adebcpk.xn--p1ai/shablony/sistemy-schisleniya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Системы счисления: перевод чисел</h1>
+
+  <p>Впишите число, выберите две системы – страница переведёт и покажет решение, которое можно списать в тетрадь. Работают все основания от 2 до 36 и дробные числа.</p>
+
+  <p>Сразу к нужному: <a href="#perevod">перевести</a>, <a href="#deystviya">сложить и вычесть</a>, <a href="#proverka">проверить себя</a>, <a href="#kak-perevesti">правила</a>, <a href="#tablica">таблица</a>, <a href="#listy">задания для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="sistemy">
+  <h2 id="perevod">Перевести число</h2>
+  <div class="sostav">
+    <label>Число <input id="ss-chislo" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1011"></label>
+    <div class="sk-dva" style="margin-top:10px"><label>Из системы <select id="ss-iz"><option value="2" selected>2, двоичная</option><option value="3">3, троичная</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8, восьмеричная</option><option value="9">9</option><option value="10">10, десятичная</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16, шестнадцатеричная</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label><label>В систему <select id="ss-v"><option value="2">2, двоичная</option><option value="3">3, троичная</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8, восьмеричная</option><option value="9">9</option><option value="10" selected>10, десятичная</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16, шестнадцатеричная</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option></select></label></div>
+    <div class="sk-primery"><button type="button" class="btn" id="ss-pomenyat">Поменять местами</button></div>
+    <div id="sch-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="deystviya">Сложение, вычитание и умножение столбиком</h2>
+  <div class="sostav">
+    <div class="sk-dva"><label>Система <select id="sd-osn"><option value="2" selected>двоичная</option><option value="3">троичная</option><option value="8">восьмеричная</option><option value="16">шестнадцатеричная</option><option value="5">пятеричная</option><option value="7">семеричная</option><option value="10">десятичная</option></select></label><label>Действие <select id="sd-znak"><option value="+" selected>+ сложить</option><option value="−">− вычесть</option><option value="×">× умножить</option></select></label></div>
+    <div class="sk-dva" style="margin-top:10px"><label>Первое число <input id="sd-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1011"></label><label>Второе число <input id="sd-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="110"></label></div>
+    <div id="sd-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <label>Что переводим <select id="ss-uroven"><option value="1" selected>двоичная и десятичная</option><option value="2">восьмеричная, шестнадцатеричная и десятичная</option><option value="3">двоичная сразу в 8-ю и 16-ю</option></select></label>
+    <div id="ss-zadacha" style="margin-top:14px"></div>
+  </div>
+  </div>
+
+  <h2 id="kak-perevesti">Как переводить числа</h2>
+  <h3 id="v-desyatichnuyu">Из двоичной в десятичную</h3>
+  <p>Подпишите над цифрами номера разрядов справа налево: 0, 1, 2, 3. Там, где стоит единица, запишите 2 в этой степени и всё сложите.</p>
+  <p>1101₂: единицы стоят в разрядах 3, 2 и 0. Получаем 8 + 4 + 1 = 13. Так же переводят из любой другой системы, только степени берут не у двойки, а у её основания: 2F₁₆ = 2 · 16 + 15 = 47.</p>
+  <h3 id="iz-desyatichnoy">Из десятичной в двоичную</h3>
+  <p>Делите число на 2 и записывайте остатки, пока не дойдёте до нуля. Потом прочитайте остатки снизу вверх.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Делим</th><th>Частное</th><th>Остаток</th></tr></thead>
+    <tbody>
+      <tr><td>13 : 2</td><td>6</td><td><b>1</b></td></tr>
+      <tr><td>6 : 2</td><td>3</td><td><b>0</b></td></tr>
+      <tr><td>3 : 2</td><td>1</td><td><b>1</b></td></tr>
+      <tr><td>1 : 2</td><td>0</td><td><b>1</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>Снизу вверх: 1101. Чаще всего ошибаются именно здесь и читают сверху вниз.</p>
+  <h3 id="triady">Из двоичной в восьмеричную и шестнадцатеричную</h3>
+  <p>Десятичная тут не нужна. Восемь – это 2³, поэтому двоичные цифры делят на тройки <b>справа налево</b> и каждую тройку заменяют одной цифрой: 101 110₂ = 56₈. Шестнадцать – это 2⁴, поэтому берут четвёрки: 1010 1111₂ = AF₁₆.</p>
+  <p>Если слева цифр не хватило, допишите нули: 11 010₂ – это 011 010, то есть 32₈.</p>
+  <h3 id="drobi">Дробные числа</h3>
+  <p>Целую часть переводят делением, а дробную – умножением. 0,625 · 2 = <b>1</b>,25; 0,25 · 2 = <b>0</b>,5; 0,5 · 2 = <b>1</b>,0. Целые части читаем сверху вниз: 0,101₂.</p>
+  <p>Многие простые дроби в двоичной системе бесконечные. Например, 0,1 – это 0,0(0011)₂. Поэтому компьютер иногда считает 0,1 + 0,2 чуть неточно.</p>
+
+  <h2 id="tablica">Таблица систем счисления</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Десятичная</th><th>Двоичная</th><th>Восьмеричная</th><th>Шестнадцатеричная</th></tr></thead>
+    <tbody>
+      <tr><td><b>0</b></td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td><b>1</b></td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td><b>2</b></td><td>10</td><td>2</td><td>2</td></tr>
+      <tr><td><b>3</b></td><td>11</td><td>3</td><td>3</td></tr>
+      <tr><td><b>4</b></td><td>100</td><td>4</td><td>4</td></tr>
+      <tr><td><b>5</b></td><td>101</td><td>5</td><td>5</td></tr>
+      <tr><td><b>6</b></td><td>110</td><td>6</td><td>6</td></tr>
+      <tr><td><b>7</b></td><td>111</td><td>7</td><td>7</td></tr>
+      <tr><td><b>8</b></td><td>1000</td><td>10</td><td>8</td></tr>
+      <tr><td><b>9</b></td><td>1001</td><td>11</td><td>9</td></tr>
+      <tr><td><b>10</b></td><td>1010</td><td>12</td><td>A</td></tr>
+      <tr><td><b>11</b></td><td>1011</td><td>13</td><td>B</td></tr>
+      <tr><td><b>12</b></td><td>1100</td><td>14</td><td>C</td></tr>
+      <tr><td><b>13</b></td><td>1101</td><td>15</td><td>D</td></tr>
+      <tr><td><b>14</b></td><td>1110</td><td>16</td><td>E</td></tr>
+      <tr><td><b>15</b></td><td>1111</td><td>17</td><td>F</td></tr>
+      <tr><td><b>16</b></td><td>10000</td><td>20</td><td>10</td></tr>
+    </tbody>
+  </table></div>
+  <p>Числа до 31 есть на <a href="sistemy-schisleniya-tablica.pdf">листе для печати</a>. Первые шестнадцать строк стоит выучить: с ними перевод занимает секунды.</p>
+
+  <h2 id="zachem">Зачем нужны разные системы</h2>
+  <ul>
+    <li><b>Десятичная</b> появилась, скорее всего, потому, что у нас десять пальцев.</li>
+    <li><b>Двоичная</b> удобна компьютеру: есть ток – единица, нет тока – ноль.</li>
+    <li><b>Шестнадцатеричная</b> – короткая запись двоичной. Ею записывают цвета на сайтах: #FFD200 – жёлтый цвет этой страницы.</li>
+    <li><b>Восьмеричная</b> встречается в правах доступа к файлам в Linux, например 755.</li>
+    <li><b>Римские цифры</b> устроены иначе: значение знака почти не зависит от места. Такие системы называют непозиционными. О них есть <a href="../rimskie-cifry/">отдельная страница</a>.</li>
+  </ul>
+
+  <h2 id="listy">Задания на перевод чисел: распечатать</h2>
+  <p>Листы А4, ответы на отдельной странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="sistemy-schisleniya-tablica"><a href="sistemy-schisleniya-tablica.pdf" download><img src="sistemy-schisleniya-tablica.webp" width="480" height="679" alt="Таблица систем счисления от 0 до 31: числа в десятичной, двоичной, восьмеричной и шестнадцатеричной системах" loading="lazy"><span>Таблица чисел 0–31</span></a></li>
+    <li id="sistemy-schisleniya-stepeni-dvoyki"><a href="sistemy-schisleniya-stepeni-dvoyki.pdf" download><img src="sistemy-schisleniya-stepeni-dvoyki.webp" width="480" height="679" alt="Степени двойки: таблица от нулевой до шестнадцатой степени" loading="lazy"><span>Степени двойки до 65 536</span></a></li>
+    <li id="sistemy-schisleniya-pamyatka"><a href="sistemy-schisleniya-pamyatka.pdf" download><img src="sistemy-schisleniya-pamyatka.webp" width="480" height="679" alt="Памятка: перевод чисел из одной системы в другую: три правила перевода с примерами" loading="lazy"><span>Памятка: как переводить</span></a></li>
+    <li id="sistemy-schisleniya-dvoichnaya"><a href="sistemy-schisleniya-dvoichnaya.pdf" download><img src="sistemy-schisleniya-dvoichnaya.webp" width="480" height="679" alt="Перевод в двоичную систему и обратно: двадцать примеров и ответы" loading="lazy"><span>Двоичная и десятичная: 20 примеров с ответами</span></a></li>
+    <li id="sistemy-schisleniya-shestnadcaterichnaya"><a href="sistemy-schisleniya-shestnadcaterichnaya.pdf" download><img src="sistemy-schisleniya-shestnadcaterichnaya.webp" width="480" height="679" alt="Восьмеричная и шестнадцатеричная системы: задания: шестнадцать примеров на перевод и ответы" loading="lazy"><span>Восьмеричная и шестнадцатеричная с ответами</span></a></li>
+    <li id="sistemy-schisleniya-slozhenie"><a href="sistemy-schisleniya-slozhenie.pdf" download><img src="sistemy-schisleniya-slozhenie.webp" width="480" height="679" alt="Сложение, вычитание и умножение в двоичной системе: двенадцать примеров столбиком и ответы" loading="lazy"><span>Действия столбиком с ответами</span></a></li>
+    <li id="sistemy-schisleniya-shifr"><a href="sistemy-schisleniya-shifr.pdf" download><img src="sistemy-schisleniya-shifr.webp" width="480" height="679" alt="Двоичный шифр: слова из нулей и единиц: ключ с буквами, шесть слов и ответы" loading="lazy"><span>Двоичный шифр: прочитай слова</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="sistemy-schisleniya.webp" width="1200" height="800" alt="На столе листы: таблица чисел, примеры на перевод и двоичный шифр" loading="lazy">
+    <figcaption>Таблица, примеры и шифр из нулей и единиц.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое основание системы счисления?</h3>
+  <p>Сколько в системе разных цифр. В двоичной их две, 0 и 1, в десятичной десять, в шестнадцатеричной шестнадцать: 0–9 и буквы A–F.</p>
+  <h3>Почему в шестнадцатеричной есть буквы?</h3>
+  <p>Одной цифрой нужно записать числа от 10 до 15, а знаков после девятки больше нет. Договорились брать буквы: A – 10, B – 11, C – 12, D – 13, E – 14, F – 15.</p>
+  <h3>Может ли в восьмеричном числе быть цифра 8?</h3>
+  <p>Нет. Самая большая цифра всегда на единицу меньше основания, для восьмеричной это 7.</p>
+  <h3>Как быстро узнать, чётное ли двоичное число?</h3>
+  <p>Посмотрите на последнюю цифру. Ноль – чётное, единица – нечётное.</p>
+  <h3>Как проверить перевод?</h3>
+  <p>Переведите ответ обратно. Если вернулись к исходному числу, всё верно.</p>
+  <h3>В каком классе проходят системы счисления?</h3>
+  <p>На информатике, чаще всего в 8 классе. Задания на перевод и сравнение чисел есть в ОГЭ, на основания систем – в ЕГЭ.</p>
+
+  <p>Рядом: <a href="../tablica-istinnosti/">таблица истинности</a>, <a href="../rimskie-cifry/">римские цифры</a>, <a href="../stolbik/">примеры столбиком</a>, <a href="../tablica-kvadratov/">таблица квадратов</a>, <a href="../nod-i-nok/">НОД и НОК</a>, <a href="../chislo-propisyu/">число прописью</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу тому, кто сдаёт информатику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/sistemy-stranica.js"></script>
+</body>
+</html>

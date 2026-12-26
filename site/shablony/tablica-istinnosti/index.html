@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблица истинности онлайн: построить по выражению | Книжкой</title>
+<meta name="description" content="Впишите логическое выражение – таблица истинности построится сразу, с промежуточными столбцами. СДНФ и СКНФ, законы логики, тренажёр и задания с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/tablica-istinnosti/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/tablica-istinnosti/">
+<meta property="og:title" content="Таблица истинности онлайн: построить по выражению">
+<meta property="og:description" content="Впишите логическое выражение – таблица истинности построится сразу, с промежуточными столбцами. СДНФ и СКНФ, законы логики, тренажёр и задания с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-tablica-istinnosti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Таблица истинности онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/tablica-istinnosti/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Таблица истинности онлайн</h1>
+
+  <p>Впишите выражение знаками или словами: <b>A и не B или C</b>. Страница расставит порядок действий и построит таблицу со всеми промежуточными столбцами.</p>
+
+  <p>Сразу к нужному: <a href="#postroit">построить</a>, <a href="#sravnit">сравнить два выражения</a>, <a href="#trenazher">тренажёр</a>, <a href="#operacii">основные операции</a>, <a href="#kak-stroit">как строить</a>, <a href="#zakony">законы логики</a>, <a href="#listy">задания для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="istinnost">
+  <h2 id="postroit">Построить таблицу истинности</h2>
+  <div class="sostav">
+    <label>Выражение <input id="ti-vvod" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="200" value="¬A ∧ B ∨ C"></label>
+    <div id="ti-knopki" role="group" aria-label="Вставить знак"><button type="button" class="btn">A</button><button type="button" class="btn">B</button><button type="button" class="btn">C</button><button type="button" class="btn">D</button><button type="button" class="btn">¬</button><button type="button" class="btn">∧</button><button type="button" class="btn">∨</button><button type="button" class="btn">→</button><button type="button" class="btn">≡</button><button type="button" class="btn">⊕</button><button type="button" class="btn">(</button><button type="button" class="btn">)</button><button type="button" class="btn" data-chto="steret">Стереть</button></div>
+    <div class="sk-primery" id="ti-primery"><button type="button" class="btn" data-t="A → B">A → B</button><button type="button" class="btn" data-t="¬(A ∧ B) ∨ C">¬(A ∧ B) ∨ C</button><button type="button" class="btn" data-t="(A → B) ∧ (B → C) → (A → C)">всегда истинное</button></div>
+    <div id="ti-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <p>Можно писать и так: <b>не, и, или</b>; <b>!, &amp;, |</b>; <b>-&gt;</b> вместо стрелки, <b>=</b> вместо ≡, <b>^</b> вместо ⊕. Буквы любые, до шести штук.</p>
+
+  <h2 id="sravnit">Равносильны ли два выражения</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Первое <input id="tr-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="¬(A ∧ B)"></label><label>Второе <input id="tr-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="¬A ∨ ¬B"></label></div>
+    <div id="tr-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="trenazher">Тренажёр: заполните столбец</h2>
+  <div class="sostav">
+    <div id="tz-pole"></div>
+    <p id="tz-itog" class="sk-itog" role="status"></p>
+    <p class="sostav-knopki"><button type="button" class="btn primary" id="tz-proverit">Проверить</button> <button type="button" class="btn" id="tz-dalshe">Другое выражение</button></p>
+  </div>
+  </div>
+
+  <h2 id="operacii">Основные логические операции</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>A</th><th>B</th><th>¬A</th><th>A ∧ B</th><th>A ∨ B</th><th>A ⊕ B</th><th>A → B</th><th>A ≡ B</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>¬ отрицание, «не»</b> – меняет значение на обратное.</li>
+    <li><b>∧ конъюнкция, «и»</b> – истина, только когда истинны оба. Ещё пишут &amp; или точку, как в умножении.</li>
+    <li><b>∨ дизъюнкция, «или»</b> – истина, если истинно хотя бы одно. Ещё пишут знак «+».</li>
+    <li><b>⊕ исключающее «или»</b> – истина, когда значения разные.</li>
+    <li><b>→ импликация, «если A, то B»</b> – ложь в единственном случае: A истинно, а B ложно.</li>
+    <li><b>≡ эквиваленция, «равносильно»</b> – истина, когда значения одинаковые.</li>
+  </ul>
+  <p>Больше всего вопросов к стрелке: почему из лжи следует что угодно? Представьте обещание «Если будет дождь, я возьму зонт». Дождя нет – обещание не нарушено, возьмёте вы зонт или нет. Нарушите вы его в одном случае: дождь идёт, а зонта нет.</p>
+
+  <h2 id="kak-stroit">Как построить таблицу самому</h2>
+  <ol>
+    <li>Посчитайте буквы. Строк будет 2 в этой степени: для двух букв 4, для трёх 8, для четырёх 16.</li>
+    <li>Заполните столбцы букв. Удобно считать в двоичной системе: 000, 001, 010, 011 и так далее.</li>
+    <li>Расставьте порядок действий: скобки, ¬, ∧, ∨, →, ≡.</li>
+    <li>Заведите столбец на каждое действие и заполняйте слева направо.</li>
+    <li>Последний столбец – ответ.</li>
+  </ol>
+  <p>Знак ⊕ в учебниках ставят по-разному, обычно рядом с ∨. Здесь он выполняется после ∨. Если сомневаетесь, поставьте скобки. Как считать в двоичной системе, есть на странице <a href="../sistemy-schisleniya/">«Системы счисления»</a>.</p>
+
+  <h2 id="zakony">Законы логики</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Закон</th><th>Выражение</th><th>Можно заменить на</th></tr></thead>
+    <tbody>
+      <tr><td>Двойное отрицание</td><td>¬¬A</td><td>A</td></tr>
+      <tr><td>Исключённое третье</td><td>A ∨ ¬A</td><td>1</td></tr>
+      <tr><td>Противоречие</td><td>A ∧ ¬A</td><td>0</td></tr>
+      <tr><td>Де Моргана</td><td>¬(A ∧ B)</td><td>¬A ∨ ¬B</td></tr>
+      <tr><td>Де Моргана</td><td>¬(A ∨ B)</td><td>¬A ∧ ¬B</td></tr>
+      <tr><td>Распределение</td><td>A ∧ (B ∨ C)</td><td>A ∧ B ∨ A ∧ C</td></tr>
+      <tr><td>Поглощение</td><td>A ∨ A ∧ B</td><td>A</td></tr>
+      <tr><td>Следование</td><td>A → B</td><td>¬A ∨ B</td></tr>
+      <tr><td>Равносильность</td><td>A ≡ B</td><td>(A → B) ∧ (B → A)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Любую строку можно проверить: впишите обе части в <a href="#sravnit">сравнение</a>. Полный список – на <a href="tablica-istinnosti-zakony.pdf">листе</a>.</p>
+
+  <h2 id="formy">Что такое СДНФ и СКНФ</h2>
+  <p>Это способ записать формулу, если известна только таблица.</p>
+  <p><b>СДНФ</b> собирают по строкам, где в ответе единица. В каждой такой строке соединяют буквы знаком ∧, над нулями ставят отрицание, а готовые скобки соединяют знаком ∨.</p>
+  <p><b>СКНФ</b> собирают по строкам с нулём и наоборот: внутри скобок ∨, отрицание ставят над единицами, между скобками ∧.</p>
+  <p>Для A → B единицы стоят в трёх строках, поэтому СДНФ: (¬A ∧ ¬B) ∨ (¬A ∧ B) ∨ (A ∧ B). А ноль один, поэтому СКНФ короче: (¬A ∨ B).</p>
+
+  <h2 id="listy">Задания на таблицы истинности: распечатать</h2>
+  <p>Листы А4, ответы на отдельной странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="tablica-istinnosti-osnovnye"><a href="tablica-istinnosti-osnovnye.pdf" download><img src="tablica-istinnosti-osnovnye.webp" width="480" height="679" alt="Таблица истинности основных операций: и, или, не, следование, равносильность и что они значат" loading="lazy"><span>Основные операции на одном листе</span></a></li>
+    <li id="tablica-istinnosti-zakony"><a href="tablica-istinnosti-zakony.pdf" download><img src="tablica-istinnosti-zakony.webp" width="480" height="679" alt="Законы логики: таблица: законы де Моргана, поглощения и другие" loading="lazy"><span>Законы логики</span></a></li>
+    <li id="tablica-istinnosti-dve-peremennye"><a href="tablica-istinnosti-dve-peremennye.pdf" download><img src="tablica-istinnosti-dve-peremennye.webp" width="480" height="679" alt="Заполни таблицу истинности: две переменные: восемь маленьких таблиц и ответы" loading="lazy"><span>Две переменные: 8 таблиц с ответами</span></a></li>
+    <li id="tablica-istinnosti-tri-peremennye"><a href="tablica-istinnosti-tri-peremennye.pdf" download><img src="tablica-istinnosti-tri-peremennye.webp" width="480" height="679" alt="Заполни таблицу истинности: три переменные: шесть таблиц по восемь строк и ответы" loading="lazy"><span>Три переменные: 6 таблиц с ответами</span></a></li>
+    <li id="tablica-istinnosti-iz-slov"><a href="tablica-istinnosti-iz-slov.pdf" download><img src="tablica-istinnosti-iz-slov.webp" width="480" height="679" alt="Запиши предложение знаками логики: девять предложений, которые нужно записать формулой" loading="lazy"><span>Из слов в формулу, с ответами</span></a></li>
+    <li id="tablica-istinnosti-blank"><a href="tablica-istinnosti-blank.pdf" download><img src="tablica-istinnosti-blank.webp" width="480" height="679" alt="Бланк таблицы истинности: пустые таблицы для двух, трёх и четырёх переменных" loading="lazy"><span>Пустые бланки</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="tablica-istinnosti.webp" width="1200" height="800" alt="На столе листы: таблица основных операций, законы логики и задания" loading="lazy">
+    <figcaption>Основные операции, законы и таблицы для заполнения.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что означают 0 и 1?</h3>
+  <p>0 – высказывание ложно, 1 – истинно. Иногда пишут Л и И или false и true.</p>
+  <h3>Сколько строк в таблице для трёх переменных?</h3>
+  <p>Восемь: 2 · 2 · 2. С каждой новой буквой строк становится вдвое больше.</p>
+  <h3>Что делают раньше, «и» или «или»?</h3>
+  <p>Сначала «и», как умножение раньше сложения. A ∨ B ∧ C – это A ∨ (B ∧ C).</p>
+  <h3>Что такое тавтология?</h3>
+  <p>Выражение, которое истинно всегда. Например, A ∨ ¬A: в последнем столбце одни единицы.</p>
+  <h3>Чем «или» отличается от «исключающего или»?</h3>
+  <p>Обычное «или» истинно и тогда, когда верно и то и другое. Исключающее требует ровно одного: в поезде вы едете или на верхней полке, или на нижней.</p>
+  <h3>В каком классе это проходят?</h3>
+  <p>На информатике в 8 классе, подробнее в 10-м. Таблицы истинности есть в ЕГЭ, во втором задании.</p>
+
+  <p>Рядом: <a href="../sistemy-schisleniya/">системы счисления</a>, <a href="../sudoku/">судоку</a>, <a href="../yaponskie-krossvordy/">японские кроссворды</a>, <a href="../diskriminant/">дискриминант</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../srednee-arifmeticheskoe/">среднее арифметическое</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу тому, кто сдаёт информатику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/istinnost-stranica.js"></script>
+</body>
+</html>

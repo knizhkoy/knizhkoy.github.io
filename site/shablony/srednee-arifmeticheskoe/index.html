@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Среднее арифметическое: онлайн-калькулятор, правило и задачи | Книжкой</title>
+<meta name="description" content="Впишите числа – сразу среднее арифметическое с решением, медиана, мода и размах. Как найти среднее, как найти неизвестное число, средняя скорость, задачи с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/srednee-arifmeticheskoe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/srednee-arifmeticheskoe/">
+<meta property="og:title" content="Среднее арифметическое: онлайн-калькулятор, правило и задачи">
+<meta property="og:description" content="Впишите числа – сразу среднее арифметическое с решением, медиана, мода и размах. Как найти среднее, как найти неизвестное число, средняя скорость, задачи с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-srednee-arifmeticheskoe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Среднее арифметическое","item":"https://xn--f1adebcpk.xn--p1ai/shablony/srednee-arifmeticheskoe/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Среднее арифметическое</h1>
+
+  <p>Впишите числа через пробел. Страница покажет среднее арифметическое и как его посчитать, а заодно медиану, моду и размах.</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать</a>, <a href="#pravilo">правило</a>, <a href="#mediana">медиана и мода</a>, <a href="#skorost">средняя скорость</a>, <a href="#proverka">проверить себя</a>, <a href="#listy">задачи для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="srednee">
+  <h2 id="kalkulyator">Посчитать среднее арифметическое</h2>
+  <div class="sostav">
+    <label>Ваши числа <input id="sr-vvod" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="1500" value="4 7 10 7" inputmode="text"></label>
+    <div class="sk-primery" id="sr-primery"><button type="button" class="btn" data-t="12 18 24">12, 18, 24</button><button type="button" class="btn" data-t="2,5 3,1 4">с дробями</button><button type="button" class="btn" data-t="-3 -1 0 2 -4">с минусом</button></div>
+    <div id="sr-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h3 id="eshche-odno">Какое число добавить, чтобы среднее стало нужным</h3>
+  <div class="sostav">
+    <label>Среднее должно стать <input id="sr-cel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8"></label>
+    <div id="sr-eshche" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="sr-zadacha"></div>
+  </div>
+  </div>
+
+  <h2 id="pravilo">Как найти среднее арифметическое</h2>
+  <p class="sk-formula">среднее = сумма чисел : количество чисел</p>
+  <ol>
+    <li>Сложите все числа.</li>
+    <li>Посчитайте, сколько их.</li>
+    <li>Разделите сумму на количество.</li>
+  </ol>
+  <p>Пример: 4, 7 и 10. Складываем: 4 + 7 + 10 = 21. Чисел три, значит, 21 : 3 = 7. Среднее арифметическое равно 7.</p>
+  <p>Среднее всегда лежит между самым маленьким и самым большим числом. Если у вас вышло больше самого большого, ищите ошибку в сложении. Ноль тоже считается: у чисел 0, 5 и 10 среднее 5, а не 7,5.</p>
+
+  <h2 id="neizvestnoe">Если среднее известно, а числа не хватает</h2>
+  <p>Идите обратно: умножьте среднее на количество чисел, получится их сумма. Потом вычтите всё, что знаете.</p>
+  <p>Среднее трёх чисел 10, два из них 8 и 9. Сумма всех трёх: 10 · 3 = 30. Третье число: 30 − 8 − 9 = 13.</p>
+
+  <h2 id="mediana">Медиана, мода и размах</h2>
+  <p>В 7 классе на уроках вероятности и статистики к среднему добавляют ещё три слова.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что</th><th>Как найти</th><th>Ряд 3; 5; 7; 7; 8</th></tr></thead>
+    <tbody>
+      <tr><td><b>Медиана</b></td><td>поставить числа по порядку и взять среднее место; если в середине два числа – взять их среднее арифметическое</td><td>7</td></tr>
+      <tr><td><b>Мода</b></td><td>число, которое встречается чаще всех; мод бывает несколько или ни одной</td><td>7</td></tr>
+      <tr><td><b>Размах</b></td><td>из самого большого вычесть самое маленькое</td><td>8 − 3 = 5</td></tr>
+    </tbody>
+  </table></div>
+  <p>Медиана выручает, когда одно число сильно выбивается. Пятеро детей получили на карманные расходы 100, 100, 150, 200 и 2000 рублей. Среднее – 510 рублей, хотя почти у всех в несколько раз меньше. Медиана 150 честнее показывает, сколько обычно дают.</p>
+
+  <h2 id="skorost">Средняя скорость – не среднее скоростей</h2>
+  <p class="sk-formula">средняя скорость = весь путь : всё время</p>
+  <p>До дачи 60 км. Туда ехали со скоростью 60 км/ч, обратно – 40 км/ч. Хочется сказать «50», но дорога туда заняла час, а обратно полтора. Весь путь 120 км, всё время 2,5 часа: 120 : 2,5 = 48 км/ч.</p>
+  <p>Складывать скорости и делить пополам можно, только если с каждой скоростью ехали одинаковое <b>время</b>. Другие задачи про дорогу – на странице <a href="../zadachi-na-dvizhenie/">«Задачи на движение»</a>.</p>
+
+  <h2 id="listy">Задачи на среднее арифметическое: распечатать</h2>
+  <p>Листы А4, ответы с решением на отдельной странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="srednee-arifmeticheskoe-pamyatka"><a href="srednee-arifmeticheskoe-pamyatka.pdf" download><img src="srednee-arifmeticheskoe-pamyatka.webp" width="480" height="679" alt="Памятка: среднее арифметическое, медиана, мода, размах: правила с примерами на одном листе" loading="lazy"><span>Памятка с примерами</span></a></li>
+    <li id="srednee-arifmeticheskoe-zadachi"><a href="srednee-arifmeticheskoe-zadachi.pdf" download><img src="srednee-arifmeticheskoe-zadachi.webp" width="480" height="679" alt="Задачи на среднее арифметическое: восемь задач для 5–6 класса и лист с ответами" loading="lazy"><span>Задачи, 5–6 класс, с ответами</span></a></li>
+    <li id="srednee-arifmeticheskoe-mediana-moda"><a href="srednee-arifmeticheskoe-mediana-moda.pdf" download><img src="srednee-arifmeticheskoe-mediana-moda.webp" width="480" height="679" alt="Среднее, медиана, мода и размах: задания: таблица из двенадцати рядов чисел и ответы" loading="lazy"><span>Медиана, мода, размах, 7 класс, с ответами</span></a></li>
+    <li id="srednee-arifmeticheskoe-skorost"><a href="srednee-arifmeticheskoe-skorost.pdf" download><img src="srednee-arifmeticheskoe-skorost.webp" width="480" height="679" alt="Задачи на среднюю скорость: шесть задач и лист с решениями" loading="lazy"><span>Средняя скорость: задачи с ответами</span></a></li>
+    <li id="srednee-arifmeticheskoe-temperatura"><a href="srednee-arifmeticheskoe-temperatura.pdf" download><img src="srednee-arifmeticheskoe-temperatura.webp" width="480" height="679" alt="Таблица температуры за месяц: утро, день, вечер и среднее за каждый день" loading="lazy"><span>Температура за месяц: считаем среднее</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="srednee-arifmeticheskoe.webp" width="1200" height="800" alt="На столе листы: памятка со средним арифметическим, задачи и таблица медианы и моды" loading="lazy">
+    <figcaption>Памятка, задачи и таблица с рядами чисел.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>В каком классе проходят среднее арифметическое?</h3>
+  <p>Обычно в 5 классе, вместе с десятичными дробями. Медиану, моду и размах изучают в 7 классе.</p>
+  <h3>Может ли среднее быть дробным, если числа целые?</h3>
+  <p>Да. Среднее чисел 1 и 2 равно 1,5. Если дробь бесконечная, ответ округляют: среднее 7, 8 и 8 примерно 7,67.</p>
+  <h3>Чем среднее арифметическое отличается от среднего геометрического?</h3>
+  <p>Для среднего геометрического числа перемножают и берут корень. Для 2 и 8 среднее арифметическое 5, а геометрическое √16 = 4.</p>
+  <h3>Как посчитать среднее в Excel?</h3>
+  <p>Напишите в пустой ячейке =СРЗНАЧ(A1:A10), где A1:A10 – ваши числа. Для медианы есть =МЕДИАНА(A1:A10).</p>
+  <h3>Как посчитать средний балл с весом оценок?</h3>
+  <p>Каждую оценку умножают на вес, складывают и делят на сумму весов. Это делает <a href="../kalkulyator-ocenok/">калькулятор оценок</a>.</p>
+  <h3>Что такое дисперсия и стандартное отклонение?</h3>
+  <p>Они показывают, насколько числа разбросаны вокруг среднего. Из каждого числа вычитают среднее, результат возводят в квадрат и берут среднее этих квадратов – это дисперсия. Корень из неё – стандартное отклонение.</p>
+
+  <p>Рядом: <a href="../kalkulyator-ocenok/">калькулятор оценок</a>, <a href="../desyatichnye-drobi/">десятичные дроби</a>, <a href="../drobi/">дроби</a>, <a href="../procenty/">проценты</a>, <a href="../zadachi-na-dvizhenie/">задачи на движение</a>, <a href="../stolbik/">примеры столбиком</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику или в родительский чат.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/srednee-stranica.js"></script>
+</body>
+</html>

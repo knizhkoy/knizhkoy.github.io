@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дискриминант: формула и решение квадратного уравнения онлайн | Книжкой</title>
+<meta name="description" content="Впишите a, b и c – дискриминант и корни квадратного уравнения по шагам. Формула, когда корней два, один или нет, теорема Виета, 50 уравнений с ответами для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/diskriminant/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/diskriminant/">
+<meta property="og:title" content="Дискриминант: формула и решение квадратного уравнения онлайн">
+<meta property="og:description" content="Впишите a, b и c – дискриминант и корни квадратного уравнения по шагам. Формула, когда корней два, один или нет, теорема Виета, 50 уравнений с ответами для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-diskriminant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Дискриминант квадратного уравнения","item":"https://xn--f1adebcpk.xn--p1ai/shablony/diskriminant/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Дискриминант квадратного уравнения</h1>
+
+  <p>Впишите числа перед x² и x и свободный член. Страница посчитает дискриминант, найдёт корни и покажет всё решение.</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">решить</a>, <a href="#formula">формула</a>, <a href="#skolko">сколько корней</a>, <a href="#polovina">чётное b</a>, <a href="#vieta">теорема Виета</a>, <a href="#proverka">проверить себя</a>, <a href="#listy">уравнения для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="diskriminant">
+  <h2 id="kalkulyator">Решить уравнение через дискриминант</h2>
+  <div class="sostav">
+    <div class="sk-uravnenie"><label><input id="dk-a" type="text" inputmode="text" autocomplete="off" maxlength="14" value="1" aria-label="Коэффициент a"> x² +</label><label><input id="dk-b" type="text" inputmode="text" autocomplete="off" maxlength="14" value="-5" aria-label="Коэффициент b"> x +</label><label><input id="dk-c" type="text" inputmode="text" autocomplete="off" maxlength="14" value="6" aria-label="Коэффициент c"> = 0</label></div>
+    <p class="hint" style="margin:10px 0 0">Минус пишите прямо в поле: −5. Дроби можно так: 0,5 или 2/3. Нет слагаемого – поставьте ноль.</p>
+    <div class="sk-primery" id="dk-primery"><button type="button" class="btn" data-t="1 -5 6">два корня</button><button type="button" class="btn" data-t="1 -6 9">один корень</button><button type="button" class="btn" data-t="1 2 5">корней нет</button><button type="button" class="btn" data-t="1 -4 1">корень из числа</button></div>
+    <div id="dk-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="dk-zadacha"></div>
+  </div>
+  </div>
+
+  <h2 id="formula">Формула дискриминанта и корней</h2>
+  <p class="sk-formula">D = b² − 4ac</p>
+  <p class="sk-formula">x₁ = (−b − √D) : 2a &nbsp; x₂ = (−b + √D) : 2a</p>
+  <p>Здесь a, b и c – коэффициенты уравнения ax² + bx + c = 0. Число a стоит перед x², b – перед x, c – без x. Если перед x ничего не написано, там единица: в x² − x − 12 = 0 коэффициент b равен −1.</p>
+  <ol>
+    <li>Соберите всё слева, чтобы справа остался ноль.</li>
+    <li>Выпишите a, b и c вместе со знаками.</li>
+    <li>Посчитайте D. Число b возводите в квадрат вместе с минусом: (−5)² = 25.</li>
+    <li>Если D не меньше нуля, подставьте его в формулу корней.</li>
+    <li>Проверьте: подставьте корни в уравнение.</li>
+  </ol>
+  <p>Пример: x² − 5x + 6 = 0. Здесь a = 1, b = −5, c = 6. D = 25 − 24 = 1. x₁ = (5 − 1) : 2 = 2, x₂ = (5 + 1) : 2 = 3.</p>
+
+  <h2 id="skolko">Сколько корней у уравнения</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Дискриминант</th><th>Корни</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>D &gt; 0</td><td>два разных</td><td>x² − 5x + 6 = 0, D = 1, корни 2 и 3</td></tr>
+      <tr><td>D = 0</td><td>один, x = −b : 2a</td><td>x² − 6x + 9 = 0, D = 0, корень 3</td></tr>
+      <tr><td>D &lt; 0</td><td>действительных нет</td><td>x² + 2x + 5 = 0, D = −16</td></tr>
+    </tbody>
+  </table></div>
+  <p>На графике это видно сразу. Парабола y = ax² + bx + c при D&nbsp;&gt;&nbsp;0 пересекает ось x дважды, при D&nbsp;=&nbsp;0 касается её, а при D&nbsp;&lt;&nbsp;0 проходит мимо.</p>
+
+  <h2 id="polovina">Короткая формула, если b чётное</h2>
+  <p class="sk-formula">D₁ = (b : 2)² − ac &nbsp; x = (−b : 2 ± √D₁) : a</p>
+  <p>Числа получаются в четыре раза меньше, поэтому ошибиться труднее. Уравнение x² − 14x + 40 = 0: половина от −14 это −7, D₁ = 49 − 40 = 9, корни 7 − 3 = 4 и 7 + 3 = 10.</p>
+
+  <h2 id="vieta">Проверка по теореме Виета</h2>
+  <p class="sk-formula">x₁ + x₂ = −b : a &nbsp; x₁ · x₂ = c : a</p>
+  <p>Если a = 1, корни часто видны без дискриминанта. Для x² − 7x + 10 = 0 ищем два числа, которые в сумме дают 7, а при умножении 10. Это 2 и 5.</p>
+  <p>Есть быстрые случаи. Если a + b + c = 0, один корень всегда 1, а второй c&nbsp;:&nbsp;a. Если a − b + c = 0, один корень −1, а второй −c&nbsp;:&nbsp;a.</p>
+
+  <h2 id="nepolnye">Когда дискриминант не нужен</h2>
+  <ul>
+    <li><b>Нет c:</b> x² + 7x = 0. Выносим x за скобку: x(x + 7) = 0, корни 0 и −7.</li>
+    <li><b>Нет b:</b> x² − 9 = 0. Переносим число: x² = 9, корни −3 и 3.</li>
+    <li><b>Нет ни b, ни c:</b> 5x² = 0, корень 0.</li>
+    <li><b>Виден квадрат:</b> x² − 6x + 9 = (x − 3)², корень 3. Помогут <a href="../formuly-sokrashchennogo-umnozheniya/">формулы сокращённого умножения</a>.</li>
+  </ul>
+  <p>Уравнение со скобками или дробями впишите на странице <a href="../uravneniya/">«Уравнения»</a>: она сама приведёт его к виду ax² + bx + c = 0.</p>
+
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Теряют минус у b: пишут −5 : 2 вместо 5 : 2. В формуле стоит −b, поэтому минус на минус даёт плюс.</li>
+    <li>Считают −5² = −25. В квадрат возводят всё число со знаком, получится 25.</li>
+    <li>Забывают, что −4ac при отрицательном c превращается в плюс.</li>
+    <li>Делят на 2a только корень из D, а не весь числитель.</li>
+    <li>Делят на 2 вместо 2a, когда a не равно единице.</li>
+  </ul>
+
+  <h2 id="listy">Уравнения на дискриминант: распечатать</h2>
+  <p>Больше пятидесяти уравнений, ответы на отдельной странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="diskriminant-pamyatka"><a href="diskriminant-pamyatka.pdf" download><img src="diskriminant-pamyatka.webp" width="480" height="679" alt="Памятка: дискриминант и формула корней: формула, три случая и пример решения" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="diskriminant-prostye"><a href="diskriminant-prostye.pdf" download><img src="diskriminant-prostye.webp" width="480" height="679" alt="Квадратные уравнения с целыми корнями: двенадцать уравнений, где a равно единице, и ответы" loading="lazy"><span>Простые: a = 1, целые корни, с ответами</span></a></li>
+    <li id="diskriminant-srednie"><a href="diskriminant-srednie.pdf" download><img src="diskriminant-srednie.webp" width="480" height="679" alt="Квадратные уравнения с дробными корнями: двенадцать уравнений, где a не равно единице, и ответы" loading="lazy"><span>Средние: a не равно 1, с ответами</span></a></li>
+    <li id="diskriminant-raznye"><a href="diskriminant-raznye.pdf" download><img src="diskriminant-raznye.webp" width="480" height="679" alt="Квадратные уравнения: один корень, два или ни одного: двенадцать разных уравнений, в том числе с корнем в ответе" loading="lazy"><span>Разные случаи и ответы с корнем</span></a></li>
+    <li id="diskriminant-koefficienty"><a href="diskriminant-koefficienty.pdf" download><img src="diskriminant-koefficienty.webp" width="480" height="679" alt="Коэффициенты и дискриминант: таблица: четырнадцать уравнений, найти a, b, c и число корней" loading="lazy"><span>Найди a, b, c и D: таблица с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="diskriminant.webp" width="1200" height="800" alt="На столе листы: памятка с формулой дискриминанта и уравнения" loading="lazy">
+    <figcaption>Памятка, уравнения и таблица коэффициентов.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что значит слово «дискриминант»?</h3>
+  <p>От латинского «различающий». Он помогает различить три случая: два корня, один или ни одного.</p>
+  <h3>Может ли дискриминант быть отрицательным?</h3>
+  <p>Да. Тогда корень из него среди обычных чисел не найти, и пишут «действительных корней нет».</p>
+  <h3>Что делать, если корень из D не извлекается?</h3>
+  <p>Оставить его в ответе: x = 2 ± √3. Если под корнем есть квадрат, его выносят: √12 = 2√3. Округляют, только когда об этом просят.</p>
+  <h3>Один корень или два одинаковых?</h3>
+  <p>При D = 0 школьные учебники пишут и так и так. Число одно, но в разложении скобка с ним стоит дважды: (x − 3)².</p>
+  <h3>Что если a равно нулю?</h3>
+  <p>Тогда это линейное уравнение bx + c = 0, и дискриминант не нужен: x = −c : b.</p>
+  <h3>Как по корням составить уравнение?</h3>
+  <p>Возьмите сумму корней с минусом и их произведение. Для корней 2 и 5: x² − 7x + 10 = 0.</p>
+
+  <p>Рядом: <a href="../uravneniya/">уравнения</a>, <a href="../formuly-sokrashchennogo-umnozheniya/">формулы сокращённого умножения</a>, <a href="../tablica-kvadratov/">таблица квадратов</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../drobi/">дроби</a>, <a href="../procenty/">проценты</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/diskriminant-stranica.js"></script>
+</body>
+</html>

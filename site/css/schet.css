@@ -1,0 +1,39 @@
+/* Школьные калькуляторы: среднее, системы счисления, дискриминант, теорема Пифагора, таблица истинности */
+.article .sostav .sostav-otvet { min-height: 90px; }
+.sk-itogo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 1.15rem; overflow-wrap: anywhere; }
+.sk-itogo b { font-size: clamp(1.6rem, 7vw, 2.4rem); line-height: 1.15; }
+.sk-itogo sub { font-size: .8rem; }
+.sk-stroka { overflow-wrap: anywhere; line-height: 1.9; }
+.sostav-otvet details { margin: 8px 0; border: 0; padding: 0; background: none; }
+.sostav-otvet summary { padding: 6px 0; border: 0; cursor: pointer; font-weight: 600; }
+.sostav-otvet .sheets { margin: 8px 0 12px; background: #fff; }
+.sostav-otvet .sheets th { text-align: left; }
+.article .sk-shagi { margin: 8px 0; padding-left: 1.4em; }
+.article .sk-shagi li { margin: 0 0 7px; overflow-wrap: anywhere; }
+.article .sk-shagi .sk-dalshe { list-style: none; counter-increment: list-item 0; }
+.sk-primery { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article .sk-primery .btn { margin: 0; padding: 6px 12px; min-height: 44px; }
+.sk-lestnica td, .sk-lestnica th { white-space: nowrap; }
+.sk-gruppy { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; font: 700 1.05rem / 1.3 "PT Mono", Consolas, monospace; }
+.sk-gruppy span { display: grid; justify-items: center; padding: 6px 9px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.sk-gruppy b { color: #b30062; } .sk-gruppy i { font-size: 1.8rem; font-style: normal; }
+.article .sk-stolbik { display: inline-block; margin: 6px 0; padding: 10px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: 700 clamp(1.05rem, 5vw, 1.5rem) / 1.35 Consolas, "Courier New", monospace; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
+.sk-stolbik i { font-size: .72em; letter-spacing: .213em; color: #b30062; font-style: normal; } .sk-stolbik u { text-underline-offset: 5px; }
+.sk-dva { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .sk-tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sk-uravnenie { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; font-size: 1.25rem; font-weight: 700; }
+.sostav .sk-uravnenie label { display: flex; align-items: center; gap: 6px; } .sostav .sk-uravnenie input { width: 4.4em; text-align: center; font-weight: 700; }
+.sk-ryadom { display: grid; gap: 8px 18px; align-items: center; } .sk-ryadom svg, .sk-vopros svg { width: 100%; max-width: 340px; height: auto; }
+.sk-shirokaya { overflow-x: auto; margin: 8px 0; }
+.article .sk-istina { width: auto; min-width: min(100%, 260px); margin: 0; } .sk-istina th, .sk-istina td { padding: 6px 12px; text-align: center; white-space: nowrap; }
+.article .sostav-otvet .sk-istina th { text-align: center; }
+.sk-istina .sk-f { background: #fffdf3; font-weight: 700; } .sk-istina .sk-1 { background: #dff3e4; } .sk-istina th.sk-f { background: #ffe27a; }
+#ti-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article #ti-knopki .btn { min-width: 46px; min-height: 46px; margin: 0; padding: 4px 10px; font-size: 1.15rem; }
+.sk-kletka { min-width: 48px; min-height: 40px; margin: 0; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.sk-kletka.da { border-color: #1d7a37; background: #dff3e4; } .sk-kletka.net { border-color: #c4183c; background: #fde4e9; }
+.sk-schet { margin: 0 0 6px; font-weight: 700; text-align: center; } .sk-vopros { min-height: 62px; font-size: 1.12rem; }
+.sk-itog { min-height: 1.6em; margin: 8px 0; font-weight: 600; } .sk-itog.da { color: #1d7a37; } .sk-itog.net { color: #c4183c; }
+.sk-razbor { margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; } .sk-razbor[hidden] { display: none; }
+.sk-formula { padding: 10px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff3c9; font-size: 1.25rem; font-weight: 700; text-align: center; }
+@media (min-width: 720px) { .sk-ryadom { grid-template-columns: 340px 1fr; } }
+.sk-formuly td:last-child { white-space: nowrap; }
