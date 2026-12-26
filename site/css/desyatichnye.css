@@ -1,0 +1,57 @@
+/* Дополнения к общим стилям для страницы десятичных дробей. */
+#desyatichnye{min-width:0;max-width:100%;}
+#desyatichnye [hidden]{display:none!important;}
+#desyatichnye .des-panel{box-sizing:border-box;min-width:0;margin:14px 0 22px;padding:14px 16px 16px;border:2px solid var(--ink,#121212);border-radius:4px;background:var(--paper,#fff);box-shadow:5px 5px 0 var(--yellow,#ffd200);}
+#desyatichnye .des-panel h2{margin:0 0 12px;}
+#desyatichnye .des-vybor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;}
+#desyatichnye .des-vybor label{display:grid;gap:4px;font-weight:600;min-width:0;}
+#desyatichnye select,#desyatichnye input,#desyatichnye textarea{width:100%;box-sizing:border-box;min-width:0;min-height:44px;border:2px solid var(--ink,#121212);border-radius:4px;background:#fff;color:var(--ink,#121212);font:inherit;padding:8px;}
+#desyatichnye .des-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+#desyatichnye .btn{min-height:44px;min-width:44px;padding:7px 12px;margin:0;white-space:normal;overflow-wrap:anywhere;max-width:100%;}
+#desyatichnye button:focus-visible,#desyatichnye select:focus-visible,#desyatichnye input:focus-visible{outline:3px solid #0078ab;outline-offset:2px;}
+#desyatichnye .des-status,#desyatichnye #tr-otvet{min-height:1.4em;overflow-wrap:anywhere;margin:10px 0;font-weight:600;}
+#desyatichnye #tr-otvet.net{color:#9b1947;}
+#desyatichnye #tr-otvet.da{color:#17713f;}
+#desyatichnye .des-shagi{padding-left:1.4em;margin:12px 0;overflow-wrap:anywhere;}
+#desyatichnye .des-shagi li{margin:0 0 10px;}
+#desyatichnye .des-line-text,#desyatichnye .des-result{font-family:"PT Sans",var(--font,system-ui,sans-serif);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+#desyatichnye .des-line-text{margin:4px 0;font-size:1.1em;line-height:1.55;}
+#desyatichnye .des-result{font-size:1.25em;font-weight:700;overflow-wrap:anywhere;}
+#desyatichnye .des-tetrad{box-sizing:border-box;width:fit-content;max-width:100%;padding:8px 12px;border:1px solid #dbe8f3;background:#fff;background-image:linear-gradient(#dbe8f3 1px,transparent 1px),linear-gradient(90deg,#dbe8f3 1px,transparent 1px);background-size:14px 14px;overflow-wrap:anywhere;}
+#desyatichnye .des-scroll{max-width:100%;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:2px;box-sizing:border-box;}
+#desyatichnye .des-board{--cell:26px;position:relative;display:grid;width:calc(var(--w,1)*var(--cell));height:calc(var(--h,1)*var(--cell));grid-template-columns:repeat(var(--w,1),var(--cell));grid-template-rows:repeat(var(--h,1),var(--cell));background-color:#fff;background-image:linear-gradient(#dbe8f3 1px,transparent 1px),linear-gradient(90deg,#dbe8f3 1px,transparent 1px);background-size:var(--cell) var(--cell);box-sizing:content-box;border-right:1px solid #dbe8f3;border-bottom:1px solid #dbe8f3;font:600 20px/1 "PT Sans",var(--font,system-ui,sans-serif);color:#121212;font-variant-numeric:tabular-nums;}
+#desyatichnye .des-cell{display:grid;place-items:center;min-width:0;min-height:0;box-sizing:border-box;}
+#desyatichnye .des-cell.perenos,#desyatichnye .des-cell.zaem{font-size:14px;color:#155e8a;}
+#desyatichnye .des-cell.otvet{font-weight:800;}
+#desyatichnye .des-line{position:absolute;z-index:1;background:#121212;pointer-events:none;}
+#desyatichnye .des-line.horizontal{height:2px;}
+#desyatichnye .des-line.vertical{width:2px;}
+#desyatichnye .des-drob{display:inline;white-space:normal;}
+#desyatichnye .des-fraction{position:relative;display:inline-flex;vertical-align:middle;flex-direction:column;max-width:100%;text-align:center;line-height:1.15;margin:0 2px;overflow-wrap:anywhere;}
+#desyatichnye .des-fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 3px 3px;}
+#desyatichnye .des-fraction>span:last-child{padding:3px 3px 0;}
+#desyatichnye .des-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+#desyatichnye .des-tr-pole{display:grid;place-items:center;min-height:80px;padding:12px;background:#fffdf3;text-align:center;}
+#desyatichnye .des-task{margin:0;font-size:clamp(1.25rem,5vw,1.8rem);font-weight:700;overflow-wrap:anywhere;max-width:100%;}
+#desyatichnye #tr-itog{margin:12px 0;padding:10px 14px;border-left:4px solid var(--yellow,#ffd200);background:#fffdf3;min-width:0;}
+#desyatichnye .des-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:12px 0;}
+#desyatichnye .des-preview svg{display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #aaa;background:#fff;font-family:"PT Sans",Onest,sans-serif;}
+@media(max-width:480px){#desyatichnye .des-panel{padding:8px;box-shadow:3px 3px 0 var(--yellow,#ffd200);}#desyatichnye .des-vybor,#desyatichnye .des-preview{grid-template-columns:minmax(0,1fr);}#desyatichnye .des-actions .btn{flex:1 1 auto;}}
+
+
+/* Только особенности десятичных дробей, рамки и кнопки общие. */
+#desyatichnye:not([data-gotovo]){min-height:520px}
+#desyatichnye .des-vybor{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px}
+#desyatichnye .des-vybor>label{min-width:0;font-size:0.93rem}
+#desyatichnye .des-vybor select,#desyatichnye .des-vybor input{min-height:44px;padding:6px}
+#desyatichnye .des-panel{padding:10px;box-shadow:3px 3px 0 var(--yellow);margin:12px 0 20px}
+#desyatichnye .des-panel h2{font-size:1.06rem;margin:0 0 9px}
+#desyatichnye .des-result{margin:0 0 6px;font-size:1.45rem}
+#desyatichnye .des-shagi{font-size:.93rem}
+#desyatichnye .des-status:empty{display:none}
+#desyatichnye .des-input-help{margin-top:10px}
+#desyatichnye .des-preview{grid-template-columns:repeat(2,minmax(0,1fr))}
+#desyatichnye input[type=checkbox]{width:22px;min-height:22px}
+@media(max-width:359px){#desyatichnye .des-panel{padding:7px}#desyatichnye .des-vybor{grid-template-columns:repeat(2,minmax(0,1fr))}#desyatichnye .des-vybor label{font-size:.85rem}}
+
+.des-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.des-table-scroll table{min-width:540px}.des-table-scroll td{text-align:center}

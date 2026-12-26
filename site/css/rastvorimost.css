@@ -1,0 +1,46 @@
+#rastvorimost{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+#rastvorimost *{box-sizing:border-box}
+.rast-panel{border:2px solid #222;padding:clamp(8px,2vw,18px);margin:14px 0;background:#fff;min-width:0;max-width:100%}
+.rast-panel h2{margin:0 0 12px;font-size:clamp(1.2rem,4vw,1.6rem)}
+.rast-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;margin:8px 0}
+.rast-panel label{display:block;min-width:0;font-weight:600;font-size:.95rem}
+.rast-panel input:not([type=checkbox]),.rast-panel select{width:100%;min-width:0;max-width:100%;display:block;margin-top:4px;padding:8px;min-height:48px;border:2px solid #222;border-radius:4px;font:inherit;background:#fff;color:#222}
+.rast-panel .btn,.rast-panel button{min-width:0;min-height:44px;white-space:normal;max-width:100%}
+.rast-panel .rast-check{display:flex;gap:6px;font-size:.83rem;align-items:center;min-height:44px}
+.rast-check input{width:19px;height:19px;flex:none}
+.rast-result{background:#f5f2e8;border:1px solid #c2bca8;margin-top:10px;padding:12px;min-height:50px}
+.rast-result p{margin:8px 0;overflow-wrap:anywhere}
+.rast-equation{font-family:"PT Sans",sans-serif;line-height:1.6;font-size:1.1rem;overflow-wrap:anywhere}
+.rast-scroll{overflow:auto;max-width:100%;min-width:0;border:1px solid #555;overscroll-behavior:contain;position:relative;max-height:620px}
+.rast-table,.rast-diff{border-collapse:collapse;table-layout:fixed;min-width:100%;font-size:.95rem;margin:0!important}
+.rast-table{width:max-content}
+.rast-table td,.rast-table th,.rast-diff td,.rast-diff th{border:1px solid #858585;text-align:center;padding:0}
+.rast-table th{background:#fff;padding:5px 7px;position:sticky;z-index:2;min-width:56px;height:42px}
+.rast-table thead th{top:0}
+.rast-table tr th:first-child{left:0;min-width:115px}
+.rast-table thead th:first-child{z-index:4}
+.rast-table td button{width:100%;border:0;background:none;font:700 1rem sans-serif;cursor:pointer;height:44px;min-width:52px}
+.rast-table .rast-r{background:#d8efdb}.rast-table .rast-m{background:#fff0bd}.rast-table .rast-n{background:#eed6d6}.rast-table .rast-x{background:#ececec}
+.rast-table .rast-cross{box-shadow:inset 0 0 0 2px #6c89b0}
+.rast-table .rast-chosen{box-shadow:inset 0 0 0 4px #174991}
+.rast-table .rast-active{background:#d1e4ff;color:#16376c}
+.rast-diff{min-width:520px;width:100%}.rast-diff td,.rast-diff th{padding:7px}
+.rast-form{font-size:1.65rem;font-weight:700;margin:10px 0}
+.rast-buttons{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.rast-buttons>button{flex:1;min-width:56px}
+.rast-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;padding:6px 0}
+.rast-preview svg{display:block;width:100%;height:auto;background:#fff;border:1px solid #a8a8a8;font-family:"PT Sans",sans-serif}
+#rastvorimost [hidden]{display:none!important}
+#rastvorimost :focus-visible{outline:3px solid #0068bf;outline-offset:2px}
+#rastvorimost:not([data-gotovo]){min-height:680px}
+.rast-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rast-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}
+.rast-result strong{display:block;font-size:1.35rem}
+#rastvorimost-tablica{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#rastvorimost-tablica .rast-scroll{margin:12px 0}
+.rast-table{border-collapse:separate;border-spacing:0}
+.rast-table th,.rast-table td{border:0;border-right:1px solid #858585;border-bottom:1px solid #858585}
+.rast-table thead th{z-index:3}
+.rast-table tbody th:first-child{z-index:2}
+.rast-table thead th:first-child{z-index:4}
+@media(max-width:440px){.rast-panel{padding:12px}.rast-scroll{max-height:420px}.rast-table tr th:first-child{min-width:92px}}

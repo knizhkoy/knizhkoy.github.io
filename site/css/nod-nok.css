@@ -1,0 +1,38 @@
+/* НОД и НОК: общая разметка sostav, дополнительные сетки и запись. */
+#nod-nok:not([data-gotovo]) { min-height: 440px; }
+#nod-nok, #nod-nok * { box-sizing: border-box; }
+#nod-nok { min-width: 0; overflow-wrap: anywhere; }
+#nod-nok [hidden] { display: none !important; }
+#nod-nok .nn-box, #nod-nok form, #nod-nok .nn-grid > * { min-width: 0; }
+#nod-nok .nn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 8px; }
+#nod-nok label { display: block; margin: 0 0 4px; font-size: .9em; }
+#nod-nok input[type="text"], #nod-nok select { width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; font: inherit; }
+#nod-nok .nn-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+#nod-nok .btn { min-height: 44px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; margin: 0; }
+#nod-nok .nn-box h2 { margin-top: 0; }
+#nod-nok .nn-steps { padding-left: 1.3em; margin: 4px 0 10px; }
+#nod-nok .nn-steps li { margin: 6px 0; }
+#nod-nok .nn-math, #nod-nok .nn-answer, #nod-nok .nn-usl { font-size: clamp(1.05rem, 4vw, 1.4rem); white-space: normal; overflow-wrap: anywhere; }
+#nod-nok .nn-answer { font-size: clamp(1.15rem, 4.5vw, 1.55rem); color: #121212; margin: 0 0 10px; }
+#nod-nok .nn-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,136px),1fr)); gap: 8px; }
+#nod-nok .nn-choices .btn { width: 100%; }
+#nod-nok .nn-table-scroll, .nn-table-scroll { overflow-x: auto; max-width: 100%; }
+.nn-table-scroll .sheets, #nod-nok .nn-rules { min-width: 470px; }
+#nod-nok .nn-copy-temp { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; opacity: 0; }
+#nod-nok .nn-columns { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,126px),1fr)); gap: 8px; }
+#nod-nok .nn-columns > * { min-width: 0; }
+#nod-nok .nn-factor { table-layout: fixed; border-collapse: collapse; width: 100%; max-width: 340px; margin: 4px 0; }
+#nod-nok .nn-factor caption, #nod-nok .nn-rules caption { text-align: left; font-weight: 700; padding: 4px 0; overflow-wrap: anywhere; }
+#nod-nok .nn-factor th, #nod-nok .nn-factor td { text-align: right; padding: 3px 6px; border: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#nod-nok .nn-factor th { font-size: .72em; padding: 2px 3px; white-space: nowrap; text-align: center; border-bottom: 1px solid currentColor; }
+#nod-nok .nn-factor tbody td + td { border-left: 2px solid currentColor; text-align: left; }
+#nod-nok .nn-rules { border-collapse: collapse; width: 100%; margin: 8px 0; }
+#nod-nok .nn-rules th, #nod-nok .nn-rules td { border-bottom: 1px solid #d8d3c4; text-align: left; padding: 6px; vertical-align: top; }
+#nod-nok .nn-rules th:first-child { width: 12%; }
+#nod-nok .nn-rules th:nth-child(2) { width: 20%; }
+#nod-nok .nn-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+#nod-nok .nn-alt { margin-top: 8px; }
+#nod-nok .nn-alt summary { font-weight: 600; cursor: pointer; min-height: 44px; padding: 10px 0; }
+#nod-nok .sostav-knopki { margin-top: 12px; }
+#nod-nok #nn-status:empty { display: none; }
+#nod-nok input[type=checkbox] { width: 22px; min-height: 22px; }

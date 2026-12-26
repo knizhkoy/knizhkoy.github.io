@@ -1,0 +1,43 @@
+/* Склонение: оформление поверх общих стилей сайта. */
+#sklonenie{min-width:0;max-width:100%;}
+#sklonenie [hidden]{display:none!important;}
+#sklonenie .skl-panel{box-sizing:border-box;min-width:0;margin:14px 0 22px;padding:14px 16px 16px;border:2px solid var(--ink,#121212);border-radius:4px;background:var(--paper,#fff);box-shadow:5px 5px 0 var(--yellow,#ffd200);}
+#sklonenie .skl-panel h2{margin:0 0 12px;}
+#sklonenie .skl-vybor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;}
+#sklonenie label{display:grid;gap:4px;font-weight:600;min-width:0;}
+#sklonenie select,#sklonenie input{width:100%;box-sizing:border-box;min-width:0;min-height:44px;border:2px solid var(--ink,#121212);border-radius:4px;background:#fff;color:var(--ink,#121212);font:inherit;padding:8px;}
+#sklonenie .skl-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+#sklonenie .btn{min-height:44px;min-width:44px;padding:7px 12px;margin:0;white-space:normal;overflow-wrap:anywhere;max-width:100%;}
+#sklonenie button:focus-visible,#sklonenie select:focus-visible,#sklonenie input:focus-visible{outline:3px solid #0078ab;outline-offset:2px;}
+#sklonenie .skl-status,#sklonenie #tr-otvet{min-height:1.4em;overflow-wrap:anywhere;margin:10px 0;font-weight:600;}
+#sklonenie #tr-otvet.net{color:#9b1947;}
+#sklonenie #tr-otvet.da{color:#17713f;}
+#sklonenie .skl-record{border-top:2px solid #d9d6cc;margin:12px 0;padding:10px 0;min-width:0;}
+#sklonenie .skl-name{font-size:1.12em;margin:4px 0;overflow-wrap:anywhere;}
+#sklonenie .skl-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;font-size:.95em;min-width:0;}
+#sklonenie .skl-table th,#sklonenie .skl-table td{border:1px solid #d9d6cc;padding:8px 6px;vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
+#sklonenie .skl-table th{font-weight:700;background:#fffdf3;}
+#sklonenie .skl-table th:first-child{width:32%;}
+#sklonenie .skl-muted{display:inline;color:var(--muted,#53565c);font-size:.85em;font-weight:400;}
+#sklonenie .skl-table th .skl-muted{display:block;margin-top:3px;}
+#sklonenie .skl-ok{font-weight:700;box-shadow:0 0 0 1px #b30062;color:#8f004f;display:inline;overflow-wrap:anywhere;}
+#sklonenie .skl-ok.zero{font-size:.85em;box-shadow:none;padding-left:1px;}
+#sklonenie .skl-tr-pole{display:grid;place-items:center;min-height:80px;padding:12px;background:#fffdf3;text-align:center;}
+#sklonenie .skl-task{margin:0;font-size:clamp(1.15rem,5vw,1.65rem);font-weight:700;overflow-wrap:anywhere;max-width:100%;}
+#sklonenie #tr-itog{margin:12px 0;padding:10px 14px;border-left:4px solid var(--yellow,#ffd200);background:#fffdf3;min-width:0;}
+#sklonenie .skl-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:12px 0;}
+#sklonenie .skl-preview svg{display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #aaa;background:#fff;font-family:"PT Sans",Onest,sans-serif;}
+@media(max-width:480px){#sklonenie .skl-panel{padding:8px;box-shadow:3px 3px 0 var(--yellow,#ffd200);}#sklonenie .skl-vybor,#sklonenie .skl-preview{grid-template-columns:minmax(0,1fr);}#sklonenie .skl-actions .btn{flex:1 1 auto;}#sklonenie .skl-table th,#sklonenie .skl-table td{padding:6px 4px;font-size:.92em;}}
+
+#sklonenie:not([data-gotovo]){min-height:480px}
+#sklonenie .skl-vybor{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sklonenie .skl-status:empty{display:none}
+#sklonenie .skl-table-wrap{overflow-x:auto;min-width:0;max-width:100%}
+#sklonenie .skl-panel{padding:10px}
+#sklonenie #sk-result{padding:6px;margin-top:5px}
+#sklonenie .skl-record{margin:0;padding:4px 0;border-top:0}
+#sklonenie input[type=checkbox]{width:22px;min-height:22px}
+.skl-scroll{overflow-x:auto;max-width:100%;min-width:0}
+.skl-scroll table{min-width:510px}
+.article #istochniki+ul{overflow-wrap:anywhere;word-break:break-word}
+#sklonenie .skl-table{min-width:375px}

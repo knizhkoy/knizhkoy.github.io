@@ -7,6 +7,22 @@ import { KNIGI } from '../site/js/engine/dnevnik-knigi.js';
 
 const ROOT = new URL('../site/shablony/', import.meta.url);
 // Слова, по которым лист должен находиться, хотя на карточке их нет
+const LISTY_TEMY = {
+  'stolbik/': 'математика столбик столбиком уголком в клетку с ответами',
+  'procenty/': 'математика проценты 5 класс 6 класс с ответами',
+  'desyatichnye-drobi/': 'математика 5 класс 6 класс с ответами',
+  'perimetr-i-ploshchad/': 'математика геометрия периметр площадь фигуры с ответами',
+  'edinicy-izmereniya/': 'математика меры величины перевод с ответами',
+  'nod-i-nok/': 'математика 5 класс 6 класс с ответами',
+  'priznaki-delimosti/': 'математика 5 класс 6 класс с ответами',
+  'tablica-kvadratov/': 'алгебра квадрат корень степень',
+  'formuly-sokrashchennogo-umnozheniya/': 'алгебра 7 класс фсу',
+  'zadachi-na-dvizhenie/': 'математика задачи скорость расстояние с решением',
+  'sklonenie-sushchestvitelnyh/': 'русский язык падеж склонение существительные',
+  'spryazhenie-glagolov/': 'русский язык глагол спряжение',
+  'nepravilnye-glagoly/': 'английский язык неправильные глаголы',
+  'tablica-rastvorimosti/': 'химия растворимость осадок',
+};
 const TAGS = {
   'beregite-rasteniya/': 'книжка-малышка школа 3 класс окружающий мир',
   'beregite-zhivotnyh/': 'книжка-малышка школа 3 класс окружающий мир',
@@ -182,6 +198,20 @@ const TAGS = {
   'proizvodstvennyy-kalendar-2027/': 'производственный календарь рабочие дни нормы часов выходные праздники переносы отпуск 2027 год',
   'vostochnyy-kalendar/': 'восточный китайский календарь год какого животного символ года 2027 год козы овцы по годам рождения знак цвет стихия огненная красная',
   'tablica-mendeleeva/': 'таблица менделеева периодическая система химических элементов химия атомная масса онлайн 8 9 10 11 класс',
+  'stolbik/': 'деление столбиком уголком столбик столбиком умножение сложение вычитание калькулятор онлайн решение письменное 2 3 4 5 класс',
+  'procenty/': 'проценты процент процентов калькулятор онлайн посчитать найти число по проценту скидка 5 класс 6 класс математика',
+  'desyatichnye-drobi/': 'десятичные дроби десятичная дробь калькулятор онлайн действия сравнение округление математика',
+  'perimetr-i-ploshchad/': 'периметр площадь формула формулы прямоугольник квадрат треугольник круг объём найти калькулятор онлайн 2 3 4 5 класс',
+  'edinicy-izmereniya/': 'единицы измерения перевод единиц таблица мер длина масса площадь объём время скорость перевести онлайн метр сантиметр 2 3 4 5 класс',
+  'nod-i-nok/': 'нод нок наибольший общий делитель наименьшее общее кратное простые числа множители разложить калькулятор онлайн 5 класс 6 класс',
+  'priznaki-delimosti/': 'признаки делимости признак делимость делится на 2 3 4 5 6 8 9 10 11 25 таблица правило 5 класс 6 класс',
+  'tablica-kvadratov/': 'таблица квадратов квадрат числа куб кубы корень корни степень степени калькулятор онлайн алгебра 7 8 класс',
+  'formuly-sokrashchennogo-umnozheniya/': 'формулы сокращенного умножения фсу квадрат суммы разности разность квадратов кубов раскрыть скобки алгебра 7 класс',
+  'zadachi-na-dvizhenie/': 'задачи на движение задача скорость время расстояние путь навстречу вдогонку по реке течение с решением 4 класс 5 класс 6 класс',
+  'sklonenie-sushchestvitelnyh/': 'склонение существительных имён существительное падежи падеж окончания просклонять слово онлайн таблица определить 3 класс 4 класс',
+  'spryazhenie-glagolov/': 'спряжение глаголов глагол проспрягать определить онлайн окончания таблица исключения тся ться 4 класс 5 класс',
+  'nepravilnye-glagoly/': 'неправильные глаголы английский английского языка irregular verbs таблица формы транскрипция перевод произношение 5 6 7 класс',
+  'tablica-rastvorimosti/': 'таблица растворимости кислот солей оснований осадок нерастворимые химия огэ егэ ряд напряжений металлов 8 9 10 11 класс',
   'razbor-slova-po-sostavu/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык начальная школа распечатать а4 онлайн словарь знаки обозначения',
   'razbor-slova-2-klass/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык 2 класс 2-й второй второго однокоренные родственные карточки карточка задания распечатать а4 с ответами',
   'razbor-slova-3-klass/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык 3 класс 3-й третий третьего карточки карточка задания распечатать а4 с ответами',
@@ -658,6 +688,44 @@ const TOOLS = [
   ['tablica-mendeleeva/#massa', 'Молярная масса по формуле', 'расчёт и доли элементов', 'tablica-mendeleeva/tablica-mendeleeva-korotkaya.webp', 'молярная масса вещества калькулятор онлайн по формуле рассчитать молекулярная масса массовая доля элемента химия'],
   ['tablica-mendeleeva/#trenazher', 'Выучить химические элементы', 'тренажёр: знак и название', 'tablica-mendeleeva/himicheskie-elementy-kartochki.webp', 'выучить химические элементы тренажёр знаки символы названия первые 20 элементов химия'],
   ['tablica-mendeleeva/#nazvaniya', 'Химические элементы: как читаются', 'все 118 знаков', 'tablica-mendeleeva/himicheskie-elementy-spisok.webp', 'химические элементы названия чтение произношение знаков латинские аргентум феррум купрум список'],
+  ['stolbik/#stolbik', 'Калькулятор в столбик', 'решение по клеткам с объяснением', 'stolbik/karta-stolbik.webp', 'деление столбиком умножение в столбик онлайн решить'],
+  ['stolbik/#delenie', 'Деление уголком', 'правило с разбором', 'stolbik/stolbik-delenie-na-odnoznachnoe.webp', 'как делить столбиком уголком правило объяснить ребёнку'],
+  ['stolbik/#delenie-s-ostatkom', 'Деление с остатком', 'правило и проверка', 'stolbik/stolbik-delenie-s-ostatkom.webp', 'деление с остатком столбиком как решать'],
+  ['stolbik/#umnozhenie', 'Умножение в столбик', 'правило с разбором', 'stolbik/stolbik-umnozhenie-na-dvuznachnoe.webp', 'умножение столбиком на двузначное число как умножать'],
+  ['procenty/#pr-interaktiv', 'Калькулятор процентов', 'процент, скидка, исходное число', 'procenty/karta-procenty.webp', 'посчитать процент от числа онлайн скидка наценка решение'],
+  ['procenty/#tablica', 'Таблица процентов и дробей', 'от 1% до 100%', 'procenty/procenty-tablica.webp', 'перевести проценты в дробь'],
+  ['desyatichnye-drobi/#desyatichnye', 'Калькулятор десятичных дробей', 'ход решения и запись столбиком', 'desyatichnye-drobi/karta-desyatichnye-drobi.webp', 'сложение вычитание умножение деление десятичных дробей онлайн'],
+  ['desyatichnye-drobi/#okruglenie', 'Как округлить число', 'до десятых, сотых и целых', 'desyatichnye-drobi/desyatichnye-drobi-sravnenie-okruglenie.webp', 'округление округлить до десятых сотых целых правило'],
+  ['desyatichnye-drobi/#v-obyknovennuyu', 'Десятичную дробь в обыкновенную', 'правило перевода', 'desyatichnye-drobi/desyatichnye-drobi-povtorenie.webp', 'перевести десятичную дробь в обыкновенную'],
+  ['perimetr-i-ploshchad/#perimetr', 'Найти периметр и площадь онлайн', 'шесть фигур с чертежом', 'perimetr-i-ploshchad/karta-perimetr-i-ploshchad.webp', 'калькулятор периметра площади прямоугольника квадрата треугольника'],
+  ['perimetr-i-ploshchad/#krug', 'Длина окружности и площадь круга', 'формулы', 'perimetr-i-ploshchad/perimetr-i-ploshchad-formuly.webp', 'длина окружности площадь круга радиус диаметр число пи'],
+  ['perimetr-i-ploshchad/#obem', 'Объём коробки', 'прямоугольный параллелепипед и куб', 'perimetr-i-ploshchad/perimetr-i-ploshchad-formuly-chb.webp', 'объём прямоугольного параллелепипеда куба формула'],
+  ['edinicy-izmereniya/#edinicy', 'Перевод единиц онлайн', 'длина, масса, площадь, время', 'edinicy-izmereniya/karta-edinicy-izmereniya.webp', 'перевести метры в сантиметры килограммы граммы часы минуты конвертер'],
+  ['edinicy-izmereniya/#tablica', 'Таблица мер', 'длина, масса, площадь, объём, время', 'edinicy-izmereniya/tablica-mer-cvet.webp', 'таблица мер длины массы площади объёма времени'],
+  ['edinicy-izmereniya/#kvadratnye', 'Сколько см² в квадратном метре', 'с объяснением', 'edinicy-izmereniya/perevedi-ploshchad.webp', 'квадратный метр сантиметр дециметр гектар ар сотка'],
+  ['nod-i-nok/#nod-nok', 'Найти НОД и НОК онлайн', 'для двух, трёх и четырёх чисел', 'nod-i-nok/karta-nod-i-nok.webp', 'калькулятор нод нок решение с объяснением'],
+  ['nod-i-nok/#razlozhenie', 'Разложить число на простые множители', 'по шагам', 'nod-i-nok/zadaniya-prostye-mnozhiteli.webp', 'разложение на простые множители'],
+  ['nod-i-nok/#resheto', 'Решето Эратосфена', 'как найти простые числа', 'nod-i-nok/prostye-chisla-do-1000.webp', 'таблица простых чисел до 100 до 1000'],
+  ['priznaki-delimosti/#delimost', 'На что делится число', 'проверка по признакам', 'priznaki-delimosti/karta-priznaki-delimosti.webp', 'проверить делится ли число онлайн'],
+  ['priznaki-delimosti/#zvezdochka', 'Задача со звёздочкой', 'какую цифру подставить', 'priznaki-delimosti/podberi-cifru.webp', 'вместо звёздочки поставь цифру чтобы число делилось'],
+  ['tablica-kvadratov/#kalkulyator', 'Квадрат, степень и корень онлайн', 'решение с объяснением', 'tablica-kvadratov/karta-tablica-kvadratov.webp', 'возвести число в квадрат в степень извлечь корень калькулятор'],
+  ['tablica-kvadratov/#korni', 'Квадратный корень', 'правила и таблица', 'tablica-kvadratov/tablica-kvadratov-trenirovka-2.webp', 'квадратный корень из числа таблица корней'],
+  ['tablica-kvadratov/#stepeni', 'Таблица степеней', 'числа от 2 до 10', 'tablica-kvadratov/stepeni-2-10.webp', 'степени двойки тройки свойства степеней'],
+  ['tablica-kvadratov/#kuby', 'Таблица кубов', 'от 1 до 30', 'tablica-kvadratov/kvadraty-i-kuby-1-20.webp', 'кубы чисел куб числа'],
+  ['formuly-sokrashchennogo-umnozheniya/#fsu', 'Раскрыть скобки онлайн', 'или разложить на множители', 'formuly-sokrashchennogo-umnozheniya/karta-formuly-sokrashchennogo-umnozheniya.webp', 'раскрыть скобки разложить на множители многочлен калькулятор'],
+  ['formuly-sokrashchennogo-umnozheniya/#ustno', 'Быстрый счёт по формулам', '99² и 101 · 99 в уме', 'formuly-sokrashchennogo-umnozheniya/fsu-raskryt.webp', 'устный счёт быстро посчитать в уме'],
+  ['zadachi-na-dvizhenie/#dvizhenie', 'Решить задачу на движение', 'схема и решение по шагам', 'zadachi-na-dvizhenie/karta-zadachi-na-dvizhenie.webp', 'калькулятор скорость время расстояние онлайн'],
+  ['zadachi-na-dvizhenie/#pravila', 'Скорость, время, путь', 'формулы и схемы', 'zadachi-na-dvizhenie/zadachi-na-dvizhenie-pamyatka-chb.webp', 'как найти скорость время расстояние формула'],
+  ['sklonenie-sushchestvitelnyh/#sklonenie', 'Просклонять слово по падежам', 'одно слово – вся таблица', 'sklonenie-sushchestvitelnyh/karta-sklonenie-sushchestvitelnyh.webp', 'просклонять слово падежи онлайн единственное множественное число'],
+  ['sklonenie-sushchestvitelnyh/#padezhi', 'Таблица падежей', 'вопросы и слова-помощники', 'sklonenie-sushchestvitelnyh/sklonenie-padezhi.webp', 'падежи русского языка таблица вопросы падежей'],
+  ['sklonenie-sushchestvitelnyh/#okonchaniya', 'Окончания существительных', 'таблица трёх склонений', 'sklonenie-sushchestvitelnyh/sklonenie-okonchaniya.webp', 'падежные окончания имён существительных безударные'],
+  ['spryazhenie-glagolov/#spryazhenie', 'Определить спряжение глагола онлайн', 'с объяснением и таблицей форм', 'spryazhenie-glagolov/karta-spryazhenie-glagolov.webp', 'проспрягать глагол первое второе спряжение'],
+  ['spryazhenie-glagolov/#isklyucheniya', 'Глаголы-исключения', 'одиннадцать слов', 'spryazhenie-glagolov/spryazhenie-isklyucheniya.webp', 'глаголы исключения второго спряжения гнать держать'],
+  ['spryazhenie-glagolov/#tsya', 'Как писать -тся и -ться', 'правило и задания', 'spryazhenie-glagolov/spryazhenie-tsya.webp', 'тся ться правило мягкий знак в глаголах'],
+  ['nepravilnye-glagoly/#glagoly', 'Найти формы глагола', 'три формы, перевод, произношение', 'nepravilnye-glagoly/karta-nepravilnye-glagoly.webp', 'три формы глагола английский past simple participle'],
+  ['nepravilnye-glagoly/#trenazher', 'Тренажёр неправильных глаголов', 'выучить три формы', 'nepravilnye-glagoly/nepravilnye-glagoly-vstav-1.webp', 'выучить неправильные глаголы тест проверить себя'],
+  ['tablica-rastvorimosti/#rastvorimost', 'Растворимо ли вещество', 'формула, название, цвет осадка', 'tablica-rastvorimosti/karta-tablica-rastvorimosti.webp', 'выпадет ли осадок реакция ионного обмена онлайн'],
+  ['tablica-rastvorimosti/#aktivnost', 'Ряд напряжений металлов', 'ряд активности и правила', 'tablica-rastvorimosti/rastvorimost-chb.webp', 'ряд активности металлов электрохимический'],
   ['krossvordy/#onlayn', 'Кроссворды онлайн', 'решать на экране, с подсказками', 'krossvordy/karta-krossvordy.webp', 'кроссворд кроссворды кроссвордов онлайн решать решить разгадать разгадывать отгадать играть игра с ответами для детей бесплатно'],
   ['krossvordy/#1-2-klass', 'Кроссворды 1–2 класс', 'сказки, семья, времена года', 'krossvordy/krossvord-skazki.webp', 'кроссворд кроссворды кроссвордов 1 класс 2 класс для детей школьнику 7 лет 8 лет простые лёгкие с ответами распечатать'],
   ['krossvordy/#3-4-klass', 'Кроссворды 3–4 класс', 'русский, окружающий мир, английский', 'krossvordy/krossvord-kosmos.webp', 'кроссворд кроссворды кроссвордов 3 класс 4 класс для детей школьнику 9 лет 10 лет с ответами распечатать'],
@@ -963,6 +1031,10 @@ export function buildCatalog() {
       for (const [, u, i, alt] of html.matchAll(/<a href="([^"]+\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"/g)) add(u, alt.split(': ').slice(0, -1).join(': '), alt.split(': ').at(-1), i, `восточный китайский календарь животные по годам распечатать скачать а4 ${/raskraska/.test(u) ? 'раскраска раскрасить' : /kartochki|krug|zadaniya/.test(u) ? 'для детей двенадцать животных порядок' : /daty/.test(u) ? 'когда начинается год дата' : /semya/.test(u) ? 'семья бланк' : 'таблица'}`);
     } else if (dir === 'tablica-mendeleeva/') { // название листа – начало описания картинки
       for (const [, u, i, alt] of html.matchAll(/<a href="([^"]+\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"/g)) add(u, alt.split(': ').slice(0, -1).join(': '), alt.split(': ').at(-1), i, `химия химические элементы распечатать скачать а4 ${/kartochki/.test(u) ? 'карточки выучить' : /spisok/.test(u) ? 'список чтение названия' : /pustaya/.test(u) ? 'пустая заполнить шаблон' : /bolshaya/.test(u) ? 'большая плакат на стену а2' : `периодическая система ${/cherno/.test(u) ? 'чб' : 'хорошее качество'}`}`);
+    } else if (LISTY_TEMY[dir]) { // название листа – начало описания картинки; где слишком общее, добавляем тему
+      const m = (t) => t[0].toLowerCase() + t.slice(1);
+      const imya = (t) => dir === 'stolbik/' ? (/столбик/i.test(t) ? t : `${t} в столбик`) : dir === 'perimetr-i-ploshchad/' ? (/ериметр|лощад/.test(t) ? t : `Периметр и площадь: ${m(t)}`) : dir === 'edinicy-izmereniya/' ? t.replace(/^Переведи: (.*)/, (_, x) => `Перевод единиц: ${m(x)}`) : dir === 'formuly-sokrashchennogo-umnozheniya/' ? `Формулы сокращённого умножения: ${m(t)}` : dir === 'nepravilnye-glagoly/' ? t.replace(/^Впиши формы: /, 'Неправильные глаголы, впиши формы: ') : dir === 'zadachi-na-dvizhenie/' ? t.replace(/^Памятка чёрно-белая$/, 'Скорость, время, путь: памятка чёрно-белая') : t;
+      for (const [, u, i, alt] of html.matchAll(/<a href="([^"]+\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"/g)) add(u, imya(alt.split(': ').slice(0, -1).join(': ')), alt.split(': ').at(-1).replace('восемь примеров, задания и решения', 'восемь заданий с решениями'), i, `${LISTY_TEMY[dir]}${/pamyatka|formuly/.test(u) ? ' памятка правило плакат' : ''}${/tablica/.test(u) ? ' таблица' : ''} распечатать а4`);
     } else if (/^(drobi|uravneniya)\//.test(dir)) { // название – под картинкой, что внутри – конец описания
       const CHTO = [[/pamyatka|pravil/, 'памятка правило плакат'], [/stena|krugi|zakras|zapishi|luche|ravnye/, 'наглядный материал доли'], [/zadachi/, 'задачи с решением'], [/kvadratnye/, 'квадратное дискриминант']];
       for (const [, u, i, alt, nadpis] of html.matchAll(/<a href="([^"]+\.pdf)" download><img src="([^"]+)"[^>]* alt="([^"]*)"[^>]*><span>([^<]*)<\/span>/g)) add(u, nadpis, alt.split(': ').at(-1), i, `${CHTO.filter(([re]) => re.test(u)).map(([, w]) => w).join(' ')} ${dir === 'drobi/' ? 'дроби дробь 5 класс 6 класс' : 'уравнение уравнения решить'} с ответами математика`);

@@ -1,0 +1,44 @@
+/* Задачи на движение. Общие рамки и дроби из sostav.css / matematika.css. */
+#dvizhenie { min-width:0; overflow-wrap:anywhere; }
+#dvizhenie .sostav-vybor,#dvizhenie .dv-fields { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr)); }
+#dvizhenie .sostav-vybor label,#dvizhenie .dv-fields label { max-width:100%; min-width:0; }
+#dvizhenie .dv-fields { margin:10px 0; }
+#dvizhenie .dv-field { min-width:0; display:grid; gap:4px; align-content:start; }
+#dvizhenie .dv-field>div { display:grid; grid-template-columns:minmax(0,1fr) minmax(78px,auto); gap:6px; }
+#dvizhenie .dv-field input,#dvizhenie .dv-field select { min-width:0; width:100%; max-width:100%; font-size:1rem; padding:8px 7px; }
+#dvizhenie #dv-answer-unit { display:block; max-width:220px; }
+#dvizhenie .dv-scheme { margin:14px 0 0; padding:8px; border:1px solid #d5d0c2; background:#fffdf3; border-radius:4px; }
+#dvizhenie .dv-scheme svg { display:block; height:auto; width:100%; max-width:450px; margin:auto; font:700 14px "PT Sans",Onest,sans-serif; }
+#dvizhenie .dv-scheme figcaption { font-size:.92rem; margin:4px 0; }
+#dvizhenie .dv-legend { margin:6px 0 0; list-style:none; padding:0; display:flex; gap:6px; flex-wrap:wrap; }
+#dvizhenie .dv-legend li { border:1px solid #d5d0c2; border-radius:4px; margin:0; padding:4px 8px; background:#fff; min-width:0; }
+#dvizhenie .dv-steps { margin:0 0 10px; padding-left:1.35em; }
+#dvizhenie .dv-steps li { margin:0 0 8px; line-height:1.6; }
+#dvizhenie .dv-answer { font-size:1.18em; font-weight:700; }
+#dvizhenie .dv-error,#dvizhenie #tr-otvet.net { color:#a40f34; }
+#dvizhenie #tr-otvet.da { color:#14652f; }
+#dvizhenie #tr-varianty { display:flex; flex-wrap:wrap; gap:8px; }
+#dvizhenie #tr-varianty .btn { flex:1 1 68px; max-width:100%; margin:0; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+#dvizhenie .dv-question { line-height:1.5; font-size:1.12rem; }
+#dvizhenie .dv-check { display:flex; align-items:center; gap:8px; }
+#dvizhenie .dv-check input { width:22px; height:22px; min-height:22px; margin:0; }
+#dvizhenie .sostav-knopki { margin-top:10px; }
+#dvizhenie .dr { white-space:normal; overflow-wrap:anywhere; }
+#dvizhenie .dr-d { max-width:100%; }
+#dvizhenie #dv-copytext { width:100%; min-height:7em; box-sizing:border-box; font:inherit; }
+#dvizhenie [hidden] { display:none !important; }
+#dvizhenie button:focus-visible,#dvizhenie input:focus-visible,#dvizhenie select:focus-visible { outline:3px solid #174d91; outline-offset:2px; }
+@media(max-width:420px) { #dvizhenie .sostav { padding:10px 8px; } #dvizhenie .sostav-otvet { padding:8px; } #dvizhenie .sostav-listy { grid-template-columns:1fr; gap:10px; } }
+
+
+#dvizhenie button { min-height:44px; }
+#dvizhenie:not([data-gotovo]){min-height:380px}
+#dvizhenie .sostav-vybor,#dvizhenie .dv-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}
+#dvizhenie .dv-field>div{grid-template-columns:minmax(0,1fr) minmax(58px,1fr)}
+#dvizhenie select,#dvizhenie input:not([type=checkbox]){min-width:0;max-width:100%;min-height:44px}
+#dvizhenie .dv-scheme{background:#fff}
+#dvizhenie .dv-answer{margin-top:0}
+.dv-tabl{overflow-x:auto;max-width:100%}
+#dvizhenie #dv-answer-unit{display:inline-block;max-width:120px;margin-left:6px}
+#dvizhenie #dv-form>label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#dvizhenie #dv-result{margin-top:12px}

@@ -1,0 +1,45 @@
+/* Письменные вычисления. Общие кнопки и шрифты берутся из style.css. */
+#stolbik { min-width:0;max-width:100%; }
+#stolbik [hidden]{display:none!important;}
+#stolbik .stolbik-panel{box-sizing:border-box;min-width:0;margin:14px 0 22px;padding:14px 16px 16px;border:2px solid var(--ink,#121212);border-radius:4px;background:var(--paper,#fff);box-shadow:5px 5px 0 var(--yellow,#ffd200);}
+#stolbik .stolbik-panel h2{margin:0 0 12px;}
+#stolbik .stolbik-vybor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;}
+#stolbik .stolbik-vybor label{display:grid;gap:4px;font-weight:600;min-width:0;}
+#stolbik select,#stolbik .stolbik-vybor input{width:100%;box-sizing:border-box;min-height:44px;border:2px solid var(--ink,#121212);border-radius:4px;background:#fff;color:var(--ink,#121212);font:inherit;padding:8px;}
+#stolbik .stolbik-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+#stolbik .btn{min-height:44px;min-width:44px;padding:7px 12px;margin:0;white-space:normal;overflow-wrap:anywhere;}
+#stolbik .stolbik-scroll{max-width:100%;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:2px;box-sizing:border-box;}
+#stolbik .stolbik-board{--cell:28px;display:grid;position:relative;width:calc(var(--w,1)*var(--cell));height:calc(var(--h,1)*var(--cell));grid-template-columns:repeat(var(--w,1),var(--cell));grid-template-rows:repeat(var(--h,1),var(--cell));box-sizing:content-box;background-color:#fff;background-image:linear-gradient(#dbe8f3 1px,transparent 1px),linear-gradient(90deg,#dbe8f3 1px,transparent 1px);background-size:var(--cell) var(--cell);border-right:1px solid #dbe8f3;border-bottom:1px solid #dbe8f3;font:600 21px/1 "PT Sans",var(--font,system-ui,sans-serif);font-variant-numeric:tabular-nums;color:#121212;}
+#stolbik .stolbik-cell{display:grid;place-items:center;box-sizing:border-box;min-width:0;min-height:0;}
+#stolbik .stolbik-cell.perenos,#stolbik .stolbik-cell.zaem{font-size:14px;color:#155e8a;}
+#stolbik .stolbik-cell.otvet{font-weight:800;}
+#stolbik .stolbik-line{position:absolute;z-index:1;pointer-events:none;background:#121212;}
+#stolbik .stolbik-line.horizontal{height:2px;}
+#stolbik .stolbik-line.vertical{width:2px;}
+#stolbik .stolbik-blank{box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;border:1px solid #1576a0;border-radius:0;padding:0;text-align:center;font:inherit;background:#eef7fc;color:#121212;}
+#stolbik .stolbik-blank.wrong{border:2px solid #b30062;background:#fde4f1;}
+#stolbik .stolbik-blank:focus{outline:2px solid #0078ab;outline-offset:-2px;z-index:2;background:#fff5c2;}
+#stolbik button:focus-visible,#stolbik select:focus-visible,#stolbik input:focus-visible{outline:3px solid #0078ab;outline-offset:2px;}
+#stolbik .stolbik-keypad{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;}
+#stolbik .stolbik-keypad .btn{min-width:44px;padding:6px 10px;font-weight:700;font-size:18px;}
+#stolbik .stolbik-status{min-height:1.4em;overflow-wrap:anywhere;margin:10px 0;font-weight:600;}
+#stolbik .stolbik-steps{padding-left:1.4em;margin:12px 0;overflow-wrap:anywhere;}
+#stolbik .stolbik-steps li{margin:0 0 6px;}
+#stolbik .stolbik-result{font-size:1.2em;font-weight:700;overflow-wrap:anywhere;}
+#stolbik #st-copyfallback{box-sizing:border-box;width:100%;min-height:100px;font:inherit;}
+#stolbik .stolbik-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:12px 0;}
+#stolbik .stolbik-preview svg{display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #aaa;background:#fff;font-family:"PT Sans",Onest,sans-serif;}
+@media(max-width:480px){#stolbik .stolbik-panel{padding:8px;box-shadow:3px 3px 0 var(--yellow,#ffd200);}#stolbik .stolbik-vybor,#stolbik .stolbik-preview{grid-template-columns:minmax(0,1fr);}#stolbik .stolbik-actions .btn{flex:1 1 auto;}}
+
+#stolbik:not([data-gotovo]){min-height:440px}
+#stolbik .stolbik-vybor{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 7px}
+#stolbik .stolbik-status:empty{display:none}
+#stolbik .stolbik-panel{padding:10px;box-shadow:3px 3px 0 var(--yellow,#ffd200)}
+#stolbik .stolbik-result{margin:8px 0}
+#stolbik .stolbik-status{margin:6px 0}
+#stolbik .stolbik-scroll{padding:0}
+#stolbik input[type=checkbox]{width:22px;min-height:22px}
+#stolbik #tr-varianty,#stolbik #tr-knopki{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#stolbik #tr-itog{overflow:auto;max-width:100%}
+#stolbik #tr-pole .stolbik-cell{overflow:hidden}
+#stolbik #tr-otvet.net{color:#c2185b}

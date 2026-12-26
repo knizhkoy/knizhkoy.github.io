@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {VERBS,LEVELS,vybrat,formy,skupina,proverit,zadaniya,poisk} from '../site/js/engine/glagoly.js';
+import {listyGlagoly,svgGlagolyParts} from '../site/js/engine/glagoly-list.js';
+import {voiceFor,cardMarkup} from '../site/js/glagoly-stranica.js';
+test('200 записей и накопительные уровни',()=>{assert.equal(new Set(VERBS.map(v=>v.id)).size,200);for(const n of LEVELS)assert.equal(vybrat({level:n}).length,n);});
+test('Видимые данные: три формы, IPA, перевод, источники',()=>{for(const v of VERBS){assert.ok(v.translation);assert.ok(Object.values(v.sources).some(Boolean));for(const a of ['uk','us']){assert.equal(formy(v,a).length,3);for(const f of formy(v,a)){assert.ok(f.length);for(const x of f)assert.ok(x.word&&x.ipa);}}}});
+test('Поиск по прошедшей форме, переводу, обоим акцентам',()=>{for(const [q,base] of [['went','go'],['gotten','get'],['читать','read'],['born','bear'],['written','write']])assert.ok(poisk(q).some(v=>v.base===base));});
+test('Варианты BrE/AmE',()=>{const get=VERBS.find(v=>v.base==='get');assert.ok(proverit(get,'got','got','uk').verno);assert.ok(proverit(get,'got','gotten','us').verno);assert.ok(!proverit(get,'get','got','us').verno);});
+test('Все группы и верные/неверные варианты',()=>{for(const a of ['uk','us']){const qs=zadaniya({level:200,accent:a,count:200});assert.equal(qs.length,200);for(const q of qs){assert.ok(['AAA','ABA','ABB','ABC','AAB'].includes(skupina(q.verb,a)));assert.equal(new Set(q.options).size,q.options.length);assert.equal(q.options.filter(o=>proverit(q.verb,...o.split(' / '),a).verno).length,1);}}});
+test('30 с IPA, 60 и 120 без IPA, читаемость',()=>{for(const [level,n] of [[30,2],[60,2],[120,4]]){let p=listyGlagoly({level});assert.equal(p.length,n);assert.equal(p.some(a=>a.some(q=>q.ipa)),level===30);for(const q of p.flat().filter(q=>q.t))assert.ok(q.size>=4.4);}});
+test('Карточки: 8 на страницу, зеркальный оборот',()=>{const p=listyGlagoly({tip:'cards',level:30,kolichestvo:24});assert.equal(p.length,6);for(let j=0;j<6;j+=2)for(let n=1;n<=8;n++){let t=(j/2*8+n)+')';assert.equal(p[j].find(q=>q.t===t).x+p[j+1].find(q=>q.t===t).x,123);}});
+test('Ответы выделены и второй лист начинается с 16',()=>{const p=listyGlagoly({tip:'blank',start:15,level:30});assert.equal(p.length,2);assert.ok(p[0].some(q=>q.t==='16)')&&p[0].some(q=>q.t==='speak'&&q.x>=27));assert.ok(p[1].some(q=>q.t==='spoke'&&q.c==='#c2185b'));assert.ok(!p[0].some(q=>q.c==='#c2185b'));});
+test('Своя форма: все уровни, акценты и виды',()=>{for(const level of LEVELS)for(const accent of ['uk','us'])for(const tip of ['table','cards','group','blank']){const p=listyGlagoly({level,accent,tip});assert.ok(p.length);assert.ok(p.flat().every(q=>!q.t||q.x>=10&&q.x<=200&&q.y>=10&&q.y<=287));}});
+test('Выбор точного английского голоса и безопасный HTML',()=>{assert.equal(voiceFor('uk',[{lang:'en-US'},{lang:'en-GB'}]).lang,'en-GB');assert.equal(voiceFor('us',[{lang:'en-GB'}]),null);assert.ok(cardMarkup(VERBS[0],'uk').includes('Oxford'));assert.ok(svgGlagolyParts(listyGlagoly({level:30})[0]).includes('Liberation Serif'));});

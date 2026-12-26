@@ -1,0 +1,35 @@
+@font-face { font-family:GlagIPA; src:url("../fonts/LiberationSerif-Regular.ttf") format("truetype"); font-style:normal; font-weight:400; font-display:swap; }
+#glagoly { min-width:0; max-width:100%; overflow-wrap:anywhere; box-sizing:border-box; }
+#glagoly:not([data-gotovo]) { min-height:550px; }
+#glagoly .sostav-vybor { grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr)); gap:7px; }
+#glagoly .glag-pair { margin-top:7px; align-items:end; }
+#glagoly label { min-width:0; font-size:.92rem; }
+#glagoly input:not([type=checkbox]), #glagoly select { min-width:0; width:100%; max-width:100%; min-height:44px; padding:6px 7px; }
+#glagoly button { min-width:0; min-height:44px; max-width:100%; white-space:normal; }
+#glagoly .glag-check { display:flex; align-items:center; gap:6px; }
+#glagoly .glag-check input { width:22px; height:22px; min-height:22px; flex:none; margin:0; }
+#glagoly .glag-volume { min-height:44px; font-size:.88rem; display:flex; align-items:center; }
+#glagoly .glag-card { border-top:1px solid #d8d3c4; margin:10px 0; padding:9px 0 0; }
+#glagoly .glag-card-title { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
+#glagoly .glag-card-title span { font-weight:700; font-size:.9rem; color:#555; }
+#glagoly .glag-forms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+#glagoly .glag-form { background:#fffdf3; padding:6px; min-width:0; }
+#glagoly .glag-form>b { font-size:.76rem; display:block; color:#444; }
+#glagoly .glag-form>span { display:flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:1rem; }
+#glagoly .glag-form small { font:400 .96rem/1.3 GlagIPA,"Liberation Serif","Times New Roman",serif; }
+#glagoly .glag-say { border:1px solid #222; border-radius:4px; background:#fff; min-width:44px; min-height:44px; color:#222; cursor:pointer; padding:0; }
+#glagoly .glag-say:disabled { opacity:.45; cursor:default; }
+#glagoly .glag-tr-word { font-size:1.35rem; margin:8px 0; }
+#glagoly .glag-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+#glagoly .glag-buttons button { margin:0; }
+#glagoly #tr-otvet.net { color:#a40f34; }
+#glagoly #tr-otvet.da { color:#14652f; }
+#glagoly .glag-preview { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; }
+#glagoly .glag-preview svg { display:block; width:100%; height:auto; background:#fff; border:1px solid #999; font-family:"PT Sans",sans-serif; }
+#glagoly #glag-custom { margin:16px 0; }
+#glagoly #glag-custom summary { cursor:pointer; font-weight:600; min-height:44px; padding:10px 0; box-sizing:border-box; }
+#glagoly [hidden] { display:none!important; }
+#glagoly :focus-visible { outline:3px solid #174d91; outline-offset:2px; }
+@media(max-width:390px) { #glagoly .glag-form>span { font-size:.95rem; } #glagoly .glag-form small { font-size:.88rem; } #glagoly .glag-form { padding:4px; } }
+.glag-table-scroll { max-width:100%; overflow-x:auto; }
+.glag-table-scroll table { min-width:350px; }

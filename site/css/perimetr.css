@@ -1,0 +1,38 @@
+/* Периметр: дополнение к sostav.css и matematika.css */
+#perimetr { min-width:0; overflow-wrap:anywhere; }
+#perimetr .sostav-vybor { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+#perimetr .sostav-vybor label, #perimetr .sostav-vybor input, #perimetr .sostav-vybor select { min-width:0; max-width:100%; }
+#perimetr #pp-config, #perimetr #pp-fields { margin-top:10px; }
+#perimetr .pp-chertezh { padding:6px 0; max-width:540px; margin:0 auto 10px; min-width:0; }
+#perimetr .pp-chertezh svg { display:block; width:100%; height:auto; max-height:340px; font-family:"PT Sans",Onest,sans-serif; }
+#perimetr .pp-check { display:flex; align-items:center; gap:8px; }
+#perimetr .pp-check input { width:22px; height:22px; min-height:22px; margin:0; }
+#perimetr [hidden] { display:none !important; }
+#perimetr #tr-varianty { display:flex; flex-wrap:wrap; gap:8px; }
+#perimetr #tr-varianty .btn { min-height:44px; flex:1 1 68px; max-width:100%; margin:0; }
+#perimetr #tr-otvet.net { color:#a40f34; }
+#perimetr #tr-otvet.da { color:#14652f; }
+#perimetr .sostav-knopki { margin-top:10px; }
+#perimetr .mt-itog, #perimetr .mt-st, #perimetr .mt-shagi li { min-width:0; max-width:100%; }
+#perimetr .dr { white-space:normal; overflow-wrap:anywhere; }
+#perimetr .dr-d { max-width:100%; }
+#perimetr #pp-copytext { width:100%; min-height:7em; box-sizing:border-box; font:inherit; }
+#perimetr button:focus-visible, #perimetr input:focus-visible, #perimetr select:focus-visible { outline:3px solid #174d91; outline-offset:2px; }
+@media(max-width:420px) { #perimetr .sostav { padding:10px 8px; } #perimetr .sostav-otvet { padding:8px; } #perimetr .sostav-listy { grid-template-columns:1fr; gap:10px; } }
+
+
+/* Поля по два в ряд, ответ сразу под числами. */
+#perimetr:not([data-gotovo]) { min-height:560px; }
+#perimetr .sostav-vybor { grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr)); gap:7px; }
+#perimetr .sostav-vybor label { font-size:.92rem; }
+#perimetr #pp-config, #perimetr #pp-fields { margin-top:7px; }
+#perimetr .sostav input, #perimetr .sostav select { padding:6px 7px; min-height:44px; }
+#perimetr .sostav input[type="checkbox"] { width:22px; min-height:22px; }
+#perimetr .sostav-otvet { margin-top:10px; }
+#perimetr .sostav-otvet .mt-itog { margin:0 0 4px; }
+#perimetr button { min-height:44px; }
+#perimetr .pp-chertezh { max-width:430px; margin:0 auto 6px; }
+#perimetr .pp-chertezh svg { max-height:230px; }
+
+#perimetr #svoi-listy { margin:16px 0; }
+#perimetr #svoi-listy summary { cursor:pointer; font-weight:600; min-height:44px; padding:10px 0; box-sizing:border-box; }

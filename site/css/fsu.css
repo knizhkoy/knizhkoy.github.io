@@ -1,0 +1,54 @@
+/* Формулы сокращённого умножения. Без глобальных переопределений. */
+#fsu-page{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#fsu-page *,#fsu-page *::before,#fsu-page *::after{box-sizing:border-box}
+#fsu-page [hidden]{display:none!important}
+#fsu-page .fsu-panel{margin:14px 0 22px;padding:14px 16px 16px;border:2px solid #121212;border-radius:4px;background:#fff;box-shadow:5px 5px 0 #ffd200;min-width:0}
+#fsu-page .fsu-panel label{display:grid;gap:4px;font-weight:600;min-width:0}
+#fsu-page .fsu-panel input:not([type=checkbox]),#fsu-page .fsu-panel select,#fsu-page .fsu-panel textarea{width:100%;max-width:100%;min-width:0;min-height:48px;padding:8px 12px;border:2px solid #121212;border-radius:4px;background:#fff;color:#121212;font:inherit;font-weight:400}
+#fsu-page .fsu-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0;min-width:0}
+#fsu-page .fsu-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#fsu-page .fsu-buttons .btn,#fsu-page .fsu-variants .btn{min-height:44px;margin:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#fsu-page .fsu-check{display:flex!important;align-items:center;gap:9px;min-height:44px}
+#fsu-page input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#a40063}
+#fsu-page .fsu-answer{font:700 clamp(1.2rem,5vw,1.75rem)/1.4 "PT Sans",Onest,sans-serif;background:#fff5c2;border-left:4px solid #ffd200;padding:9px 12px;margin:12px 0}
+#fsu-page .fsu-formula-name{font-weight:700;margin:8px 0}
+#fsu-page .fsu-math,#fsu-page .fsu-tr-math,#fsu-page .fsu-notebook{font:600 clamp(1rem,4vw,1.3rem)/1.5 "PT Sans",Onest,sans-serif;overflow-wrap:anywhere;white-space:normal}
+#fsu-page .fsu-steps{padding-left:22px}
+#fsu-page .fsu-steps li{margin:12px 0}
+#fsu-page .fsu-steps p{margin:5px 0}
+#fsu-page .fsu-notebook{padding:9px 12px;background:#f5f4ef;border:1px solid #d9d6cc}
+#fsu-page .fsu-notebook p{margin:4px 0}
+#fsu-page .fsu-table{border-collapse:collapse;width:100%;table-layout:fixed;margin:12px 0}
+#fsu-page .fsu-table th,#fsu-page .fsu-table td{padding:9px;vertical-align:top;border:1px solid #bfbcb2;text-align:left;overflow-wrap:anywhere}
+#fsu-page .fsu-table th{background:#fff3bf}
+#fsu-page .fsu-table small{display:block;color:#555}
+#fsu-page .fsu-proof{margin:12px auto;max-width:620px;text-align:center}
+#fsu-page .fsu-proof svg{display:block;width:min(100%,360px);height:auto;margin:auto}
+#fsu-page .fsu-proof figcaption{text-align:left}
+#fsu-page .fsu-tr-count{font-weight:700;text-align:center}
+#fsu-page .fsu-tr-math{text-align:center;padding:12px 5px;background:#fffdf3;border:1px solid #e0daca;margin:8px 0}
+#fsu-page .fsu-variants{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#fsu-page #tr-otvet{min-height:1.6em;font-weight:600}
+#fsu-page #tr-otvet.da{color:#17713f}
+#fsu-page #tr-otvet.net{color:#a40035}
+#fsu-page .fsu-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;list-style:none;padding:0;margin:14px 0;max-width:640px}
+#fsu-page .fsu-preview li{margin:0;min-width:0}
+#fsu-page .fsu-preview svg{display:block;width:100%;height:auto;max-width:100%;background:#fff;border:1px solid #c9c5b8;font-family:"PT Sans",Onest,sans-serif}
+#fsu-page :is(button,input,select):focus-visible{outline:3px solid #009fe3;outline-offset:2px}
+@media(max-width:640px){
+ #fsu-page .fsu-panel{padding:10px}
+ #fsu-page .fsu-pair{gap:8px}
+ #fsu-page .fsu-panel input:not([type=checkbox]),#fsu-page .fsu-panel select{padding:6px 8px;font-size:16px}
+ #fsu-page .fsu-table,#fsu-page .fsu-table tbody,#fsu-page .fsu-table tr,#fsu-page .fsu-table td{display:block;width:100%}
+ #fsu-page .fsu-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ #fsu-page .fsu-table tr{margin:0 0 12px;border:1px solid #bfbcb2}
+ #fsu-page .fsu-table td{border:0;border-bottom:1px solid #e4e0d5;padding:8px 9px}
+ #fsu-page .fsu-table td:last-child{border-bottom:0}
+ #fsu-page .fsu-table td::before{content:attr(data-head);display:block;font-weight:700;color:#555;font-size:.85em}
+ #fsu-page .fsu-variants .btn{padding:8px 5px;font-size:15px}
+}
+
+
+#fsu:not([data-gotovo]){min-height:500px}
+.fsu-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#fsu-page .fsu-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}

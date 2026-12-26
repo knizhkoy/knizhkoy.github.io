@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проценты онлайн: решение, правила и задачи | Книжкой</title>
+<meta name="description" content="Найдите процент от числа, исходное число, скидку или изменение цены. Решения двумя способами с пояснениями, таблица процентов, тренажёр и задания с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/matematika.css">
+<link rel="stylesheet" href="../../css/procenty.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/procenty/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/procenty/">
+<meta property="og:title" content="Проценты онлайн: решение, правила и задачи">
+<meta property="og:description" content="Найдите процент от числа, исходное число, скидку или изменение цены. Решения двумя способами с пояснениями, таблица процентов, тренажёр и задания с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-procenty.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Проценты с решением","item":"https://xn--f1adebcpk.xn--p1ai/shablony/procenty/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Проценты с решением</h1>
+
+  <p>Введите числа, чтобы найти процент, исходное число, скидку или изменение. Ответ появится сразу, а ниже можно посмотреть решение.</p>
+
+  <p>Сразу к нужному: <a href="#pr-interaktiv">вычислить</a>, <a href="#pravila">правила</a>, <a href="#tablica">таблица</a>, <a href="#zadachi">разбор задач</a>, <a href="#listy">распечатать</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="pr-interaktiv"><p class="hint">Загружаем…</p></div>
+
+  <h2 id="listy">Задания на проценты распечатать</h2>
+  <p>Чистые листы А4, ответы в конце файла.</p>
+
+  <h3 id="pamyatki">Памятка и таблица</h3>
+  <p>Три главные задачи и проценты, которые стоит помнить.</p>
+  <!-- kletki:pamyatki -->
+  <ul class="pics tituly">
+    <li id="procenty-pamyatka"><a href="procenty-pamyatka.pdf" download><img src="procenty-pamyatka.webp" width="480" height="679" alt="Проценты: три вида задач: памятка с примерами, цветная" loading="lazy"><span>Памятка цветная</span></a></li>
+    <li id="procenty-pamyatka-chb"><a href="procenty-pamyatka-chb.pdf" download><img src="procenty-pamyatka-chb.webp" width="480" height="679" alt="Проценты: памятка чёрно-белая: три вида задач, без цвета" loading="lazy"><span>Памятка чёрно-белая</span></a></li>
+    <li id="procenty-tablica"><a href="procenty-tablica.pdf" download><img src="procenty-tablica.webp" width="480" height="679" alt="Таблица процентов и дробей: 20 значений на одном листе" loading="lazy"><span>Таблица процентов</span></a></li>
+  </ul>
+  <!-- /kletki:pamyatki -->
+
+  <h3 id="primery">Примеры и задачи</h3>
+  <p>По темам, от простых к сложным.</p>
+  <!-- kletki:zadaniya -->
+  <ul class="pics tituly">
+    <li id="procenty-nayti-procent"><a href="procenty-nayti-procent.pdf" download><img src="procenty-nayti-procent.webp" width="480" height="679" alt="Найди процент от числа: 8 упражнений и отдельный лист ответов" loading="lazy"><span>Найди процент от числа</span></a></li>
+    <li id="procenty-nayti-chislo"><a href="procenty-nayti-chislo.pdf" download><img src="procenty-nayti-chislo.webp" width="480" height="679" alt="Найди число по проценту: 8 упражнений и отдельный лист ответов" loading="lazy"><span>Найди число по проценту</span></a></li>
+    <li id="procenty-izmenenie"><a href="procenty-izmenenie.pdf" download><img src="procenty-izmenenie.webp" width="480" height="679" alt="На сколько процентов изменилось: 8 упражнений и отдельный лист ответов" loading="lazy"><span>На сколько процентов изменилось</span></a></li>
+  </ul>
+  <!-- /kletki:zadaniya -->
+
+  <h2 id="pravila">Проценты: правила с примерами</h2>
+  <h3 id="chto-takoe">Что такое процент</h3>
+  <p>1% = <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>100</span></span></span> = 0,01. За 100% принимают исходное целое, с которым сравнивают остальное. Если в коробке 200 деталей, 1% от их количества равен 200 : 100 = 2 детали.</p>
+
+  <h3 id="procenty-i-drobi">Проценты и дроби</h3>
+  <p>Чтобы перевести число процентов в дробь, разделите его на 100: 35% = <span class="dr"><span class="dr-d"><span>35</span><span class="dr-ch">/</span><span>100</span></span></span> = <span class="dr"><span class="dr-d"><span>7</span><span class="dr-ch">/</span><span>20</span></span></span> = 0,35. Чтобы выразить дробь в процентах, умножьте её на 100 и припишите знак %. Например, <span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span> = 0,75 = 75%, а 0,08 = 8%.</p>
+
+  <h3 id="procent-ot-chisla">Найти процент от числа</h3>
+  <p><b>Способ через 1%:</b> найдите сотую часть целого, затем умножьте её на нужное число процентов. 15% от 80: 80 : 100 = 0,8; 0,8 · 15 = 12.</p>
+  <p><b>Способ через дробь:</b> 80 · 0,15 = 12.</p>
+
+  <h3 id="chislo-po-procentu">Найти число по его проценту</h3>
+  <p><b>Через 1%:</b> если 20% равны 16, то 1% равен 16 : 20 = 0,8. Целое составляет 0,8 · 100 = 80.</p>
+  <p><b>Через дробь:</b> 16 : 0,2 = 80.</p>
+  <p><b>Проверка:</b> 80 · 0,2 = 16. Если известно только 0%, однозначно восстановить целое нельзя.</p>
+
+  <h3 id="skolko-procentov">Найти, сколько процентов составляет одно число от другого</h3>
+  <p>Разделите сравниваемое число на исходное, затем выразите частное в процентах. 18 от 40: 18 : 40 = 0,45 = 45%.</p>
+  <p><b>Через 1%:</b> 40 : 100 = 0,4, затем 18 : 0,4 = 45. С нулём в качестве исходного числа такое сравнение не определено.</p>
+
+  <h3 id="uvelichit-umenshit">Увеличить или уменьшить число на процент</h3>
+  <p>Найдите процент от исходного числа, затем прибавьте или вычтите. Например, 15% от 400 равны 60. 400 + 60 = 460; 400 − 60 = 340. Другой способ: 400 · 1,15 = 460, а 400 · 0,85 = 340.</p>
+  <p>Уменьшить исходную неотрицательную величину на 100% – получить ноль. Увеличение может быть больше 100%.</p>
+
+  <h3 id="procent-izmeneniya">Как найти процент изменения</h3>
+  <p>Вычтите из нового значения исходное, разделите разность на исходное ненулевое значение и умножьте на 100. Если число отрицательное, величина уменьшилась, если положительное – увеличилась. Было 80, стало 100: (100 − 80) : 80 · 100 = 25. Значит, рост составил 25%. Изменение с 80 до 60: (60 − 80) : 80 · 100 = −25, то есть снижение на 25%.</p>
+
+  <h3 id="proporciya">Решить через пропорцию</h3>
+  <p>Пропорция – равенство двух отношений. Если 100% соответствуют 250, а 12% – неизвестной части x, запишите <span class="dr"><span class="dr-d"><span>x</span><span class="dr-ch">/</span><span>250</span></span></span> = <span class="dr"><span class="dr-d"><span>12</span><span class="dr-ch">/</span><span>100</span></span></span>. Тогда 100 · x = 250 · 12 и x = 30.</p>
+  <p>В пропорции a/b = c/d произведения крайних и средних членов равны, а знаменатели не могут быть нулевыми. При вычислении неизвестного x в a : b = c : x проверьте, что x тоже не равен нулю.</p>
+
+  <h2 id="tablica">Таблица процентов</h2>
+  <table class="sheets kto-chto">
+    <thead><tr><th scope="col">Проценты</th><th scope="col">Обыкновенная дробь</th><th scope="col">Десятичная дробь</th></tr></thead>
+    <tbody>
+      <tr><td><b>1%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>100</span></span></span></td><td>0,01</td></tr>
+      <tr><td><b>2%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>50</span></span></span></td><td>0,02</td></tr>
+      <tr><td><b>4%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>25</span></span></span></td><td>0,04</td></tr>
+      <tr><td><b>5%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>20</span></span></span></td><td>0,05</td></tr>
+      <tr><td><b>10%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>10</span></span></span></td><td>0,1</td></tr>
+      <tr><td><b>12,5%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>8</span></span></span></td><td>0,125</td></tr>
+      <tr><td><b>15%</b></td><td><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>20</span></span></span></td><td>0,15</td></tr>
+      <tr><td><b>20%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>5</span></span></span></td><td>0,2</td></tr>
+      <tr><td><b>25%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>4</span></span></span></td><td>0,25</td></tr>
+      <tr><td><b>30%</b></td><td><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>10</span></span></span></td><td>0,3</td></tr>
+      <tr><td><b><span class="dr">33 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span>%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span></td><td>0,(3)</td></tr>
+      <tr><td><b>37,5%</b></td><td><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>8</span></span></span></td><td>0,375</td></tr>
+      <tr><td><b>40%</b></td><td><span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>5</span></span></span></td><td>0,4</td></tr>
+      <tr><td><b>50%</b></td><td><span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>2</span></span></span></td><td>0,5</td></tr>
+      <tr><td><b>60%</b></td><td><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>5</span></span></span></td><td>0,6</td></tr>
+      <tr><td><b>62,5%</b></td><td><span class="dr"><span class="dr-d"><span>5</span><span class="dr-ch">/</span><span>8</span></span></span></td><td>0,625</td></tr>
+      <tr><td><b><span class="dr">66 <span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>3</span></span></span>%</b></td><td><span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>3</span></span></span></td><td>0,(6)</td></tr>
+      <tr><td><b>75%</b></td><td><span class="dr"><span class="dr-d"><span>3</span><span class="dr-ch">/</span><span>4</span></span></span></td><td>0,75</td></tr>
+      <tr><td><b>90%</b></td><td><span class="dr"><span class="dr-d"><span>9</span><span class="dr-ch">/</span><span>10</span></span></span></td><td>0,9</td></tr>
+      <tr><td><b>100%</b></td><td>1</td><td>1</td></tr>
+    </tbody>
+  </table>
+  <p>0,(3) означает 0,333… с бесконечно повторяющейся цифрой 3, а 0,(6) – 0,666… с бесконечно повторяющейся цифрой 6. Значения <span class="dr">33 <span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span>% и <span class="dr">66 <span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>3</span></span></span>% точные. Если периодические дроби ещё не изучали, используйте обыкновенные дроби <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>3</span></span></span> и <span class="dr"><span class="dr-d"><span>2</span><span class="dr-ch">/</span><span>3</span></span></span>.</p>
+
+  <h2 id="zadachi">Задачи на проценты с решением</h2>
+  <h3>В книге 80 страниц. В первый день прочитали 35%. Сколько страниц прочитали?</h3>
+  <p>80 : 100 · 35 = 28 страниц.</p>
+
+  <h3>Осталось 80 см ленты, это 25% первоначальной длины. Какой длины была лента?</h3>
+  <p>80 : 0,25 = 320 см.</p>
+
+  <h3>Из 48 кружков 12 зелёные. Сколько процентов кружков зелёные?</h3>
+  <p>12 : 48 = 0,25 = 25%.</p>
+
+  <h3>На сумку за 1200 рублей дали скидку 20%, затем 10% от новой цены. Сколько стоит сумка и какова общая скидка?</h3>
+  <p>1200 · 0,8 = 960 руб.; 960 · 0,9 = 864 руб.; 1200 − 864 = 336 руб.; 336 : 1200 = 0,28 = 28%. Ответ: 864 рубля, общая скидка 28%. Вторая скидка считается от уже изменённой цены.</p>
+
+  <figure>
+    <img src="procenty.webp" width="1200" height="800" alt="На столе памятка о процентах, таблица и лист с задачами" loading="lazy">
+    <figcaption>Памятка, таблица и задачи.</figcaption>
+  </figure>
+
+  <h2 id="klass">В каком классе учат</h2>
+  <p>Проценты и пропорции проходят в 6 классе. С простыми примерами на проценты можно познакомиться в 5 классе после изучения десятичных дробей, если ребёнок уже понимает долю от целого. Задачи на несколько последовательных изменений сложнее обычных.</p>
+
+  <h2 id="oshibki">Частые ошибки</h2>
+  <ol>
+    <li><b>Перепутали 5% и 0,5.</b> Правильно 5% = 0,05, а 0,5 = 50%.</li>
+    <li><b>Приписали знак % без пересчёта.</b> 0,7 = 70%, а не 0,7%.</li>
+    <li><b>Умножили непосредственно на 20 вместо 0,2.</b> 20% от 150 равны 30.</li>
+    <li><b>Умножили часть, когда нужно найти целое.</b> 25% числа равны 40, значит, число 40 : 0,25 = 160.</li>
+    <li><b>Переставили исходное число и часть.</b> 12 от 48: 12 : 48 = 0,25 = 25%, а не 400%.</li>
+    <li><b>Спутали «уменьшить на 30%» и «уменьшить до 30%».</b> Для числа 200 результаты будут 140 и 60 соответственно.</li>
+    <li><b>Сравнили изменение с новым числом вместо старого.</b> Рост с 80 до 100 равен 25%, не 20%.</li>
+    <li><b>Сложили проценты последовательных скидок.</b> Скидка 20% и затем 10% от новой цены дают общее уменьшение 28%, а не 30%.</li>
+    <li><b>Перепутали проценты и процентные пункты.</b> Если доля выросла с 20% до 25%, она увеличилась на 5 процентных пунктов, а относительно исходной доли – на 25%.</li>
+  </ol>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Что считать за 100%?</dt>
+    <dd>Исходную величину, от которой находите долю или с которой сравниваете новое значение. В задаче о скидке это цена до скидки.</dd>
+
+    <dt>Может ли значение быть больше 100%?</dt>
+    <dd>Да. Например, если планировали выполнить 80 заданий, а выполнили 100, результат составляет 125% плана.</dd>
+
+    <dt>Как устно найти 50%, 25%, 10% и 5%?</dt>
+    <dd>Для 50% разделите число пополам, для 25% – на четыре, для 10% – на десять. Для 5% найдите 10% и разделите пополам.</dd>
+
+    <dt>Чему равны 0% и 100%?</dt>
+    <dd>0% от любого числа равны нулю, 100% – исходному числу. Найти исходное число только по нулевому проценту нельзя.</dd>
+
+    <dt>Почему нельзя найти процент от нуля, разделив на ноль?</dt>
+    <dd>Процент от нуля найти можно: он равен нулю при любом конечном проценте. Но нельзя определить, сколько процентов другое число составляет от нуля, поскольку это потребовало бы деления на ноль.</dd>
+
+    <dt>Почему увеличение на 10% и уменьшение на 10% не компенсируют друг друга?</dt>
+    <dd>Проценты берут от разных величин. Если из 100 сначала получится 110, то после уменьшения на 10% останется 99.</dd>
+
+    <dt>Обязательно ли решать задачи через пропорцию?</dt>
+    <dd>Нет, можно использовать десятичную дробь, обыкновенную дробь или находить 1%. Если в задании указан способ, используйте именно его.</dd>
+
+    <dt>Как помочь ребёнку не путать три основные задачи?</dt>
+    <dd>Спросите, известно ли целое, часть или процент. Для процента от целого нужно умножение на дробь, для числа по проценту – деление на эту дробь, для сравнения двух величин – деление части на целое.</dd>
+  </dl>
+
+  <p class="hint">Что и в каком классе проходят, сверено с программой по математике для <a href="https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf" rel="nofollow">5–9</a> классов.</p>
+
+  <p>Рядом: <a href="../stolbik/">вычисления в столбик</a>, <a href="../drobi/">калькулятор дробей</a>, <a href="../desyatichnye-drobi/">десятичные дроби</a>, <a href="../uravneniya/">уравнения с решением</a>, <a href="../perimetr-i-ploshchad/">периметр и площадь</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../nod-i-nok/">НОД и НОК</a>, <a href="../rimskie-cifry/">римские цифры</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/procenty-stranica.js"></script>
+</body>
+</html>

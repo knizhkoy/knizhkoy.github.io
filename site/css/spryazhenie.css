@@ -1,0 +1,34 @@
+#spryazhenie, #spryazhenie * {box-sizing:border-box}
+#spryazhenie {min-width:0; max-width:100%; overflow-wrap:anywhere}
+#spryazhenie .spr-block {margin:14px 0 22px; min-width:0}
+#spryazhenie .spr-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr)); gap:.65rem; align-items:end; margin:.7rem 0}
+#spryazhenie .spr-grid label {min-width:0; display:flex; flex-direction:column; gap:.35rem}
+#spryazhenie .spr-grid select {width:100%; min-width:0; max-width:100%; font-size:1rem}
+#spryazhenie .spr-input {display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem}
+#spryazhenie .spr-input input {font-size:1rem; flex:1 1 9rem; width:100%; max-width:100%; min-width:0}
+#spryazhenie input, #spryazhenie select, #spryazhenie button {min-height:44px}
+#spryazhenie button {max-width:100%; white-space:normal; overflow-wrap:anywhere}
+#spryazhenie .spr-buttons {display:flex; flex-wrap:wrap; gap:.5rem}
+#spryazhenie .spr-check {display:flex; align-items:center; gap:.5rem; margin:.65rem 0}
+#spryazhenie .spr-check input {flex:none; min-height:22px; width:22px; height:22px}
+#spryazhenie .spr-answer {margin:.6rem 0 1.3rem; min-width:0}
+#spryazhenie .spr-table {width:100%; max-width:100%; border-collapse:collapse; table-layout:fixed; margin:1rem 0}
+#spryazhenie .spr-table caption {font-weight:bold; text-align:left; padding:.3rem 0}
+#spryazhenie .spr-table th, #spryazhenie .spr-table td {text-align:left; vertical-align:top; padding:.45rem; border:1px solid currentColor; overflow-wrap:anywhere}
+#spryazhenie .spr-table th:first-child {width:34%}
+#spryazhenie .spr-table tbody th {font-weight:normal}
+#spryazhenie .spr-end {text-decoration:underline; text-underline-offset:.15em; text-decoration-thickness:.12em; font-weight:bold}
+#spryazhenie .spr-question {font-size:1.2rem; font-weight:600}
+#spryazhenie :focus-visible {outline:3px solid currentColor; outline-offset:3px}
+#spryazhenie .spr-sheets {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:.6rem; list-style:none; padding:0}
+#spryazhenie .spr-sheets li {min-width:0; width:100%}
+#spryazhenie .spr-sheets svg {display:block; width:100%; height:auto; max-width:100%}
+#spryazhenie .spr-copy-temp {position:fixed; left:0; top:0; width:1px; height:1px; opacity:0; pointer-events:none}
+#spryazhenie [hidden] {display:none!important}
+
+#spryazhenie:not([data-gotovo]){min-height:440px}
+#spryazhenie .spr-scroll{overflow-x:auto;max-width:100%}
+#spryazhenie .spr-answer h3{margin:0 0 6px}
+#spryazhenie .spr-answer{margin:0}
+#spryazhenie #spr-hint{margin:6px 0;font-size:.9em;color:#555}
+.spr-theory-table{overflow-x:auto;max-width:100%}

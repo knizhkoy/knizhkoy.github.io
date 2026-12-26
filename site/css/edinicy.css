@@ -1,0 +1,38 @@
+/* Дополнение к общим стилям style.css и sostav.css. */
+#edinicy, #edinicy * { box-sizing: border-box; }
+#edinicy { min-width: 0; overflow-wrap: break-word; }
+#edinicy [hidden] { display: none !important; }
+#edinicy .ed-box, #edinicy form, #edinicy .ed-grid > * { min-width: 0; }
+#edinicy .ed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 8px; }
+#edinicy label { display: block; margin: 2px 0 4px; }
+#edinicy input[type="text"], #edinicy select { display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; }
+#edinicy .ed-check { display: flex; align-items: center; min-height: 44px; gap: 8px; }
+#edinicy .ed-check input { flex: none; width: 20px; height: 20px; min-height: 20px; padding: 0; }
+#edinicy .ed-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+#edinicy .btn { min-height: 44px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; margin: 0; }
+#edinicy .ed-steps { padding-left: 1.3em; }
+#edinicy .ed-steps li { margin: 10px 0; }
+#edinicy .ed-math, #edinicy .ed-answer, #edinicy .ed-usl { font-size: clamp(1.05rem, 4vw, 1.4rem); white-space: normal; overflow-wrap: anywhere; }
+#edinicy .ed-answer { margin: 0 0 6px; padding: 0; font-weight: 700; }
+#edinicy .ed-frac { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; max-width: 100%; overflow-wrap: anywhere; line-height: 1.15; padding: 0 .18em; }
+#edinicy .ed-frac span:first-child { border-bottom: 1px solid currentColor; }
+#edinicy .ed-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#edinicy .ed-choices .btn { width: 100%; }
+#edinicy #tr-otvet.net { color: #a51f31; } 
+#edinicy #tr-otvet.da { color: #236e36; }
+#edinicy p:empty, #edinicy .sostav-otvet:empty { display: none; }
+#edinicy :focus { outline: 3px solid #235f99; outline-offset: 2px; }
+#edinicy .sostav-listy { grid-template-columns: minmax(0, 1fr); }
+#edinicy .sostav-listy li, #edinicy .sostav-listy svg { min-width: 0; max-width: 100%; }
+#edinicy .ed-copy-temp { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; opacity: 0; }
+@media (min-width: 660px) {
+ #edinicy .ed-grid, #edinicy .ed-choices, #edinicy .sostav-listy { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+#edinicy:not([data-gotovo]) { min-height: 400px; }
+#edinicy .ed-sr { position:absolute; width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap; }
+#edinicy .ed-box { margin: 8px 0 14px; padding: 10px; }
+#edinicy .sostav-otvet { margin:6px 0; padding:8px 10px; }
+#edinicy .ed-steps { margin:4px 0; }
+#edinicy .ed-steps li { margin:4px 0; }
+#edinicy .ed-steps p { margin:2px 0; }

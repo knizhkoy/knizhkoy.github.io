@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {PRIZNAKI,normalizovat,proveritChislo,priznak,podobratCifry,zadaniyaDelimost} from '../site/js/engine/delimost.js';
+import {PRINT_RULES,PRINT_NABORY,PRINT_MASKS,PRINT_TABLES,gotovyeListyDelimost} from '../site/js/engine/delimost-list.js';
+import {renderResult} from '../site/js/delimost-stranica.js';
+import {shirina} from '../site/js/engine/shirina.js';
+const ds=[2,3,4,5,6,7,8,9,10,11,12,13,15,25,50,100,125,1000];
+test('18 признаков и объяснений',()=>{assert.deepEqual(PRIZNAKI.map(r=>r.delitel),ds);assert.ok(PRIZNAKI.every(r=>r.pravilo&&r.dokazatelstvo))});
+test('Все 18 признаков: перебор 36 000 целых чисел и остатков',()=>{for(const d of ds)for(let i=-300;i<1700;i++){const a=priznak(i,d);assert.equal(a.da,i%d===0);assert.equal(a.ostatok,String(Math.abs(i)%d));}});
+test('30 цифр, отрицательные числа и нуль',()=>{for(const d of ds){for(let i=0n;i<40n;i++){const v=999999999999999999999999000000n+i;assert.equal(priznak(v,d).da,v%BigInt(d)===0n);assert.equal(priznak(-v,d).da,v%BigInt(d)===0n)}assert.equal(priznak(0,d).da,true)}});
+test('Неверный ввод отвергнут',()=>{for(const v of ['',null,NaN,Infinity,1.3,'1.5','1 2','1e2','--1','abc','9'.repeat(31),{},[]])assert.throws(()=>normalizovat(v));});
+test('Все варианты звёздочки в 18 признаках',()=>{for(const d of ds)for(const mask of ['*','*12','3*4','987*','1*','12345678901234567890123456789*']){const got=podobratCifry(mask,d),exp=[];for(let k=0;k<=9;k++){if(k===0&&mask.length>1&&mask[0]==='*')continue;if(BigInt(mask.replace('*',String(k)))%BigInt(d)===0n)exp.push(k)}assert.deepEqual(got.cifry,exp)}});
+test('Детерминированный тренажёр, каждый ответ один и точен',()=>{for(const t of ['smeshannye','da-net','zvezdochka']){const a=zadaniyaDelimost(t,60,741);assert.deepEqual(a,zadaniyaDelimost(t,60,741));assert.equal(new Set(a.map(q=>q.vopros)).size,60);for(const q of a){assert.equal(q.varianty.filter(v=>v===q.otvet).length,1);assert.equal(new Set(q.varianty).size,q.varianty.length);if(q.tip==='da-net')assert.equal(q.otvet,BigInt(q.chislo)%BigInt(q.delitel)===0n?'Да':'Нет');else assert.deepEqual(q.cifry,podobratCifry(q.mask,q.delitel).cifry)}}});
+test('Первичный пример и 18 открываемых объяснений',()=>{const html=renderResult(proveritChislo(132));assert.match(html,/132 делится на 2, 3, 4, 6, 11, 12/);assert.equal((html.match(/<details/g)||[]).length,18)});
+test('10 печатных признаков совпадают с требованием',()=>assert.deepEqual(PRINT_RULES.map(q=>q[0]),[2,3,4,5,6,8,9,10,11,25]));
+test('120 табличных ответов и 20 заданий на цифры проверены',()=>{let n=0;for(const tab of PRINT_TABLES){assert.equal(new Set(tab.nums).size,12);for(const x of tab.nums)for(const d of tab.ds){assert.equal(priznak(x,d).da,x%d===0);n++}}assert.equal(n,120);let k=0;for(const a of PRINT_MASKS)for(const [s,d] of a.tasks){const v=[];for(let i=0;i<=9;i++){if(s[0]==='*'&&!i)continue;if(Number(s.replace('*',String(i)))%d===0)v.push(i)}assert.deepEqual(podobratCifry(s,d).cifry,v);k++}assert.equal(k,20)});
+test('Шесть наборов, десять страниц, заголовки и поля',()=>{assert.equal(PRINT_NABORY.length,6);const pages=PRINT_NABORY.flatMap(gotovyeListyDelimost);assert.equal(pages.length,10);for(const page of pages)for(const q of page){if(q.t===undefined)continue;assert.ok(q.size>=4.4,q.t);const w=shirina(q.t,q.size,q.zhirno),x=q.sleva?q.x:q.x-w/2;assert.ok(x>=10&&x+w<=200,q.t);assert.ok(q.y>=10&&q.y<=285,q.t)}});

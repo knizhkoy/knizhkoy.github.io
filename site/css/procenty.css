@@ -1,0 +1,32 @@
+/* Страница процентов. Общие рамки: sostav.css; дроби и шаги: matematika.css. */
+#pr-interaktiv { min-width: 0; overflow-wrap: anywhere; }
+#pr-interaktiv:not([data-gotovo]) { min-height: 440px; }
+#pr-interaktiv .pr-sentence { margin: 8px 0 0; }
+#pr-interaktiv .pr-sentence input { display: inline-block; min-width: 0; width: 100%; max-width: 100%; text-align: center; font-size: 1.05rem; padding: 8px 6px; }
+#pr-interaktiv label { min-width: 0; }
+#pr-interaktiv .sostav-vybor { grid-template-columns: repeat(auto-fit,minmax(min(100%, 136px),1fr)); }
+#pr-interaktiv .sostav-otvet { min-width: 0; }
+#pr-interaktiv .sostav-otvet h3 { margin: 12px 0 6px; }
+#pr-interaktiv .pr-diagram { max-width: 420px; margin: 10px 0; }
+#pr-interaktiv .pr-diagram p { margin: 6px 0 4px; }
+#pr-interaktiv .pr-track { width: 100%; height: 20px; background: #f2efe6; border: 1px solid #b7b2a6; box-sizing: border-box; }
+#pr-interaktiv .pr-base { background: #e5e3d8; height: 100%; box-shadow: inset 0 0 0 1px #222; }
+#pr-interaktiv .pr-part { background: #ffd200; height: 100%; box-shadow: inset 0 0 0 1px #222; }
+#pr-interaktiv #tr-varianty { display:flex; flex-wrap:wrap; gap: 8px; }
+#pr-interaktiv #tr-varianty .btn { flex: 1 1 68px; margin: 0; min-height:44px; max-width:100%; }
+#pr-interaktiv [hidden] { display: none !important; }
+#pr-interaktiv .pr-check { display: flex; align-items: center; gap: 8px; }
+#pr-interaktiv .pr-check input { width: 22px; min-height: 22px; height: 22px; margin: 0; }
+#pr-interaktiv .sostav-knopki { margin-top: 10px; }
+#pr-interaktiv .mt-shagi li, #pr-interaktiv .mt-st { min-width: 0; }
+#pr-interaktiv .dr { white-space: normal; overflow-wrap:anywhere; }
+#pr-interaktiv .dr-d { max-width:100%; }
+#pr-interaktiv .btn:focus-visible, #pr-interaktiv select:focus-visible, #pr-interaktiv input:focus-visible { outline: 3px solid #174d91; outline-offset: 2px; }
+#pr-interaktiv #tr-otvet.net { color: #a40f34; }
+#pr-interaktiv #tr-otvet.da { color: #14652f; }
+@media(max-width:420px) { #pr-interaktiv .sostav { padding: 10px 8px; } #pr-interaktiv .sostav-otvet { padding:8px; } #pr-interaktiv .sostav-listy { grid-template-columns:1fr; gap:10px; } }
+
+
+#pr-interaktiv select { min-width: 0; }
+#pr-interaktiv .mt-itog { margin: 0 0 6px; }
+#pr-interaktiv .sostav-otvet h3 { font-size: 1.1rem; margin: 8px 0; }

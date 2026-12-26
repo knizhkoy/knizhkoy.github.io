@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>НОД и НОК: решение по шагам, признаки делимости | Книжкой</title>
+<meta name="description" content="Найдите НОД и НОК двух, трёх или четырёх чисел, разложите число на простые множители. Правила делимости, тренажёр, таблица до 1000 и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/matematika.css">
+<link rel="stylesheet" href="../../css/nod-nok.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/nod-i-nok/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/nod-i-nok/">
+<meta property="og:title" content="НОД и НОК: решение по шагам, признаки делимости">
+<meta property="og:description" content="Найдите НОД и НОК двух, трёх или четырёх чисел, разложите число на простые множители. Правила делимости, тренажёр, таблица до 1000 и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-nod-i-nok.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"НОД и НОК","item":"https://xn--f1adebcpk.xn--p1ai/shablony/nod-i-nok/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>НОД и&nbsp;НОК</h1>
+
+  <p>Введите числа: сразу получите НОД, НОК и разложение на простые множители. Для других задач выберите делители или признаки делимости.</p>
+
+  <p>Сразу к нужному: <a href="#nod-nok">решение</a>, <a href="#trenazher">тренажёр</a>, <a href="#listy">листы А4</a>, <a href="#nod">правила</a>, <a href="#priznaki">делимость</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="nod-nok"><p class="hint">Загружаем…</p></div>
+
+  <h2 id="listy">Таблицы и задания распечатать</h2>
+  <p>Листы А4. В каждом наборе заданий второй лист с ответами и решением.</p>
+
+  <h3 id="tablicy">Таблицы и памятки</h3>
+  <p>Простые числа до 1000 и памятка с признаками делимости и двумя способами: цветные и чёрно-белые.</p>
+  <!-- kletki:tablicy -->
+  <ul class="pics tituly">
+    <li id="prostye-chisla-do-1000"><a href="prostye-chisla-do-1000.pdf" download><img src="prostye-chisla-do-1000.webp" width="480" height="679" alt="Простые числа до 1000: 168 чисел, цветная таблица" loading="lazy"><span>Простые числа до 1000</span></a></li>
+    <li id="prostye-chisla-do-1000-chb"><a href="prostye-chisla-do-1000-chb.pdf" download><img src="prostye-chisla-do-1000-chb.webp" width="480" height="679" alt="Таблица простых чисел до 1000, чёрно-белая: 168 чисел без цвета" loading="lazy"><span>Простые числа, чёрно-белая</span></a></li>
+    <li id="nod-nok-pamyatka"><a href="nod-nok-pamyatka.pdf" download><img src="nod-nok-pamyatka.webp" width="480" height="679" alt="Признаки делимости, НОД и НОК: цветная памятка, два способа" loading="lazy"><span>Памятка: делимость, НОД и НОК</span></a></li>
+    <li id="nod-nok-pamyatka-chb"><a href="nod-nok-pamyatka-chb.pdf" download><img src="nod-nok-pamyatka-chb.webp" width="480" height="679" alt="Памятка НОД и НОК чёрно-белая: делимость и два способа без цвета" loading="lazy"><span>Памятка, чёрно-белая</span></a></li>
+  </ul>
+  <!-- /kletki:tablicy -->
+
+  <h3 id="zadaniya">Задания с ответами</h3>
+  <p>Делимость, разложение на множители, НОД и НОК.</p>
+  <!-- kletki:zadaniya -->
+  <ul class="pics tituly">
+    <li id="zadaniya-na-delimost"><a href="zadaniya-na-delimost.pdf" download><img src="zadaniya-na-delimost.webp" width="480" height="679" alt="Задания на делимость и делители: 12 заданий, второй лист с ответами" loading="lazy"><span>Делимость и делители: 12 заданий</span></a></li>
+    <li id="zadaniya-prostye-mnozhiteli"><a href="zadaniya-prostye-mnozhiteli.pdf" download><img src="zadaniya-prostye-mnozhiteli.webp" width="480" height="679" alt="Разложение на простые множители: 8 заданий в клетку, второй лист с решениями" loading="lazy"><span>Простые множители: 8 заданий</span></a></li>
+    <li id="zadaniya-nod-nok"><a href="zadaniya-nod-nok.pdf" download><img src="zadaniya-nod-nok.webp" width="480" height="679" alt="НОД и НОК: задания: 8 заданий на НОД и НОК, второй лист с решениями" loading="lazy"><span>НОД и НОК: 8 заданий</span></a></li>
+  </ul>
+  <!-- /kletki:zadaniya -->
+
+  <figure>
+    <img src="nod-i-nok.webp" width="1200" height="800" alt="На столе таблица простых чисел, памятка и задания" loading="lazy">
+    <figcaption>Таблица простых чисел, признаки делимости и задания.</figcaption>
+  </figure>
+
+  <h2 id="deliteli">Делители и кратные</h2>
+  <p>Делитель числа – положительное целое число, на которое данное натуральное число делится без остатка. Например, у 18 шесть положительных делителей: 1, 2, 3, 6, 9 и 18. Удобно искать их парами: 1 · 18, 2 · 9, 3 · 6. Так труднее пропустить делитель.</p>
+  <p>Кратное числа получается при умножении этого числа на целое число. Положительные кратные 6: 6, 12, 18, 24, 30 и так далее. Ноль тоже кратен 6, но при поиске НОК берут только положительные кратные.</p>
+  <p>Простое число имеет ровно два положительных делителя – 1 и само число. Например, 13 простое. Число 12 составное: помимо 1 и 12, у него есть делители 2, 3, 4 и 6. Числа 0 и 1 не являются ни простыми, ни составными.</p>
+
+  <h2 id="razlozhenie">Как разложить число на простые множители</h2>
+  <p>Запишите 84 слева от вертикальной черты. Найдите его наименьший простой делитель – 2. Запишите 2 справа, а частное 42 под числом 84. Повторяйте деление: 42 : 2 = 21; 21 : 3 = 7; 7 : 7 = 1. Остановитесь на единице.</p>
+  <table class="mt-razlozhenie" aria-label="Разложение числа 84"><tbody><tr><td>84</td><td>2</td></tr><tr><td>42</td><td>2</td></tr><tr><td>21</td><td>3</td></tr><tr><td>7</td><td>7</td></tr><tr><td>1</td><td></td></tr></tbody></table>
+  <p>84 = 2 · 2 · 3 · 7 = 2² · 3 · 7.</p>
+  <p>Порядок множителей можно менять, но произведение должно равняться исходному числу. У единицы нет простых множителей.</p>
+
+  <h2 id="nod">Что такое НОД и как его найти</h2>
+  <p>НОД – наибольший общий делитель двух или нескольких положительных целых чисел. Найдите НОД(24; 36).</p>
+  <ol>
+    <li>Разложите числа: 24 = 2³ · 3; 36 = 2² · 3².</li>
+    <li>Выберите простые множители, которые есть в обоих разложениях.</li>
+    <li>Возьмите меньшие степени: 2² и 3.</li>
+    <li>Перемножьте: НОД(24; 36) = 2² · 3 = 12.</li>
+  </ol>
+  <p>НОД помогает, например, сокращать дроби и делить несколько запасов предметов на одинаковые группы без остатка. Если общих простых множителей нет, НОД равен 1.</p>
+
+  <h2 id="nok">Что такое НОК и как его найти</h2>
+  <p>НОК – наименьшее положительное общее кратное двух или нескольких положительных целых чисел. Найдите НОК(12; 18).</p>
+  <ol>
+    <li>Разложите числа: 12 = 2² · 3; 18 = 2 · 3².</li>
+    <li>Выпишите все разные простые множители из обоих разложений.</li>
+    <li>Возьмите каждый множитель в наибольшей степени: 2² и 3².</li>
+    <li>НОК(12; 18) = 2² · 3² = 36.</li>
+  </ol>
+  <p>НОК удобно использовать при приведении дробей к общему знаменателю. Например, для <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>12</span></span></span> и <span class="dr"><span class="dr-d"><span>1</span><span class="dr-ch">/</span><span>18</span></span></span> подойдёт наименьший общий знаменатель 36.</p>
+
+  <h2 id="evklid">Алгоритм Евклида</h2>
+  <p>Этот способ позволяет найти НОД без разложения на простые множители. Делите большее число на меньшее с остатком, затем заменяйте пару чисел делителем и остатком.</p>
+  <p>48 = 18 · 2 + 12</p>
+  <p>18 = 12 · 1 + 6</p>
+  <p>12 = 6 · 2 + 0</p>
+  <p>Последний ненулевой делитель равен 6. Значит, НОД(48; 18) = 6.</p>
+  <p>Для двух положительных чисел НОК можно найти через НОД: НОК(48; 18) = (48 : 6) · 18 = 144.</p>
+  <p>Для трёх чисел сначала найдите НОД или НОК двух, затем примените тот же способ к результату и третьему числу. С четвёртым поступите так же.</p>
+
+  <h2 id="priznaki">Признаки делимости</h2>
+<div class="nn-table-scroll">  <table class="sheets kto-chto">
+    <thead><tr><th scope="col">Делитель</th><th scope="col">Как проверить</th><th scope="col">Пример</th></tr></thead>
+    <tbody>
+      <tr><td><b>2</b></td><td>Последняя цифра чётная (0, 2, 4, 6 или 8).</td><td>148 делится, так как последняя цифра 8.</td></tr>
+      <tr><td><b>3</b></td><td>Сумма всех цифр делится на 3.</td><td>123: 1 + 2 + 3 = 6.</td></tr>
+      <tr><td><b>4</b></td><td>Число из двух последних цифр делится на 4.</td><td>316: 16 : 4 = 4.</td></tr>
+      <tr><td><b>5</b></td><td>Последняя цифра 0 или 5.</td><td>175 оканчивается на 5.</td></tr>
+      <tr><td><b>6</b></td><td>Число делится одновременно на 2 и 3.</td><td>126: чётное, сумма цифр 9.</td></tr>
+      <tr><td><b>8</b></td><td>Число из трёх последних цифр делится на 8.</td><td>1128: 128 : 8 = 16.</td></tr>
+      <tr><td><b>9</b></td><td>Сумма всех цифр делится на 9.</td><td>729: 7 + 2 + 9 = 18.</td></tr>
+      <tr><td><b>10</b></td><td>Последняя цифра 0.</td><td>230 оканчивается на 0.</td></tr>
+      <tr><td><b>11</b></td><td>Разность сумм цифр через одну кратна 11.</td><td>121: (1 + 1) − 2 = 0.</td></tr>
+      <tr><td><b>25</b></td><td>Две последние цифры 00, 25, 50 или 75.</td><td>475: 75 : 25 = 3.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Для 4, 8 и 25 проверяйте всё число, если в нём меньше нужного количества цифр. Например, 8 делится на 8, а 5 не делится на 25. Для признака 11 разность двух сумм может быть отрицательной или нулевой; главное, чтобы она делилась на 11 без остатка.</p>
+
+  <h2 id="resheto">Решето Эратосфена и простые числа</h2>
+  <p>Запишите числа от 1 до 100. Зачеркните 1. Обведите 2 и зачеркните остальные числа, кратные 2. Возьмите первое ещё не зачёркнутое число – 3. Обведите его, а остальные кратные 3 зачеркните. Повторите для 5 и 7. Числа, которые не зачёркнуты, простые. До 100 включительно их 25.</p>
+  <p>Почему достаточно дойти до 7? Любое составное число не больше 100 имеет хотя бы один простой делитель не больше 10. Из простых чисел до 10 есть только 2, 3, 5 и 7.</p>
+
+  <h2 id="oshibki">Частые ошибки</h2>
+  <ol>
+    <li><b>Считать 1 простым числом.</b> У единицы только один положительный делитель.</li>
+    <li><b>Считать все нечётные числа простыми.</b> 9, 15 и 21 нечётные, но составные.</li>
+    <li><b>Путать делитель и кратное.</b> 4 – делитель 20, а 20 – кратное 4.</li>
+    <li><b>При НОД брать наибольшие степени.</b> Для НОД нужны только общие множители в наименьших степенях.</li>
+    <li><b>При НОК брать только общие множители.</b> Нужны все простые множители в наибольших степенях.</li>
+    <li><b>Для делимости на 6 проверять лишь чётность.</b> Например, 14 чётное, но не делится на 3 и на 6.</li>
+    <li><b>Для делимости на 4 смотреть только последнюю цифру.</b> 26 оканчивается на чётную цифру, но 26 не делится на 4.</li>
+    <li><b>В алгоритме Евклида принимать последний остаток 0 за НОД.</b> Возьмите последний ненулевой делитель.</li>
+  </ol>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Что значит НОД?</dt>
+    <dd>Наибольший общий делитель, то есть самое большое положительное число, на которое делятся все исходные числа без остатка.</dd>
+
+    <dt>Что значит НОК?</dt>
+    <dd>Наименьшее положительное число, которое делится без остатка на каждое исходное число.</dd>
+
+    <dt>Является ли 1 простым числом?</dt>
+    <dd>Нет, у неё только один положительный делитель, а у простого числа их ровно два.</dd>
+
+    <dt>Может ли НОД быть равен 1?</dt>
+    <dd>Да, например, НОД(8; 15) = 1. Такие два числа называют взаимно простыми.</dd>
+
+    <dt>Как найти НОК, если одно число делится на другое?</dt>
+    <dd>НОК равен большему числу, например НОК(6; 18) = 18.</dd>
+
+    <dt>Что делать, если числа одинаковые?</dt>
+    <dd>Для положительных одинаковых чисел НОД и НОК равны самому числу.</dd>
+
+    <dt>Делится ли 0 на 9?</dt>
+    <dd>Да, 0 : 9 = 0. Но делить на ноль нельзя.</dd>
+
+    <dt>Почему для НОД и НОК нужно вводить положительные числа?</dt>
+    <dd>На странице используются школьные определения для положительных чисел. С нулём существуют отдельные математические соглашения.</dd>
+  </dl>
+
+  <h2>Источники</h2><p><a href="https://encyclopediaofmath.org/wiki/Prime_number" rel="nofollow">Энциклопедия математики: простые числа</a>, <a href="https://encyclopediaofmath.org/wiki/Euclidean_algorithm" rel="nofollow">алгоритм Евклида</a>, <a href="https://encyclopediaofmath.org/wiki/Eratosthenes%2C_sieve_of" rel="nofollow">решето Эратосфена</a>.</p>
+
+  <p class="hint">Что и в каком классе проходят, сверено с программой по математике для <a href="https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf" rel="nofollow">5–9</a> классов.</p>
+
+  <p>Рядом: <a href="../stolbik/">вычисления в столбик</a>, <a href="../drobi/">калькулятор дробей</a>, <a href="../desyatichnye-drobi/">десятичные дроби</a>, <a href="../procenty/">проценты</a>, <a href="../uravneniya/">уравнения с решением</a>, <a href="../perimetr-i-ploshchad/">периметр и площадь</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../rimskie-cifry/">римские цифры</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/nod-nok-stranica.js"></script>
+</body>
+</html>

@@ -7,6 +7,9 @@ import { THEMES } from '../site/js/engine/templates.js';
 
 const SITE = join(import.meta.dirname, '..', 'site');
 
+/** Скрипты самой страницы: в них могут рисоваться блоки с якорем (калькулятор, тренажёр). */
+const skripty = (html) => [...html.matchAll(/js\/([a-z0-9-]+-stranica\.js)/g)].map((m) => readFileSync(join(SITE, 'js', m[1]), 'utf8')).join('\n');
+
 function htmlFiles(dir) {
   const out = [];
   for (const name of readdirSync(dir)) {
@@ -41,7 +44,9 @@ test('все внутренние ссылки и якоря на сайте р�
       }
       if (url.hash && target.endsWith('.html')) {
         const id = decodeURIComponent(url.hash.slice(1));
-        if (!readFileSync(target, 'utf8').includes(`id="${id}"`)) problems.push(`${rel}: нет якоря «${ref}»`);
+        const kuda = readFileSync(target, 'utf8');
+        const est = `id="${id}"`;
+        if (!kuda.includes(est) && !skripty(kuda).includes(est)) problems.push(`${rel}: нет якоря «${ref}»`);
       }
     }
   }

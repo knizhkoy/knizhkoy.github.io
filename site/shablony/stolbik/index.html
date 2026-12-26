@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор в столбик: деление столбиком, умножение | Книжкой</title>
+<meta name="description" content="Вычисления в столбик по клеткам с пояснениями: сложение, вычитание, умножение, деление уголком. Тренажёр, памятка и листы с примерами и ответами для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/matematika.css">
+<link rel="stylesheet" href="../../css/stolbik.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/stolbik/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/stolbik/">
+<meta property="og:title" content="Калькулятор в столбик: деление столбиком, умножение">
+<meta property="og:description" content="Вычисления в столбик по клеткам с пояснениями: сложение, вычитание, умножение, деление уголком. Тренажёр, памятка и листы с примерами и ответами для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-stolbik.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор в столбик: деление столбиком","item":"https://xn--f1adebcpk.xn--p1ai/shablony/stolbik/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор в столбик: деление столбиком</h1>
+
+  <p>Введите числа, чтобы увидеть решение в клетках и объяснение каждого шага. Ниже можно потренироваться и распечатать задания.</p>
+
+  <p>Сразу к нужному: <a href="#stolbik">решение</a>, <a href="#slozhenie">сложение</a>, <a href="#vychitanie">вычитание</a>, <a href="#umnozhenie">умножение</a>, <a href="#delenie">деление</a>, <a href="#listy">примеры распечатать</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="stolbik"><p class="hint">Загружаем…</p></div>
+
+  <figure>
+    <img src="stolbik.webp" width="1200" height="800" alt="На столе листы с примерами в столбик и памятка" loading="lazy">
+    <figcaption>Памятка по делению и листы с примерами.</figcaption>
+  </figure>
+
+  <h2 id="listy">Примеры в столбик распечатать</h2>
+  <p>Листы в клетку, для вычислений оставлено место. Ответы лежат в конце каждого файла.</p>
+
+  <h3 id="pamyatki">Памятки</h3>
+  <p>Повесьте над столом: все шаги на одном примере.</p>
+  <!-- kletki:pamyatki -->
+  <ul class="pics tituly">
+    <li id="stolbik-pamyatka"><a href="stolbik-pamyatka.pdf" download><img src="stolbik-pamyatka.webp" width="480" height="679" alt="Как решать столбиком: четыре действия в клетках, цветная" loading="lazy"><span>Памятка цветная</span></a></li>
+    <li id="stolbik-pamyatka-chb"><a href="stolbik-pamyatka-chb.pdf" download><img src="stolbik-pamyatka-chb.webp" width="480" height="679" alt="Как решать столбиком, чёрно-белая: четыре действия в клетках без цвета" loading="lazy"><span>Памятка чёрно-белая</span></a></li>
+  </ul>
+  <!-- /kletki:pamyatki -->
+
+  <h3 id="primery-slozhenie">Сложение и вычитание</h3>
+  <p>От двузначных чисел до многозначных.</p>
+  <!-- kletki:slozhenie -->
+  <ul class="pics tituly">
+    <li id="stolbik-slozhenie-i-vychitanie"><a href="stolbik-slozhenie-i-vychitanie.pdf" download><img src="stolbik-slozhenie-i-vychitanie.webp" width="480" height="679" alt="Сложение и вычитание: восемь примеров, задания и решения в клетках" loading="lazy"><span>Сложение и вычитание · 8 примеров</span></a></li>
+  </ul>
+  <!-- /kletki:slozhenie -->
+
+  <h3 id="primery-umnozhenie">Умножение</h3>
+  <p>На однозначное и двузначное число.</p>
+  <!-- kletki:umnozhenie -->
+  <ul class="pics tituly">
+    <li id="stolbik-umnozhenie-na-odnoznachnoe"><a href="stolbik-umnozhenie-na-odnoznachnoe.pdf" download><img src="stolbik-umnozhenie-na-odnoznachnoe.webp" width="480" height="679" alt="Умножение на однозначное: восемь примеров, задания и решения в клетках" loading="lazy"><span>Умножение на однозначное · 8 примеров</span></a></li>
+    <li id="stolbik-umnozhenie-na-dvuznachnoe"><a href="stolbik-umnozhenie-na-dvuznachnoe.pdf" download><img src="stolbik-umnozhenie-na-dvuznachnoe.webp" width="480" height="679" alt="Умножение на двузначное: восемь примеров, задания и решения в клетках" loading="lazy"><span>Умножение на двузначное · 8 примеров</span></a></li>
+  </ul>
+  <!-- /kletki:umnozhenie -->
+
+  <h3 id="primery-delenie">Деление</h3>
+  <p>На однозначное и двузначное число, с остатком и без него.</p>
+  <!-- kletki:delenie -->
+  <ul class="pics tituly">
+    <li id="stolbik-delenie-na-odnoznachnoe"><a href="stolbik-delenie-na-odnoznachnoe.pdf" download><img src="stolbik-delenie-na-odnoznachnoe.webp" width="480" height="679" alt="Деление на однозначное: восемь примеров, задания и решения в клетках" loading="lazy"><span>Деление на однозначное · 8 примеров</span></a></li>
+    <li id="stolbik-delenie-s-ostatkom"><a href="stolbik-delenie-s-ostatkom.pdf" download><img src="stolbik-delenie-s-ostatkom.webp" width="480" height="679" alt="Деление с остатком: восемь примеров, задания и решения в клетках" loading="lazy"><span>Деление с остатком · 8 примеров</span></a></li>
+    <li id="stolbik-delenie-na-dvuznachnoe"><a href="stolbik-delenie-na-dvuznachnoe.pdf" download><img src="stolbik-delenie-na-dvuznachnoe.webp" width="480" height="679" alt="Деление на двузначное: восемь примеров, задания и решения в клетках" loading="lazy"><span>Деление на двузначное · 8 примеров</span></a></li>
+  </ul>
+  <!-- /kletki:delenie -->
+
+  <h3 id="primery-desyatichnye">Десятичные дроби</h3>
+  <p>Те же действия, только с запятой.</p>
+  <!-- kletki:desyatichnye -->
+  <ul class="pics tituly">
+    <li id="stolbik-desyatichnye-drobi"><a href="stolbik-desyatichnye-drobi.pdf" download><img src="stolbik-desyatichnye-drobi.webp" width="480" height="679" alt="Десятичные дроби: восемь примеров, задания и решения в клетках" loading="lazy"><span>Десятичные дроби · 8 примеров</span></a></li>
+  </ul>
+  <!-- /kletki:desyatichnye -->
+
+  <h2 id="pravila">Как считать столбиком</h2>
+  <h3 id="slozhenie">Сложение в столбик</h3>
+  <p>Запишите целые числа так, чтобы единицы стояли под единицами, десятки под десятками, сотни под сотнями. Складывайте справа налево. Если сумма цифр разряда не меньше 10, запишите цифру единиц этой суммы в ответ, остальное перенесите в следующий разряд.</p>
+  <p class="mt-primer">487 + 236 = 723. Единицы: 7 + 6 = 13, пишем 3, переносим 1 десяток. Десятки: 8 + 3 + 1 = 12, пишем 2, переносим 1 сотню. Сотни: 4 + 2 + 1 = 7. Ответ: 723.</p>
+
+  <h3 id="neskolko-slagaemyh">Несколько слагаемых</h3>
+  <p>Запишите все слагаемые по разрядам. В каждом столбце сложите все цифры вместе с переносом из предыдущего разряда. Перенос может быть больше единицы. Если после последнего разряда ещё есть перенос, запишите его слева.</p>
+  <p class="mt-primer">38 + 27 + 69 + 46 = 180. Сумма единиц 8 + 7 + 9 + 6 = 30: пишем 0, переносим 3 десятка. Десятки: 3 + 2 + 6 + 4 + 3 = 18, значит, ответ 180.</p>
+
+  <h3 id="vychitanie">Вычитание в столбик</h3>
+  <p>Запишите уменьшаемое сверху, вычитаемое под ним по разрядам. Вычитайте справа налево. Если в данном разряде верхняя цифра меньше нижней, разменяйте одну единицу старшего разряда на десять единиц текущего.</p>
+  <p class="mt-primer">532 − 178 = 354. В единицах 2 меньше 8, разменяем 1 десяток: 12 − 8 = 4, остаётся 2 десятка. В десятках 2 меньше 7, разменяем сотню: 12 − 7 = 5, остаётся 4 сотни. Сотни: 4 − 1 = 3.</p>
+  <p>Если слева стоит ноль, продолжайте идти влево до разряда, из которого можно взять единицу. Разменивайте её последовательно. Например, 1000 − 467 = 533: после размена остаются 9 сотен, 9 десятков и 10 единиц.</p>
+
+  <h3 id="umnozhenie">Умножение в столбик</h3>
+  <p>Запишите множители по правому краю. Умножайте верхнее число на каждую цифру нижнего, начиная с единиц. Каждое промежуточное произведение записывайте с учётом разряда этой цифры. Затем сложите промежуточные произведения.</p>
+  <p class="mt-primer">36 · 24 = 864. Сначала 36 · 4 = 144, затем 36 · 20 = 720. В столбике строчка 72 сдвинута на один разряд влево и означает 720. Сумма: 144 + 720 = 864.</p>
+
+  <h3 id="delenie">Деление уголком</h3>
+  <p>Запишите делимое слева, делитель справа. Выберите первую часть делимого, которая не меньше делителя. Найдите, сколько раз в ней помещается делитель, запишите цифру частного, умножьте её на делитель и вычтите. Снесите следующую цифру делимого и повторяйте.</p>
+  <p class="mt-primer">936 : 4 = 234. 9 : 4 содержит 2 целых, 2 · 4 = 8, остаток 1. Сносим 3, получаем 13: 3 · 4 = 12, остаток 1. Сносим 6, получаем 16: 4 · 4 = 16, остаток 0.</p>
+  <p>Если после сноса цифры неполное делимое меньше делителя, запишите 0 в соответствующий разряд частного. Например, 408 : 4 = 102, а не 12. Если делимое меньше делителя, целое частное равно 0.</p>
+
+  <h3 id="delenie-s-ostatkom">Деление с остатком</h3>
+  <p>После последней цифры делимого остановитесь, если нужен ответ с остатком. Остаток неотрицателен и меньше делителя. Проверьте: делитель · целое частное + остаток = делимое.</p>
+  <p class="mt-primer">47 : 6 = 7 (ост. 5). Проверка: 6 · 7 + 5 = 47.</p>
+
+  <h3 id="slozhenie-desyatichnyh">Сложение и вычитание десятичных дробей</h3>
+  <p>Поставьте запятую под запятой, недостающие дробные разряды при необходимости дополните нулями. Выполняйте действие как с целыми числами, не смещая запятую.</p>
+  <p class="mt-primer">3,7 + 1,25 = 4,95, потому что 3,7 = 3,70. При вычитании 8 − 2,45 запишите 8,00 и получите 5,55.</p>
+
+  <h3 id="umnozhenie-desyatichnyh">Умножение и деление десятичных дробей</h3>
+  <p>При умножении временно не учитывайте запятые. В произведении справа отделите столько десятичных знаков, сколько всего было в обоих множителях. 1,2 · 0,35: 12 · 35 = 420, всего три десятичных знака, поэтому 0,420 = 0,42.</p>
+  <p>Если делитель – десятичная дробь, умножьте делимое и делитель на одну и ту же степень десяти, чтобы делитель стал целым. Например, 4,2 : 0,6 = 42 : 6 = 7. Когда переходите к дробным разрядам делимого, ставьте запятую в частном. Сносите имеющиеся цифры, а когда они закончились, при необходимости дописывайте нули к остатку. 5 : 4 = 1,25. У числа 1 : 3 нет конечного десятичного частного: при двух знаках калькулятор выдаёт 0,33 без округления, и проверка с точным остатком даёт 3 · 0,33 + 0,01 = 1.</p>
+
+  <h2 id="klass">В каком классе учат</h2>
+  <p>Во 2 классе учат письменное сложение и вычитание в пределах 100, в 3 классе – в пределах 1000 и первые письменные умножение и деление на однозначное число. В 4 классе осваивают письменные действия с многозначными числами, умножение и деление на однозначное и двузначное число, деление с остатком. В 5 классе изучают десятичные дроби и действия с ними. Более длинные множители, дополнительные слагаемые и сложные случаи – дополнительная практика по мере готовности ребёнка.</p>
+
+  <h2 id="oshibki">Частые ошибки</h2>
+  <ol>
+    <li><b>Числа записаны по левому краю.</b> Проверьте единицы, десятки и сотни или, для дробей, положение запятых.</li>
+    <li><b>Забыли перенос при сложении.</b> Например, 39 + 27: после 9 + 7 = 16 надо перенести 1 десяток. Ответ 66.</li>
+    <li><b>Забыли уменьшить старший разряд после займа.</b> Например, в 62 − 28 после займа остаётся 5 десятков; ответ 34.</li>
+    <li><b>Промежуточные произведения не сдвинуты.</b> При умножении на десятки каждую цифру этого произведения сдвиньте на одну клетку влево относительно единиц.</li>
+    <li><b>Пропущен ноль в частном.</b> При 408 : 4 между 1 и 2 нужно записать 0. Ответ 102.</li>
+    <li><b>При делении забыли, что остаток должен быть меньше делителя.</b> Если остаток равен делителю или превышает его, цифра частного выбрана слишком маленькая.</li>
+    <li><b>Перепутали число дробных знаков при умножении.</b> Например, 0,3 · 0,2 = 0,06, а не 0,6.</li>
+    <li><b>Частное, у которого цифры после запятой просто оборвали, приняли за округлённое или точное.</b> Если остался остаток, ответ ещё не точный.</li>
+  </ol>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Обязательно ли записывать вычисления в столбик?</dt>
+    <dd>Нет, многие короткие примеры удобнее решать устно. Письменный способ нужен, когда трудно удержать все разряды и промежуточные результаты в уме.</dd>
+
+    <dt>Что означает «занять десяток»?</dt>
+    <dd>Одну единицу старшего разряда разменивают на десять единиц младшего. При этом значение уменьшаемого не меняется.</dd>
+
+    <dt>Что делать, если при вычитании слева ноль?</dt>
+    <dd>Найдите слева ближайший разряд, где есть ненулевая цифра, и последовательно выполните размен до нужного разряда. Проверьте, что в каждом затронутом разряде учтён размен.</dd>
+
+    <dt>Можно ли складывать больше двух чисел?</dt>
+    <dd>Да. В калькуляторе можно задать до пяти слагаемых; в тетради их можно записать по разрядам друг под другом.</dd>
+
+    <dt>Почему при умножении вторая строчка сдвинута?</dt>
+    <dd>Она показывает умножение на цифру десятков, а не единиц. Например, при 36 · 24 вторая строчка означает 36 · 20 = 720.</dd>
+
+    <dt>Как проверить деление с остатком?</dt>
+    <dd>Умножьте делитель на целое частное и прибавьте остаток. Должно получиться делимое, а остаток должен быть меньше делителя.</dd>
+
+    <dt>Чем десятичное частное отличается от частного с остатком?</dt>
+    <dd>В первом случае делят дальше, после запятой: 7 : 2 = 3,5. Во втором останавливаются на целой части и пишут остаток: 7 : 2 = 3 (ост. 1).</dd>
+
+    <dt>Что делать, если ребёнок постоянно ошибается в столбике?</dt>
+    <dd>Попробуйте записать вычисление на клетчатой бумаге крупнее и разобрать только одно действие за раз. Найдите первый неверный шаг, а не пересчитывайте всё подряд; затем проверьте результат обратным действием.</dd>
+  </dl>
+
+  <p class="hint">Что и в каком классе проходят, сверено с программой по математике для <a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_matematika_1-4.pdf" rel="nofollow">1–4</a> и <a href="https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf" rel="nofollow">5–9</a> классов.</p>
+
+  <p>Рядом: <a href="../drobi/">калькулятор дробей</a>, <a href="../desyatichnye-drobi/">десятичные дроби</a>, <a href="../procenty/">проценты</a>, <a href="../uravneniya/">уравнения с решением</a>, <a href="../perimetr-i-ploshchad/">периметр и площадь</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../nod-i-nok/">НОД и НОК</a>, <a href="../rimskie-cifry/">римские цифры</a>, <a href="../tablica-umnozheniya/">таблица умножения</a>, <a href="../primery-1-klass/">примеры для первоклассников</a>.</p>
+
+  <div class="cta">
+    <p>Отправьте страницу тому, кто сейчас делает с ребёнком уроки: по шагам объяснить проще.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/stolbik-stranica.js"></script>
+</body>
+</html>

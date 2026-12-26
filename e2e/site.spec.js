@@ -2814,6 +2814,38 @@ test('Таблица Менделеева: карточка, поиск, мол�
   await page.locator('#tr-knopki button').click(); await expect(page.locator('#tr-itog')).toContainText('читают');
 });
 
+for (const [papka, blok, vvod, gde, otvet] of [
+  ['stolbik/', '#stolbik', [['#st-n0','408'],['#st-n1','4']], '#st-result', 'Ответ: 102'],
+  ['procenty/', '#pr-interaktiv', [['#pr-fields input >> nth=0','20'],['#pr-fields input >> nth=1','50']], '#pr-result', 'Ответ: 10'],
+  ['desyatichnye-drobi/', '#desyatichnye', [['#de-a','7,5'],['#de-b','0,25']], '#de-result', 'Ответ: 7,75'],
+  ['perimetr-i-ploshchad/', '#perimetr', [['#pp-fields input >> nth=0','8'],['#pp-fields input >> nth=1','3']], '#pp-result', 'Площадь: 24 см²'],
+  ['edinicy-izmereniya/', '#edinicy', [['#ed-com-value','2 ч 15 мин = ? мин']], '#ed-com-result', 'Ответ: 135 мин'],
+  ['nod-i-nok/', '#nod-nok', [['#nn-form input >> nth=0','12'],['#nn-form input >> nth=1','18']], '#nn-result', 'НОД(12; 18) = 6; НОК(12; 18) = 36'],
+  ['priznaki-delimosti/', '#delimost', [['#del-chislo','1128']], '#del-result', '1128 делится на 2, 3, 4, 6, 8'],
+  ['tablica-kvadratov/', '#kvadraty', [['#kv-a','25']], '#kv-result', 'Ответ: 625'],
+  ['formuly-sokrashchennogo-umnozheniya/', '#fsu', [['#fsu-calc input >> nth=0','(x+3)^2']], '#fsu-result', 'x² + 6x + 9'],
+  ['zadachi-na-dvizhenie/', '#dvizhenie', [], '#dv-result', 'Ответ: 30 км'],
+  ['sklonenie-sushchestvitelnyh/', '#sklonenie', [['#sk-word','лошадь']], '#sk-result', '3-е склонение'],
+  ['spryazhenie-glagolov/', '#spryazhenie', [['#spr-word','хотеть']], '#spr-result', 'разноспрягаемый'],
+  ['nepravilnye-glagoly/', '#glagoly', [['#glag-query','went']], '#glag-results', 'gone'],
+  ['tablica-rastvorimosti/', '#rastvorimost', [], '#rast-result', 'карбонат кальция'],
+]) test(`${papka} считает и показывает тренажёр`, async ({ page }) => {
+  await page.goto(`shablony/${papka}`);
+  await expect(page.locator(blok)).toHaveAttribute('data-gotovo', '1');
+  for (const [pole, chto] of vvod) await page.fill(pole, chto);
+  await expect(page.locator(gde)).toContainText(otvet);
+  await expect(page.locator('#tr-schet')).toContainText('Задание 1 из');
+});
+
+test('Столбик, склонение, глаголы, движение: свои листы скачиваются', async ({ page }) => {
+  for (const [papka, blok, knopka, imya] of [['stolbik/', '#stolbik', '#st-print-form [type="submit"]', 'Вычисления столбиком.pdf'], ['sklonenie-sushchestvitelnyh/', '#sklonenie', '#sk-print-form [type="submit"]', 'Упражнения на склонение.pdf'], ['nepravilnye-glagoly/', '#glagoly', '#glag-pdf', 'Неправильные глаголы.pdf']]) {
+    await page.goto(`shablony/${papka}`); await expect(page.locator(blok)).toHaveAttribute('data-gotovo', '1');
+    await page.locator(blok).evaluate((e) => e.querySelectorAll('details').forEach((x) => { x.open = true; }));
+    await expect(page.locator(`${blok} svg[viewBox="0 0 210 297"]`).first()).toBeVisible();
+    const [f, listov] = await skachat(page, page.locator(knopka)); expect(f).toBe(imya); expect(listov).toBeGreaterThan(1);
+  }
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -3073,7 +3105,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva', 'stolbik', 'procenty', 'desyatichnye-drobi', 'perimetr-i-ploshchad', 'edinicy-izmereniya', 'nod-i-nok', 'priznaki-delimosti', 'tablica-kvadratov', 'formuly-sokrashchennogo-umnozheniya', 'zadachi-na-dvizhenie', 'sklonenie-sushchestvitelnyh', 'spryazhenie-glagolov', 'nepravilnye-glagoly', 'tablica-rastvorimosti'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

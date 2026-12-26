@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { procentOt, chisloPo, skolkoProcentov, izmenenie, uvelichit, umenshit } from '../site/js/engine/procenty.js';
+import { tekst } from '../site/js/engine/drob-pokaz.js';
+import { razborProcentov,vzyat,varianty,diagramWidths } from '../site/js/procenty-stranica.js';
+import { listyProcenty,pamyatkaProcenty,gotovyeProcenty,GOTOVYE_ZADACHI,ZADACHI } from '../site/js/engine/procenty-list.js';
+const fmt=r=>tekst(r.otvet);
+test('процент от числа',()=>assert.equal(fmt(procentOt(15,80)),'12'));
+test('число по проценту',()=>assert.equal(fmt(chisloPo(20,16)),'80'));
+test('сколько процентов',()=>assert.equal(fmt(skolkoProcentov(18,40)),'45 %'));
+test('рост и снижение',()=>{assert.equal(fmt(izmenenie(80,100)),'25 %');assert.equal(fmt(izmenenie(100,80)),'−20 %')});
+test('скидка и наценка',()=>{assert.equal(fmt(uvelichit(800,25)),'1000');assert.equal(fmt(umenshit(1200,15)),'1020')});
+test('нулевой знаменатель',()=>{assert.throws(()=>skolkoProcentov(1,0));assert.throws(()=>chisloPo(0,1))});
+test('два способа',()=>{for(const [k,a,b] of [['ot',15,80],['po',20,16],['skolko',18,40],['izmen',80,100],['skidka',1200,15],['nacenka',800,25],['plus',400,15],['minus',400,15]]){const r=razborProcentov(k,a,b);assert.ok(r.first.length&&r.second.length);assert.ok(diagramWidths(r.base,r.part));}});
+test('варианты тренажёра',()=>{for(const q of vzyat('vse',80,()=>.42)){const a=varianty(q.k,q.a,q.b);assert.equal(a.filter(x=>x.verno).length,1);assert.equal(new Set(a.map(x=>x.t)).size,3)}});
+test('готовые листы и ответы',()=>{for(let i=0;i<3;i++){const p=gotovyeProcenty(i);assert.equal(p.length,2);for(const [,eq,a] of GOTOVYE_ZADACHI[i].items){assert.ok(eq&&a);assert.ok(p[1].some(t=>t.t==='Ответ: '+a));}assert.ok(p[1].some(t=>t.c==='#c2185b'));}});
+test('памятки и таблица',()=>{assert.equal(pamyatkaProcenty().length,1);assert.equal(pamyatkaProcenty(false).length,1);assert.equal(listyProcenty({vid:'tablica'}).length,1)});
+test('свои листы',()=>{assert.equal(ZADACHI.length,60);const p=listyProcenty({vid:'zadachi',kolichestvo:5,otvety:true});assert.equal(p.length,6);assert.throws(()=>listyProcenty({kolichestvo:61}));});
+
+test('единая подпись и номера',()=>{for(const vid of ['pamyatka','tablica','zadachi']){for(const p of listyProcenty({vid,kolichestvo:2,svoi:true,otvety:true}))assert.equal(p.filter(x=>x.t==='книжкой.рф').length,1);for(const p of listyProcenty({vid,kolichestvo:2}))assert.ok(!p.some(x=>x.t==='книжкой.рф'));}for(let i=0;i<3;i++)for(const p of gotovyeProcenty(i))assert.equal(p.filter(x=>/^\d+\)$/.test(x.t)).length,8);});

@@ -1,0 +1,23 @@
+#delimost:not([data-gotovo]) { min-height: 440px; }
+#delimost, #delimost * { box-sizing: border-box; }
+#delimost { min-width:0; overflow-wrap:anywhere; }
+#delimost [hidden] { display:none!important; }
+#delimost .del-panel, #delimost .del-choices > * { min-width:0; }
+#delimost .del-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr)); gap:8px; }
+#delimost label { display:block; font-size:.9em; }
+#delimost input, #delimost select { width:100%;min-width:0;min-height:44px;font:inherit;padding:6px 8px; }
+#delimost .btn, #delimost summary { min-height:44px; }
+#delimost .btn { max-width:100%;white-space:normal;overflow-wrap:anywhere;margin:0; }
+#delimost .del-answer { font-size:clamp(1.15rem,4.5vw,1.55rem);margin:0 0 10px; }
+#delimost .del-results { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px;align-items:start; }
+#delimost details { min-width:0;margin:0; }
+#delimost summary { padding:10px 4px;cursor:pointer; }
+#delimost summary strong { margin-left:4px; }
+#delimost details p, #delimost details ol { font-size:.95em; }
+#delimost details ol { padding-left:1.3em; }
+#delimost .sostav-knopki { display:flex;flex-wrap:wrap;gap:8px; }
+#delimost .del-choices .btn { width:100%; }
+#delimost #tr-pole { font-size:clamp(1.05rem,4vw,1.4rem); }
+#delimost input[type=checkbox] { width:22px;min-height:22px; }
+.del-table-scroll { overflow-x:auto;max-width:100%; }
+.del-table-scroll table { min-width:560px; }
