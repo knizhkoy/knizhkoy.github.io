@@ -1,0 +1,156 @@
+// Памятки по английской грамматике: таблицы «+ / − / ?» по лицам. Отсюда же их берёт страница. Лист – список частей из list.js.
+import { shirina } from './shirina.js';
+import { PRONOUNS } from './gram.js';
+
+const T = '#222222'; const G = '#666666'; const R = '#c2185b';
+const FON = { '+': '#e3f4df', '−': '#fde4e4', '?': '#e2eefc', z: '#ffe48a', s: '#fff8df' };
+const r1 = (n) => Math.round(n * 100) / 100;
+
+/** kogda – подзаголовок; bloki – таблицы [заголовок, столбцы, строки + − ? и ответ]; pravila – [что, примеры]; slova – подсказки. */
+export const MEMO = {
+  'present-simple': {
+    kogda: 'Привычки, расписание и то, что верно всегда',
+    bloki: [['', ['I, you, we, they', 'he, she, it'], [['I play chess.', 'She plays chess.'], ["I don't play chess.", "She doesn't play chess."], ['Do you play chess?', 'Does she play chess?'], ["Yes, I do. No, I don't.", "Yes, she does. No, she doesn't."]]]],
+    zag: 'Как прибавить -s', pravila: [['почти всегда -s', 'read – reads, help – helps'], ['после -s, -sh, -ch, -x', 'wash – washes, fix – fixes'], ['согласная + y', 'try – tries, study – studies'], ['гласная + y', 'play – plays, stay – stays'], ['запомнить', 'go – goes, do – does, have – has']],
+    slova: ['always – всегда', 'usually – обычно', 'often – часто', 'sometimes – иногда', 'never – никогда', 'every day – каждый день'],
+  },
+  'present-continuous': {
+    kogda: 'Действие идёт прямо сейчас или в эти дни',
+    bloki: [['', ['I', 'he, she, it', 'you, we, they'], [['I am reading.', 'He is reading.', 'They are reading.'], ["I'm not reading.", "He isn't reading.", "They aren't reading."], ['Am I reading?', 'Is he reading?', 'Are they reading?'], ["Yes, I am. No, I'm not.", "Yes, he is. No, he isn't.", "Yes, they are. No, they aren't."]]]],
+    zag: 'Как прибавить -ing', pravila: [['почти всегда -ing', 'work – working, play – playing'], ['немая e выпадает', 'make – making, write – writing'], ['согласная удваивается', 'run – running, swim – swimming'], ['ie меняется на y', 'lie – lying, tie – tying'], ['две e остаются', 'see – seeing, agree – agreeing']],
+    slova: ['now – сейчас', 'right now – прямо сейчас', 'at the moment – в этот момент', 'Look! – Смотри!', 'Listen! – Послушай!', 'this week – на этой неделе'],
+  },
+  'past-simple': {
+    kogda: 'Было и закончилось: вчера, в прошлом году',
+    bloki: [['', ['правильный глагол: -ed', 'неправильный: 2-я форма'], [['We played chess.', 'We went home.'], ["We didn't play chess.", "We didn't go home."], ['Did you play chess?', 'Did you go home?'], ["Yes, we did. No, we didn't.", "Yes, we did. No, we didn't."]]]],
+    zag: 'Как прибавить -ed', pravila: [['почти всегда -ed', 'help – helped, wash – washed'], ['на конце e', 'bake – baked, like – liked'], ['согласная + y', 'carry – carried, study – studied'], ['согласная удваивается', 'stop – stopped, plan – planned'], ['после did', 'начальная форма: did go, did play']],
+    slova: ['yesterday – вчера', 'last week – на прошлой неделе', 'two days ago – два дня назад', 'in 2020 – в 2020 году', 'last summer – прошлым летом', 'when I was five – когда мне было пять'],
+  },
+  'present-perfect': {
+    kogda: 'Сделано к этому моменту, виден результат или опыт',
+    bloki: [['', ['I, you, we, they', 'he, she, it'], [['I have finished.', 'She has finished.'], ["I haven't finished.", "She hasn't finished."], ['Have you finished?', 'Has she finished?'], ["Yes, I have. No, I haven't.", "Yes, she has. No, she hasn't."]]]],
+    zag: 'Третья форма глагола', pravila: [['правильные: -ed', 'play – played, wash – washed'], ['неправильные', 'see – seen, write – written, do – done'], ['for – сколько', 'for two years, for a week'], ['since – с какого времени', 'since Monday, since 2020'], ['с yesterday нельзя', 'I saw it yesterday. – Past Simple']],
+    slova: ['already – уже', 'just – только что', 'yet – ещё не, уже?', 'ever – когда-нибудь', 'never – никогда', 'so far – до сих пор'],
+  },
+  'future-simple': {
+    kogda: 'Решил прямо сейчас, обещаю или думаю, что так будет',
+    bloki: [['', ['решение, обещание', 'предсказание'], [['I will help you.', 'It will rain soon.'], ["I won't be late.", "It won't rain today."], ['Will you help me?', 'Will it rain today?'], ["Yes, I will. No, I won't.", "Yes, it will. No, it won't."]]]],
+    zag: 'Что запомнить', pravila: [['форма одна для всех', 'I will go, he will go, they will go'], ['сокращения', "I will = I'll, will not = won't"], ['после if и when', 'I will call you when I arrive.'], ['план, намерение', 'I am going to visit Lucy.'], ['уже договорились', 'I am meeting Ben at five.']],
+    slova: ['tomorrow – завтра', 'next week – на следующей неделе', 'soon – скоро', 'in two days – через два дня', 'I think – я думаю', 'probably – наверное'],
+  },
+  'glagol-to-be': {
+    kogda: 'Быть, находиться, являться',
+    bloki: [['Сейчас', ['I', 'he, she, it', 'you, we, they'], [['I am ready.', 'She is ready.', 'We are ready.'], ["I'm not ready.", "She isn't ready.", "We aren't ready."], ['Am I ready?', 'Is she ready?', 'Are you ready?'], ["Yes, I am. No, I'm not.", "Yes, she is. No, she isn't.", "Yes, we are. No, we aren't."]]],
+      ['В прошлом', ['I, he, she, it', 'you, we, they'], [['I was at home.', 'They were at home.'], ["I wasn't at home.", "They weren't at home."], ['Was he at home?', 'Were they at home?'], ["Yes, he was. No, he wasn't.", "Yes, they were. No, they weren't."]]]],
+    zag: 'Коротко', pravila: [["I'm = I am", "you're = you are, it's = it is"], ['мне восемь лет', 'I am eight.'], ['do и does не нужны', 'Are you ready? – а не «Do you are ready?»']], slova: [],
+  },
+};
+/** Таблица 12 времён: строки – вид, столбцы – прошлое, настоящее, будущее. */
+export const VREMENA = [
+  ['Simple', 'факт, привычка', ['Past Simple', 'I played.', "I didn't play.", 'Did you play?', 'yesterday, last week'], ['Present Simple', 'I play.', "I don't play.", 'Do you play?', 'every day, often'], ['Future Simple', 'I will play.', "I won't play.", 'Will you play?', 'tomorrow, soon']],
+  ['Continuous', 'в процессе', ['Past Continuous', 'I was playing.', "I wasn't playing.", 'Were you playing?', 'at five yesterday'], ['Present Continuous', 'I am playing.', "I'm not playing.", 'Are you playing?', 'now, at the moment'], ['Future Continuous', 'I will be playing.', "I won't be playing.", 'Will you be playing?', 'at five tomorrow']],
+  ['Perfect', 'уже готово', ['Past Perfect', 'I had played.', "I hadn't played.", 'Had you played?', 'before he came'], ['Present Perfect', 'I have played.', "I haven't played.", 'Have you played?', 'already, just, yet'], ['Future Perfect', 'I will have played.', "I won't have played.", 'Will you have played?', 'by five tomorrow']],
+  ['Perfect Continuous', 'сколько длится', ['Past Perfect Continuous', 'I had been playing.', "I hadn't been playing.", 'Had you been playing?', 'for an hour before that'], ['Present Perfect Continuous', 'I have been playing.', "I haven't been playing.", 'Have you been playing?', 'for an hour, since five'], ['Future Perfect Continuous', 'I will have been playing.', "I won't have been playing.", 'Will you have been playing?', 'for an hour by then']],
+];
+export const MNOZH = [
+  ['+ s', 'почти все слова', 'a cat – cats, a book – books'],
+  ['+ es', 'после -s, -sh, -ch, -x', 'a box – boxes, a dish – dishes'],
+  ['y → ies', 'согласная + y', 'a baby – babies, a city – cities'],
+  ['y + s', 'гласная + y', 'a toy – toys, a key – keys'],
+  ['f → ves', 'многие слова на -f, -fe', 'a wolf – wolves, a knife – knives'],
+  ['o + es', 'некоторые слова на -o', 'a tomato – tomatoes, a hero – heroes'],
+];
+export const ISKL = ['a man – men', 'a woman – women', 'a child – children', 'a person – people', 'a tooth – teeth', 'a foot – feet', 'a goose – geese', 'a mouse – mice', 'a sheep – sheep', 'a fish – fish'];
+export const ARTIKLI = [
+  ['a', 'один из многих, дальше согласный звук', ['a cat, a red apple', 'a university (звук «ю»)'], '+'],
+  ['an', 'один из многих, дальше гласный звук', ['an apple, an old bag', 'an hour (h не читается)'], '?'],
+  ['the', 'понятно, какой именно, или он один такой', ['Close the door. The sun is hot.', 'I saw a dog. The dog was big.'], 'z'],
+  ['–', 'говорим вообще; имена и города; есть my, this', ['I like apples. I drink milk.', 'Kate lives in London. My cat.'], '−'],
+];
+
+const fit = (t, w, max, b = true) => Math.min(max, (w / shirina(t, 1, b)) * 0.98);
+const box = (p, x, y, w, h, fill, stroke = '#999999', lw = 0.35) => p.push({ d: `M0 0H${r1(w)}V${r1(h)}H0Z`, m: [r1(x), r1(y), 1], fill, stroke, lw });
+const mid = (p, t, x, y, size, c = T) => p.push({ t, x: r1(x), y: r1(y), size: r1(size), c });
+const lev = (p, t, x, y, size, c = T, zhirno = false) => p.push({ t, x: r1(x), y: r1(y), size: r1(size), c, sleva: true, zhirno });
+const shapka = (p, t, sub, W) => { mid(p, t, W / 2, 21, fit(t, W - 24, 10.5)); mid(p, sub, W / 2, 29.5, fit(sub, W - 24, 5.4), G); };
+const novyy = (W, H) => Object.assign([], { width: W, height: H });
+
+function blok(p, [zag, kol, ryady], y, hh, bw) {
+  const X = 12; const Z = 14; const w = (186 - Z) / kol.length; const f = (k) => (bw ? '#ffffff' : FON[k]);
+  if (zag) { lev(p, zag, X, y + 5.6, 6.6, T, true); y += 8.4; }
+  box(p, X, y, 186, 10, bw ? '#e8e8e8' : FON.z);
+  const zs = Math.min(...kol.map((t) => fit(t, w - 6, 6))); kol.forEach((t, i) => mid(p, t, X + Z + w * (i + 0.5), y + 7, zs)); y += 10;
+  const razm = Math.min(...ryady.slice(0, 3).flat().map((t) => fit(t, w - 6, 8.6)));
+  const mel = Math.min(...ryady[3].map((t) => fit(t, w - 5, 5.2, false)));
+  ['+', '−', '?'].forEach((z, i) => {
+    const h = hh + (i === 2 ? 7 : 0); box(p, X, y, 186, h, f(z)); box(p, X, y, Z, h, f(z)); mid(p, z, X + Z / 2, y + h / 2 + 4, 12);
+    kol.forEach((_, k) => {
+      if (k) p.push({ d: `M0 0V${r1(h)}`, m: [r1(X + Z + w * k), r1(y), 1], stroke: '#999999', lw: 0.35 });
+      mid(p, ryady[i][k], X + Z + w * (k + 0.5), y + hh / 2 + razm * 0.34, razm);
+      if (i === 2) { const m = ryady[3][k]; const s = shirina(m, mel); lev(p, m, X + Z + w * (k + 0.5) - s / 2, y + h - 3.4, mel, G); }
+    });
+    y += h;
+  });
+  return y;
+}
+function vremya(id, nazv, bw) {
+  const d = MEMO[id]; const p = novyy(210, 297); shapka(p, nazv, d.kogda, 210);
+  const dva = d.bloki.length > 1; let y = 36;
+  for (const b of d.bloki) y = blok(p, b, y, dva ? 19.5 : 26, bw) + (dva ? 7 : 8);
+  lev(p, d.zag, 12, y + 5, 6.6, T, true); y += 9;
+  const niz = 283 - (d.slova.length ? 40 : 0); const h = Math.min(14, (niz - y) / d.pravila.length);
+  d.pravila.forEach(([a, b], i) => { box(p, 12, y, 186, h, bw || i % 2 ? '#ffffff' : FON.s); lev(p, a, 15, y + h / 2 + 1.9, fit(a, 60, 5.4, false)); lev(p, b, 80, y + h / 2 + 2, fit(b, 114, 5.9), T, true); y += h; });
+  if (d.slova.length) {
+    y += 8; lev(p, 'Слова-подсказки', 12, y + 1, 6.6, T, true); y += 9.5; const sh = (283 - y) / 3;
+    d.slova.forEach((t, i) => { const [a, b] = t.split(' – '); const x = 12 + (i % 2) * 94; const yy = y + Math.floor(i / 2) * sh; const s = fit(`${a} – ${b}`, 90, 5.6); lev(p, a, x, yy, s, bw ? T : R, true); lev(p, `– ${b}`, x + shirina(a, s, true) + s * 0.3, yy, s); });
+  }
+  return p;
+}
+function vremena(bw) {
+  const p = novyy(297, 210); mid(p, 'Времена в английском языке', 148.5, 18, 9.5);
+  const X = 10; const Z = 37; const w = (277 - Z) / 3; let y = 24;
+  box(p, X, y, 277, 9, bw ? '#e8e8e8' : FON.z); ['Past – прошлое', 'Present – настоящее', 'Future – будущее'].forEach((t, i) => mid(p, t, X + Z + w * (i + 0.5), y + 6.4, 6)); y += 9;
+  const h = 39.7; const cv = ['+', '?', 's', '−'];
+  VREMENA.forEach(([vid, chto, ...tri], i) => {
+    box(p, X, y, 277, h, bw ? '#ffffff' : FON[cv[i]]); box(p, X, y, Z, h, bw ? '#f3f3f3' : FON[cv[i]]);
+    const sl = vid.split(' '); sl.forEach((t, k) => mid(p, t, X + Z / 2, y + h / 2 - (sl.length > 1 ? 5 : 1) + k * 7, 6.2)); mid(p, chto, X + Z / 2, y + h / 2 + (sl.length > 1 ? 9.5 : 6.5), fit(chto, Z - 3, 4.4, false), G);
+    tri.forEach(([n, a, b, c, s], k) => {
+      const x = X + Z + w * k; if (k) p.push({ d: `M0 0V${h}`, m: [r1(x), r1(y), 1], stroke: '#999999', lw: 0.35 });
+      lev(p, n, x + 4, y + 7, fit(n, w - 8, 5), bw ? T : R, true);
+      [['+', a], ['−', b], ['?', c]].forEach(([z, t], j) => { const yy = y + 14.6 + j * 7.2; mid(p, z, x + 6, yy, 6); lev(p, t, x + 11, yy, fit(t, w - 14, 6), T, j === 0); });
+      lev(p, s, x + 4, y + h - 3.2, fit(s, w - 8, 4.6, false), G);
+    });
+    y += h;
+  });
+  return p;
+}
+function mestoim(bw) {
+  const p = novyy(297, 210); mid(p, 'Местоимения в английском', 148.5, 18, 9.5);
+  const kol = [['кто?', 'I run.', 46], ['кого? кому?', 'Look at me.', 46], ['чей? + предмет', 'my bag', 46], ['чей? без предмета', 'It is mine.', 46], ['сам, себя', 'I did it myself.', 59], ['перевод', '', 34]];
+  let x = 10; let y = 24; kol.forEach(([a, b, w]) => { box(p, x, y, w, 17, bw ? '#e8e8e8' : FON.z); mid(p, a, x + w / 2, y + (b ? 7 : 10.4), fit(a, w - 4, 5.6)); if (b) mid(p, b, x + w / 2, y + 13.6, 4.8, G); x += w; });
+  y += 17; const h = 17.2;
+  PRONOUNS.forEach((r, i) => { let xx = 10; r.forEach((t, k) => { const w = kol[k][2]; box(p, xx, y, w, h, bw || i % 2 ? '#ffffff' : FON.s); mid(p, t, xx + w / 2, y + h / 2 + 2.7, fit(t, w - 5, k === 5 ? 6 : 8), k === 5 ? G : T); xx += w; }); y += h; });
+  y += 9; const uk = [['this', 'этот, рядом'], ['these', 'эти, рядом'], ['that', 'тот, дальше'], ['those', 'те, дальше']];
+  uk.forEach(([a, b], i) => { const xx = 10 + i * 69.25; box(p, xx, y - 5, 69.25, 17, bw ? '#ffffff' : FON[i % 2 ? '?' : '+']); lev(p, a, xx + 5, y + 6.3, 8, T, true); lev(p, b, xx + 33, y + 6, fit(b, 33, 5), G); });
+  mid(p, "it's = it is – это есть", 80, 197, 5.8); mid(p, 'its = его, её – чей?', 217, 197, 5.8);
+  return p;
+}
+function mnozh(bw) {
+  const p = novyy(210, 297); shapka(p, 'Множественное число', 'Один – несколько: как меняется английское слово', 210);
+  let y = 36; const h = 19.5;
+  MNOZH.forEach(([a, b, c], i) => { box(p, 12, y, 186, h, bw || i % 2 ? '#ffffff' : FON.s); mid(p, a, 31, y + h / 2 + 2.6, fit(a, 32, 8), bw ? T : R); box(p, 12, y, 38, h, undefined); lev(p, b, 54, y + 7.2, 5, G); lev(p, c, 54, y + 15.2, fit(c, 140, 7.2), T, true); y += h; });
+  y += 9; lev(p, 'Запомнить', 12, y + 1, 7, T, true); y += 5.5; const hh = (283 - y) / 5;
+  ISKL.forEach((t, i) => { const x = 12 + (i % 2) * 93; const yy = y + Math.floor(i / 2) * hh; box(p, x, yy, 93, hh, bw ? '#ffffff' : FON[Math.floor(i / 2) % 2 ? '?' : '+']); mid(p, t, x + 46.5, yy + hh / 2 + 2.6, fit(t, 84, 7.8)); });
+  return p;
+}
+function artikli(bw) {
+  const p = novyy(210, 297); shapka(p, 'Артикли: a, an, the', 'Смотри на смысл и на первый звук следующего слова', 210);
+  let y = 36; const h = 45;
+  ARTIKLI.forEach(([a, b, pr, c]) => { box(p, 12, y, 186, h, bw ? '#ffffff' : FON[c]); box(p, 12, y, 40, h, undefined); mid(p, a, 32, y + h / 2 + 5, 17); lev(p, b, 57, y + 11, fit(b, 137, 5.6), G, true); pr.forEach((t, i) => lev(p, t, 57, y + 23.5 + i * 12, fit(t, 137, 8), T, true)); y += h; });
+  y += 9; lev(p, 'Как выбрать', 12, y, 7, T, true); y += 5;
+  const hh = (283 - y) / 3;
+  [['Уже стоит my, his, this, some?', 'артикль не нужен'], ['Понятно, какой именно предмет?', 'the'], ['Он один и любой из таких?', 'a или an']].forEach(([a, b], i) => { box(p, 12, y, 186, hh, bw || i % 2 ? '#ffffff' : FON.s); lev(p, a, 16, y + hh / 2 + 2, 6); mid(p, b, 163, y + hh / 2 + 2.2, 7, bw ? T : R); y += hh; });
+  return p;
+}
+/** Памятка цветная или чёрно-белая: один лист. */
+export const memo = (id, nazv, bw = false) => ({ 'vremena-v-angliyskom': vremena, 'mestoimeniya-v-angliyskom': mestoim, 'mnozhestvennoe-chislo-v-angliyskom': mnozh, 'artikli-v-angliyskom': artikli }[id]?.(bw) ?? vremya(id, nazv, bw));

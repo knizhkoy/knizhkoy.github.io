@@ -1,0 +1,22 @@
+#gram:not([data-gotovo]){min-height:440px}
+#gram .gram-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:.6rem}
+#gram input,#gram select,#gram .btn{min-height:44px;max-width:100%;box-sizing:border-box}
+#gram .gram-pair label{min-width:0}
+#gram #gram-dem-controls:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;grid-column:1/-1}
+#gram .sostav-otvet{overflow-wrap:anywhere}
+#gram .sostav-otvet>strong{font-size:1.35rem;color:#222}
+.gram-scroll{max-width:100%;overflow-x:auto}
+.gram-scroll table{min-width:460px}
+.gram-line{width:110px;display:block;max-width:100%;height:auto}
+.gram-scroll td small{display:block;max-width:160px}
+.gram-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gram-variants button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.gram-prompt{font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+.gram-links{display:flex;flex-wrap:wrap;gap:8px}
+.gram-links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:390px){#gram .gram-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gram-scroll table{width:100%}
+#gram .gram-pair + label, #gram .gram-pair + .hint{display:block;margin-top:.7rem}
+#gram #tr-schet{margin-top:.8rem}
+#gram #tr-knopki{margin-top:.6rem}
+.gram-scroll th[scope=row]{text-align:left}
