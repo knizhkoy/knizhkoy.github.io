@@ -10,11 +10,11 @@ import { abzac, bezPovtorov, levo, liniya, listy, OTV, pamyatka, pole, T, tablic
 import { naStole, vpisat } from './listy-teksta.mjs';
 import { karandash, stol } from './stol.mjs';
 
-const D = (n) => drob(BigInt(n)); const vse = (a) => a.map((x) => (typeof x === 'number' ? D(x) : chislo(x)));
-const dva = (f) => listy(() => f(false), () => f(true));
+export const D = (n) => drob(BigInt(n)); const vse = (a) => a.map((x) => (typeof x === 'number' ? D(x) : chislo(x)));
+export const dva = (f) => listy(() => f(false), () => f(true));
 const glavnaya = (L, a, b, c, cvet) => () => { const odin = (i, k = 0) => L[i].listy()[k]; return stol(`${naStole(446, 196, 188, 6, odin(b))}${naStole(100, 196, 188, -6, odin(a))}${naStole(272, 188, 226, 1, odin(c))}${karandash(18, 336, -14, cvet)}`); };
 const karta = (nazv, pod, vnutri) => () => `<svg width="480" height="480" viewBox="0 0 120 120"><rect width="120" height="120" fill="#ffd200"/><rect x="9" y="9" width="102" height="102" rx="3" fill="#fff" stroke="#222" stroke-width="1"/>${vnutri}${vpisat(nazv, 60, 90, 9.6, 94)}${vpisat(pod, 60, 102, 7.4, 94, 's')}</svg>`;
-const nabor = (id, L, gl, k) => { bezPovtorov(L); return { id, LISTY: L.map((q) => ({ r: 'listy', ...q, id: `${id}-${q.id}` })), svgGlavnaya: glavnaya(L, ...gl), svgKarty: karta(...k) }; };
+export const nabor = (id, L, gl, k) => { bezPovtorov(L); return { id, LISTY: L.map((q) => ({ r: 'listy', ...q, id: `${id}-${q.id}` })), svgGlavnaya: glavnaya(L, ...gl), svgKarty: karta(...k) }; };
 
 /* ---------- Среднее арифметическое ---------- */
 const sred = (a) => { const r = razobratRyad(vse(a)); return [r, `${slozhenie(vse(a))} = ${tochno(r.summa)}; ${tochno(r.summa)} : ${r.n} ${ravno(r.srednee)}`]; };

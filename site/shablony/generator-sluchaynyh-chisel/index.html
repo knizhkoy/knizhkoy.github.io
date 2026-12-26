@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор случайных чисел: розыгрыш, жребий, команды | Книжкой</title>
+<meta name="description" content="Случайное число от и до, несколько чисел без повторов, победитель из списка имён, деление на команды, кубик и монета. Номерки для печати. Списки никуда не отправляются.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/generator-sluchaynyh-chisel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/generator-sluchaynyh-chisel/">
+<meta property="og:title" content="Генератор случайных чисел: розыгрыш, жребий, команды">
+<meta property="og:description" content="Случайное число от и до, несколько чисел без повторов, победитель из списка имён, деление на команды, кубик и монета. Номерки для печати. Списки никуда не отправляются.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-generator-sluchaynyh-chisel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Генератор случайных чисел","item":"https://xn--f1adebcpk.xn--p1ai/shablony/generator-sluchaynyh-chisel/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Генератор случайных чисел</h1>
+
+  <p>Выберите, от какого и до какого числа, и нажмите кнопку. Ниже можно вытянуть имя из списка, поделить класс на команды, бросить кубик или монету.</p>
+
+  <p>Сразу к нужному: <a href="#chislo">случайное число</a>, <a href="#spisok">победитель и команды</a>, <a href="#kubik">кубик</a>, <a href="#moneta">монета, да или нет</a>, <a href="#rozygrysh">как провести розыгрыш</a>, <a href="#listy">номерки для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="sluchay">
+  <h2 id="chislo">Случайное число от и до</h2>
+  <div class="sostav">
+    <div class="sk-tri"><label>От <input id="sl-ot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1"></label><label>До <input id="sl-do" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100"></label><label>Сколько <input id="sl-skolko" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="numeric"></label></div>
+    <div class="sostav-vybor" style="margin:8px 0 10px"><label class="sl-gal"><input id="sl-raznye" type="checkbox" checked> без повторов</label><label class="sl-gal"><input id="sl-poryadok" type="checkbox"> по возрастанию</label></div>
+    <p class="sostav-knopki"><button type="button" class="btn primary" id="sl-knopka">Получить число</button> <button type="button" class="btn" id="sl-sbros">Стереть историю</button></p>
+    <div id="sl-otvet" class="sostav-otvet" role="status"></div>
+    <p id="sl-bylo" class="sl-istoriya" style="margin:8px 0 0"></p>
+  </div>
+
+  <h2 id="spisok">Выбрать победителя или поделить на команды</h2>
+  <div class="sostav">
+    <label>Имена, каждое с новой строки <textarea id="sp-imena" autocomplete="off" spellcheck="false">Коля
+Лена
+Петя
+Оля
+Миша
+Катя
+Света
+Игорь</textarea></label>
+    <p id="sp-vsego" class="hint" style="margin:4px 0 10px"></p>
+    <div class="sostav-vybor"><label>Что сделать <select id="sp-chto"><option value="vybrat" selected>выбрать случайно</option><option value="poryadok">расставить по очереди</option><option value="komandy">поделить на команды</option></select></label><div id="sp-pole"><label><span id="sp-n">Сколько выбрать</span> <input id="sp-skolko" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="numeric"></label></div></div>
+    <label class="sl-gal"><input id="sp-ubrat" type="checkbox"> убирать выбранных из списка</label>
+    <p class="sostav-knopki"><button type="button" class="btn primary" id="sp-knopka">Выбрать</button></p>
+    <div id="sp-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="kubik">Бросить кубик</h2>
+  <div class="sostav">
+    <div class="sk-dva"><label>Граней <select id="kb-grani"><option value="4">4</option><option value="6" selected>6, обычный</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="20">20</option><option value="100">100</option></select></label><label>Кубиков <select id="kb-skolko"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label></div>
+    <p class="sostav-knopki" style="margin-top:10px"><button type="button" class="btn primary" id="kb-knopka">Бросить</button></p>
+    <div id="kb-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="moneta">Орёл или решка, да или нет</h2>
+  <div class="sostav">
+    <p class="sostav-knopki"><button type="button" class="btn primary" id="mn-knopka">Подбросить монету</button> <button type="button" class="btn" id="dn-knopka">Да или нет</button></p>
+    <div id="mn-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="rozygrysh">Как честно провести розыгрыш</h2>
+  <ol>
+    <li>Составьте список участников и закройте приём. Дайте каждому номер по порядку.</li>
+    <li>Заранее напишите, сколько победителей и что будет, если номер не подойдёт.</li>
+    <li>Включите запись экрана. Покажите список, потом эту страницу.</li>
+    <li>Впишите «от 1» и «до» последнего номера, выберите количество и нажмите кнопку один раз.</li>
+    <li>Сразу назовите номера и имена, запись выложите.</li>
+  </ol>
+  <p>Номеров нет, есть только имена? Вставьте список во второе окошко: каждое имя с новой строки. Списки обрабатываются прямо на вашем устройстве и никуда не отправляются.</p>
+
+  <h2 id="v-klasse">Что делать с ним на уроке</h2>
+  <ul>
+    <li>Вызвать к доске без обид: выбирает не учитель. Отметьте «убирать выбранных», и никто не попадёт дважды.</li>
+    <li>Поделить класс на группы. Лишние распределятся по одному, команды отличатся не больше чем на человека.</li>
+    <li>Раздать темы докладов: расставьте список по очереди.</li>
+    <li>Придумать примеры: возьмите два числа от 2 до 9 и перемножьте.</li>
+    <li>Поставить опыт по вероятности: на <a href="#listy">листах</a> есть таблицы для кубика.</li>
+  </ul>
+
+  <h2 id="sluchaynost">Как получается случайное число</h2>
+  <p>Обычный генератор считает числа по хитрой формуле. Если знать, с чего он начал, весь ряд можно повторить, поэтому такие числа называют псевдослучайными.</p>
+  <p>Здесь числа берутся из защищённого генератора браузера. Он подмешивает то, что невозможно предсказать: время нажатий, шум внутри процессора. Такой же используют для паролей.</p>
+  <p>Каждое число выпадает с одинаковой вероятностью. От 1 до 100 это 1 к 100, и прошлые броски на следующий не влияют. Пять орлов подряд не значат, что «пора выпасть решке».</p>
+
+  <h2 id="listy">Номерки, вертушка и опыты с кубиком: распечатать</h2>
+  <p>Когда нет интернета: номерки в шапку, вертушка из скрепки и карандаша. Игральный кубик из бумаги есть на странице <a href="../vyrezalki/">«Вырезать из бумаги»</a>.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="generator-sluchaynyh-chisel-nomerki"><a href="generator-sluchaynyh-chisel-nomerki.pdf" download><img src="generator-sluchaynyh-chisel-nomerki.webp" width="480" height="679" alt="Номерки от 1 до 100 для жеребьёвки: два листа, разрезать и тянуть из шапки" loading="lazy"><span>Номерки 1–100: разрежь и тяни</span></a></li>
+    <li id="generator-sluchaynyh-chisel-spisok"><a href="generator-sluchaynyh-chisel-spisok.pdf" download><img src="generator-sluchaynyh-chisel-spisok.webp" width="480" height="679" alt="Список участников розыгрыша: таблица на 30 человек с местом для выпавшего номера" loading="lazy"><span>Бланк: список участников</span></a></li>
+    <li id="generator-sluchaynyh-chisel-vertushka"><a href="generator-sluchaynyh-chisel-vertushka.pdf" download><img src="generator-sluchaynyh-chisel-vertushka.webp" width="480" height="679" alt="Вертушка для случайного выбора: круги на 6, 8 и 12 частей, крутится скрепка на карандаше" loading="lazy"><span>Вертушка на 6, 8 и 12 частей</span></a></li>
+    <li id="generator-sluchaynyh-chisel-kubik"><a href="generator-sluchaynyh-chisel-kubik.pdf" download><img src="generator-sluchaynyh-chisel-kubik.webp" width="480" height="679" alt="Опыт с кубиком: какое число выпадает чаще: столбики для закрашивания, шесть граней" loading="lazy"><span>Опыт: бросаем кубик 60 раз</span></a></li>
+    <li id="generator-sluchaynyh-chisel-dva-kubika"><a href="generator-sluchaynyh-chisel-dva-kubika.pdf" download><img src="generator-sluchaynyh-chisel-dva-kubika.webp" width="480" height="679" alt="Опыт с двумя кубиками: какая сумма чаще: столбики от 2 до 12 для закрашивания" loading="lazy"><span>Опыт: сумма двух кубиков</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="generator-sluchaynyh-chisel.webp" width="1200" height="800" alt="На столе листы: номерки для жеребьёвки, вертушка и опыт с кубиком" loading="lazy">
+    <figcaption>Номерки, вертушка и опыт с кубиком.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Могут ли числа повторяться?</h3>
+  <p>Если стоит галочка «без повторов» – нет. Снимите её, и каждое число будет выбираться заново, как бросок кубика.</p>
+  <h3>Можно ли подстроить результат?</h3>
+  <p>Нет, настройки «выиграет такой-то» здесь нет. Но доказать честность зрителям может только запись, на которой видно, что кнопку нажали один раз.</p>
+  <h3>Как получить случайное число в Excel?</h3>
+  <p>Напишите =СЛУЧМЕЖДУ(1;100). Число будет меняться при каждом изменении таблицы. Чтобы закрепить, скопируйте ячейку и вставьте как значение.</p>
+  <h3>Работает ли без интернета?</h3>
+  <p>Да, если страница уже открыта. Числа считает ваш телефон или компьютер.</p>
+  <h3>Какое самое большое число можно задать?</h3>
+  <p>Миллиард. Отрицательные тоже подойдут: от −10 до 10.</p>
+  <h3>Можно ли угадать следующее число?</h3>
+  <p>Нет. Поэтому и системы «счастливых чисел» для лотерей не работают.</p>
+
+  <p>Рядом: <a href="../prostye-chisla/">простые числа</a>, <a href="../srednee-arifmeticheskoe/">среднее арифметическое</a>, <a href="../vyrezalki/">кубик из бумаги</a>, <a href="../sudoku/">судоку</a>, <a href="../krossvordy/">кроссворды</a>, <a href="../raspisanie-urokov/">расписание уроков</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу в чат класса.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/sluchay-stranica.js"></script>
+</body>
+</html>

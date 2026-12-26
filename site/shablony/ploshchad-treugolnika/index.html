@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Площадь треугольника: все формулы и калькулятор с решением | Книжкой</title>
+<meta name="description" content="Площадь треугольника по высоте, катетам, трём сторонам, углу, координатам. Впишите размеры – будет ответ, чертёж и решение по шагам. Задачи с ответами для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/ploshchad-treugolnika/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/ploshchad-treugolnika/">
+<meta property="og:title" content="Площадь треугольника: все формулы и калькулятор с решением">
+<meta property="og:description" content="Площадь треугольника по высоте, катетам, трём сторонам, углу, координатам. Впишите размеры – будет ответ, чертёж и решение по шагам. Задачи с ответами для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-ploshchad-treugolnika.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Площадь треугольника","item":"https://xn--f1adebcpk.xn--p1ai/shablony/ploshchad-treugolnika/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Площадь треугольника</h1>
+
+  <p>Выберите, что известно, и впишите числа. Страница посчитает площадь, нарисует треугольник и покажет решение, которое можно записать в тетрадь.</p>
+
+  <p class="sk-formula">S = a · h : 2</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать</a>, <a href="#obratno">найти высоту или сторону</a>, <a href="#formuly">все формулы</a>, <a href="#pochemu">почему делим на 2</a>, <a href="#geron">формула Герона</a>, <a href="#ugol">по углу</a>, <a href="#proverka">проверить себя</a>, <a href="#listy">задачи для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="ploshchad" data-figura="treugolnik">
+  <h2 id="kalkulyator">Найти площадь треугольника</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Я знаю <select id="pl-chto"><option value="ah" selected>основание и высоту</option><option value="kat">два катета, треугольник прямоугольный</option><option value="abc">три стороны, формула Герона</option><option value="abu">две стороны и угол между ними</option><option value="rav">сторону равностороннего треугольника</option><option value="xy">координаты вершин</option><option value="pr">периметр и радиус вписанной окружности</option><option value="R">три стороны и радиус описанной окружности</option></select></label><label>Единицы <select id="pl-ed"><option value="">без единиц</option><option value="мм">мм</option><option value="см" selected>см</option><option value="дм">дм</option><option value="м">м</option><option value="км">км</option></select></label></div>
+    <div id="pl-polya" class="sk-polya sk-p2"></div>
+    <div id="pl-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <p><span class="hint">Дробь пишите через запятую: 2,5. Можно и обыкновенную: 1/2 или 3 1/2.</span></p>
+
+  <h2 id="obratno">Найти высоту или сторону по площади</h2>
+  <div class="sostav">
+    <label>Найти <select id="po-chto"><option value="h" selected>высоту по площади и основанию</option><option value="a">основание по площади и высоте</option><option value="kat">второй катет по площади и катету</option></select></label>
+    <div id="po-polya" class="sk-polya sk-p2"></div>
+    <div id="po-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="pl-zadacha"></div>
+  </div>
+  </div>
+
+  <h2 id="formuly">Формулы площади треугольника</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets sk-formuly">
+    <thead><tr><th>Что известно</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Основание a и высота h к нему</td><td>a · h : 2</td></tr>
+      <tr><td>Катеты a и b прямоугольного треугольника</td><td>a · b : 2</td></tr>
+      <tr><td>Три стороны</td><td>√(p(p − a)(p − b)(p − c))</td></tr>
+      <tr><td>Две стороны и угол γ между ними</td><td>a · b · sin γ : 2</td></tr>
+      <tr><td>Сторона a и два прилежащих к ней угла β и γ</td><td>a² · sin β · sin γ : (2 · sin (β + γ))</td></tr>
+      <tr><td>Сторона a равностороннего</td><td>a² · √3 : 4</td></tr>
+      <tr><td>Половина периметра p и радиус вписанной окружности r</td><td>p · r</td></tr>
+      <tr><td>Стороны и радиус описанной окружности R</td><td>a · b · c : (4R)</td></tr>
+    </tbody>
+  </table></div>
+  <p>В третьей и седьмой строке p – половина периметра: p = (a + b + c) : 2. Все формулы с примерами есть на <a href="ploshchad-treugolnika-formuly.pdf">листе для печати</a>.</p>
+
+  <h2 id="pochemu">Почему произведение делят на 2</h2>
+  <p>Возьмите два одинаковых бумажных треугольника. Один переверните и приложите к другому стороной – получится параллелограмм. Его площадь a · h, а треугольник – ровно половина.</p>
+  <p>С прямоугольным ещё проще: из двух складывается прямоугольник. Поэтому квадрат 6 на 6 см диагональ делит на два треугольника по 18 см².</p>
+
+  <h2 id="vysota">Как провести высоту</h2>
+  <ul>
+    <li>Высота – это отрезок из вершины к прямой, на которой лежит основание. Он идёт под прямым углом.</li>
+    <li>Высот три, по одной к каждой стороне. Считать можно с любой, площадь выйдет одинаковой.</li>
+    <li>В тупоугольном треугольнике две высоты падают мимо сторон, на их продолжения. Это не ошибка, формула та же.</li>
+    <li>В прямоугольном две высоты уже нарисованы: это катеты.</li>
+  </ul>
+
+  <h2 id="geron">Формула Герона: площадь по трём сторонам</h2>
+  <p class="sk-formula">S = √(p(p − a)(p − b)(p − c))</p>
+  <ol>
+    <li>Сложите стороны и разделите на 2. Это полупериметр p.</li>
+    <li>Вычтите из p каждую сторону.</li>
+    <li>Перемножьте p и три разности.</li>
+    <li>Извлеките корень.</li>
+  </ol>
+  <p>Стороны 13, 14 и 15 см. p = 42 : 2 = 21. Разности: 21 − 13 = 8, 21 − 14 = 7, 21 − 15 = 6. Произведение 21 · 8 · 7 · 6 = 7056, корень из него 84. Площадь 84 см².</p>
+  <p>Если под корнем получился ноль или минус, такого треугольника нет: одна сторона слишком длинная.</p>
+
+  <h2 id="ugol">Площадь по двум сторонам и углу</h2>
+  <p class="sk-formula">S = a · b · sin γ : 2</p>
+  <p>Угол нужен именно между этими сторонами. Синусы, которые просят помнить: </p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Угол</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>120°</th><th>150°</th></tr></thead>
+    <tbody>
+      <tr><td><b>sin</b></td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>√3/2</td><td>1/2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Стороны 10 и 7 см, угол 30°: 10 · 7 · 1/2 : 2 = 17,5 см². Больше всего площадь при угле 90°, потому что синус там самый большой.</p>
+
+  <h2 id="ravnobedrennyy">Равнобедренный и равносторонний</h2>
+  <p>В равнобедренном высота к основанию делит его пополам. Найдите её по <a href="../teorema-pifagora/">теореме Пифагора</a>. Боковые стороны по 5 см, основание 6 см: 5² − 3² = 16, высота 4 см, площадь 6 · 4 : 2 = 12 см².</p>
+  <p>В равностороннем сразу работает S = a² · √3 : 4. Для стороны 6 см это 9√3 ≈ 15,59 см².</p>
+
+  <h2 id="listy">Задачи на площадь треугольника: распечатать</h2>
+  <p>Листы А4, к каждому заданию есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="ploshchad-treugolnika-formuly"><a href="ploshchad-treugolnika-formuly.pdf" download><img src="ploshchad-treugolnika-formuly.webp" width="480" height="679" alt="Площадь треугольника: все формулы: основание и высота, катеты, Герон, угол, окружности" loading="lazy"><span>Памятка: семь формул с примерами</span></a></li>
+    <li id="ploshchad-treugolnika-po-risunkam"><a href="ploshchad-treugolnika-po-risunkam.pdf" download><img src="ploshchad-treugolnika-po-risunkam.webp" width="480" height="679" alt="Площадь треугольника: задачи по рисункам: восемь чертежей с размерами и ответы" loading="lazy"><span>Найди площадь по чертежу, с ответами</span></a></li>
+    <li id="ploshchad-treugolnika-po-kletkam"><a href="ploshchad-treugolnika-po-kletkam.pdf" download><img src="ploshchad-treugolnika-po-kletkam.webp" width="480" height="679" alt="Площадь треугольника по клеткам: девять треугольников на сантиметровой сетке и ответы" loading="lazy"><span>Площадь на клетчатой бумаге, с ответами</span></a></li>
+    <li id="ploshchad-treugolnika-zadachi"><a href="ploshchad-treugolnika-zadachi.pdf" download><img src="ploshchad-treugolnika-zadachi.webp" width="480" height="679" alt="Задачи на площадь треугольника: парус, клумба, флажки и лист с решениями" loading="lazy"><span>Текстовые задачи с ответами</span></a></li>
+    <li id="ploshchad-treugolnika-geron"><a href="ploshchad-treugolnika-geron.pdf" download><img src="ploshchad-treugolnika-geron.webp" width="480" height="679" alt="Формула Герона: таблица для тренировки: четырнадцать треугольников, найти полупериметр и площадь" loading="lazy"><span>Формула Герона: 14 примеров с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="ploshchad-treugolnika.webp" width="1200" height="800" alt="На столе листы: памятка с формулами, чертежи треугольников и фигуры на клетчатой бумаге" loading="lazy">
+    <figcaption>Памятка, задачи по чертежам и треугольники на клетках.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какая высота нужна в формуле?</h3>
+  <p>Та, что проведена к выбранному основанию. Если взять основание 8 см, а высоту от другой стороны, ответ будет неверным.</p>
+  <h3>Можно ли найти площадь, если известны только углы?</h3>
+  <p>Нет. Треугольники с одинаковыми углами бывают и маленькие, и огромные. Нужна хотя бы одна сторона.</p>
+  <h3>Как найти площадь по клеткам?</h3>
+  <p>Если одна сторона идёт по линиям сетки, посчитайте в клетках её и высоту. Если треугольник стоит наклонно, обведите его прямоугольником и вычтите площади лишних уголков.</p>
+  <h3>Как посчитать площадь по координатам?</h3>
+  <p>Выберите в калькуляторе «координаты вершин». Считают так: |(x₂ − x₁)(y₃ − y₁) − (x₃ − x₁)(y₂ − y₁)| : 2.</p>
+  <h3>Почему ответ в квадратных единицах?</h3>
+  <p>Площадь показывает, сколько квадратиков помещается внутри. Стороны в сантиметрах – площадь в квадратных сантиметрах. Перевести в другие поможет страница <a href="../edinicy-izmereniya/">«Единицы измерения»</a>.</p>
+  <h3>В каком классе проходят?</h3>
+  <p>Площадь прямоугольного треугольника встречается в 5–6 классе, остальные формулы – в 8 и 9 классе на геометрии.</p>
+
+  <p>Рядом: <a href="../ploshchad-trapecii/">площадь трапеции</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../perimetr-i-ploshchad/">периметр и площадь</a>, <a href="../dlina-okruzhnosti/">длина окружности и площадь круга</a>, <a href="../tablica-kvadratov/">таблица квадратов</a>, <a href="../razvertki-figur/">развёртки фигур</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/ploshchad-stranica.js"></script>
+</body>
+</html>

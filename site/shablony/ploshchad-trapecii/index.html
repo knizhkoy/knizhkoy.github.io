@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Площадь трапеции: формулы, калькулятор и задачи с ответами | Книжкой</title>
+<meta name="description" content="Площадь трапеции по основаниям и высоте, средней линии, четырём сторонам, диагоналям – с чертежом и решением. Параллелограмм, ромб, прямоугольник. Листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/ploshchad-trapecii/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/ploshchad-trapecii/">
+<meta property="og:title" content="Площадь трапеции: формулы, калькулятор и задачи с ответами">
+<meta property="og:description" content="Площадь трапеции по основаниям и высоте, средней линии, четырём сторонам, диагоналям – с чертежом и решением. Параллелограмм, ромб, прямоугольник. Листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-ploshchad-trapecii.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Площадь трапеции","item":"https://xn--f1adebcpk.xn--p1ai/shablony/ploshchad-trapecii/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Площадь трапеции</h1>
+
+  <p>Сложите основания, разделите на 2 и умножьте на высоту. Не знаете высоту? Впишите то, что есть: страница найдёт её сама.</p>
+
+  <p class="sk-formula">S = (a + b) : 2 · h</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать</a>, <a href="#obratno">найти высоту или основание</a>, <a href="#formuly">формулы</a>, <a href="#bez-vysoty">если нет высоты</a>, <a href="#drugie">параллелограмм, ромб и другие</a>, <a href="#proverka">проверить себя</a>, <a href="#listy">задачи для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="ploshchad" data-figura="trapeciya">
+  <h2 id="kalkulyator">Найти площадь трапеции</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Я знаю <select id="pl-chto"><option value="abh" selected>два основания и высоту</option><option value="mh">среднюю линию и высоту</option><option value="abcd">четыре стороны</option><option value="rb">стороны равнобедренной трапеции</option><option value="dd">диагонали и угол между ними</option></select></label><label>Единицы <select id="pl-ed"><option value="">без единиц</option><option value="мм">мм</option><option value="см" selected>см</option><option value="дм">дм</option><option value="м">м</option><option value="км">км</option></select></label></div>
+    <div id="pl-polya" class="sk-polya sk-p3"></div>
+    <div id="pl-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="obratno">Найти высоту, основание или среднюю линию</h2>
+  <div class="sostav">
+    <label>Найти <select id="po-chto"><option value="h" selected>высоту по площади и основаниям</option><option value="a">основание по площади, высоте и другому основанию</option><option value="m">среднюю линию по площади и высоте</option></select></label>
+    <div id="po-polya" class="sk-polya sk-p3"></div>
+    <div id="po-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="pl-zadacha"></div>
+  </div>
+
+  <h2 id="drugie">Площадь параллелограмма, ромба и прямоугольника</h2>
+  <div class="sostav">
+    <label>Фигура <select id="pd-chto"><option value="par" selected>параллелограмм: сторону и высоту</option><option value="paru">параллелограмм: две стороны и угол</option><option value="romb">ромб: две диагонали</option><option value="rombh">ромб: сторону и высоту</option><option value="prya">прямоугольник: две стороны</option><option value="kvad">квадрат: сторону</option><option value="kvadd">квадрат: диагональ</option></select></label>
+    <div id="pd-polya" class="sk-polya sk-p2"></div>
+    <div id="pd-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="formuly">Формулы площади трапеции</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets sk-formuly">
+    <thead><tr><th>Что известно</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Основания a, b и высота h</td><td>(a + b) : 2 · h</td></tr>
+      <tr><td>Средняя линия m и высота h</td><td>m · h</td></tr>
+      <tr><td>Диагонали d₁, d₂ и угол α между ними</td><td>d₁ · d₂ · sin α : 2</td></tr>
+      <tr><td>Равнобедренная: основания a, b и боковая сторона c</td><td>(a + b) : 2 · √(c² − ((a − b) : 2)²)</td></tr>
+      <tr><td>Все четыре стороны</td><td>сначала высота, потом (a + b) : 2 · h</td></tr>
+    </tbody>
+  </table></div>
+  <p>Основания – это две параллельные стороны. Они не обязательно внизу и вверху: трапецию часто рисуют на боку.</p>
+
+  <h2 id="pochemu">Откуда формула</h2>
+  <p>Вырежьте две одинаковые трапеции, одну переверните и приставьте боком. Получится параллелограмм с основанием a + b и той же высотой. Трапеция – его половина.</p>
+  <p>Можно и иначе: диагональ делит трапецию на два треугольника с одной и той же высотой. Их площади a · h : 2 и b · h : 2, а вместе (a + b) · h : 2.</p>
+
+  <h2 id="bez-vysoty">Как найти площадь, если высоты нет</h2>
+  <h3>Равнобедренная трапеция</h3>
+  <ol>
+    <li>Из большего основания вычтите меньшее и разделите на 2. Такой кусок отрезает высота.</li>
+    <li>Боковая сторона, этот кусок и высота – прямоугольный треугольник. Высота находится по теореме Пифагора.</li>
+    <li>Подставьте высоту в главную формулу.</li>
+  </ol>
+  <p>Основания 16 и 6 см, боковая сторона 13 см. (16 − 6) : 2 = 5. 13² − 5² = 144, высота 12 см. S = 22 : 2 · 12 = 132 см².</p>
+  <h3>Известны четыре стороны</h3>
+  <p>Мысленно сдвиньте одну боковую сторону к другой. Трапеция распадётся на параллелограмм и треугольник, у которого стороны c, d и a − b. Высота треугольника равна высоте трапеции, а его площадь даёт <a href="../ploshchad-treugolnika/#geron">формула Герона</a>.</p>
+  <h3>Известны диагонали</h3>
+  <p>Нужен ещё угол между ними. Если диагонали перпендикулярны, хватит S = d₁ · d₂ : 2.</p>
+
+  <h2 id="prakticheski">Где это нужно дома</h2>
+  <ul>
+    <li><b>Участок.</b> Измерьте две параллельные границы и расстояние между ними. 30 м, 24 м и 20 м – это 540 м², то есть 5,4 сотки.</li>
+    <li><b>Крыша.</b> Скаты вальмовой крыши – трапеции и треугольники. Площадь считают по скату, а не по плану дома.</li>
+    <li><b>Юбка или абажур.</b> Клин выкройки – равнобедренная трапеция.</li>
+  </ul>
+
+  <h2 id="listy">Задачи на площадь трапеции: распечатать</h2>
+  <p>Листы А4 с ответами. Первый лист – плакат с формулами площадей всех фигур.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="ploshchad-trapecii-vse-formuly"><a href="ploshchad-trapecii-vse-formuly.pdf" download><img src="ploshchad-trapecii-vse-formuly.webp" width="480" height="679" alt="Формулы площадей фигур: все на одном листе: прямоугольник, квадрат, параллелограмм, ромб, трапеция, треугольник, круг" loading="lazy"><span>Площади всех фигур: плакат-памятка</span></a></li>
+    <li id="ploshchad-trapecii-po-risunkam"><a href="ploshchad-trapecii-po-risunkam.pdf" download><img src="ploshchad-trapecii-po-risunkam.webp" width="480" height="679" alt="Площадь трапеции: задачи по рисункам: восемь трапеций с размерами и ответы" loading="lazy"><span>Найди площадь трапеции по чертежу, с ответами</span></a></li>
+    <li id="ploshchad-trapecii-po-kletkam"><a href="ploshchad-trapecii-po-kletkam.pdf" download><img src="ploshchad-trapecii-po-kletkam.webp" width="480" height="679" alt="Площади четырёхугольников по клеткам: трапеции, параллелограмм и ромбы на сантиметровой сетке" loading="lazy"><span>Четырёхугольники на клетчатой бумаге, с ответами</span></a></li>
+    <li id="ploshchad-trapecii-zadachi"><a href="ploshchad-trapecii-zadachi.pdf" download><img src="ploshchad-trapecii-zadachi.webp" width="480" height="679" alt="Задачи на площадь трапеции: участок, скат крыши, воздушный змей и лист с решениями" loading="lazy"><span>Текстовые задачи с ответами</span></a></li>
+    <li id="ploshchad-trapecii-propuski"><a href="ploshchad-trapecii-propuski.pdf" download><img src="ploshchad-trapecii-propuski.webp" width="480" height="679" alt="Трапеция: найдите пропущенное число: таблица, где не хватает основания, высоты или площади" loading="lazy"><span>Таблица с пропусками и ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="ploshchad-trapecii.webp" width="1200" height="800" alt="На столе листы: плакат с формулами площадей, чертежи трапеций и фигуры на клетках" loading="lazy">
+    <figcaption>Плакат с формулами, задачи по чертежам и четырёхугольники на клетках.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое средняя линия?</h3>
+  <p>Отрезок между серединами боковых сторон. Он параллелен основаниям и равен половине их суммы: у трапеции с основаниями 10 и 6 см средняя линия 8 см.</p>
+  <h3>Можно ли найти площадь только по четырём сторонам?</h3>
+  <p>У трапеции да, если известно, какие стороны параллельны и они разной длины. У параллелограмма нет: он складывается, как шарнирная рамка, и площадь меняется.</p>
+  <h3>Как посчитать площадь прямоугольной трапеции?</h3>
+  <p>Так же. Высота у неё уже есть: это боковая сторона, которая стоит под прямым углом к основаниям.</p>
+  <h3>Какая сторона a, а какая b?</h3>
+  <p>Без разницы: в формуле их складывают.</p>
+  <h3>Как найти площадь любого четырёхугольника?</h3>
+  <p>Разрежьте его диагональю на два треугольника, посчитайте <a href="../ploshchad-treugolnika/">площадь каждого</a> и сложите.</p>
+  <h3>Чем трапеция отличается от параллелограмма?</h3>
+  <p>У трапеции параллельна одна пара сторон, у параллелограмма обе.</p>
+
+  <p>Рядом: <a href="../ploshchad-treugolnika/">площадь треугольника</a>, <a href="../perimetr-i-ploshchad/">периметр и площадь</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../dlina-okruzhnosti/">длина окружности и площадь круга</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../diskriminant/">дискриминант</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/ploshchad-stranica.js"></script>
+</body>
+</html>

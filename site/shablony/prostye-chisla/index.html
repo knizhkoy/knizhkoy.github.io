@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Простые числа: таблица до 1000 и проверка числа онлайн | Книжкой</title>
+<meta name="description" content="Проверьте, простое число или составное, разложите его на простые множители столбиком. Таблица простых чисел до 1000, решето Эратосфена, взаимно простые числа, листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/prostye-chisla/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/prostye-chisla/">
+<meta property="og:title" content="Простые числа: таблица до 1000 и проверка числа онлайн">
+<meta property="og:description" content="Проверьте, простое число или составное, разложите его на простые множители столбиком. Таблица простых чисел до 1000, решето Эратосфена, взаимно простые числа, листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-prostye-chisla.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Простые числа","item":"https://xn--f1adebcpk.xn--p1ai/shablony/prostye-chisla/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Простые числа</h1>
+
+  <p>Простое число делится только на 1 и на себя: 2, 3, 5, 7, 11, 13. Впишите любое число – страница скажет, простое ли оно, и разложит составное на множители.</p>
+
+  <p>Сразу к нужному: <a href="#proverit">проверить число</a>, <a href="#tablica">таблица до 1000</a>, <a href="#resheto">решето Эратосфена</a>, <a href="#mezhdu">простые от и до</a>, <a href="#mnozhiteli">разложение на множители</a>, <a href="#vzaimno-prostye">взаимно простые</a>, <a href="#proverka">проверить себя</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="prostye">
+  <h2 id="proverit">Простое или составное: проверить онлайн</h2>
+  <div class="sostav">
+    <label>Ваше число <input id="pr-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="84" inputmode="numeric"></label>
+    <div class="sk-primery" id="pr-primery"><button type="button" class="btn" data-t="91">91</button><button type="button" class="btn" data-t="97">97</button><button type="button" class="btn" data-t="360">360</button><button type="button" class="btn" data-t="2027">2027</button><button type="button" class="btn" data-t="1000003">1 000 003</button></div>
+    <div id="pr-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="mezhdu">Все простые числа от и до</h2>
+  <div class="sostav">
+    <div class="sk-dva"><label>От <input id="po-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100" inputmode="numeric"></label><label>До <input id="po-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="200" inputmode="numeric"></label></div>
+    <div id="po-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="resheto">Решето Эратосфена</h2>
+  <p>Так искали простые числа больше двух тысяч лет назад. Идите по порядку: нашли простое – вычеркните всё, что на него делится. Что осталось, то простое. Нажимайте кнопку или вычёркивайте клетки сами.</p>
+  <div class="sostav">
+    <p class="sostav-knopki"><button type="button" class="btn primary" id="re-dalshe">Вычеркнуть</button></p>
+    <p id="re-itog" class="sk-itog" role="status" style="min-height:3em"></p>
+    <div id="re-setka" class="sk-resheto"></div>
+  </div>
+
+  <h2 id="vzaimno-prostye">Взаимно простые числа</h2>
+  <p>Так говорят про два числа, у которых нет общего делителя, кроме единицы. Сами они могут быть и составными, как 8 и 15.</p>
+  <div class="sostav">
+    <div class="sk-dva"><label>Первое <input id="pv-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="35" inputmode="numeric"></label><label>Второе <input id="pv-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="48" inputmode="numeric"></label></div>
+    <div id="pv-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="pr-zadacha"></div>
+  </div>
+  </div>
+
+  <h2 id="tablica">Таблица простых чисел до 1000</h2>
+  <p>Их 168. До 100 – двадцать пять: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Сотня</th><th>Простые числа</th><th>Сколько</th></tr></thead>
+    <tbody>
+      <tr><td><b>1–100</b></td><td>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97</td><td>25</td></tr>
+      <tr><td><b>101–200</b></td><td>101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199</td><td>21</td></tr>
+      <tr><td><b>201–300</b></td><td>211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293</td><td>16</td></tr>
+      <tr><td><b>301–400</b></td><td>307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397</td><td>16</td></tr>
+      <tr><td><b>401–500</b></td><td>401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499</td><td>17</td></tr>
+      <tr><td><b>501–600</b></td><td>503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599</td><td>14</td></tr>
+      <tr><td><b>601–700</b></td><td>601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691</td><td>16</td></tr>
+      <tr><td><b>701–800</b></td><td>701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797</td><td>14</td></tr>
+      <tr><td><b>801–900</b></td><td>809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887</td><td>15</td></tr>
+      <tr><td><b>901–1000</b></td><td>907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997</td><td>14</td></tr>
+    </tbody>
+  </table></div>
+  <p>Та же таблица крупно, на одном листе А4: <a href="prostye-chisla-tablica.pdf">скачать PDF</a>.</p>
+
+  <h2 id="kak-proverit">Как узнать, простое ли число</h2>
+  <ol>
+    <li>Чётное больше двух – сразу составное. Кончается на 5 и больше пяти – тоже.</li>
+    <li>Сложите цифры. Сумма делится на 3 – делится и само число: у 87 это 15.</li>
+    <li>Дальше делите на 7, 11, 13, 17 и так по таблице.</li>
+    <li>Остановитесь, когда квадрат делителя станет больше числа. Для 97 хватает 2, 3, 5 и 7, потому что 11 · 11 = 121.</li>
+  </ol>
+  <p>Чаще всего за простые принимают 51 = 3 · 17, 57 = 3 · 19, 87 = 3 · 29 и 91 = 7 · 13. Быстрые проверки собраны на странице <a href="../priznaki-delimosti/">«Признаки делимости»</a>.</p>
+
+  <h2 id="mnozhiteli">Разложение на простые множители</h2>
+  <p>Проведите черту. Слева пишите число, справа – его самый маленький простой делитель. Разделите и повторите с тем, что получилось, пока слева не останется 1.</p>
+  <table class="sk-dvakol"><tbody><tr><td>60</td><td>2</td></tr><tr><td>30</td><td>2</td></tr><tr><td>15</td><td>3</td></tr><tr><td>5</td><td>5</td></tr><tr><td>1</td><td></td></tr></tbody></table>
+  <p>60 = 2 · 2 · 3 · 5, или короче 2² · 3 · 5. В каком порядке ни дели, множители выйдут те же самые. Это основная теорема арифметики.</p>
+  <p>Разложение помогает сокращать дроби и искать <a href="../nod-i-nok/">НОД и НОК</a>.</p>
+
+  <h2 id="edinica">Почему 1 – не простое число</h2>
+  <p>У простого ровно два делителя, а у единицы один. Есть и другая причина: если считать 1 простым, разложение перестанет быть единственным. Тогда 6 = 2 · 3 = 1 · 2 · 3 = 1 · 1 · 2 · 3, и так без конца.</p>
+
+  <h2 id="beskonechno">Простых чисел бесконечно много</h2>
+  <p>Это доказал Евклид. Допустим, простые числа кончились и у нас есть полный список. Перемножим их все и прибавим 1. Новое число при делении на любое из списка даёт остаток 1. Значит, у него есть простой делитель, которого в списке нет. Список был неполный, и так с любым списком.</p>
+  <p>Проверим на маленьком: 2 · 3 · 5 + 1 = 31, это простое. А 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30 031 = 59 · 509 – само составное, зато оба множителя новые.</p>
+
+  <h2 id="interesno">Интересное</h2>
+  <ul>
+    <li><b>Двойка</b> – единственное чётное простое число.</li>
+    <li><b>Близнецы</b> – простые, между которыми одно число: 11 и 13, 17 и 19, 41 и 43. Бесконечно ли таких пар, пока никто не знает.</li>
+    <li><b>Самое большое известное</b> простое число – 2<sup>136 279 841</sup> − 1. В нём больше 41 миллиона цифр, нашли его в октябре 2024 года.</li>
+    <li><b>Зачем они нужны.</b> Перемножить два огромных простых числа компьютеру легко, а разложить обратно – очень долго. На этом держится защита переписки и покупок в интернете.</li>
+  </ul>
+
+  <h2 id="listy">Простые числа: таблица и задания для печати</h2>
+  <p>Листы А4, к заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="prostye-chisla-tablica"><a href="prostye-chisla-tablica.pdf" download><img src="prostye-chisla-tablica.webp" width="480" height="679" alt="Таблица простых чисел до 1000: все 168 простых чисел на одном листе" loading="lazy"><span>Таблица простых чисел до 1000</span></a></li>
+    <li id="prostye-chisla-resheto"><a href="prostye-chisla-resheto.pdf" download><img src="prostye-chisla-resheto.webp" width="480" height="679" alt="Решето Эратосфена от 1 до 100: сетка чисел, порядок вычёркивания и ответ" loading="lazy"><span>Решето Эратосфена: вычеркни сам, с ответом</span></a></li>
+    <li id="prostye-chisla-mnozhiteli"><a href="prostye-chisla-mnozhiteli.pdf" download><img src="prostye-chisla-mnozhiteli.webp" width="480" height="679" alt="Разложение на простые множители: задания: двенадцать чисел столбиком и ответы" loading="lazy"><span>Разложи на множители: 12 чисел с ответами</span></a></li>
+    <li id="prostye-chisla-prostoe-ili-sostavnoe"><a href="prostye-chisla-prostoe-ili-sostavnoe.pdf" download><img src="prostye-chisla-prostoe-ili-sostavnoe.webp" width="480" height="679" alt="Простое или составное число: тридцать два числа, среди них обманчивые 51, 87 и 91" loading="lazy"><span>Простое или составное: 32 числа с ответами</span></a></li>
+    <li id="prostye-chisla-vzaimno-prostye"><a href="prostye-chisla-vzaimno-prostye.pdf" download><img src="prostye-chisla-vzaimno-prostye.webp" width="480" height="679" alt="Взаимно простые числа: таблица для заполнения: четырнадцать пар чисел, найти наибольший общий делитель" loading="lazy"><span>Взаимно простые: 14 пар с ответами</span></a></li>
+    <li id="prostye-chisla-pamyatka"><a href="prostye-chisla-pamyatka.pdf" download><img src="prostye-chisla-pamyatka.webp" width="480" height="679" alt="Памятка: простые и составные числа: определения, проверка числа и разложение с примером" loading="lazy"><span>Памятка с правилами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="prostye-chisla.webp" width="1200" height="800" alt="На столе листы: таблица простых чисел, решето Эратосфена и задания" loading="lazy">
+    <figcaption>Таблица, решето Эратосфена и задания.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какие числа называются составными?</h3>
+  <p>Те, у которых больше двух делителей: 4, 6, 8, 9, 10. Каждое можно записать произведением простых.</p>
+  <h3>0 – простое число?</h3>
+  <p>Нет. Ноль не простое и не составное.</p>
+  <h3>Есть ли формула простых чисел?</h3>
+  <p>Удобной, которая выдавала бы их подряд, нет. Поэтому пользуются таблицей или решетом.</p>
+  <h3>Сколько простых чисел до 100, до 1000 и до миллиона?</h3>
+  <p>25, 168 и 78 498. Чем дальше, тем они реже.</p>
+  <h3>2027 – простое число?</h3>
+  <p>Да, 2027 год простой. Прошлый такой был 2017-й, следующий будет 2029-й.</p>
+  <h3>В каком классе проходят?</h3>
+  <p>В 5 или 6 классе, вместе с признаками делимости.</p>
+
+  <p class="hint">Что почитать: <a href="https://t5k.org/largest.html" rel="nofollow">список самых больших известных простых чисел</a> (на английском).</p>
+
+  <p>Рядом: <a href="../nod-i-nok/">НОД и НОК</a>, <a href="../priznaki-delimosti/">признаки делимости</a>, <a href="../drobi/">дроби</a>, <a href="../tablica-kvadratov/">таблица квадратов</a>, <a href="../sistemy-schisleniya/">системы счисления</a>, <a href="../generator-sluchaynyh-chisel/">генератор случайных чисел</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/prostye-stranica.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Длина окружности и площадь круга: формулы и калькулятор | Книжкой</title>
+<meta name="description" content="Впишите радиус, диаметр, длину окружности или площадь круга – найдём остальное с решением. Дуга, сектор, кольцо, таблица для радиусов, задачи с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/dlina-okruzhnosti/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/dlina-okruzhnosti/">
+<meta property="og:title" content="Длина окружности и площадь круга: формулы и калькулятор">
+<meta property="og:description" content="Впишите радиус, диаметр, длину окружности или площадь круга – найдём остальное с решением. Дуга, сектор, кольцо, таблица для радиусов, задачи с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-dlina-okruzhnosti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Длина окружности и площадь круга","item":"https://xn--f1adebcpk.xn--p1ai/shablony/dlina-okruzhnosti/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Длина окружности и площадь круга</h1>
+
+  <p>Впишите одно число: радиус, диаметр, длину окружности или площадь. Страница найдёт три остальных и покажет, как считать.</p>
+
+  <p class="sk-formula">C = 2πr = πd &nbsp; S = πr²</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать</a>, <a href="#sektor">дуга и сектор</a>, <a href="#kolco">кольцо</a>, <a href="#formuly">формулы</a>, <a href="#chislo-pi">число π</a>, <a href="#tablica">таблица</a>, <a href="#proverka">проверить себя</a>, <a href="#listy">задачи для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="krug">
+  <h2 id="kalkulyator">Посчитать по радиусу, диаметру, длине или площади</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Я знаю <select id="kr-chto"><option value="r" selected>радиус</option><option value="d">диаметр</option><option value="C">длину окружности</option><option value="S">площадь круга</option></select></label><label><span id="kr-n1">Радиус r</span> <input id="kr-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5"></label></div>
+    <div class="sk-dva" style="margin-top:10px"><label>Число π <select id="kr-pi"><option value="314" selected>3,14</option><option value="pi">точное, с π в ответе</option><option value="227">22/7</option></select></label><label>Единицы <select id="kr-ed"><option value="">без единиц</option><option value="мм">мм</option><option value="см" selected>см</option><option value="дм">дм</option><option value="м">м</option><option value="км">км</option></select></label></div>
+    <div id="kr-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="kr-zadacha"></div>
+  </div>
+
+  <h2 id="sektor">Длина дуги и площадь сектора</h2>
+  <p>Сектор – кусок круга, как ломтик пиццы. Впишите радиус и угол этого куска.</p>
+  <div class="sostav">
+    <div class="sk-dva"><label>Радиус <input id="ks-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6"></label><label>Угол, ° <input id="ks-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60"></label></div>
+    <div id="ks-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="kolco">Площадь кольца</h2>
+  <p>Так считают дорожку вокруг клумбы или шайбу: из большого круга вычитают малый.</p>
+  <div class="sostav">
+    <div class="sk-dva"><label>Большой радиус <input id="kk-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5"></label><label>Малый радиус <input id="kk-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div>
+    <div id="kk-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="formuly">Формулы окружности и круга</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets sk-formuly">
+    <thead><tr><th>Что найти</th><th>Если известен радиус</th><th>Если известен диаметр</th></tr></thead>
+    <tbody>
+      <tr><td>Длина окружности</td><td>2πr</td><td>πd</td></tr>
+      <tr><td>Площадь круга</td><td>πr²</td><td>πd² : 4</td></tr>
+      <tr><td>Длина дуги, угол n°</td><td>πr · n : 180</td><td>πd · n : 360</td></tr>
+      <tr><td>Площадь сектора, угол n°</td><td>πr² · n : 360</td><td>πd² · n : 1440</td></tr>
+    </tbody>
+  </table></div>
+  <p>И обратно: r = C : (2π), r = √(S : π).</p>
+  <p>Не путайте сами слова. Окружность – это линия, у неё длина. Круг – всё, что внутри этой линии, у него площадь.</p>
+
+  <h2 id="primery">Примеры решения</h2>
+  <p><b>Радиус 4 см.</b> C = 2 · 3,14 · 4 = 25,12 см. S = 3,14 · 4² = 3,14 · 16 = 50,24 см².</p>
+  <p><b>Диаметр 10 см.</b> Для длины радиус не нужен: C = 3,14 · 10 = 31,4 см. Для площади сначала делим пополам: r = 5, S = 3,14 · 25 = 78,5 см².</p>
+  <p><b>Длина окружности 62,8 см.</b> r = 62,8 : 6,28 = 10 см.</p>
+  <p>Если в задаче не сказано, каким брать π, оставьте его в ответе: C = 8π см, S = 16π см². Это точная запись.</p>
+
+  <h2 id="chislo-pi">Что такое число π</h2>
+  <p>Измерьте ниткой любой круглый предмет и разделите длину нитки на его ширину. У монеты, тарелки и колеса обозрения выйдет одно и то же число, чуть больше трёх. Это и есть π.</p>
+  <p>Его цифры никогда не кончаются и не повторяются по кругу: 3,1415926535… Архимед ещё в III веке до нашей эры показал, что π немного меньше 22/7. Поэтому в старых задачах берут дробь 22/7, она удобна, когда радиус делится на 7.</p>
+  <p>Запомнить первые цифры помогает фраза: <b>«Это я знаю и помню прекрасно»</b>. Посчитайте буквы в словах: 3, 1, 4, 1, 5, 9.</p>
+  <p>Проверить всё своими руками можно по листу <a href="dlina-okruzhnosti-naydi-pi.pdf">«Найди число π дома»</a>. Удобный повод – 14 марта, день числа π: по-американски эта дата пишется 3.14.</p>
+
+  <h2 id="tablica">Таблица длины окружности и площади круга</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Радиус</th><th>Диаметр</th><th>Длина</th><th>Площадь</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>2</td><td>6,28</td><td>3,14</td></tr>
+      <tr><td><b>2</b></td><td>4</td><td>12,56</td><td>12,56</td></tr>
+      <tr><td><b>3</b></td><td>6</td><td>18,84</td><td>28,26</td></tr>
+      <tr><td><b>4</b></td><td>8</td><td>25,12</td><td>50,24</td></tr>
+      <tr><td><b>5</b></td><td>10</td><td>31,4</td><td>78,5</td></tr>
+      <tr><td><b>6</b></td><td>12</td><td>37,68</td><td>113,04</td></tr>
+      <tr><td><b>7</b></td><td>14</td><td>43,96</td><td>153,86</td></tr>
+      <tr><td><b>8</b></td><td>16</td><td>50,24</td><td>200,96</td></tr>
+      <tr><td><b>9</b></td><td>18</td><td>56,52</td><td>254,34</td></tr>
+      <tr><td><b>10</b></td><td>20</td><td>62,8</td><td>314</td></tr>
+    </tbody>
+  </table></div>
+  <p>Здесь π = 3,14. Таблица для радиусов до 50 есть <a href="dlina-okruzhnosti-tablica.pdf">на листе А4</a>. Если радиус вырос вдвое, длина вырастет тоже вдвое, а площадь – в четыре раза.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Подставляют диаметр вместо радиуса. В формуле площади это увеличит ответ в четыре раза.</li>
+    <li>Возводят в квадрат и π: пишут (3,14 · 5)². В квадрате только радиус.</li>
+    <li>Вместо r² считают r · 2. Для радиуса 5 это 25, а не 10.</li>
+    <li>Забывают единицы: у длины сантиметры, у площади квадратные сантиметры.</li>
+  </ul>
+
+  <h2 id="listy">Задачи на окружность и круг: распечатать</h2>
+  <p>Листы А4, ответы на отдельной странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="dlina-okruzhnosti-pamyatka"><a href="dlina-okruzhnosti-pamyatka.pdf" download><img src="dlina-okruzhnosti-pamyatka.webp" width="480" height="679" alt="Памятка: длина окружности и площадь круга: формулы, обратные формулы, сектор и кольцо" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="dlina-okruzhnosti-tablica"><a href="dlina-okruzhnosti-tablica.pdf" download><img src="dlina-okruzhnosti-tablica.webp" width="480" height="679" alt="Таблица: радиус, диаметр, длина окружности, площадь круга: радиусы от 1 до 20 и ещё 25, 30, 40, 50" loading="lazy"><span>Готовая таблица для радиусов 1–50</span></a></li>
+    <li id="dlina-okruzhnosti-zapolni"><a href="dlina-okruzhnosti-zapolni.pdf" download><img src="dlina-okruzhnosti-zapolni.webp" width="480" height="679" alt="Заполни таблицу: радиус, диаметр, длина, площадь: двенадцать кругов, известно одно число" loading="lazy"><span>Таблица с пропусками и ответами</span></a></li>
+    <li id="dlina-okruzhnosti-zadachi"><a href="dlina-okruzhnosti-zadachi.pdf" download><img src="dlina-okruzhnosti-zadachi.webp" width="480" height="679" alt="Задачи на длину окружности и площадь круга: колесо, пицца, клумба, стрелка часов и решения" loading="lazy"><span>Задачи про колесо и пиццу, с ответами</span></a></li>
+    <li id="dlina-okruzhnosti-sektor"><a href="dlina-okruzhnosti-sektor.pdf" download><img src="dlina-okruzhnosti-sektor.webp" width="480" height="679" alt="Площадь сектора и кольца: задачи по рисункам: восемь кругов с закрашенной частью и ответы" loading="lazy"><span>Секторы и кольца, с ответами</span></a></li>
+    <li id="dlina-okruzhnosti-naydi-pi"><a href="dlina-okruzhnosti-naydi-pi.pdf" download><img src="dlina-okruzhnosti-naydi-pi.webp" width="480" height="679" alt="Практическая работа: найди число пи: измерить кружку, тарелку и монету ниткой и заполнить таблицу" loading="lazy"><span>Практическая: измерь π ниткой</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure>
+    <img src="dlina-okruzhnosti.webp" width="1200" height="800" alt="На столе листы: памятка с формулами окружности, таблица и задачи" loading="lazy">
+    <figcaption>Памятка, таблица и задачи про колесо и пиццу.</figcaption>
+  </figure>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как найти радиус, если известна площадь?</h3>
+  <p>Разделите площадь на π и извлеките корень. S = 78,5: 78,5 : 3,14 = 25, корень из 25 равен 5.</p>
+  <h3>Как измерить диаметр трубы или дерева?</h3>
+  <p>Обхватите сантиметровой лентой и разделите на 3,14. Обхват 157 см – толщина 50 см.</p>
+  <h3>Сколько в окружности градусов?</h3>
+  <p>360. Половина – 180°, четверть – 90°.</p>
+  <h3>Что больше: одна пицца 40 см или две по 28 см?</h3>
+  <p>Почти поровну. Одна большая: 3,14 · 20² = 1256 см². Две маленькие: 2 · 3,14 · 14² ≈ 1231 см².</p>
+  <h3>Как найти периметр круга?</h3>
+  <p>Говорят «длина окружности», это то же самое: 2πr.</p>
+  <h3>В каком классе проходят?</h3>
+  <p>В 6 классе на математике, дуги и секторы – в 9 классе на геометрии.</p>
+
+  <p>Рядом: <a href="../perimetr-i-ploshchad/">периметр и площадь</a>, <a href="../ploshchad-treugolnika/">площадь треугольника</a>, <a href="../ploshchad-trapecii/">площадь трапеции</a>, <a href="../razvertki-figur/">развёртки цилиндра и конуса</a>, <a href="../procenty/">проценты и круговая диаграмма</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/okruzhnost-stranica.js"></script>
+</body>
+</html>

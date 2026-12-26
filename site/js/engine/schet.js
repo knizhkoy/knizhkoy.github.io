@@ -28,6 +28,9 @@ export function spisokChisel(t) {
   return { chisla: chisla.slice(0, 200), nepon };
 }
 
+/** «24 см²», «24 кв. см» → «24»: ученик дописал единицы к ответу. */
+export const bezEdinic = (t) => String(t).trim().replace(/\.$/, '').replace(/\s*(?:(?:кв|куб)\.?\s*)?(?:мм|см|дм|км|м)\s*[²³23]?$/i, '');
+
 const tysyachi = (s) => (s.length > 4 ? s.replace(/\B(?=(\d{3})+$)/g, '\u00a0') : s);
 /** Конечная десятичная дробь или null, если она бесконечная. */
 export function desyatichnaya([a, b]) {
