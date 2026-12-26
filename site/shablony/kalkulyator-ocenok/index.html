@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор оценок: средний балл онлайн, с весом и за четверть | Книжкой</title>
+<meta name="description" content="Впишите оценки – сразу средний балл, какая выходит оценка и сколько пятёрок нужно для пятёрки или четвёрки. Оценки с весом, отметка за тест, годовая, балл аттестата.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/ocenki.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ocenok/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ocenok/">
+<meta property="og:title" content="Калькулятор оценок: средний балл онлайн, с весом и за четверть">
+<meta property="og:description" content="Впишите оценки – сразу средний балл, какая выходит оценка и сколько пятёрок нужно для пятёрки или четвёрки. Оценки с весом, отметка за тест, годовая, балл аттестата.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-ocenok.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор оценок: средний балл","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ocenok/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор оценок: средний балл</h1>
+  <p>Нажимайте на цифры или впишите оценки строкой. Средний балл появится сразу, а ниже будет видно, сколько пятёрок не хватает и что даст исправленная двойка.</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">средний балл</a>, <a href="#test">отметка за тест</a>, <a href="#godovaya">годовая оценка</a>, <a href="#attestat">балл аттестата</a>, <a href="#listy">таблицы для печати</a>, <a href="#kak-schitat">как считать</a>.</p>
+
+  <div id="ocenki">
+  <h2 id="kalkulyator">Средний балл и оценка за четверть</h2>
+  <div class="sostav">
+    <div id="oc-knopki" role="group" aria-label="Добавить оценку"><button type="button" class="oc-o oc-5" data-o="5" aria-label="Добавить оценку 5">5</button><button type="button" class="oc-o oc-4" data-o="4" aria-label="Добавить оценку 4">4</button><button type="button" class="oc-o oc-3" data-o="3" aria-label="Добавить оценку 3">3</button><button type="button" class="oc-o oc-2" data-o="2" aria-label="Добавить оценку 2">2</button><button type="button" class="oc-o oc-1" data-o="1" aria-label="Добавить оценку 1">1</button><button type="button" class="btn" data-chto="nazad">Убрать последнюю</button><button type="button" class="btn" data-chto="zanovo">Очистить</button></div>
+    <label>Ваши оценки <input id="oc-vvod" type="text" inputmode="text" maxlength="400" autocomplete="off" autocorrect="off" spellcheck="false" value="5 4 4 3 5"></label>
+    <div class="sostav-vybor" style="margin-top:10px">
+      <label>Вес новой оценки <select id="oc-ves"><option value="1">1, обычная</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+      <label>Пятёрка начинается с <select id="oc-porog"><option value="50" selected>4,5 – обычное округление</option><option value="55">4,55</option><option value="60">4,6</option><option value="65">4,65</option><option value="70">4,7</option><option value="75">4,75</option></select></label>
+    </div>
+    <div id="oc-otvet" class="sostav-otvet" role="status"></div>
+    <div id="oc-dalshe"></div>
+  </div>
+  <p>Оценки с весом пишите так: <b>5(2) 4 3(3)</b>. Число в скобках – вес, без скобок он равен одному.</p>
+
+  <h2 id="test">Какая оценка за тест</h2>
+  <p>Впишите, сколько всего вопросов и сколько ответов верных. Таблица под ответом покажет всю шкалу, её удобно взять учителю.</p>
+  <div class="sostav">
+    <div class="sostav-vybor">
+      <label>Всего вопросов <input id="ot-n" type="number" inputmode="numeric" min="1" max="500" value="20"></label>
+      <label>Верных ответов <input id="ot-k" type="number" inputmode="numeric" min="0" max="500" value="15"></label>
+      <label>Шкала <select id="ot-shkala"><option value="obychnaya">обычная: 90, 70 и 50 %</option><option value="strogaya">строгая: 95, 80 и 60 %</option><option value="myagkaya">мягкая: 85, 65 и 45 %</option><option value="tret">80, 60 и 40 %</option><option value="svoya">своя</option></select></label>
+    </div>
+    <div class="oc-tri" id="ot-svoi" hidden><label>На 5, % <input id="ot-p5" type="number" inputmode="numeric" min="1" max="100" value="90"></label><label>На 4, % <input id="ot-p4" type="number" inputmode="numeric" min="1" max="100" value="75"></label><label>На 3, % <input id="ot-p3" type="number" inputmode="numeric" min="1" max="100" value="50"></label></div>
+    <div id="ot-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="godovaya">Годовая оценка и оценка в аттестат</h2>
+  <div class="sostav">
+    <label>Что считаем <select id="og-vid"><option value="chetverti">год по четвертям</option><option value="trimestry">год по триместрам</option><option value="polugodiya">год по полугодиям</option><option value="devyat">аттестат за 9 класс: год и экзамен</option><option value="odinnadcat">аттестат за 11 класс</option></select></label>
+    <div id="og-polya"></div>
+    <div id="og-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <p><b>9 класс.</b> По русскому языку, математике и двум предметам по выбору в аттестат идёт среднее годовой и экзаменационной оценок. Если оно дробное, его округляют по правилам математики: 4 за год и 5 за экзамен дают 4,5, то есть 5. По остальным предметам в аттестат ставят годовую.</p>
+  <p><b>11 класс.</b> Складывают оценки за полугодия и годовые за оба года старшей школы и делят на их число. Экзамен в этом расчёте не участвует.</p>
+
+  <h2 id="attestat">Средний балл аттестата</h2>
+  <p>Посчитайте, сколько в аттестате пятёрок, четвёрок и троек. Этот балл спрашивают в колледжах.</p>
+  <div class="sostav">
+    <div class="oc-tri" style="margin:0"><label>Пятёрок <input id="oa-5" type="number" inputmode="numeric" min="0" max="40" value="8"></label><label>Четвёрок <input id="oa-4" type="number" inputmode="numeric" min="0" max="40" value="7"></label><label>Троек <input id="oa-3" type="number" inputmode="numeric" min="0" max="40" value="2"></label></div>
+    <div id="oa-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="listy">Таблицы для печати</h2>
+  <p>Листы А4: повесить над столом, вложить в дневник или раздать классу. Нажмите на картинку, чтобы скачать.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-ocenok-chetvert-1-4"><a href="kalkulyator-ocenok-chetvert-1-4.pdf" download><img src="kalkulyator-ocenok-chetvert-1-4.webp" width="480" height="679" alt="Таблица оценок за четверть для начальной школы: предметы 1–4 класса, место для оценок и среднего балла" loading="lazy"><span>Оценки за четверть, 1–4 класс</span></a></li>
+    <li id="kalkulyator-ocenok-chetvert-5-9"><a href="kalkulyator-ocenok-chetvert-5-9.pdf" download><img src="kalkulyator-ocenok-chetvert-5-9.webp" width="480" height="679" alt="Таблица оценок за четверть для 5–11 класса: предметы средней школы, место для оценок и среднего балла" loading="lazy"><span>Оценки за четверть, 5–11 класс</span></a></li>
+    <li id="kalkulyator-ocenok-god"><a href="kalkulyator-ocenok-god.pdf" download><img src="kalkulyator-ocenok-god.webp" width="480" height="679" alt="Таблица оценок за год: четыре четверти, среднее и годовая оценка" loading="lazy"><span>Оценки за год, 2 листа</span></a></li>
+    <li id="kalkulyator-ocenok-ispravit"><a href="kalkulyator-ocenok-ispravit.pdf" download><img src="kalkulyator-ocenok-ispravit.webp" width="480" height="679" alt="Сколько пятёрок нужно, чтобы исправить двойку: таблица: сколько пятёрок до четвёрки и до пятёрки" loading="lazy"><span>Как исправить двойку и тройку</span></a></li>
+    <li id="kalkulyator-ocenok-srednie-bally"><a href="kalkulyator-ocenok-srednie-bally.pdf" download><img src="kalkulyator-ocenok-srednie-bally.webp" width="480" height="679" alt="Таблица средних баллов: готовые средние баллы для пятёрок с четвёрками и тройками" loading="lazy"><span>Таблица средних баллов</span></a></li>
+    <li id="kalkulyator-ocenok-shkala-testa"><a href="kalkulyator-ocenok-shkala-testa.pdf" download><img src="kalkulyator-ocenok-shkala-testa.webp" width="480" height="679" alt="Шкала оценок за тест: сколько верных ответов на 5, 4 и 3: от 5 до 40 заданий" loading="lazy"><span>Шкала для теста: 5–40 заданий</span></a></li>
+    <li id="kalkulyator-ocenok-klass"><a href="kalkulyator-ocenok-klass.pdf" download><img src="kalkulyator-ocenok-klass.webp" width="480" height="679" alt="Таблица оценок класса: список на 31 ученика и восемь столбцов" loading="lazy"><span>Таблица оценок класса</span></a></li>
+    <li id="kalkulyator-ocenok-zadachi"><a href="kalkulyator-ocenok-zadachi.pdf" download><img src="kalkulyator-ocenok-zadachi.webp" width="480" height="679" alt="Задачи на средний балл: восемь задач и лист с ответами" loading="lazy"><span>Задачи на средний балл с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <figure><img src="kalkulyator-ocenok.webp" width="1200" height="800" loading="lazy" alt="Таблица средних баллов, шкала для теста и лист «Сколько пятёрок нужно»"></figure>
+
+  <h2 id="kak-schitat">Как посчитать средний балл</h2>
+  <h3>Обычные оценки</h3>
+  <p>Сложите все оценки и разделите сумму на их количество. У Коли 5, 4, 4, 3 и 5: 5 + 4 + 4 + 3 + 5 = 21, оценок пять, 21 : 5 = 4,2. Выходит четвёрка.</p>
+  <h3>Оценки с весом</h3>
+  <p>Каждую оценку умножьте на её вес, сложите произведения и разделите на сумму весов. Контрольная на 5 с весом 2 и ответ на 3 с весом 1: (5 · 2 + 3 · 1) : (2 + 1) = 13 : 3 ≈ 4,33. Без весов было бы ровно 4.</p>
+  <p>Какой вес у какой работы, решает школа. Обычно больше всего весят контрольные, меньше – ответы на уроке, меньше всего – домашняя работа.</p>
+  <h3>Сколько пятёрок не хватает</h3>
+  <div class="tab-shirokaya" style="overflow-x:auto"><table class="sheets"><thead><tr><th>Сейчас</th><th>До четвёрки (3,5)</th><th>До пятёрки (4,5)</th></tr></thead><tbody>
+    <tr><td>одна <span class="oc-o oc-2">2</span></td><td>1 пятёрка</td><td>5 пятёрок</td></tr>
+    <tr><td>одна <span class="oc-o oc-3">3</span></td><td>1 пятёрка</td><td>3 пятёрки</td></tr>
+    <tr><td>одна <span class="oc-o oc-4">4</span></td><td>уже выходит</td><td>1 пятёрка</td></tr>
+    <tr><td><span class="oc-o oc-2">2</span> и <span class="oc-o oc-3">3</span></td><td>2 пятёрки</td><td>8 пятёрок</td></tr>
+    <tr><td>две <span class="oc-o oc-3">3</span></td><td>1 пятёрка</td><td>6 пятёрок</td></tr>
+    <tr><td>две <span class="oc-o oc-4">4</span></td><td>уже выходит</td><td>2 пятёрки</td></tr>
+  </tbody></table></div>
+  <h3>Почему двойку выгоднее исправить</h3>
+  <p>У Лены 5, 5, 4 и 2, средний балл 4. Если получить ещё одну пятёрку, выйдет 4,2, всё та же четвёрка. А если исправить двойку на пятёрку, будет 19 : 4 = 4,75, уже пятёрка.</p>
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <dl class="faq">
+    <dt>Какой средний балл нужен для пятёрки?</dt>
+    <dd>Если школа округляет по правилам математики, то 4,5. Но порог школа выбирает сама: бывает 4,6 и даже 4,7. Спросите у учителя или посмотрите положение об оценках на сайте школы. В калькуляторе порог можно поменять.</dd>
+    <dt>4,5 – это четыре или пять?</dt>
+    <dd>По правилам округления 4,5 – это 5. Но четвертную оценку ставит учитель, и он может смотреть на контрольные и на то, как идут дела к концу четверти.</dd>
+    <dt>Сколько пятёрок нужно, чтобы перекрыть двойку?</dt>
+    <dd>До четвёрки – одна: (2 + 5) : 2 = 3,5. До пятёрки – пять подряд: (2 + 25) : 6 = 4,5. Одна исправленная двойка почти всегда выгоднее нескольких новых пятёрок.</dd>
+    <dt>Что такое вес оценки?</dt>
+    <dd>Это число, на которое оценку умножают. Контрольная с весом 2 считается как две одинаковые оценки. Вес стоит маленькой цифрой рядом с оценкой в электронном дневнике.</dd>
+    <dt>Почему у меня получилось не так, как в дневнике?</dt>
+    <dd>Проверьте веса: в дневнике они есть почти всегда. Потом посмотрите, все ли оценки вписаны. Ещё дневник может не считать оценки за прошлую четверть или те, что учитель пометил как «не в счёт».</dd>
+    <dt>Нужно ли считать «н» и точки?</dt>
+    <dd>Нет. Пропуск – не оценка. Точку учителя ставят как напоминание, а когда она превращается в двойку, решает школа.</dd>
+    <dt>Как посчитать без калькулятора?</dt>
+    <dd>Сложите все оценки и разделите на их число. Например, 5, 4, 4, 3: сумма 16, делим на 4, получаем 4.</dd>
+    <dt>Мои оценки кто-нибудь увидит?</dt>
+    <dd>Нет. Всё считается прямо на вашем устройстве, оценки никуда не отправляются и не сохраняются.</dd>
+  </dl>
+  <h2>Источники</h2>
+  <ul>
+    <li><a href="https://www.mos.ru/otvet-obrazovanie/kak-proverit-ocenki-rebenka-v-elektronnom-dnevnike/">Mos.ru: вес оценки и средневзвешенный балл</a></li>
+    <li><a href="https://legalacts.ru/doc/prikaz-minprosveshchenija-rossii-ot-05102020-n-546-ob-utverzhdenii/">Приказ Минпросвещения № 546: как ставят оценки в аттестат</a></li>
+  </ul>
+  <p>Рядом: <a href="../raspisanie-urokov/">расписание уроков</a>, <a href="../drobi/">дроби</a>, <a href="../procenty/">проценты</a>, <a href="../gramoty/">грамоты для класса</a>.</p>
+  <div class="cta">
+    <p>Пригодилось? Отправьте друзьям или в родительский чат.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kalkulyator-ocenok.js"></script>
+</body>
+</html>

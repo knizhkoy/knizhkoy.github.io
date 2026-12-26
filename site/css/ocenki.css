@@ -1,0 +1,28 @@
+/* Калькулятор оценок */
+.oc-o { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7em; min-height: 1.7em; padding: 0 .3em; box-sizing: border-box; border: 0; border-radius: 4px; background: #555; color: #fff; font: 700 1em / 1 Onest, "PT Sans", sans-serif; }
+.oc-o sup { margin-left: .1em; font-size: .62em; line-height: 1; }
+.oc-5 { background: #1d7a37; } .oc-4 { background: #2a5db0; } .oc-3 { background: #9a5a00; } .oc-2, .oc-1 { background: #c4183c; }
+.article #oc-knopki { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 12px; }
+#oc-knopki button { min-height: 58px; margin: 0; font-size: 1.5rem; cursor: pointer; }
+#oc-knopki [data-chto] { font-size: 1rem; }
+.article #oc-knopki .btn { grid-column: span 2; min-height: 46px; padding: 6px; }
+.article #oc-knopki .btn[data-chto=nazad] { grid-column: span 3; }
+.oc-ball { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.oc-ball b { font-size: 2.6rem; line-height: 1.1; }
+.oc-ball span { font-size: 1.15rem; }
+.article .oc-ryad { display: flex; flex-wrap: wrap; gap: 6px; }
+button.oc-o { min-width: 44px; min-height: 44px; cursor: pointer; }
+button.oc-o:hover, button.oc-o:focus-visible { outline: 3px solid #ffd200; }
+.article #oc-otvet { min-height: 190px; }
+#oc-otvet details { margin: 8px 0 0; border: 0; padding: 0; background: none; }
+#oc-otvet summary { padding: 6px 0; border: 0; cursor: pointer; font-weight: 600; }
+.article .sostav h3 { margin: 18px 0 8px; }
+.oc-celi th { width: 34%; text-align: left; font-weight: 600; }
+.article .oc-isp { margin: 0; padding: 0; list-style: none; }
+.article .oc-isp li { margin: 0 0 8px; }
+#og-polya, .oc-tri { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 0; }
+.oc-tri { grid-template-columns: repeat(3, 1fr); }
+.oc-tri[hidden] { display: none; }
+#ot-otvet { min-height: 250px; } #og-otvet, #oa-otvet { min-height: 70px; }
+@media (min-width: 720px) { #og-polya { grid-template-columns: repeat(4, 1fr); } #oc-knopki button { min-height: 52px; } }
+@media (max-width: 480px) { .oc-celi th, .oc-celi td { display: block; width: auto; } .oc-celi td { border-top: 0; } }
