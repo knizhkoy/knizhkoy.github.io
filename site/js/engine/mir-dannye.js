@@ -18,6 +18,9 @@ export const PAGES={
  'srednie-veka-4-klass':'Средние века',
  'esli-hochesh-byt-zdorov-2-klass':'Если хочешь быть здоров',
  'beregis-avtomobilya-2-klass':'Берегись автомобиля',
- 'dorozhnye-znaki-3-klass':'Дорожные знаки, 3 класс'
+ 'dorozhnye-znaki-3-klass':'Дорожные знаки, 3 класс',
+ 'domashnie-opasnosti-2-klass':'Домашние опасности',
+ 'rezhim-dnya-dlya-detey':'Режим дня для детей',
+ 'pozhar-2-klass':'Пожар'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

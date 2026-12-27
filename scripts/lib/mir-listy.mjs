@@ -26,7 +26,10 @@ export const TYPES={
  'srednie-veka-4-klass':['table','cards','quiz','match'],
  'esli-hochesh-byt-zdorov-2-klass':['table','cards','quiz','match'],
  'beregis-avtomobilya-2-klass':['table','cards','quiz','match'],
- 'dorozhnye-znaki-3-klass':['table','cards','quiz','match']
+ 'dorozhnye-znaki-3-klass':['table','cards','quiz','match'],
+ 'domashnie-opasnosti-2-klass':['table','cards','quiz','match'],
+ 'rezhim-dnya-dlya-detey':['table','bw','cards','match','quiz'],
+ 'pozhar-2-klass':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
