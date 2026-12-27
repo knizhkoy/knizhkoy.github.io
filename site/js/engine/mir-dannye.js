@@ -44,6 +44,17 @@ export const PAGES={
  'strana-gorodov-4-klass':'Страна городов',
  'nasekomye':'Насекомые',
  'dikorastushchie-i-kulturnye-rasteniya':'Дикорастущие и культурные растения',
- 'pervocvety':'Первоцветы'
+ 'pervocvety':'Первоцветы',
+ 'dvenadcat-mesyacev':'Двенадцать месяцев',
+ 'den-kosmonavtiki':'День космонавтики',
+ 'kulikovskaya-bitva-4-klass':'Куликовская битва',
+ 'dlya-chego-nuzhna-ekonomika-3-klass':'Для чего нужна экономика',
+ 'noveyshee-vremya-4-klass':'Новейшее время',
+ 'petr-velikiy-4-klass':'Пётр Великий',
+ 'lomonosov-4-klass':'Михаил Ломоносов',
+ 'formy-zemnoy-poverhnosti-2-klass':'Формы земной поверхности',
+ 'vodnye-bogatstva-2-klass':'Водные богатства',
+ 'orientirovanie-na-mestnosti-2-klass':'Ориентирование на местности',
+ 'moskovskiy-kreml-2-klass':'Московский Кремль'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

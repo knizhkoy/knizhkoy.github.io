@@ -52,7 +52,18 @@ export const TYPES={
  'strana-gorodov-4-klass':['table','cards','quiz','match'],
  'nasekomye':['table','bw','cards','match','quiz'],
  'dikorastushchie-i-kulturnye-rasteniya':['table','bw','cards','match','quiz'],
- 'pervocvety':['table','bw','cards','match','quiz']
+ 'pervocvety':['table','bw','cards','match','quiz'],
+ 'dvenadcat-mesyacev':['table','bw','cards','match','quiz'],
+ 'den-kosmonavtiki':['table','bw','cards','match','quiz'],
+ 'kulikovskaya-bitva-4-klass':['table','cards','quiz','match'],
+ 'dlya-chego-nuzhna-ekonomika-3-klass':['table','cards','quiz','match'],
+ 'noveyshee-vremya-4-klass':['table','cards','quiz','match'],
+ 'petr-velikiy-4-klass':['table','cards','quiz','match'],
+ 'lomonosov-4-klass':['table','cards','quiz','match'],
+ 'formy-zemnoy-poverhnosti-2-klass':['table','cards','quiz','match'],
+ 'vodnye-bogatstva-2-klass':['table','cards','quiz','match'],
+ 'orientirovanie-na-mestnosti-2-klass':['table','cards','quiz','match'],
+ 'moskovskiy-kreml-2-klass':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
