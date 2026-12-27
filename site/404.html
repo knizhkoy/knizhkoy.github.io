@@ -7,9 +7,9 @@
 <title>Такой страницы нет | Книжкой</title>
 <link rel="stylesheet" href="/css/style.css">
 <script>
-// Листы раскрасок переехали: старая прямая ссылка на PDF открывает новый адрес
-const list = location.pathname.match(/^\/shablony\/raskraski\/(raskraska-[\w-]+\.pdf)$/);
-if (list) location.replace('/pdf/raskraski/' + list[1]);
+// Листы этих разделов переехали: старая прямая ссылка на PDF открывает новый адрес
+const list = location.pathname.match(/^\/shablony\/((?:raskraski|naydi-otlichiya|valentinki|nakleyki|matematicheskie-raskraski)\/[\w-]+\.pdf)$/);
+if (list) location.replace('/pdf/' + list[1]);
 </script>
 </head>
 <body>

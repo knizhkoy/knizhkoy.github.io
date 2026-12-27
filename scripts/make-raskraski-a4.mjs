@@ -1,6 +1,7 @@
 // Раскраски на весь лист А4 — site/shablony/raskraski/. Запуск: node scripts/make-raskraski-a4.mjs [имена раскрасок] (нужен Edge).
 // Рисунки — scripts/risunki/raskraski и scripts/risunki/mesyacy: нарисованы Grok, Dot (ChatGPT) и Gemini 20.12.2026 по нашим описаниям, просмотрены и обведены в вектор.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 
@@ -237,7 +238,7 @@ const ALL = [...new Map(Object.values(THEMES).flatMap(([, list]) => list)).entri
 const queue = ALL.filter(([n]) => !only.length || only.includes(n));
 await Promise.all(Array.from({ length: 4 }, () => worker(queue)));
 await browser.close();
-writeFileSync('scripts/pdf-otdelno.txt', readdirSync(PDF).filter((f) => f.endsWith('.pdf')).sort().map((f) => `raskraski/${f}\n`).join(''));
+execFileSync(process.execPath, ['scripts/vynesti-pdf.mjs']); // общий список листов второго репозитория
 // Вся тема одним файлом складывается в браузере: site/js/sobrat.js
 console.log('  листов по одному:', ALL.length, Math.round(total / 1024), 'КБ');
 

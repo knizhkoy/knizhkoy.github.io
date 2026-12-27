@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { posix } from 'node:path';
 import { DIKTANTY } from './lib/kletochki.mjs';
+import { adres } from './lib/pdf-otdelno.mjs';
 import { KNIGI } from '../site/js/engine/dnevnik-knigi.js';
 
 const ROOT = new URL('../site/shablony/', import.meta.url);
@@ -1299,9 +1300,9 @@ export function buildCatalog() {
   }
   for (const dir of dirs) {
     if (!(dir in TAGS)) throw new Error(`впишите слова для поиска: TAGS['${dir}'] в scripts/make-katalog.mjs`);
-    const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
+    const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8').replaceAll(`../../pdf/${dir}`, ''); // листы второго репозитория читаем как свои, адрес вернёт adres
     const add = (u0, t, w, i, g) => {
-      const u = posix.normalize(dir + u0); // «novyy-god/../detskiy-sad/x.pdf» — тот же лист, что «detskiy-sad/x.pdf»
+      const u = adres(posix.normalize(dir + u0)); // «novyy-god/../detskiy-sad/x.pdf» — тот же лист, что «detskiy-sad/x.pdf»
       const old = out.find((x) => x.u === u);
       if (old) old.g = [...new Set(`${old.g} ${g}`.split(' '))].join(' ');
       else out.push({ u, t, w, i: i && posix.normalize(dir + i), g });

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { PARY, RAZDELY } from '../scripts/lib/otlichiya.mjs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 
 const PAPKA = new URL('../site/shablony/naydi-otlichiya/', import.meta.url);
 const str = readFileSync(new URL('index.html', PAPKA), 'utf8');
@@ -31,7 +32,7 @@ test('картинки, листы и места для игры на месте
   assert.deepEqual(Object.keys(json), vse.map((q) => q.id));
   for (const q of vse) {
     assert.equal(json[q.id].o.length, q.otl.length, q.id);
-    for (const f of [`${q.id}.webp`, `${q.id}-2.webp`, `mini-${q.id}.webp`, `otlichiya-${q.id}.pdf`, `otlichiya-${q.id}.webp`]) assert.ok(existsSync(new URL(f, PAPKA)), f);
+    for (const f of [`${q.id}.webp`, `${q.id}-2.webp`, `mini-${q.id}.webp`, `../../pdf/naydi-otlichiya/otlichiya-${q.id}.pdf`, `otlichiya-${q.id}.webp`]) assert.ok(est(new URL(f, PAPKA)), f);
     assert.ok(str.includes(`data-id="${q.id}"`) && str.includes(`data-igrat="${q.id}"`), q.id);
   }
 });
