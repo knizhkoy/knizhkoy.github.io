@@ -54,3 +54,12 @@
 .sl-kubiki { display: flex; flex-wrap: wrap; gap: 10px; } .sl-kubiki svg { width: 74px; height: 74px; } .sl-istoriya { color: #595959; overflow-wrap: anywhere; }
 .sostav .sl-gal { display: flex; align-items: center; gap: 8px; min-height: 44px; } .sostav .sl-gal input { width: 22px; height: 22px; flex: none; }
 .sostav textarea { width: 100%; box-sizing: border-box; min-height: 130px; padding: 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; }
+.prichoborot-panel {min-width:0;overflow-wrap:anywhere}
+.prichoborot-panel label {display:block;margin:0 0 .8rem;min-width:0}
+.prichoborot-panel select {max-width:100%;text-overflow:ellipsis}
+.prichoborot-panel textarea {display:block;width:100%;box-sizing:border-box;padding:.65rem;border:2px solid #222;border-radius:5px;font:inherit;resize:vertical}
+.prichoborot-panel .btn {white-space:normal;max-width:100%;overflow-wrap:anywhere;margin-bottom:.35rem}
+.prichoborot-volna {text-decoration:underline wavy #225699;text-underline-offset:.22em;text-decoration-skip-ink:none;line-height:2}
+.prichoborot-fraza {font-size:1.16em;line-height:1.9}
+.prichoborot-znak {color:#a31840;font-size:1.2em}
+.prichoborot-blok {margin:.75em 0;border-top:1px solid #ddc985;padding-top:.65em}

@@ -1,0 +1,42 @@
+@import url("sostav.css");
+@import url("chasti.css");
+
+#sozvezdiya:not([data-gotovo]) { min-height: 1550px; }
+#sozvezdiya { overflow-wrap: anywhere; }
+#sozvezdiya .sostav-vybor { grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); align-items: end; }
+#sozvezdiya label, #sozvezdiya select, .sz-row > * { min-width: 0; }
+#sozvezdiya input[type=checkbox] { width: 22px; min-height: 22px; height: 22px; margin: 0; }
+#sozvezdiya .sz-check { display: flex; gap: 9px; align-items: center; min-height: 48px; cursor: pointer; }
+.sz-row, .sz-review { display: grid; gap: 14px; align-items: center; margin: 14px 0; }
+.sz-row .sostav-otvet { margin: 0; }
+.sz-sky { display: block; width: 100%; height: auto; background: #081c3c; fill: #fff; border-radius: 4px; }
+.sz-sky text { font-family: "PT Sans", Arial, sans-serif; text-anchor: middle; font-weight: 600; }
+.sz-edges, .sz-ring, .sz-grid, .sz-horizon { fill: none; stroke: #94c9ff; }
+.sz-halo { opacity: .11; }
+.sz-ring { stroke: var(--yellow); stroke-width: 2; }
+.sz-sky .sz-lit, .sz-active { fill: var(--yellow); }
+.sz-active .sz-edges { stroke: var(--yellow); }
+.sz-grid { stroke-width: .25; stroke-dasharray: 1 1.5; opacity: .5; }
+.sz-horizon { stroke-width: .48; }
+.sz-scroll { overflow-x: auto; }
+#sz-table table { width: 100%; }
+#sz-table button { font: inherit; color: inherit; padding: 5px; background: none; text-align: left; text-decoration: underline; border: 0; cursor: pointer; }
+#sz-table button[aria-pressed=true], #sz-months .btn[aria-pressed=true] { background: var(--yellow); }
+#sz-months { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); margin: 0 0 10px; }
+#sz-months .btn { margin: 0; padding: 9px 2px; min-width: 0; }
+#sozvezdiya #tr-pole { font-size: 1.1em; text-align: center; min-height: 78px; padding: 12px; }
+#sozvezdiya #tr-pole[hidden] { display: none; }
+#sozvezdiya #tr-pole .sz-sky { max-width: 420px; margin: auto; }
+#sozvezdiya #tr-vopros { min-height: 0; font-weight: 600; }
+#sozvezdiya .hint { margin: 8px 0 0; }
+#sozvezdiya .btn { white-space: normal; max-width: 100%; }
+@media (min-width: 760px) {
+  .sz-row { grid-template-columns: minmax(0, 1.42fr) minmax(300px, 1fr); gap: 18px; }
+  .sz-review { grid-template-columns: 260px 1fr; }
+}
+@media (max-width: 900px) { #sz-months { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 520px) {
+  #sz-months { grid-template-columns: repeat(4, 1fr); }
+  #sozvezdiya .sz-check { min-height: 36px; }
+  #sozvezdiya .sostav-vybor { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}
