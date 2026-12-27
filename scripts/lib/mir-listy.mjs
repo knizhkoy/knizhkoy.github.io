@@ -21,7 +21,12 @@ export const TYPES={
  'opora-tela-i-dvizhenie':['table','cards','quiz','match'],
  'ogon-voda-i-gaz':['table','cards','quiz','match'],
  'shkola-kulinarov':['cards','table','quiz'],
- 'kto-nas-zashchishchaet':['table','bw','cards','match','quiz']
+ 'kto-nas-zashchishchaet':['table','bw','cards','match','quiz'],
+ 'mir-drevnosti-4-klass':['table','cards','quiz','match'],
+ 'srednie-veka-4-klass':['table','cards','quiz','match'],
+ 'esli-hochesh-byt-zdorov-2-klass':['table','cards','quiz','match'],
+ 'beregis-avtomobilya-2-klass':['table','cards','quiz','match'],
+ 'dorozhnye-znaki-3-klass':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

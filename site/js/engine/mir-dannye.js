@@ -13,6 +13,11 @@ export const PAGES={
  'opora-tela-i-dvizhenie':'Опора тела и движение',
  'ogon-voda-i-gaz':'Огонь, вода и газ',
  'shkola-kulinarov':'Школа кулинаров',
- 'kto-nas-zashchishchaet':'Кто нас защищает'
+ 'kto-nas-zashchishchaet':'Кто нас защищает',
+ 'mir-drevnosti-4-klass':'Мир древности',
+ 'srednie-veka-4-klass':'Средние века',
+ 'esli-hochesh-byt-zdorov-2-klass':'Если хочешь быть здоров',
+ 'beregis-avtomobilya-2-klass':'Берегись автомобиля',
+ 'dorozhnye-znaki-3-klass':'Дорожные знаки, 3 класс'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
