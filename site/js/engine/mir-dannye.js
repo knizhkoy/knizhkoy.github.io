@@ -8,6 +8,11 @@ export const PAGES={
  'pravila-bezopasnosti-dlya-detey':'Правила безопасности для детей',
  'harakteristika-na-rebenka':'Характеристика на ребёнка',
  'organy-chuvstv':'Органы чувств',
- 'organizm-cheloveka-3-klass':'Организм человека'
+ 'organizm-cheloveka-3-klass':'Организм человека',
+ 'nashe-pitanie':'Наше питание',
+ 'opora-tela-i-dvizhenie':'Опора тела и движение',
+ 'ogon-voda-i-gaz':'Огонь, вода и газ',
+ 'shkola-kulinarov':'Школа кулинаров',
+ 'kto-nas-zashchishchaet':'Кто нас защищает'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

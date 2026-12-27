@@ -9,7 +9,7 @@ function card(d,w,level='all'){
  const rules=w.rules?.length?'<ol class="mir-rules">'+w.rules.map((r,i)=>'<li'+(w.ruleImages?.[i]?' class="mir-pic"':'')+'>'+(w.ruleImages?.[i]?pic({img:w.ruleImages[i],name:'Рисунок к правилу '+(i+1)}):'')+esc(r)+'</li>').join('')+'</ol>':'';
  const steps=w.emergency?.length?'<h4>Если случилась беда</h4><ol>'+w.emergency.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'';
  const cols=d.columns.filter(c=>(!w.rules||!['rule','emergency'].includes(c.key))&&![w.summary,w.group].includes(display(w.fields?.[c.key])));
- const field=(c)=>{const v=display(w.fields[c.key]);if(c.key==='steps')return '<ol>'+v.split(/;\s*/).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>';if(c.key==='observe')return v.split(/;\s*/).map(q=>'<p>'+esc(q)+'</p>').join('');if(c.key==='ask')return (v.match(/[^?]+(?:\?|$)/g)||[v]).map(q=>'<p>'+esc(q.trim())+'</p>').join('');return esc(v).replace(/\n/g,'<br>');};
+ const field=(c)=>{const v=display(w.fields[c.key]);if(c.key==='steps')return '<ol>'+v.split(/;\s*|\s+(?=\d+\. )/).map(q=>'<li>'+esc(q.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';if(c.key==='observe')return v.split(/;\s*/).map(q=>'<p>'+esc(q)+'</p>').join('');if(c.key==='ask')return (v.match(/[^?]+(?:\?|$)/g)||[v]).map(q=>'<p>'+esc(q.trim())+'</p>').join('');return esc(v).replace(/\n/g,'<br>');};
  const fields=cols.filter(c=>w.fields?.[c.key]!=null).map(c=>'<dt>'+esc(c.label)+'</dt><dd'+(c.key==='safety'?' class="mir-warning"':'')+'>'+field(c)+'</dd>').join('');
  return '<article class="mir-card">'+pic(w)+'<div><h3>'+esc(w.name)+'</h3><p class="hint">'+esc(w.group||'')+'</p>'+(w.rules?.includes(w.summary)?'':'<p>'+esc(w.summary)+'</p>')+rules+steps+'<dl>'+fields+'</dl></div></article>';
 }
