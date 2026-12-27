@@ -21,6 +21,19 @@ export const PAGES={
  'dorozhnye-znaki-3-klass':'Дорожные знаки, 3 класс',
  'domashnie-opasnosti-2-klass':'Домашние опасности',
  'rezhim-dnya-dlya-detey':'Режим дня для детей',
- 'pozhar-2-klass':'Пожар'
+ 'pozhar-2-klass':'Пожар',
+ 'poleznye-iskopaemye-3-klass':'Полезные ископаемые, 3 класс',
+ 'chtoby-put-byl-schastlivym-3-klass':'Чтобы путь был счастливым',
+ 'opasnye-mesta-3-klass':'Опасные места',
+ 'ekologicheskaya-bezopasnost-3-klass':'Экологическая безопасность',
+ 'priroda-i-nasha-bezopasnost-3-klass':'Природа и наша безопасность',
+ 'na-vode-i-v-lesu-2-klass':'На воде и в лесу',
+ 'drevnyaya-rus-4-klass':'Древняя Русь',
+ 'opasnye-neznakomcy-2-klass':'Опасные незнакомцы',
+ 'rastenievodstvo-3-klass':'Растениеводство',
+ 'zhivotnovodstvo-3-klass':'Животноводство',
+ 'kakaya-byvaet-promyshlennost-3-klass':'Какая бывает промышленность',
+ 'chto-takoe-dengi-3-klass':'Что такое деньги',
+ 'semeynyy-byudzhet-3-klass':'Семейный бюджет'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

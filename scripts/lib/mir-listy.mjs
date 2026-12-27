@@ -29,7 +29,20 @@ export const TYPES={
  'dorozhnye-znaki-3-klass':['table','cards','quiz','match'],
  'domashnie-opasnosti-2-klass':['table','cards','quiz','match'],
  'rezhim-dnya-dlya-detey':['table','bw','cards','match','quiz'],
- 'pozhar-2-klass':['table','cards','quiz','match']
+ 'pozhar-2-klass':['table','cards','quiz','match'],
+ 'poleznye-iskopaemye-3-klass':['table','cards','quiz','match'],
+ 'chtoby-put-byl-schastlivym-3-klass':['table','cards','quiz','match'],
+ 'opasnye-mesta-3-klass':['table','cards','quiz','match'],
+ 'ekologicheskaya-bezopasnost-3-klass':['table','cards','quiz','match'],
+ 'priroda-i-nasha-bezopasnost-3-klass':['table','cards','quiz','match'],
+ 'na-vode-i-v-lesu-2-klass':['table','cards','quiz','match'],
+ 'drevnyaya-rus-4-klass':['table','cards','quiz','match'],
+ 'opasnye-neznakomcy-2-klass':['table','cards','quiz','match'],
+ 'rastenievodstvo-3-klass':['table','cards','quiz','match'],
+ 'zhivotnovodstvo-3-klass':['table','cards','quiz','match'],
+ 'kakaya-byvaet-promyshlennost-3-klass':['table','cards','quiz','match'],
+ 'chto-takoe-dengi-3-klass':['table','cards','quiz','match'],
+ 'semeynyy-byudzhet-3-klass':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
