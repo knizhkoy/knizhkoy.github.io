@@ -46,7 +46,13 @@ export const TYPES={
  'novoe-vremya-4-klass':['table','cards','quiz','match'],
  'dyhanie-i-krovoobrashchenie-3-klass':['table','cards','quiz','match'],
  'umey-preduprezhdat-bolezni-3-klass':['table','cards','quiz','match'],
- 'zdorovyy-obraz-zhizni-3-klass':['table','cards','quiz','match']
+ 'zdorovyy-obraz-zhizni-3-klass':['table','cards','quiz','match'],
+ 'dikie-i-domashnie-zhivotnye':['table','bw','cards','match','quiz'],
+ 'gruppy-zhivotnyh':['table','bw','cards','match','quiz'],
+ 'strana-gorodov-4-klass':['table','cards','quiz','match'],
+ 'nasekomye':['table','bw','cards','match','quiz'],
+ 'dikorastushchie-i-kulturnye-rasteniya':['table','bw','cards','match','quiz'],
+ 'pervocvety':['table','bw','cards','match','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

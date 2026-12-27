@@ -38,6 +38,12 @@ export const PAGES={
  'novoe-vremya-4-klass':'Новое время',
  'dyhanie-i-krovoobrashchenie-3-klass':'Дыхание и кровообращение',
  'umey-preduprezhdat-bolezni-3-klass':'Умей предупреждать болезни',
- 'zdorovyy-obraz-zhizni-3-klass':'Здоровый образ жизни'
+ 'zdorovyy-obraz-zhizni-3-klass':'Здоровый образ жизни',
+ 'dikie-i-domashnie-zhivotnye':'Дикие и домашние животные',
+ 'gruppy-zhivotnyh':'Группы животных',
+ 'strana-gorodov-4-klass':'Страна городов',
+ 'nasekomye':'Насекомые',
+ 'dikorastushchie-i-kulturnye-rasteniya':'Дикорастущие и культурные растения',
+ 'pervocvety':'Первоцветы'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
