@@ -3,7 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { THEMES } from '../site/js/engine/templates.js';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 
 const SITE = join(import.meta.dirname, '..', 'site');
 
@@ -38,15 +40,15 @@ test('все внутренние ссылки и якоря на сайте р�
       if (/^(https?:|mailto:|tel:|data:|blob:|javascript:)/.test(ref)) continue;
       const url = new URL(ref, base);
       const target = toFile(url.pathname);
-      if (!existsSync(target)) {
+      if (!est(pathToFileURL(target))) {
         problems.push(`${rel}: нет файла для «${ref}»`);
         continue;
       }
       if (url.hash && target.endsWith('.html')) {
         const id = decodeURIComponent(url.hash.slice(1));
         const kuda = readFileSync(target, 'utf8');
-        const est = `id="${id}"`;
-        if (!kuda.includes(est) && !skripty(kuda).includes(est)) problems.push(`${rel}: нет якоря «${ref}»`);
+        const yakor = `id="${id}"`;
+        if (!kuda.includes(yakor) && !skripty(kuda).includes(yakor)) problems.push(`${rel}: нет якоря «${ref}»`);
       }
     }
   }

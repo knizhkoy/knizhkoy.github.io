@@ -10,6 +10,20 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = normalize(join(dirname(fileURLToPath(import.meta.url)), '..', process.argv[3] || '.')).replace(/[\\/]$/, '');
 const PORT = Number(process.argv[2]) || 8765;
+// /pdf/ — второй репозиторий (knizhkoy/pdf): берём из соседней папки, а если её нет (проверки на GitHub) — с живого сайта
+const PDF = normalize(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'knizhkoy-pdf'));
+const ZHIVOY = 'https://xn--f1adebcpk.xn--p1ai';
+async function otdelno(adres) {
+  const path = normalize(join(PDF, decodeURIComponent(adres.slice('/pdf/'.length))));
+  if (!path.startsWith(PDF + sep)) throw new Error('мимо папки');
+  try {
+    return await readFile(path);
+  } catch {
+    const r = await fetch(ZHIVOY + adres);
+    if (!r.ok) throw new Error(adres);
+    return Buffer.from(await r.arrayBuffer());
+  }
+}
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -31,6 +45,11 @@ const TYPES = {
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://127.0.0.1');
+    if (url.pathname.startsWith('/pdf/')) {
+      const list = await otdelno(url.pathname);
+      res.writeHead(200, { 'Content-Type': TYPES[extname(url.pathname).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(list);
+      return;
+    }
     let path = normalize(join(ROOT, decodeURIComponent(url.pathname)));
     if (!path.startsWith(ROOT + sep) && path !== ROOT) {
       res.writeHead(403).end('Запрещено');

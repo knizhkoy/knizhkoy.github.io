@@ -1,10 +1,11 @@
 // Раскраски на весь лист А4 — site/shablony/raskraski/. Запуск: node scripts/make-raskraski-a4.mjs [имена раскрасок] (нужен Edge).
 // Рисунки — scripts/risunki/raskraski и scripts/risunki/mesyacy: нарисованы Grok, Dot (ChatGPT) и Gemini 20.12.2026 по нашим описаниям, просмотрены и обведены в вектор.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 
 const OUT = 'site/shablony/raskraski/';
+const PDF = '../knizhkoy-pdf/raskraski/'; // PDF лежат во втором репозитории (knizhkoy/pdf), на сайте это /pdf/raskraski/: отправить его раньше сайта
 const font = readFileSync('site/fonts/PTSans-Bold.ttf').toString('base64');
 const plain = readFileSync('site/fonts/PTSans-Regular.ttf').toString('base64');
 
@@ -213,7 +214,7 @@ async function worker(queue) {
     const doc = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
     doc.setTitle(`Раскраска: ${label(title)}`);
     pdfs[name] = await doc.save();
-    writeFileSync(`${OUT}raskraska-${name}.pdf`, pdfs[name]);
+    writeFileSync(`${PDF}raskraska-${name}.pdf`, pdfs[name]);
     total += pdfs[name].length;
     // Картинка для страницы: сам рисунок на белом, 320 × 320
     const pic = readFileSync(src(name), 'utf8').replace(/<svg /, '<svg width="300" height="300" ');
@@ -236,6 +237,7 @@ const ALL = [...new Map(Object.values(THEMES).flatMap(([, list]) => list)).entri
 const queue = ALL.filter(([n]) => !only.length || only.includes(n));
 await Promise.all(Array.from({ length: 4 }, () => worker(queue)));
 await browser.close();
+writeFileSync('scripts/pdf-otdelno.txt', readdirSync(PDF).filter((f) => f.endsWith('.pdf')).sort().map((f) => `raskraski/${f}\n`).join(''));
 // Вся тема одним файлом складывается в браузере: site/js/sobrat.js
 console.log('  листов по одному:', ALL.length, Math.round(total / 1024), 'КБ');
 
@@ -245,8 +247,8 @@ for (const file of ['index.html', ...Object.keys(PAGES).map((p) => `${p}/index.h
   const up = file === 'index.html' ? '' : '../';
   const html = readFileSync(OUT + file, 'utf8').replace(/<!-- raskraski:(\w+)( \d+)? -->[\s\S]*?<!-- \/raskraski:\1 -->/g, (_, key, max = '') => {
     const [title, list] = THEMES[key];
-    const items = (max ? list.slice(0, Number(max)) : list).map(([n, t]) => `    <li><a href="${up}raskraska-${n}.pdf" download><img src="${up}raskraska-${n}.webp" width="320" height="320" alt="Раскраска ${label(t)}" loading="lazy"><span>${t}</span></a><label><input type="checkbox" value="${n}"> в альбом</label></li>`).join('\n');
-    return `<!-- raskraski:${key}${max} -->\n  <ul class="pics">\n${items}\n  </ul>\n  <p><button type="button" class="btn" data-put="${up}raskraska-" data-imya="raskraski-${key}" data-sobrat="${list.map(([n]) => n).join(' ')}">Скачать все ${list.length} одним файлом</button>${max && pageOf(key) ? ` <a class="btn" href="${up}${pageOf(key)}/">Посмотреть все ${list.length}</a>` : ''}</p>\n  <!-- /raskraski:${key} -->`;
+    const items = (max ? list.slice(0, Number(max)) : list).map(([n, t]) => `    <li><a href="${up}../../pdf/raskraski/raskraska-${n}.pdf" download><img src="${up}raskraska-${n}.webp" width="320" height="320" alt="Раскраска ${label(t)}" loading="lazy"><span>${t}</span></a><label><input type="checkbox" value="${n}"> в альбом</label></li>`).join('\n');
+    return `<!-- raskraski:${key}${max} -->\n  <ul class="pics">\n${items}\n  </ul>\n  <p><button type="button" class="btn" data-put="${up}../../pdf/raskraski/raskraska-" data-imya="raskraski-${key}" data-sobrat="${list.map(([n]) => n).join(' ')}">Скачать все ${list.length} одним файлом</button>${max && pageOf(key) ? ` <a class="btn" href="${up}${pageOf(key)}/">Посмотреть все ${list.length}</a>` : ''}</p>\n  <!-- /raskraski:${key} -->`;
   });
   writeFileSync(OUT + file, html);
   console.log('  страница', file);

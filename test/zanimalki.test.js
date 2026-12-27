@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { ZANIMALKI, KOMPLEKTY } from '../scripts/lib/zanimalki.mjs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 import { PIC } from '../scripts/lib/risunki.mjs';
 import { cleanWord } from '../site/js/propisi-bukvy.js';
 
@@ -31,9 +32,9 @@ test('комплекты: файлы на месте, страниц столь�
   for (const { id, list } of KOMPLEKTY) {
     let n = 0;
     for (const [file, tasks, keys = []] of list) {
-      const url = new URL(`${file}.pdf`, SHABLONY);
-      assert.ok(existsSync(url), file);
-      const total = (await PDFDocument.load(readFileSync(url))).getPageCount();
+      const url = new URL(`${file.startsWith('raskraski/') ? '../pdf/' : ''}${file}.pdf`, SHABLONY);
+      assert.ok(est(url), file);
+      const total = existsSync(url) ? (await PDFDocument.load(readFileSync(url))).getPageCount() : 1; // раскраски лежат во втором репозитории, в каждой один лист
       for (const p of [...tasks, ...keys]) assert.ok(p <= total, `${file}: нет страницы ${p}`);
       n += tasks.length + keys.length;
     }

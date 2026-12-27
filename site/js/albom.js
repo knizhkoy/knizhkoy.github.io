@@ -34,7 +34,7 @@ load.addEventListener('click', async () => {
   load.disabled = true;
   note.textContent = 'Собираю…';
   try {
-    const out = await slozhit(chosen.map((n) => new URL(`../shablony/raskraski/raskraska-${n}.pdf`, import.meta.url)));
+    const out = await slozhit(chosen.map((n) => new URL(`../pdf/raskraski/raskraska-${n}.pdf`, import.meta.url)));
     out.setTitle('Альбом раскрасок');
     savePdf(await resize(await out.save()), `Мой альбом раскрасок — ${chosen.length} ${word(chosen.length)}.pdf`, bar);
     note.textContent = 'Готово';
