@@ -11,8 +11,9 @@ export function razobratRyad(chisla) {
   const skolko = new Map(); for (const x of ryad) { const k = x.join('/'); skolko.set(k, { x, n: (skolko.get(k)?.n ?? 0) + 1 }); }
   const max = Math.max(...[...skolko.values()].map((q) => q.n));
   const moda = max > 1 && (skolko.size === 1 || [...skolko.values()].some((q) => q.n < max)) ? [...skolko.values()].filter((q) => q.n === max).map((q) => q.x) : [];
-  const dispersiya = delit(summa(chisla.map((x) => { const d = minus(x, srednee); return umn(d, d); })), N);
-  return { n, summa: s, srednee, ryad, mediana, moda, raz: max, min: ryad[0], max: ryad.at(-1), razmah: minus(ryad.at(-1), ryad[0]), dispersiya, otklonenie: Math.sqrt(chislom(dispersiya)) };
+  // E(X²) − E(X)² на точных дробях, без возведения общего знаменателя в квадрат на каждом шаге.
+  const dispersiya = minus(delit(summa(chisla.map((x) => umn(x, x))), N), umn(srednee, srednee));
+  return { n, summa: s, srednee, ryad, mediana, moda, raz: max, min: ryad[0], max: ryad[n - 1], razmah: minus(ryad[n - 1], ryad[0]), dispersiya, otklonenie: Math.sqrt(chislom(dispersiya)) };
 }
 /** Какое число добавить, чтобы среднее стало равно cel. */
 export const kakoeEshche = (chisla, cel) => minus(umn(cel, drob(BigInt(chisla.length + 1))), summa(chisla));

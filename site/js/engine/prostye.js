@@ -14,7 +14,23 @@ export const deliteli = (n) => { let a = [1]; for (const [p, k] of razlozhit(n))
 export const skolkoDeliteley = (n) => razlozhit(n).reduce((s, [, k]) => s * (k + 1), 1);
 export function resheto(n) { const net = new Uint8Array(n + 1); const out = []; for (let i = 2; i <= n; i++) { if (net[i]) continue; out.push(i); for (let j = i * i; j <= n; j += i) net[j] = 1; } return out; }
 /** Простые от a до b, не больше skolko штук. */
-export function vPromezhutke(a, b, skolko = 500) { const out = []; let n = Math.max(2, a); if (n > 2 && n % 2 === 0) n++; for (; n <= b && out.length < skolko; n += n === 2 ? 1 : 2) if (prostoe(n)) out.push(n); return out; }
+export function vPromezhutke(a, b, skolko = 500) {
+  const out = []; const start = Math.max(2, a);
+  if (start > b || skolko <= 0) return out;
+  // Сегментированное решето. Даже для всего диапазона храним только один блок.
+  const prostye = resheto(Math.floor(Math.sqrt(b)));
+  for (let lo = start; lo <= b && out.length < skolko; lo += 32768) {
+    const hi = Math.min(lo + 32767, b);
+    const net = new Uint8Array(hi - lo + 1);
+    for (const p of prostye) {
+      if (p * p > hi) break;
+      const first = Math.max(p * p, Math.ceil(lo / p) * p);
+      for (let n = first; n <= hi; n += p) net[n - lo] = 1;
+    }
+    for (let n = lo; n <= hi && out.length < skolko; n++) if (!net[n - lo]) out.push(n);
+  }
+  return out;
+}
 export const sosedi = (n) => { let a = n - 1; while (a > 1 && !prostoe(a)) a--; let b = n + 1; while (!prostoe(b)) b++; return [a > 1 ? a : null, b]; };
 export const tys = (n) => (n > 9999 ? String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') : String(n));
 export const zapisat = (n) => razlozhit(n).flatMap(([p, k]) => Array(k).fill(tys(p))).join(' · ');

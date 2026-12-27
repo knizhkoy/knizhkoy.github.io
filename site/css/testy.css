@@ -1,0 +1,14 @@
+#vpr[data-tema^="testy-"]:not([data-gotovo]){min-height:300px}
+.testy-app .sostav-vybor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));align-items:end;gap:10px}
+.testy-app select{width:100%;min-width:0}
+.testy-app .testy-options{display:grid;gap:8px}
+.testy-options .btn{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.testy-app #tr-vopros{font-size:1.15rem;font-weight:700}
+.testy-picture{display:block;width:128px;height:128px;object-fit:contain;margin:8px auto 0}
+.testy-app #tr-otvet{padding:8px 0}
+.testy-app #tr-otvet.net{color:#a12727}
+.testy-app #tr-otvet.da{color:#246c35}
+.testy-app #tr-itog li{margin:12px 0}
+.testy-static details{margin:8px 0}
+.testy-static ol{padding-left:25px}
+.testy-static li{margin:8px 0}

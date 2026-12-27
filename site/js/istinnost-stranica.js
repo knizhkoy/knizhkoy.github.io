@@ -12,12 +12,16 @@ function schitat() {
 }
 function sravnit() {
   const o = $('tr-otvet'); const r = sravnitVyrazheniya($('tr-1').value, $('tr-2').value); if (r.oshibka) { o.innerHTML = `<p>${esc(r.oshibka)}</p>`; return; }
-  o.innerHTML = r.ravny ? '<p class="sk-itogo"><b id="tr-itog">равносильны</b></p><p>Столбцы совпадают во всех строках, одно выражение можно заменить другим.</p>' : `<p class="sk-itogo"><b id="tr-itog">не равносильны</b></p><p>Например, при ${esc(r.gde)} первое равно ${r.v[0]}, а второе ${r.v[1]}.</p>`;
+  o.innerHTML = r.ravny ? '<p class="sk-itogo"><b id="tr-itog">равносильны</b></p><p>Столбцы совпадают во всех строках, одно выражение можно заменить другим.</p>' : `<p class="sk-itogo"><b id="tr-itog">не равносильны</b></p><p>${r.gde ? `Например, при ${esc(r.gde)} первое` : 'Первое выражение'} равно ${r.v[0]}, а второе ${r.v[1]}.</p>`;
 }
 vvod.addEventListener('input', () => { schitaem('istinnost'); schitat(); });
 $('ti-knopki').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; schitaem('istinnost');
-  if (b.dataset.chto === 'steret') vvod.value = ''; else { const z = b.textContent; const t = ZNAKI[z] && z !== '¬' ? ` ${z} ` : z; const [s, k] = [vvod.selectionStart ?? vvod.value.length, vvod.selectionEnd ?? vvod.value.length]; vvod.value = vvod.value.slice(0, s) + t + vvod.value.slice(k); vvod.setSelectionRange(s + t.length, s + t.length); }
+  if (b.dataset.chto === 'steret') vvod.value = ''; else { const z = b.textContent; const t = ZNAKI[z] && z !== '¬' ? ` ${z} ` : z; const [s, k] = [vvod.selectionStart ?? vvod.value.length, vvod.selectionEnd ?? vvod.value.length]; if (vvod.value.length - (k - s) + t.length > 200) {
+      $('ti-otvet').innerHTML = '<p>Освободите место для знака. Предел – 200 знаков.</p>';
+      return;
+    }
+    vvod.value = vvod.value.slice(0, s) + t + vvod.value.slice(k); vvod.setSelectionRange(s + t.length, s + t.length); }
   schitat();
 });
 $('ti-primery').addEventListener('click', (e) => { const t = e.target.closest('[data-t]')?.dataset.t; if (t) { vvod.value = t; schitaem('istinnost'); schitat(); } });
@@ -27,9 +31,9 @@ for (const id of ['tr-1', 'tr-2']) $(id).addEventListener('input', () => { schit
 const ZAD = ['A ∧ B', 'A ∨ B', 'A → B', 'A ≡ B', 'A ⊕ B', '¬A ∨ B', '¬(A ∧ B)', 'A ∧ ¬B', '¬A → B', 'A ∨ B ∧ C', '(A ∨ B) ∧ C', 'A → B ∧ C', '¬A ∧ (B ∨ C)', '(A → B) ∧ (B → C)', 'A ∧ B ≡ C', '¬(A ∨ B) ∨ C']; let z; let otv;
 function novaya(sled) { const t = sled ?? vybor(ZAD.filter((q) => q !== z?.zapis)); z = tablica(t); otv = z.stroki.map(() => null); $('tz-itog').textContent = ''; $('tz-itog').className = 'sk-itog'; risovat(); }
 function risovat(pokazat) {
-  $('tz-pole').innerHTML = `<p>Заполните столбец <b>${esc(z.zapis)}</b>: нажимайте на клетки, 0 – ложь, 1 – истина.</p>${setka(z, (q, n) => { const v = otv[n]; const cl = pokazat && v !== null ? (v === q.v.at(-1) ? 'da' : 'net') : ''; return `<td class="sk-f"><button type="button" class="sk-kletka ${cl}" data-n="${n}" aria-label="Строка ${n + 1}: ${v ?? 'пусто'}">${v ?? '?'}</button></td>`; })}`;
+  $('tz-pole').innerHTML = `<p>Заполните столбец <b>${esc(z.zapis)}</b>: нажимайте на клетки, 0 – ложь, 1 – истина.</p>${setka(z, (q, n) => { const v = otv[n]; const cl = pokazat && v !== null ? (v === q.v[q.v.length - 1] ? 'da' : 'net') : ''; return `<td class="sk-f"><button type="button" class="sk-kletka ${cl}" data-n="${n}" aria-label="Строка ${n + 1}: ${v ?? 'пусто'}">${v ?? '?'}</button></td>`; })}`;
 }
-$('tz-pole').addEventListener('click', (e) => { const n = e.target.closest('[data-n]')?.dataset.n; if (n == null) return; schitaem('istinnost'); otv[n] = otv[n] === null ? 0 : 1 - otv[n]; risovat(); $('tz-pole').querySelector(`[data-n="${n}"]`).focus(); });
-$('tz-proverit').addEventListener('click', () => { schitaem('istinnost'); const pusto = otv.filter((x) => x === null).length; const oshibok = z.stroki.filter((q, i) => otv[i] !== null && otv[i] !== q.v.at(-1)).length; const da = !pusto && !oshibok; const i = $('tz-itog'); i.textContent = da ? 'Всё верно!' : oshibok ? `Ошибок: ${oshibok}. Они выделены.` : `Пока верно, осталось заполнить: ${pusto}.`; i.className = `sk-itog ${oshibok ? 'net' : 'da'}`; risovat(true); });
+$('tz-pole').addEventListener('click', (e) => { const n = e.target.closest('[data-n]')?.dataset.n; if (n == null) return; schitaem('istinnost'); otv[n] = otv[n] === null ? 0 : 1 - otv[n]; $('tz-itog').textContent = ''; $('tz-itog').className = 'sk-itog'; risovat(); $('tz-pole').querySelector(`[data-n="${n}"]`).focus(); });
+$('tz-proverit').addEventListener('click', () => { schitaem('istinnost'); const pusto = otv.filter((x) => x === null).length; const oshibok = z.stroki.filter((q, i) => otv[i] !== null && otv[i] !== q.v[q.v.length - 1]).length; const da = !pusto && !oshibok; const i = $('tz-itog'); i.textContent = da ? 'Всё верно!' : oshibok ? `Ошибок: ${oshibok}. Они выделены.` : `Пока верно, осталось заполнить: ${pusto}.`; i.className = `sk-itog ${oshibok ? 'net' : 'da'}`; risovat(true); });
 $('tz-dalshe').addEventListener('click', () => { schitaem('istinnost'); novaya(); });
 schitat(); sravnit(); novaya('A → B'); gotovo('istinnost');

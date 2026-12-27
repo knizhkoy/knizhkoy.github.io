@@ -31,10 +31,10 @@ test('площадь треугольника: все способы дают о
 test('площадь трапеции и других четырёхугольников', () => {
   let bylo = 0;
   for (let i = 0; i < 900; i++) {
-    const [a, b, c, e] = [1 + sl(24), 1 + sl(24), 1 + sl(20), 1 + sl(20)]; blizko(TRAPECIYA.abh.schet(d(a), d(b), d(c)).chislo, ((a + b) * c) / 2); blizko(TRAPECIYA.mh.schet(d(a), d(c)).chislo, a * c);
+    const [a, b, c, e] = [1 + sl(24), 1 + sl(24), 1 + sl(20), 1 + sl(20)]; const poH = TRAPECIYA.abh.schet(d(a), d(b), d(c)); if (a === b) assert.ok(poH.oshibka); else blizko(poH.chislo, ((a + b) * c) / 2); blizko(TRAPECIYA.mh.schet(d(a), d(c)).chislo, a * c);
     const r = TRAPECIYA.abcd.schet(d(a), d(b), d(c), d(e)); const q = Math.abs(a - b); const est = q > 0 && q + c > e && q + e > c && c + e > q; assert.equal(!r.oshibka, est, `${a} ${b} ${c} ${e}`);
     if (est) { bylo++; const x = (q * q + c * c - e * e) / (2 * q); const h = Math.sqrt(c * c - x * x); blizko(r.chislo, ((a + b) / 2) * h, 'четыре стороны'); blizko(r.h.chislo, h); const T = r.risunok[0]; blizko(poTochkam(T), r.chislo, 'чертёж трапеции'); const dl = (p, z) => Math.hypot(p[0] - z[0], p[1] - z[1]); blizko(dl(T[0], T[1]), Math.max(a, b)); blizko(dl(T[1], T[2]), a > b ? e : e); blizko(dl(T[3], T[0]), c); }
-    const g = TRAPECIYA.rb.schet(d(a), d(b), d(c)); if (2 * c > q) blizko(g.chislo, ((a + b) / 2) * Math.sqrt(c * c - (q * q) / 4), 'равнобедренная'); else assert.ok(g.oshibka);
+    const g = TRAPECIYA.rb.schet(d(a), d(b), d(c)); if (q && 2 * c > q) blizko(g.chislo, ((a + b) / 2) * Math.sqrt(c * c - (q * q) / 4), 'равнобедренная'); else assert.ok(g.oshibka);
   }
   assert.ok(bylo > 200); blizko(TRAPECIYA.dd.schet(d(10), d(8), d(90)).chislo, 40);
   const zhdem = { par: [[9, 4], 36], paru: [[9, 6, 90], 54], romb: [[10, 6], 30], rombh: [[7, 6], 42], prya: [[12, 5], 60], kvad: [[7], 49], kvadd: [[10], 50] };
@@ -43,7 +43,9 @@ test('площадь трапеции и других четырёхугольн
 
 test('обратные задачи возвращают исходный размер, примеры на странице считаются', () => {
   for (let i = 0; i < 200; i++) { const [a, b, h] = [1 + sl(20), 1 + sl(20), 1 + sl(20)]; const S = drob(BigInt(a * h), 2n); const Q = drob(BigInt((a + b) * h), 2n); const T = OBRATNO.treugolnik; const P = OBRATNO.trapeciya;
-    assert.equal(chislom(T.h.schet(S, d(a)).k), h); assert.equal(chislom(T.a.schet(S, d(h)).k), a); assert.equal(chislom(T.kat.schet(S, d(a)).k), h); assert.equal(chislom(P.h.schet(Q, d(a), d(b)).k), h); assert.equal(chislom(P.a.schet(Q, d(h), d(b)).k), a); assert.equal(chislom(P.m.schet(Q, d(h)).k), (a + b) / 2); }
+    assert.equal(chislom(T.h.schet(S, d(a)).k), h); assert.equal(chislom(T.a.schet(S, d(h)).k), a); assert.equal(chislom(T.kat.schet(S, d(a)).k), h); const vysota = P.h.schet(Q, d(a), d(b)); const osnova = P.a.schet(Q, d(h), d(b));
+    if (a === b) { assert.ok(vysota.oshibka); assert.ok(osnova.oshibka); }
+    else { assert.equal(chislom(vysota.k), h); assert.equal(chislom(osnova.k), a); } assert.equal(chislom(P.m.schet(Q, d(h)).k), (a + b) / 2); }
   for (const N of [TREUGOLNIK, TRAPECIYA, DRUGIE, OBRATNO.treugolnik, OBRATNO.trapeciya]) for (const [k, s] of Object.entries(N)) {
     const r = s.schet(...s.polya.map((p) => chislo(p[1]))); assert.ok(!r.oshibka, `${k}: ${r.oshibka}`); assert.ok(r.shagi.every((t) => !/undefined|NaN|null/.test(t)), k); if (r.risunok) { const svg = chertyozh(...r.risunok); assert.ok(!/NaN|undefined|Infinity/.test(svg), k); for (const m of svg.matchAll(/<text x="([-\d.]+)" y="([-\d.]+)"/g)) assert.ok(+m[1] > 4 && +m[1] < 316 && +m[2] > 10 && +m[2] < 220, `${k}: подпись за краем ${m[1]} ${m[2]}`); }
     if (!s.lyubye) assert.ok(s.schet(...s.polya.map(() => d(0))).oshibka, `${k}: ноль`);

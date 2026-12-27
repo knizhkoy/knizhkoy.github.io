@@ -2,7 +2,7 @@
 // shag(d) → { pole, vopros, v: [{ t, verno, h }] } или { pole, vopros, nazh: (номер слова) => { verno, h, da } }, а когда вопросы кончились, null.
 const $ = (n) => document.getElementById(`tr-${n}`);
 
-export function trenazher({ vzyat, shag, karta, imya, nachali = () => {}, list }) {
+export function trenazher({ vzyat, shag, karta, imya, nachali = () => {}, list, povtor }) {
   const [schet, pole, vopros, varianty, otvet, itog, knopki] = ['schet', 'pole', 'vopros', 'varianty', 'otvet', 'itog', 'knopki'].map($);
   let hod = null; let d = null; let s = null;
   const skazat = (t, vid = '') => { otvet.textContent = t; otvet.className = vid; };
@@ -51,7 +51,7 @@ export function trenazher({ vzyat, shag, karta, imya, nachali = () => {}, list }
     nachali();
     if (k === 'dalshe') dalshe();
     if (k === 'novye') novyy();
-    if (k === 'eshche') novyy([...hod.oshibki]);
+    if (k === 'eshche') novyy(povtor ? povtor(hod.oshibki) : [...hod.oshibki]);
     if (k === 'pokazat') gotovo(false, 'Вот разбор целиком.');
     if (k === 'list') list(hod.oshibki);
   });

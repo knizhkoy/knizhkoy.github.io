@@ -1,0 +1,41 @@
+#vpr,.vpr-print,#vpr-task{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.vpr-controls,.vpr-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.vpr-controls{border:1px solid #c9c1b4;border-radius:12px;padding:12px;margin:14px 0}
+.vpr-controls label,.vpr-controls output{display:inline-flex;align-items:center;gap:6px}
+.vpr-controls select,#vpr-points{font:inherit;min-height:44px;padding:5px}
+#vpr button{min-height:44px}
+#vpr-task{padding:12px;background:#fffdf6;border-radius:12px;border:1px solid #d7d2bd}
+#vpr-task textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:65px;font:inherit;padding:10px;resize:vertical;margin:7px 0 14px}
+.vpr-reading{white-space:pre-wrap;overflow-wrap:anywhere}
+.vpr-table{max-width:100%;overflow:auto}
+.vpr-table table{border-collapse:collapse;margin:8px 0}
+.vpr-table th,.vpr-table td{border:1px solid #999;padding:5px 8px}
+#vpr-task svg,.vpr-variant svg{width:min(100%,340px);height:auto;display:block;margin:12px auto}
+.vpr-nav{margin:12px 0}
+.vpr-variant{padding:8px 0}
+.vpr-variant details{margin:8px 0}
+#vpr :focus-visible{outline:3px solid #174b94;outline-offset:2px}
+#vpr-number small{font-size:.7em;font-weight:400}
+
+#vpr:not([data-gotovo]){min-height:420px}
+.vpr-controls,.vpr-inputs{min-width:0;margin-inline:0}
+.vpr-controls label{flex-wrap:wrap}
+.vpr-controls select{max-width:100%}
+#vpr input[type=checkbox]{width:22px;min-height:22px}
+.vpr-inputs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.vpr-inputs label{display:flex;flex-direction:column;justify-content:end;min-width:0}
+.vpr-inputs input{box-sizing:border-box;font:inherit;min-width:0;width:100%;padding:6px;min-height:44px}
+.vpr-digits{grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
+.vpr-digits input{text-align:center;padding:2px}
+.vpr-table table{width:max-content;min-width:100%;max-width:none}
+.vpr-table td,.vpr-table th{white-space:nowrap;text-align:center}
+.vpr-table th:first-child{text-align:left}
+.vpr-choices>div{display:flex;gap:4px 18px;flex-wrap:wrap;margin:10px 0}
+.vpr-choices b{flex-basis:100%}
+.vpr-choices span{max-width:100%}
+.vpr-variant{overflow-wrap:anywhere;padding-inline:12px}
+#vpr button,#vpr label{max-width:100%}
+#vpr .vpr-inputs{padding-inline:8px}
+@media(min-width:800px){
+ .vpr-choices>div{display:grid;grid-template-columns:2.4fr 1fr 1fr 1.3fr}
+}

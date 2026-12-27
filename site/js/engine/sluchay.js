@@ -8,13 +8,13 @@ export const PREDELY = { chislo: 1e9, skolko: 1000 };
 /** Числа от a до b: { chisla } или { oshibka }. */
 export function chisla(a, b, skolko, bezPovtorov, ist = izBrauzera) {
   if (![a, b, skolko].every(Number.isInteger)) return { oshibka: 'Впишите целые числа.' };
-  if (a > b) [a, b] = [b, a]; if (Math.max(Math.abs(a), Math.abs(b)) > PREDELY.chislo) return { oshibka: 'Числа – не больше миллиарда.' };
-  if (skolko < 1 || skolko > PREDELY.skolko) return { oshibka: 'Количество – от 1 до 1000.' }; const n = b - a + 1;
+  if (a > b) [a, b] = [b, a]; if (Math.max(Math.abs(a), Math.abs(b)) > PREDELY.chislo) return { oshibka: 'Укажите числа от −1 000 000 000 до 1 000 000 000.' };
+  if (skolko < 1 || skolko > PREDELY.skolko) return { oshibka: 'Введите количество от 1 до 1000.' }; const n = b - a + 1;
   if (!bezPovtorov) return { chisla: Array.from({ length: skolko }, () => celoe(a, b, ist)) };
-  if (skolko > n) return { oshibka: `Без повторов столько не набрать: от ${a} до ${b} всего ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'число' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'числа' : 'чисел'}.` };
+  if (skolko > n) return { oshibka: `Уменьшите количество. От ${a} до ${b} всего ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'число' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'числа' : 'чисел'}.` };
   const vzyato = new Map(); const out = []; for (let i = 0; i < skolko; i++) { const j = i + ist(n - i); const v = vzyato.get(j) ?? j; vzyato.set(j, vzyato.get(i) ?? i); out.push(a + v); } return { chisla: out };
 }
 /** Имена из поля: с новой строки или через запятую, точку с запятой. */
-export const imena = (t) => String(t).split(/[\n;,]+/).map((s) => s.replace(/^\s*\d+[.)]\s+/, '').trim()).filter(Boolean).slice(0, 1000);
+export const imena = (t) => String(t).split(/[\n;,]+/).map((s) => s.replace(/^\s*\d+[.)]\s+/, '').trim()).filter(Boolean);
 /** Поровну, лишние – по одному в первые команды. */
 export function komandy(spisok, n, ist = izBrauzera) { const out = Array.from({ length: n }, () => []); peremeshat(spisok, ist).forEach((x, i) => out[i % n].push(x)); return out; }

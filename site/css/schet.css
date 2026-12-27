@@ -13,7 +13,9 @@
 .article .sk-shagi .sk-dalshe { list-style: none; counter-increment: list-item 0; }
 .sk-primery { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
 .article .sk-primery .btn { margin: 0; padding: 6px 12px; min-height: 44px; }
-.sk-lestnica td, .sk-lestnica th { white-space: nowrap; }
+#sr-otvet, #sr-eshche, #sch-otvet { overflow-wrap: anywhere; }
+#sch-otvet details { overflow-x: auto; }
+.sk-lestnica th { white-space: nowrap; }
 .sk-gruppy { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; font: 700 1.05rem / 1.3 "PT Mono", Consolas, monospace; }
 .sk-gruppy span { display: grid; justify-items: center; padding: 6px 9px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
 .sk-gruppy b { color: #b30062; } .sk-gruppy i { font-size: 1.8rem; font-style: normal; }

@@ -6,19 +6,26 @@ import { gotovo, schitaem, sluch, zadachka } from './engine/zadachka.js';
 const $ = (id) => document.getElementById(id);
 const drobi = (x) => { const t = tochno(x); return t.includes('/') ? `${t} ${ravno(x, 3)}` : t; };
 function schitat() {
-  const { chisla, nepon } = spisokChisel($('sr-vvod').value); const r = razobratRyad(chisla);
-  const net = nepon.length ? `<p class="hint">Не понял: ${esc(nepon.slice(0, 5).join(', '))}. Пишите числа через пробел, дробную часть – через запятую: 2,5.</p>` : '';
-  if (!r) { $('sr-otvet').innerHTML = `${net}<p>Впишите числа, и среднее появится здесь.</p>`; $('sr-eshche').innerHTML = ''; return; }
-  const dlin = r.n > 14; const s = tochno(r.summa); const m = r.srednee[1] === 1n ? tochno(r.srednee) : ravno(r.srednee, 4).slice(2);
-  $('sr-otvet').innerHTML = `${net}<p class="sk-itogo"><span>Среднее арифметическое</span> <b id="sr-srednee">${m}</b></p>
-    <p>${dlin ? `Сумма ${r.n} ${forma(r.n, ['числа', 'чисел', 'чисел'])} равна ${s}` : `${slozhenie(chisla)} = ${s}`}<br>${s} : ${r.n} ${ravno(r.srednee, 4)}${tochno(r.srednee).includes('/') ? ` (точно ${tochno(r.srednee)})` : ''}</p>
+  const { chisla, nepon } = spisokChisel($('sr-vvod').value);
+  if (nepon.length || !chisla.length) {
+    $('sr-otvet').innerHTML = nepon.length
+      ? `<p class="hint">Проверьте запись «${esc(nepon[0])}». Разделяйте числа пробелами, дроби пишите как 2,5 или 1/3.</p>`
+      : '<p>Впишите числа через пробел.</p>';
+    $('sr-eshche').innerHTML = '';
+    return;
+  }
+  const r = razobratRyad(chisla);
+  const dlin = r.n > 14; const s = tochno(r.summa); const tochnaya = tochno(r.srednee);
+  const m = tochnaya.includes('/') ? ravno(r.srednee, 4) : tochnaya;
+  $('sr-otvet').innerHTML = `<p class="sk-itogo"><span>Среднее арифметическое</span> <b id="sr-srednee">${m}</b></p>
+    <p>${dlin ? `Сумма ${r.n} ${forma(r.n, ['числа', 'чисел', 'чисел'])} равна ${s}` : `${slozhenie(chisla)} = ${s}`}<br>${s} : ${r.n} ${tochnaya.includes('/') ? `${m} (точно ${tochnaya})` : `= ${m}`}</p>
     <table class="sheets"><tbody>
       <tr><th scope="row">По порядку</th><td>${r.ryad.map(tochno).join('; ')}</td></tr>
       <tr><th scope="row">Медиана, середина ряда</th><td id="sr-mediana"><b>${drobi(r.mediana)}</b></td></tr>
       <tr><th scope="row">Мода, самое частое</th><td id="sr-moda"><b>${r.moda.length ? r.moda.map(tochno).join('; ') : 'нет'}</b>${r.moda.length ? ` (${r.raz} ${forma(r.raz, ['раз', 'раза', 'раз'])})` : ', все числа встречаются одинаково часто'}</td></tr>
       <tr><th scope="row">Размах</th><td>${tochno(r.max)} − ${r.min[0] < 0n ? `(${tochno(r.min)})` : tochno(r.min)} = <b id="sr-razmah">${drobi(r.razmah)}</b></td></tr>
       <tr><th scope="row">Дисперсия</th><td>${drobi(r.dispersiya)}</td></tr>
-      <tr><th scope="row">Стандартное отклонение</th><td>${r.dispersiya[0] ? okrugl(r.otklonenie, 3) : '0'}</td></tr>
+      <tr><th scope="row">Стандартное отклонение</th><td>${r.dispersiya[0] ? `≈ ${okrugl(r.otklonenie, 3, true)}` : '0'}</td></tr>
     </tbody></table>`;
   const cel = chislo($('sr-cel').value);
   if (!cel) { $('sr-eshche').innerHTML = '<p>Впишите, каким должно стать среднее.</p>'; return; }

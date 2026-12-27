@@ -8,7 +8,15 @@ export const minus = (x, y) => plus(x, [-y[0], y[1]]);
 export const umn = (x, y) => drob(x[0] * y[0], x[1] * y[1]);
 export const delit = (x, y) => drob(x[0] * y[1], x[1] * y[0]);
 export const sravnit = (x, y) => { const d = x[0] * y[1] - y[0] * x[1]; return d < 0n ? -1 : d > 0n ? 1 : 0; };
-export const chislom = (x) => Number(x[0]) / Number(x[1]);
+export function chislom([a, b]) {
+  const x = Number(a); const y = Number(b);
+  if (Number.isFinite(x) && Number.isFinite(y)) return x / y;
+  if (!a) return 0;
+  // Сначала делим целые с запасом значащих цифр, затем учитываем масштаб.
+  const k = 18 + String(b).length - String(abs(a)).length;
+  const m = k >= 0 ? a * 10n ** BigInt(k) / b : a / (b * 10n ** BigInt(-k));
+  return Number(`${m}e${-k}`);
+}
 
 const MINUS = /[−–—‑]/g;
 /** «1,5», «-3», «2/3», «1 1/2» → точная дробь, непонятное → null. До 12 цифр. */
@@ -23,9 +31,10 @@ export function chislo(t) {
 /** Список чисел через пробел, точку с запятой или запятую с пробелом. «1,5» – дробь, «1,2,3» – три числа. */
 export function spisokChisel(t) {
   const chisla = []; const nepon = [];
-  const chistyy = String(t).replace(MINUS, '-').replace(/,(?=\s|$)/g, ' ').replace(/(^|\s)([+-])\s+(?=\d)/g, '$1$2').replace(/;/g, ' ');
+  const chistyy = String(t).replace(MINUS, '-').replace(/;|,(?=\s|$)/g, ' ')
+    .replace(/(^|\s)([+-])\s+(?=[\d.,])/g, '$1$2').replace(/(\d)\s*\/\s*(?=\d)/g, '$1/');
   for (const k of chistyy.split(/\s+/).filter(Boolean)) for (const x of (k.match(/,/g)?.length ?? 0) > 1 ? k.split(',').filter(Boolean) : [k]) { const q = chislo(x); if (q) chisla.push(q); else nepon.push(x); }
-  return { chisla: chisla.slice(0, 200), nepon };
+  return { chisla, nepon };
 }
 
 /** «24 см²», «24 кв. см» → «24»: ученик дописал единицы к ответу. */
@@ -45,9 +54,18 @@ export function tochno(x) {
   return `${x[0] < 0n ? '−' : ''}${tysyachi(String(abs(x[0])))}/${tysyachi(String(x[1]))}`;
 }
 /** Округлённая запись с запятой. */
-export const okrugl = (n, k = 2) => { const t = (Math.round((Math.abs(n) + 1e-12) * 10 ** k) / 10 ** k).toFixed(k).replace(/\.?0+$/, ''); const [c, d] = t.split('.'); return `${n < 0 && Number(t) ? '−' : ''}${tysyachi(c)}${d ? `,${d}` : ''}`; };
+export function okrugl(n, k = 2, malye = false) {
+  if (!Number.isFinite(n)) return 'вне диапазона';
+  const a = Math.abs(n);
+  if (a >= 1e21) return `${n < 0 ? '−' : ''}${tysyachi(String(BigInt(a)))}`;
+  if (malye && a && a < 0.01) k = Math.min(100, Math.max(k, 2 - Math.floor(Math.log10(a))));
+  const t = (k > 6 ? a : Math.round((a + 1e-12) * 10 ** k) / 10 ** k).toFixed(k);
+  const [c, d] = t.split('.');
+  const drobnoe = d?.replace(/0+$/, '');
+  return `${n < 0 && Number(t) ? '−' : ''}${tysyachi(c)}${drobnoe ? `,${drobnoe}` : ''}`;
+}
 /** «= 4» или «≈ 4,33». */
-export const ravno = (x, k = 2) => { const d = desyatichnaya(x); return d && (d.split(',')[1]?.length ?? 0) <= k ? `= ${d}` : `≈ ${okrugl(chislom(x), k)}`; };
+export const ravno = (x, k = 2) => { const d = desyatichnaya(x); return d && (d.split(',')[1]?.length ?? 0) <= k ? `= ${d}` : `≈ ${okrugl(chislom(x), k, true)}`; };
 
 /** √n = k√m, m без квадратов. Точно для n до 8·10^12: после множителей до 20 000 остаются не больше двух простых. */
 export function koren(n) {

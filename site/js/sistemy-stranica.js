@@ -14,7 +14,7 @@ function vDesyat(q, osn, itog) {
 /** Из десятичной: лесенка деления и умножение дробной части. */
 function izDesyat(x, osn) {
   const cel = x[0] / x[1]; const l = lesenka(cel, osn); const ost = [x[0] % x[1], x[1]]; const { shagi, period } = umnozhenie(ost, osn);
-  let t = `<p>Делим на ${osn}, пока частное не станет нулём, и записываем остатки${osn > 10 ? '. Остаток больше девяти заменяем буквой' : ''}:</p><table class="sheets sk-lestnica"><thead><tr><th>Делим</th><th>Частное</th><th>Остаток</th></tr></thead><tbody>${l.map(([a, b, c]) => `<tr><td>${a} : ${osn}</td><td>${b}</td><td><b>${CIFRY[c]}</b>${c > 9 ? ` <span class="hint">это ${c}</span>` : ''}</td></tr>`).join('')}</tbody></table><p>Читаем остатки снизу вверх: <b>${sub(vSistemu(cel, osn), osn)}</b>.</p>`;
+  let t = `<p>Делим целую часть на ${osn}, пока частное не станет нулём, и записываем остатки${osn > 10 ? '. Остаток больше девяти заменяем буквой' : ''}:</p><table class="sheets sk-lestnica"><thead><tr><th>Делим</th><th>Частное</th><th>Остаток</th></tr></thead><tbody>${l.map(([a, b, c]) => `<tr><td>${a} : ${osn}</td><td>${b}</td><td><b>${CIFRY[c]}</b>${c > 9 ? ` <span class="hint">это ${c}</span>` : ''}</td></tr>`).join('')}</tbody></table><p>Читаем остатки снизу вверх: <b>${sub(vSistemu(cel, osn), osn)}</b>.</p>`;
   if (shagi.length) t += `<p>Дробную часть умножаем на ${osn} и каждый раз забираем целую часть:</p><table class="sheets sk-lestnica"><thead><tr><th>Умножаем</th><th>Получили</th><th>Цифра</th></tr></thead><tbody>${shagi.map(([a, b, c]) => `<tr><td>${tochno(a)} · ${osn}</td><td>${tochno(b)}</td><td><b>${CIFRY[c]}</b></td></tr>`).join('')}</tbody></table><p>Цифры читаем сверху вниз.${period != null ? ' Дробная часть повторилась, значит, дальше цифры пойдут по кругу. Повторяющуюся часть берут в скобки.' : ''}</p>`;
   return t;
 }
@@ -22,15 +22,15 @@ function gruppami(q, iz, v) {
   const k = dvoyka[iz === 2 ? v : iz]; const slovo = k === 3 ? 'тройки' : k === 4 ? 'четвёрки' : k === 2 ? 'пары' : 'пятёрки';
   if (iz === 2) { const g = gruppy(q.cel, q.dr, k); return `<p>Быстрый способ: ${v} – это 2<sup>${k}</sup>, поэтому делим двоичные цифры на ${slovo} справа налево${q.dr.length ? ', а после запятой – слева направо' : ''}. Недостающие места заполняем нулями:</p><p class="sk-gruppy">${g.cel.map(([a, b]) => `<span>${a}<b>${b}</b></span>`).join('')}${g.dr.length ? `<i>,</i>${g.dr.map(([a, b]) => `<span>${a}<b>${b}</b></span>`).join('')}` : ''}</p>`; }
   const f = (c) => c.map((x) => `<span>${CIFRY[x]}<b>${x.toString(2).padStart(k, '0')}</b></span>`).join('');
-  return `<p>Быстрый способ: ${iz} – это 2<sup>${k}</sup>, поэтому каждую цифру заменяем на ${slovo === 'тройки' ? 'три' : slovo === 'четвёрки' ? 'четыре' : k} двоичные:</p><p class="sk-gruppy">${f(q.cel)}${q.dr.length ? `<i>,</i>${f(q.dr)}` : ''}</p><p>Нули в самом начале можно убрать.</p>`;
+  return `<p>Быстрый способ: ${iz} – это 2<sup>${k}</sup>, поэтому каждую цифру заменяем на ${k === 5 ? 'пять двоичных цифр' : `${['', '', 'две', 'три', 'четыре'][k]} двоичные цифры`}:</p><p class="sk-gruppy">${f(q.cel)}${q.dr.length ? `<i>,</i>${f(q.dr)}` : ''}</p><p>Нули в самом начале можно убрать.</p>`;
 }
-function perevod() {
+function perevod(podskazka = '') {
   const [iz, v] = [+$('ss-iz').value, +$('ss-v').value]; const o = $('sch-otvet'); const r = perevesti($('ss-chislo').value, iz, v);
   if (r.oshibka) { o.innerHTML = `<p>${esc(r.oshibka)}</p>`; return; }
-  const zn = r.minus ? '−' : ''; const d10 = vid(zapisat(r.x, 10)); const q = { cel: r.cel, dr: r.dr };
+  const zn = r.minus ? '−' : ''; const dec = zapisat(r.x, 10); const d10 = dec.dalshe && dec.period == null ? tochno(r.x) : vid(dec); const q = { cel: r.cel, dr: r.dr };
   let t = ''; if (iz === v) t = '<p>Основания одинаковые, переводить нечего.</p>';
   else { if ((iz === 2 && dvoyka[v]) || (v === 2 && dvoyka[iz])) t += gruppami(q, iz, v); const oba = iz !== 10 && v !== 10; if (iz !== 10) t += `${oba ? `<p><b>${t ? 'Или через десятичную.' : ''} Шаг 1.</b> Переводим в десятичную.</p>` : ''}${vDesyat(q, iz, d10)}`; if (v !== 10) t += `${oba ? `<p><b>Шаг 2.</b> ${d10} переводим в систему с основанием ${v}.</p>` : ''}${izDesyat(r.x, v)}`; }
-  o.innerHTML = `<p class="sk-itogo"><span>${zn}${sub(vid({ ...q, period: null }), iz)} =</span> <b id="ss-itog">${vid(r.itog, r.minus)}</b><sub>${v}</sub></p>${r.itog.dalshe && r.itog.period == null ? '<p class="hint">Дробь не кончается, показаны первые 12 знаков.</p>' : ''}<details open><summary>Решение</summary>${r.minus ? '<p>Минус просто переносим в ответ.</p>' : ''}${t}</details>
+  o.innerHTML = `${podskazka ? `<p class="hint">${podskazka}</p>` : ''}<p class="sk-itogo"><span>${zn}${sub(vid({ ...q, period: null }), iz)} ${r.itog.dalshe && r.itog.period == null ? '≈' : '='}</span> <b id="ss-itog">${vid(r.itog, r.minus)}</b><sub>${v}</sub></p>${r.itog.dalshe && r.itog.period == null ? '<p class="hint">Показаны первые 12 знаков после запятой.</p>' : ''}<details open><summary>Решение</summary>${r.minus ? '<p>Минус просто переносим в ответ.</p>' : ''}${t}</details>
     <table class="sheets"><caption>Это же число в других системах</caption><tbody>${[2, 8, 10, 16].map((s) => `<tr><th scope="row">${NAZV[s]}</th><td>${vid(zapisat(r.x, s), r.minus)}</td></tr>`).join('')}</tbody></table>`;
 }
 function schet() {
@@ -41,7 +41,19 @@ function schet() {
 }
 for (const id of ['ss-chislo', 'ss-iz', 'ss-v']) $(id).addEventListener('input', () => { schitaem('sistemy'); perevod(); });
 for (const id of ['sd-a', 'sd-b', 'sd-osn', 'sd-znak']) $(id).addEventListener('input', () => { schitaem('sistemy'); schet(); });
-$('ss-pomenyat').addEventListener('click', () => { const r = perevesti($('ss-chislo').value, +$('ss-iz').value, +$('ss-v').value); if (!r.oshibka && !r.itog.dalshe && r.itog.period == null) $('ss-chislo').value = vid(r.itog, r.minus); [$('ss-iz').value, $('ss-v').value] = [$('ss-v').value, $('ss-iz').value]; schitaem('sistemy'); perevod(); });
+$('ss-pomenyat').addEventListener('click', () => {
+  const pole = $('ss-chislo'); const iz = $('ss-iz'); const v = $('ss-v');
+  const r = perevesti(pole.value, +iz.value, +v.value);
+  if (r.oshibka) { perevod(); return; }
+  const t = vid(r.itog, r.minus);
+  if (r.itog.dalshe || r.itog.period != null || razobratChislo(t, +v.value).oshibka) {
+    perevod('Для обмена выберите число с конечной записью до 48 знаков в новой системе.');
+    return;
+  }
+  pole.value = t;
+  [iz.value, v.value] = [v.value, iz.value];
+  schitaem('sistemy'); perevod();
+});
 
 const URO = { 1: [[2, 10], [10, 2]], 2: [[8, 10], [16, 10], [10, 8], [10, 16]], 3: [[2, 8], [2, 16], [8, 2], [16, 2]] };
 const novaya = zadachka($('ss-zadacha'), 'sistemy', () => {

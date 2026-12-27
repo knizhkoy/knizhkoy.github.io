@@ -3007,6 +3007,98 @@ test('открытка картинкой: рисунок, свои слова, 
   expect(list.suggestedFilename()).toBe('otkrytka-s-dnem-rozhdeniya.pdf');
 });
 
+test('школьная страница: впр по математике, 4 класс', async ({ page }) => {
+  await page.goto('shablony/vpr-po-matematike-4-klass/'); await expect(page.locator('#vpr')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#vpr-check').first().click();
+  await expect(page.locator('#vpr-result').first()).toContainText('Ответ и пояснение');
+  await page.locator('#vpr-finish').first().click();
+  await expect(page.locator('#vpr-live').first()).toContainText('Тренировочная отметка');
+});
+
+test('школьная страница: впр по русскому языку, 4 класс', async ({ page }) => {
+  await page.goto('shablony/vpr-po-russkomu-yazyku-4-klass/'); await expect(page.locator('#vpr')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#vpr-check').first().click();
+  await expect(page.locator('#vpr-result').first()).toContainText('Ответ и пояснение');
+  await page.locator('#vpr-finish').first().click();
+  await expect(page.locator('#vpr-live').first()).toContainText('Тренировочная отметка');
+});
+
+test('школьная страница: впр по окружающему миру, 4 класс', async ({ page }) => {
+  await page.goto('shablony/vpr-po-okruzhayushchemu-miru-4-klass/'); await expect(page.locator('#vpr')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#vpr-check').first().click();
+  await expect(page.locator('#vpr-result').first()).toContainText('Ответ и пояснение');
+  await page.locator('#vpr-finish').first().click();
+  await expect(page.locator('#vpr-live').first()).toContainText('Тренировочная отметка');
+});
+
+test('школьная страница: впр по английскому языку, 4 класс', async ({ page }) => {
+  await page.goto('shablony/vpr-po-angliyskomu-yazyku-4-klass/'); await expect(page.locator('#vpr')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#vpr-check').first().click();
+  await expect(page.locator('#vpr-result').first()).toContainText('Ответ и пояснение');
+  await page.locator('#vpr-finish').first().click();
+  await expect(page.locator('#vpr-live').first()).toContainText('Тренировочная отметка');
+});
+
+test('школьная страница: тесты по математике, 1–4 класс', async ({ page }) => {
+  await page.goto('shablony/testy-po-matematike/'); await expect(page.locator('#vpr')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#testy-grade').first().selectOption('3');
+  await expect(page.locator('#testy-topic').first()).toContainText('Все темы');
+  await page.locator('#tr-varianty button').first().click();
+});
+
+test('школьная страница: тесты по русскому языку, 1–4 класс', async ({ page }) => {
+  await page.goto('shablony/testy-po-russkomu-yazyku/'); await expect(page.locator('#vpr')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#testy-grade').first().selectOption('3');
+  await expect(page.locator('#testy-topic').first()).toContainText('Все темы');
+  await page.locator('#tr-varianty button').first().click();
+});
+
+test('школьная страница: тесты по окружающему миру, 1–4 класс', async ({ page }) => {
+  await page.goto('shablony/testy-po-okruzhayushchemu-miru/'); await expect(page.locator('#vpr')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#testy-grade').first().selectOption('3');
+  await expect(page.locator('#testy-topic').first()).toContainText('Все темы');
+  await page.locator('#tr-varianty button').first().click();
+});
+
+test('школьная страница: изложения, 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/izlozheniya/'); await expect(page.locator('#teksty')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#tx-class').first().selectOption('3');
+  await page.locator('#tx-tiles button').first().click();
+  await expect(page.locator('#tx-answer').first()).toContainText('лан');
+});
+
+test('школьная страница: контрольное списывание, 1–4 класс', async ({ page }) => {
+  await page.goto('shablony/kontrolnoe-spisyvanie/'); await expect(page.locator('#teksty')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#tx-class').first().selectOption('2');
+  await page.locator('#tx-tiles button').first().click();
+  await page.locator('#tx-season').first().selectOption('зима');
+});
+
+test('школьная страница: сочинения, 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/sochineniya/'); await expect(page.locator('#teksty')).toHaveAttribute('data-gotovo', '1');
+  await page.locator('#tx-theme').first().selectOption('2');
+  await expect(page.locator('#tx-answer').first()).toContainText('лан');
+});
+
+test('школьная страница: однокоренные слова', async ({ page }) => {
+  await page.goto('shablony/odnokorennye-slova/'); await expect(page.locator('#odnokor')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#od-otvet').first()).toContainText('Корень -вод-');
+  await page.locator('#od-slovo').first().fill('снежинками');
+  await expect(page.locator('#od-otvet').first()).toContainText('Возможно, это форма слова «снежинка»');
+  await page.locator('#od-pr-2').first().click();
+  await expect(page.locator('#od-otvet').first()).toContainText('Корень -лес-');
+  await page.locator('#tr-nabor').first().selectOption('lishnee');
+  await expect(page.locator('#tr-pole').first()).toContainText('Найди лишнее слово');
+});
+
+const TEMY_MIR = ['organy-chuvstv', 'organizm-cheloveka-3-klass'];
+for (const tema of TEMY_MIR) test(`справочник ${tema}: карточка и тренажёр`, async ({ page }) => {
+  await page.goto(`shablony/${tema}/`); await expect(page.locator('#mir')).toHaveAttribute('data-gotovo', '1');
+  const punkt = page.locator('#mir-item option').nth(2); const imya = (await punkt.textContent()).trim();
+  await page.locator('#mir-item').selectOption({ index: 2 }); await expect(page.locator('#mir-answer h3').first()).toHaveText(imya);
+  await page.locator('#tr-varianty button').first().click(); await expect(page.locator('#tr-otvet')).not.toBeEmpty();
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -3266,7 +3358,7 @@ test('валентинка по ссылке: слова доходят до п�
 test('счётчик не видит личного: имён файлов, вписанных слов, снимков', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));
   const adresa = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/'];
-  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva', 'stolbik', 'procenty', 'desyatichnye-drobi', 'perimetr-i-ploshchad', 'edinicy-izmereniya', 'nod-i-nok', 'priznaki-delimosti', 'tablica-kvadratov', 'formuly-sokrashchennogo-umnozheniya', 'zadachi-na-dvizhenie', 'sklonenie-sushchestvitelnyh', 'spryazhenie-glagolov', 'nepravilnye-glagoly', 'tablica-rastvorimosti', 'strany-i-stolicy', 'angliyskie-slova', 'cveta-na-angliyskom', 'chisla-na-angliyskom', 'dni-nedeli-na-angliyskom', 'mesyacy-na-angliyskom', 'semya-na-angliyskom', 'zhivotnye-na-angliyskom', 'eda-na-angliyskom', 'professii-na-angliyskom', 'odezhda-na-angliyskom', 'chasti-tela-na-angliyskom', 'vremena-v-angliyskom', 'present-simple', 'present-continuous', 'past-simple', 'present-perfect', 'future-simple', 'glagol-to-be', 'mestoimeniya-v-angliyskom', 'mnozhestvennoe-chislo-v-angliyskom', 'artikli-v-angliyskom', 'vremena-goda', 'poleznye-iskopaemye', 'stroenie-rasteniya', 'krugovorot-vody', 'pereletnye-pticy', 'narodnye-promysly', 'zhivotnye-i-ih-detenyshi', 'professii-dlya-detey', 'opyty-dlya-detey', 'podvizhnye-igry', 'kartoteka-progulok', 'pravila-bezopasnosti-dlya-detey', 'dinozavry-dlya-detey', 'stroenie-cheloveka', 'griby-siedobnye-i-yadovitye', 'harakteristika-na-rebenka', 'kalkulyator-ocenok', 'srednee-arifmeticheskoe', 'sistemy-schisleniya', 'diskriminant', 'teorema-pifagora', 'tablica-istinnosti', 'ploshchad-treugolnika', 'ploshchad-trapecii', 'dlina-okruzhnosti', 'prostye-chisla', 'generator-sluchaynyh-chisel', 'dorozhnye-znaki', 'otkrytka-s-dnem-rozhdeniya', 'otkrytka-s-novym-godom', 'otkrytka-23-fevralya', 'otkrytka-8-marta', 'otkrytka-s-dnem-rozhdeniya-mame', 'otkrytka-s-dnem-rozhdeniya-prikolnaya', 'otkrytka-spokoynoy-nochi', 'otkrytka-s-yubileem'].map((x) => `shablony/${x}/`)]) {
+  for (const adres of [...adresa, ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva', 'stolbik', 'procenty', 'desyatichnye-drobi', 'perimetr-i-ploshchad', 'edinicy-izmereniya', 'nod-i-nok', 'priznaki-delimosti', 'tablica-kvadratov', 'formuly-sokrashchennogo-umnozheniya', 'zadachi-na-dvizhenie', 'sklonenie-sushchestvitelnyh', 'spryazhenie-glagolov', 'nepravilnye-glagoly', 'tablica-rastvorimosti', 'strany-i-stolicy', 'angliyskie-slova', 'cveta-na-angliyskom', 'chisla-na-angliyskom', 'dni-nedeli-na-angliyskom', 'mesyacy-na-angliyskom', 'semya-na-angliyskom', 'zhivotnye-na-angliyskom', 'eda-na-angliyskom', 'professii-na-angliyskom', 'odezhda-na-angliyskom', 'chasti-tela-na-angliyskom', 'vremena-v-angliyskom', 'present-simple', 'present-continuous', 'past-simple', 'present-perfect', 'future-simple', 'glagol-to-be', 'mestoimeniya-v-angliyskom', 'mnozhestvennoe-chislo-v-angliyskom', 'artikli-v-angliyskom', 'vremena-goda', 'poleznye-iskopaemye', 'stroenie-rasteniya', 'krugovorot-vody', 'pereletnye-pticy', 'narodnye-promysly', 'zhivotnye-i-ih-detenyshi', 'professii-dlya-detey', 'opyty-dlya-detey', 'podvizhnye-igry', 'kartoteka-progulok', 'pravila-bezopasnosti-dlya-detey', 'dinozavry-dlya-detey', 'stroenie-cheloveka', 'griby-siedobnye-i-yadovitye', 'harakteristika-na-rebenka', 'kalkulyator-ocenok', 'srednee-arifmeticheskoe', 'sistemy-schisleniya', 'diskriminant', 'teorema-pifagora', 'tablica-istinnosti', 'ploshchad-treugolnika', 'ploshchad-trapecii', 'dlina-okruzhnosti', 'prostye-chisla', 'generator-sluchaynyh-chisel', 'dorozhnye-znaki', 'otkrytka-s-dnem-rozhdeniya', 'otkrytka-s-novym-godom', 'otkrytka-23-fevralya', 'otkrytka-8-marta', 'otkrytka-s-dnem-rozhdeniya-mame', 'otkrytka-s-dnem-rozhdeniya-prikolnaya', 'otkrytka-spokoynoy-nochi', 'otkrytka-s-yubileem', 'vpr-4-klass', 'vpr-po-matematike-4-klass', 'vpr-po-russkomu-yazyku-4-klass', 'vpr-po-okruzhayushchemu-miru-4-klass', 'vpr-po-angliyskomu-yazyku-4-klass', 'testy-po-matematike', 'testy-po-russkomu-yazyku', 'testy-po-okruzhayushchemu-miru', 'izlozheniya', 'kontrolnoe-spisyvanie', 'sochineniya', 'odnokorennye-slova', 'organy-chuvstv', 'organizm-cheloveka-3-klass'].map((x) => `shablony/${x}/`)]) {
     await page.goto(adres);
     const vidno = await page.evaluate(() => [...document.querySelectorAll('input:not([type]), input[type="text"], textarea, canvas, #file-info, #error, #images, #preview, [id$="-view"]')].filter((el) => !el.closest('.ym-hide-content')).map((el) => el.id || el.name || el.tagName));
     expect(vidno.filter((x) => !/^(sig|check)-sizes$/.test(x)), adres).toEqual([]); // «sizes» — это число страниц в тетрадях

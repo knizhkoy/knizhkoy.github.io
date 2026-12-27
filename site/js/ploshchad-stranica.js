@@ -31,7 +31,14 @@ zadachka($('pl-zadacha'), 'ploshchad', tri ? () => {
   if (v === 2) { const t = vybor(TROYKI); return zad(`Стороны треугольника ${t.join(', ')}. Найдите площадь по формуле Герона.`, TREUGOLNIK.abc.schet(...t.map(d))); }
   if (v === 3) { const b = 2 * sluch(2, 8); return zad(`Две стороны треугольника ${a} и ${b}, угол между ними 30°. Найдите площадь.`, TREUGOLNIK.abu.schet(d(a), d(b), d(30)), false); }
   if (v === 4) return zad(`Площадь треугольника ${tochno(drob(BigInt(a * h), 2n))}, основание ${a}. Найдите высоту.`, OBRATNO.treugolnik.h.schet(drob(BigInt(a * h), 2n), d(a)));
-  const T = [sluch(-4, 0), sluch(-3, 1), sluch(2, 6), sluch(-3, 1), sluch(-3, 5), sluch(3, 7)]; return zad(`Вершины треугольника: A(${T[0]}; ${T[1]}), B(${T[2]}; ${T[3]}), C(${T[4]}; ${T[5]}). Найдите площадь.`.replace(/-/g, '−'), TREUGOLNIK.xy.schet(...T.map(d)), false);
+  const T = [sluch(-4, 0), sluch(-3, 1), sluch(2, 6), sluch(-3, 1), sluch(-3, 5), sluch(3, 7)];
+  // У A и B разные абсциссы. Только одно значение y₃ может дать прямую.
+  let r = TREUGOLNIK.xy.schet(...T.map(d));
+  if (r.oshibka) {
+    T[5] = T[5] === 7 ? 3 : T[5] + 1;
+    r = TREUGOLNIK.xy.schet(...T.map(d));
+  }
+  return zad(`Вершины треугольника: A(${T[0]}; ${T[1]}), B(${T[2]}; ${T[3]}), C(${T[4]}; ${T[5]}). Найдите площадь.`.replace(/-/g, '−'), r, false);
 } : () => {
   const v = sluch(0, 4); const b = sluch(3, 9); const a = b + 2 * sluch(1, 5); const h = sluch(2, 10);
   if (v < 2) return zad('Найдите площадь трапеции.', TRAPECIYA.abh.schet(d(a), d(b), d(h)));

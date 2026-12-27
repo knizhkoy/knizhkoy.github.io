@@ -6,9 +6,9 @@ import { gotovo, schitaem, sluch, vybor, zadachka } from './engine/zadachka.js';
 const $ = (id) => document.getElementById(id); const POLYA = ['dk-a', 'dk-b', 'dk-c'].map($);
 const shagami = (st) => `<ol class="sk-shagi">${st.map(([z, t]) => `<li${z ? '' : ' class="sk-dalshe"'}>${z ? `<b>${z}.</b> ` : ''}${esc(t)}</li>`).join('')}</ol>`;
 function schitat() {
-  const k = POLYA.map((x) => (x.value.trim() ? chislo(x.value) : [0n, 1n])); const o = $('dk-otvet');
-  if (k.some((x) => !x)) { o.innerHTML = '<p>Впишите числа: целые, десятичные через запятую или дроби вида 2/3.</p>'; return; }
-  const { r, st } = resheniem(...k); const itog = st.at(-1)[1]; const s = (q) => tochno(q);
+  const k = POLYA.map((x) => chislo(x.value)); const o = $('dk-otvet');
+  if (k.some((x) => !x)) { o.innerHTML = '<p>Впишите все три коэффициента. Если члена нет, укажите 0.</p>'; return; }
+  const { r, st } = resheniem(...k); const itog = st[st.length - 1][1]; const s = (q) => tochno(q);
   o.innerHTML = `<p class="sk-itogo">${r.D ? `<span>D =</span> <b id="dk-d">${s(r.D)}</b> ` : ''}<span id="dk-itog">${esc(r.vid === 'lin' ? `x = ${s(r.x)}` : itog)}</span></p>${shagami(st)}${r.D ? `<details><summary>Теорема Виета, множители и вершина параболы</summary>${r.vid === 'net' ? '' : `<p>Сумма корней равна −b/a = ${s(r.summa)}, произведение равно c/a = ${s(r.proizv)}. Так удобно проверять ответ.</p>`}${r.korni ? `<p>На множители: ${esc(uravnenie(...k).replace(' = 0', ''))} = ${esc(mnozhiteli(k[0], r))}</p>` : ''}<p>Вершина параболы y = ax² + bx + c в точке (${s(r.vershina[0])}; ${s(r.vershina[1])}), ветви смотрят ${k[0][0] > 0n ? 'вверх' : 'вниз'}.${r.vid === 'net' ? ' Она не пересекает ось x, поэтому корней и нет.' : ''}</p></details>` : ''}`;
 }
 for (const x of POLYA) x.addEventListener('input', () => { schitaem('diskriminant'); schitat(); });
