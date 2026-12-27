@@ -34,6 +34,10 @@ export const PAGES={
  'zhivotnovodstvo-3-klass':'Животноводство',
  'kakaya-byvaet-promyshlennost-3-klass':'Какая бывает промышленность',
  'chto-takoe-dengi-3-klass':'Что такое деньги',
- 'semeynyy-byudzhet-3-klass':'Семейный бюджет'
+ 'semeynyy-byudzhet-3-klass':'Семейный бюджет',
+ 'novoe-vremya-4-klass':'Новое время',
+ 'dyhanie-i-krovoobrashchenie-3-klass':'Дыхание и кровообращение',
+ 'umey-preduprezhdat-bolezni-3-klass':'Умей предупреждать болезни',
+ 'zdorovyy-obraz-zhizni-3-klass':'Здоровый образ жизни'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
