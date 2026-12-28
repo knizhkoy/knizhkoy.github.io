@@ -11,7 +11,7 @@ export const pole = (x, y, w, h, fill = 'none', lw = 0) => ({ d: `M${x} ${y}h${w
 export const zagolovok = (t, pod) => [T(t, 105, 18, t.length > 34 ? 6.4 : 7.4), ...(pod ? [T(pod, 105, 25.5, 4, { c: '#444' })] : [])];
 export const OTV = '#b30062';
 /** Перенос по словам. */
-export const razbit = (t, w, size, zhirno) => { const st = ['']; for (const s of String(t).split(' ')) { const p = `${st.at(-1)} ${s}`.trim(); if (st.at(-1) && shirina(p, size, zhirno) > w) st.push(s); else st[st.length - 1] = p; } return st; };
+export const razbit = (t, w, size, zhirno) => { const st = ['']; for (const s of String(t).split(' ')) { const p = `${st.at(-1)} ${s}`.trim(); if (st.at(-1) && shirina(p.replace(/[_^{}]/g, ''), size, zhirno) > w) st.push(s); else st[st.length - 1] = p; } return st; };
 /** Абзац: { chasti, niz }. */
 export const abzac = (t, x, y, w, size, o = {}) => { const st = razbit(t, w, size, o.zhirno); const shag = o.shag ?? size * 1.42; return { chasti: st.map((s, i) => levo(s, x, y + i * shag, size, { ...(o.zhirno ? { zhirno: true } : {}), ...(o.c ? { c: o.c } : {}) })), niz: y + st.length * shag }; };
 /** Таблица: shir – ширины столбцов, stroki – массивы ячеек; первая строка – шапка. */

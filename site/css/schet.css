@@ -144,3 +144,7 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .vr-t td.da, .vr-i .da { background: #ffe27a; font-weight: 700; }
 .vr-i span { display: inline-block; padding: 1px 7px; margin: 2px 0; border: 1px solid #22222255; border-radius: 4px; }
 .vr-dl li { overflow-wrap: anywhere; }
+/* ОВР: длинное поле реакции */
+.ov-p input { width: 100%; box-sizing: border-box; }
+.ov-u { overflow-wrap: anywhere; }
+.ov-b td:first-child { white-space: nowrap; }
