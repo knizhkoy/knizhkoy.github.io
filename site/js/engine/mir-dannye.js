@@ -103,6 +103,9 @@ export const PAGES={
  'tipy-himicheskih-reakciy':'Типы химических реакций',
  'fotosintez':'Фотосинтез',
  'slozhnopodchinennoe-predlozhenie':'Сложноподчинённое предложение',
- 'pristavki-pre-i-pri':'Приставки пре- и при-'
+ 'pristavki-pre-i-pri':'Приставки пре- и при-',
+ 'stili-rechi':'Стили речи',
+ 'prichastie':'Причастие',
+ 'imya-sushchestvitelnoe':'Имя существительное'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

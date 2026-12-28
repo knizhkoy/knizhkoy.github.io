@@ -69,7 +69,14 @@ export const otvety = (u, tema) => listami(shapka(`Ответы: ${tema}`, 'Дл
   abzac('Рабочий лист', 5.4, true), ...u.list.zadaniya.map((x, i) => abzac(`${i + 1}. ${otvet(x)}`, 4.4)),
   ...u.test.flatMap((v, k) => [abzac(`Тест, вариант ${k + 1}`, 5.4, true), abzac(v.map((q, i) => `${i + 1}${'абв'[q.options.indexOf(q.answer)]}`).join(', '), 5), abzac(v.map((q, i) => `${i + 1}. ${q.explanation}`).join(' '), 4.1)]),
 ], 3.6);
-export const pamyatka = (u) => { const z = 6.4, r = u.pamyatka.punkty.map((s) => po(s, W - 26, z)), mesto = 236 / r.length, p = [put('M10 10h190v271h-190Z', R, 1)]; const zag = u.pamyatka.title; p.push(t(zag, 105, 27, Math.min(10, 170 / shirina(zag, 1, true)), true, C, true)); r.forEach((a, i) => { const y = 38 + mesto * i + mesto / 2; p.push(krug(25, y - 2, 6), t(i + 1, 25, y + .4, 7, true, '#ffffff', true)); a.forEach((s, k) => p.push(t(s, 38, y + (k - (a.length - 1) / 2) * 8.2, z))); }); return [p]; };
+/** Памятка: места у пунктов поровну; если какой-то не помещается – место по числу строк, шрифт чуть меньше. */
+export const pamyatka = (u) => {
+  let z = 6.4, r; const st = () => z * 1.281; const razb = () => { r = u.pamyatka.punkty.map((s) => po(s, W - 26, z)); return r; }; razb();
+  const mesto = 236 / r.length; const tesno = r.some((a) => a.length * st() > mesto + 1); let Y = r.map((a, i) => 38 + mesto * i + mesto / 2);
+  if (tesno) { const vsego = () => razb().reduce((n, a) => n + a.length * st(), 0); while (vsego() + r.length * 4.2 > 238 && z > 4.8) z -= 0.2; const zazor = Math.min(9, (238 - vsego()) / r.length); let y = 37; Y = r.map((a) => { const h = a.length * st() + zazor; y += h; return y - h / 2; }); }
+  const p = [put('M10 10h190v271h-190Z', R, 1)]; const zag = u.pamyatka.title; p.push(t(zag, 105, 27, Math.min(10, 170 / shirina(zag, 1, true)), true, C, true));
+  r.forEach((a, i) => { const y = Y[i]; p.push(krug(25, y - 2, 6), t(i + 1, 25, y + .4, 7, true, '#ffffff', true)); a.forEach((s, k) => p.push(t(s, 38, y + (k - (a.length - 1) / 2) * st(), z))); }); return [p];
+};
 export const rasskaz = (u) => listami(shapka(u.rasskaz.title, 'Образец. Перескажите своими словами', false), u.rasskaz.abzacy.map((s) => abzac(s, 6.4, false, 9.4)), 6);
 
 /** Листы урока для сборщика или пустой список, если материалов к странице нет. */
