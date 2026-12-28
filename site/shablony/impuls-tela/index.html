@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Импульс тела – формула, калькулятор, закон сохранения | Книжкой</title>
+<meta name="description" content="Импульс тела: формула p = mv, единицы, импульс силы, закон сохранения. Калькулятор столкновений с рисунком и решением, задачи и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/impuls-tela/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/impuls-tela/">
+<meta property="og:title" content="Импульс тела – формула, калькулятор, закон сохранения">
+<meta property="og:description" content="Импульс тела: формула p = mv, единицы, импульс силы, закон сохранения. Калькулятор столкновений с рисунком и решением, задачи и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-impuls-tela.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Импульс тела","item":"https://xn--f1adebcpk.xn--p1ai/shablony/impuls-tela/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Импульс тела</h1>
+  <p>Импульс тела – это произведение его массы на скорость: p = m · v. Он показывает, насколько трудно остановить тело. Измеряют импульс в кг·м/с, а направлен он туда же, куда скорость.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#sila">импульс силы</a>, <a href="#zakon">закон сохранения</a>, <a href="#reaktivnoe">реактивное движение</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="im">
+  <h2 id="raschet">Калькулятор импульса</h2>
+  <p>Выберите, что считаем, и впишите числа. Скорость влево или назад пишите с минусом.</p>
+  <div class="sostav">
+    <div id="im-polya">
+    <label>Что считаем <select id="im-tip"><option value="p" selected>импульс, массу или скорость</option><option value="u">изменение импульса и силу удара</option><option value="d">столкновение двух тел</option></select></label>
+    <div class="pa-polya" id="im-blok-p"><div class="pa-para"><label>Масса <input id="im-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><select id="im-m-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><div class="pa-para"><label>Скорость <input id="im-v" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label><select id="im-v-e" aria-label="Единица"><option selected>м/с</option><option>км/ч</option></select></div><label>Импульс, кг·м/с <input id="im-p" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div>
+    <div class="pa-polya" id="im-blok-u" hidden><div class="pa-para"><label>Масса <input id="im-mu" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,4" inputmode="decimal"></label><select id="im-mu-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><label>Скорость до <input id="im-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="15"></label><label>Скорость после <input id="im-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-15"></label><label>Единица скорости <select id="im-ab-e"><option>м/с</option><option>км/ч</option></select></label><div class="pa-para"><label>Время удара, если нужна сила <input id="im-t" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,02" inputmode="decimal"></label><select id="im-t-e" aria-label="Единица"><option selected>с</option><option>мс</option><option>мин</option></select></div></div>
+    <div class="pa-polya" id="im-blok-d" hidden><label>Что произошло <select id="im-vid"><option value="vmeste" selected>сцепились и едут вместе</option><option value="uprugo">упругий удар, отскочили</option><option value="otdacha">стояли и оттолкнулись</option></select></label><label>Масса первого, кг <input id="im-m1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><label>Скорость первого, м/с <input id="im-v1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label><label>Масса второго, кг <input id="im-m2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label><div id="im-p-v2"><label>Скорость второго, м/с <input id="im-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0"></label></div></div>
+    </div>
+    <div class="sk-primery" id="im-primery"><button type="button" class="btn" data-t="tip=p;m=1,2;m-e=т;v=90;v-e=км/ч;p=">автомобиль</button><button type="button" class="btn" data-t="tip=p;m=;v=5;v-e=м/с;p=300">найти массу</button><button type="button" class="btn" data-t="tip=u;mu=0,4;mu-e=кг;a=15;b=-15;ab-e=м/с;t=0,02;t-e=с">мяч о стену</button><button type="button" class="btn" data-t="tip=u;mu=1;mu-e=т;a=72;b=0;ab-e=км/ч;t=5;t-e=с">торможение</button><button type="button" class="btn" data-t="tip=d;vid=vmeste;m1=20;v1=3;m2=40;v2=0">вагоны сцепились</button><button type="button" class="btn" data-t="tip=d;vid=vmeste;m1=2;v1=4;m2=3;v2=-1">навстречу</button><button type="button" class="btn" data-t="tip=d;vid=uprugo;m1=1;v1=4;m2=1;v2=0">упругий удар</button><button type="button" class="btn" data-t="tip=d;vid=otdacha;m1=50;v1=3;m2=150">прыжок с лодки</button></div>
+    <div id="im-out" role="status"><p class="sk-formula">p = 6 кг·м/с</p>  <ol>
+    <li>p = m · v = 2 · 3 = 6 кг·м/с</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="im-uroven"><option value="0" selected>все подряд</option><option value="1">импульс тела</option><option value="2">масса или скорость</option><option value="3">изменение импульса и сила</option><option value="4">тела сцепились</option><option value="5">отдача и толчок</option><option value="6">верно – неверно</option></select></label><div id="im-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы импульса</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Импульс тела</td><td>p = m · v</td></tr>
+      <tr><td>Масса</td><td>m = p : v</td></tr>
+      <tr><td>Скорость</td><td>v = p : m</td></tr>
+      <tr><td>Импульс силы</td><td>F · t = Δp</td></tr>
+      <tr><td>Сила удара</td><td>F = Δp : t</td></tr>
+      <tr><td>Общая скорость после сцепки</td><td>v = (m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>) : (m<sub>1</sub> + m<sub>2</sub>)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Масса – в килограммах, скорость – в метрах в секунду. Чтобы перевести км/ч в м/с, делят на 3,6.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Что движется</th><th>m, кг</th><th>v, м/с</th><th>p, кг·м/с</th></tr></thead>
+    <tbody>
+      <tr><td>Теннисный мяч</td><td>0,058</td><td>40</td><td>2,32</td></tr>
+      <tr><td>Футбольный мяч</td><td>0,43</td><td>20</td><td>8,6</td></tr>
+      <tr><td>Кошка бежит</td><td>4</td><td>8</td><td>32</td></tr>
+      <tr><td>Школьник бежит</td><td>45</td><td>4</td><td>180</td></tr>
+      <tr><td>Велосипедист</td><td>80</td><td>5</td><td>400</td></tr>
+      <tr><td>Конь скачет</td><td>500</td><td>12</td><td>6000</td></tr>
+      <tr><td>Легковой автомобиль</td><td>1400</td><td>20</td><td>28 000</td></tr>
+      <tr><td>Автобус</td><td>12 000</td><td>15</td><td>180 000</td></tr>
+      <tr><td>Товарный вагон</td><td>80 000</td><td>10</td><td>800 000</td></tr>
+      <tr><td>Самолёт при посадке</td><td>60 000</td><td>70</td><td>4 200 000</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="sila">Импульс силы и сила удара</h2>
+  <p>Чтобы изменить импульс, на тело должна какое-то время действовать сила. Произведение F · t называют импульсом силы, и оно равно изменению импульса тела.</p>
+  <p>Пример: мяч массой 0,4 кг летит со скоростью 15 м/с и отскакивает от стены с той же скоростью. Удар длится 0,02 с.</p>
+  <ol>
+    <li>Импульс до: p<sub>1</sub> = 0,4 · 15 = 6 кг·м/с</li>
+    <li>Импульс после: p<sub>2</sub> = 0,4 · (−15) = −6 кг·м/с</li>
+    <li>Изменение: Δp = p<sub>2</sub> − p<sub>1</sub> = −6 − 6 = −12 кг·м/с</li>
+    <li>Импульс силы F · t = Δp, значит, F = Δp : t = −12 : 0,02 = −600 Н</li>
+    <li>Знак минус: сила направлена против начальной скорости.</li>
+  </ol>
+  <p>Чем дольше длится удар, тем меньше сила. Поэтому спортсмены приземляются на маты, а в автомобиле есть ремни и подушки безопасности.</p>
+  <figure>
+    <img src="impuls-tela.webp" width="1200" height="800" alt="Листы по физике: памятка «Импульс тела», рисунки до и после, таблица" loading="lazy">
+    <figcaption>Памятка, рисунки «до и после» и таблицы печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="zakon">Закон сохранения импульса</h2>
+  <p>Сумма импульсов тел замкнутой системы не меняется. Замкнутая – значит, внешних сил нет или они уравновешены.</p>
+<h3>Тела сцепились</h3>
+  <p>После неупругого удара тела движутся вместе, с общей скоростью. Часть кинетической энергии уходит на нагрев и смятие.</p>
+<svg viewBox="0 0 170 64" role="img" aria-label="Два тела до и после: рисунок со стрелками скорости" style="display:block;width:100%;max-width:560px;margin:8px auto"><text x="7" y="22" font-size="4.8" text-anchor="middle" fill="#555">до</text><text x="9" y="54" font-size="4.8" text-anchor="middle" fill="#555">после</text><path d="M20 28L170 28" fill="none" stroke="#222" stroke-width="0.6"/><path d="M20 60L170 60" fill="none" stroke="#222" stroke-width="0.6"/><path d="M52.599999999999994 15h24v10h-24Z" fill="#ffe08a" stroke="#222" stroke-width="0.4"/><path d="M55.199999999999996 25.6C55.199999999999996 24.27448 56.27448 23.200000000000003 57.599999999999994 23.200000000000003C58.92551999999999 23.200000000000003 59.99999999999999 24.27448 59.99999999999999 25.6C59.99999999999999 26.925520000000002 58.92551999999999 28 57.599999999999994 28C56.27448 28 55.199999999999996 26.925520000000002 55.199999999999996 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M69.19999999999999 25.6C69.19999999999999 24.27448 70.27448 23.200000000000003 71.6 23.200000000000003C72.92551999999999 23.200000000000003 74 24.27448 74 25.6C74 26.925520000000002 72.92551999999999 28 71.6 28C70.27448 28 69.19999999999999 26.925520000000002 69.19999999999999 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="64.6" y="21.6" font-size="4.4" text-anchor="middle" fill="#222">2 кг</text><path d="M115.5 15h24v10h-24Z" fill="#cfe6f8" stroke="#222" stroke-width="0.4"/><path d="M118.1 25.6C118.1 24.27448 119.17448 23.200000000000003 120.5 23.200000000000003C121.82552 23.200000000000003 122.9 24.27448 122.9 25.6C122.9 26.925520000000002 121.82552 28 120.5 28C119.17448 28 118.1 26.925520000000002 118.1 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M132.1 25.6C132.1 24.27448 133.17448 23.200000000000003 134.5 23.200000000000003C135.82552 23.200000000000003 136.9 24.27448 136.9 25.6C136.9 26.925520000000002 135.82552 28 134.5 28C133.17448 28 132.1 26.925520000000002 132.1 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="127.5" y="21.6" font-size="4.4" text-anchor="middle" fill="#222">1 кг</text><path d="M55.6 11L69.4 11" fill="none" stroke="#c62828" stroke-width="1"/><path d="M73.6 11L69.4 12.76L69.4 9.24Z" fill="#c62828"/><text x="64.6" y="7.5" font-size="4.4" text-anchor="middle" fill="#c62828">3 м/с</text><text x="127.5" y="11" font-size="4.4" text-anchor="middle" fill="#1565c0">стоит</text><path d="M71.55 47h24v10h-24Z" fill="#ffe08a" stroke="#222" stroke-width="0.4"/><path d="M74.14999999999999 57.6C74.14999999999999 56.274480000000004 75.22448 55.2 76.55 55.2C77.87552 55.2 78.95 56.274480000000004 78.95 57.6C78.95 58.92552 77.87552 60 76.55 60C75.22448 60 74.14999999999999 58.92552 74.14999999999999 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M88.14999999999999 57.6C88.14999999999999 56.274480000000004 89.22448 55.2 90.55 55.2C91.87552 55.2 92.95 56.274480000000004 92.95 57.6C92.95 58.92552 91.87552 60 90.55 60C89.22448 60 88.14999999999999 58.92552 88.14999999999999 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="83.55" y="53.6" font-size="4.4" text-anchor="middle" fill="#222">2 кг</text><path d="M96.55 47h24v10h-24Z" fill="#cfe6f8" stroke="#222" stroke-width="0.4"/><path d="M99.14999999999999 57.6C99.14999999999999 56.274480000000004 100.22448 55.2 101.55 55.2C102.87552 55.2 103.95 56.274480000000004 103.95 57.6C103.95 58.92552 102.87552 60 101.55 60C100.22448 60 99.14999999999999 58.92552 99.14999999999999 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M113.14999999999999 57.6C113.14999999999999 56.274480000000004 114.22448 55.2 115.55 55.2C116.87552 55.2 117.95 56.274480000000004 117.95 57.6C117.95 58.92552 116.87552 60 115.55 60C114.22448 60 113.14999999999999 58.92552 113.14999999999999 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="108.55" y="53.6" font-size="4.4" text-anchor="middle" fill="#222">1 кг</text><path d="M87.05 43L100.85 43" fill="none" stroke="#2e7d32" stroke-width="1"/><path d="M105.05 43L100.85 44.76L100.85 41.24Z" fill="#2e7d32"/><text x="96.05" y="39.5" font-size="4.4" text-anchor="middle" fill="#2e7d32">2 м/с</text></svg>
+  <ol>
+    <li>Импульс до удара: p = 2 · 3 + 1 · 0 = 6 кг·м/с</li>
+    <li>После удара тела едут вместе: p = (m<sub>1</sub> + m<sub>2</sub>) · v</li>
+    <li>v = 6 : (2 + 1) = 2 м/с</li>
+    <li>Сцепка движется вправо.</li>
+    <li>Кинетическая энергия была 9 Дж, стала 6 Дж: 3 Дж ушло на нагрев и смятие.</li>
+  </ol>
+<h3>Упругий удар</h3>
+  <p>Тела отскакивают, сохраняются и импульс, и кинетическая энергия. Если массы равны, тела обмениваются скоростями.</p>
+<svg viewBox="0 0 170 64" role="img" aria-label="Два тела до и после: рисунок со стрелками скорости" style="display:block;width:100%;max-width:560px;margin:8px auto"><text x="7" y="22" font-size="4.8" text-anchor="middle" fill="#555">до</text><text x="9" y="54" font-size="4.8" text-anchor="middle" fill="#555">после</text><path d="M20 28L170 28" fill="none" stroke="#222" stroke-width="0.6"/><path d="M20 60L170 60" fill="none" stroke="#222" stroke-width="0.6"/><path d="M52.599999999999994 15h24v10h-24Z" fill="#ffe08a" stroke="#222" stroke-width="0.4"/><path d="M55.199999999999996 25.6C55.199999999999996 24.27448 56.27448 23.200000000000003 57.599999999999994 23.200000000000003C58.92551999999999 23.200000000000003 59.99999999999999 24.27448 59.99999999999999 25.6C59.99999999999999 26.925520000000002 58.92551999999999 28 57.599999999999994 28C56.27448 28 55.199999999999996 26.925520000000002 55.199999999999996 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M69.19999999999999 25.6C69.19999999999999 24.27448 70.27448 23.200000000000003 71.6 23.200000000000003C72.92551999999999 23.200000000000003 74 24.27448 74 25.6C74 26.925520000000002 72.92551999999999 28 71.6 28C70.27448 28 69.19999999999999 26.925520000000002 69.19999999999999 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="64.6" y="21.6" font-size="4.4" text-anchor="middle" fill="#222">1 кг</text><path d="M115.5 15h24v10h-24Z" fill="#cfe6f8" stroke="#222" stroke-width="0.4"/><path d="M118.1 25.6C118.1 24.27448 119.17448 23.200000000000003 120.5 23.200000000000003C121.82552 23.200000000000003 122.9 24.27448 122.9 25.6C122.9 26.925520000000002 121.82552 28 120.5 28C119.17448 28 118.1 26.925520000000002 118.1 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M132.1 25.6C132.1 24.27448 133.17448 23.200000000000003 134.5 23.200000000000003C135.82552 23.200000000000003 136.9 24.27448 136.9 25.6C136.9 26.925520000000002 135.82552 28 134.5 28C133.17448 28 132.1 26.925520000000002 132.1 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="127.5" y="21.6" font-size="4.4" text-anchor="middle" fill="#222">1 кг</text><path d="M55.6 11L69.4 11" fill="none" stroke="#c62828" stroke-width="1"/><path d="M73.6 11L69.4 12.76L69.4 9.24Z" fill="#c62828"/><text x="64.6" y="7.5" font-size="4.4" text-anchor="middle" fill="#c62828">4 м/с</text><text x="127.5" y="11" font-size="4.4" text-anchor="middle" fill="#1565c0">стоит</text><path d="M52.599999999999994 47h24v10h-24Z" fill="#ffe08a" stroke="#222" stroke-width="0.4"/><path d="M55.199999999999996 57.6C55.199999999999996 56.274480000000004 56.27448 55.2 57.599999999999994 55.2C58.92551999999999 55.2 59.99999999999999 56.274480000000004 59.99999999999999 57.6C59.99999999999999 58.92552 58.92551999999999 60 57.599999999999994 60C56.27448 60 55.199999999999996 58.92552 55.199999999999996 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M69.19999999999999 57.6C69.19999999999999 56.274480000000004 70.27448 55.2 71.6 55.2C72.92551999999999 55.2 74 56.274480000000004 74 57.6C74 58.92552 72.92551999999999 60 71.6 60C70.27448 60 69.19999999999999 58.92552 69.19999999999999 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="64.6" y="53.6" font-size="4.4" text-anchor="middle" fill="#222">1 кг</text><path d="M115.5 47h24v10h-24Z" fill="#cfe6f8" stroke="#222" stroke-width="0.4"/><path d="M118.1 57.6C118.1 56.274480000000004 119.17448 55.2 120.5 55.2C121.82552 55.2 122.9 56.274480000000004 122.9 57.6C122.9 58.92552 121.82552 60 120.5 60C119.17448 60 118.1 58.92552 118.1 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M132.1 57.6C132.1 56.274480000000004 133.17448 55.2 134.5 55.2C135.82552 55.2 136.9 56.274480000000004 136.9 57.6C136.9 58.92552 135.82552 60 134.5 60C133.17448 60 132.1 58.92552 132.1 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="127.5" y="53.6" font-size="4.4" text-anchor="middle" fill="#222">1 кг</text><text x="64.6" y="43" font-size="4.4" text-anchor="middle" fill="#c62828">стоит</text><path d="M118.5 43L132.3 43" fill="none" stroke="#1565c0" stroke-width="1"/><path d="M136.5 43L132.3 44.76L132.3 41.24Z" fill="#1565c0"/><text x="127.5" y="39.5" font-size="4.4" text-anchor="middle" fill="#1565c0">4 м/с</text></svg>
+  <ol>
+    <li>Импульс до удара: p = 1 · 4 + 1 · 0 = 4 кг·м/с</li>
+    <li>При упругом ударе сохраняются и импульс, и кинетическая энергия.</li>
+    <li>u<sub>1</sub> = ((m<sub>1</sub> − m<sub>2</sub>) · v<sub>1</sub> + 2 · m<sub>2</sub> · v<sub>2</sub>) : (m<sub>1</sub> + m<sub>2</sub>) = 0 м/с</li>
+    <li>u<sub>2</sub> = ((m<sub>2</sub> − m<sub>1</sub>) · v<sub>2</sub> + 2 · m<sub>1</sub> · v<sub>1</sub>) : (m<sub>1</sub> + m<sub>2</sub>) = 4 м/с</li>
+    <li>Проверка: 0 + 4 = 4 кг·м/с</li>
+    <li>Первое тело стоит, второе движется вправо.</li>
+  </ol>
+  <h2 id="reaktivnoe">Отдача и реактивное движение</h2>
+  <p>Если тела сначала стояли, общий импульс равен нулю. Он останется нулём и после толчка: тела разъедутся в разные стороны. Пример: мальчик массой 50 кг прыгает с лодки массой 150 кг со скоростью 3 м/с.</p>
+<svg viewBox="0 0 170 64" role="img" aria-label="Два тела до и после: рисунок со стрелками скорости" style="display:block;width:100%;max-width:560px;margin:8px auto"><text x="7" y="22" font-size="4.8" text-anchor="middle" fill="#555">до</text><text x="9" y="54" font-size="4.8" text-anchor="middle" fill="#555">после</text><path d="M20 28L170 28" fill="none" stroke="#222" stroke-width="0.6"/><path d="M20 60L170 60" fill="none" stroke="#222" stroke-width="0.6"/><path d="M71.55 15h24v10h-24Z" fill="#ffe08a" stroke="#222" stroke-width="0.4"/><path d="M74.14999999999999 25.6C74.14999999999999 24.27448 75.22448 23.200000000000003 76.55 23.200000000000003C77.87552 23.200000000000003 78.95 24.27448 78.95 25.6C78.95 26.925520000000002 77.87552 28 76.55 28C75.22448 28 74.14999999999999 26.925520000000002 74.14999999999999 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M88.14999999999999 25.6C88.14999999999999 24.27448 89.22448 23.200000000000003 90.55 23.200000000000003C91.87552 23.200000000000003 92.95 24.27448 92.95 25.6C92.95 26.925520000000002 91.87552 28 90.55 28C89.22448 28 88.14999999999999 26.925520000000002 88.14999999999999 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="83.55" y="21.6" font-size="4.4" text-anchor="middle" fill="#222">50 кг</text><path d="M96.55 15h24v10h-24Z" fill="#cfe6f8" stroke="#222" stroke-width="0.4"/><path d="M99.14999999999999 25.6C99.14999999999999 24.27448 100.22448 23.200000000000003 101.55 23.200000000000003C102.87552 23.200000000000003 103.95 24.27448 103.95 25.6C103.95 26.925520000000002 102.87552 28 101.55 28C100.22448 28 99.14999999999999 26.925520000000002 99.14999999999999 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M113.14999999999999 25.6C113.14999999999999 24.27448 114.22448 23.200000000000003 115.55 23.200000000000003C116.87552 23.200000000000003 117.95 24.27448 117.95 25.6C117.95 26.925520000000002 116.87552 28 115.55 28C114.22448 28 113.14999999999999 26.925520000000002 113.14999999999999 25.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="108.55" y="21.6" font-size="4.4" text-anchor="middle" fill="#222">150 кг</text><text x="96.05" y="11" font-size="4.4" text-anchor="middle" fill="#555">стоят</text><path d="M52.599999999999994 47h24v10h-24Z" fill="#ffe08a" stroke="#222" stroke-width="0.4"/><path d="M55.199999999999996 57.6C55.199999999999996 56.274480000000004 56.27448 55.2 57.599999999999994 55.2C58.92551999999999 55.2 59.99999999999999 56.274480000000004 59.99999999999999 57.6C59.99999999999999 58.92552 58.92551999999999 60 57.599999999999994 60C56.27448 60 55.199999999999996 58.92552 55.199999999999996 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M69.19999999999999 57.6C69.19999999999999 56.274480000000004 70.27448 55.2 71.6 55.2C72.92551999999999 55.2 74 56.274480000000004 74 57.6C74 58.92552 72.92551999999999 60 71.6 60C70.27448 60 69.19999999999999 58.92552 69.19999999999999 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="64.6" y="53.6" font-size="4.4" text-anchor="middle" fill="#222">50 кг</text><path d="M115.5 47h24v10h-24Z" fill="#cfe6f8" stroke="#222" stroke-width="0.4"/><path d="M118.1 57.6C118.1 56.274480000000004 119.17448 55.2 120.5 55.2C121.82552 55.2 122.9 56.274480000000004 122.9 57.6C122.9 58.92552 121.82552 60 120.5 60C119.17448 60 118.1 58.92552 118.1 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><path d="M132.1 57.6C132.1 56.274480000000004 133.17448 55.2 134.5 55.2C135.82552 55.2 136.9 56.274480000000004 136.9 57.6C136.9 58.92552 135.82552 60 134.5 60C133.17448 60 132.1 58.92552 132.1 57.6Z" fill="#fff" stroke="#222" stroke-width="0.4"/><text x="127.5" y="53.6" font-size="4.4" text-anchor="middle" fill="#222">150 кг</text><path d="M55.6 43L69.4 43" fill="none" stroke="#c62828" stroke-width="1"/><path d="M73.6 43L69.4 44.76L69.4 41.24Z" fill="#c62828"/><text x="64.6" y="39.5" font-size="4.4" text-anchor="middle" fill="#c62828">3 м/с</text><path d="M136.5 43L122.7 43" fill="none" stroke="#1565c0" stroke-width="1"/><path d="M118.5 43L122.7 41.24L122.7 44.76Z" fill="#1565c0"/><text x="127.5" y="39.5" font-size="4.4" text-anchor="middle" fill="#1565c0">1 м/с</text></svg>
+  <ol>
+    <li>До толчка оба тела стоят, общий импульс равен 0.</li>
+    <li>После: 0 = m<sub>1</sub> · v<sub>1</sub> + m<sub>2</sub> · v<sub>2</sub></li>
+    <li>v<sub>2</sub> = −m<sub>1</sub> · v<sub>1</sub> : m<sub>2</sub> = −50 · 3 : 150 = −1 м/с</li>
+    <li>Второе тело движется влево, в сторону, противоположную первому.</li>
+  </ol>
+  <p>Так же летит ракета: газы вырываются назад, а она получает такой же импульс вперёд. Воздух ей не нужен, поэтому она работает и в космосе.</p>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Найдите импульс автомобиля массой 1,2 т, который едет со скоростью 90 км/ч.</p>
+  <ol>
+    <li>m = 1,2 т = 1200 кг</li>
+    <li>v = 90 км/ч = 25 м/с</li>
+    <li>p = m · v = 1200 · 25 = 30 000 кг·м/с</li>
+  </ol>
+  <p><b>2.</b> Вагон массой 20 т едет со скоростью 2 м/с. Его тормозят силой 8 кН. Когда он остановится?</p>
+  <ol>
+    <li>p = m · v = 20 000 · 2 = 40 000 кг·м/с</li>
+    <li>Весь импульс должен исчезнуть: Δp = 40 000 кг·м/с</li>
+    <li>t = Δp : F = 40 000 : 8000 = 5 с</li>
+  </ol>
+  <p><b>3.</b> Тележка 2 кг едет со скоростью 4 м/с навстречу тележке 3 кг, скорость которой 1 м/с. Они сцепились. Куда поедут?</p>
+  <ol>
+    <li>Импульс до удара: p = 2 · 4 + 3 · (−1) = 5 кг·м/с</li>
+    <li>После удара тела едут вместе: p = (m<sub>1</sub> + m<sub>2</sub>) · v</li>
+    <li>v = 5 : (2 + 3) = 1 м/с</li>
+    <li>Сцепка движется вправо.</li>
+  </ol>
+  <p><b>4.</b> Модель ракеты массой 2 кг выбросила 0,1 кг газов со скоростью 400 м/с. Какую скорость она получит?</p>
+  <ol>
+    <li>До старта импульс равен 0</li>
+    <li>2 · v = 0,1 · 400 = 40 кг·м/с</li>
+    <li>v = 40 : 2 = 20 м/с</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, рисунки «до и после», таблицы, задачи, опыт с шариком и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="impuls-tela-pamyatka"><a href="impuls-tela-pamyatka.pdf" download><img src="impuls-tela-pamyatka.webp" width="480" height="679" alt="Импульс тела, памятка с формулами: Импульс, импульс силы, закон сохранения" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="impuls-tela-do-i-posle"><a href="impuls-tela-do-i-posle.pdf" download><img src="impuls-tela-do-i-posle.webp" width="480" height="679" alt="До и после: найди скорость тележек: Четыре рисунка с ответами" loading="lazy"><span>Рисунки «до и после»</span></a></li>
+    <li id="impuls-tela-tablica"><a href="impuls-tela-tablica.pdf" download><img src="impuls-tela-tablica.webp" width="480" height="679" alt="Импульс тела: заполни таблицу: 12 строк: импульс, масса или скорость" loading="lazy"><span>Таблица: p = mv</span></a></li>
+    <li id="impuls-tela-vokrug-nas"><a href="impuls-tela-vokrug-nas.pdf" download><img src="impuls-tela-vokrug-nas.webp" width="480" height="679" alt="Импульсы вокруг нас: посчитай: Десять тел, от мяча до самолёта" loading="lazy"><span>Импульсы вокруг нас</span></a></li>
+    <li id="impuls-tela-udar"><a href="impuls-tela-udar.pdf" download><img src="impuls-tela-udar.webp" width="480" height="679" alt="Изменение импульса и сила удара: Девять случаев с ответами" loading="lazy"><span>Сила удара</span></a></li>
+    <li id="impuls-tela-telezhki"><a href="impuls-tela-telezhki.pdf" download><img src="impuls-tela-telezhki.webp" width="480" height="679" alt="Тележки сцепились: таблица: Десять строк на закон сохранения" loading="lazy"><span>Тележки сцепились</span></a></li>
+    <li id="impuls-tela-zadachi"><a href="impuls-tela-zadachi.pdf" download><img src="impuls-tela-zadachi.webp" width="480" height="679" alt="Задачи на импульс тела, 9 класс: Восемь задач с решением" loading="lazy"><span>Задачи: импульс и сила</span></a></li>
+    <li id="impuls-tela-zadachi-2"><a href="impuls-tela-zadachi-2.pdf" download><img src="impuls-tela-zadachi-2.webp" width="480" height="679" alt="Задачи: закон сохранения импульса: Шесть задач с решением" loading="lazy"><span>Задачи: закон сохранения</span></a></li>
+    <li id="impuls-tela-opyt"><a href="impuls-tela-opyt.pdf" download><img src="impuls-tela-opyt.webp" width="480" height="679" alt="Опыт: ракета из воздушного шарика: Бланк с таблицей и выводом" loading="lazy"><span>Опыт с шариком</span></a></li>
+    <li id="impuls-tela-kartochki"><a href="impuls-tela-kartochki.pdf" download><img src="impuls-tela-kartochki.webp" width="480" height="679" alt="Карточки: импульс тела: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="impuls-tela-verno"><a href="impuls-tela-verno.pdf" download><img src="impuls-tela-verno.webp" width="480" height="679" alt="Верно или неверно: импульс тела: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="impuls-tela-samostoyatelnaya"><a href="impuls-tela-samostoyatelnaya.pdf" download><img src="impuls-tela-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: импульс тела: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="impuls-tela-kontrolnaya"><a href="impuls-tela-kontrolnaya.pdf" download><img src="impuls-tela-kontrolnaya.webp" width="480" height="679" alt="Контрольная: импульс тела: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Не ставят минус у скорости тела, которое едет навстречу.</li>
+    <li>Оставляют скорость в км/ч, а массу в тоннах.</li>
+    <li>При отскоке пишут Δp = 0. Скорость поменяла направление, поэтому изменение равно 2mv.</li>
+    <li>Думают, что при сцепке импульс теряется. Теряется только кинетическая энергия.</li>
+    <li>Складывают скорости вместо импульсов.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чему равен импульс тела?</h3>
+  <p>Произведению массы на скорость: p = m · v. Тело массой 2 кг со скоростью 3 м/с имеет импульс 6 кг·м/с.</p>
+  <h3>В чём измеряется импульс?</h3>
+  <p>В кг·м/с. Ньютон-секунда – та же самая единица.</p>
+  <h3>Импульс – вектор или скаляр?</h3>
+  <p>Вектор. Он направлен так же, как скорость.</p>
+  <h3>Чем импульс тела отличается от импульса силы?</h3>
+  <p>Импульс тела – это m · v, а импульс силы – F · t. Импульс силы показывает, на сколько изменился импульс тела.</p>
+  <h3>Когда импульс системы сохраняется?</h3>
+  <p>Когда внешних сил нет или их сумма равна нулю. На короткое время удара это почти всегда верно.</p>
+  <p>Рядом: <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../kineticheskaya-i-potencialnaya-energiya/">кинетическая и потенциальная энергия</a>, <a href="../sila-tyazhesti/">сила тяжести</a>, <a href="../sila-treniya/">сила трения</a>, <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../zadachi-na-dvizhenie/">задачи на движение</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку и рисунки «до и после»: удобно повторить перед контрольной.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/impuls-stranica.js"></script>
+</body>
+</html>

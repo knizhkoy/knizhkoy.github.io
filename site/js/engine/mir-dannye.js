@@ -127,6 +127,8 @@ export const PAGES={
  'endokrinnaya-sistema':'Эндокринная система',
  'gornye-porody':'Горные породы',
  'stroenie-serdca':'Строение сердца',
- 'tkani-rasteniy':'Ткани растений'
+ 'tkani-rasteniy':'Ткани растений',
+ 'stroenie-semeni':'Строение семени',
+ 'stroenie-atmosfery':'Строение атмосферы'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
