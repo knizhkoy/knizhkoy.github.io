@@ -125,7 +125,10 @@ export const TYPES={
  'vidy-predlozheniy':['table','bw','cards','quiz'],
  'tipy-teksta':['table','bw','cards','quiz'],
  'vidy-skazuemyh':['table','bw','cards','quiz'],
- 'krovenosnaya-sistema':['table','cards','quiz','match']
+ 'krovenosnaya-sistema':['table','cards','quiz','match'],
+ 'pishchevaritelnaya-sistema':['table','cards','quiz','match'],
+ 'skelet-cheloveka':['table','cards','quiz','match'],
+ 'stroenie-cvetka':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

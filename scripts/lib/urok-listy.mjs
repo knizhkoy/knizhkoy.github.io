@@ -90,7 +90,7 @@ export function urokListy(id, tema) {
     ['test-1', 'Тест, вариант 1', 'десять вопросов с вариантами ответа', () => svg(testVarianta(u, tema, 0))],
     ['test-2', 'Тест, вариант 2', 'десять других вопросов', () => svg(testVarianta(u, tema, 1))],
     ['otvety', 'Ответы', 'к рабочему листу и обоим вариантам теста', () => svg(otvety(u, tema))],
-    ['pamyatka', 'Памятка', u.pamyatka.title.toLowerCase(), () => svg(pamyatka(u))],
+    ['pamyatka', 'Памятка', u.pamyatka.title.replace(/^памятка[:,.]?\s+/i, '').toLowerCase(), () => svg(pamyatka(u))],
     ['rasskaz', 'Готовый рассказ', 'образец устного ответа', () => svg(rasskaz(u))],
   ].map(([k, n, alt, listy]) => ({ id: `${id}-${k}`, r: 'urok', n: `${tema}: ${n.toLowerCase()}`, t: n, alt, listy }));
 }

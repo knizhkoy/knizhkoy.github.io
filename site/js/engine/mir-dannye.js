@@ -117,6 +117,9 @@ export const PAGES={
  'vidy-predlozheniy':'Виды предложений',
  'tipy-teksta':'Типы текста',
  'vidy-skazuemyh':'Виды сказуемых',
- 'krovenosnaya-sistema':'Кровеносная система'
+ 'krovenosnaya-sistema':'Кровеносная система',
+ 'pishchevaritelnaya-sistema':'Пищеварительная система',
+ 'skelet-cheloveka':'Скелет человека',
+ 'stroenie-cvetka':'Строение цветка'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
