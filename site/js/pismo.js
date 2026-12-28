@@ -1,5 +1,5 @@
 // Письмо от Деда Мороза, к нему или солдату: имя и слова вписывают на странице, лист А4 собирается в браузере.
-// Фоны — fon-*.webp (на экран) и fon-*.pdf (в файл) рядом со страницей.
+// Фоны — fon-*.webp (на экран) и fon-*.pdf (в файл) рядом со страницей, у письма солдату – в /pdf/.
 import { FONY, FONY_SOLDATU, K_TEKSTU, razlozhit, sostavit, TEKSTY, TEKSTY_DEDU, TEKSTY_SOLDATU } from './engine/pismo.js';
 import { shirina } from './engine/shirina.js';
 import { parseNames, showNames } from './spisok.js';
@@ -75,7 +75,7 @@ async function build(lyudi) {
   const [{ createDocWithFont }, { rgb }, back, plain, heavy] = await Promise.all([
     import('./engine/compose.js'),
     import('pdf-lib'),
-    load(`${fail(v)}.pdf`),
+    load(`${soldatu ? '../../pdf/pismo-soldatu/' : ''}${fail(v)}.pdf`), // листы солдату – во втором репозитории
     load(new URL('PTSans-Regular.ttf', fonts)),
     load(new URL('PTSans-Bold.ttf', fonts)),
   ]);

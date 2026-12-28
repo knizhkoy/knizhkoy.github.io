@@ -1,4 +1,5 @@
 // Герб: щит делится на любые поля, знаки не вылезают, девиз влезает на ленту, рассказ помещается на лист, файлы на месте.
+import { adres, est } from '../scripts/lib/pdf-otdelno.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -57,7 +58,7 @@ test('готовые гербы и пустые щиты: всё, на что о
     assert.ok(D.lenty.includes(o.lenta) && o.deviz, opis);
     for (const [a, b] of SOSEDI[o.delenie]) assert.notEqual(o.polya[a].c, o.polya[b].c, `${opis}: поля ${a + 1} и ${b + 1} одного цвета`);
   }
-  for (const [tema, papka] of Object.entries(TEMY)) for (const id of Object.keys(D.gotovye[tema])) for (const k of ['.pdf', '-raskraska.pdf', '.webp']) assert.ok(existsSync(new URL(`${papka}/${faylGerba(tema, id)}${k}`, SITE)), `${papka}: ${id}${k}`);
+  for (const [tema, papka] of Object.entries(TEMY)) for (const id of Object.keys(D.gotovye[tema])) for (const k of ['.pdf', '-raskraska.pdf', '.webp']) assert.ok(est(new URL(adres(`${papka}/${faylGerba(tema, id)}${k}`), SITE)), `${papka}: ${id}${k}`);
 });
 
 test('знаки по группам: каждый со смыслом, каждый в одной группе', () => {

@@ -123,7 +123,9 @@ export const TYPES={
  'pryamaya-rech':['table','bw','cards','quiz'],
  'nervnaya-sistema':['table','cards','quiz','match'],
  'vidy-predlozheniy':['table','bw','cards','quiz'],
- 'tipy-teksta':['table','bw','cards','quiz']
+ 'tipy-teksta':['table','bw','cards','quiz'],
+ 'vidy-skazuemyh':['table','bw','cards','quiz'],
+ 'krovenosnaya-sistema':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

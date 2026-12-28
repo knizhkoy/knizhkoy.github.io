@@ -1,3 +1,4 @@
+import { adres, est } from '../scripts/lib/pdf-otdelno.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -29,7 +30,7 @@ test('Физминутки и пальчиковые игры: свой лист
     for (const q of listy.flat()) if (q.t && q.sleva) assert.ok(q.x + shirina(q.t, q.size, q.zhirno) < 200 && q.y > 30 && q.y < 286, q.t);
     const html = readFileSync(url(papka, 'index.html'), 'utf8');
     assert.deepEqual([...html.matchAll(/data-n="(\d+)"/g)].map((q) => Number(q[1])).sort((a, b) => a - b), [...VSE.keys()]);
-    for (const { id, n, alt, t } of NABORY_LISTOV[papka].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && existsSync(url(papka, `${id}.${r}`)), `${id}.${r}`);
+    for (const { id, n, alt, t } of NABORY_LISTOV[papka].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && est(new URL(`../site/shablony/${adres(`${papka}/${id}.${r}`)}`, import.meta.url)), `${id}.${r}`);
     for (const [, src] of html.matchAll(/<img[^>]* src="([^"]+)"/g)) assert.ok(existsSync(url(papka, src)), src);
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${a}"`), `${papka}#${a}`);
     assert.doesNotMatch(html.split('<main')[1].split('</main>')[0].replace(/<[^>]+>/g, ' '), PLOHO);
