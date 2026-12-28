@@ -114,7 +114,10 @@ export const TYPES={
  'pristavki-pre-i-pri':['table','bw','cards','quiz'],
  'stili-rechi':['table','bw','cards','quiz'],
  'prichastie':['table','bw','cards','quiz'],
- 'imya-sushchestvitelnoe':['table','bw','cards','quiz']
+ 'imya-sushchestvitelnoe':['table','bw','cards','quiz'],
+ 'glagol':['table','bw','cards','quiz'],
+ 'predlogi':['table','bw','cards','quiz'],
+ 'imya-chislitelnoe':['table','bw','cards','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

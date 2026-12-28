@@ -106,6 +106,9 @@ export const PAGES={
  'pristavki-pre-i-pri':'Приставки пре- и при-',
  'stili-rechi':'Стили речи',
  'prichastie':'Причастие',
- 'imya-sushchestvitelnoe':'Имя существительное'
+ 'imya-sushchestvitelnoe':'Имя существительное',
+ 'glagol':'Глагол',
+ 'predlogi':'Предлоги',
+ 'imya-chislitelnoe':'Имя числительное'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
