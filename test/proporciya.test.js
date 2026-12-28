@@ -1,0 +1,17 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { chit, masshtab, otnoshenie, pok, procenty, proporciya, Q, rovno, sokratit, UTVERZHDENIYA, zadachaPn, ZADANIYA, zapis, zavisimost } from '../site/js/engine/proporciya.js';
+
+test('чтение и показ чисел', () => {
+  assert.equal(pok(chit('2,50')), '2,5'); assert.equal(pok(chit('1 1/2')), '1,5'); assert.equal(pok(chit('2/3')), '^{2}⁄_{3}'); assert.equal(pok(chit('-7/3')), '−2 ^{1}⁄_{3}'); assert.equal(pok(Q(100000)), '100 000'); assert.equal(pok(Q(1200)), '1200'); assert.equal(chit(' x '), null); assert.equal(chit(''), null); assert.throws(() => chit('abc'), /не число/); assert.throws(() => chit('3/0'), /ноль/);
+});
+test('неизвестный член и проверка', () => {
+  assert.equal(pok(proporciya('', '4', '6', '8').x), '3'); assert.equal(pok(proporciya('5', 'x', '10', '12').x), '6'); assert.equal(pok(proporciya('3', '7', null, '21').x), '9'); assert.equal(pok(proporciya('8', '2', '12', '').x), '3'); assert.equal(pok(proporciya('1', '3', '', '5').x), '1 ^{2}⁄_{3}'); assert.equal(pok(proporciya('-2', '3', '4', '').x), '−6'); assert.match(proporciya('', '4', '6', '8').shagi.join(), /x = 4 · 6 : 8 = 24 : 8 = 3/);
+  assert.equal(proporciya('2', '3', '8', '12').verna, true); assert.equal(proporciya('5', '7', '15', '20').verna, false); assert.throws(() => proporciya('', '', '1', '2'), /только одно поле/); assert.throws(() => proporciya('0', '1', '', '2'), /не бывает нуля/); assert.equal(zapis(['', '2,5', '4', '5']), 'x : 2,5 = 4 : 5');
+});
+test('зависимость, отношение, масштаб, проценты', () => {
+  assert.equal(pok(zavisimost({ vid: 'pr', a1: '3', b1: '360', a2: '5' }).x), '600'); assert.equal(pok(zavisimost({ vid: 'ob', a1: '6', b1: '10', a2: '12' }).x), '5'); assert.match(zavisimost({ vid: 'ob', a1: '6', b1: '10', a2: '12' }).shagi.join(), /выросла в 2 раза, значит, вторая уменьшится/); assert.match(zavisimost({ vid: 'pr', a1: '1', b1: '3', a2: '5' }).shagi.join(), /в 5 раз,/); assert.throws(() => zavisimost({ vid: 'pr', a1: '3', b1: '', a2: '5' }), /три числа/);
+  assert.deepEqual(otnoshenie({ N: '40', t: '3:5' }).chasti.map(pok), ['15', '25']); assert.deepEqual(otnoshenie({ N: '10', t: '1:2:3' }).chasti.map(pok), ['1 ^{2}⁄_{3}', '3 ^{1}⁄_{3}', '5']); assert.equal(otnoshenie({ t: '0,5 : 2' }).prostoe, '1 : 4'); assert.deepEqual(sokratit([Q(1, 2), Q(1, 3)]), [3n, 2n]); assert.throws(() => otnoshenie({ N: '5', t: '3' }), /через двоеточие/);
+  assert.equal(pok(masshtab({ M: '200000', k: '4,5' }).x), '9'); assert.equal(pok(masshtab({ M: '300000', m: '12' }).x), '4'); assert.equal(pok(masshtab({ k: '4', m: '100' }).x), '2 500 000'); assert.throws(() => masshtab({ M: '1' }), /одно поле/); assert.equal(pok(procenty({ A: '1200', P: '15' }).x), '180'); assert.equal(pok(procenty({ B: '84', P: '35' }).x), '240'); assert.equal(pok(procenty({ A: '30', B: '12' }).x), '40');
+});
+test('задания', () => { let z = 5; const rnd = () => { z = (z * 16807) % 2147483647; return z / 2147483647; }; for (const [v] of ZADANIYA) for (let i = 0; i < 200; i += 1) { const q = zadachaPn(v, rnd); assert.ok(q.verno(q.otvet), `${v}: ${q.vopros} → ${q.otvet}`); assert.ok(!q.verno('987654')); assert.ok(!q.verno('')); assert.doesNotMatch(q.vopros + q.razbor.join('') + q.otvet, /NaN|undefined|null/); assert.doesNotMatch(q.vopros + q.otvet, /⁄/); } assert.equal(UTVERZHDENIYA.length, 16); assert.ok(rovno(Q(2, 4), Q(1, 2))); });
