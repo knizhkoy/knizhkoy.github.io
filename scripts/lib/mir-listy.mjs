@@ -102,7 +102,16 @@ export const TYPES={
  'stepeni-sravneniya-prilagatelnyh':['table','cards','quiz'],
  'lesnye-zhivotnye-dlya-detey':['table','cards','quiz','match'],
  'dostoprimechatelnosti-rossii':['table','cards','quiz','match'],
- 'dni-voinskoy-slavy-rossii':['table','cards','quiz','match']
+ 'dni-voinskoy-slavy-rossii':['table','cards','quiz','match'],
+ 'sredstva-vyrazitelnosti':['table','bw','cards','quiz'],
+ 'deeprichastie':['table','bw','cards','quiz'],
+ 'stroenie-kletki':['table','cards','quiz','match'],
+ 'vvodnye-slova':['table','bw','cards','quiz'],
+ 'odnorodnye-chleny-predlozheniya':['table','bw','cards','quiz'],
+ 'tipy-himicheskih-reakciy':['table','bw','cards','quiz'],
+ 'fotosintez':['table','cards','quiz','match'],
+ 'slozhnopodchinennoe-predlozhenie':['table','bw','cards','quiz'],
+ 'pristavki-pre-i-pri':['table','bw','cards','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

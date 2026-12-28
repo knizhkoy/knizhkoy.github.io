@@ -94,6 +94,15 @@ export const PAGES={
  'stepeni-sravneniya-prilagatelnyh':'Степени сравнения прилагательных',
  'lesnye-zhivotnye-dlya-detey':'Лесные животные для детей',
  'dostoprimechatelnosti-rossii':'Достопримечательности России',
- 'dni-voinskoy-slavy-rossii':'Дни воинской славы России'
+ 'dni-voinskoy-slavy-rossii':'Дни воинской славы России',
+ 'sredstva-vyrazitelnosti':'Средства выразительности',
+ 'deeprichastie':'Деепричастие',
+ 'stroenie-kletki':'Строение клетки',
+ 'vvodnye-slova':'Вводные слова',
+ 'odnorodnye-chleny-predlozheniya':'Однородные члены предложения',
+ 'tipy-himicheskih-reakciy':'Типы химических реакций',
+ 'fotosintez':'Фотосинтез',
+ 'slozhnopodchinennoe-predlozhenie':'Сложноподчинённое предложение',
+ 'pristavki-pre-i-pri':'Приставки пре- и при-'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
