@@ -120,7 +120,10 @@ export const TYPES={
  'imya-chislitelnoe':['table','bw','cards','quiz'],
  'slozhnosochinennoe-predlozhenie':['table','bw','cards','quiz'],
  'klimaticheskie-poyasa':['table','cards','quiz','match'],
- 'pryamaya-rech':['table','bw','cards','quiz']
+ 'pryamaya-rech':['table','bw','cards','quiz'],
+ 'nervnaya-sistema':['table','cards','quiz','match'],
+ 'vidy-predlozheniy':['table','bw','cards','quiz'],
+ 'tipy-teksta':['table','bw','cards','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

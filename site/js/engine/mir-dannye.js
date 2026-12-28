@@ -112,6 +112,9 @@ export const PAGES={
  'imya-chislitelnoe':'Имя числительное',
  'slozhnosochinennoe-predlozhenie':'Сложносочинённое предложение',
  'klimaticheskie-poyasa':'Климатические пояса',
- 'pryamaya-rech':'Прямая речь'
+ 'pryamaya-rech':'Прямая речь',
+ 'nervnaya-sistema':'Нервная система',
+ 'vidy-predlozheniy':'Виды предложений',
+ 'tipy-teksta':'Типы текста'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
