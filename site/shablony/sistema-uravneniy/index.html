@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Система уравнений – решение онлайн с шагами | Книжкой</title>
+<meta name="description" content="Решение системы уравнений онлайн: подстановка, сложение, график и метод Крамера по шагам. Правила для 7 и 9 класса, тренажёр, задания с ответами для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/sistema-uravneniy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/sistema-uravneniy/">
+<meta property="og:title" content="Система уравнений – решение онлайн с шагами">
+<meta property="og:description" content="Решение системы уравнений онлайн: подстановка, сложение, график и метод Крамера по шагам. Правила для 7 и 9 класса, тренажёр, задания с ответами для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-sistema-uravneniy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Система уравнений","item":"https://xn--f1adebcpk.xn--p1ai/shablony/sistema-uravneniy/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Система уравнений</h1>
+  <p>Впишите два уравнения с двумя неизвестными – получите ответ, решение по шагам, проверку и график. Подойдут и линейные системы 7 класса, и системы с квадратами из 9 класса.</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">решить систему</a>, <a href="#podstanovka">подстановка</a>, <a href="#slozhenie">сложение</a>, <a href="#grafik">график</a>, <a href="#9-klass">9 класс</a>, <a href="#zadachi">задачи</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="sistema">
+  <h2 id="kalkulyator">Решить систему уравнений онлайн</h2>
+  <div class="sostav">
+    <div class="sk-polya"><label>Первое уравнение <input id="si-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2x + 3y = 7"></label><label>Второе уравнение <input id="si-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="x − y = 1"></label></div>
+    <p style="margin-top:12px"><label>Способ решения <select id="si-sposob"><option>подстановка</option></select></label></p>
+    <div class="sk-primery" id="si-primery"><button type="button" class="btn" data-t="3x+2y=16|5x-3y=-5|slozhenie">сложением</button><button type="button" class="btn" data-t="x/2+y/3=5|x/4-y/3=-2|slozhenie">с дробями</button><button type="button" class="btn" data-t="2(x-y)+3y=7|3x-(y+4)=4|podstanovka">со скобками</button><button type="button" class="btn" data-t="x+y=4|2x+2y=9|podstanovka">нет решений</button><button type="button" class="btn" data-t="x^2+y^2=25|x-y=1|podstanovka">с квадратами</button><button type="button" class="btn" data-t="x+y=5|xy=6|podstanovka">с произведением xy</button></div>
+    <p class="hint">Квадрат пишите так: x^2 или x². Дробь – через косую черту: x/2. Знак умножения можно не ставить. Буквы любые, но их должно быть две.</p>
+    <div id="si-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:40em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задачи <select id="si-uroven"><option value="1">сумма и разность</option><option value="2" selected>подстановка, 7 класс</option><option value="3">сложение, 7 класс</option><option value="4">сколько решений</option><option value="5">парабола и прямая, 9 класс</option></select></label><div id="si-quiz"></div></div>
+</div>
+  <h2 id="chto">Что такое система уравнений</h2>
+  <p>Система – это несколько уравнений, которые должны быть верны одновременно. Их записывают друг под другом и объединяют фигурной скобкой.</p>
+  <p><span class="si"><span>x + y = 5</span><span>x − y = 1</span></span></p>
+  <p>Решить систему из двух уравнений – значит найти все пары чисел x и y, которые подходят к обоим уравнениям. Здесь это x = 3 и y = 2: 3 + 2 = 5 и 3 − 2 = 1. Ответ записывают в скобках, первым ставят x: (3; 2).</p>
+  <p>Уравнению x + y = 5 подходит и пара (4; 1), но второе уравнение с ней неверно: 4 − 1 = 3. Поэтому пара (4; 1) не решение системы.</p>
+  <figure>
+    <img src="sistema-uravneniy.webp" width="1200" height="800" alt="Листы с заданиями на системы уравнений" loading="lazy">
+    <figcaption>Памятки, задания по каждому способу и работы с ответами печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="podstanovka">Способ подстановки</h2>
+  <ol>
+    <li>Выразите одну букву через другую. Берите ту, перед которой нет числа.</li>
+    <li>Подставьте это выражение в другое уравнение, в скобках.</li>
+    <li>Решите уравнение с одной буквой.</li>
+    <li>Найдите вторую букву.</li>
+    <li>Проверьте оба уравнения.</li>
+  </ol>
+  <p><span class="si"><span>2x + 3y = 7</span><span>x − y = 1</span></span></p>
+  <p>Из второго уравнения x = y + 1. Подставим в первое: 2(y + 1) + 3y = 7. Раскроем скобки: 5y + 2 = 7, 5y = 5, y = 1. Тогда x = 1 + 1 = 2.</p>
+  <p>Проверка: 2 · 2 + 3 · 1 = 7 и 2 − 1 = 1. Ответ: (2; 1).</p>
+  <p>Подстановка удобна, когда у одной из букв коэффициент 1 или −1. Иначе появятся дроби.</p>
+  <h2 id="slozhenie">Способ сложения</h2>
+  <ol>
+    <li>Умножьте уравнения на такие числа, чтобы при одной букве получились противоположные или одинаковые коэффициенты.</li>
+    <li>Противоположные – сложите уравнения, одинаковые – вычтите одно из другого. Одна буква исчезнет.</li>
+    <li>Решите уравнение с оставшейся буквой.</li>
+    <li>Подставьте найденное число в любое из уравнений системы.</li>
+  </ol>
+  <p><span class="si"><span>3x + 2y = 16</span><span>5x − 3y = −5</span></span></p>
+  <p>Избавимся от y. Первое уравнение умножим на 3, второе на 2: 9x + 6y = 48 и 10x − 6y = −10. Сложим: 19x = 38, x = 2.</p>
+  <p>Подставим x = 2 в первое: 3 · 2 + 2y = 16, 2y = 10, y = 5. Ответ: (2; 5).</p>
+  <p>Умножать надо обе части уравнения, вместе с числом справа. Это самая частая ошибка.</p>
+  <h2 id="grafik">Графический способ</h2>
+  <p>Каждое линейное уравнение с двумя неизвестными – это прямая. Постройте обе прямые на одних осях. Точка пересечения принадлежит обеим, поэтому её координаты и есть решение.</p>
+  <p>Чтобы построить прямую, хватит двух точек. Для x + y = 5 возьмём (0; 5) и (5; 0). Для x − y = 1 – (0; −1) и (1; 0). Прямые пересекутся в точке (3; 2).</p>
+  <p>По рисунку легко понять, сколько решений у системы. А вот точный ответ с дробями так не увидеть, поэтому результат проверяют подстановкой. Как найти уравнение прямой по двум точкам, показывает и сам калькулятор: выберите способ «график».</p>
+  <h2 id="skolko-resheniy">Сколько решений у системы</h2>
+  <p>Число решений линейной системы видно по коэффициентам. Приведите уравнения к виду a₁x + b₁y = c₁ и a₂x + b₂y = c₂ и сравните отношения.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Коэффициенты</th><th>Прямые</th><th>Решений</th></tr></thead>
+    <tbody>
+      <tr><td>a₁/a₂ ≠ b₁/b₂</td><td>пересекаются</td><td><b>одно</b></td></tr>
+      <tr><td>a₁/a₂ = b₁/b₂ ≠ c₁/c₂</td><td>параллельны</td><td><b>нет</b></td></tr>
+      <tr><td>a₁/a₂ = b₁/b₂ = c₁/c₂</td><td>совпадают</td><td><b>бесконечно много</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>Система x + y = 4 и 2x + 2y = 9 решений не имеет: первое уравнение, умноженное на 2, даёт 2x + 2y = 8, а не 9.</p>
+  <p>Если при решении обе буквы исчезли и осталось верное равенство вроде 0 = 0, решений бесконечно много. Если осталось неверное, например 0 = 1, решений нет.</p>
+  <h2 id="kramer">Метод Крамера</h2>
+  <p>Готовые формулы для линейной системы. Из коэффициентов составляют определитель: произведение по одной диагонали минус произведение по другой.</p>
+  <p class="sk-formula">Δ = a₁b₂ − a₂b₁</p>
+  <p class="sk-formula">x = (c₁b₂ − c₂b₁) : Δ</p>
+  <p class="sk-formula">y = (a₁c₂ − a₂c₁) : Δ</p>
+  <p>Для системы 2x + 3y = 7 и x − y = 1: Δ = 2 · (−1) − 1 · 3 = −5. Для x получаем 7 · (−1) − 1 · 3 = −10, для y получаем 2 · 1 − 1 · 7 = −5. Ответ: x = −10 : (−5) = 2, y = −5 : (−5) = 1.</p>
+  <p>Если Δ = 0, метод не работает: решений либо нет, либо бесконечно много.</p>
+  <h2 id="9-klass">Системы уравнений второй степени: 9 класс</h2>
+  <p>Если одно уравнение линейное, выражайте букву из него и подставляйте в другое. Получится <a href="../diskriminant/">квадратное уравнение</a>. Каждому его корню соответствует своя пара.</p>
+  <p><span class="si"><span>x<sup>2</sup> + y<sup>2</sup> = 25</span><span>x − y = 1</span></span></p>
+  <p>x = y + 1. Подставим: (y + 1)<sup>2</sup> + y<sup>2</sup> = 25. После упрощения y<sup>2</sup> + y − 12 = 0, корни y = −4 и y = 3. Тогда x = −3 и x = 4. Ответ: (−3; −4), (4; 3).</p>
+  <p>Если оба уравнения второй степени, попробуйте их сложить или вычесть. В системе 3x<sup>2</sup> + y = 4 и 2x<sup>2</sup> − y = 1 после сложения остаётся 5x<sup>2</sup> = 5, откуда x = 1 или x = −1, а y в обоих случаях равен 1.</p>
+  <p>Произведение, равное нулю, разбивает систему на две: из (x − 4)(y − 6) = 0 следует x = 4 или y = 6. Каждый случай решают отдельно. Если в другом уравнении есть знаменатель, проверьте, не обращается ли он в ноль.</p>
+  <p>Такие системы встречаются во второй части ОГЭ.</p>
+  <h2 id="zadachi">Как решать задачи с помощью системы уравнений</h2>
+  <p>Обозначьте неизвестные буквами x и y. Найдите в условии два независимых факта и запишите по уравнению на каждый.</p>
+  <h3>Куры и кролики</h3>
+  <p>Во дворе 13 голов и 36 ног. Сколько кур и сколько кроликов?</p>
+  <p>Пусть кур x, кроликов y. Головы: x + y = 13. Ноги: 2x + 4y = 36. Из первого x = 13 − y, тогда 2(13 − y) + 4y = 36, 2y = 10, y = 5, x = 8. Ответ: 8 кур и 5 кроликов.</p>
+  <h3>Лодка и течение</h3>
+  <p>За 2 часа по течению лодка прошла 36 км, за 3 часа против течения – 42 км. Найдите скорость лодки и скорость течения.</p>
+  <p>Пусть скорость лодки x, течения y. Тогда 2(x + y) = 36 и 3(x − y) = 42, то есть x + y = 18 и x − y = 14. Сложим: 2x = 32, x = 16, y = 2. Ответ: 16 км/ч и 2 км/ч.</p>
+  <h2 id="tri">Система из трёх уравнений</h2>
+  <p>Три неизвестные находят так же: по одной убирают буквы. Возьмём систему x + y + z = 6, x − y + z = 2, 2x + y − z = 1.</p>
+  <p>Вычтем из первого второе: 2y = 4, y = 2. Сложим первое и третье: 3x + 2y = 7, поэтому 3x = 3, x = 1. Из первого z = 6 − 1 − 2 = 3. Ответ: (1; 2; 3).</p>
+  <p>Этот порядок – убирать неизвестные одну за другой – называют методом Гаусса.</p>
+  <h2 id="listy">Задания на системы уравнений для печати</h2>
+  <p>Листы А4. Решения напечатаны на второй или третьей странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="sistema-uravneniy-pamyatka"><a href="sistema-uravneniy-pamyatka.pdf" download><img src="sistema-uravneniy-pamyatka.webp" width="480" height="679" alt="Системы уравнений: три способа решения: Подстановка, сложение и график: шаги с решёнными системами" loading="lazy"><span>Памятка: три способа</span></a></li>
+    <li id="sistema-uravneniy-skolko-resheniy"><a href="sistema-uravneniy-skolko-resheniy.pdf" download><img src="sistema-uravneniy-skolko-resheniy.webp" width="480" height="679" alt="Сколько решений имеет система уравнений: Одно решение, нет решений, бесконечно много: чертежи и правило" loading="lazy"><span>Памятка: сколько решений</span></a></li>
+    <li id="sistema-uravneniy-podstanovka"><a href="sistema-uravneniy-podstanovka.pdf" download><img src="sistema-uravneniy-podstanovka.webp" width="480" height="679" alt="Способ подстановки, 7 класс: Восемь систем уравнений с местом для решения и ответами" loading="lazy"><span>Способ подстановки</span></a></li>
+    <li id="sistema-uravneniy-slozhenie"><a href="sistema-uravneniy-slozhenie.pdf" download><img src="sistema-uravneniy-slozhenie.webp" width="480" height="679" alt="Способ сложения, 7 класс: Восемь систем уравнений на сложение и вычитание с ответами" loading="lazy"><span>Способ сложения</span></a></li>
+    <li id="sistema-uravneniy-grafik"><a href="sistema-uravneniy-grafik.pdf" download><img src="sistema-uravneniy-grafik.webp" width="480" height="679" alt="Графический способ, 7 класс: Четыре системы и клетчатые оси: построй прямые и найди точку" loading="lazy"><span>Графический способ, прямые</span></a></li>
+    <li id="sistema-uravneniy-tri-sposoba"><a href="sistema-uravneniy-tri-sposoba.pdf" download><img src="sistema-uravneniy-tri-sposoba.webp" width="480" height="679" alt="Одна система уравнений тремя способами: Подстановка, сложение и график на одном листе" loading="lazy"><span>Одна система – три способа</span></a></li>
+    <li id="sistema-uravneniy-7-klass"><a href="sistema-uravneniy-7-klass.pdf" download><img src="sistema-uravneniy-7-klass.webp" width="480" height="679" alt="Системы линейных уравнений, 7 класс: Восемь систем: способ решения выбирает ученик" loading="lazy"><span>7 класс: линейные системы</span></a></li>
+    <li id="sistema-uravneniy-drobi"><a href="sistema-uravneniy-drobi.pdf" download><img src="sistema-uravneniy-drobi.webp" width="480" height="679" alt="Системы уравнений с дробями и скобками: Восемь систем: сначала раскрыть скобки и убрать дроби" loading="lazy"><span>Системы с дробями и скобками</span></a></li>
+    <li id="sistema-uravneniy-skolko"><a href="sistema-uravneniy-skolko.pdf" download><img src="sistema-uravneniy-skolko.webp" width="480" height="679" alt="Сколько решений: задания на системы: Десять систем: определить число решений, не решая" loading="lazy"><span>Задания: сколько решений</span></a></li>
+    <li id="sistema-uravneniy-zadachi"><a href="sistema-uravneniy-zadachi.pdf" download><img src="sistema-uravneniy-zadachi.webp" width="480" height="679" alt="Задачи на составление системы уравнений: Восемь текстовых задач с двумя неизвестными и решениями" loading="lazy"><span>Текстовые задачи, 7 класс</span></a></li>
+    <li id="sistema-uravneniy-9-klass"><a href="sistema-uravneniy-9-klass.pdf" download><img src="sistema-uravneniy-9-klass.webp" width="480" height="679" alt="Системы уравнений второй степени, 9 класс: Восемь систем с квадратами и произведением xy, ответы парами" loading="lazy"><span>9 класс: вторая степень</span></a></li>
+    <li id="sistema-uravneniy-grafik-9-klass"><a href="sistema-uravneniy-grafik-9-klass.pdf" download><img src="sistema-uravneniy-grafik-9-klass.webp" width="480" height="679" alt="Графики: парабола, окружность, гипербола: Четыре системы 9 класса и клетчатые оси для графиков" loading="lazy"><span>9 класс: графический способ</span></a></li>
+    <li id="sistema-uravneniy-oge"><a href="sistema-uravneniy-oge.pdf" download><img src="sistema-uravneniy-oge.webp" width="480" height="679" alt="Системы уравнений в духе ОГЭ, вторая часть: Шесть систем повышенной сложности с подробными решениями" loading="lazy"><span>ОГЭ: вторая часть</span></a></li>
+    <li id="sistema-uravneniy-kramer"><a href="sistema-uravneniy-kramer.pdf" download><img src="sistema-uravneniy-kramer.webp" width="480" height="679" alt="Метод Крамера: система двух уравнений: Шесть систем и решения через определители" loading="lazy"><span>Метод Крамера</span></a></li>
+    <li id="sistema-uravneniy-samostoyatelnaya"><a href="sistema-uravneniy-samostoyatelnaya.pdf" download><img src="sistema-uravneniy-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная работа по системам, 7 класс: Два варианта по четыре задания и лист с решениями" loading="lazy"><span>Самостоятельная, 2 варианта</span></a></li>
+    <li id="sistema-uravneniy-kontrolnaya"><a href="sistema-uravneniy-kontrolnaya.pdf" download><img src="sistema-uravneniy-kontrolnaya.webp" width="480" height="679" alt="Контрольная работа по системам, 7 класс: Два варианта по пять заданий и лист с решениями" loading="lazy"><span>Контрольная, 2 варианта</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Нашли x и остановились. Решение системы – пара чисел.</li>
+    <li>Подставили выражение без скобок: вместо 3 − 2(x − 1) написали 3 − 2x − 1.</li>
+    <li>Умножили только левую часть уравнения.</li>
+    <li>При вычитании уравнений забыли поменять знаки у всех слагаемых второго.</li>
+    <li>Подставили выражение в то же уравнение, из которого его получили. Выйдет 0 = 0.</li>
+    <li>Перепутали порядок в ответе: сначала пишут x, потом y.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какой способ лучше: подстановка или сложение?</h3>
+  <p>Если перед буквой стоит 1 или −1, быстрее подстановка. Если коэффициенты большие или уже одинаковые, быстрее сложение. Ответ от способа не зависит.</p>
+  <h3>Как записать ответ системы?</h3>
+  <p>В скобках через точку с запятой: (2; 5). Если пар несколько, перечислите все: (−3; −4), (4; 3).</p>
+  <h3>В каком классе проходят системы уравнений?</h3>
+  <p>Линейные системы – в 7 классе, системы второй степени – в 9 классе. В учебниках 10–11 класса есть ещё показательные и логарифмические системы.</p>
+  <h3>Что делать, если в уравнениях дроби?</h3>
+  <p>Умножьте каждое уравнение на общий знаменатель. Из x/2 + y/3 = 5 после умножения на 6 получится 3x + 2y = 30.</p>
+  <h3>Может ли система иметь ровно два решения?</h3>
+  <p>Линейная – нет: одно, ни одного или бесконечно много. Система с квадратами может: прямая пересекает окружность или параболу в двух точках.</p>
+  <h3>Как решить одно уравнение?</h3>
+  <p>Для уравнений с одной неизвестной есть <a href="../uravneniya/">решение уравнений по шагам</a>.</p>
+  <p>Рядом: <a href="../neravenstva/">неравенства</a>, <a href="../uravneniya/">уравнения</a>, <a href="../diskriminant/">дискриминант</a>, <a href="../formuly-sokrashchennogo-umnozheniya/">формулы сокращённого умножения</a>, <a href="../arifmeticheskaya-progressiya/">арифметическая прогрессия</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку с тремя способами и лист по тому способу, который пока не получается.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/sistema-ur-stranica.js"></script>
+</body>
+</html>

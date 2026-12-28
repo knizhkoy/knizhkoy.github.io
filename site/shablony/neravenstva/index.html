@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Неравенства – решение онлайн с шагами и прямой | Книжкой</title>
+<meta name="description" content="Решение неравенств онлайн: линейные, квадратные, дробные, с модулем и системы. Метод интервалов по шагам, правила для 8 и 9 класса, задания с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/neravenstva/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/neravenstva/">
+<meta property="og:title" content="Неравенства – решение онлайн с шагами и прямой">
+<meta property="og:description" content="Решение неравенств онлайн: линейные, квадратные, дробные, с модулем и системы. Метод интервалов по шагам, правила для 8 и 9 класса, задания с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-neravenstva.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Неравенства","item":"https://xn--f1adebcpk.xn--p1ai/shablony/neravenstva/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Неравенства</h1>
+  <p>Впишите неравенство и получите ответ промежутком, решение по шагам и числовую прямую. Решаются линейные, квадратные, дробные и двойные неравенства, неравенства с модулем и системы.</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">решить неравенство</a>, <a href="#lineynye">линейные</a>, <a href="#promezhutki">промежутки</a>, <a href="#sistemy">системы</a>, <a href="#kvadratnye">квадратные</a>, <a href="#intervaly">метод интервалов</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="neravenstvo">
+  <h2 id="kalkulyator">Решить неравенство онлайн</h2>
+  <div class="sostav">
+    <div class="sk-polya"><label>Неравенство <input id="ne-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4 − 3x ≤ x + 12"></label><label>Второе, если это система <input id="ne-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="sk-primery" id="ne-primery"><button type="button" class="btn" data-t="3x-5>7|">линейное</button><button type="button" class="btn" data-t="x^2-5x+6>=0|">квадратное</button><button type="button" class="btn" data-t="(x-1)(x+2)(x-5)&lt;0|">методом интервалов</button><button type="button" class="btn" data-t="(x-3)/(x+2)&lt;=0|">дробное</button><button type="button" class="btn" data-t="-3&lt;2x+1&lt;=5|">двойное</button><button type="button" class="btn" data-t="|2x-1|>=7|">с модулем</button><button type="button" class="btn" data-t="2x-1>3|x+4&lt;=10">система</button></div>
+    <p class="hint">Знаки ≥ и ≤ можно писать так: &gt;= и &lt;=. Квадрат – x^2 или x², дробь – через косую черту: (x − 3)/(x + 2).</p>
+    <div id="ne-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:34em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="ne-uroven"><option value="1">линейные, просто</option><option value="2" selected>линейные, 8 класс</option><option value="3">квадратные, 9 класс</option><option value="4">метод интервалов</option><option value="5">системы</option></select></label><div id="ne-quiz"></div></div>
+</div>
+  <h2 id="chto">Что значит решить неравенство</h2>
+  <p>Неравенство – это запись со знаком >, &lt;, ≥ или ≤. Решить его – значит найти все числа, которые делают запись верной. У уравнения корней обычно один или два, а неравенству чаще всего подходит бесконечно много чисел. Поэтому ответ записывают промежутком.</p>
+  <p>Например, x > 4 верно для 5, для 4,1 и для миллиона. Ответ: (4; +∞).</p>
+  <ul>
+    <li>> – больше, &lt; – меньше. Такие неравенства называют строгими.</li>
+    <li>≥ – больше или равно, ≤ – меньше или равно. Это нестрогие неравенства.</li>
+  </ul>
+  <figure>
+    <img src="neravenstva.webp" width="1200" height="800" alt="Листы с заданиями на неравенства" loading="lazy">
+    <figcaption>Таблица промежутков, памятки и задания с решениями печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="lineynye">Линейные неравенства</h2>
+  <p>Решают почти так же, как <a href="../uravneniya/">уравнения</a>.</p>
+  <ol>
+    <li>Раскройте скобки. Если есть дроби, умножьте обе части на общий знаменатель.</li>
+    <li>Перенесите слагаемые с x влево, числа вправо. При переносе знак слагаемого меняется.</li>
+    <li>Приведите подобные.</li>
+    <li>Разделите обе части на число перед x. Если оно отрицательное, поверните знак неравенства.</li>
+  </ol>
+  <p class="sk-formula">4 − 3x ≤ x + 12</p>
+  <p>Переносим: −3x − x ≤ 12 − 4, то есть −4x ≤ 8. Делим на −4, знак поворачивается: x ≥ −2. Ответ: [−2; +∞).</p>
+  <p>Если x исчез, посмотрите на то, что осталось. Из 2x > 2x − 5 получается 0 > −5, это верно всегда, подходит любое число. Из 2x > 2x + 5 получается 0 > 5, решений нет.</p>
+  <h2 id="znak">Когда знак неравенства меняется</h2>
+  <p>Знак поворачивается, когда обе части умножают или делят на отрицательное число. Проверим на числах: 2 &lt; 5 верно. Умножим на −1: слева −2, справа −5, и теперь −2 > −5.</p>
+  <p>Знак поворачивается и тогда, когда части меняют местами: 5 > x – то же самое, что x &lt; 5. При переносе слагаемых, прибавлении числа и делении на положительное число знак остаётся прежним.</p>
+  <h2 id="promezhutki">Числовые промежутки</h2>
+  <p>Квадратная скобка показывает, что конец входит в ответ. На прямой там закрашенная точка. Круглая скобка и пустая точка – конец не входит.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Неравенство</th><th>Промежуток</th><th>Название</th></tr></thead>
+    <tbody>
+      <tr><td>x > 3</td><td>(3; +∞)</td><td>открытый луч</td></tr>
+      <tr><td>x ≥ 3</td><td>[3; +∞)</td><td>луч</td></tr>
+      <tr><td>x &lt; 3</td><td>(−∞; 3)</td><td>открытый луч</td></tr>
+      <tr><td>x ≤ 3</td><td>(−∞; 3]</td><td>луч</td></tr>
+      <tr><td>2 &lt; x &lt; 5</td><td>(2; 5)</td><td>интервал</td></tr>
+      <tr><td>2 ≤ x ≤ 5</td><td>[2; 5]</td><td>отрезок</td></tr>
+      <tr><td>2 &lt; x ≤ 5</td><td>(2; 5]</td><td>полуинтервал</td></tr>
+      <tr><td>любое x</td><td>(−∞; +∞)</td><td>вся прямая</td></tr>
+    </tbody>
+  </table></div>
+  <p>У бесконечности скобка всегда круглая: последнего числа нет, включать в ответ нечего. Знак ∪ между промежутками читают как «или».</p>
+  <h2 id="sistemy">Система неравенств</h2>
+  <ol>
+    <li>Решите каждое неравенство отдельно.</li>
+    <li>Отметьте оба решения на одной прямой.</li>
+    <li>Возьмите общую часть – там, где есть обе штриховки.</li>
+  </ol>
+  <p><span class="si"><span>2x − 1 > 3</span><span>x + 4 ≤ 10</span></span></p>
+  <p>Из первого x > 2, из второго x ≤ 6. Общая часть – от 2 до 6. Ответ: (2; 6].</p>
+  <p>Для x > 2 и x > 5 общая часть – x > 5: подходит то, что больше обоих чисел. Для x &lt; 2 и x > 5 общих чисел нет, у системы нет решений.</p>
+  <p>Чтобы калькулятор решил систему, впишите второе неравенство во второе поле. А системы уравнений разобраны на <a href="../sistema-uravneniy/">отдельной странице</a>.</p>
+  <h2 id="dvoynye">Двойные неравенства</h2>
+  <p>Запись −3 &lt; 2x + 1 ≤ 5 – это два неравенства сразу. Если x есть только в середине, действуйте со всеми тремя частями: вычтем 1, получим −4 &lt; 2x ≤ 4, разделим на 2, получим −2 &lt; x ≤ 2. Ответ: (−2; 2].</p>
+  <p>Если x стоит и по краям, запишите двойное неравенство системой.</p>
+  <h2 id="kvadratnye">Квадратные неравенства</h2>
+  <ol>
+    <li>Перенесите всё влево, чтобы справа остался ноль.</li>
+    <li>Если перед x<sup>2</sup> минус, умножьте всё на −1 и поверните знак.</li>
+    <li>Найдите корни через <a href="../diskriminant/">дискриминант</a> или по теореме Виета.</li>
+    <li>Представьте параболу ветвями вверх. Между корнями она ниже оси, там выражение отрицательное. Снаружи – положительное.</li>
+  </ol>
+  <p class="sk-formula">x<sup>2</sup> − 5x + 6 > 0</p>
+  <p>Корни 2 и 3. Нужно «больше нуля», значит, берём части снаружи: (−∞; 2) ∪ (3; +∞). Для знака &lt; ответом была бы середина: (2; 3).</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Знак</th><th>Два корня</th><th>Один корень</th><th>Корней нет</th></tr></thead>
+    <tbody>
+      <tr><td>> 0</td><td>снаружи корней</td><td>все числа, кроме корня</td><td>все числа</td></tr>
+      <tr><td>≥ 0</td><td>снаружи и сами корни</td><td>все числа</td><td>все числа</td></tr>
+      <tr><td>&lt; 0</td><td>между корнями</td><td>решений нет</td><td>решений нет</td></tr>
+      <tr><td>≤ 0</td><td>между корнями и сами корни</td><td>только корень</td><td>решений нет</td></tr>
+    </tbody>
+  </table></div>
+  <p>Таблица верна, когда число перед x<sup>2</sup> положительное.</p>
+  <p>Из x<sup>2</sup> &lt; 9 нельзя просто извлечь корень и написать x &lt; 3. Правильно: −3 &lt; x &lt; 3. А из x<sup>2</sup> > 9 следует x &lt; −3 или x > 3.</p>
+  <h2 id="intervaly">Метод интервалов</h2>
+  <p>Он подходит для любых произведений и дробей, когда справа стоит ноль. Идея простая: выражение меняет знак только в своих нулях и там, где обращается в ноль знаменатель.</p>
+  <ol>
+    <li>Перенесите всё влево.</li>
+    <li>Приравняйте к нулю каждый множитель.</li>
+    <li>Отметьте точки на прямой по порядку. Нули знаменателя всегда пустые.</li>
+    <li>Определите знак на самом правом промежутке: подставьте большое число.</li>
+    <li>Идите влево и меняйте знак в каждой точке. Если множитель стоит в чётной степени, знак в его точке не меняется.</li>
+    <li>Выпишите промежутки с нужным знаком.</li>
+  </ol>
+  <p class="sk-formula">(x − 1)(x + 2)(x − 5) &lt; 0</p>
+  <p>Нули: −2, 1 и 5. При x = 10 все множители положительные, поэтому справа плюс. Дальше справа налево: +, −, +, −. Нужен минус: (−∞; −2) ∪ (1; 5).</p>
+  <h2 id="drobnye">Дробные рациональные неравенства</h2>
+  <p>Знаменатель с x нельзя просто умножить и убрать: неизвестно, положительный он или отрицательный. Переносим всё влево, приводим к общему знаменателю и применяем метод интервалов.</p>
+  <p class="sk-formula">1/x &lt; 2</p>
+  <p>Переносим: (1 − 2x)/x &lt; 0. Умножаем на −1 и поворачиваем знак: (2x − 1)/x > 0. Отмечаем 0 и 0,5, обе точки пустые. Знаки слева направо: +, −, +. Ответ: (−∞; 0) ∪ (0,5; +∞).</p>
+  <p>Если просто умножить 1/x &lt; 2 на x, потеряются все отрицательные числа.</p>
+  <h2 id="modul">Неравенства с модулем</h2>
+  <p>Модуль – это расстояние до нуля. Число справа здесь положительное.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Неравенство</th><th>Чему равносильно</th></tr></thead>
+    <tbody>
+      <tr><td>|x| &lt; 4</td><td>−4 &lt; x &lt; 4</td></tr>
+      <tr><td>|x| > 4</td><td>x &lt; −4 или x > 4</td></tr>
+      <tr><td>|x − 3| ≤ 5</td><td>−5 ≤ x − 3 ≤ 5, то есть −2 ≤ x ≤ 8</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если справа отрицательное число, считать ничего не надо: |x| > −2 верно всегда, |x| &lt; −2 не бывает.</p>
+  <h2 id="10-11-klass">Неравенства 10 и 11 класса</h2>
+  <p>Калькулятор таких не решает, но правила короткие.</p>
+  <h3>Показательные</h3>
+  <p>Приведите обе части к одному основанию. Если основание больше 1, знак сохраняется: 2<sup>x</sup> > 8, 2<sup>x</sup> > 2<sup>3</sup>, x > 3. Если основание от 0 до 1, знак поворачивается: 0,5<sup>x</sup> > 0,25, 0,5<sup>x</sup> > 0,5<sup>2</sup>, x &lt; 2.</p>
+  <h3>Логарифмические</h3>
+  <p>Правило то же, но выражение под логарифмом должно быть положительным. log₂x &lt; 3 означает 0 &lt; x &lt; 8. Подробнее о самих <a href="../logarifmy/">логарифмах</a>.</p>
+  <h3>Иррациональные</h3>
+  <p>Подкоренное выражение не меньше нуля. √(x − 1) &lt; 3 даёт систему x − 1 ≥ 0 и x − 1 &lt; 9, ответ [1; 10). Если справа стоит выражение с x, проверьте ещё его знак: возводить в квадрат можно, только когда обе части не отрицательные.</p>
+  <h3>Тригонометрические</h3>
+  <p>Найдите дугу на окружности и добавьте период. sin x > 1/2 при π/6 + 2πn &lt; x &lt; 5π/6 + 2πn, где n – целое число. Нужные значения есть в <a href="../tablica-sinusov/">таблице синусов</a>.</p>
+  <h2 id="listy">Задания на неравенства для печати</h2>
+  <p>Листы А4. Решения с числовой прямой напечатаны на второй или третьей странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="neravenstva-pamyatka"><a href="neravenstva-pamyatka.pdf" download><img src="neravenstva-pamyatka.webp" width="480" height="679" alt="Линейные неравенства: правила и порядок решения: Перенос, деление на отрицательное число, скобки в ответе" loading="lazy"><span>Памятка: линейные неравенства</span></a></li>
+    <li id="neravenstva-promezhutki"><a href="neravenstva-promezhutki.pdf" download><img src="neravenstva-promezhutki.webp" width="480" height="679" alt="Числовые промежутки: таблица: Неравенство, рисунок на прямой и запись скобками" loading="lazy"><span>Таблица числовых промежутков</span></a></li>
+    <li id="neravenstva-kvadratnye-pamyatka"><a href="neravenstva-kvadratnye-pamyatka.pdf" download><img src="neravenstva-kvadratnye-pamyatka.webp" width="480" height="679" alt="Квадратные неравенства: таблица решений: Три положения параболы и ответы для четырёх знаков" loading="lazy"><span>Памятка: квадратные неравенства</span></a></li>
+    <li id="neravenstva-intervaly-pamyatka"><a href="neravenstva-intervaly-pamyatka.pdf" download><img src="neravenstva-intervaly-pamyatka.webp" width="480" height="679" alt="Метод интервалов по шагам: Пять шагов и решённое дробное неравенство" loading="lazy"><span>Памятка: метод интервалов</span></a></li>
+    <li id="neravenstva-prochitay"><a href="neravenstva-prochitay.pdf" download><img src="neravenstva-prochitay.webp" width="480" height="679" alt="Прочитай промежуток на прямой: Десять рисунков: записать неравенство и промежуток" loading="lazy"><span>Прочитай промежуток</span></a></li>
+    <li id="neravenstva-otmet"><a href="neravenstva-otmet.pdf" download><img src="neravenstva-otmet.webp" width="480" height="679" alt="Отметь решение на числовой прямой: Десять неравенств и пустые числовые прямые" loading="lazy"><span>Отметь решение на прямой</span></a></li>
+    <li id="neravenstva-lineynye"><a href="neravenstva-lineynye.pdf" download><img src="neravenstva-lineynye.webp" width="480" height="679" alt="Линейные неравенства: задания: 8 класс: десять неравенств с местом для решения и ответами" loading="lazy"><span>Линейные неравенства</span></a></li>
+    <li id="neravenstva-skobki"><a href="neravenstva-skobki.pdf" download><img src="neravenstva-skobki.webp" width="480" height="679" alt="Линейные неравенства со скобками и дробями: Восемь неравенств посложнее с решениями" loading="lazy"><span>Неравенства со скобками и дробями</span></a></li>
+    <li id="neravenstva-dvoynye"><a href="neravenstva-dvoynye.pdf" download><img src="neravenstva-dvoynye.webp" width="480" height="679" alt="Двойные неравенства: Восемь двойных неравенств с решениями" loading="lazy"><span>Двойные неравенства</span></a></li>
+    <li id="neravenstva-sistemy"><a href="neravenstva-sistemy.pdf" download><img src="neravenstva-sistemy.webp" width="480" height="679" alt="Системы неравенств: задания: Восемь систем: решить и найти общую часть" loading="lazy"><span>Системы неравенств</span></a></li>
+    <li id="neravenstva-kvadratnye"><a href="neravenstva-kvadratnye.pdf" download><img src="neravenstva-kvadratnye.webp" width="480" height="679" alt="Квадратные неравенства: задания: Восемь квадратных неравенств с решениями и чертежами" loading="lazy"><span>Квадратные неравенства</span></a></li>
+    <li id="neravenstva-intervaly"><a href="neravenstva-intervaly.pdf" download><img src="neravenstva-intervaly.webp" width="480" height="679" alt="Метод интервалов: задания: Восемь произведений: нули, знаки, ответ" loading="lazy"><span>Метод интервалов: задания</span></a></li>
+    <li id="neravenstva-drobnye"><a href="neravenstva-drobnye.pdf" download><img src="neravenstva-drobnye.webp" width="480" height="679" alt="Дробные рациональные неравенства: Восемь дробей: нули знаменателя выколоты" loading="lazy"><span>Дробные неравенства</span></a></li>
+    <li id="neravenstva-modul"><a href="neravenstva-modul.pdf" download><img src="neravenstva-modul.webp" width="480" height="679" alt="Неравенства с модулем: Восемь неравенств с модулем и решениями" loading="lazy"><span>Неравенства с модулем</span></a></li>
+    <li id="neravenstva-oge"><a href="neravenstva-oge.pdf" download><img src="neravenstva-oge.webp" width="480" height="679" alt="Неравенства в духе ОГЭ, задание 13: Десять неравенств и систем в духе ОГЭ с решениями" loading="lazy"><span>ОГЭ: неравенства</span></a></li>
+    <li id="neravenstva-samostoyatelnaya"><a href="neravenstva-samostoyatelnaya.pdf" download><img src="neravenstva-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная работа, 8 класс: Два варианта по пять заданий и лист с решениями" loading="lazy"><span>Самостоятельная, 8 класс</span></a></li>
+    <li id="neravenstva-kontrolnaya"><a href="neravenstva-kontrolnaya.pdf" download><img src="neravenstva-kontrolnaya.webp" width="480" height="679" alt="Контрольная работа, 9 класс: Два варианта по шесть заданий и лист с решениями" loading="lazy"><span>Контрольная, 9 класс</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Разделили на отрицательное число и забыли повернуть знак.</li>
+    <li>Поставили квадратную скобку у бесконечности.</li>
+    <li>Включили в ответ ноль знаменателя: при знаке ≥ точка числителя закрашена, точка знаменателя всё равно пустая.</li>
+    <li>Решили квадратное неравенство как уравнение и записали только корни.</li>
+    <li>Из x<sup>2</sup> > 9 вывели x > 3 и потеряли x &lt; −3.</li>
+    <li>Умножили обе части на выражение с x, не зная его знака.</li>
+    <li>Перепутали порядок в промежутке: меньшее число пишут слева.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чем неравенство отличается от уравнения?</h3>
+  <p>В уравнении части равны, и подходят отдельные числа. В неравенстве одна часть больше другой, и подходит обычно целый промежуток.</p>
+  <h3>Когда скобка круглая, а когда квадратная?</h3>
+  <p>При знаках &gt; и &lt; – круглая, при ≥ и ≤ – квадратная. У бесконечности и у нулей знаменателя – всегда круглая.</p>
+  <h3>В каком классе проходят неравенства?</h3>
+  <p>Линейные неравенства и системы – в 8 классе, квадратные и метод интервалов – в 9 классе. В 10–11 классе добавляются показательные, логарифмические, иррациональные и тригонометрические.</p>
+  <h3>Как проверить ответ?</h3>
+  <p>Подставьте в исходное неравенство одно число из ответа и одно не из него. Первое должно подойти, второе – нет. Отдельно проверьте концы промежутка.</p>
+  <h3>Что значит ∅ в ответе?</h3>
+  <p>Это знак пустого множества: решений нет.</p>
+  <h3>Есть ли неравенства в ОГЭ?</h3>
+  <p>Да, в задании 13 первой части: линейные, квадратные неравенства или системы. Обычно нужно выбрать верный промежуток или рисунок.</p>
+  <p>Рядом: <a href="../sistema-uravneniy/">система уравнений</a>, <a href="../uravneniya/">уравнения</a>, <a href="../diskriminant/">дискриминант</a>, <a href="../kvadratnyy-koren/">квадратный корень</a>.</p>
+  <div class="cta">
+    <p>Распечатайте таблицу промежутков и лист по той теме, которую сейчас проходите.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/neravenstva-stranica.js"></script>
+</body>
+</html>

@@ -170,6 +170,36 @@ export const MEMO = {
     zag: "Три значения used to", pravila: [["Раньше: used to + глагол","I used to run."],["Отрицание: didn't use to","I didn't use to run."],["Вопрос: Did + кто + use to","Did you use to run?"],["Привык: be used to + -ing","I am used to running."],["Привыкать: get used to","I am getting used to running."]],
     slova: ["in the past – в прошлом","but now – но теперь","usually – обычно","not any more – больше не","already – уже","gradually – постепенно"],
   },
+  'have-got': {
+    kogda: "Есть что-либо в настоящем, внешность, семья",
+    tabl: {"kol":["вид","I, you, we, they","he, she, it"],"shir":[30,78,78],"ryady":[["+","I have got a cat.","She has got a cat."],["−","I haven't got a cat.","She hasn't got a cat."],["?","Have you got a cat?","Has she got a cat?"],["ответ","Yes, I have. No, I haven't.","Yes, she has. No, she hasn't."],["раньше","I had a cat.","She had a cat."],["потом","I will have a cat.","She will have a cat."]]},
+    zag: "Формы have got", pravila: [["I, you, we, they","I have got a drum."],["he, she, it","He has got a kite."],["Отрицание","We haven't got a tent."],["Вопрос","Has she got a hat?"],["Краткий ответ","Yes, she has. No, she hasn't."]],
+    slova: ["have got – есть, имеется","'ve got – have got","'s got – has got","haven't got – have not got","hasn't got – has not got","had – было, имелось"],
+  },
+  'infinitiv-v-angliyskom': {
+    kogda: "Называем действие, указываем цель, намерение или совет",
+    tabl: {"kol":["когда","форма","пример"],"shir":[66,44,76],"ryady":[["want, decide, hope, plan","to + глагол","I want to skate."],["зачем? цель","to + глагол","He came to help."],["easy, happy, ready","to + глагол","It is easy to learn."],["can, must, should, will","глагол без to","I can skate."],["make, let + кто","глагол без to","Let me try."],["не делать","not to + глагол","Try not to laugh."]]},
+    zag: "Где нужен инфинитив", pravila: [["После want, decide, hope","want to read"],["Цель действия","come to help"],["После прилагательного","easy to learn"],["После can, must, should","can swim, must go"],["После make и let","make me laugh, let us play"]],
+    slova: ["want to – хотеть сделать","hope to – надеяться сделать","decide to – решить сделать","promise to – обещать сделать","had better – лучше бы","not to – не делать"],
+  },
+  'narechiya-v-angliyskom': {
+    kogda: "Уточняем, как, когда, где и как часто что-то происходит",
+    tabl: {"kol":["прилагательное","что меняется","наречие"],"shir":[56,60,70],"ryady":[["quick","+ ly","quickly"],["happy","y → i + ly","happily"],["gentle","e → y","gently"],["fantastic","+ ally","fantastically"],["fast, hard, late","не меняется","fast, hard, late"],["good","другое слово","well"]]},
+    zag: "Как употреблять наречия", pravila: [["Обычно + -ly","calm – calmly"],["y меняется на i","happy – happily"],["Особые формы","good – well, fast – fast"],["Частота: перед глаголом","I often read."],["Частота: после be","She is always kind."]],
+    slova: ["always – всегда","usually – обычно","often – часто","sometimes – иногда","rarely – редко","never – никогда"],
+  },
+  'povelitelnoe-naklonenie-v-angliyskom': {
+    kogda: "Команда, просьба, запрет или предложение сделать вместе",
+    tabl: {"kol":["смысл","формула","пример"],"shir":[48,62,76],"ryady":[["сделай","глагол без to","Open the door."],["не делай","don't + глагол","Don't run here."],["вежливо","please","Sit down, please."],["давай вместе","let's + глагол","Let's play."],["давай не будем","let's not + глагол","Let's not argue."],["пусть он","let him + глагол","Let him try."]]},
+    zag: "Как построить imperative", pravila: [["Команда: глагол без to","Open your book."],["Запрет: don't + глагол","Don't shout."],["Вежливо: please","Please wait here."],["Вместе: let's + глагол","Let's play chess."],["Разрешение: let + лицо + V","Let me help."]],
+    slova: ["please – пожалуйста","don't – не делайте","let's – давайте","let me – позвольте мне","always – всегда","never – никогда"],
+  },
+  'prichastie-v-angliyskom': {
+    kogda: "Описываем действие, признак или результат действия",
+    tabl: {"kol":["форма","как образуем","пример"],"shir":[44,62,80],"ryady":[["Participle I","глагол + -ing","a sleeping cat"],["Participle II","глагол + -ed","a painted fence"],["Participle II","третья форма","a broken cup"],["оборот с -ing","кто + V-ing + …","the boy reading a book"],["оборот с V3","что + V3 + by кто","a book written by a poet"],["чувства","-ing: причина, -ed: чувство","boring film, bored boy"]]},
+    zag: "Две формы причастия", pravila: [["Participle I: + -ing","help – helping"],["Конечная немая e выпадает","make – making"],["Participle II: + -ed","wash – washed"],["Неправильный глагол: V3","break – broken"],["Чувство или его причина","bored – boring"]],
+    slova: ["running – бегущий","written – написанный","fallen – опавший","broken – разбитый","bored – скучающий","boring – скучный"],
+  },
   'future-simple': {
     kogda: 'Решил прямо сейчас, обещаю или думаю, что так будет',
     bloki: [['', ['решение, обещание', 'предсказание'], [['I will help you.', 'It will rain soon.'], ["I won't be late.", "It won't rain today."], ['Will you help me?', 'Will it rain today?'], ["Yes, I will. No, I won't.", "Yes, it will. No, it won't."]]]],
