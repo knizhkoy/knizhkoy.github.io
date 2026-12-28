@@ -7,7 +7,7 @@ const opt=(v,t)=>'<option value="'+esc(v)+'">'+esc(t)+'</option>';
 const select=(id,label,options)=>'<label>'+label+'<select id="'+id+'">'+options.map(o=>opt(...o)).join('')+'</select></label>';
 const input=(id,label,value,placeholder='')=>'<label>'+label+'<input id="'+id+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'" autocomplete="off" spellcheck="false"></label>';
 const kind=(s)=>({gap:'Вставь форму',error:'Исправь ошибку',transform:'Преобразуй',compare:'Выбери по смыслу',hint:'Слова и правила'}[s]||'Выберите ответ');
-const OSOBYE=['modalnye-glagoly-v-angliyskom','uslovnye-predlozheniya-v-angliyskom','stepeni-sravneniya-v-angliyskom','there-is-there-are','predlogi-v-angliyskom'];
+const OSOBYE=['modalnye-glagoly-v-angliyskom','uslovnye-predlozheniya-v-angliyskom','stepeni-sravneniya-v-angliyskom','there-is-there-are','predlogi-v-angliyskom'],OSOBYE2=['gerundiy','passivnyy-zalog-v-angliyskom','prityazhatelnyy-padezh-v-angliyskom','kosvennaya-rech-v-angliyskom'],OSOBYE3=['vremya-na-angliyskom','frazovye-glagoly'];
 const spisok='<datalist id="gram-verbs">'+Object.keys(VERB_FORMS).map(v=>opt(v,v)).join('')+'</datalist>';
 const all='vremena-v-angliyskom',be='glagol-to-be',pr='mestoimeniya-v-angliyskom',pl='mnozhestvennoe-chislo-v-angliyskom',ar='artikli-v-angliyskom';
 function timeline(id){
@@ -27,13 +27,13 @@ function controls(id){
 }
 export async function initGram(root=document.getElementById('gram')){
  if(!root||root.dataset.loading)return;root.dataset.loading='1';const id=root.dataset.tema||all;let data,osob;
- try{data=await zagruzit(id);if(OSOBYE.includes(id))osob=(await import('./engine/gram-konstruktor.js')).KONSTR[id];}catch{root.textContent='Не удалось загрузить задания. Обновите страницу.';root.dataset.gotovo='1';return;}
+ try{data=await zagruzit(id);if(OSOBYE.includes(id))osob=(await import('./engine/gram-konstruktor.js')).KONSTR[id];if(OSOBYE2.includes(id))osob=(await import('./engine/gram-konstruktor-2.js')).KONSTR[id];if(OSOBYE3.includes(id))osob=(await import('./engine/gram-konstruktor-3.js')).KONSTR[id];}catch{root.textContent='Не удалось загрузить задания. Обновите страницу.';root.dataset.gotovo='1';return;}
  const $=s=>root.querySelector('#'+s),{goal}=await import('./stats.js');let started=false;const play=()=>{if(!started){started=true;goal('play',{igra:'gram-'+id});}};
  root.innerHTML='<section class="sostav">'+(osob?osob.polya(select,input)+spisok:controls(id))+'<div id="gram-answer" class="sostav-otvet" role="status" aria-live="polite"></div></section><h2 id="trenazher">Тренажёр: '+esc(PAGES[id])+'</h2><section class="sostav">'+select('gram-tr-kind','Вид задания',[['all','Все задания'],['gap','Вставь форму'],['error','Найди ошибку'],['transform','Преобразуй'],['compare','Сравни'],['hint','Слова и правила']])+'<div id="tr-schet"></div><div id="tr-pole"></div><p id="tr-vopros"></p><div id="tr-varianty" class="gram-variants"></div><div id="tr-otvet" role="status"></div><div id="tr-itog"></div><div id="tr-knopki"></div></section>';
  for(const k of ['gram-verb','gram-verb2'])$(k)?.setAttribute('list','gram-verbs');
  const val=s=>$(s)?.value;
  const render=()=>{try{let a;
- if(osob){const n=osob.otvet(val);a=n.glavnoe.map(t=>'<strong lang="en">'+esc(t)+'</strong>').join('')+n.stroki.map(t=>'<p>'+esc(t)+'</p>').join('')+(n.eng?'<p lang="en">'+n.eng.map(esc).join('<br>')+'</p>':'')+(n.posle??[]).map(t=>'<p>'+esc(t)+'</p>').join('')+(n.warning?'<p class="hint">'+esc(n.warning)+'</p>':'');}
+ if(osob){const n=osob.otvet(val);a=n.glavnoe.map(t=>'<strong lang="en">'+esc(t)+'</strong>').join('<br>')+n.stroki.map(t=>'<p>'+esc(t)+'</p>').join('')+(n.html??'')+(n.eng?'<p lang="en">'+n.eng.map(esc).join('<br>')+'</p>':'')+(n.posle??[]).map(t=>'<p>'+esc(t)+'</p>').join('')+(n.warning?'<p class="hint">'+esc(n.warning)+'</p>':'');}
  else if(id===pl){const n=mnozhestvennoe(val('gram-word'));a='<strong lang="en">'+esc(n.singular)+' → '+esc(n.plural)+'</strong><p>'+esc(n.rule)+'</p>'+(n.variants.length?'<p>Другие варианты: '+esc(n.variants.join(', '))+'</p>':'');}
  else if(id===ar){const n=artikl(val('gram-word'),{count:val('gram-count'),kind:val('gram-context')});a='<strong lang="en">'+esc(n.sentence)+'</strong><p>'+esc(n.rule)+'</p>';}
  else if(id===pr){const r=val('gram-role'),d=$('gram-dem-controls');d.hidden=r!=='demonstrative';if(r==='demonstrative'){const n=val('gram-many'),near=val('gram-distance')==='near',f=n==='one'?(near?'this':'that'):(near?'these':'those');a='<strong lang="en">'+f+(n==='one'?' book':' books')+'</strong><p>'+esc(near?'Предмет рядом.':'Предмет дальше.')+' '+esc(n==='one'?'Один предмет.':'Несколько предметов.')+'</p>';}else{const n=mestoimenie(val('gram-person'),r);a='<strong lang="en">'+esc(n.form)+'</strong><p lang="en">'+esc(n.sentence)+'</p><p>'+esc(n.rule)+'</p>';}}

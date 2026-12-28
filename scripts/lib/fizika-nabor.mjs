@@ -2,22 +2,9 @@
 import { text } from './listy.mjs';
 import { levo, T, liniya, pole, listy, OTV, zagolovok, tablica, razbit } from './chasti-lista.mjs';
 import { nabor } from './shkola-listy.mjs';
-import { shirina } from '../../site/js/engine/shirina.js';
+import { pish, znaki } from './indeksy.mjs';
 import { DOP, EDINICY, FORMULY, POSTOYANNYE, PRISTAVKI, chislom, prosto, strokoy, vid, zadacha } from '../../site/js/engine/fizika.js';
 
-const VERH = '⁰¹²³⁴⁵⁶⁷⁸⁹'; const stepen = (k) => [...k].map((c) => (c === '⁻' ? '−' : VERH.indexOf(c))).join('');
-/** Строка с подстрочными буквами и степенями десятки: части и ширина. */
-function pish(t, x, y, s, o) {
-  const out = []; let q = x; const zh = !!o.zhirno;
-  for (const k of String(t).split(/(_(?:[а-яёА-ЯЁ]+|\d)|(?<=10)[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/)) {
-    if (!k) continue; const v = /^[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(k);
-    if (k[0] === '_' || v) { const e = v ? stepen(k) : k.slice(1); out.push(levo(e, q + s * 0.02, y + s * (v ? -0.34 : 0.2), s * 0.62, o)); q += shirina(e, s * 0.62, zh) + s * 0.05; continue; }
-    const n = k.length - k.trimStart().length; if (k.trim()) out.push(levo(k.trim(), q + shirina(' '.repeat(n), s, zh), y, s, o)); q += shirina(k, s, zh);
-  }
-  return { out, w: q - x };
-}
-/** Готовую надпись с индексом или степенью десятки разбить на части. */
-const znaki = (e) => { if (!e.t || !/_|10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(e.t)) return [e]; const o = { ...(e.sleva && !e.zhirno ? {} : { zhirno: true }), ...(e.c ? { c: e.c } : {}) }; return pish(e.t, e.sleva ? e.x : e.x - pish(e.t, 0, 0, e.size, o).w / 2, e.y, e.size, o).out; };
 /** Вернуть индексы в строку, где они уже напечатаны обычными буквами. */
 const podpisi = (F, s) => Object.keys(F.bukvy).filter((c) => /_[а-яА-Я]/.test(c)).reduce((r, c) => r.split(prosto(c)).join(c), s);
 /** Формула с настоящей дробью и корнем. v – вид из движка, b – левая буква. */

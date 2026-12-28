@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Молярная масса – калькулятор, таблица и формула | Книжкой</title>
+<meta name="description" content="Калькулятор молярной массы по формуле с решением. Таблица молярных масс веществ, формулы n = m / M, массовые доли, задачи с ответами и листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/molyarnaya-massa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/molyarnaya-massa/">
+<meta property="og:title" content="Молярная масса – калькулятор, таблица и формула">
+<meta property="og:description" content="Калькулятор молярной массы по формуле с решением. Таблица молярных масс веществ, формулы n = m / M, массовые доли, задачи с ответами и листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-molyarnaya-massa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Молярная масса","item":"https://xn--f1adebcpk.xn--p1ai/shablony/molyarnaya-massa/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Молярная масса</h1>
+  <p>Впишите формулу или название вещества – калькулятор посчитает молярную массу и покажет решение по шагам, как в тетради. Ниже – таблица готовых значений, формулы и задачи.</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#tablica">таблица молярных масс</a>, <a href="#formula">формулы</a>, <a href="#moli">граммы, моли и литры</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="massa-stranica">
+  <h2 id="kalkulyator">Калькулятор молярной массы</h2>
+  <div class="sostav">
+<label>Формула или название вещества <input id="mm-f" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="H2SO4"></label>
+    <div class="sk-primery" id="mm-primery"><button type="button" class="btn" data-t="H2O">H₂O</button><button type="button" class="btn" data-t="CO2">CO₂</button><button type="button" class="btn" data-t="CaCO3">CaCO₃</button><button type="button" class="btn" data-t="Al2(SO4)3">Al₂(SO₄)₃</button><button type="button" class="btn" data-t="CuSO4·5H2O">медный купорос</button><button type="button" class="btn" data-t="глюкоза">глюкоза</button></div>
+    <div id="mm-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:14em">Загружаем…</p></div>
+  </div>
+  <p>Индексы пишите обычными цифрами: H2SO4. Скобки тоже можно: Ca(OH)2. Воду в кристаллогидрате отделяйте звёздочкой или точкой: CuSO4*5H2O.</p>
+  <h2 id="moli">Граммы, моли и литры</h2>
+  <p>Выберите, что известно, и получите остальные величины. Объём считаем только для газов при нормальных условиях: 0 °C и 101,3 кПа.</p>
+  <div class="sostav">
+<label>Вещество <input id="mm-f2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="CO2"></label>
+<label>Известно <select id="mm-chto"><option value="m" selected>масса, г</option><option value="n">количество вещества, моль</option><option value="V">объём газа при н. у., л</option><option value="N">число частиц, ·10²³</option></select></label>
+<label>Сколько <input id="mm-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="88" inputmode="decimal"></label>
+    <div id="mm-out2" class="sostav-otvet" role="status"><p class="hint" style="min-height:10em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задачи <select id="mm-uroven"><option value="1" selected>простые формулы</option><option value="2">кислоты и соли</option><option value="3">формулы со скобками</option><option value="4">масса и моли</option><option value="5">массовая доля</option></select></label><div id="mm-quiz"></div></div>
+  <h2 id="tablica">Таблица молярных масс веществ</h2>
+  <p>Атомные массы округлены до целых, а у хлора взято 35,5 – так решают в школе. Нажмите на формулу, чтобы увидеть расчёт.</p>
+  <h3>Простые вещества</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Вещество</th><th>M, г/моль</th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="btn" data-f="H2" aria-label="Показать расчёт для H2">H<sub>2</sub></button></td><td>Водород</td><td>2</td></tr>
+      <tr><td><button type="button" class="btn" data-f="O2" aria-label="Показать расчёт для O2">O<sub>2</sub></button></td><td>Кислород</td><td>32</td></tr>
+      <tr><td><button type="button" class="btn" data-f="N2" aria-label="Показать расчёт для N2">N<sub>2</sub></button></td><td>Азот</td><td>28</td></tr>
+      <tr><td><button type="button" class="btn" data-f="O3" aria-label="Показать расчёт для O3">O<sub>3</sub></button></td><td>Озон</td><td>48</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Cl2" aria-label="Показать расчёт для Cl2">Cl<sub>2</sub></button></td><td>Хлор</td><td>71</td></tr>
+      <tr><td><button type="button" class="btn" data-f="F2" aria-label="Показать расчёт для F2">F<sub>2</sub></button></td><td>Фтор</td><td>38</td></tr>
+      <tr><td><button type="button" class="btn" data-f="He" aria-label="Показать расчёт для He">He</button></td><td>Гелий</td><td>4</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Ne" aria-label="Показать расчёт для Ne">Ne</button></td><td>Неон</td><td>20</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Ar" aria-label="Показать расчёт для Ar">Ar</button></td><td>Аргон</td><td>40</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C" aria-label="Показать расчёт для C">C</button></td><td>Углерод</td><td>12</td></tr>
+      <tr><td><button type="button" class="btn" data-f="S" aria-label="Показать расчёт для S">S</button></td><td>Сера</td><td>32</td></tr>
+      <tr><td><button type="button" class="btn" data-f="P" aria-label="Показать расчёт для P">P</button></td><td>Фосфор</td><td>31</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Si" aria-label="Показать расчёт для Si">Si</button></td><td>Кремний</td><td>28</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Na" aria-label="Показать расчёт для Na">Na</button></td><td>Натрий</td><td>23</td></tr>
+      <tr><td><button type="button" class="btn" data-f="K" aria-label="Показать расчёт для K">K</button></td><td>Калий</td><td>39</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Ca" aria-label="Показать расчёт для Ca">Ca</button></td><td>Кальций</td><td>40</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Mg" aria-label="Показать расчёт для Mg">Mg</button></td><td>Магний</td><td>24</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Al" aria-label="Показать расчёт для Al">Al</button></td><td>Алюминий</td><td>27</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Zn" aria-label="Показать расчёт для Zn">Zn</button></td><td>Цинк</td><td>65</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Fe" aria-label="Показать расчёт для Fe">Fe</button></td><td>Железо</td><td>56</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Cu" aria-label="Показать расчёт для Cu">Cu</button></td><td>Медь</td><td>64</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Ag" aria-label="Показать расчёт для Ag">Ag</button></td><td>Серебро</td><td>108</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Au" aria-label="Показать расчёт для Au">Au</button></td><td>Золото</td><td>197</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Hg" aria-label="Показать расчёт для Hg">Hg</button></td><td>Ртуть</td><td>201</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Pb" aria-label="Показать расчёт для Pb">Pb</button></td><td>Свинец</td><td>207</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Оксиды</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Вещество</th><th>M, г/моль</th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="btn" data-f="H2O" aria-label="Показать расчёт для H2O">H<sub>2</sub>O</button></td><td>Вода</td><td>18</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CO2" aria-label="Показать расчёт для CO2">CO<sub>2</sub></button></td><td>Углекислый газ</td><td>44</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CO" aria-label="Показать расчёт для CO">CO</button></td><td>Угарный газ</td><td>28</td></tr>
+      <tr><td><button type="button" class="btn" data-f="SO2" aria-label="Показать расчёт для SO2">SO<sub>2</sub></button></td><td>Сернистый газ</td><td>64</td></tr>
+      <tr><td><button type="button" class="btn" data-f="SO3" aria-label="Показать расчёт для SO3">SO<sub>3</sub></button></td><td>Оксид серы(VI)</td><td>80</td></tr>
+      <tr><td><button type="button" class="btn" data-f="NO" aria-label="Показать расчёт для NO">NO</button></td><td>Оксид азота(II)</td><td>30</td></tr>
+      <tr><td><button type="button" class="btn" data-f="NO2" aria-label="Показать расчёт для NO2">NO<sub>2</sub></button></td><td>Оксид азота(IV)</td><td>46</td></tr>
+      <tr><td><button type="button" class="btn" data-f="P2O5" aria-label="Показать расчёт для P2O5">P<sub>2</sub>O<sub>5</sub></button></td><td>Оксид фосфора(V)</td><td>142</td></tr>
+      <tr><td><button type="button" class="btn" data-f="SiO2" aria-label="Показать расчёт для SiO2">SiO<sub>2</sub></button></td><td>Оксид кремния, кварц</td><td>60</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CaO" aria-label="Показать расчёт для CaO">CaO</button></td><td>Оксид кальция, негашёная известь</td><td>56</td></tr>
+      <tr><td><button type="button" class="btn" data-f="MgO" aria-label="Показать расчёт для MgO">MgO</button></td><td>Оксид магния</td><td>40</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Na2O" aria-label="Показать расчёт для Na2O">Na<sub>2</sub>O</button></td><td>Оксид натрия</td><td>62</td></tr>
+      <tr><td><button type="button" class="btn" data-f="K2O" aria-label="Показать расчёт для K2O">K<sub>2</sub>O</button></td><td>Оксид калия</td><td>94</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Al2O3" aria-label="Показать расчёт для Al2O3">Al<sub>2</sub>O<sub>3</sub></button></td><td>Оксид алюминия</td><td>102</td></tr>
+      <tr><td><button type="button" class="btn" data-f="FeO" aria-label="Показать расчёт для FeO">FeO</button></td><td>Оксид железа(II)</td><td>72</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Fe2O3" aria-label="Показать расчёт для Fe2O3">Fe<sub>2</sub>O<sub>3</sub></button></td><td>Оксид железа(III)</td><td>160</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Fe3O4" aria-label="Показать расчёт для Fe3O4">Fe<sub>3</sub>O<sub>4</sub></button></td><td>Железная окалина</td><td>232</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CuO" aria-label="Показать расчёт для CuO">CuO</button></td><td>Оксид меди(II)</td><td>80</td></tr>
+      <tr><td><button type="button" class="btn" data-f="ZnO" aria-label="Показать расчёт для ZnO">ZnO</button></td><td>Оксид цинка</td><td>81</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Другие вещества</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Вещество</th><th>M, г/моль</th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="btn" data-f="H2O2" aria-label="Показать расчёт для H2O2">H<sub>2</sub>O<sub>2</sub></button></td><td>Пероксид водорода</td><td>34</td></tr>
+      <tr><td><button type="button" class="btn" data-f="NH3" aria-label="Показать расчёт для NH3">NH<sub>3</sub></button></td><td>Аммиак</td><td>17</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Кислоты</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Вещество</th><th>M, г/моль</th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="btn" data-f="HCl" aria-label="Показать расчёт для HCl">HCl</button></td><td>Соляная кислота, хлороводород</td><td>36,5</td></tr>
+      <tr><td><button type="button" class="btn" data-f="H2SO4" aria-label="Показать расчёт для H2SO4">H<sub>2</sub>SO<sub>4</sub></button></td><td>Серная кислота</td><td>98</td></tr>
+      <tr><td><button type="button" class="btn" data-f="HNO3" aria-label="Показать расчёт для HNO3">HNO<sub>3</sub></button></td><td>Азотная кислота</td><td>63</td></tr>
+      <tr><td><button type="button" class="btn" data-f="H3PO4" aria-label="Показать расчёт для H3PO4">H<sub>3</sub>PO<sub>4</sub></button></td><td>Фосфорная кислота</td><td>98</td></tr>
+      <tr><td><button type="button" class="btn" data-f="H2CO3" aria-label="Показать расчёт для H2CO3">H<sub>2</sub>CO<sub>3</sub></button></td><td>Угольная кислота</td><td>62</td></tr>
+      <tr><td><button type="button" class="btn" data-f="H2SO3" aria-label="Показать расчёт для H2SO3">H<sub>2</sub>SO<sub>3</sub></button></td><td>Сернистая кислота</td><td>82</td></tr>
+      <tr><td><button type="button" class="btn" data-f="H2S" aria-label="Показать расчёт для H2S">H<sub>2</sub>S</button></td><td>Сероводород</td><td>34</td></tr>
+      <tr><td><button type="button" class="btn" data-f="H2SiO3" aria-label="Показать расчёт для H2SiO3">H<sub>2</sub>SiO<sub>3</sub></button></td><td>Кремниевая кислота</td><td>78</td></tr>
+      <tr><td><button type="button" class="btn" data-f="HF" aria-label="Показать расчёт для HF">HF</button></td><td>Фтороводород</td><td>20</td></tr>
+      <tr><td><button type="button" class="btn" data-f="HBr" aria-label="Показать расчёт для HBr">HBr</button></td><td>Бромоводород</td><td>81</td></tr>
+      <tr><td><button type="button" class="btn" data-f="HI" aria-label="Показать расчёт для HI">HI</button></td><td>Иодоводород</td><td>128</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Основания</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Вещество</th><th>M, г/моль</th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="btn" data-f="NaOH" aria-label="Показать расчёт для NaOH">NaOH</button></td><td>Гидроксид натрия, едкий натр</td><td>40</td></tr>
+      <tr><td><button type="button" class="btn" data-f="KOH" aria-label="Показать расчёт для KOH">KOH</button></td><td>Гидроксид калия</td><td>56</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Ca(OH)2" aria-label="Показать расчёт для Ca(OH)2">Ca(OH)<sub>2</sub></button></td><td>Гидроксид кальция, гашёная известь</td><td>74</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Ba(OH)2" aria-label="Показать расчёт для Ba(OH)2">Ba(OH)<sub>2</sub></button></td><td>Гидроксид бария</td><td>171</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Mg(OH)2" aria-label="Показать расчёт для Mg(OH)2">Mg(OH)<sub>2</sub></button></td><td>Гидроксид магния</td><td>58</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Al(OH)3" aria-label="Показать расчёт для Al(OH)3">Al(OH)<sub>3</sub></button></td><td>Гидроксид алюминия</td><td>78</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Cu(OH)2" aria-label="Показать расчёт для Cu(OH)2">Cu(OH)<sub>2</sub></button></td><td>Гидроксид меди(II)</td><td>98</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Fe(OH)2" aria-label="Показать расчёт для Fe(OH)2">Fe(OH)<sub>2</sub></button></td><td>Гидроксид железа(II)</td><td>90</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Fe(OH)3" aria-label="Показать расчёт для Fe(OH)3">Fe(OH)<sub>3</sub></button></td><td>Гидроксид железа(III)</td><td>107</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Zn(OH)2" aria-label="Показать расчёт для Zn(OH)2">Zn(OH)<sub>2</sub></button></td><td>Гидроксид цинка</td><td>99</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Соли</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Вещество</th><th>M, г/моль</th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="btn" data-f="NaCl" aria-label="Показать расчёт для NaCl">NaCl</button></td><td>Хлорид натрия, поваренная соль</td><td>58,5</td></tr>
+      <tr><td><button type="button" class="btn" data-f="KCl" aria-label="Показать расчёт для KCl">KCl</button></td><td>Хлорид калия</td><td>74,5</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CaCl2" aria-label="Показать расчёт для CaCl2">CaCl<sub>2</sub></button></td><td>Хлорид кальция</td><td>111</td></tr>
+      <tr><td><button type="button" class="btn" data-f="BaCl2" aria-label="Показать расчёт для BaCl2">BaCl<sub>2</sub></button></td><td>Хлорид бария</td><td>208</td></tr>
+      <tr><td><button type="button" class="btn" data-f="FeCl3" aria-label="Показать расчёт для FeCl3">FeCl<sub>3</sub></button></td><td>Хлорид железа(III)</td><td>162,5</td></tr>
+      <tr><td><button type="button" class="btn" data-f="AgCl" aria-label="Показать расчёт для AgCl">AgCl</button></td><td>Хлорид серебра</td><td>143,5</td></tr>
+      <tr><td><button type="button" class="btn" data-f="NH4Cl" aria-label="Показать расчёт для NH4Cl">NH<sub>4</sub>Cl</button></td><td>Хлорид аммония, нашатырь</td><td>53,5</td></tr>
+      <tr><td><button type="button" class="btn" data-f="AgNO3" aria-label="Показать расчёт для AgNO3">AgNO<sub>3</sub></button></td><td>Нитрат серебра</td><td>170</td></tr>
+      <tr><td><button type="button" class="btn" data-f="NaNO3" aria-label="Показать расчёт для NaNO3">NaNO<sub>3</sub></button></td><td>Нитрат натрия</td><td>85</td></tr>
+      <tr><td><button type="button" class="btn" data-f="KNO3" aria-label="Показать расчёт для KNO3">KNO<sub>3</sub></button></td><td>Нитрат калия, калийная селитра</td><td>101</td></tr>
+      <tr><td><button type="button" class="btn" data-f="NH4NO3" aria-label="Показать расчёт для NH4NO3">NH<sub>4</sub>NO<sub>3</sub></button></td><td>Нитрат аммония, аммиачная селитра</td><td>80</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CaCO3" aria-label="Показать расчёт для CaCO3">CaCO<sub>3</sub></button></td><td>Карбонат кальция, мел</td><td>100</td></tr>
+      <tr><td><button type="button" class="btn" data-f="NaHCO3" aria-label="Показать расчёт для NaHCO3">NaHCO<sub>3</sub></button></td><td>Гидрокарбонат натрия, пищевая сода</td><td>84</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Na2CO3" aria-label="Показать расчёт для Na2CO3">Na<sub>2</sub>CO<sub>3</sub></button></td><td>Карбонат натрия, кальцинированная сода</td><td>106</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Na2SO4" aria-label="Показать расчёт для Na2SO4">Na<sub>2</sub>SO<sub>4</sub></button></td><td>Сульфат натрия</td><td>142</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CuSO4" aria-label="Показать расчёт для CuSO4">CuSO<sub>4</sub></button></td><td>Сульфат меди(II)</td><td>160</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CuSO4·5H2O" aria-label="Показать расчёт для CuSO4·5H2O">CuSO<sub>4</sub>·5H<sub>2</sub>O</button></td><td>Медный купорос</td><td>250</td></tr>
+      <tr><td><button type="button" class="btn" data-f="FeSO4" aria-label="Показать расчёт для FeSO4">FeSO<sub>4</sub></button></td><td>Сульфат железа(II)</td><td>152</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Fe2(SO4)3" aria-label="Показать расчёт для Fe2(SO4)3">Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></button></td><td>Сульфат железа(III)</td><td>400</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Al2(SO4)3" aria-label="Показать расчёт для Al2(SO4)3">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></button></td><td>Сульфат алюминия</td><td>342</td></tr>
+      <tr><td><button type="button" class="btn" data-f="BaSO4" aria-label="Показать расчёт для BaSO4">BaSO<sub>4</sub></button></td><td>Сульфат бария</td><td>233</td></tr>
+      <tr><td><button type="button" class="btn" data-f="MgSO4" aria-label="Показать расчёт для MgSO4">MgSO<sub>4</sub></button></td><td>Сульфат магния</td><td>120</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Ca3(PO4)2" aria-label="Показать расчёт для Ca3(PO4)2">Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></button></td><td>Фосфат кальция</td><td>310</td></tr>
+      <tr><td><button type="button" class="btn" data-f="Na3PO4" aria-label="Показать расчёт для Na3PO4">Na<sub>3</sub>PO<sub>4</sub></button></td><td>Фосфат натрия</td><td>164</td></tr>
+      <tr><td><button type="button" class="btn" data-f="KMnO4" aria-label="Показать расчёт для KMnO4">KMnO<sub>4</sub></button></td><td>Перманганат калия, марганцовка</td><td>158</td></tr>
+      <tr><td><button type="button" class="btn" data-f="K2Cr2O7" aria-label="Показать расчёт для K2Cr2O7">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></button></td><td>Дихромат калия</td><td>294</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Органические вещества</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Вещество</th><th>M, г/моль</th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="btn" data-f="CH4" aria-label="Показать расчёт для CH4">CH<sub>4</sub></button></td><td>Метан</td><td>16</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C2H6" aria-label="Показать расчёт для C2H6">C<sub>2</sub>H<sub>6</sub></button></td><td>Этан</td><td>30</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C2H4" aria-label="Показать расчёт для C2H4">C<sub>2</sub>H<sub>4</sub></button></td><td>Этилен</td><td>28</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C2H2" aria-label="Показать расчёт для C2H2">C<sub>2</sub>H<sub>2</sub></button></td><td>Ацетилен</td><td>26</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C3H8" aria-label="Показать расчёт для C3H8">C<sub>3</sub>H<sub>8</sub></button></td><td>Пропан</td><td>44</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C4H10" aria-label="Показать расчёт для C4H10">C<sub>4</sub>H<sub>10</sub></button></td><td>Бутан</td><td>58</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C6H6" aria-label="Показать расчёт для C6H6">C<sub>6</sub>H<sub>6</sub></button></td><td>Бензол</td><td>78</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C6H12O6" aria-label="Показать расчёт для C6H12O6">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></button></td><td>Глюкоза</td><td>180</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C12H22O11" aria-label="Показать расчёт для C12H22O11">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></button></td><td>Сахароза, сахар</td><td>342</td></tr>
+      <tr><td><button type="button" class="btn" data-f="CH3COOH" aria-label="Показать расчёт для CH3COOH">CH<sub>3</sub>COOH</button></td><td>Уксусная кислота</td><td>60</td></tr>
+      <tr><td><button type="button" class="btn" data-f="C2H5OH" aria-label="Показать расчёт для C2H5OH">C<sub>2</sub>H<sub>5</sub>OH</button></td><td>Этанол, этиловый спирт</td><td>46</td></tr>
+    </tbody>
+  </table></div>
+</div>
+  <figure>
+    <img src="molyarnaya-massa.webp" width="1200" height="800" alt="Таблица молярных масс и памятка с формулами на бумаге" loading="lazy">
+    <figcaption>Таблица и памятка напечатаны на обычных листах А4.</figcaption>
+  </figure>
+  <h2 id="chto">Что такое молярная масса простыми словами</h2>
+  <p>Атомы слишком маленькие, чтобы считать их по одному. Поэтому химики считают порциями. Одна порция – моль, в ней 6,02 · 10²³ частиц. Молярная масса показывает, сколько граммов весит такая порция.</p>
+  <p>Моль водорода H<sub>2</sub> весит всего 2 г, моль воды – 18 г, моль железа – 56 г. Частиц во всех трёх порциях поровну, а масса разная, потому что сами частицы разные.</p>
+  <p>Обозначают молярную массу буквой M, измеряют в граммах на моль. По числу она равна относительной молекулярной массе Mr, только у Mr нет единицы измерения.</p>
+  <h2 id="kak-nayti">Как найти молярную массу по формуле</h2>
+  <ol>
+    <li>Выпишите из таблицы Менделеева атомную массу каждого элемента и округлите до целых. Хлор оставьте 35,5.</li>
+    <li>Посчитайте атомы каждого элемента. Индекс стоит справа внизу от знака, единицу не пишут. Индекс за скобкой умножает всё внутри скобок.</li>
+    <li>Умножьте массу элемента на число его атомов.</li>
+    <li>Сложите и припишите г/моль.</li>
+  </ol>
+  <p class="sk-formula">M(H<sub>2</sub>SO<sub>4</sub>) = 2 · 1 + 32 + 4 · 16 = 98 г/моль</p>
+  <p>Пример со скобками. В сульфате алюминия Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> группа SO<sub>4</sub> повторяется три раза. Значит, атомов серы 3, а кислорода 12. Получаем 2 · 27 + 3 · 32 + 12 · 16 = 342 г/моль.</p>
+  <p>Пример с водой в кристалле. В медном купоросе CuSO<sub>4</sub>·5H<sub>2</sub>O точка означает сложение: 160 + 5 · 18 = 250 г/моль.</p>
+  <h2 id="formula">Формулы с молярной массой</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что ищем</th><th>Формула</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>Количество вещества</td><td>n = m / M</td><td>36 г воды: n = 36 / 18 = 2 моль</td></tr>
+      <tr><td>Масса</td><td>m = n · M</td><td>0,5 моль CO<sub>2</sub>: m = 0,5 · 44 = 22 г</td></tr>
+      <tr><td>Молярная масса</td><td>M = m / n</td><td>3 моль весят 84 г: M = 84 / 3 = 28 г/моль</td></tr>
+      <tr><td>Объём газа при н. у.</td><td>V = n · 22,4</td><td>2 моль O<sub>2</sub>: V = 2 · 22,4 = 44,8 л</td></tr>
+      <tr><td>Число частиц</td><td>N = n · 6,02 · 10²³</td><td>0,5 моль: N = 3,01 · 10²³</td></tr>
+      <tr><td>Масса по плотности газа</td><td>M = ρ · 22,4</td><td>ρ = 1,25 г/л: M = 28 г/моль</td></tr>
+      <tr><td>Масса по водороду</td><td>M = D · 2</td><td>D(H<sub>2</sub>) = 22: M = 44 г/моль</td></tr>
+      <tr><td>Массовая доля элемента</td><td>w = k · A / M</td><td>O в воде: 16 / 18 = 88,9%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Здесь k – число атомов элемента, A – его атомная масса, ρ – плотность газа, D – относительная плотность.</p>
+  <h2 id="atomy">Атомные массы для расчётов</h2>
+  <p>Округлённые массы самых частых элементов. Все остальные есть в <a href="../tablica-mendeleeva/">таблице Менделеева</a>.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Знак</th><th>Элемент</th><th>Атомная масса</th></tr></thead>
+    <tbody>
+      <tr><td>H</td><td>Водород</td><td>1</td></tr>
+      <tr><td>C</td><td>Углерод</td><td>12</td></tr>
+      <tr><td>N</td><td>Азот</td><td>14</td></tr>
+      <tr><td>O</td><td>Кислород</td><td>16</td></tr>
+      <tr><td>F</td><td>Фтор</td><td>19</td></tr>
+      <tr><td>Na</td><td>Натрий</td><td>23</td></tr>
+      <tr><td>Mg</td><td>Магний</td><td>24</td></tr>
+      <tr><td>Al</td><td>Алюминий</td><td>27</td></tr>
+      <tr><td>Si</td><td>Кремний</td><td>28</td></tr>
+      <tr><td>P</td><td>Фосфор</td><td>31</td></tr>
+      <tr><td>S</td><td>Сера</td><td>32</td></tr>
+      <tr><td>Cl</td><td>Хлор</td><td>35,5</td></tr>
+      <tr><td>K</td><td>Калий</td><td>39</td></tr>
+      <tr><td>Ca</td><td>Кальций</td><td>40</td></tr>
+      <tr><td>Cr</td><td>Хром</td><td>52</td></tr>
+      <tr><td>Mn</td><td>Марганец</td><td>55</td></tr>
+      <tr><td>Fe</td><td>Железо</td><td>56</td></tr>
+      <tr><td>Cu</td><td>Медь</td><td>64</td></tr>
+      <tr><td>Zn</td><td>Цинк</td><td>65</td></tr>
+      <tr><td>Br</td><td>Бром</td><td>80</td></tr>
+      <tr><td>Ag</td><td>Серебро</td><td>108</td></tr>
+      <tr><td>I</td><td>Йод</td><td>127</td></tr>
+      <tr><td>Ba</td><td>Барий</td><td>137</td></tr>
+      <tr><td>Au</td><td>Золото</td><td>197</td></tr>
+      <tr><td>Hg</td><td>Ртуть</td><td>201</td></tr>
+      <tr><td>Pb</td><td>Свинец</td><td>207</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="zadacha">Как решать задачи на моли</h2>
+  <p>Задача. Какой объём при нормальных условиях займут 8 г кислорода?</p>
+  <ol>
+    <li>Молярная масса: M(O<sub>2</sub>) = 2 · 16 = 32 г/моль.</li>
+    <li>Количество вещества: n = 8 / 32 = 0,25 моль.</li>
+    <li>Объём: V = 0,25 · 22,4 = 5,6 л.</li>
+  </ol>
+  <p>Почти все такие задачи идут через моли: сначала переводим известное в моли, потом моли – в то, что спрашивают.</p>
+  <h2 id="listy">Таблица и задания для печати</h2>
+  <p>Листы А4. Решения напечатаны на второй странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="molyarnaya-massa-tablica"><a href="molyarnaya-massa-tablica.pdf" download><img src="molyarnaya-massa-tablica.webp" width="480" height="679" alt="Таблица молярных масс веществ: Простые вещества, оксиды, кислоты, основания, соли и органика" loading="lazy"><span>Таблица молярных масс, 2 листа</span></a></li>
+    <li id="molyarnaya-massa-tablica-chb"><a href="molyarnaya-massa-tablica-chb.pdf" download><img src="molyarnaya-massa-tablica-chb.webp" width="480" height="679" alt="Таблица молярных масс чёрно-белая: Та же таблица веществ для чёрно-белого принтера" loading="lazy"><span>Таблица молярных масс, чёрно-белая</span></a></li>
+    <li id="molyarnaya-massa-atomnye-massy"><a href="molyarnaya-massa-atomnye-massy.pdf" download><img src="molyarnaya-massa-atomnye-massy.webp" width="480" height="679" alt="Относительные атомные массы элементов: Сорок два элемента с округлёнными массами" loading="lazy"><span>Атомные массы элементов</span></a></li>
+    <li id="molyarnaya-massa-pamyatka"><a href="molyarnaya-massa-pamyatka.pdf" download><img src="molyarnaya-massa-pamyatka.webp" width="480" height="679" alt="Молярная масса: памятка: Формулы массы, количества вещества, объёма и массовой доли" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="molyarnaya-massa-zadaniya"><a href="molyarnaya-massa-zadaniya.pdf" download><img src="molyarnaya-massa-zadaniya.webp" width="480" height="679" alt="Найди молярную массу: Двадцать формул и лист с решениями" loading="lazy"><span>Найди молярную массу: 20 веществ</span></a></li>
+    <li id="molyarnaya-massa-skobki"><a href="molyarnaya-massa-skobki.pdf" download><img src="molyarnaya-massa-skobki.webp" width="480" height="679" alt="Молярная масса формул со скобками: Основания, соли и кристаллогидраты с решениями" loading="lazy"><span>Формулы со скобками</span></a></li>
+    <li id="molyarnaya-massa-kolichestvo"><a href="molyarnaya-massa-kolichestvo.pdf" download><img src="molyarnaya-massa-kolichestvo.webp" width="480" height="679" alt="Масса и количество вещества: Десять задач на моли и граммы с решениями" loading="lazy"><span>Задачи: масса и моль</span></a></li>
+    <li id="molyarnaya-massa-gazy"><a href="molyarnaya-massa-gazy.pdf" download><img src="molyarnaya-massa-gazy.webp" width="480" height="679" alt="Молярный объём газов: Десять задач на объём газа при нормальных условиях" loading="lazy"><span>Задачи: объём газа</span></a></li>
+    <li id="molyarnaya-massa-doli"><a href="molyarnaya-massa-doli.pdf" download><img src="molyarnaya-massa-doli.webp" width="480" height="679" alt="Массовая доля элемента: Десять задач с решением в процентах" loading="lazy"><span>Задачи: массовая доля</span></a></li>
+    <li id="molyarnaya-massa-zapolni"><a href="molyarnaya-massa-zapolni.pdf" download><img src="molyarnaya-massa-zapolni.webp" width="480" height="679" alt="Масса, моль и объём: заполни таблицу: Пятнадцать веществ с пустыми ячейками и ответами" loading="lazy"><span>Заполни таблицу</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Берут атом вместо молекулы. Кислород, водород, азот, хлор, фтор состоят из двух атомов: M(O<sub>2</sub>) = 32, а не 16 г/моль.</li>
+    <li>Берут порядковый номер вместо массы. У кислорода номер 8, а масса 16.</li>
+    <li>Забывают про индекс за скобкой: в Ca(OH)<sub>2</sub> два атома кислорода и два водорода.</li>
+    <li>Путают Co и CO. Co – кобальт, 59 г/моль, а CO – угарный газ, 28 г/моль.</li>
+    <li>Считают по 22,4 л жидкости и твёрдые вещества. Это число только для газов при н. у.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чему равна молярная масса воды?</h3>
+  <p>18 г/моль: 2 · 1 + 16. Точнее 18,015 г/моль.</p>
+  <h3>Чему равна молярная масса кислорода и водорода?</h3>
+  <p>У газа кислорода O<sub>2</sub> – 32 г/моль, у водорода H<sub>2</sub> – 2 г/моль. У отдельных атомов вдвое меньше: 16 и 1.</p>
+  <h3>Чему равна молярная масса воздуха?</h3>
+  <p>Воздух – смесь газов, поэтому берут среднее значение: 29 г/моль. Газы легче 29 поднимаются вверх, тяжелее – опускаются.</p>
+  <h3>Чему равна молярная масса гелия и азота?</h3>
+  <p>Гелий состоит из отдельных атомов: 4 г/моль. Азот N<sub>2</sub> – 28 г/моль.</p>
+  <h3>Чем молярная масса отличается от молекулярной?</h3>
+  <p>Относительная молекулярная масса показывает, во сколько раз молекула тяжелее 1/12 атома углерода, единиц у неё нет. Молярная масса – это граммы на моль. Числа одинаковые.</p>
+  <h3>Почему у хлора 35,5?</h3>
+  <p>В природе есть хлор с массой 35 и 37. Первого примерно втрое больше, поэтому среднее – 35,5. Округлять его до целых не принято.</p>
+  <h3>В каких единицах измеряют молярную массу в физике?</h3>
+  <p>В килограммах на моль. Чтобы перевести, разделите на 1000: 18 г/моль = 0,018 кг/моль.</p>
+  <p>Рядом: <a href="../tablica-mendeleeva/">таблица Менделеева</a>, <a href="../valentnost/">валентность</a>, <a href="../tablica-rastvorimosti/">таблица растворимости</a>, <a href="../formuly-po-fizike/">формулы по физике</a>.</p>
+  <div class="cta">
+    <p>Распечатайте таблицу молярных масс и памятку: их удобно держать в тетради по химии.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/massa-stranica.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+// Строки листов с нижними индексами (F_упр, H_2O), степенями десятки (10⁻¹¹) и знаками геометрии (∠ △ ⊥), которых нет в шрифте.
+import { levo } from './chasti-lista.mjs';
+import { shirina } from '../../site/js/engine/shirina.js';
+
+const VERH = '⁰¹²³⁴⁵⁶⁷⁸⁹'; const stepen = (k) => [...k].map((c) => (c === '⁻' ? '−' : VERH.indexOf(c))).join('');
+// знаки шириной 0,6 от кегля – столько же им отводит shirina.js
+const ZNAK = { '∠': 'M.52 0H.07L.45 -.64', '△': 'M.05 0H.55L.3 -.6Z', '⊥': 'M.06 0H.54M.3 0V-.6' };
+/** Строка с подстрочными буквами и степенями десятки: части и ширина. */
+export function pish(t, x, y, s, o) {
+  const out = []; let q = x; const zh = !!o.zhirno;
+  for (const k of String(t).split(/(_(?:[а-яёА-ЯЁ]+|\d+)|(?<=10)[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+|[∠△⊥])/)) {
+    if (!k) continue; if (ZNAK[k]) { out.push({ d: ZNAK[k], m: [q, y, s], stroke: o.c ?? '#222222', lw: s * (zh ? 0.1 : 0.07) }); q += s * 0.6; continue; } const v = /^[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(k);
+    if (k[0] === '_' || v) { const e = v ? stepen(k) : k.slice(1); out.push(levo(e, q + s * 0.02, y + s * (v ? -0.34 : 0.2), s * 0.62, o)); q += shirina(e, s * 0.62, zh) + s * 0.05; continue; }
+    const n = k.length - k.trimStart().length; if (k.trim()) out.push(levo(k.trim(), q + shirina(' '.repeat(n), s, zh), y, s, o)); q += shirina(k, s, zh);
+  }
+  return { out, w: q - x };
+}
+/** Готовую надпись с индексом или степенью десятки разбить на части. */
+export const znaki = (e) => { if (!e.t || !/_|10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]|[∠△⊥]/.test(e.t)) return [e]; const o = { ...(e.sleva && !e.zhirno ? {} : { zhirno: true }), ...(e.c ? { c: e.c } : {}) }; return pish(e.t, e.sleva ? e.x : e.x - pish(e.t, 0, 0, e.size, o).w / 2, e.y, e.size, o).out; };
+/** H2SO4 или H₂SO₄ → H_2SO_4. */
+export const himiya = (f) => String(f).replace(/[₀-₉]+/g, (m) => `_${[...m].map((c) => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('')}`).replace(/(?<=[A-Za-z)\]])\d+/g, '_$&');

@@ -79,3 +79,5 @@ export function koren(n) {
 export const korenDrobi = ([a, b]) => { const { k, m } = koren(a * b); return { k: drob(k, b), m }; };
 export const korenSlovom = ({ k, m }) => { if (m === 1n) return tochno(k); const z = k[1] === 1n ? '' : `/${k[1]}`; return `${k[0] === 1n ? '' : k[0]}√${m}${z}`; };
 export const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/** Короткие действия и единицы не рвутся на конце строки: 6 : 2, 98 г/моль, O – II. */
+export const nerazryv = (s) => String(s).replace(/ ([·:/]) (?=\S)/g, '\u00a0$1\u00a0').replace(/ – (?=[IVX\d])/g, '\u00a0–\u00a0').replace(/ г\/моль/g, '\u00a0г/\u2060моль').replace(/н\. у\./g, 'н.\u00a0у.').replace(/(\d) (моль|г|л|частиц)(?![а-яё])/g, '$1\u00a0$2');

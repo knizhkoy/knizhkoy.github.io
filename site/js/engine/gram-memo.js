@@ -86,6 +86,42 @@ export const MEMO = {
     zag: "At, on, in и движение", pravila: [["At: точка, часы","at the door; at seven"],["On: поверхность, дата","on the desk; on Monday"],["In: внутри, период","in a box; in July"],["Движение к цели: to","go to school"],["Без предлога","go home; next week; last year"]],
     slova: ["under – под","behind – позади","next to – рядом","between – между","into – внутрь","across – с одной стороны на другую"],
   },
+  'gerundiy': {
+    kogda: "Называем действие как занятие, используем форму с -ing",
+    tabl: {"kol":["после чего","форма","пример"],"shir":[66,40,80],"ryady":[["enjoy, finish, avoid, keep","-ing","I enjoy reading."],["mind, suggest","-ing","Tom suggested going home."],["good at, before, without","-ing","Kate is good at drawing."],["want, decide, hope, plan","to + глагол","We want to go."],["learn, promise, would like","to + глагол","I would like to sing."],["like, love, start, begin","обе формы","I like swimming / to swim."],["stop, remember, forget, try","разный смысл","stop reading / stop to read"]]},
+    zag: "Герундий и инфинитив", pravila: [["Enjoy, finish, keep + -ing","enjoy reading; finish writing"],["После предлога: -ing","good at drawing; before going"],["Want, decide, plan + to","want to go; decide to stay"],["Stop: разные значения","stop reading / stop to read"],["Отрицание: not + -ing","sorry for not listening"]],
+    slova: ["enjoy – с удовольствием делать","finish – закончить","avoid – избегать","keep – продолжать","suggest – предложить","mind – возражать"],
+  },
+  'passivnyy-zalog-v-angliyskom': {
+    kogda: "Важен тот или то, на кого направлено действие",
+    tabl: {"kol":["время","формула","пример"],"shir":[44,58,84],"ryady":[["Present Simple","am / is / are + V3","The room is cleaned every day."],["Past Simple","was / were + V3","The room was cleaned yesterday."],["Future Simple","will be + V3","The room will be cleaned tomorrow."],["Present Perfect","has / have been + V3","The room has been cleaned."],["Present Continuous","is / are being + V3","The room is being cleaned now."],["отрицание","not после первого слова","The room wasn't cleaned."],["вопрос","первое слово вперёд","Was the room cleaned?"]]},
+    zag: "Формы пассивного залога", pravila: [["Present: am/is/are + V3","The room is cleaned."],["Past Simple: was/were + V3","The room was cleaned."],["Future Simple: will be + V3","The room will be cleaned."],["Perfect: have/has been + V3","The room has been cleaned."],["am/is/are being + V3","The room is being cleaned."]],
+    slova: ["every day – каждый день","yesterday – вчера","tomorrow – завтра","already – уже","by – кем совершено действие","with – с помощью чего"],
+  },
+  'prityazhatelnyy-padezh-v-angliyskom': {
+    kogda: "Показываем принадлежность: чей предмет или связь с кем",
+    tabl: {"kol":["чей предмет","что ставим","пример"],"shir":[70,46,70],"ryady":[["один владелец","'s","the girl's book"],["несколько, слово на -s","только '","the girls' books"],["несколько, слово без -s","'s","the children's books"],["общая вещь двоих","одно 's в конце","Kate and Ben's kite"],["у каждого своя","'s у обоих","Kate's and Ben's kites"],["часть предмета","of","the door of the house"],["время","'s или '","today's lesson"]]},
+    zag: "Где поставить апостроф", pravila: [["Один: 's","the girl's book"],["Множественное на -s: '","the girls' books"],["Множественное без -s: 's","the children's books"],["Общий предмет: одно 's","Kate and Ben's kite"],["Разные предметы: два 's","Kate's and Ben's kites"]],
+    slova: ["whose – чей","one owner – один владелец","shared – общий","separate – отдельный","today's – сегодняшний","its – его, её (без апострофа)"],
+  },
+  'kosvennaya-rech-v-angliyskom': {
+    kogda: "Передаём чужие слова без точного цитирования",
+    tabl: {"kol":["прямая речь","косвенная речь","пример"],"shir":[48,48,90],"ryady":[["Present Simple","Past Simple","She said she lived there."],["Present Continuous","Past Continuous","He said he was reading."],["Present Perfect","Past Perfect","Tom said he had finished."],["Past Simple","Past Perfect","Kate said she had seen it."],["will","would","Ben said he would come."],["can","could","Lucy said she could swim."],["вопрос","if или whether","He asked if I was ready."],["просьба","to + глагол","She told me to wait."]]},
+    zag: "Как построить косвенную речь", pravila: [["Сообщение: said (that)","He said that he was ready."],["tell + кому + (that)","She told me she was ready."],["Вопрос: if / whether","He asked if I was ready."],["Спецвопрос: прямой порядок","She asked where I lived."],["Просьба: кому + (not) to","He asked me to wait."]],
+    slova: ["now – then (тогда)","today – that day (в тот день)","yesterday – the day before (накануне)","tomorrow – the next day (на другой день)","here – there (там)","will → would, can → could"],
+  },
+  'vremya-na-angliyskom': {
+    kogda: "Спрашиваем время и называем часы и минуты",
+    tabl: {"kol":["время","с past и to","час и минуты"],"shir":[30,82,74],"ryady":[["7:00","seven o'clock","seven o'clock"],["7:05","five past seven","seven oh five"],["7:15","a quarter past seven","seven fifteen"],["7:20","twenty past seven","seven twenty"],["7:30","half past seven","seven thirty"],["7:40","twenty to eight","seven forty"],["7:45","a quarter to eight","seven forty-five"],["7:55","five to eight","seven fifty-five"]]},
+    zag: "Как сказать, который час", pravila: [["Ровно: час + o'clock","4:00 – four o'clock"],["Минуты после часа: past","4:10 – ten past four"],["Минуты до часа: to","4:50 – ten to five"],["Четверть и половина","a quarter past four; half past four"],["Цифры: час, затем минуты","4:09 – four oh nine"]],
+    slova: ["past – после часа","to – до следующего часа","quarter – четверть, 15 минут","half – половина, 30 минут","a.m. – до полудня","p.m. – после полудня"],
+  },
+  'frazovye-glagoly': {
+    kogda: "Глагол с частицей или предлогом имеет свой смысл",
+    tabl: {"kol":["глагол","перевод","пример"],"shir":[44,56,86],"ryady":[["get up","вставать","I get up at seven."],["look for","искать","Ben is looking for his cap."],["look after","присматривать","Lucy looks after her cat."],["put on","надевать","Put on your hat."],["take off","снимать; взлетать","Take off your coat."],["turn on","включать","Turn on the lamp."],["turn off","выключать","Turn it off, please."],["give back","возвращать","Give back my pencil."]]},
+    zag: "Порядок слов и формы", pravila: [["Разделяемый: два места","turn off the light / turn the light off"],["Разделяемый: it в середине","turn it off"],["Неделимые: вместе","look after her"],["Время меняет глагол","get up – got up; go back – went back"],["Пишем глагол раздельно","break down – a breakdown"]],
+    slova: ["get up – вставать","look for – искать","look after – присматривать","put on – надевать","take off – снимать одежду, взлетать","give back – возвращать"],
+  },
   'future-simple': {
     kogda: 'Решил прямо сейчас, обещаю или думаю, что так будет',
     bloki: [['', ['решение, обещание', 'предсказание'], [['I will help you.', 'It will rain soon.'], ["I won't be late.", "It won't rain today."], ['Will you help me?', 'Will it rain today?'], ["Yes, I will. No, I won't.", "Yes, it will. No, it won't."]]]],
