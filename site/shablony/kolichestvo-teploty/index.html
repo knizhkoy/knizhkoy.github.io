@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Количество теплоты – формула, калькулятор, удельная теплоёмкость | Книжкой</title>
+<meta name="description" content="Формула количества теплоты Q = cm(t2 − t1), калькулятор с решением, таблица удельной теплоёмкости, задачи, лабораторные работы и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kolichestvo-teploty/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kolichestvo-teploty/">
+<meta property="og:title" content="Количество теплоты – формула, калькулятор, удельная теплоёмкость">
+<meta property="og:description" content="Формула количества теплоты Q = cm(t2 − t1), калькулятор с решением, таблица удельной теплоёмкости, задачи, лабораторные работы и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kolichestvo-teploty.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Количество теплоты: формула и калькулятор","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kolichestvo-teploty/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Количество теплоты: формула и калькулятор</h1>
+  <p>Количество теплоты – это энергия, которую тело получает или отдаёт при теплообмене. Обозначают буквой Q, измеряют в джоулях. При нагревании Q = c · m · (t<sub>2</sub> − t<sub>1</sub>): удельную теплоёмкость умножают на массу и на изменение температуры.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#teploemkost">удельная теплоёмкость</a>, <a href="#plavlenie">плавление и кипение</a>, <a href="#toplivo">сгорание топлива</a>, <a href="#balans">тепловой баланс</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="tp">
+  <h2 id="raschet">Рассчитать количество теплоты</h2>
+  <p>Выберите случай и впишите то, что известно. Пустое поле страница найдёт сама.</p>
+  <div class="sostav">
+    <div id="tp-polya">
+    <label>Что происходит <select id="tp-tip"><option value="n" selected>нагревание или остывание</option><option value="p">плавление, кипение, сгорание</option><option value="v">лёд, вода и пар: весь путь</option><option value="s">смешали два тела</option></select></label>
+    <div class="pa-polya" id="tp-r-n"><label>Вещество <select id="tp-vesh"><option value="">своё значение</option><option value="4200" selected>вода</option><option value="2100">лёд</option><option value="2200">водяной пар</option><option value="920">алюминий</option><option value="460">железо</option><option value="500">сталь</option><option value="540">чугун</option><option value="400">медь</option><option value="400">латунь</option><option value="400">цинк</option><option value="230">олово</option><option value="250">серебро</option><option value="140">свинец</option><option value="130">золото</option><option value="140">ртуть</option><option value="2500">спирт</option><option value="2100">керосин</option><option value="1700">масло подсолнечное</option><option value="880">кирпич</option><option value="880">песок</option><option value="840">стекло</option><option value="750">графит</option><option value="2400">дуб</option><option value="1000">воздух</option></select></label><label>c, Дж/(кг · °C) <input id="tp-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4200" inputmode="decimal"></label><div class="pa-para"><label>Масса <input id="tp-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><select id="tp-m-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><label>Было, °C <input id="tp-t1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="20"></label><label>Стало, °C <input id="tp-t2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100"></label><div class="pa-para"><label>Теплота Q <input id="tp-Q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="tp-Q-e" aria-label="Единица"><option selected>кДж</option><option>Дж</option><option>МДж</option></select></div></div>
+    <div class="pa-polya" id="tp-r-p" hidden><label>Процесс и вещество <select id="tp-vesh2"><optgroup label="Плавление"><option value="l:340000" selected>лёд</option><option value="l:390000">алюминий</option><option value="l:270000">железо</option><option value="l:84000">сталь</option><option value="l:210000">медь</option><option value="l:120000">цинк</option><option value="l:59000">олово</option><option value="l:87000">серебро</option><option value="l:25000">свинец</option><option value="l:67000">золото</option><option value="l:12000">ртуть</option><option value="l:110000">спирт</option></optgroup><optgroup label="Кипение"><option value="L:2300000">вода</option><option value="L:300000">ртуть</option><option value="L:900000">спирт</option><option value="L:400000">эфир</option></optgroup><optgroup label="Сгорание"><option value="q:10000000">дрова сухие</option><option value="q:14000000">торф</option><option value="q:27000000">каменный уголь</option><option value="q:27000000">спирт</option><option value="q:30000000">антрацит</option><option value="q:34000000">древесный уголь</option><option value="q:44000000">природный газ</option><option value="q:44000000">нефть</option><option value="q:46000000">бензин</option><option value="q:46000000">керосин</option><option value="q:120000000">водород</option></optgroup></select></label><label>Удельная теплота, Дж/кг <input id="tp-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="340000" inputmode="decimal"></label><div class="pa-para"><label>Масса <input id="tp-mp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><select id="tp-mp-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><div class="pa-para"><label>Теплота Q <input id="tp-Qp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="tp-Qp-e" aria-label="Единица"><option selected>кДж</option><option>Дж</option><option>МДж</option></select></div></div>
+    <div class="pa-polya" id="tp-r-v" hidden><div class="pa-para"><label>Масса <input id="tp-mv" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label><select id="tp-mv-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><label>Сначала <select id="tp-sa"><option value="0" selected>лёд</option><option value="1">вода</option><option value="2">пар</option></select></label><label>Температура, °C <input id="tp-ta" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="−20"></label><label>В конце <select id="tp-sb"><option value="0">лёд</option><option value="1">вода</option><option value="2" selected>пар</option></select></label><label>Температура, °C <input id="tp-tb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100"></label></div>
+    <div class="pa-polya" id="tp-r-s" hidden><label>Первое тело <select id="tp-v1"><option value="">своё значение</option><option value="4200" selected>вода</option><option value="2100">лёд</option><option value="2200">водяной пар</option><option value="920">алюминий</option><option value="460">железо</option><option value="500">сталь</option><option value="540">чугун</option><option value="400">медь</option><option value="400">латунь</option><option value="400">цинк</option><option value="230">олово</option><option value="250">серебро</option><option value="140">свинец</option><option value="130">золото</option><option value="140">ртуть</option><option value="2500">спирт</option><option value="2100">керосин</option><option value="1700">масло подсолнечное</option><option value="880">кирпич</option><option value="880">песок</option><option value="840">стекло</option><option value="750">графит</option><option value="2400">дуб</option><option value="1000">воздух</option></select></label><label>c первого <input id="tp-c1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4200" inputmode="decimal"></label><div class="pa-para"><label>Масса первого <input id="tp-m1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><select id="tp-m1-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><label>Температура, °C <input id="tp-x1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label><label>Второе тело <select id="tp-v2"><option value="">своё значение</option><option value="4200" selected>вода</option><option value="2100">лёд</option><option value="2200">водяной пар</option><option value="920">алюминий</option><option value="460">железо</option><option value="500">сталь</option><option value="540">чугун</option><option value="400">медь</option><option value="400">латунь</option><option value="400">цинк</option><option value="230">олово</option><option value="250">серебро</option><option value="140">свинец</option><option value="130">золото</option><option value="140">ртуть</option><option value="2500">спирт</option><option value="2100">керосин</option><option value="1700">масло подсолнечное</option><option value="880">кирпич</option><option value="880">песок</option><option value="840">стекло</option><option value="750">графит</option><option value="2400">дуб</option><option value="1000">воздух</option></select></label><label>c второго <input id="tp-c2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4200" inputmode="decimal"></label><div class="pa-para"><label>Масса второго <input id="tp-m2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label><select id="tp-m2-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><label>Температура, °C <input id="tp-x2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60"></label></div>
+    </div>
+    <div class="sk-primery" id="tp-primery"><button type="button" class="btn" data-t="tip=n;vesh=4200;c=4200;m=2;m-e=кг;t1=20;t2=100;Q=">нагреть воду</button><button type="button" class="btn" data-t="tip=n;vesh=460;c=460;m=;t1=20;t2=120;Q=92;Q-e=кДж">найти массу</button><button type="button" class="btn" data-t="tip=n;vesh=;c=;m=2;m-e=кг;t1=10;t2=60;Q=92;Q-e=кДж">что за металл</button><button type="button" class="btn" data-t="tip=p;vesh2=l:340000;k=340000;mp=2;mp-e=кг;Qp=">растопить лёд</button><button type="button" class="btn" data-t="tip=p;vesh2=q:10000000;k=10000000;mp=5;mp-e=кг;Qp=">сжечь дрова</button><button type="button" class="btn" data-t="tip=v;mv=1;mv-e=кг;sa=0;ta=−20;sb=2;tb=100">лёд в пар</button><button type="button" class="btn" data-t="tip=s;v1=4200;c1=4200;m1=2;m1-e=кг;x1=10;v2=4200;c2=4200;m2=3;m2-e=кг;x2=60">смешать воду</button></div>
+    <div id="tp-out" role="status"><p class="sk-formula">Q = 672 кДж</p>  <ol>
+    <li>Q = c · m · (t<sub>2</sub> − t<sub>1</sub>) = 4200 · 2 · (100 − 20) = 672 000 Дж = 672 кДж</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="tp-uroven"><option value="0" selected>все подряд</option><option value="1">найти Q при нагревании</option><option value="2">найти массу</option><option value="3">на сколько градусов нагрелось</option><option value="4">плавление и кипение</option><option value="5">сгорание топлива</option><option value="6">смешали воду</option><option value="7">узнать вещество</option><option value="8">верно – неверно</option></select></label><div id="tp-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы количества теплоты</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Процесс</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Нагревание, остывание</td><td>Q = c · m · (t<sub>2</sub> − t<sub>1</sub>)</td></tr>
+      <tr><td>Плавление, отвердевание</td><td>Q = λ · m</td></tr>
+      <tr><td>Кипение, конденсация</td><td>Q = L · m</td></tr>
+      <tr><td>Сгорание топлива</td><td>Q = q · m</td></tr>
+      <tr><td>Найти массу</td><td>m = Q : (c · Δt)</td></tr>
+      <tr><td>Найти теплоёмкость</td><td>c = Q : (m · Δt)</td></tr>
+      <tr><td>На сколько нагрелось</td><td>Δt = Q : (c · m)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Масса – в килограммах, температура – в градусах Цельсия, теплота – в джоулях. 1 кДж = 1000 Дж, 1 МДж = 1 000 000 Дж.</p>
+  <h2 id="teploemkost">Удельная теплоёмкость: таблица</h2>
+  <p>Удельная теплоёмкость показывает, сколько джоулей нужно, чтобы нагреть 1 кг вещества на 1 °C. У воды она очень большая, поэтому вода долго греется и долго остывает.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Вещество</th><th>c, Дж/(кг · °C)</th></tr></thead>
+    <tbody>
+      <tr><td>вода</td><td>4200</td></tr>
+      <tr><td>спирт</td><td>2500</td></tr>
+      <tr><td>дуб</td><td>2400</td></tr>
+      <tr><td>водяной пар</td><td>2200</td></tr>
+      <tr><td>лёд</td><td>2100</td></tr>
+      <tr><td>керосин</td><td>2100</td></tr>
+      <tr><td>масло подсолнечное</td><td>1700</td></tr>
+      <tr><td>воздух</td><td>1000</td></tr>
+      <tr><td>алюминий</td><td>920</td></tr>
+      <tr><td>кирпич</td><td>880</td></tr>
+      <tr><td>песок</td><td>880</td></tr>
+      <tr><td>стекло</td><td>840</td></tr>
+      <tr><td>графит</td><td>750</td></tr>
+      <tr><td>чугун</td><td>540</td></tr>
+      <tr><td>сталь</td><td>500</td></tr>
+      <tr><td>железо</td><td>460</td></tr>
+      <tr><td>медь</td><td>400</td></tr>
+      <tr><td>латунь</td><td>400</td></tr>
+      <tr><td>цинк</td><td>400</td></tr>
+      <tr><td>серебро</td><td>250</td></tr>
+      <tr><td>олово</td><td>230</td></tr>
+      <tr><td>свинец</td><td>140</td></tr>
+      <tr><td>ртуть</td><td>140</td></tr>
+      <tr><td>золото</td><td>130</td></tr>
+    </tbody>
+  </table></div>
+  <p>Значения округлены, как в школьных таблицах. В вашем задачнике они могут немного отличаться.</p>
+  <figure>
+    <img src="kolichestvo-teploty.webp" width="1200" height="800" alt="Листы по физике: памятка «Количество теплоты», график плавления льда и таблица теплоёмкости" loading="lazy">
+    <figcaption>Памятка, таблицы и график печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="plavlenie">Плавление и кипение</h2>
+  <p>Пока вещество плавится или кипит, его температура не меняется. Вся теплота идёт на то, чтобы разрушить связи между частицами. На графике это горизонтальные участки.</p>
+<svg viewBox="0 0 120 66" role="img" aria-label="График температуры" style="display:block;width:100%;max-width:480px;margin:8px auto"><path d="M13 5V60" fill="none" stroke="#222222" stroke-width="0.5" stroke-linejoin="round"/><path d="M13 52.03H116" fill="none" stroke="#222222" stroke-width="0.5" stroke-linejoin="round"/><path d="M13 60h100" fill="none" stroke="#bbbbbb" stroke-width="0.2" stroke-linejoin="round"/><text x="6.6" y="61.54" font-size="4.4" text-anchor="middle" fill="#222">−20</text><text x="6.6" y="53.57" font-size="4.4" text-anchor="middle" fill="#222">0</text><path d="M13 12.16h100" fill="none" stroke="#bbbbbb" stroke-width="0.2" stroke-linejoin="round"/><text x="6.6" y="13.7" font-size="4.4" text-anchor="middle" fill="#222">100</text><path d="M13 60L34.33 52.03L61 52.03L82.33 12.16L109 12.16" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/><text x="20" y="6.5" font-size="4.4" text-anchor="middle" fill="#222">t, °C</text></svg>
+  <p>Так меняется температура, когда лёд при −20 °C превращают в пар. Масштаб по горизонтали условный.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Вещество</th><th>Плавится, °C</th><th>λ, Дж/кг</th></tr></thead>
+    <tbody>
+      <tr><td>спирт</td><td>−114</td><td>1,1 · 10<sup>5</sup></td></tr>
+      <tr><td>ртуть</td><td>−39</td><td>1,2 · 10<sup>4</sup></td></tr>
+      <tr><td>лёд</td><td>0</td><td>3,4 · 10<sup>5</sup></td></tr>
+      <tr><td>олово</td><td>232</td><td>5,9 · 10<sup>4</sup></td></tr>
+      <tr><td>свинец</td><td>327</td><td>2,5 · 10<sup>4</sup></td></tr>
+      <tr><td>цинк</td><td>420</td><td>1,2 · 10<sup>5</sup></td></tr>
+      <tr><td>алюминий</td><td>660</td><td>3,9 · 10<sup>5</sup></td></tr>
+      <tr><td>серебро</td><td>962</td><td>8,7 · 10<sup>4</sup></td></tr>
+      <tr><td>золото</td><td>1064</td><td>6,7 · 10<sup>4</sup></td></tr>
+      <tr><td>медь</td><td>1085</td><td>2,1 · 10<sup>5</sup></td></tr>
+      <tr><td>сталь</td><td>1500</td><td>8,4 · 10<sup>4</sup></td></tr>
+      <tr><td>железо</td><td>1539</td><td>2,7 · 10<sup>5</sup></td></tr>
+    </tbody>
+  </table></div>
+  <p>Удельная теплота парообразования: вода – 2,3 · 10<sup>6</sup> Дж/кг, спирт – 0,9 · 10<sup>6</sup>, эфир – 0,4 · 10<sup>6</sup>, ртуть – 0,3 · 10<sup>6</sup>.</p>
+  <h2 id="toplivo">Удельная теплота сгорания топлива</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Топливо</th><th>q, Дж/кг</th></tr></thead>
+    <tbody>
+      <tr><td>дрова сухие</td><td>10<sup>7</sup></td></tr>
+      <tr><td>торф</td><td>1,4 · 10<sup>7</sup></td></tr>
+      <tr><td>каменный уголь</td><td>2,7 · 10<sup>7</sup></td></tr>
+      <tr><td>спирт</td><td>2,7 · 10<sup>7</sup></td></tr>
+      <tr><td>антрацит</td><td>3 · 10<sup>7</sup></td></tr>
+      <tr><td>древесный уголь</td><td>3,4 · 10<sup>7</sup></td></tr>
+      <tr><td>природный газ</td><td>4,4 · 10<sup>7</sup></td></tr>
+      <tr><td>нефть</td><td>4,4 · 10<sup>7</sup></td></tr>
+      <tr><td>бензин</td><td>4,6 · 10<sup>7</sup></td></tr>
+      <tr><td>керосин</td><td>4,6 · 10<sup>7</sup></td></tr>
+      <tr><td>водород</td><td>1,2 · 10<sup>8</sup></td></tr>
+    </tbody>
+  </table></div>
+  <p>Формула та же: теплоту сгорания умножают на массу топлива.</p>
+  <h2 id="balans">Тепловой баланс</h2>
+  <p>Если смешать горячее и холодное, горячее тело отдаст столько же теплоты, сколько получит холодное. Для двух порций воды:</p>
+  <ol>
+    <li>Горячее тело отдаёт столько же, сколько получает холодное: Q<sub>1</sub> = Q<sub>2</sub>.</li>
+    <li>Вещество одно, c сокращается: t = (m<sub>1</sub>t<sub>1</sub> + m<sub>2</sub>t<sub>2</sub>) : (m<sub>1</sub> + m<sub>2</sub>) = (2 · 10 + 3 · 60) : (2 + 3) = 40 °C</li>
+    <li>Перешло теплоты: 252 кДж. Потери в воздух и посуду не считаем.</li>
+  </ol>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Сколько теплоты нужно, чтобы нагреть 2 кг воды от 20 до 100 °C?</p>
+  <ol>
+    <li>Q = c · m · (t<sub>2</sub> − t<sub>1</sub>) = 4200 · 2 · (100 − 20) = 672 000 Дж = 672 кДж</li>
+  </ol>
+  <p><b>2.</b> Чтобы нагреть 2 кг металла от 10 до 60 °C, потратили 92 кДж. Что это за металл?</p>
+  <ol>
+    <li>Q = 92 кДж = 92 000 Дж</li>
+    <li>Δt = 60 − 10 = 50 °C</li>
+    <li>c = Q : (m · Δt) = 92 000 : (2 · 50) = 920 Дж/(кг · °C)</li>
+    <li>Такая теплоёмкость у веществ: алюминий.</li>
+  </ol>
+  <p><b>3.</b> Сколько теплоты нужно, чтобы 1 кг льда при −20 °C превратить в пар?</p>
+  <ol>
+    <li>Нагревание льда от −20 до 0 °C: 2100 · 1 · (0 − (−20)) = 42 кДж</li>
+    <li>Плавление при 0 °C: 340 000 · 1 = 340 кДж</li>
+    <li>Нагревание воды от 0 до 100 °C: 4200 · 1 · (100 − 0) = 420 кДж</li>
+    <li>Кипение при 100 °C: 2 300 000 · 1 = 2,3 МДж</li>
+    <li>Всего: 42 кДж + 340 кДж + 420 кДж + 2,3 МДж = 3,102 МДж</li>
+  </ol>
+  <h2 id="listy">Количество теплоты: листы для печати</h2>
+  <p>Памятка, таблицы, график, задачи, две лабораторные и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kolichestvo-teploty-pamyatka"><a href="kolichestvo-teploty-pamyatka.pdf" download><img src="kolichestvo-teploty-pamyatka.webp" width="480" height="679" alt="Количество теплоты: формулы, памятка: Четыре формулы, обозначения, данные воды" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="kolichestvo-teploty-teploemkost"><a href="kolichestvo-teploty-teploemkost.pdf" download><img src="kolichestvo-teploty-teploemkost.webp" width="480" height="679" alt="Таблица удельной теплоёмкости веществ: 23 вещества, Дж/(кг · °C)" loading="lazy"><span>Удельная теплоёмкость</span></a></li>
+    <li id="kolichestvo-teploty-plavlenie"><a href="kolichestvo-teploty-plavlenie.pdf" download><img src="kolichestvo-teploty-plavlenie.webp" width="480" height="679" alt="Таблицы: плавление, кипение, сгорание топлива: Температуры и удельная теплота" loading="lazy"><span>Плавление, кипение, сгорание</span></a></li>
+    <li id="kolichestvo-teploty-grafik"><a href="kolichestvo-teploty-grafik.pdf" download><img src="kolichestvo-teploty-grafik.webp" width="480" height="679" alt="График: лёд, вода, пар: Семь вопросов по графику с ответами" loading="lazy"><span>График плавления и кипения</span></a></li>
+    <li id="kolichestvo-teploty-zapolni"><a href="kolichestvo-teploty-zapolni.pdf" download><img src="kolichestvo-teploty-zapolni.webp" width="480" height="679" alt="Количество теплоты: заполни таблицу: 12 строк с ответами" loading="lazy"><span>Заполни таблицу</span></a></li>
+    <li id="kolichestvo-teploty-zadachi"><a href="kolichestvo-teploty-zadachi.pdf" download><img src="kolichestvo-teploty-zadachi.webp" width="480" height="679" alt="Задачи на количество теплоты, 8 класс: Восемь задач с решением" loading="lazy"><span>Задачи</span></a></li>
+    <li id="kolichestvo-teploty-zadachi-2"><a href="kolichestvo-teploty-zadachi-2.pdf" download><img src="kolichestvo-teploty-zadachi-2.webp" width="480" height="679" alt="Задачи на тепловой баланс посложнее: Смешивание, лёд, мощность чайника" loading="lazy"><span>Задачи посложнее</span></a></li>
+    <li id="kolichestvo-teploty-laboratornaya-1"><a href="kolichestvo-teploty-laboratornaya-1.pdf" download><img src="kolichestvo-teploty-laboratornaya-1.webp" width="480" height="679" alt="Лабораторная: смешивание воды, 8 класс: Бланк с таблицей и выводом" loading="lazy"><span>Лабораторная: смешивание воды</span></a></li>
+    <li id="kolichestvo-teploty-laboratornaya-2"><a href="kolichestvo-teploty-laboratornaya-2.pdf" download><img src="kolichestvo-teploty-laboratornaya-2.webp" width="480" height="679" alt="Лабораторная: удельная теплоёмкость тела: Бланк с калориметром и цилиндром" loading="lazy"><span>Лабораторная: теплоёмкость тела</span></a></li>
+    <li id="kolichestvo-teploty-kartochki"><a href="kolichestvo-teploty-kartochki.pdf" download><img src="kolichestvo-teploty-kartochki.webp" width="480" height="679" alt="Карточки: количество теплоты: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="kolichestvo-teploty-verno"><a href="kolichestvo-teploty-verno.pdf" download><img src="kolichestvo-teploty-verno.webp" width="480" height="679" alt="Верно или неверно: тепловые явления: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="kolichestvo-teploty-samostoyatelnaya"><a href="kolichestvo-teploty-samostoyatelnaya.pdf" download><img src="kolichestvo-teploty-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: количество теплоты: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="kolichestvo-teploty-kontrolnaya"><a href="kolichestvo-teploty-kontrolnaya.pdf" download><img src="kolichestvo-teploty-kontrolnaya.webp" width="480" height="679" alt="Контрольная: тепловые явления, 8 класс: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Не переводят граммы в килограммы: 500 г = 0,5 кг.</li>
+    <li>Берут конечную температуру вместо разности.</li>
+    <li>Забывают о плавлении: лёд при 0 °C ещё нужно растопить, а потом греть воду.</li>
+    <li>Берут для льда теплоёмкость воды. У льда она вдвое меньше: 2100.</li>
+    <li>Смешивают q, λ и L: это теплота сгорания, плавления и парообразования.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>В чём измеряется количество теплоты?</h3>
+  <p>В джоулях. Ещё пользуются калориями: 1 кал ≈ 4,19 Дж.</p>
+  <h3>Что такое удельная теплоёмкость?</h3>
+  <p>Это теплота, которая нужна, чтобы нагреть 1 кг вещества на 1 °C.</p>
+  <h3>Почему Q бывает со знаком минус?</h3>
+  <p>Так показывают, что тело отдаёт теплоту: конечная температура ниже начальной.</p>
+  <h3>Можно ли считать температуру в кельвинах?</h3>
+  <p>Да. Разность температур в градусах Цельсия и в кельвинах одинаковая.</p>
+  <h3>Чем количество теплоты отличается от температуры?</h3>
+  <p>Температура показывает, насколько тело нагрето. Теплота – это переданная энергия, она зависит ещё от массы и вещества.</p>
+  <p>Рядом: <a href="../zakon-oma/">закон Ома</a>, <a href="../plotnost-veshchestv/">плотность веществ</a>, <a href="../sila-arhimeda/">сила Архимеда</a>, <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку с формулами и таблицу теплоёмкости: они нужны на каждом уроке темы.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/teplota-stranica.js"></script>
+</body>
+</html>
