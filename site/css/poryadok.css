@@ -1,0 +1,31 @@
+#poryadok:not([data-gotovo]) { min-height: 990px; }
+#poryadok { overflow-wrap: anywhere; }
+#poryadok .sostav-vybor { grid-template-columns: repeat(auto-fit,minmax(min(100%,136px),1fr)); }
+#poryadok :is(input,select,label,.btn) { min-width: 0; max-width: 100%; }
+#poryadok .btn { white-space: normal; line-height: 1.25; padding: 8px 11px; margin: 0; }
+#pd-keys { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 5px; margin-top: 8px; }
+#pd-keys .btn, #tr-pole .btn { font-size: 1.25rem; padding: 0; min-height: 42px; }
+#pd-itog { margin-bottom: 14px; }
+#pd-itog .sostav-knopki { margin-top: 12px; }
+#pd-itog [aria-pressed=true] { text-decoration: underline; }
+#poryadok .hint { margin: 10px 0; }
+.pd-line { padding: .82em 0 .25em; line-height: 1.35; font-size: clamp(1.12rem, 5vw, 1.6rem); font-weight: 700; }
+.pd-op { display: inline-block; position: relative; text-align: center; min-width: 1.18em; }
+.pd-op sup { position: absolute; top: -1.1em; left: 0; width: 100%; font-size: .59em; line-height: 1; }
+#pd-itog .pd-line { white-space: nowrap; overflow-x: auto; margin-bottom: 6px; }
+#pd-tr { text-align: center; }
+#pd-tr label { text-align: left; }
+#tr-pole { font-size: 1.2rem; font-weight: bold; margin: 12px 0; }
+#tr-pole .pd-line { padding: 0; line-height: 1.3; }
+#tr-pole .pd-op { min-width: 42px; margin: 24px 3px 0; }
+#tr-pole .btn { width: 42px; }
+#tr-varianty:not([hidden]), #tr-knopki { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#tr-otvet { min-height: 1.5em; font-weight: bold; }
+#tr-itog { margin-bottom: 14px; }
+.pd-table { overflow-x: auto; }
+@media (max-width: 570px) {
+  #pd-keys { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  #poryadok .sostav { padding: 10px; }
+  #pd-itog { padding: 8px; }
+  #poryadok:not([data-gotovo]) { min-height: 1190px; }
+}

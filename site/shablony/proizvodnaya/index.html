@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Производная: таблица, правила и калькулятор | Книжкой</title>
+<meta name="description" content="Найдите производную функции с разбором по шагам, её значение в точке и уравнение касательной. Таблица формул и задания с ответами для печати на А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/proizvodnaya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/proizvodnaya/">
+<meta property="og:title" content="Производная: таблица, правила и калькулятор">
+<meta property="og:description" content="Найдите производную функции с разбором по шагам, её значение в точке и уравнение касательной. Таблица формул и задания с ответами для печати на А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-proizvodnaya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Производная: таблица, правила и калькулятор","item":"https://xn--f1adebcpk.xn--p1ai/shablony/proizvodnaya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Производная: таблица, правила и калькулятор</h1>
+  <p>Производная показывает, как быстро меняется функция в данной точке. Введите функцию, чтобы увидеть решение по шагам и найти наклон касательной.</p>
+  <p class="sk-formula">(x<sup>n</sup>)′ = n · x<sup>n − 1</sup> при натуральном n ≥ 2</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#kasatelnaya">касательная</a>, <a href="#nuli">нули производной</a>, <a href="#pravila">правила</a>, <a href="#tablica">таблица</a>, <a href="#listy">листы А4</a>.</p>
+<div id="proizvodnaya" class="sk-stroka">
+  <h2 id="kalkulyator">Найти производную функции</h2>
+  <div class="sostav">
+<div class="sostav-vybor"><label>Функция f(x) <input id="pz-f" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120" value="x³−3x+2"></label></div>
+<p class="hint">Введите степень через ^, корень через √ или sqrt. Можно писать 2x и ln x. Заключайте длинный знаменатель в скобки. Углы задавайте в радианах.</p>
+    <div class="sk-primery" id="pz-buttons"><button type="button" class="btn" data-t="x^3 − 5x + 2">x<sup>3</sup> − 5x + 2</button><button type="button" class="btn" data-t="sin(2x)">sin(2x)</button><button type="button" class="btn" data-t="x*ln x">x · ln(x)</button><button type="button" class="btn" data-t="(x+1)/(x−1)">(x + 1)/(x − 1)</button><button type="button" class="btn" data-t="√(x²+1)">√(x<sup>2</sup> + 1)</button><button type="button" class="btn" data-t="e^(3x)">e<sup>3x</sup></button><button type="button" class="btn" data-t="x^x">x<sup>x</sup></button><button type="button" class="btn" data-t="x³−3x+2">x<sup>3</sup> − 3x + 2</button></div>
+    <div id="pz-out" class="sostav-otvet" role="status"></div>
+<p class="hint">Формула действует там, где исходная функция и все шаги дифференцирования определены. Границы области проверяйте отдельно.</p>
+  </div>
+  <h2 id="kasatelnaya">Значение в точке и уравнение касательной</h2>
+  <div class="sostav">
+<div class="sostav-vybor"><label>Координата x₀ <input id="pz-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1"></label></div>
+    <div id="pz-point" class="sostav-otvet" role="status"></div>
+  </div>
+  <p class="sk-formula">y = f(x₀) + f′(x₀) · (x − x₀)</p>
+  <p>Оба значения берём при одном и том же x₀. Первое задаёт высоту точки касания, второе – наклон прямой.</p>
+  <h2 id="nuli">Где производная равна нулю</h2>
+  <p>Введите вверху многочлен с целыми коэффициентами до третьей степени. В каждой найденной точке касательная горизонтальна.</p>
+  <div class="sostav">
+    <div id="pz-roots" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+<div id="pz-quiz"></div>
+  </div>
+</div>
+  <h2 id="smysl">Что означает производная</h2>
+  <p>Пусть координата тележки через t секунд равна t<sup>2</sup> метров. Между второй и третьей секундами тележка проходит 9 − 4 = 5 м. Её средняя скорость за эту секунду равна 5 м/с.</p>
+  <p>А что показал бы спидометр ровно в момент t = 2? Производная координаты равна 2t. Подставляем 2 и получаем мгновенную скорость 4 м/с.</p>
+  <p>На графике та же четвёрка задаёт наклон касательной. Если на этой прямой сдвинуться на единицу вправо, высота увеличится на четыре единицы.</p>
+  <p class="sk-formula">f(x) = x<sup>2</sup>, f(2) = 4, f′(2) = 4. Касательная y = 4x − 4</p>
+  <h2 id="pravila">Правила дифференцирования</h2>
+  <p>Посмотрите, какое действие вы сделали бы последним при вычислении функции. С него и начните выбор правила. Буквы u и v обозначают функции от x.</p>
+<h3>Сумма и разность</h3>
+  <p class="sk-formula">(u + v)′ = u′ + v′,   (u − v)′ = u′ − v′</p>
+  <p>Возьмите производную каждого слагаемого со своим знаком. Число перед x остаётся множителем, а отдельная постоянная даёт ноль.</p>
+  <p class="sk-formula">(x<sup>3</sup> − 5x + 2)′ = 3x<sup>2</sup> − 5</p>
+<h3>Произведение</h3>
+  <p class="sk-formula">(u · v)′ = u′ · v + u · v′</p>
+  <p>В первом слагаемом замените x на его производную 1 и оставьте ln x. Во втором сохраните x и умножьте его на 1/x. При x &gt; 0 это даёт единицу.</p>
+  <p class="sk-formula">(x · ln(x))′ = ln(x) + 1</p>
+<h3>Частное</h3>
+  <p class="sk-formula">(u/v)′ = (u′ · v − u · v′)/v<sup>2</sup>,   v ≠ 0</p>
+  <p>У числителя x + 1 и знаменателя x − 1 производные равны единице. Наверху остаётся (x − 1) − (x + 1) = −2. Внизу возведите в квадрат весь знаменатель. Точка x = 1 исключена.</p>
+  <p class="sk-formula">((x + 1)/(x − 1))′ = −2/(x − 1)<sup>2</sup></p>
+<h3>Сложная функция</h3>
+  <p class="sk-formula">(f(u(x)))′ = f′(u(x)) · u′(x)</p>
+  <p>В sin(2x) сначала удваивают x, затем берут синус. При дифференцировании начните с синуса. Получится cos(2x). Теперь умножьте на производную внутреннего выражения 2x.</p>
+  <p class="sk-formula">(sin(2x))′ = 2 · cos(2x)</p>
+  <p>В показательной функции с основанием e сохраняется вся степень. Дополнительный множитель даёт производная показателя.</p>
+  <p class="sk-formula">(e<sup>3x</sup>)′ = 3e<sup>3x</sup></p>
+  <h2 id="tablica">Таблица производных элементарных функций</h2>
+  <p>В тригонометрических формулах угол измеряют в радианах. В строке со степенью показатель n постоянный.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets sk-formuly">
+    <thead><tr><th>Функция</th><th>Производная</th><th>Условие</th></tr></thead>
+    <tbody>
+      <tr><td>c – постоянная</td><td>0</td><td>Все x</td></tr>
+      <tr><td>x</td><td>1</td><td>Все x</td></tr>
+      <tr><td>x<sup>n</sup></td><td>n · x<sup>n − 1</sup></td><td>Для целых n ≥ 2 – все x</td></tr>
+      <tr><td>1/x</td><td>−1/x<sup>2</sup></td><td>x ≠ 0</td></tr>
+      <tr><td>√x</td><td>1/(2√x)</td><td>x &gt; 0</td></tr>
+      <tr><td>e<sup>x</sup></td><td>e<sup>x</sup></td><td>Все x</td></tr>
+      <tr><td>a<sup>x</sup></td><td>a<sup>x</sup> · ln a</td><td>a &gt; 0</td></tr>
+      <tr><td>ln x</td><td>1/x</td><td>x &gt; 0</td></tr>
+      <tr><td>lg x</td><td>1/(x · ln 10)</td><td>x &gt; 0</td></tr>
+      <tr><td>sin x</td><td>cos x</td><td>Все x</td></tr>
+      <tr><td>cos x</td><td>−sin x</td><td>Все x</td></tr>
+      <tr><td>tg x</td><td>1/(cos x)<sup>2</sup></td><td>cos x ≠ 0</td></tr>
+      <tr><td>ctg x</td><td>−1/(sin x)<sup>2</sup></td><td>sin x ≠ 0</td></tr>
+      <tr><td>arcsin x</td><td>1/√(1 − x<sup>2</sup>)</td><td>−1 &lt; x &lt; 1</td></tr>
+      <tr><td>arccos x</td><td>−1/√(1 − x<sup>2</sup>)</td><td>−1 &lt; x &lt; 1</td></tr>
+      <tr><td>arctg x</td><td>1/(1 + x<sup>2</sup>)</td><td>Все x</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="rost">Возрастание, убывание и максимум</h2>
+  <p>Если на интервале f′(x) &gt; 0, функция возрастает. Если f′(x) &lt; 0, она убывает. В точке непрерывности переход от плюса к минусу даёт местный максимум, от минуса к плюсу – местный минимум.</p>
+  <p class="sk-formula">(x<sup>3</sup> − 3x + 2)′ = 3x<sup>2</sup> − 3</p>
+  <p>Приравняйте производную к нулю. Получится x<sup>2</sup> = 1. Проверьте знак слева от −1, между −1 и 1 и справа от 1.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Пробное x</th><th>f′(x)</th><th>Ход графика</th></tr></thead>
+    <tbody>
+      <tr><td>−2</td><td>9</td><td>Вверх</td></tr>
+      <tr><td>0</td><td>−3</td><td>Вниз</td></tr>
+      <tr><td>2</td><td>9</td><td>Вверх</td></tr>
+    </tbody>
+  </table></div>
+  <p>При x = −1 график поворачивает вниз. Это местный максимум, f(−1) = 4. При x = 1 он поворачивает вверх, f(1) = 0. Чтобы найти наибольшее значение непрерывной функции на отрезке, сравните также значения на концах и во внутренних точках, где производной нет.</p>
+  <h2 id="oshibki">Где легко ошибиться</h2>
+  <ul>
+    <li>Потерять скобки. У −x<sup>2</sup> производная −2x, а у (−x)<sup>2</sup> она равна 2x.</li>
+    <li>Перемножить производные. В произведении x · x каждое из двух слагаемых даёт x, вместе получается 2x.</li>
+    <li>Забыть минус у косинуса. Из cos(3x) получается −3 · sin(3x).</li>
+    <li>Сократить x/x и подставить ноль. В исходной дроби на ноль делить нельзя.</li>
+  </ul>
+  <h2 id="listy">Производная на листах А4</h2>
+  <p>Распечатайте таблицу и памятку. Начните с сумм, затем выберите задания на разные правила или на касательную. Ответы к каждому набору идут на второй странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="proizvodnaya-pravila"><a href="proizvodnaya-pravila.pdf" download><img src="proizvodnaya-pravila.webp" width="480" height="679" alt="Правила дифференцирования: Шесть правил с вычислениями и подсказками" loading="lazy"><span>Памятка от суммы до касательной</span></a></li>
+    <li id="proizvodnaya-tablica"><a href="proizvodnaya-tablica.pdf" download><img src="proizvodnaya-tablica.webp" width="480" height="679" alt="Таблица производных функций: Степени, корень, логарифмы и тригонометрические функции в трёх столбцах" loading="lazy"><span>Функции, производные и ограничения</span></a></li>
+    <li id="proizvodnaya-summa"><a href="proizvodnaya-summa.pdf" download><img src="proizvodnaya-summa.webp" width="480" height="679" alt="Производные простых сумм: Степени, слагаемые с корнем, синусом и логарифмом" loading="lazy"><span>Восемь сумм и разностей с ответами</span></a></li>
+    <li id="proizvodnaya-slozhnaya"><a href="proizvodnaya-slozhnaya.pdf" download><img src="proizvodnaya-slozhnaya.webp" width="480" height="679" alt="Сложная функция, произведение и частное: Восемь функций со скобками и дробями, решения для сверки" loading="lazy"><span>Выбери правило и найди производную</span></a></li>
+    <li id="proizvodnaya-kasatelnaya"><a href="proizvodnaya-kasatelnaya.pdf" download><img src="proizvodnaya-kasatelnaya.webp" width="480" height="679" alt="Уравнение касательной к графику: Функции и абсциссы точек касания, на втором листе значения и прямые" loading="lazy"><span>Касательные в восьми точках</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как читать f′(x)?</h3>
+  <p>«Эф штрих от икс». Штрих обозначает первую производную. Для значения в конкретной точке вместо x подставьте её координату.</p>
+  <h3>Почему производная числа равна нулю?</h3>
+  <p>При любом изменении x значение постоянной остаётся прежним. Её график – горизонтальная прямая.</p>
+  <h3>Как найти производную по определению?</h3>
+  <p>Вычислите (f(x + h) − f(x))/h при h ≠ 0 и найдите предел при h, стремящемся к нулю. Если существует конечный предел, он и есть f′(x).</p>
+  <h3>Что делать, когда x и в основании, и в показателе?</h3>
+  <p>При x &gt; 0 запишите y = x<sup>x</sup> и ln y = x · ln x. Тогда y′/y = ln x + 1, откуда y′ = x<sup>x</sup> · (ln x + 1).</p>
+  <h3>Всегда ли ноль производной означает экстремум?</h3>
+  <p>У x<sup>3</sup> производная 3x<sup>2</sup> обращается в ноль при x = 0. С обеих сторон она положительна, поэтому функция продолжает расти.</p>
+  <h3>Как ввести дробь и десятичное число?</h3>
+  <p>Пишите (x+1)/(x−1). Для коэффициента в половину подойдут записи (1/2)x и 0,5x.</p>
+  <p>Рядом: <a href="../uravneniya/">Уравнения</a>, <a href="../diskriminant/">Дискриминант</a>, <a href="../formuly-sokrashchennogo-umnozheniya/">Формулы сокращённого умножения</a>.</p>
+  <div class="cta">
+    <p>Сохраните таблицу производных, чтобы сверяться при решении задач.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/proizvodnaya-stranica.js"></script>
+</body>
+</html>

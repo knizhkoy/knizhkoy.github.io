@@ -1,0 +1,23 @@
+#vremgl:not([data-gotovo]) { min-height: 875px; }
+#vremgl .sostav-vybor { grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); }
+#vremgl label, #vg-word, #vg-mode { min-width: 0; max-width: 100%; }
+#vg-mode { width: 100%; }
+.vg-scroll { overflow-x: auto; max-width: 100%; }
+.vg-scroll table { width: 100%; }
+#vg-answer table { font-size: 1rem; }
+#vg-answer td { overflow-wrap: anywhere; }
+#vg-answer td:first-child:not([colspan]) { width: 35%; }
+#vg-answer caption { text-align: left; font-weight: 600; padding-bottom: .4em; }
+#vg-answer table + p { margin-top: .5em; }
+#vremgl .sostav-knopki, #vg-tr .sostav-knopki { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+#vg-tr { overflow-wrap: anywhere; }
+#vg-tr [hidden] { display: none; }
+#vg-tr .btn, #vremgl .btn { white-space: normal; max-width: 100%; }
+#tr-pole { font-size: 1.25em; }
+#tr-otvet:empty { display: none; }
+@media (max-width: 480px) {
+  #vg-answer { padding: 8px; }
+  #vg-answer table { font-size: .94rem; }
+  #vremgl .btn { padding: 5px 8px; }
+  #vg-mode { font-size: .9rem; }
+}

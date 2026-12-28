@@ -90,7 +90,12 @@ export const TYPES={
  'vidy-sporta':['table','cards','quiz','match'],
  'muzykalnye-instrumenty':['table','cards','quiz','match'],
  'porody-sobak-dlya-detey':['table','cards','quiz','match'],
- 'ovoshchi-i-frukty-dlya-detey':['table','cards','quiz','match']
+ 'ovoshchi-i-frukty-dlya-detey':['table','cards','quiz','match'],
+ 'velikie-polkovodcy-rossii':['table','cards','quiz','match'],
+ 'cvety-nazvaniya-dlya-detey':['table','cards','quiz','match'],
+ 'prirodnye-yavleniya-dlya-detey':['table','cards','quiz','match'],
+ 'zhivotnye-afriki-dlya-detey':['table','cards','quiz','match'],
+ 'zapovedniki-rossii-4-klass':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

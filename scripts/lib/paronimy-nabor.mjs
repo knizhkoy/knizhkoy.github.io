@@ -3,7 +3,7 @@ import { T,levo,pole,liniya,listy,OTV,pamyatka,abzac } from './chasti-lista.mjs'
 import { dva,nabor } from './shkola-listy.mjs';
 import { text } from './listy.mjs';
 
-const title=(name,hint)=>[T(name,105,18,7.2),T(hint,105,26,4.5)];
+const title=(name,hint)=>[T(name,105,18,7.2),T(hint,105,26,4.6)];
 const find=w=>vse.find(r=>r.some(x=>x.w===w));
 const small=[
  'абонент адресат благодарный гарантийный глинистый дождевой жёсткий запасный каменный костный лесной ледовый',
@@ -44,7 +44,7 @@ function tasks(i,answers) {
       const right=Number(positions[i][k])?second.slice().reverse():second;
       if(answers) {
         out.push(levo(second.map(t=>t.c[0]).join('  –  '),26,y,4.8,{c:OTV}),
-          levo('Ещё вариант – '+second.map(t=>t.c[1]).join(', ')+'.',26,y+9,4.3));
+          levo('Ещё вариант – '+second.map(t=>t.c[1]).join(', ')+'.',26,y+9,4.4));
       } else {
         out.push(levo(second.map(t=>t.w).join(', ')+'   +   '+right.map(tail).join(', '),26,y,4.7),
           liniya(26,y+11,195,y+11,0.25));
@@ -52,7 +52,7 @@ function tasks(i,answers) {
     } else {
       const q=bank.find(a=>a.x===x);
       if(answers){
-        out.push(levo(q.full,26,y,4.5,{c:OTV}),...abzac(x.w+' – '+x.m+'.',26,y+8,170,4.3).chasti);
+        out.push(levo(q.full,26,y,4.5,{c:OTV}),...abzac(x.w+' – '+x.m+'.',26,y+8,170,4.4).chasti);
       } else {
         out.push(levo(i===3?q.gap.replace('_____',b.w):q.gap,26,y,4.5));
         if(i<2) out.push(levo(words.map(t=>t.w).join(' / '),26,y+10,4.4));
@@ -67,7 +67,7 @@ const memo=()=>pamyatka('Как выбрать пароним',[
   ['Проверь вопрос',['Кого одевают? Что надевают? Проверь себя обратным действием.',['Одеть брата – раздеть брата','Надеть свитер – снять свитер']]],
   ['Посмотри на предлог',['Когда говоришь о цене поездки, проверь, есть ли перед словом «проезд» предлог «за».',['Оплатить проезд','Заплатить за проезд']]],
   ['Разверни слово в объяснение',['Эффектный костюм сразу замечают. Эффективный способ даёт нужный результат. Что важно в твоей фразе – впечатление или результат?']],
-  ['Проверь окончание',['Прочитай предложение с заменой. Удачный снимок, удачная находка, удачное выступление.']]
+  ['Проверь окончание',['Прочитай предложение с заменой. Удачный снимок, удачная находка, удачное выступление. В ответе запиши слово в той форме, которая нужна в предложении.',['Удачный день – удачливый рыбак']]]
 ]);
 const sheets=[
  {id:'slovarik',n:'Словарик паронимов на двух листах',alt:'Два столбца с 24 парами слов и сочетаниями',t:'24 пары для запоминания',listy:listy(()=>dictionary(0),()=>dictionary(1))},

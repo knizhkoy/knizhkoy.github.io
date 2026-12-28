@@ -86,7 +86,7 @@ if (!only || only === 'komplekty') {
     doc.setTitle(`Задания для детей: ${age}`);
     const answers = [];
     for (const [file, tasks, keys] of list) {
-      const src = await PDFDocument.load(readFileSync(`${file.startsWith('raskraski/') ? '../knizhkoy-pdf' : 'site/shablony'}/${file}.pdf`));
+      const src = await PDFDocument.load(readFileSync([`site/shablony/${file}.pdf`, `../knizhkoy-pdf/${file}.pdf`].find((p) => existsSync(p))));
       for (const p of await doc.copyPages(src, tasks.map((n) => n - 1))) doc.addPage(p);
       if (keys) answers.push([src, keys]);
     }

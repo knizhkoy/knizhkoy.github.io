@@ -6,7 +6,8 @@ import { posix } from 'node:path';
 
 const PDF = '../knizhkoy-pdf/';
 const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'matematicheskie-raskraski',
-  'cepi-pitaniya', 'podelki-na-8-marta', 'proekt-professii', 'semeynye-tradicii', 'prirodnye-zony', 'proekt-moya-semya', 'rebusy', 'proekt-krasnaya-kniga', 'professii-dlya-detey', 'razvitie-rechi'];
+  'cepi-pitaniya', 'podelki-na-8-marta', 'proekt-professii', 'semeynye-tradicii', 'prirodnye-zony', 'proekt-moya-semya', 'rebusy', 'proekt-krasnaya-kniga', 'professii-dlya-detey', 'razvitie-rechi',
+  'maski', 'raskraski-po-nomeram', 'soedini-po-tochkam', 'skvishi-iz-bumagi', 'cvety-iz-bumagi', 'bukvy-dlya-vyrezaniya', 'zhivotnye-severa', 'risunok-professii', 'zimuyushchie-pticy', 'risunok-k-skazke', 'pereletnye-pticy'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

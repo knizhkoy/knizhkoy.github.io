@@ -32,7 +32,7 @@ function show() {
   for (const b of form.querySelectorAll('[data-tale]')) b.setAttribute('aria-pressed', String(String(TALES[b.dataset.tale].slice().sort()) === String(chosen().sort())));
 }
 const load = async (name) => {
-  const r = await fetch(new URL(`../shablony/maski/${name}.pdf`, import.meta.url));
+  const r = await fetch(new URL(`../${name.includes('/') ? 'shablony' : 'pdf'}/maski/${name}.pdf`, import.meta.url)); // большие и половинки лежат на сайте, готовые листы – в /pdf/
   if (!r.ok) throw new Error(name);
   return r.arrayBuffer();
 };

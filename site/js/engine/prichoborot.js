@@ -29,7 +29,7 @@ function parse(line) {
     : extra ? 'Оборот перед существительным указывает на причину. '+extra
     : after ? 'Оборот стоит после существительного «'+head+'».'
     : 'Оборот стоит перед существительным «'+head+'» и просто описывает предмет.';
-  const reason = rule+' '+['Запятые не нужны.',tag.startsWith('[') ? 'После оборота нужна запятая.' : 'Перед оборотом нужна запятая. В конце предложения ставим точку.','В середине предложения нужны две запятые.'][count];
+  const reason = rule+' '+['Запятые не нужны.',tag.startsWith('[') ? 'После оборота нужна запятая.' : 'Перед оборотом нужна запятая. В конце предложения ставим точку.','Оборот находится внутри предложения. Нужны две запятые.'][count];
   return {tag,head,group,sentence,part,question,count,reason,active:forma(part).active};
 }
 export const primery = slova.map(parse);
@@ -99,7 +99,7 @@ export function razbor(raw) {
 
 export const zadaniya = primery.flatMap((q,i)=>{
   const plain=q.sentence.replace(/,/g,'');
-  const a={q,pole:plain,ask:'Сколько запятых нужно поставить?',choices:['Ни одной','Одну','Две'],index:q.count,why:q.reason};
+  const a={q,pole:plain,ask:'Сколько запятых нужно поставить?'+(q.reason.includes('указывает на причину')?' Передай смысл причины.':q.count===0?' Оборот только описывает предмет.':''),choices:['Ни одной','Одну','Две'],index:q.count,why:q.reason};
   const withHead=q.tag.indexOf('{')<q.tag.indexOf('[')?q.head+' '+q.group:q.group+' '+q.head;
   const b=i%3===0
     ? {ask:'К какому слову относится оборот?',choices:[q.head,q.part,q.group.split(' ').filter(w=>w!==q.part).pop()],index:0,why:'От слова «'+q.head+'» задаём вопрос к признаку. Само это слово в оборот не входит.'}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Логарифмы: свойства, формулы и калькулятор | Книжкой</title>
+<meta name="description" content="Найдите логарифм, число или основание с решением по шагам. Сложение и вычитание логарифмов, уравнения с проверкой ОДЗ, таблица свойств и задания для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/logarifmy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/logarifmy/">
+<meta property="og:title" content="Логарифмы: свойства, формулы и калькулятор">
+<meta property="og:description" content="Найдите логарифм, число или основание с решением по шагам. Сложение и вычитание логарифмов, уравнения с проверкой ОДЗ, таблица свойств и задания для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-logarifmy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Логарифмы: свойства, формулы и калькулятор","item":"https://xn--f1adebcpk.xn--p1ai/shablony/logarifmy/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Логарифмы: свойства, формулы и калькулятор</h1>
+  <p>В какую степень нужно возвести 2, чтобы получить 8? Так как 2 · 2 · 2 = 8, ответ равен 3. Этот показатель и называют логарифмом восьми по основанию два.</p>
+  <p class="sk-formula">log<sub>a</sub> b = c означает, что a<sup>c</sup> = b</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#summa">сумма и разность</a>, <a href="#uravneniya">уравнение</a>, <a href="#svoystva">таблица свойств</a>, <a href="#perehod">смена основания</a>, <a href="#listy">листы А4</a>.</p>
+<div id="logarifmy">
+  <h2 id="kalkulyator">Калькулятор логарифмов</h2>
+  <div class="sostav">
+<label>Что найти <select id="lo-mode"><option value="log" selected>Логарифм</option><option value="number">Число</option><option value="base">Основание</option></select></label>
+<p id="lo-form" class="sk-formula"></p>
+<div class="sostav-vybor"><div style="min-width:0"><label>Основание a <input id="lo-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label></div><div style="min-width:0"><label>Аргумент b <input id="lo-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8"></label></div><div style="min-width:0"><label>Показатель c <input id="lo-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div></div>
+<div id="lo-quick">    <div class="sk-primery" id="lo-btn"><button type="button" class="btn" data-t="2">2</button><button type="button" class="btn" data-t="10">10 (lg)</button><button type="button" class="btn" data-t="e">e (ln)</button></div></div>
+<p class="hint">Введите целое число, десятичную дробь через запятую или обыкновенную дробь вида 2/3. В поле основания можно написать e.</p>
+    <div id="lo-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:8em">Загружаем…</p></div>
+  </div>
+  <h2 id="summa">Сложение и вычитание логарифмов</h2>
+  <p>У обоих логарифмов одно основание. Для суммы перемножьте аргументы, для разности разделите первый на второй.</p>
+  <div class="sostav">
+<label>Действие <select id="lo-op"><option value="sum" selected>Сложить</option><option value="diff">Вычесть</option></select></label>
+<div class="sostav-vybor"><div style="min-width:0"><label>Основание a <input id="lo-sa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label></div><div style="min-width:0"><label>Первый аргумент b <input id="lo-sb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6"></label></div><div style="min-width:0"><label>Второй аргумент d <input id="lo-sd" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4/3"></label></div></div>
+    <div id="lo-sout" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="uravneniya">Логарифмическое уравнение с проверкой ОДЗ</h2>
+  <div class="sostav">
+  <p class="sk-formula">log<sub>a</sub> (kx + m) = c</p>
+<div class="sostav-vybor"><div style="min-width:0"><label>Основание a <input id="lo-ua" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label></div><div style="min-width:0"><label>Показатель c <input id="lo-uc" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div><div style="min-width:0"><label>Коэффициент k <input id="lo-uk" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div><div style="min-width:0"><label>Слагаемое m <input id="lo-um" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-1"></label></div></div>
+    <div id="lo-uout" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav" id="lo-quiz"></div>
+</div>
+  <h2 id="smysl">Что такое логарифм на пальцах</h2>
+  <p>Сложите полоску бумаги пополам. Получится два слоя. Сложите ещё раз – четыре, потом восемь, потом шестнадцать. Число слоёв каждый раз удваивается.</p>
+  <p>Если известно число сгибов, возведите двойку в эту степень. Если известно, что слоёв 16, найдите число сгибов по логарифму. Получится log<sub>2</sub> 16 = 4.</p>
+  <p>Показатель бывает и отрицательным. Чтобы от единицы дойти до 1/8, нужно три раза разделить её на 2. Поэтому 2<sup>−3</sup> = 1/8 и log<sub>2</sub> (1/8) = −3.</p>
+  <h2 id="odz">Область допустимых значений (ОДЗ)</h2>
+  <p>Перед вычислением проверьте основание a и аргумент b. Аргумент – всё выражение под знаком логарифма.</p>
+  <ul>
+    <li>a &gt; 0. Тогда степень определена при любом действительном показателе.</li>
+    <li>a ≠ 1. Какой показатель ни возьмите, единица в этой степени останется единицей. Выбрать единственный показатель не получится.</li>
+    <li>b &gt; 0. Положительное основание в любой степени даёт положительное число. Поэтому нельзя взять логарифм нуля или отрицательного числа.</li>
+  </ul>
+  <h2 id="svoystva">Свойства логарифмов и формулы</h2>
+  <p>В таблице b и d положительны. Для оснований a и t действуют оба условия из ОДЗ. Показатель r может быть любым действительным числом.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Свойство</th><th>Формула</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>Единица</td><td>log<sub>a</sub> 1 = 0</td><td>log<sub>7</sub> 1 = 0, потому что 7⁰ = 1</td></tr>
+      <tr><td>Само основание</td><td>log<sub>a</sub> a = 1</td><td>log<sub>5</sub> 5 = 1</td></tr>
+      <tr><td>Степень основания</td><td>log<sub>a</sub> (a<sup>r</sup>) = r</td><td>log<sub>3</sub> (3⁴) = 4</td></tr>
+      <tr><td>Основное тождество</td><td>a<sup>log<sub>a</sub> b</sup> = b</td><td>2<sup>log<sub>2</sub> 7</sup> = 7</td></tr>
+      <tr><td>Произведение</td><td>log<sub>a</sub> (bd) = log<sub>a</sub> b + log<sub>a</sub> d</td><td>log<sub>2</sub> (4 · 8) = 2 + 3 = 5</td></tr>
+      <tr><td>Частное</td><td>log<sub>a</sub> (b : d) = log<sub>a</sub> b − log<sub>a</sub> d</td><td>log<sub>3</sub> (81 : 9) = 4 − 2 = 2</td></tr>
+      <tr><td>Степень аргумента</td><td>log<sub>a</sub> (b<sup>r</sup>) = r · log<sub>a</sub> b</td><td>log<sub>2</sub> (4³) = 3 · 2 = 6</td></tr>
+      <tr><td>Корень</td><td>log<sub>a</sub> √b = ½ · log<sub>a</sub> b</td><td>log<sub>5</sub> √25 = ½ · 2 = 1</td></tr>
+      <tr><td>Новое основание</td><td>log<sub>a</sub> b = log<sub>t</sub> b : log<sub>t</sub> a</td><td>log<sub>8</sub> 32 = 5 : 3 = 5/3</td></tr>
+    </tbody>
+  </table></div>
+  <p>Откуда берётся правило для произведения? Запишите b = a<sup>u</sup> и d = a<sup>v</sup>. При умножении степеней с одинаковым основанием показатели складываются. Получаем bd = a<sup>u + v</sup>. Значит, логарифм произведения равен u + v.</p>
+  <h2 id="lg-ln">Десятичный и натуральный логарифмы</h2>
+  <p>У записи lg основание всегда 10. Например, lg 0,01 = −2, ведь 10<sup>−2</sup> = 0,01.</p>
+  <p>У записи ln основание равно числу e ≈ 2,71828. Поэтому ln e = 1, а ln 1 = 0. Обе записи встречаются на клавишах научного калькулятора.</p>
+  <h2 id="perehod">Переход к другому основанию</h2>
+  <p class="sk-formula">log<sub>a</sub> b = ln b : ln a = lg b : lg a</p>
+  <p>Если оба числа можно записать как степени двойки, выберите основание 2. Так, 8 = 2³, а 32 = 2⁵. В равенстве 8<sup>x</sup> = 32 получаем 2<sup>3x</sup> = 2⁵. Значит, 3x = 5 и x = 5/3.</p>
+  <p>Для log<sub>2</sub> 7 сначала оцените ответ. Из 2² &lt; 7 &lt; 2³ следует, что показатель лежит между 2 и 3. Теперь разделите ln 7 на ln 2. Получится примерно 2,80735.</p>
+  <p>При основании от нуля до единицы с ростом показателя степень убывает. Например, (1/2)² = 1/4, а (1/2)³ = 1/8. Число 1/5 лежит между ними, поэтому log<sub>1/2</sub> (1/5) тоже лежит между 2 и 3.</p>
+  <h2 id="kak-reshat">Как решать логарифмические уравнения</h2>
+  <p class="sk-formula">log<sub>3</sub> (7 − 2x) = 2</p>
+  <ol>
+    <li>Выпишите ОДЗ. Из 7 − 2x &gt; 0 получаем x &lt; 7/2. При делении на отрицательное число знак неравенства меняется.</li>
+    <li>Перейдите к степени по определению логарифма. Получится 7 − 2x = 3² = 9.</li>
+    <li>Вычтите 7 из обеих частей и разделите на −2. Тогда −2x = 2 и x = −1.</li>
+    <li>Подставьте корень в исходное выражение. Аргумент равен 7 − 2 · (−1) = 9 &gt; 0. Логарифм девяти по основанию три равен двум. Корень подходит.</li>
+  </ol>
+  <h2 id="gde">Где встречаются логарифмы</h2>
+  <p>На логарифмической шкале одинаковые шаги означают изменение величины в одно и то же число раз.</p>
+  <ul>
+    <li>Громкость звука мы оцениваем на слух. Уровень интенсивности звука измеряют в децибелах. Если интенсивность выросла в 10 раз, уровень вырос на 10 дБ.</li>
+    <li>Землетрясения сравнивают по магнитуде. На шкале Рихтера разница в одну единицу соответствует десятикратной разнице амплитуд при одинаковых условиях измерения.</li>
+    <li>Кислотность раствора описывают с помощью pH. При снижении pH с 5 до 4 активность ионов водорода возрастает в 10 раз.</li>
+  </ul>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают сумму и произведение. В общем случае log<sub>a</sub> (b + d) ≠ log<sub>a</sub> b + log<sub>a</sub> d. Сравните log<sub>2</sub> (4 + 4) = 3 и log<sub>2</sub> 4 + log<sub>2</sub> 4 = 4.</li>
+    <li>Меняют местами основание и аргумент. У log<sub>2</sub> 8 ответ 3, а у log<sub>8</sub> 2 ответ 1/3.</li>
+    <li>Теряют ограничение при объединении логарифмов. Произведение двух отрицательных чисел положительно, но каждый исходный логарифм при таких аргументах не определён.</li>
+  </ul>
+  <h2 id="listy">Логарифмы для печати</h2>
+  <p>Скачайте памятку или таблицу степеней. В каждом из трёх наборов заданий по десять строк. Решения напечатаны на второй странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="logarifmy-pamyatka"><a href="logarifmy-pamyatka.pdf" download><img src="logarifmy-pamyatka.webp" width="480" height="679" alt="Свойства логарифмов: Шесть правил от определения до смены основания" loading="lazy"><span>Памятка по формулам логарифмов</span></a></li>
+    <li id="logarifmy-stepeni"><a href="logarifmy-stepeni.pdf" download><img src="logarifmy-stepeni.webp" width="480" height="679" alt="Таблица степеней для логарифмов: Степени двойки, тройки, пятёрки и десятки от −4 до 8" loading="lazy"><span>Как найти показатель по таблице</span></a></li>
+    <li id="logarifmy-znacheniya"><a href="logarifmy-znacheniya.pdf" download><img src="logarifmy-znacheniya.webp" width="480" height="679" alt="Вычисление логарифмов: Десять логарифмов с проверкой возведением в степень" loading="lazy"><span>Найди показатель и проверь ответ</span></a></li>
+    <li id="logarifmy-deystviya"><a href="logarifmy-deystviya.pdf" download><img src="logarifmy-deystviya.webp" width="480" height="679" alt="Сумма и разность логарифмов: Десять выражений с одинаковыми основаниями и решения" loading="lazy"><span>Сложи или вычти логарифмы</span></a></li>
+    <li id="logarifmy-uravneniya"><a href="logarifmy-uravneniya.pdf" download><img src="logarifmy-uravneniya.webp" width="480" height="679" alt="Логарифмические уравнения с ОДЗ: Десять уравнений с линейным выражением под знаком логарифма" loading="lazy"><span>Реши уравнения и проверь ОДЗ</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как прочитать log<sub>4</sub> 16?</h3>
+  <p>«Логарифм шестнадцати по основанию четыре». Внизу пишут основание, после него – аргумент.</p>
+  <h3>Может ли ответ быть нулём?</h3>
+  <p>Да. Для любого допустимого основания это происходит ровно тогда, когда аргумент равен единице.</p>
+  <h3>Почему у логарифма получается дробь?</h3>
+  <p>Показатель степени может быть дробным. Например, 9<sup>1/2</sup> = √9 = 3, поэтому log<sub>9</sub> 3 = 1/2.</p>
+  <h3>Как найти число по логарифму?</h3>
+  <p>Возведите основание в известную степень. Если log<sub>5</sub> x = 3, то x = 5³ = 125.</p>
+  <h3>Как найти неизвестное основание?</h3>
+  <p>Если log<sub>x</sub> 16 = 2, то x² = 16. Из двух корней 4 и −4 подходит только положительный. При нулевом показателе проверьте, равен ли аргумент единице.</p>
+  <h3>Можно ли складывать логарифмы с разными основаниями?</h3>
+  <p>Да, но формула произведения требует общего основания. Например, log<sub>4</sub> 8 = 3/2 и log<sub>2</sub> 8 = 3. Их сумма равна 9/2.</p>
+  <p>Рядом: <a href="../uravneniya/">уравнения</a>, <a href="../drobi/">дроби</a>, <a href="../diskriminant/">дискриминант</a>.</p>
+  <div class="cta">
+    <p>Сохраните страницу, чтобы вернуться к формулам перед контрольной.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/logarifmy-stranica.js"></script>
+</body>
+</html>

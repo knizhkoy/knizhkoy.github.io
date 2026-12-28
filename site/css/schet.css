@@ -63,3 +63,28 @@
 .prichoborot-fraza {font-size:1.16em;line-height:1.9}
 .prichoborot-znak {color:#a31840;font-size:1.2em}
 .prichoborot-blok {margin:.75em 0;border-top:1px solid #ddc985;padding-top:.65em}
+#deeproborot {overflow-wrap:anywhere;min-width:0}
+#deeproborot .sostav-vybor>* {min-width:0}
+#deeproborot select,#deeproborot input {box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:1rem}
+#deeproborot select {text-overflow:ellipsis}
+#deeproborot .btn {white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto}
+#deeproborot #tr-varianty {display:flex;flex-wrap:wrap;gap:.55rem}
+#deeproborot #tr-pole {font-weight:700;font-size:1.12em}
+#deeproborot .deeproborot-sentence {font-size:1.15em;line-height:1.85;margin:.45em 0}
+#deeproborot .deeproborot-line {padding-bottom:.18em;background:repeating-linear-gradient(to right,#126658 0 9px,transparent 9px 12px,#126658 12px 14px,transparent 14px 17px) left bottom/100% 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#deeproborot .deeproborot-verb {color:#174889;border-bottom:3px double}
+#deeproborot .deeproborot-comma {color:#ac1747;font-weight:900}
+#deeproborot .deeproborot-item {padding:.65rem 0;border-bottom:1px solid #d8e2e0;line-height:1.6}
+#deeproborot .deeproborot-item:last-child {border-bottom:0}
+#deeproborot summary {cursor:pointer;font-weight:700;padding:.7rem 0}
+#deeproborot #de-result>div+div,#deeproborot #tr-itog>div+div {margin-top:.55em}
+.odnosostav-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+.article .odnosostav-box .btn { max-width:100%; height:auto; white-space:normal; overflow-wrap:anywhere; line-height:1.35 }
+.article .odnosostav-actions .btn { margin:0; text-align:left }
+.odnosostav-box { min-width:0; overflow-wrap:anywhere }
+.odnosostav-box u, .odnosostav-list u { text-underline-offset: .18em; text-decoration-skip-ink:none }
+.odnosostav-list { margin:12px 0; padding:12px 16px; border:1px solid #bbb; border-radius:8px; overflow-wrap:anywhere }
+.odnosostav-list summary { cursor:pointer; font-weight:700 }
+.odnosostav-list li { padding:8px 0; line-height:1.65 }
+.odnosostav-list li + li { border-top:1px solid #ddd }
+.odnosostav-list strong { font-weight:600 }

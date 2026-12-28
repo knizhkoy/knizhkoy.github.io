@@ -82,6 +82,11 @@ export const PAGES={
  'vidy-sporta':'Виды спорта',
  'muzykalnye-instrumenty':'Музыкальные инструменты',
  'porody-sobak-dlya-detey':'Породы собак для детей',
- 'ovoshchi-i-frukty-dlya-detey':'Овощи и фрукты для детей'
+ 'ovoshchi-i-frukty-dlya-detey':'Овощи и фрукты для детей',
+ 'velikie-polkovodcy-rossii':'Великие полководцы России',
+ 'cvety-nazvaniya-dlya-detey':'Цветы: названия и картинки',
+ 'prirodnye-yavleniya-dlya-detey':'Природные явления для детей',
+ 'zhivotnye-afriki-dlya-detey':'Животные Африки для детей',
+ 'zapovedniki-rossii-4-klass':'Заповедники России'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
