@@ -136,3 +136,7 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .pa-ris { max-width: 440px; } table.sheets.pa-t { width: auto; } table.sheets.pa-t th { text-transform: none; font-family: inherit; font-size: inherit; letter-spacing: 0; } table.sheets.pa-t td { text-align: left; } .pa-t td:last-child { white-space: nowrap; }
 .pa-polya.po-tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 480px) { table.sheets.pa-t :is(th, td) { padding: 6px 7px; } }
+.vk { position: relative; display: inline-block; line-height: 1; padding-top: .26em; white-space: nowrap; }
+.vm { white-space: nowrap; }
+.vk::before { content: ""; position: absolute; left: 0; right: 0; top: .14em; border-top: .07em solid; }
+.vk::after { content: ""; position: absolute; right: .01em; top: .06em; width: .17em; height: .17em; border: solid; border-width: .07em .07em 0 0; transform: rotate(45deg); }

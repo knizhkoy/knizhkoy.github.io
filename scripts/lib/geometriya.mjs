@@ -3,7 +3,7 @@ import { abzac, levo, liniya, OTV, pole, T, zadaniya, zagolovok } from './chasti
 import { lst } from './sistema-ur-nabor.mjs';
 import { shirina } from '../../site/js/engine/shirina.js';
 
-const SER = '#555'; const bez = (t) => t.replace(/[_^{}]/g, ''); const vlezet = (t, s, w, z) => Math.min(s, (w * s) / shirina(bez(t), s, z)); const imya = (n) => (n.includes(':') ? `${n}, ответы` : `${n}: ответы`);
+const SER = '#555'; const bez = (t) => t.replace(/[_^{}→]/g, ''); const vlezet = (t, s, w, z) => Math.min(s, (w * s) / shirina(bez(t), s, z)); const imya = (n) => (n.includes(':') ? `${n}, ответы` : `${n}: ответы`);
 /** Абзацы друг под другом: длинный отодвигает следующий. */
 export const potok = (st, x, y0, w, size, o = {}) => { const out = []; let y = y0; for (const s of st) { const a = abzac(s, x, y, w, size, o); out.push(...a.chasti); y = a.niz + 0.6; } return out; };
 /** Восемь чертежей на листе и ответы. Z: [вопрос, рисунок, ответ]; ris(рисунок, { x, y, k, … }) – части, shir(рисунок) – ширина в мм. */

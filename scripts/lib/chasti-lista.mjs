@@ -15,11 +15,11 @@ export const razbit = (t, w, size, zhirno) => { const st = ['']; for (const s of
 /** Абзац: { chasti, niz }. */
 export const abzac = (t, x, y, w, size, o = {}) => { const st = razbit(t, w, size, o.zhirno); const shag = o.shag ?? size * 1.42; return { chasti: st.map((s, i) => levo(s, x, y + i * shag, size, { ...(o.zhirno ? { zhirno: true } : {}), ...(o.c ? { c: o.c } : {}) })), niz: y + st.length * shag }; };
 /** Таблица: shir – ширины столбцов, stroki – массивы ячеек; первая строка – шапка. */
-export function tablica(x, y, shir, vys, stroki, { size = 4, levyy = [0], shapka = 9, shs = 3.7, polosy = true, cveta = () => null } = {}) {
+export function tablica(x, y, shir, vys, stroki, { size = 4, levyy = [0], shapka = 9, shs = 3.7, polosy = true, cveta = () => null, znachki = false } = {}) {
   const W = shir.reduce((a, b) => a + b, 0); const out = [pole(x, y, W, shapka, '#ffe27a')]; let q = y;
   stroki.forEach((s, i) => { const h = i ? vys : shapka;
     if (i && polosy && i % 2 === 0) out.push(pole(x, q, W, h, '#f6f3e8'));
-    let a = x; s.forEach((c, j) => { const kr = i ? cveta(i, j) : null; if (c !== '') { const m = i ? size : Math.min(size, shs); const lev = levyy.includes(j) && i; const k = Math.min(1, (shir[j] - 3) / Math.max(1, shirina(String(c), m, true))); const o = kr ? { c: kr } : {}; out.push(lev ? levo(c, a + 2, q + h / 2 + m * 0.35, m * k, o) : T(c, a + shir[j] / 2, q + h / 2 + m * 0.35, m * k, o)); } a += shir[j]; }); q += h; });
+    let a = x; s.forEach((c, j) => { const kr = i ? cveta(i, j) : null; if (c !== '') { const m = i ? size : Math.min(size, shs); const lev = levyy.includes(j) && i; const k = Math.min(1, (shir[j] - 3) / Math.max(1, shirina(znachki ? String(c).replace(/[_{}→]/g, '') : String(c), m, true))); const o = kr ? { c: kr } : {}; out.push(lev ? levo(c, a + 2, q + h / 2 + m * 0.35, m * k, o) : T(c, a + shir[j] / 2, q + h / 2 + m * 0.35, m * k, o)); } a += shir[j]; }); q += h; });
   let a = x; for (const w of [...shir, 0]) { out.push(liniya(a, y, a, q)); a += w; }
   q = y; stroki.forEach((_, i) => { out.push(liniya(x, q, x + W, q, i < 2 ? 0.5 : 0.3)); q += i ? vys : shapka; }); out.push(liniya(x, q, x + W, q, 0.5));
   return { chasti: out, niz: q };
