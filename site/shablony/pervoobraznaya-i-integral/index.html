@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Интеграл онлайн – калькулятор с решением, таблица интегралов | Книжкой</title>
+<meta name="description" content="Таблица первообразных, калькулятор интегралов с решением по шагам, площадь фигуры с чертежом, тренажёр и листы А4 для 11 класса.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/pervoobraznaya-i-integral/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/pervoobraznaya-i-integral/">
+<meta property="og:title" content="Интеграл онлайн – калькулятор с решением, таблица интегралов">
+<meta property="og:description" content="Таблица первообразных, калькулятор интегралов с решением по шагам, площадь фигуры с чертежом, тренажёр и листы А4 для 11 класса.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-pervoobraznaya-i-integral.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Первообразная и интеграл: таблица и калькулятор","item":"https://xn--f1adebcpk.xn--p1ai/shablony/pervoobraznaya-i-integral/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Первообразная и интеграл: таблица и калькулятор</h1>
+  <p>Первообразная – это функция, производная которой равна данной. Впишите функцию, и калькулятор найдёт первообразную по шагам. Ещё он посчитает определённый интеграл и площадь фигуры с чертежом.</p>
+  <p>Сразу к нужному: <a href="#tablica">таблица первообразных</a>, <a href="#reshit">калькулятор</a>, <a href="#pravila">правила</a>, <a href="#tochka">через точку</a>, <a href="#nyuton">формула Ньютона – Лейбница</a>, <a href="#ploshchad">площадь фигуры</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="nt">
+  <h2 id="reshit">Калькулятор первообразных и интегралов</h2>
+  <p>Степень пишите через ^, корень – sqrt(x), дробь – через косую черту. Можно так: 3x^2 − 4x + 5, 1/x, sin(2x), e^(3x), 1/cos(x)^2.</p>
+  <div class="sostav">
+    <div class="pa-polya"><label style="grid-column:1/-1">Что найти <select id="nt-tip"><option value="p" selected>первообразную</option><option value="o">определённый интеграл</option><option value="s">площадь фигуры</option></select></label></div><div id="nt-b-p"><div class="pa-polya"><label>Функция f(x) <input id="nt-p-f" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3x^2 - 4x + 5" inputmode="text"></label><label>Точка: x (можно пусто) <input id="nt-p-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Точка: y (можно пусто) <input id="nt-p-y" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label></div></div><div id="nt-b-o" hidden><div class="pa-polya"><label>Функция f(x) <input id="nt-o-f" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="x^2" inputmode="text"></label><label>Нижний предел <input id="nt-o-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="text"></label><label>Верхний предел <input id="nt-o-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label></div></div><div id="nt-b-s" hidden><div class="pa-polya"><label>График 1: y = <input id="nt-s-f" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4 - x^2" inputmode="text"></label><label>График 2: y = <input id="nt-s-g" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="text"></label><label>От x (можно пусто) <input id="nt-s-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>До x (можно пусто) <input id="nt-s-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label></div></div>
+    <div class="sk-primery" id="nt-primery"><button type="button" class="btn" data-t="p;3x^2 - 4x + 5;;">3x² − 4x + 5</button><button type="button" class="btn" data-t="p;1/x + sqrt(x);;">1/x + √x</button><button type="button" class="btn" data-t="p;sin(2x);;">sin 2x</button><button type="button" class="btn" data-t="p;2x;1;5">2x через точку (1; 5)</button><button type="button" class="btn" data-t="o;x^2;0;3">∫ x² от 0 до 3</button><button type="button" class="btn" data-t="o;sin(x);0;pi">∫ sin x от 0 до π</button><button type="button" class="btn" data-t="s;4 - x^2;0;;">площадь: 4 − x² и ось x</button><button type="button" class="btn" data-t="s;x^2;2x + 3;;">площадь: x² и 2x + 3</button></div>
+    <div id="nt-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:24em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="nt-uroven"><option value="0" selected>все подряд</option><option value="1">степень</option><option value="2">многочлен</option><option value="3">корни и дроби</option><option value="4">синус, косинус, e</option><option value="5">внутри kx + b</option><option value="6">через точку: найти C</option><option value="7">интеграл в пределах</option><option value="8">площадь фигуры</option><option value="9">верно – неверно</option></select></label><div id="nt-quiz"></div></div>
+</div>
+  <h2 id="tablica">Таблица первообразных и интегралов</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Функция f(x)</th><th>Первообразная F(x)</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>C</td></tr>
+      <tr><td>a (число)</td><td>ax + C</td></tr>
+      <tr><td>x<sup>n</sup>, n ≠ −1</td><td>x<sup>n + 1</sup>/(n + 1) + C</td></tr>
+      <tr><td>1/x</td><td>ln|x| + C</td></tr>
+      <tr><td>1/x²</td><td>−1/x + C</td></tr>
+      <tr><td>√x</td><td>2x√x/3 + C</td></tr>
+      <tr><td>1/√x</td><td>2√x + C</td></tr>
+      <tr><td>e<sup>x</sup></td><td>e<sup>x</sup> + C</td></tr>
+      <tr><td>a<sup>x</sup></td><td>a<sup>x</sup>/ln a + C</td></tr>
+      <tr><td>sin x</td><td>−cos x + C</td></tr>
+      <tr><td>cos x</td><td>sin x + C</td></tr>
+      <tr><td>1/cos² x</td><td>tg x + C</td></tr>
+      <tr><td>1/sin² x</td><td>−ctg x + C</td></tr>
+      <tr><td>1/(1 + x²)</td><td>arctg x + C</td></tr>
+      <tr><td>1/√(1 − x²)</td><td>arcsin x + C</td></tr>
+    </tbody>
+  </table></div>
+  <p>Проверить строку легко: найдите производную правой части. Получится левая. Здесь поможет страница <a href="../proizvodnaya/">«Производная функции»</a>.</p>
+  <figure>
+    <img src="pervoobraznaya-i-integral.webp" width="1200" height="800" alt="Листы по алгебре: таблица первообразных и площадь фигуры по чертежу" loading="lazy">
+    <figcaption>Таблица, памятка и чертежи для площадей печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="pravila">Как найти первообразную</h2>
+  <ul>
+    <li>Сумма: берём первообразную каждого слагаемого.</li>
+    <li>Число выносим вперёд: ∫ 5x dx = 5 · x²/2 + C.</li>
+    <li>Внутри стоит kx + b: берём по таблице и делим на k.</li>
+    <li>Есть скобки или дробь: сначала записываем суммой.</li>
+  </ul>
+<h3>Многочлен</h3>
+  <ol>
+    <li>f(x) = 3x² − 4x + 5</li>
+    <li>3x² → x³, −4x → −2x², 5 → 5x</li>
+    <li>F(x) = x³ − 2x² + 5x + C</li>
+  </ol>
+<h3>Дробь и корень</h3>
+  <ol>
+    <li>f(x) = 5/x² + √x</li>
+    <li>5/x² = 5x<sup>−2</sup> → −5/x</li>
+    <li>√x = x<sup>1/2</sup> → 2x√x/3</li>
+    <li>F(x) = −5/x + 2x√x/3 + C</li>
+  </ol>
+<h3>Внутри kx + b</h3>
+  <ol>
+    <li>f(x) = sin 2x</li>
+    <li>По таблице −cos 2x, делим на 2.</li>
+    <li>F(x) = −cos(2x)/2 + C</li>
+  </ol>
+  <h2 id="tochka">Первообразная, график которой проходит через точку</h2>
+  <p>Находим F(x) + C, подставляем координаты точки и получаем число C.</p>
+  <ol>
+    <li>f(x) = 2x, точка M(1; 5)</li>
+    <li>F(x) = x² + C</li>
+    <li>5 = 1² + C, C = 4</li>
+    <li>Ответ: F(x) = x² + 4</li>
+  </ol>
+  <h2 id="nyuton">Формула Ньютона – Лейбница</h2>
+  <p class="sk-formula">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</p>
+  <ol>
+    <li>∫<sub>0</sub><sup>3</sup> x² dx</li>
+    <li>F(x) = x³/3</li>
+    <li>F(3) = 9, F(0) = 0</li>
+    <li>Ответ: 9 − 0 = 9</li>
+  </ol>
+  <p>Число C здесь не пишут: при вычитании оно исчезнет.</p>
+  <p>Формула работает, если функция непрерывна на отрезке. Для 1/x от −1 до 1 её применять нельзя.</p>
+  <h2 id="ploshchad">Площадь фигуры через интеграл</h2>
+  <p class="sk-formula">S = ∫<sub>a</sub><sup>b</sup> (f(x) − g(x)) dx</p>
+  <ol>
+    <li>Графики y = x² и y = 2x + 3</li>
+    <li>x² = 2x + 3, x₁ = −1, x₂ = 3</li>
+    <li>Между ними прямая выше параболы.</li>
+    <li>S = ∫<sub>−1</sub><sup>3</sup> (2x + 3 − x²) dx</li>
+    <li>F(x) = x² + 3x − x³/3</li>
+    <li>F(3) = 9, F(−1) = −5/3</li>
+    <li>S = 9 + 5/3 = 32/3</li>
+  </ol>
+  <p>Если график лежит ниже оси x, интеграл отрицательный. Площадь берём без минуса.</p>
+  <h2 id="listy">Первообразная и интеграл: листы для печати</h2>
+  <p>Листы А4 для 11 класса и подготовки к ЕГЭ. Ответы – на последней странице файла.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="pervoobraznaya-i-integral-tablica"><a href="pervoobraznaya-i-integral-tablica.pdf" download><img src="pervoobraznaya-i-integral-tablica.webp" width="480" height="679" alt="Таблица первообразных: 15 функций и их первообразные" loading="lazy"><span>Таблица</span></a></li>
+    <li id="pervoobraznaya-i-integral-pamyatka"><a href="pervoobraznaya-i-integral-pamyatka.pdf" download><img src="pervoobraznaya-i-integral-pamyatka.webp" width="480" height="679" alt="Первообразная и интеграл: памятка: Правила, Ньютон – Лейбниц, площадь" loading="lazy"><span>Памятка</span></a></li>
+    <li id="pervoobraznaya-i-integral-stepen"><a href="pervoobraznaya-i-integral-stepen.pdf" download><img src="pervoobraznaya-i-integral-stepen.webp" width="480" height="679" alt="Первообразная степени: 20 простых примеров с ответами" loading="lazy"><span>Степень</span></a></li>
+    <li id="pervoobraznaya-i-integral-mnogochlen"><a href="pervoobraznaya-i-integral-mnogochlen.pdf" download><img src="pervoobraznaya-i-integral-mnogochlen.webp" width="480" height="679" alt="Первообразная многочлена: 16 примеров: сумма и разность" loading="lazy"><span>Многочлен</span></a></li>
+    <li id="pervoobraznaya-i-integral-korni-drobi"><a href="pervoobraznaya-i-integral-korni-drobi.pdf" download><img src="pervoobraznaya-i-integral-korni-drobi.webp" width="480" height="679" alt="Первообразная: корни и дроби: 16 примеров с 1/x и √x" loading="lazy"><span>Корни и дроби</span></a></li>
+    <li id="pervoobraznaya-i-integral-trigonometriya"><a href="pervoobraznaya-i-integral-trigonometriya.pdf" download><img src="pervoobraznaya-i-integral-trigonometriya.webp" width="480" height="679" alt="Первообразная: синус, косинус, e: 16 примеров по таблице" loading="lazy"><span>Синус, косинус, e</span></a></li>
+    <li id="pervoobraznaya-i-integral-kx-b"><a href="pervoobraznaya-i-integral-kx-b.pdf" download><img src="pervoobraznaya-i-integral-kx-b.webp" width="480" height="679" alt="Первообразная для f(kx + b): 16 примеров: не забудь поделить на k" loading="lazy"><span>f(kx + b)</span></a></li>
+    <li id="pervoobraznaya-i-integral-skobki"><a href="pervoobraznaya-i-integral-skobki.pdf" download><img src="pervoobraznaya-i-integral-skobki.webp" width="480" height="679" alt="Первообразная: раскрой скобки: 14 примеров с произведением и дробью" loading="lazy"><span>Раскрой скобки</span></a></li>
+    <li id="pervoobraznaya-i-integral-cherez-tochku"><a href="pervoobraznaya-i-integral-cherez-tochku.pdf" download><img src="pervoobraznaya-i-integral-cherez-tochku.webp" width="480" height="679" alt="Первообразная через точку: 14 примеров: найти число C" loading="lazy"><span>Через точку</span></a></li>
+    <li id="pervoobraznaya-i-integral-integral"><a href="pervoobraznaya-i-integral-integral.pdf" download><img src="pervoobraznaya-i-integral-integral.webp" width="480" height="679" alt="Определённый интеграл: 16 примеров по Ньютону – Лейбницу" loading="lazy"><span>Интеграл</span></a></li>
+    <li id="pervoobraznaya-i-integral-integral-sin-cos"><a href="pervoobraznaya-i-integral-integral-sin-cos.pdf" download><img src="pervoobraznaya-i-integral-integral-sin-cos.webp" width="480" height="679" alt="Определённый интеграл: синус и косинус: 14 примеров с пределами π" loading="lazy"><span>Интеграл, sin и cos</span></a></li>
+    <li id="pervoobraznaya-i-integral-ploshchad-chertezh"><a href="pervoobraznaya-i-integral-ploshchad-chertezh.pdf" download><img src="pervoobraznaya-i-integral-ploshchad-chertezh.webp" width="480" height="679" alt="Площадь фигуры по чертежу: Шесть чертежей с закрашенной фигурой" loading="lazy"><span>Площадь по чертежу</span></a></li>
+    <li id="pervoobraznaya-i-integral-ploshchad"><a href="pervoobraznaya-i-integral-ploshchad.pdf" download><img src="pervoobraznaya-i-integral-ploshchad.webp" width="480" height="679" alt="Площадь между графиками: 14 фигур с ответами" loading="lazy"><span>Площадь между графиками</span></a></li>
+    <li id="pervoobraznaya-i-integral-oshibki"><a href="pervoobraznaya-i-integral-oshibki.pdf" download><img src="pervoobraznaya-i-integral-oshibki.webp" width="480" height="679" alt="Найди ошибку: первообразная: Восемь неверных записей" loading="lazy"><span>Найди ошибку</span></a></li>
+    <li id="pervoobraznaya-i-integral-verno"><a href="pervoobraznaya-i-integral-verno.pdf" download><img src="pervoobraznaya-i-integral-verno.webp" width="480" height="679" alt="Верно или неверно: первообразная и интеграл: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="pervoobraznaya-i-integral-zadachi"><a href="pervoobraznaya-i-integral-zadachi.pdf" download><img src="pervoobraznaya-i-integral-zadachi.webp" width="480" height="679" alt="Задачи на интеграл: Путь, работа, вода в баке, арка" loading="lazy"><span>Задачи</span></a></li>
+    <li id="pervoobraznaya-i-integral-samostoyatelnaya"><a href="pervoobraznaya-i-integral-samostoyatelnaya.pdf" download><img src="pervoobraznaya-i-integral-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: первообразная: Два варианта по пять заданий" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="pervoobraznaya-i-integral-proverochnaya"><a href="pervoobraznaya-i-integral-proverochnaya.pdf" download><img src="pervoobraznaya-i-integral-proverochnaya.webp" width="480" height="679" alt="Проверочная: интеграл и площадь: Два варианта по шесть заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Берут производную вместо первообразной: ∫ x² dx – это x³/3 + C, а не 2x.</li>
+    <li>Забывают минус у синуса: ∫ sin x dx = −cos x + C.</li>
+    <li>Не делят на k: ∫ e<sup>2x</sup> dx = e<sup>2x</sup>/2 + C.</li>
+    <li>Теряют + C в неопределённом интеграле.</li>
+    <li>Вычитают в обратном порядке. Сначала верхний предел, потом нижний.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чем первообразная отличается от интеграла?</h3>
+  <p>Первообразная – одна функция F(x). Неопределённый интеграл – все первообразные сразу: F(x) + C. Определённый интеграл – число.</p>
+  <h3>Зачем нужно + C?</h3>
+  <p>Производная числа равна нулю. Поэтому x² + 1 и x² − 7 – первообразные одной и той же функции 2x.</p>
+  <h3>Что умеет калькулятор?</h3>
+  <p>Берёт суммы табличных функций, в том числе от kx + b. Интегралы по частям, например ∫ x · e<sup>x</sup> dx, он не решает.</p>
+  <h3>Как вписать число π в пределы?</h3>
+  <p>Напишите pi: например, pi/2 или 2pi.</p>
+  <h3>В каком классе проходят первообразную?</h3>
+  <p>В 11 классе, после производной. В ЕГЭ профильного уровня встречаются задачи на площадь и на график первообразной.</p>
+  <p>Рядом: <a href="../proizvodnaya/">производная</a>, <a href="../tablica-stepeney/">таблица степеней</a>, <a href="../svoystva-stepeney/">свойства степеней</a>, <a href="../logarifmy/">логарифмы</a>, <a href="../pokazatelnye-uravneniya/">показательные уравнения</a>, <a href="../trigonometricheskie-uravneniya/">тригонометрические уравнения</a>.</p>
+  <div class="cta">
+    <p>Распечатайте таблицу первообразных и держите рядом, пока не запомните.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/integral-stranica.js"></script>
+</body>
+</html>
