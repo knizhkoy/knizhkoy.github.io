@@ -143,7 +143,10 @@ export const TYPES={
  'stroenie-steblya':['table','cards','quiz','match'],
  'dyhatelnaya-sistema':['table','cards','quiz','match'],
  'stroenie-kornya':['table','cards','quiz','match'],
- 'vydelitelnaya-sistema':['table','cards','quiz','match']
+ 'vydelitelnaya-sistema':['table','cards','quiz','match'],
+ 'biosfera':['table','cards','quiz','match'],
+ 'litosfera':['table','cards','quiz','match'],
+ 'stroenie-uha':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

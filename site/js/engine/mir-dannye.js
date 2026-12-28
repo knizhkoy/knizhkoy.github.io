@@ -135,6 +135,9 @@ export const PAGES={
  'stroenie-steblya':'Строение стебля',
  'dyhatelnaya-sistema':'Дыхательная система',
  'stroenie-kornya':'Строение корня',
- 'vydelitelnaya-sistema':'Выделительная система'
+ 'vydelitelnaya-sistema':'Выделительная система',
+ 'biosfera':'Биосфера',
+ 'litosfera':'Литосфера',
+ 'stroenie-uha':'Строение уха'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
