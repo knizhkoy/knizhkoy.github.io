@@ -10,7 +10,7 @@ const RAD = Math.PI / 180; const okr = (n) => Math.round(n * 1e9) / 1e9;
 export const ch = (n) => String(Math.round(n * 100) / 100).replace('.', ','); const tochno = (n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6; const e = (n) => `${tochno(n) ? '=' : '≈'} ${ch(n)}`; const g = (n) => `${ch(n)}°`;
 /** Корень из целого числа: 50 → «5√2»; из точного квадрата и нецелого – пусто. */
 export function koren(v) { const n = Math.round(v); if (Math.abs(v - n) > 1e-7 || n < 2 || n > 1e8 || Number.isInteger(okr(Math.sqrt(n)))) return ''; let k = 1; let m = n; for (let d = 2; d * d <= m; d++) while (m % (d * d) === 0) { m /= d * d; k *= d; } return `${k > 1 ? k : ''}√${m}`; }
-const izKornya = (v) => { const z = Math.sqrt(v); const k = koren(v); return tochno(z) ? `√${ch(v)} = ${ch(z)}` : `√${ch(v)}${k && k !== `√${ch(v)}` ? ` = ${k}` : ''} ≈ ${ch(z)}`; };
+export const izKornya = (v) => { const z = Math.sqrt(v); const k = koren(v); return tochno(z) ? `√${ch(v)} = ${ch(z)}` : `√${ch(v)}${k && k !== `√${ch(v)}` ? ` = ${k}` : ''} ≈ ${ch(z)}`; };
 /** Длина с точным корнем: 7,071… → «5√2 ≈ 7,07». */
 export const dlina = (n) => { const k = tochno(n) ? '' : koren(n * n); return k ? `${k} ≈ ${ch(n)}` : ch(n); };
 const NE = (t) => { throw new Error(`Такого прямоугольного треугольника нет: ${t}`); }; const sin = (u) => Math.sin(u * RAD); const cos = (u) => Math.cos(u * RAD); const tg = (u) => Math.tan(u * RAD);

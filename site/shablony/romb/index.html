@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ромб – площадь, диагонали, сторона и углы онлайн | Книжкой</title>
+<meta name="description" content="Ромб: найти площадь, диагонали, сторону, углы, высоту и периметр онлайн с решением. Формулы, свойства, признаки, задачи с ответами и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/romb/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/romb/">
+<meta property="og:title" content="Ромб – площадь, диагонали, сторона и углы онлайн">
+<meta property="og:description" content="Ромб: найти площадь, диагонали, сторону, углы, высоту и периметр онлайн с решением. Формулы, свойства, признаки, задачи с ответами и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-romb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Ромб: площадь, диагонали, сторона и углы","item":"https://xn--f1adebcpk.xn--p1ai/shablony/romb/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Ромб: площадь, диагонали, сторона и углы</h1>
+  <p>Ромб – это параллелограмм, у которого все стороны равны. Его диагонали перпендикулярны, делятся пополам и делят пополам углы. Впишите любые две величины, и программа найдёт остальные: сторону, диагонали, углы, площадь, высоту и периметр.</p>
+  <p>Сразу к нужному: <a href="#naiti">посчитать</a>, <a href="#svoystva">свойства</a>, <a href="#ploshchad">площадь</a>, <a href="#diagonali">диагонали и сторона</a>, <a href="#ugly">углы</a>, <a href="#vysota">высота</a>, <a href="#priznaki">признаки</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="romb">
+  <h2 id="naiti">Найти площадь, диагонали, сторону и углы ромба</h2>
+  <p>Заполните два поля. Угол подойдёт любой, острый или тупой. Корни пишите так: 5√3.</p>
+  <div class="sostav">
+    <div class="pa-polya"><label>Большая диагональ <input id="ro-d1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="16" inputmode="text"></label><label>Меньшая диагональ <input id="ro-d2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="text"></label><label>Сторона <input id="ro-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Угол, ° <input id="ro-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Площадь <input id="ro-S" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Высота <input id="ro-h" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Периметр <input id="ro-P" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label></div>
+    <div class="sk-primery" id="ro-primery"><button type="button" class="btn" data-t="d1:16;d2:12">две диагонали</button><button type="button" class="btn" data-t="a:13;d1:24">сторона и диагональ</button><button type="button" class="btn" data-t="a:8;A:60">сторона и угол</button><button type="button" class="btn" data-t="S:96;P:40">площадь и периметр</button><button type="button" class="btn" data-t="a:12;h:6">сторона и высота</button><button type="button" class="btn" data-t="S:54;d1:12">площадь и диагональ</button><button type="button" class="btn" data-t="-">очистить</button></div>
+    <div id="ro-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:50em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="ro-uroven"><option value="0" selected>все подряд</option><option value="1">площадь</option><option value="2">диагонали и сторона</option><option value="3">углы</option><option value="4">высота и окружность</option><option value="5">верно или неверно</option></select></label><div id="ro-quiz"></div></div>
+</div>
+  <figure>
+    <img src="romb.webp" width="1200" height="800" alt="Листы с чертежами и задачами на ромб" loading="lazy">
+    <figcaption>Свойства, формулы, готовые чертежи и задачи печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="svoystva">Свойства ромба</h2>
+  <div class="fz-spisok"><div class="fz-k1"><b>Все стороны равны</b><svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="Ромб с одинаковыми отметками на сторонах"><path d="M20 30L48 9L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 51L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M32.74 17.82L35.26 21.18" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M63.26 17.82L60.74 21.18" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M63.26 42.18L60.74 38.82" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.26 38.82L32.74 42.18" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><text x="15.963" y="31.8" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="48" y="6.763" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="80.038" y="31.8" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text></svg><p class="fz-b">AB = BC = CD = AD, поэтому периметр P = 4a.</p></div><div class="fz-k1"><b>Диагонали перпендикулярны</b><svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="Диагонали пересекаются под прямым углом и делятся пополам"><path d="M20 30L48 9L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 51L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 27.9L34 32.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 27.9L62 32.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.1 18.65L45.9 18.65" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.1 20.35L45.9 20.35" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.1 39.65L45.9 39.65" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.1 41.35L45.9 41.35" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 26.6L44.6 26.6L44.6 30" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="15.963" y="31.8" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="48" y="6.763" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="80.038" y="31.8" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text><text x="44.813" y="35.2" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text></svg><p class="fz-b">Они пересекаются под углом 90° и делятся точкой O пополам.</p></div><div class="fz-k1"><b>Диагонали делят углы пополам</b><svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="Диагонали – биссектрисы углов ромба"><path d="M20 30L48 9L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 51L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.16 26.88A5.2 5.2 0 0 1 25.2 30" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.2 30A5.2 5.2 0 0 1 24.16 33.12" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M43.84 12.12A5.2 5.2 0 0 0 48 14.2" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M42.64 13.02A6.7 6.7 0 0 0 48 15.7" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 14.2A5.2 5.2 0 0 0 52.16 12.12" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 15.7A6.7 6.7 0 0 0 53.36 13.02" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 26.6L44.6 26.6L44.6 30" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="15.963" y="31.8" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="48" y="6.763" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="80.038" y="31.8" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text><text x="44.813" y="35.2" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text></svg><p class="fz-b">Диагональ AC – биссектриса углов A и C, диагональ BD – углов B и D.</p></div><div class="fz-k1"><b>Углы</b><svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="Острый угол α и тупой угол β"><path d="M20 30L48 9L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 51L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="15.963" y="31.8" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="48" y="6.763" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="80.038" y="31.8" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text><text x="26.75" y="31.75" font-size="5" textLength="3" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">α</text><text x="48" y="17.55" font-size="5" textLength="3" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">β</text></svg><p class="fz-b">Противоположные углы равны, соседние дают в сумме 180°.</p></div></div>
+  <p>Ромб – частный случай параллелограмма, поэтому у него есть и все <a href="../parallelogramm/">свойства параллелограмма</a>: противоположные стороны параллельны, точка O – центр симметрии. Осей симметрии две, это диагонали.</p>
+  <h2 id="ploshchad">Площадь ромба: формулы</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Что известно</th><th>Формула</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>диагонали d₁ и d₂</td><td>S = d₁ · d₂ : 2</td><td>16 и 12: 16 · 12 : 2 = 96</td></tr>
+      <tr><td>сторона a и высота h</td><td>S = a · h</td><td>10 и 8: 10 · 8 = 80</td></tr>
+      <tr><td>сторона a и угол A</td><td>S = a² · sin A</td><td>6 и 30°: 36 · 0,5 = 18</td></tr>
+      <tr><td>сторона и радиус вписанной окружности</td><td>S = 2 · a · r</td><td>10 и 4: 2 · 10 · 4 = 80</td></tr>
+    </tbody>
+  </table></div>
+  <p>Формула с диагоналями получается так. Диагонали делят ромб на четыре равных прямоугольных треугольника с катетами d₁ : 2 и d₂ : 2. Площадь одного – d₁ · d₂ : 8, а четырёх – d₁ · d₂ : 2.</p>
+  <p>Если известны сторона и одна диагональ, сначала находят вторую. Сторона 5 см, диагональ 8 см: половина другой диагонали √(25 − 16) = 3 см, вся диагональ 6 см, площадь 8 · 6 : 2 = 24 см².</p>
+  <h2 id="diagonali">Диагонали и сторона ромба</h2>
+ <svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="В треугольнике ABO катеты – половины диагоналей, гипотенуза – сторона ромба"><path d="M20 30L48 9L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 51L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 26.6L51.4 26.6L51.4 30" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="15.963" y="31.8" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="48" y="6.763" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="80.038" y="31.8" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text><text x="51.188" y="35.2" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text><text x="37.36" y="35.35" font-size="5" textLength="9.63" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">d₁/2</text><text x="41.2" y="23.35" font-size="5" textLength="9.63" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">d₂/2</text><text x="32.23" y="18.29" font-size="5" textLength="2.48" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">a</text></svg>
+  <p>Половины диагоналей и сторона образуют прямоугольный треугольник. Дальше работает <a href="../teorema-pifagora/">теорема Пифагора</a>:</p>
+  <p class="sk-formula">a² = (d₁ : 2)² + (d₂ : 2)²</p>
+  <p>То же самое без дробей: d₁² + d₂² = 4a².</p>
+  <p>Задача: диагонали 10 см и 24 см. Сторона √(5² + 12²) = √169 = 13 см, периметр 52 см.</p>
+  <p>Задача: сторона 17 см, одна диагональ 30 см. Половина другой √(289 − 225) = 8 см, вся диагональ 16 см.</p>
+  <p>Когда известны сторона и угол, диагонали считают через половину угла: d₁ = 2a · cos (A : 2), d₂ = 2a · sin (A : 2).</p>
+  <h2 id="ugly">Углы ромба</h2>
+  <p>Достаточно знать один угол: противоположный равен ему, а два других дополняют до 180°. Если угол 70°, остальные 110°, 70° и 110°.</p>
+  <p>Если известен угол между стороной и диагональю, его удваивают. Диагональ образует со стороной 35° – значит, угол ромба 70°.</p>
+  <p>По двум диагоналям угол находят через тангенс: tg (A : 2) = d₂ : d₁. Для диагоналей 16 и 12 получается tg = 0,75, половина угла 36,87°, весь угол 73,74°.</p>
+  <h2 id="ugol60">Ромб с углом 60°</h2>
+ <svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="Меньшая диагональ делит ромб с углом 60° на два равносторонних треугольника"><path d="M13 30L48 9.79L83 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M13 30L48 50.21L83 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M13 30L48 9.79" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9.79L83 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M83 30L48 50.21" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 30L48 50.21" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9.79L48 50.21" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="8.963" y="31.8" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="48" y="7.555" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="87.038" y="31.8" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="56.257" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text><text x="22.45" y="31.75" font-size="5" textLength="7.855" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">60°</text><text x="50.95" y="23.263" font-size="5" textLength="2.48" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">a</text><text x="29.025" y="18.442" font-size="5" textLength="2.48" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">a</text></svg>
+  <p>Меньшая диагональ делит такой ромб на два равносторонних треугольника, поэтому она равна стороне. Большая диагональ длиннее стороны в √3 раз. Верно и обратное: если меньшая диагональ равна стороне, углы ромба 60° и 120°.</p>
+  <p>Для стороны 8 см: диагонали 8 см и 8√3 ≈ 13,86 см, площадь 32√3 ≈ 55,43 см².</p>
+  <h2 id="vysota">Высота ромба и вписанная окружность</h2>
+  <div class="fz-spisok"><div class="fz-k1"><b>Высота</b><svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="Высота BH опущена из вершины тупого угла"><path d="M13.05 51L35.38 9L82.95 9Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M13.05 51L60.62 51L82.95 9Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M13.05 51L35.38 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.38 9L82.95 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.95 9L60.62 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.05 51L60.62 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.38 9L35.38 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.38 47.6L38.78 47.6L38.78 51" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="9.65" y="55.775" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="32.407" y="7.613" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="86.35" y="7.825" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="63.806" y="55.775" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text><text x="35.382" y="57.05" font-size="5" textLength="3.255" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">H</text><text x="38.932" y="28.39" font-size="5" textLength="2.725" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">h</text></svg><p class="fz-b">h = S : a или h = a · sin A. К любой стороне высота одна и та же.</p></div><div class="fz-k1"><b>Вписанная окружность</b><svg class="rt-ris" viewBox="0 0 96 62" role="img" aria-label="Окружность касается всех сторон ромба, центр в точке O"><path d="M20 30L48 9L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 51L76 30Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M20 30L48 9" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 9L76 30" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 30L58.08 16.56" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M56.04 19.28L58.76 21.32L60.8 18.6" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="15.963" y="31.8" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="48" y="6.763" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="80.038" y="31.8" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="3.235" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">D</text><text x="44.813" y="35.2" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text><text x="60.63" y="14.96" font-size="5" textLength="3.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">K</text><path d="M31.2 30a16.8 16.8 0 1 0 33.6 0a16.8 16.8 0 1 0 -33.6 0" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="55.99" y="26.705" font-size="5" textLength="1.755" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">r</text></svg><p class="fz-b">Радиус равен половине высоты: r = h : 2. Центр – точка пересечения диагоналей.</p></div></div>
+  <p>Задача: диагонали 12 см и 16 см. Площадь 96 см², сторона 10 см, высота 96 : 10 = 9,6 см, радиус вписанной окружности 4,8 см.</p>
+  <p>Описать окружность вокруг ромба нельзя: его противоположные углы равны, а в сумме должны давать 180°. Исключение – квадрат.</p>
+  <h2 id="priznaki">Признаки ромба</h2>
+  <p>Чтобы доказать, что четырёхугольник – ромб, достаточно одного из этих условий:</p>
+  <ol>
+    <li>Все четыре стороны равны.</li>
+    <li>Это параллелограмм, и две его соседние стороны равны.</li>
+    <li>Это параллелограмм, и его диагонали перпендикулярны.</li>
+    <li>Это параллелограмм, и диагональ делит его угол пополам.</li>
+  </ol>
+  <p>Одних перпендикулярных диагоналей мало. У обычного воздушного змея они тоже пересекаются под прямым углом, но пополам делится только одна.</p>
+  <h2 id="kvadrat">Ромб, квадрат и параллелограмм</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Свойство</th><th>Параллелограмм</th><th>Ромб</th><th>Квадрат</th></tr></thead>
+    <tbody>
+      <tr><td>все стороны равны</td><td>нет</td><td>да</td><td>да</td></tr>
+      <tr><td>все углы прямые</td><td>нет</td><td>нет</td><td>да</td></tr>
+      <tr><td>диагонали делятся пополам</td><td>да</td><td>да</td><td>да</td></tr>
+      <tr><td>диагонали перпендикулярны</td><td>нет</td><td>да</td><td>да</td></tr>
+      <tr><td>диагонали равны</td><td>нет</td><td>нет</td><td>да</td></tr>
+      <tr><td>можно вписать окружность</td><td>нет</td><td>да</td><td>да</td></tr>
+    </tbody>
+  </table></div>
+  <p>«Нет» здесь значит «не обязательно». Любой квадрат – это ромб, а ромб становится квадратом, если у него есть прямой угол или равные диагонали.</p>
+  <h2 id="oge">Задача, как в ОГЭ</h2>
+  <p>Высота BH ромба ABCD делит сторону AD на отрезки AH = 5 и HD = 8. Найдите площадь ромба.</p>
+  <ol>
+    <li>Сторона AD = 5 + 8 = 13, значит, и AB = 13.</li>
+    <li>В прямоугольном треугольнике ABH: BH = √(169 − 25) = 12.</li>
+    <li>S = AD · BH = 13 · 12 = 156.</li>
+  </ol>
+  <h2 id="postroit">Как начертить ромб</h2>
+  <ol>
+    <li>Проведите отрезок – первую диагональ – и отметьте его середину O.</li>
+    <li>Через точку O проведите прямую под прямым углом к нему.</li>
+    <li>Отложите на ней в обе стороны от O по половине второй диагонали.</li>
+    <li>Соедините четыре конца отрезками.</li>
+  </ol>
+  <p>По клеткам это совсем просто: прямой угол уже есть. В наборе есть лист, где ромбы строят по диагоналям, и готовые шаблоны для вырезания.</p>
+  <h2 id="listy">Задачи, чертежи и шаблоны для печати</h2>
+  <p>Листы А4. Ответы к заданиям напечатаны на последней странице файла.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="romb-svoystva"><a href="romb-svoystva.pdf" download><img src="romb-svoystva.webp" width="480" height="679" alt="Свойства: шесть чертежей: Стороны, углы, диагонали, высоты, окружность" loading="lazy"><span>Памятка: свойства</span></a></li>
+    <li id="romb-formuly"><a href="romb-formuly.pdf" download><img src="romb-formuly.webp" width="480" height="679" alt="Все формулы на одном листе: Двенадцать формул и два чертежа с буквами" loading="lazy"><span>Памятка: формулы</span></a></li>
+    <li id="romb-ploshchad"><a href="romb-ploshchad.pdf" download><img src="romb-ploshchad.webp" width="480" height="679" alt="Площадь: четыре способа: По диагоналям, высоте, углу, стороне с диагональю" loading="lazy"><span>Памятка: площадь</span></a></li>
+    <li id="romb-priznaki"><a href="romb-priznaki.pdf" download><img src="romb-priznaki.webp" width="480" height="679" alt="Признаки ромба и квадрат: Четыре признака с чертежами и пояснением" loading="lazy"><span>Памятка: признаки</span></a></li>
+    <li id="romb-naiti"><a href="romb-naiti.pdf" download><img src="romb-naiti.webp" width="480" height="679" alt="Какая формула нужна: таблица: Что известно, что найти. Заполненная таблица и пустая" loading="lazy"><span>Таблица: какая формула</span></a></li>
+    <li id="romb-tablica"><a href="romb-tablica.pdf" download><img src="romb-tablica.webp" width="480" height="679" alt="Диагонали, сторона, площадь: таблица: Десять строк, по двум числам найти остальные" loading="lazy"><span>Таблица для расчётов</span></a></li>
+    <li id="romb-chertezhi-ploshchad"><a href="romb-chertezhi-ploshchad.pdf" download><img src="romb-chertezhi-ploshchad.webp" width="480" height="679" alt="Готовые чертежи: площадь: Восемь задач на площадь с ответами" loading="lazy"><span>Чертежи: площадь</span></a></li>
+    <li id="romb-chertezhi-diagonali"><a href="romb-chertezhi-diagonali.pdf" download><img src="romb-chertezhi-diagonali.webp" width="480" height="679" alt="Готовые чертежи: диагонали: Восемь задач на диагонали и сторону с ответами" loading="lazy"><span>Чертежи: диагонали</span></a></li>
+    <li id="romb-chertezhi-ugly"><a href="romb-chertezhi-ugly.pdf" download><img src="romb-chertezhi-ugly.webp" width="480" height="679" alt="Готовые чертежи: углы: Восемь задач на углы с ответами" loading="lazy"><span>Чертежи: углы</span></a></li>
+    <li id="romb-kletki"><a href="romb-kletki.pdf" download><img src="romb-kletki.webp" width="480" height="679" alt="Площадь на клетках: Девять ромбов на клетчатом поле, как в ОГЭ" loading="lazy"><span>На клетках</span></a></li>
+    <li id="romb-postroit"><a href="romb-postroit.pdf" download><img src="romb-postroit.webp" width="480" height="679" alt="Построение по диагоналям: Шесть построений по клеткам и ответы" loading="lazy"><span>Построение</span></a></li>
+    <li id="romb-shablon"><a href="romb-shablon.pdf" download><img src="romb-shablon.webp" width="480" height="679" alt="Шаблоны ромбов разных размеров: Контуры для вырезания, сторона от 1,4 до 9,6 см" loading="lazy"><span>Шаблоны</span></a></li>
+    <li id="romb-mozaika"><a href="romb-mozaika.pdf" download><img src="romb-mozaika.webp" width="480" height="679" alt="Мозаика из ромбов: Узор для раскрашивания, получаются кубики" loading="lazy"><span>Мозаика</span></a></li>
+    <li id="romb-zadachi-8-klass"><a href="romb-zadachi-8-klass.pdf" download><img src="romb-zadachi-8-klass.webp" width="480" height="679" alt="Задачи: углы и диагонали, 8 класс: Восемь задач на углы и диагонали с решением" loading="lazy"><span>Задачи, 8 класс</span></a></li>
+    <li id="romb-zadachi-ploshchad"><a href="romb-zadachi-ploshchad.pdf" download><img src="romb-zadachi-ploshchad.webp" width="480" height="679" alt="Задачи на площадь и высоту: Восемь задач на площадь с решением" loading="lazy"><span>Задачи: площадь</span></a></li>
+    <li id="romb-zadachi-oge"><a href="romb-zadachi-oge.pdf" download><img src="romb-zadachi-oge.webp" width="480" height="679" alt="Задачи как в ОГЭ, 9 класс: Восемь задач посложнее с решением" loading="lazy"><span>Задачи: ОГЭ</span></a></li>
+    <li id="romb-verno"><a href="romb-verno.pdf" download><img src="romb-verno.webp" width="480" height="679" alt="Верно или неверно: 20 утверждений: Утверждения как в ОГЭ, с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="romb-dokazatelstva"><a href="romb-dokazatelstva.pdf" download><img src="romb-dokazatelstva.webp" width="480" height="679" alt="Доказательства с пропусками: Четыре доказательства, пропуски заполняют по чертежу" loading="lazy"><span>Доказательства</span></a></li>
+    <li id="romb-samostoyatelnaya"><a href="romb-samostoyatelnaya.pdf" download><img src="romb-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная работа: свойства: Два варианта по пять заданий и ответы" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="romb-kontrolnaya"><a href="romb-kontrolnaya.pdf" download><img src="romb-kontrolnaya.webp" width="480" height="679" alt="Проверочная работа: площадь: Два варианта по четыре задачи и ответы" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Перемножают диагонали и забывают разделить на 2.</li>
+    <li>Подставляют в теорему Пифагора целые диагонали вместо половин.</li>
+    <li>Умножают сторону на сторону. Так считают площадь квадрата, а у ромба нужна высота или синус угла.</li>
+    <li>Находят половину диагонали и записывают её в ответ как всю.</li>
+    <li>Угол между стороной и диагональю принимают за угол ромба. Его нужно удвоить.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чем ромб отличается от квадрата?</h3>
+  <p>Стороны равны у обоих, но у квадрата все углы прямые. Каждый квадрат – ромб, а ромб без прямого угла квадратом не будет.</p>
+  <h3>Равны ли диагонали ромба?</h3>
+  <p>Нет, если это не квадрат. Напротив тупого угла лежит большая диагональ, напротив острого – меньшая.</p>
+  <h3>Как найти сторону, зная только площадь?</h3>
+  <p>Нужна ещё одна величина: высота, угол или диагональ. С высотой a = S : h, с углом a = √(S : sin A), а по площади и диагонали сначала находят вторую диагональ.</p>
+  <h3>Можно ли найти площадь по одному периметру?</h3>
+  <p>Нет. При одной и той же стороне ромб можно наклонить сильнее или слабее, и площадь изменится. Самая большая она у квадрата.</p>
+  <h3>Сколько осей симметрии у ромба?</h3>
+  <p>Две, это его диагонали. У квадрата осей четыре.</p>
+  <h3>В каком классе проходят ромб?</h3>
+  <p>С фигурой знакомят ещё в начальной школе. Свойства, признаки и площадь учат в 8 классе, в 9 классе ромб встречается в заданиях ОГЭ.</p>
+  <p>Рядом: <a href="../parallelogramm/">параллелограмм</a>, <a href="../ploshchad-trapecii/">площадь трапеции</a>, <a href="../pryamougolnyy-treugolnik/">прямоугольный треугольник</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../tablica-sinusov/">таблица синусов</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку и готовые чертежи – по ним удобно повторить тему перед контрольной.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/romb-stranica.js"></script>
+</body>
+</html>
