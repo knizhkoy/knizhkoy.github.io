@@ -7,7 +7,7 @@ test('чтение и показ чисел', () => {
 });
 test('неизвестный член и проверка', () => {
   assert.equal(pok(proporciya('', '4', '6', '8').x), '3'); assert.equal(pok(proporciya('5', 'x', '10', '12').x), '6'); assert.equal(pok(proporciya('3', '7', null, '21').x), '9'); assert.equal(pok(proporciya('8', '2', '12', '').x), '3'); assert.equal(pok(proporciya('1', '3', '', '5').x), '1 ^{2}⁄_{3}'); assert.equal(pok(proporciya('-2', '3', '4', '').x), '−6'); assert.match(proporciya('', '4', '6', '8').shagi.join(), /x = 4 · 6 : 8 = 24 : 8 = 3/);
-  assert.equal(proporciya('2', '3', '8', '12').verna, true); assert.equal(proporciya('5', '7', '15', '20').verna, false); assert.throws(() => proporciya('', '', '1', '2'), /только одно поле/); assert.throws(() => proporciya('0', '1', '', '2'), /не бывает нуля/); assert.equal(zapis(['', '2,5', '4', '5']), 'x : 2,5 = 4 : 5');
+  assert.equal(proporciya('2', '3', '8', '12').verna, true); assert.equal(proporciya('5', '7', '15', '20').verna, false); assert.throws(() => proporciya('', '', '1', '2'), /только одно поле/); assert.throws(() => proporciya('0', '1', '', '2'), /кроме нуля/); assert.equal(zapis(['', '2,5', '4', '5']), 'x : 2,5 = 4 : 5');
 });
 test('зависимость, отношение, масштаб, проценты', () => {
   assert.equal(pok(zavisimost({ vid: 'pr', a1: '3', b1: '360', a2: '5' }).x), '600'); assert.equal(pok(zavisimost({ vid: 'ob', a1: '6', b1: '10', a2: '12' }).x), '5'); assert.match(zavisimost({ vid: 'ob', a1: '6', b1: '10', a2: '12' }).shagi.join(), /выросла в 2 раза, значит, вторая уменьшится/); assert.match(zavisimost({ vid: 'pr', a1: '1', b1: '3', a2: '5' }).shagi.join(), /в 5 раз,/); assert.throws(() => zavisimost({ vid: 'pr', a1: '3', b1: '', a2: '5' }), /три числа/);

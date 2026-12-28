@@ -24,7 +24,7 @@ export function poStoronam(d) {
 /** Две стороны и угол между ними: медиана из этого угла. */
 export function poUglu({ b, c, A }) {
   if (b === null || c === null || A === null) throw new Error('Впишите две стороны и угол между ними.'); if (!(b > 0 && c > 0)) throw new Error('Стороны должны быть больше нуля.'); if (!(A > 0 && A < 180)) throw new Error('Угол должен быть больше 0° и меньше 180°.');
-  const k = okr(Math.cos(A * RAD)); const v = okr(b * b + c * c + 2 * b * c * k); const w = okr(b * b + c * c - 2 * b * c * k); return { a: Math.sqrt(w), b, c, m: Math.sqrt(v) / 2, shagi: ['Достроим треугольник до параллелограмма. Его диагональ вдвое длиннее медианы.', `2AM = √(AB² + AC² + 2 · AB · AC · cos A) = √(${ch(c)}² + ${ch(b)}² + 2 · ${ch(c)} · ${ch(b)} · cos ${ch(A)}°)`, `AM = ${polKorn(v)}`, `Третья сторона по теореме косинусов: BC = ${izKornya(w)}`] };
+  const k = okr(Math.cos(A * RAD)); const v = okr(b * b + c * c + 2 * b * c * k); const w = okr(b * b + c * c - 2 * b * c * k); return { a: Math.sqrt(w), b, c, m: Math.sqrt(v) / 2, shagi: ['Достроим треугольник до параллелограмма. Диагональ из вершины A вдвое длиннее медианы.', `2AM = √(AB² + AC² + 2 · AB · AC · cos A) = √(${ch(c)}² + ${ch(b)}² + 2 · ${ch(c)} · ${ch(b)} · cos ${ch(A)}°)`, `AM = ${polKorn(v)}`, `Третья сторона по теореме косинусов: BC = ${izKornya(w)}`] };
 }
 /** Две стороны и медиана между ними: третья сторона. */
 export function tretya({ b, c, m }) {
@@ -35,7 +35,7 @@ export function tretya({ b, c, m }) {
 export function poMedianam({ ma, mb, mc }) {
   const V = [ma, mb, mc]; if (V.some((q) => q === null)) throw new Error('Впишите все три медианы.'); if (V.some((q) => !(q > 0))) throw new Error('Медианы должны быть больше нуля.'); const s = ma + mb + mc; if (V.some((q) => q >= s - q - 1e-9)) throw new Error('Таких медиан не бывает: каждая должна быть меньше суммы двух других.');
   const f = (N, X, Y, Z, x, y, z) => { const v = okr(2 * x * x + 2 * y * y - z * z); return [(2 * Math.sqrt(v)) / 3, `${N} = 2 · √(2 · ${X}² + 2 · ${Y}² − ${Z}²) : 3 = 2 · √${ch(v)} : 3 ${e((2 * Math.sqrt(v)) / 3)}`]; }; const [A, B, C] = [f('BC', 'BN', 'CK', 'AM', mb, mc, ma), f('AC', 'AM', 'CK', 'BN', ma, mc, mb), f('AB', 'AM', 'BN', 'CK', ma, mb, mc)]; const g = geron(ma, mb, mc);
-  return { a: A[0], b: B[0], c: C[0], ma, mb, mc, S: (4 * g) / 3, shagi: [A[1], B[1], C[1], `Из трёх медиан можно сложить треугольник, его площадь ${e(g)}. Площадь нашего треугольника в 4 : 3 раза больше: S ${e((4 * g) / 3)}`] };
+  return { a: A[0], b: B[0], c: C[0], ma, mb, mc, S: (4 * g) / 3, shagi: [A[1], B[1], C[1], `Из трёх медиан можно сложить треугольник, его площадь ${e(g)}. Площадь нашего треугольника в 4/3 раза больше: S ${e((4 * g) / 3)}`] };
 }
 /** Прямоугольный треугольник, ∠C = 90°, катеты a = BC и b = AC. */
 export function pryam({ a, b }) {
@@ -54,7 +54,7 @@ const mn = (n) => ch(n).replace('-', '−'); const sk = (n) => (n < 0 ? `(${mn(n
 export function pryamaya(P, Q) { let k = 1; while (k < 1e6 && [...P, ...Q].some((q) => Math.abs(q * k - Math.round(q * k)) > 1e-7)) k *= 10; const [x0, y0, x1, y1] = [...P, ...Q].map((q) => Math.round(q * k)); let [A, B] = [y1 - y0, x0 - x1]; let C = -(A * x0 + B * y0); [A, B] = [A * k, B * k]; const g = nod(nod(A, B), C) || 1; const z = A < 0 || (A === 0 && B < 0) ? -1 : 1; [A, B, C] = [A, B, C].map((q) => (q / g) * z); const ch1 = (n, b, pervyy) => (n === 0 ? '' : `${n < 0 ? (pervyy ? '−' : ' − ') : pervyy ? '' : ' + '}${Math.abs(n) === 1 && b ? '' : Math.abs(n)}${b}`); let t = ch1(A, 'x', true); t += ch1(B, 'y', !t); t += ch1(C, '', !t); return { A, B, C, t: `${t} = 0` }; }
 export function poTochkam({ A, B, C }) {
   const [a, b, c] = [A, B, C].map(para); const S = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2; if (S < 1e-9) throw new Error('Эти точки лежат на одной прямой – треугольника нет.'); const M = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2]; const O = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3]; const [dx, dy] = [M[0] - a[0], M[1] - a[1]]; const v = okr(dx * dx + dy * dy); const L = pryamaya(a, M);
-  return { A: a, B: b, C: c, M, O, S, m: Math.sqrt(v), ur: L.t, shagi: [`Середина BC: M ((${mn(b[0])} + ${sk(c[0])}) : 2; (${mn(b[1])} + ${sk(c[1])}) : 2) = M ${T2(M)}`, `AM = √((${mn(M[0])} − ${sk(a[0])})² + (${mn(M[1])} − ${sk(a[1])})²) = ${izKornya(v)}`, `Точка пересечения медиан – среднее арифметическое координат вершин: O ${T2(O)}${O.every(tochno) ? '' : ' (округлено до сотых)'}`, `Уравнение прямой AM: ${L.t}`] };
+  return { A: a, B: b, C: c, M, O, S, m: Math.sqrt(v), ur: L.t, shagi: [`Середина BC: M ((${mn(b[0])} + ${sk(c[0])}) : 2; (${mn(b[1])} + ${sk(c[1])}) : 2) = M ${T2(M)}`, `AM = √((${mn(M[0])} − ${sk(a[0])})² + (${mn(M[1])} − ${sk(a[1])})²) = ${izKornya(v)}`, `Координаты точки пересечения медиан – средние арифметические координат вершин: O ${T2(O)}${O.every(tochno) ? '' : ' (округлено до сотых)'}`, `Уравнение прямой AM: ${L.t}`] };
 }
 
 /* ---------- Чертежи: фигура { t, otr, fon, sh, pr, bukvy, pod } для risunok ---------- */

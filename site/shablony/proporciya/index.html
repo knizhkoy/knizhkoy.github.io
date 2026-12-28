@@ -64,7 +64,7 @@
     <div class="pa-polya" id="pn-blok-z" hidden><label>Было: первая величина <input id="pn-a1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label><label>Было: вторая величина <input id="pn-b1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="360"></label><label>Стало: первая величина <input id="pn-a2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5"></label></div>
     <div class="pa-polya" id="pn-blok-o" hidden><label>Число (можно не вписывать) <input id="pn-N" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="40"></label><label>Отношение <input id="pn-t" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3 : 5"></label></div>
     <div class="pa-polya" id="pn-blok-m" hidden><label>Масштаб 1 : <input id="pn-M" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="200000"></label><label>На карте, см <input id="pn-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4,5"></label><label>На местности, км <input id="pn-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
-    <div class="pa-polya" id="pn-blok-p" hidden><label>Число, это 100 % <input id="pn-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1200"></label><label>Часть <input id="pn-B" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Проценты <input id="pn-P" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="15"></label></div>
+    <div class="pa-polya" id="pn-blok-p" hidden><label>Число (100 %) <input id="pn-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1200"></label><label>Часть <input id="pn-B" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Проценты <input id="pn-P" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="15"></label></div>
     </div>
     <div class="sk-primery" id="pn-primery"><button type="button" class="btn" data-t="tip=x;a=;b=4;c=6;d=8">x : 4 = 6 : 8</button><button type="button" class="btn" data-t="tip=x;a=2/3;b=5;c=;d=3">с дробями</button><button type="button" class="btn" data-t="tip=x;a=5;b=7;c=15;d=20">проверить</button><button type="button" class="btn" data-t="tip=pr;a1=3;b1=360;a2=5">цена и масса</button><button type="button" class="btn" data-t="tip=ob;a1=6;b1=10;a2=12">рабочие и дни</button><button type="button" class="btn" data-t="tip=o;N=40;t=3 : 5">40 в отношении 3 : 5</button><button type="button" class="btn" data-t="tip=m;M=200000;k=4,5;m=">масштаб карты</button><button type="button" class="btn" data-t="tip=p;A=1200;B=;P=15">скидка 15 %</button></div>
     <div id="pn-out" role="status"><p class="sk-formula">x = 3</p>  <ol>
@@ -101,14 +101,14 @@
     <figcaption>Памятка, примеры с x и рецепт на другое число порций печатаются на листах А4.</figcaption>
   </figure>
   <h2 id="zavisimost">Прямая и обратная зависимость</h2>
-  <p>Прямая: одна величина больше в несколько раз – и другая больше во столько же раз. Так связаны масса и стоимость, время и путь. За 3 кг заплатили 360 ₽, сколько стоят 5 кг?</p>
+  <p>Прямая: одна величина больше в несколько раз – и другая больше во столько же раз. Так связаны масса и стоимость при одной цене, время и путь при постоянной скорости. За 3 кг заплатили 360 ₽, сколько стоят 5 кг?</p>
   <ol>
     <li>Зависимость прямая: пары стоят в одном порядке</li>
     <li>3 : 5 = 360 : x</li>
     <li>x = 5 · 360 : 3 = 600</li>
     <li>Первая величина выросла в 1 <sup>2</sup>⁄<sub>3</sub> раза, значит, вторая вырастет во столько же раз</li>
   </ol>
-  <p>Обратная: одна больше – другая меньше во столько же раз. Так связаны скорость и время на одном пути, число рабочих и срок работы. 6 рабочих сделают заказ за 10 дней, за сколько его сделают 12 рабочих?</p>
+  <p>Обратная: одна больше – другая меньше во столько же раз. Так связаны скорость и время на одном пути, число рабочих и срок работы. 6 рабочих сделают заказ за 10 дней. За сколько его сделают 12 рабочих, если все работают одинаково?</p>
   <ol>
     <li>Зависимость обратная: вторую пару переворачиваем</li>
     <li>6 : 12 = x : 10</li>
@@ -202,7 +202,7 @@
   <h2 id="oshibki">Где ошибаются</h2>
   <ul>
     <li>Обратную зависимость решают как прямую: у 12 рабочих выходит 20 дней вместо 5.</li>
-    <li>Складывают в пропорции величины в разных единицах. Сантиметры – с сантиметрами, километры – с километрами.</li>
+    <li>Записывают одну величину в разных единицах. Сантиметры – с сантиметрами, километры – с километрами.</li>
     <li>Путают крайние и средние члены в записи дробями. Умножайте накрест.</li>
     <li>Ставят величины в разном порядке слева и справа.</li>
     <li>При делении в отношении делят число на 3 и на 5, а не на сумму частей.</li>
@@ -211,7 +211,7 @@
   <h3>Что такое пропорция простыми словами?</h3>
   <p>Это запись о том, что два отношения равны. 2 : 3 = 8 : 12 – отношения одинаковые, значит, это пропорция.</p>
   <h3>Как найти x в пропорции?</h3>
-  <p>Перемножить два числа, которые стоят накрест от x, и разделить на оставшееся.</p>
+  <p>Записать отношения дробями, перемножить два числа другой диагонали и разделить на число, которое стоит накрест от x.</p>
   <h3>Как проверить пропорцию?</h3>
   <p>Сравнить произведение крайних и произведение средних. Равны – пропорция верная.</p>
   <h3>Чем отношение отличается от пропорции?</h3>
