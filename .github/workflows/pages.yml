@@ -36,6 +36,10 @@ jobs:
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.66.0-noble
     timeout-minutes: 20
+    # Каждый браузер — на своём сервере: втроём на одном не укладывались в срок
+    strategy:
+      matrix:
+        brauzer: [chromium, webkit, iphone]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -43,7 +47,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npm run e2e
+      - run: npm run e2e -- --project=${{ matrix.brauzer }}
 
   deploy:
     needs: [test, e2e]
