@@ -137,7 +137,9 @@ export const TYPES={
  'stroenie-serdca':['table','cards','quiz','match'],
  'tkani-rasteniy':['table','cards','quiz','match'],
  'stroenie-semeni':['table','cards','quiz','match'],
- 'stroenie-atmosfery':['table','cards','quiz','match']
+ 'stroenie-atmosfery':['table','cards','quiz','match'],
+ 'stroenie-glaza':['table','cards','quiz','match'],
+ 'gidrosfera':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

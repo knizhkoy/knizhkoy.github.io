@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Механическая работа – формула, калькулятор, мощность, КПД | Книжкой</title>
+<meta name="description" content="Механическая работа: формула A = Fs, единицы, знак работы, мощность и КПД. Калькулятор с решением по шагам, задачи и листы А4 с ответами для 7–9 класса.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/mehanicheskaya-rabota/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/mehanicheskaya-rabota/">
+<meta property="og:title" content="Механическая работа – формула, калькулятор, мощность, КПД">
+<meta property="og:description" content="Механическая работа: формула A = Fs, единицы, знак работы, мощность и КПД. Калькулятор с решением по шагам, задачи и листы А4 с ответами для 7–9 класса.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-mehanicheskaya-rabota.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Механическая работа","item":"https://xn--f1adebcpk.xn--p1ai/shablony/mehanicheskaya-rabota/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Механическая работа</h1>
+  <p>Механическая работа – это произведение силы на путь, который тело прошло под действием этой силы: A = F · s. Измеряют её в джоулях: 1 Дж = 1 Н · 1 м. Если тело не сдвинулось, работа равна нулю.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#znak">знак работы</a>, <a href="#moshchnost">мощность</a>, <a href="#kpd">КПД</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="mr">
+  <h2 id="raschet">Калькулятор работы и мощности</h2>
+  <p>Выберите, что считаем, и впишите известное. Поле, которое ищем, оставьте пустым.</p>
+  <div class="sostav">
+    <div id="mr-polya">
+    <label>Что считаем <select id="mr-tip"><option value="r" selected>работа, сила или путь</option><option value="m">мощность, работа или время</option><option value="v">мощность и скорость, N = Fv</option><option value="h">подъём груза</option><option value="k">КПД</option></select></label>
+    <div class="pa-polya" id="mr-blok-r"><div class="pa-para"><label>Сила <input id="mr-f" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="decimal"></label><select id="mr-f-e" aria-label="Единица"><option selected>Н</option><option>кН</option></select></div><div class="pa-para"><label>Путь <input id="mr-s" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="decimal"></label><select id="mr-s-e" aria-label="Единица"><option selected>м</option><option>см</option><option>км</option></select></div><div class="pa-para"><label>Работа <input id="mr-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="mr-a-e" aria-label="Единица"><option selected>Дж</option><option>кДж</option><option>МДж</option></select></div><label>Угол между силой и движением, ° <input id="mr-u" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+    <div class="pa-polya" id="mr-blok-m" hidden><div class="pa-para"><label>Работа <input id="mr-ma" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label><select id="mr-ma-e" aria-label="Единица"><option>Дж</option><option selected>кДж</option><option>МДж</option></select></div><div class="pa-para"><label>Время <input id="mr-mt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><select id="mr-mt-e" aria-label="Единица"><option>с</option><option selected>мин</option><option>ч</option></select></div><div class="pa-para"><label>Мощность <input id="mr-mn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="mr-mn-e" aria-label="Единица"><option selected>Вт</option><option>кВт</option><option>л. с.</option></select></div></div>
+    <div class="pa-polya" id="mr-blok-v" hidden><div class="pa-para"><label>Мощность <input id="mr-vn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="mr-vn-e" aria-label="Единица"><option selected>Вт</option><option>кВт</option><option>л. с.</option></select></div><div class="pa-para"><label>Сила тяги <input id="mr-vf" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="900" inputmode="decimal"></label><select id="mr-vf-e" aria-label="Единица"><option selected>Н</option><option>кН</option></select></div><div class="pa-para"><label>Скорость <input id="mr-vv" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="72" inputmode="decimal"></label><select id="mr-vv-e" aria-label="Единица"><option>м/с</option><option selected>км/ч</option></select></div></div>
+    <div class="pa-polya" id="mr-blok-h" hidden><div class="pa-para"><label>Масса <input id="mr-hm" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="20" inputmode="decimal"></label><select id="mr-hm-e" aria-label="Единица"><option selected>кг</option><option>г</option><option>т</option></select></div><div class="pa-para"><label>Высота <input id="mr-hh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label><select id="mr-hh-e" aria-label="Единица"><option selected>м</option><option>см</option><option>км</option></select></div><label>g, Н/кг <input id="mr-hg" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label><div class="pa-para"><label>Время, если нужна мощность <input id="mr-ht" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="mr-ht-e" aria-label="Единица"><option selected>с</option><option>мин</option><option>ч</option></select></div><div class="pa-para"><label>Затраченная работа, если нужен КПД <input id="mr-hz" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="mr-hz-e" aria-label="Единица"><option selected>Дж</option><option>кДж</option><option>МДж</option></select></div></div>
+    <div class="pa-polya" id="mr-blok-k" hidden><div class="pa-para"><label>Полезная работа <input id="mr-kp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="360" inputmode="decimal"></label><select id="mr-kp-e" aria-label="Единица"><option selected>Дж</option><option>кДж</option><option>МДж</option></select></div><div class="pa-para"><label>Затраченная работа <input id="mr-kz" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="400" inputmode="decimal"></label><select id="mr-kz-e" aria-label="Единица"><option selected>Дж</option><option>кДж</option><option>МДж</option></select></div><label>КПД, % <input id="mr-kk" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div>
+    </div>
+    <div class="sk-primery" id="mr-primery"><button type="button" class="btn" data-t="tip=r;f=50;f-e=Н;s=4;s-e=м;a=;u=0">санки</button><button type="button" class="btn" data-t="tip=r;f=40;f-e=Н;s=50;s-e=м;a=;u=60">под углом 60°</button><button type="button" class="btn" data-t="tip=r;f=;s=30;s-e=м;a=1,5;a-e=кДж;u=0">найти силу</button><button type="button" class="btn" data-t="tip=m;ma=60;ma-e=кДж;mt=2;mt-e=мин;mn=">мощность мотора</button><button type="button" class="btn" data-t="tip=m;ma=;mt=3;mt-e=мин;mn=2;mn-e=кВт">чайник</button><button type="button" class="btn" data-t="tip=v;vn=;vf=900;vf-e=Н;vv=72;vv-e=км/ч">автомобиль</button><button type="button" class="btn" data-t="tip=h;hm=20;hm-e=кг;hh=3;hh-e=м;hg=10;ht=10;ht-e=с;hz=800;hz-e=Дж">подъём груза</button><button type="button" class="btn" data-t="tip=k;kp=360;kp-e=Дж;kz=400;kz-e=Дж;kk=">КПД рычага</button></div>
+    <div id="mr-out" role="status"><p class="sk-formula">A = 200 Дж</p>  <ol>
+    <li>A = F · s = 50 · 4 = 200 Дж</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="mr-uroven"><option value="0" selected>все подряд</option><option value="1">работа, сила, путь</option><option value="2">работа под углом</option><option value="3">подъём груза</option><option value="4">мощность</option><option value="5">мощность и скорость</option><option value="6">КПД</option><option value="7">верно – неверно</option></select></label><div id="mr-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы работы и мощности</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Работа</td><td>A = F · s</td></tr>
+      <tr><td>Работа силы под углом</td><td>A = F · s · cos α</td></tr>
+      <tr><td>Работа при подъёме груза</td><td>A = m · g · h</td></tr>
+      <tr><td>Сила</td><td>F = A : s</td></tr>
+      <tr><td>Путь</td><td>s = A : F</td></tr>
+      <tr><td>Мощность</td><td>N = A : t</td></tr>
+      <tr><td>Мощность при движении</td><td>N = F · v</td></tr>
+      <tr><td>КПД</td><td>η = A<sub>п</sub> : A<sub>з</sub> · 100&nbsp;%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Сила – в ньютонах, путь – в метрах, время – в секундах. Тогда работа получится в джоулях, а мощность в ваттах. 1&nbsp;кДж = 1000 Дж, 1 кВт = 1000 Вт, 1 кВт·ч = 3 600 000 Дж.</p>
+  <h2 id="znak">Знак работы: плюс, минус или ноль</h2>
+  <p>Работа зависит от того, куда направлена сила. Помогает движению – работа положительная, мешает – отрицательная, действует поперёк – равна нулю.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Сила</th><th>Угол</th><th>Работа</th></tr></thead>
+    <tbody>
+      <tr><td>тянут вперёд</td><td>0°</td><td>A &gt; 0</td></tr>
+      <tr><td>верёвка под углом 60°</td><td>60°</td><td>A &gt; 0</td></tr>
+      <tr><td>сила трения</td><td>180°</td><td>A &lt; 0</td></tr>
+      <tr><td>сила опоры</td><td>90°</td><td>A = 0</td></tr>
+      <tr><td>тянут назад под углом 120°</td><td>120°</td><td>A &lt; 0</td></tr>
+      <tr><td>сила тяжести</td><td>90°</td><td>A = 0</td></tr>
+    </tbody>
+  </table></div>
+<svg viewBox="0 0 90 48" role="img" aria-label="Брусок едет вправо, стрелка F показывает силу, стрелка s – путь" style="display:block;width:100%;max-width:300px;margin:8px auto"><path d="M6 34h78" fill="none" stroke="#222" stroke-width="0.6"/><path d="M27 23h18v11h-18Z" fill="#ffe08a" stroke="#222" stroke-width="0.4"/><path d="M36 28.5L44.9 13.08" fill="none" stroke="#c62828" stroke-width="1"/><path d="M47 9.45L46.43 13.97L43.37 12.2Z" fill="#c62828"/><text x="49" y="8.016352203496817" font-size="5" text-anchor="middle" fill="#c62828">F</text><path d="M52 42L73.8 42" fill="none" stroke="#1565c0" stroke-width="1"/><path d="M78 42L73.8 43.76L73.8 40.24Z" fill="#1565c0"/><text x="82" y="43.6" font-size="5" text-anchor="middle" fill="#1565c0">s</text></svg>
+  <ol>
+    <li>cos 60° = 0,5</li>
+    <li>A = F · s · cos α = 40 · 50 · 0,5 = 1000 Дж</li>
+  </ol>
+  <figure>
+    <img src="mehanicheskaya-rabota.webp" width="1200" height="800" alt="Листы по физике: памятка «Механическая работа», рисунки на знак работы, таблица КПД" loading="lazy">
+    <figcaption>Памятка, рисунки и таблицы печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="moshchnost">Мощность</h2>
+  <p>Мощность показывает, какая работа совершается за одну секунду: N = A : t. Один ватт – это один джоуль в секунду. Пример: мотор за 2 минуты совершил работу 60 кДж.</p>
+  <ol>
+    <li>A = 60 кДж = 60 000 Дж</li>
+    <li>t = 2 мин = 120 с</li>
+    <li>N = A : t = 60 000 : 120 = 500 Вт</li>
+  </ol>
+  <p>Если машина едет равномерно, мощность удобно считать через скорость. Автомобиль едет 72 км/ч, сила тяги 900 Н:</p>
+  <ol>
+    <li>v = 72 км/ч = 20 м/с</li>
+    <li>N = F · v = 900 · 20 = 18 000 Вт</li>
+    <li>18 000 Вт = 18 кВт ≈ 24,5 л. с.</li>
+  </ol>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что работает</th><th>Мощность, Вт</th></tr></thead>
+    <tbody>
+      <tr><td>Светодиодная лампа</td><td>10</td></tr>
+      <tr><td>Ноутбук</td><td>60</td></tr>
+      <tr><td>Человек, долгая работа</td><td>75</td></tr>
+      <tr><td>Телевизор</td><td>100</td></tr>
+      <tr><td>Лошадь</td><td>735</td></tr>
+      <tr><td>Утюг</td><td>2000</td></tr>
+      <tr><td>Мотор лифта</td><td>7500</td></tr>
+      <tr><td>Легковой автомобиль</td><td>80 000</td></tr>
+      <tr><td>Трактор</td><td>110 000</td></tr>
+      <tr><td>Тепловоз</td><td>2 200 000</td></tr>
+    </tbody>
+  </table></div>
+  <p>Значения примерные. Лошадиная сила – старая единица мощности, около 735 Вт.</p>
+  <h2 id="kpd">КПД простых механизмов</h2>
+  <p>Полезная работа – та, ради которой взяли механизм, например поднять груз. Затраченная всегда больше: часть уходит на трение и подъём самих деталей. Их отношение в процентах – коэффициент полезного действия.</p>
+  <ol>
+    <li>η = A<sub>п</sub> : A<sub>з</sub> · 100 % = 360 : 400 · 100 % = 90 %</li>
+  </ol>
+  <p>Золотое правило механики: во сколько раз механизм выигрывает в силе, во столько же раз проигрывает в расстоянии. Выигрыша в работе не даёт ни один.</p>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Ящик массой 20 кг подняли на высоту 3 м за 10 с. Найдите работу и мощность, g = 10 Н/кг.</p>
+  <ol>
+    <li>Сила равна силе тяжести: F = m · g = 20 · 10 = 200 Н</li>
+    <li>A = F · h = 200 · 3 = 600 Дж</li>
+    <li>N = A : t = 600 : 10 = 60 Вт</li>
+  </ol>
+  <p><b>2.</b> Работа 1,5 кДж совершена на пути 30 м. Чему равна сила?</p>
+  <ol>
+    <li>A = 1,5 кДж = 1500 Дж</li>
+    <li>F = A : s = 1500 : 30 = 50 Н</li>
+  </ol>
+  <p><b>3.</b> Коробку тащат 6 м, сила трения 70 Н. Какую работу совершает сила трения?</p>
+  <ol>
+    <li>cos 180° = −1</li>
+    <li>A = F · s · cos α = 70 · 6 · (−1) = −420 Дж</li>
+    <li>Работа отрицательная: сила мешает движению.</li>
+  </ol>
+  <p><b>4.</b> Насос мощностью 600 Вт поднимает воду на 6 м. Сколько воды он поднимет за минуту?</p>
+  <ol>
+    <li>A = N · t = 600 · 60 = 36 000 Дж</li>
+    <li>A = m · g · h, значит, m = A : (g · h)</li>
+    <li>m = 36 000 : (10 · 6) = 600 кг</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, рисунки на знак работы, таблицы, задачи, практическая работа на лестнице и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="mehanicheskaya-rabota-pamyatka"><a href="mehanicheskaya-rabota-pamyatka.pdf" download><img src="mehanicheskaya-rabota-pamyatka.webp" width="480" height="679" alt="Механическая работа, памятка с формулами: Работа, мощность, КПД и единицы" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="mehanicheskaya-rabota-znak"><a href="mehanicheskaya-rabota-znak.pdf" download><img src="mehanicheskaya-rabota-znak.webp" width="480" height="679" alt="Знак работы: рассмотри рисунки: Шесть рисунков с ответами" loading="lazy"><span>Рисунки: знак работы</span></a></li>
+    <li id="mehanicheskaya-rabota-tablica"><a href="mehanicheskaya-rabota-tablica.pdf" download><img src="mehanicheskaya-rabota-tablica.webp" width="480" height="679" alt="Механическая работа: заполни таблицу: 12 строк: работа, сила или путь" loading="lazy"><span>Таблица: A = Fs</span></a></li>
+    <li id="mehanicheskaya-rabota-podem"><a href="mehanicheskaya-rabota-podem.pdf" download><img src="mehanicheskaya-rabota-podem.webp" width="480" height="679" alt="Подъём груза: работа и мощность: Десять строк с ответами" loading="lazy"><span>Подъём груза</span></a></li>
+    <li id="mehanicheskaya-rabota-moshchnost"><a href="mehanicheskaya-rabota-moshchnost.pdf" download><img src="mehanicheskaya-rabota-moshchnost.webp" width="480" height="679" alt="Мощность вокруг нас: посчитай: Десять приборов и машин" loading="lazy"><span>Мощность вокруг нас</span></a></li>
+    <li id="mehanicheskaya-rabota-kpd"><a href="mehanicheskaya-rabota-kpd.pdf" download><img src="mehanicheskaya-rabota-kpd.webp" width="480" height="679" alt="КПД механизмов: таблица: Десять механизмов с ответами" loading="lazy"><span>КПД механизмов</span></a></li>
+    <li id="mehanicheskaya-rabota-zadachi"><a href="mehanicheskaya-rabota-zadachi.pdf" download><img src="mehanicheskaya-rabota-zadachi.webp" width="480" height="679" alt="Задачи на механическую работу: Восемь задач с решением" loading="lazy"><span>Задачи: работа</span></a></li>
+    <li id="mehanicheskaya-rabota-zadachi-2"><a href="mehanicheskaya-rabota-zadachi-2.pdf" download><img src="mehanicheskaya-rabota-zadachi-2.webp" width="480" height="679" alt="Задачи на мощность и КПД: Шесть задач с решением" loading="lazy"><span>Задачи: мощность и КПД</span></a></li>
+    <li id="mehanicheskaya-rabota-opyt"><a href="mehanicheskaya-rabota-opyt.pdf" download><img src="mehanicheskaya-rabota-opyt.webp" width="480" height="679" alt="Практическая работа: моя мощность: Бланк для опыта на лестнице" loading="lazy"><span>Практическая работа</span></a></li>
+    <li id="mehanicheskaya-rabota-kartochki"><a href="mehanicheskaya-rabota-kartochki.pdf" download><img src="mehanicheskaya-rabota-kartochki.webp" width="480" height="679" alt="Карточки: работа и мощность: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="mehanicheskaya-rabota-verno"><a href="mehanicheskaya-rabota-verno.pdf" download><img src="mehanicheskaya-rabota-verno.webp" width="480" height="679" alt="Верно или неверно: работа и мощность: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="mehanicheskaya-rabota-samostoyatelnaya"><a href="mehanicheskaya-rabota-samostoyatelnaya.pdf" download><img src="mehanicheskaya-rabota-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: работа и мощность: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="mehanicheskaya-rabota-kontrolnaya"><a href="mehanicheskaya-rabota-kontrolnaya.pdf" download><img src="mehanicheskaya-rabota-kontrolnaya.webp" width="480" height="679" alt="Контрольная: работа, мощность, КПД: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Считают, что держать тяжёлую сумку – это работа. Сумка не движется, s = 0.</li>
+    <li>Берут массу вместо силы. При подъёме F = m · g.</li>
+    <li>Оставляют минуты, километры и килоджоули.</li>
+    <li>Путают работу и мощность: работа – сколько сделано, мощность – как быстро.</li>
+    <li>Забывают минус у работы силы трения.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чему равна механическая работа?</h3>
+  <p>Произведению силы на путь: A = F · s. Сила 50 Н на пути 4 м совершает работу 200 Дж.</p>
+  <h3>В чём измеряется работа?</h3>
+  <p>В джоулях. Большие значения – в килоджоулях и мегаджоулях, а электрическую энергию – в киловатт-часах.</p>
+  <h3>Когда работа равна нулю?</h3>
+  <p>Когда тело не движется, когда сила равна нулю и когда сила перпендикулярна движению.</p>
+  <h3>Может ли работа быть отрицательной?</h3>
+  <p>Да, если сила направлена против движения. Так работает сила трения, когда тормозит тело.</p>
+  <h3>Чем мощность отличается от работы?</h3>
+  <p>Мощность – это работа за одну секунду. Поднять груз медленно или быстро – работа одинаковая, а мощность разная.</p>
+  <p>Рядом: <a href="../impuls-tela/">импульс тела</a>, <a href="../kineticheskaya-i-potencialnaya-energiya/">кинетическая и потенциальная энергия</a>, <a href="../sila-tyazhesti/">сила тяжести</a>, <a href="../sila-treniya/">сила трения</a>, <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../formuly-po-fizike/">формулы по физике</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку и таблицу «Подъём груза»: удобно повторить перед контрольной.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/mehrabota-stranica.js"></script>
+</body>
+</html>
