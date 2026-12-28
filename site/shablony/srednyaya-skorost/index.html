@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Средняя скорость – формула, калькулятор, задачи с решением | Книжкой</title>
+<meta name="description" content="Средняя скорость: формула, калькулятор по участкам пути с остановками, туда и обратно, половины пути. Задачи с решением, тренажёр и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/srednyaya-skorost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/srednyaya-skorost/">
+<meta property="og:title" content="Средняя скорость – формула, калькулятор, задачи с решением">
+<meta property="og:description" content="Средняя скорость: формула, калькулятор по участкам пути с остановками, туда и обратно, половины пути. Задачи с решением, тренажёр и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-srednyaya-skorost.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Средняя скорость","item":"https://xn--f1adebcpk.xn--p1ai/shablony/srednyaya-skorost/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Средняя скорость</h1>
+  <p>Чтобы найти среднюю скорость, весь пройденный путь делят на всё затраченное время: v<sub>ср</sub> = s : t. Время остановок тоже считают. Складывать скорости и делить пополам можно, только если время на участках одинаковое.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formula">формулы</a>, <a href="#kak-nayti">как найти</a>, <a href="#poloviny">половины пути</a>, <a href="#grafik">по графику</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="sv">
+  <h2 id="raschet">Калькулятор средней скорости</h2>
+  <p>Для каждого участка впишите две величины из трёх, третья найдётся сама. Остановка – это скорость 0 и время. Лишние строки оставьте пустыми.</p>
+  <div class="sostav">
+    <div id="sv-polya">
+    <div class="pa-polya"><label>Что считаем <select id="sv-tip"><option value="u" selected>участки пути</option><option value="p">половины, туда и обратно</option><option value="o">скорость на второй половине</option></select></label><label>Единицы <select id="sv-nab"><option value="км/ч" selected>км/ч</option><option value="м/с">м/с</option><option value="м/мин">м/мин</option></select></label></div>
+    <div id="sv-blok-u"><table class="sheets" style="width:100%;table-layout:fixed"><thead><tr><th style="width:16%">№</th><th>Путь, <span id="sv-ed-s">км</span></th><th>Скорость, <span id="sv-ed-v">км/ч</span></th><th>Время, <span id="sv-ed-t">ч</span></th></tr></thead><tbody><tr><td><b>1</b></td><td><input id="sv-s1" aria-label="Участок 1, путь" value="120" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-v1" aria-label="Участок 1, скорость" value="60" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-t1" aria-label="Участок 1, время" value="" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td></tr><tr><td><b>2</b></td><td><input id="sv-s2" aria-label="Участок 2, путь" value="" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-v2" aria-label="Участок 2, скорость" value="0" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-t2" aria-label="Участок 2, время" value="0,5" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td></tr><tr><td><b>3</b></td><td><input id="sv-s3" aria-label="Участок 3, путь" value="" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-v3" aria-label="Участок 3, скорость" value="80" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-t3" aria-label="Участок 3, время" value="1,5" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td></tr><tr><td><b>4</b></td><td><input id="sv-s4" aria-label="Участок 4, путь" value="" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-v4" aria-label="Участок 4, скорость" value="" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td><td><input id="sv-t4" aria-label="Участок 4, время" value="" inputmode="decimal" autocomplete="off" style="width:100%;min-width:0;box-sizing:border-box;text-align:center"></td></tr></tbody></table></div>
+    <div class="pa-polya" id="sv-blok-p" hidden><label>Что поровну <select id="sv-vid"><option value="put" selected>две половины пути</option><option value="vremya">две половины времени</option><option value="tuda">туда и обратно</option></select></label><label>Первая скорость <input id="sv-p1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label><label>Вторая скорость <input id="sv-p2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="40" inputmode="decimal"></label></div>
+    <div class="pa-polya" id="sv-blok-o" hidden><label>Что поровну <select id="sv-vid2"><option value="put" selected>две половины пути</option><option value="vremya">две половины времени</option></select></label><label>Средняя скорость <input id="sv-o1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="48" inputmode="decimal"></label><label>Первая скорость <input id="sv-o2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label></div>
+    </div>
+    <div class="sk-primery" id="sv-primery"><button type="button" class="btn" data-t="tip=u;nab=км/ч;s1=90;t1=1,5">путь и время</button><button type="button" class="btn" data-t="tip=u;nab=км/ч;v1=60;t1=2;v2=80;t2=3">два участка</button><button type="button" class="btn" data-t="tip=u;nab=км/ч;s1=120;v1=60;v2=0;t2=0,5;v3=80;t3=1,5">с остановкой</button><button type="button" class="btn" data-t="tip=u;nab=м/с;s1=400;t1=80;s2=400;t2=120">бег в м/с</button><button type="button" class="btn" data-t="tip=p;nab=км/ч;vid=put;p1=60;p2=40">половины пути</button><button type="button" class="btn" data-t="tip=p;nab=км/ч;vid=tuda;p1=30;p2=60">туда и обратно</button><button type="button" class="btn" data-t="tip=p;nab=км/ч;vid=vremya;p1=60;p2=40">половины времени</button><button type="button" class="btn" data-t="tip=o;nab=км/ч;vid2=put;o1=48;o2=60">найти вторую</button></div>
+    <div id="sv-out" role="status"><p class="sk-formula">v<sub>ср</sub> = 60 км/ч</p><svg viewBox="0 0 200 74" role="img" aria-label="График скорости по участкам, пунктир – средняя скорость" style="display:block;width:100%;max-width:560px;margin:8px auto"><rect x="18" y="29" width="87" height="33" fill="#cfe3f7" stroke="#222" stroke-width="0.5"/><text x="61.5" y="27" font-size="6" text-anchor="middle" fill="#222">60</text><text x="61.5" y="70" font-size="5.6" text-anchor="middle" fill="#555">2 ч</text><text x="115.88" y="60" font-size="6" text-anchor="middle" fill="#222">стоит</text><text x="115.88" y="70" font-size="5.6" text-anchor="middle" fill="#555">0,5 ч</text><rect x="126.75" y="18" width="65.25" height="44" fill="#d7ecd0" stroke="#222" stroke-width="0.5"/><text x="159.38" y="16" font-size="6" text-anchor="middle" fill="#222">80</text><text x="159.38" y="70" font-size="5.6" text-anchor="middle" fill="#555">1,5 ч</text><path d="M18 4V62H196" fill="none" stroke="#222" stroke-width="0.8"/><path d="M18 29H194" stroke="#b30062" stroke-width="1" stroke-dasharray="4 2.4" fill="none"/><text x="16" y="31" font-size="6" text-anchor="end" fill="#b30062" font-weight="bold">60</text></svg>  <ol>
+    <li>Участок 1: t = s : v = 120 : 60 = 2 ч</li>
+    <li>Участок 2: остановка 0,5 ч, путь 0</li>
+    <li>Участок 3: s = v · t = 80 · 1,5 = 120 км</li>
+    <li>Весь путь: 120 + 0 + 120 = 240 км</li>
+    <li>Всё время: 2 + 0,5 + 1,5 = 4 ч</li>
+    <li>v<sub>ср</sub> = 240 : 4 = 60 км/ч</li>
+    <li>60 км/ч ≈ 16,67 м/с</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="sv-uroven"><option value="0" selected>все подряд</option><option value="1">путь и время</option><option value="2">два участка</option><option value="3">с остановкой</option><option value="4">половины пути, туда и обратно</option><option value="5">найти скорость на участке</option><option value="6">верно – неверно</option></select></label><div id="sv-quiz"></div></div>
+</div>
+  <h2 id="formula">Формула средней скорости</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Когда</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Известны путь и время</td><td>v<sub>ср</sub> = s : t</td></tr>
+      <tr><td>Несколько участков</td><td>v<sub>ср</sub> = (s<sub>1</sub> + s<sub>2</sub> + …) : (t<sub>1</sub> + t<sub>2</sub> + …)</td></tr>
+      <tr><td>Две половины времени</td><td>v<sub>ср</sub> = (v<sub>1</sub> + v<sub>2</sub>) : 2</td></tr>
+      <tr><td>Две половины пути, туда и обратно</td><td>v<sub>ср</sub> = 2 · v<sub>1</sub> · v<sub>2</sub> : (v<sub>1</sub> + v<sub>2</sub>)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Путь и время берут в подходящих единицах: километры и часы дают км/ч, метры и секунды – м/с. Чтобы перевести м/с в км/ч, умножают на 3,6.</p>
+  <h2 id="kak-nayti">Как найти среднюю скорость</h2>
+  <p>Машина проехала 120 км со скоростью 60 км/ч, полчаса стояла и ещё 1,5 часа ехала со скоростью 80 км/ч.</p>
+  <ol>
+    <li>Участок 1: t = s : v = 120 : 60 = 2 ч</li>
+    <li>Участок 2: остановка 0,5 ч, путь 0</li>
+    <li>Участок 3: s = v · t = 80 · 1,5 = 120 км</li>
+    <li>Весь путь: 120 + 0 + 120 = 240 км</li>
+    <li>Всё время: 2 + 0,5 + 1,5 = 4 ч</li>
+    <li>v<sub>ср</sub> = 240 : 4 = 60 км/ч</li>
+    <li>60 км/ч ≈ 16,67 м/с</li>
+  </ol>
+  <p>Среднее арифметическое 60 и 80 – это 70 км/ч, а правильный ответ 60 км/ч. Разницу дали остановка и разное время на участках.</p>
+  <figure>
+    <img src="srednyaya-skorost.webp" width="1200" height="800" alt="Листы по физике и математике: памятка «Средняя скорость», графики пути, бланк опыта" loading="lazy">
+    <figcaption>Памятка, графики пути и бланк для опыта во дворе печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="poloviny">Половина пути и половина времени</h2>
+  <p><b>Половины времени.</b> Час ехали 60 км/ч и час 40 км/ч. Прошли 100 км за 2 часа, средняя скорость 50 км/ч. Здесь подходит среднее арифметическое.</p>
+  <p><b>Половины пути.</b> Туда ехали 60 км/ч, обратно 40 км/ч. Пусть в одну сторону 120 км: 2 часа туда и 3 часа обратно.</p>
+  <ol>
+    <li>Весь путь 240 км, всё время 5 ч</li>
+    <li>v<sub>ср</sub> = 240 : 5 = 48 км/ч</li>
+    <li>По формуле: 2 · 60 · 40 : (60 + 40) = 48 км/ч</li>
+  </ol>
+  <p>Средняя скорость ближе к меньшей: медленно ехали дольше.</p>
+  <h2 id="grafik">Средняя скорость по графику</h2>
+  <p>На графике пути возьмите последнюю точку: по вертикали – весь путь, по горизонтали – всё время. Горизонтальный отрезок – остановка. Здесь 60 км за 5 часов, средняя скорость 12 км/ч.</p>
+<svg viewBox="0 0 90 66" role="img" aria-label="График пути велосипедиста с остановкой" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M11.00 9.00L11.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M19.00 9.00L19.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M27.00 9.00L27.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M35.00 9.00L35.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M43.00 9.00L43.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M51.00 9.00L51.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M59.00 9.00L59.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M67.00 9.00L67.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M75.00 9.00L75.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 9.00L75.00 9.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 17.00L75.00 17.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 25.00L75.00 25.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 33.00L75.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 41.00L75.00 41.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 49.00L75.00 49.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 57.00L75.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11 57L11 7.36" fill="none" stroke="#222" stroke-width="0.8"/><path d="M11 4L12.41 7.36L9.59 7.36Z" fill="#222"/><path d="M11 57L77.64 57" fill="none" stroke="#222" stroke-width="0.8"/><path d="M81 57L77.64 58.41L77.64 55.59Z" fill="#222"/><text x="19" y="6" font-size="4" text-anchor="middle" fill="#222">s, км</text><text x="80" y="54.6" font-size="4" text-anchor="middle" fill="#222">t, ч</text><text x="6.5" y="50.4" font-size="3.6" text-anchor="middle" fill="#222">10</text><text x="6.5" y="42.4" font-size="3.6" text-anchor="middle" fill="#222">20</text><text x="6.5" y="34.4" font-size="3.6" text-anchor="middle" fill="#222">30</text><text x="6.5" y="26.4" font-size="3.6" text-anchor="middle" fill="#222">40</text><text x="6.5" y="18.4" font-size="3.6" text-anchor="middle" fill="#222">50</text><text x="6.5" y="10.4" font-size="3.6" text-anchor="middle" fill="#222">60</text><text x="7.5" y="58.4" font-size="3.6" text-anchor="middle" fill="#222">0</text><text x="19" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">1</text><text x="27" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">2</text><text x="35" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">3</text><text x="43" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">4</text><text x="51" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">5</text><text x="59" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">6</text><text x="67" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">7</text><text x="75" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">8</text><path d="M11.00 57.00L27.00 25.00" fill="none" stroke="#c62828" stroke-width="0.9"/><path d="M27.00 25.00L35.00 25.00" fill="none" stroke="#c62828" stroke-width="0.9"/><path d="M35.00 25.00L51.00 9.00" fill="none" stroke="#c62828" stroke-width="0.9"/></svg>
+  <h2 id="peremeshchenie">Путевая скорость и скорость перемещения</h2>
+  <p>В 9–10 классе различают две средние скорости. Путевая – это путь, делённый на время. Скорость перемещения – перемещение, делённое на время. Бегун пробежал круг 400 м за 80 секунд и вернулся на старт: путевая скорость 5 м/с, а скорость перемещения 0. Если в задаче не уточнили, обычно спрашивают путевую.</p>
+  <h2 id="zadachi">Задачи на среднюю скорость с решением</h2>
+  <p><b>1.</b> Велосипедист проехал 12 км за 45 минут. Найдите среднюю скорость в км/ч.</p>
+  <ol>
+    <li>45 мин = 45 : 60 = 0,75 ч</li>
+    <li>v<sub>ср</sub> = 12 : 0,75 = 16 км/ч</li>
+  </ol>
+  <p><b>2.</b> Машина проехала 210 км со средней скоростью 60 км/ч и по дороге стояла 30 минут. С какой скоростью она ехала в движении?</p>
+  <ol>
+    <li>Всё время: 210 : 60 = 3,5 ч</li>
+    <li>В движении: 3,5 − 0,5 = 3 ч</li>
+    <li>Скорость в движении: 210 : 3 = 70 км/ч</li>
+  </ol>
+  <p><b>3.</b> Первую треть пути ехали со скоростью 40 км/ч, вторую – 60 км/ч, последнюю – 120 км/ч. Найдите среднюю скорость.</p>
+  <ol>
+    <li>Пусть треть пути 120 км: ответ от этого числа не зависит</li>
+    <li>Время: 120 : 40 + 120 : 60 + 120 : 120 = 3 + 2 + 1 = 6 ч</li>
+    <li>v<sub>ср</sub> = 360 : 6 = 60 км/ч</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, таблицы, графики пути, перевод единиц, задачи для 7 и 9 класса, самостоятельная и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="srednyaya-skorost-pamyatka"><a href="srednyaya-skorost-pamyatka.pdf" download><img src="srednyaya-skorost-pamyatka.webp" width="480" height="679" alt="Средняя скорость, памятка с формулами: Четыре формулы, единицы и разбор" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="srednyaya-skorost-tablica"><a href="srednyaya-skorost-tablica.pdf" download><img src="srednyaya-skorost-tablica.webp" width="480" height="679" alt="Средняя скорость: заполни таблицу: 12 строк: путь, время, скорость" loading="lazy"><span>Таблица: s, t, v</span></a></li>
+    <li id="srednyaya-skorost-uchastki"><a href="srednyaya-skorost-uchastki.pdf" download><img src="srednyaya-skorost-uchastki.webp" width="480" height="679" alt="Два участка пути: Десять поездок с ответами" loading="lazy"><span>Два участка пути</span></a></li>
+    <li id="srednyaya-skorost-poloviny"><a href="srednyaya-skorost-poloviny.pdf" download><img src="srednyaya-skorost-poloviny.webp" width="480" height="679" alt="Половины пути: сравни два средних: Восемь пар скоростей и два вопроса" loading="lazy"><span>Половины пути</span></a></li>
+    <li id="srednyaya-skorost-grafik"><a href="srednyaya-skorost-grafik.pdf" download><img src="srednyaya-skorost-grafik.webp" width="480" height="679" alt="Прочитай график пути: Четыре графика s(t) с остановками" loading="lazy"><span>Графики пути</span></a></li>
+    <li id="srednyaya-skorost-perevod"><a href="srednyaya-skorost-perevod.pdf" download><img src="srednyaya-skorost-perevod.webp" width="480" height="679" alt="Перевод км/ч в м/с и обратно: 12 скоростей с ответами" loading="lazy"><span>Перевод км/ч и м/с</span></a></li>
+    <li id="srednyaya-skorost-izmer"><a href="srednyaya-skorost-izmer.pdf" download><img src="srednyaya-skorost-izmer.webp" width="480" height="679" alt="Измерь свою среднюю скорость: Бланк опыта: ходьба, бег, самокат" loading="lazy"><span>Измерь свою скорость</span></a></li>
+    <li id="srednyaya-skorost-zadachi"><a href="srednyaya-skorost-zadachi.pdf" download><img src="srednyaya-skorost-zadachi.webp" width="480" height="679" alt="Задачи на среднюю скорость, 7 класс: Восемь задач с решением" loading="lazy"><span>Задачи, 7 класс</span></a></li>
+    <li id="srednyaya-skorost-zadachi-2"><a href="srednyaya-skorost-zadachi-2.pdf" download><img src="srednyaya-skorost-zadachi-2.webp" width="480" height="679" alt="Задачи на среднюю скорость, 9 класс: Шесть задач посложнее с решением" loading="lazy"><span>Задачи, 9 класс</span></a></li>
+    <li id="srednyaya-skorost-kartochki"><a href="srednyaya-skorost-kartochki.pdf" download><img src="srednyaya-skorost-kartochki.webp" width="480" height="679" alt="Карточки: средняя скорость: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="srednyaya-skorost-verno"><a href="srednyaya-skorost-verno.pdf" download><img src="srednyaya-skorost-verno.webp" width="480" height="679" alt="Верно или неверно: средняя скорость: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="srednyaya-skorost-samostoyatelnaya"><a href="srednyaya-skorost-samostoyatelnaya.pdf" download><img src="srednyaya-skorost-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: средняя скорость: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="srednyaya-skorost-kontrolnaya"><a href="srednyaya-skorost-kontrolnaya.pdf" download><img src="srednyaya-skorost-kontrolnaya.webp" width="480" height="679" alt="Контрольная: средняя скорость: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Складывают скорости и делят на их число, хотя время на участках разное.</li>
+    <li>Забывают время остановки.</li>
+    <li>Пишут 30 минут как 0,3 часа. Правильно 0,5.</li>
+    <li>Делят километры на минуты, а ответ записывают в км/ч.</li>
+    <li>Туда и обратно считают путь один раз. Нужно взять его дважды.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как найти среднюю скорость?</h3>
+  <p>Весь путь разделить на всё время, вместе с остановками.</p>
+  <h3>Когда средняя скорость равна среднему арифметическому?</h3>
+  <p>Когда на участках потратили одинаковое время.</p>
+  <h3>Как найти среднюю скорость туда и обратно?</h3>
+  <p>Удвоенное произведение скоростей разделить на их сумму: 2 · 60 · 40 : 100 = 48 км/ч.</p>
+  <h3>Может ли средняя скорость быть больше всех скоростей в пути?</h3>
+  <p>Нет. Она лежит между самой маленькой и самой большой.</p>
+  <h3>Как перевести км/ч в м/с?</h3>
+  <p>Разделить на 3,6: 72 км/ч = 20 м/с.</p>
+  <p>Рядом: <a href="../zadachi-na-dvizhenie/">задачи на движение</a>, <a href="../ravnouskorennoe-dvizhenie/">равноускоренное движение</a>, <a href="../srednee-arifmeticheskoe/">среднее арифметическое</a>, <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../zakony-nyutona/">законы Ньютона</a>.</p>
+  <div class="cta">
+    <p>Распечатайте бланк и измерьте свою скорость во дворе: хватит секундомера в телефоне.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/srskorost-stranica.js"></script>
+</body>
+</html>
