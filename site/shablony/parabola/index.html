@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Парабола: вершина, график, свойства квадратичной функции | Книжкой</title>
+<meta name="description" content="Парабола y = ax² + bx + c: вершина, корни, ось симметрии, график онлайн. Калькулятор с решением, шаблоны для вырезания и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/parabola/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/parabola/">
+<meta property="og:title" content="Парабола: вершина, график, свойства квадратичной функции">
+<meta property="og:description" content="Парабола y = ax² + bx + c: вершина, корни, ось симметрии, график онлайн. Калькулятор с решением, шаблоны для вырезания и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-parabola.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Парабола – график квадратичной функции","item":"https://xn--f1adebcpk.xn--p1ai/shablony/parabola/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Парабола – график квадратичной функции</h1>
+  <p>Парабола – это график функции y = ax² + bx + c, где a не равно нулю. Её вершину находят так: x<sub>0</sub> = −b : (2a), а y<sub>0</sub> считают, подставив x<sub>0</sub> в формулу. При a > 0 ветви направлены вверх, при a &lt; 0 – вниз.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#vershina">вершина</a>, <a href="#postroit">как построить</a>, <a href="#svoystva">свойства</a>, <a href="#koefficienty">коэффициенты a, b, c</a>, <a href="#zadachi">задачи</a>, <a href="#listy">шаблоны и листы А4</a>.</p>
+<div id="pb">
+  <h2 id="raschet">Вершина, корни и график онлайн</h2>
+  <p>Впишите коэффициенты – страница найдёт вершину, корни и свойства и начертит параболу. Можно идти и обратно: от вершины или трёх точек к формуле.</p>
+  <div class="sostav">
+    <div id="pb-polya">
+    <label>Что известно <select id="pb-tip"><option value="f" selected>формула y = ax² + bx + c</option><option value="v">вершина и ещё одна точка</option><option value="t">три точки параболы</option></select></label>
+    <div class="pa-polya" id="pb-blok-f"><label>a <input id="pb-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1"></label><label>b <input id="pb-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-4"></label><label>c <input id="pb-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div>
+    <div class="pa-polya" id="pb-blok-v" hidden><label>x вершины <input id="pb-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><label>y вершины <input id="pb-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-1"></label><label>x точки <input id="pb-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0"></label><label>y точки <input id="pb-y" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div>
+    <div class="pa-polya" id="pb-blok-t" hidden><label>x точки 1 <input id="pb-x1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-1"></label><label>y точки 1 <input id="pb-y1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6"></label><label>x точки 2 <input id="pb-x2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0"></label><label>y точки 2 <input id="pb-y2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1"></label><label>x точки 3 <input id="pb-x3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><label>y точки 3 <input id="pb-y3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div>
+    </div>
+    <div class="sk-primery" id="pb-primery"><button type="button" class="btn" data-t="tip=f;a=1;b=-4;c=3">два корня</button><button type="button" class="btn" data-t="tip=f;a=-1;b=2;c=3">ветви вниз</button><button type="button" class="btn" data-t="tip=f;a=1;b=6;c=9">касается оси</button><button type="button" class="btn" data-t="tip=f;a=1;b=2;c=5">без корней</button><button type="button" class="btn" data-t="tip=f;a=0,5;b=-1;c=-4">дробные числа</button><button type="button" class="btn" data-t="tip=v;m=2;n=-1;x=0;y=3">вершина и точка</button><button type="button" class="btn" data-t="tip=t;x1=-1;y1=6;x2=0;y2=1;x3=2;y3=3">три точки</button></div>
+    <div id="pb-out" role="status"><p class="sk-formula">y = x² − 4x + 3</p><svg viewBox="0 0 100 104.4" role="img" aria-label="Парабола y = x² − 4x + 3" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M9.91 0V104.4M23.27 0V104.4M36.64 0V104.4M50 0V104.4M63.36 0V104.4M76.73 0V104.4M90.09 0V104.4M0 103.36H100M0 90H100M0 76.64H100M0 63.27H100M0 49.91H100M0 36.55H100M0 23.18H100M0 9.82H100" transform="translate(0 0) scale(1)" fill="none" stroke="#cfdbe6" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 0V1.69M50 3.07V4.76M50 6.14V7.83M50 9.21V10.9M50 12.28V13.97M50 15.35V17.04M50 18.42V20.11M50 21.49V23.18M50 24.56V26.25M50 27.64V29.32M50 30.71V32.39M50 33.78V35.47M50 36.85V38.54M50 39.92V41.61M50 42.99V44.68M50 46.06V47.75M50 49.13V50.82M50 52.2V53.89M50 55.27V56.96M50 58.34V60.03M50 61.41V63.1M50 64.48V66.17M50 67.55V69.24M50 70.62V72.31M50 73.69V75.38M50 76.76V78.45M50 79.84V81.52M50 82.91V84.59M50 85.98V87.67M50 89.05V90.74M50 92.12V93.81M50 95.19V96.88M50 98.26V99.95M50 101.33V103.02" transform="translate(0 0) scale(1)" fill="none" stroke="#777" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 76.64H100M97.6 75.54L100 76.64L97.6 77.74M23.27 104.4V0M22.17 2.4L23.27 0L24.37 2.4" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round"/><text x="9.91" y="80.54" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−1</text><text x="36.64" y="80.54" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">1</text><text x="50" y="80.54" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">2</text><text x="63.36" y="80.54" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">3</text><text x="76.73" y="80.54" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">4</text><text x="90.09" y="80.54" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">5</text><text x="18.57" y="91.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−1</text><text x="20.32" y="64.37" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">1</text><text x="20.32" y="51.01" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">2</text><text x="20.32" y="37.65" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">3</text><text x="20.32" y="24.28" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">4</text><text x="20.32" y="10.92" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">5</text><path d="M9.91 75.84V77.44M36.64 75.84V77.44M50 75.84V77.44M63.36 75.84V77.44M76.73 75.84V77.44M90.09 75.84V77.44M22.47 90H24.07M22.47 63.27H24.07M22.47 49.91H24.07M22.47 36.55H24.07M22.47 23.18H24.07M22.47 9.82H24.07" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><text x="21.57" y="80.54" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">0</text><text x="98.2" y="81.04" font-size="3.8" textLength="1.995" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">x</text><text x="26.27" y="3.6" font-size="3.8" textLength="1.816" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">y</text><path d="M15.32 0L16.4 5.52L17.4 10.47L18.6 16.22L19.8 21.75L21 27.07L22.2 32.17L23.6 37.84L25 43.23L26.4 48.32L28 53.78L29.8 59.47L31.6 64.66L33.6 69.87L35.4 74.05L37.4 78.12L39 80.95L40.6 83.39L41.8 84.97L43.2 86.54L44 87.31L45.2 88.28L46.2 88.92L47 89.33L47.8 89.64L48.4 89.81L49 89.93L49.8 90L50.4 89.99L51 89.93L51.8 89.76L53 89.33L53.8 88.92L54.8 88.28L56 87.31L57.2 86.12L58.6 84.47L60 82.52L61.6 79.93L63.2 76.96L65.2 72.71L67.2 67.86L69 62.99L70.8 57.62L72.4 52.45L74 46.9L75.4 41.72L76.8 36.25L78.2 30.49L79.4 25.32L80.6 19.93L81.8 14.33L83 8.51L84 3.49L84.68 0" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 90a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#b30062" stroke="#b30062" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.64 76.64a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M62.36 76.64a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M22.27 36.55a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="94.8" font-size="3.4" textLength="9.717" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#b30062">(2; −1)</text></svg>  <ol>
+    <li>a = 1 &gt; 0: ветви направлены вверх.</li>
+    <li>Вершина: x<sub>0</sub> = −b : (2 · a) = 4 : (2 · 1) = 2</li>
+    <li>y<sub>0</sub> = 2² − 4 · 2 + 3 = −1. Вершина (2; −1).</li>
+    <li>С осью y: точка (0; 3), симметричная ей – (4; 3).</li>
+    <li>D = b² − 4 · a · c = (−4)² − 4 · 1 · 3 = 4</li>
+    <li>x<sub>1</sub> = 1, x<sub>2</sub> = 3</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="pb-uroven"><option value="0" selected>все подряд</option><option value="1">абсцисса вершины</option><option value="2">ордината вершины</option><option value="3">вершина по формуле со скобкой</option><option value="4">сколько точек на оси x</option><option value="5">корни</option><option value="6">верно – неверно</option></select></label><div id="pb-quiz"></div></div>
+</div>
+  <h2 id="vershina">Как найти вершину параболы</h2>
+  <p><b>По формуле.</b> x<sub>0</sub> = −b : (2a), затем y<sub>0</sub> = a · x<sub>0</sub>² + b · x<sub>0</sub> + c. Для y = x² − 4x + 3 получаем x<sub>0</sub> = 4 : 2 = 2, y<sub>0</sub> = 4 − 8 + 3 = −1. Вершина (2; −1).</p>
+  <p><b>Через полный квадрат.</b> y = x² − 4x + 3 = (x² − 4x + 4) − 4 + 3 = (x − 2)² − 1. Из записи y = a(x − m)² + n вершину видно сразу: это точка (m; n). Знак в скобке обратный.</p>
+  <p><b>По корням.</b> Вершина лежит посередине между точками на оси x. Корни 1 и 3, значит, x<sub>0</sub> = (1 + 3) : 2 = 2.</p>
+  <h2 id="postroit">Как построить параболу</h2>
+  <ol>
+    <li>Посмотрите на знак a: куда направлены ветви.</li>
+    <li>Найдите вершину и отметьте её.</li>
+    <li>Проведите пунктиром ось симметрии x = x<sub>0</sub>.</li>
+    <li>Отметьте точку (0; c) и симметричную ей.</li>
+    <li>Решите уравнение ax² + bx + c = 0 и отметьте корни, если они есть.</li>
+    <li>Добавьте одну-две точки и проведите плавную линию.</li>
+  </ol>
+  <p>Пример: y = −x² + 2x + 3.</p>
+<svg viewBox="0 0 100 104.4" role="img" aria-label="Парабола y = −x² + 2x + 3" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M9.91 0V104.4M23.27 0V104.4M36.64 0V104.4M50 0V104.4M63.36 0V104.4M76.73 0V104.4M90.09 0V104.4M0 94.58H100M0 81.22H100M0 67.85H100M0 54.49H100M0 41.13H100M0 27.76H100M0 14.4H100M0 1.04H100" transform="translate(0 0) scale(1)" fill="none" stroke="#cfdbe6" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 0V1.69M50 3.07V4.76M50 6.14V7.83M50 9.21V10.9M50 12.28V13.97M50 15.35V17.04M50 18.42V20.11M50 21.49V23.18M50 24.56V26.25M50 27.64V29.32M50 30.71V32.39M50 33.78V35.47M50 36.85V38.54M50 39.92V41.61M50 42.99V44.68M50 46.06V47.75M50 49.13V50.82M50 52.2V53.89M50 55.27V56.96M50 58.34V60.03M50 61.41V63.1M50 64.48V66.17M50 67.55V69.24M50 70.62V72.31M50 73.69V75.38M50 76.76V78.45M50 79.84V81.52M50 82.91V84.59M50 85.98V87.67M50 89.05V90.74M50 92.12V93.81M50 95.19V96.88M50 98.26V99.95M50 101.33V103.02" transform="translate(0 0) scale(1)" fill="none" stroke="#777" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 67.85H100M97.6 66.75L100 67.85L97.6 68.95M36.64 104.4V0M35.54 2.4L36.64 0L37.74 2.4" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round"/><text x="9.91" y="71.75" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−2</text><text x="23.27" y="71.75" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−1</text><text x="50" y="71.75" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">1</text><text x="63.36" y="71.75" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">2</text><text x="76.73" y="71.75" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">3</text><text x="90.09" y="71.75" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">4</text><text x="31.94" y="95.68" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−2</text><text x="31.94" y="82.32" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−1</text><text x="33.69" y="55.59" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">1</text><text x="33.69" y="42.23" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">2</text><text x="33.69" y="28.86" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">3</text><text x="33.69" y="15.5" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">4</text><path d="M9.91 67.05V68.65M23.27 67.05V68.65M50 67.05V68.65M63.36 67.05V68.65M76.73 67.05V68.65M90.09 67.05V68.65M35.84 94.58H37.44M35.84 81.22H37.44M35.84 54.49H37.44M35.84 41.13H37.44M35.84 27.76H37.44M35.84 14.4H37.44" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><text x="34.94" y="71.75" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">0</text><text x="98.2" y="72.25" font-size="3.8" textLength="1.995" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">x</text><text x="39.64" y="3.6" font-size="3.8" textLength="1.816" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">y</text><path d="M15.32 104.4L16.4 98.88L17.4 93.93L18.6 88.18L19.8 82.65L21 77.33L22.2 72.23L23.6 66.56L25 61.17L26.4 56.08L28 50.62L29.8 44.93L31.6 39.74L33.6 34.53L35.4 30.35L37.4 26.28L39 23.45L40.6 21.01L41.8 19.43L43.2 17.86L44 17.09L45.2 16.12L46.2 15.48L47 15.07L47.8 14.76L48.4 14.59L49 14.47L49.8 14.4L50.4 14.41L51 14.47L51.8 14.64L53 15.07L53.8 15.48L54.8 16.12L56 17.09L57.2 18.28L58.6 19.93L60 21.88L61.6 24.47L63.2 27.44L65.2 31.69L67.2 36.54L69 41.41L70.8 46.78L72.4 51.95L74 57.5L75.4 62.68L76.8 68.15L78.2 73.91L79.4 79.08L80.6 84.47L81.8 90.07L83 95.89L84 100.91L84.68 104.4" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 14.4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#b30062" stroke="#b30062" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M22.27 67.85a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M75.73 67.85a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.64 27.76a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="12.2" font-size="3.4" textLength="7.925" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#b30062">(1; 4)</text></svg>
+  <ol>
+    <li>a = −1 &lt; 0: ветви направлены вниз.</li>
+    <li>Вершина: x<sub>0</sub> = −b : (2 · a) = −2 : (2 · (−1)) = 1</li>
+    <li>y<sub>0</sub> = −1² + 2 · 1 + 3 = 4. Вершина (1; 4).</li>
+    <li>С осью y: точка (0; 3), симметричная ей – (2; 3).</li>
+    <li>D = b² − 4 · a · c = 2² − 4 · (−1) · 3 = 16</li>
+    <li>x<sub>1</sub> = −1, x<sub>2</sub> = 3</li>
+  </ol>
+  <p>Если a = 1, помогает шаблон y = x²: поставьте его вершину в точку (x<sub>0</sub>; y<sub>0</sub>) и обведите. Шаблоны есть <a href="#listy">среди листов</a>.</p>
+  <figure>
+    <img src="parabola.webp" width="1200" height="800" alt="Листы по алгебре: шаблоны параболы для вырезания, свойства квадратичной функции, знаки коэффициентов" loading="lazy">
+    <figcaption>Шаблоны печатаются в натуральную величину: клетка 5 мм.</figcaption>
+  </figure>
+  <h2 id="svoystva">Свойства квадратичной функции</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Свойство</th><th>a > 0</th><th>a &lt; 0</th></tr></thead>
+    <tbody>
+      <tr><td>Ветви</td><td>вверх</td><td>вниз</td></tr>
+      <tr><td>Область определения</td><td>все числа</td><td>все числа</td></tr>
+      <tr><td>Область значений</td><td>y ≥ y<sub>0</sub></td><td>y ≤ y<sub>0</sub></td></tr>
+      <tr><td>Левее вершины</td><td>убывает</td><td>возрастает</td></tr>
+      <tr><td>Правее вершины</td><td>возрастает</td><td>убывает</td></tr>
+      <tr><td>В вершине</td><td>наименьшее значение</td><td>наибольшее значение</td></tr>
+    </tbody>
+  </table></div>
+  <p>Число точек на оси x зависит от дискриминанта D = b² − 4ac: при D > 0 их две, при D = 0 одна, при D &lt; 0 ни одной.</p>
+  <h2 id="koefficienty">Что показывают коэффициенты a, b и c</h2>
+  <ul>
+    <li><b>a</b> – направление и ширина. Чем больше |a|, тем парабола уже.</li>
+    <li><b>c</b> – высота точки на оси y: парабола проходит через (0; c).</li>
+    <li><b>b</b> вместе с a сдвигает вершину влево или вправо. Если a и b одного знака, вершина левее оси y, если разных – правее. При b = 0 вершина на оси y.</li>
+  </ul>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Формула</th><th>Что стало с y = x²</th><th>Вершина</th></tr></thead>
+    <tbody>
+      <tr><td>y = x² + 3</td><td>сдвиг вверх на 3</td><td>(0; 3)</td></tr>
+      <tr><td>y = x² − 4</td><td>сдвиг вниз на 4</td><td>(0; −4)</td></tr>
+      <tr><td>y = (x − 2)²</td><td>сдвиг вправо на 2</td><td>(2; 0)</td></tr>
+      <tr><td>y = (x + 5)²</td><td>сдвиг влево на 5</td><td>(−5; 0)</td></tr>
+      <tr><td>y = −x²</td><td>отражение в оси x</td><td>(0; 0)</td></tr>
+      <tr><td>y = 2x²</td><td>стала уже</td><td>(0; 0)</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="formula">Как найти формулу по графику</h2>
+  <p>Прочитайте вершину (m; n) и ещё одну точку (x; y). Подставьте их в y = a(x − m)² + n и найдите a.</p>
+<svg viewBox="0 0 100 104.4" role="img" aria-label="Парабола y = 2x² − 4x − 1" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M2.75 0V104.4M12.2 0V104.4M21.65 0V104.4M31.1 0V104.4M40.55 0V104.4M50 0V104.4M59.45 0V104.4M68.9 0V104.4M78.35 0V104.4M87.8 0V104.4M97.25 0V104.4M0 99.45H100M0 90H100M0 80.55H100M0 71.1H100M0 61.65H100M0 52.2H100M0 42.75H100M0 33.31H100M0 23.86H100M0 14.41H100M0 4.96H100" transform="translate(0 0) scale(1)" fill="none" stroke="#cfdbe6" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 0V1.69M50 3.07V4.76M50 6.14V7.83M50 9.21V10.9M50 12.28V13.97M50 15.35V17.04M50 18.42V20.11M50 21.49V23.18M50 24.56V26.25M50 27.64V29.32M50 30.71V32.39M50 33.78V35.47M50 36.85V38.54M50 39.92V41.61M50 42.99V44.68M50 46.06V47.75M50 49.13V50.82M50 52.2V53.89M50 55.27V56.96M50 58.34V60.03M50 61.41V63.1M50 64.48V66.17M50 67.55V69.24M50 70.62V72.31M50 73.69V75.38M50 76.76V78.45M50 79.84V81.52M50 82.91V84.59M50 85.98V87.67M50 89.05V90.74M50 92.12V93.81M50 95.19V96.88M50 98.26V99.95M50 101.33V103.02" transform="translate(0 0) scale(1)" fill="none" stroke="#777" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 33.31H100M97.6 32.21L100 33.31L97.6 34.41M31.1 104.4V0M30 2.4L31.1 0L32.2 2.4" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round"/><text x="2.75" y="37.21" font-size="3.1" textLength="5.93" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−1,5</text><text x="12.2" y="37.21" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−1</text><text x="21.65" y="37.21" font-size="3.1" textLength="5.93" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−0,5</text><text x="40.55" y="37.21" font-size="3.1" textLength="4.297" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">0,5</text><text x="50" y="37.21" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">1</text><text x="59.45" y="37.21" font-size="3.1" textLength="4.297" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">1,5</text><text x="68.9" y="37.21" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">2</text><text x="78.35" y="37.21" font-size="3.1" textLength="4.297" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">2,5</text><text x="87.8" y="37.21" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">3</text><text x="22.9" y="100.55" font-size="3.1" textLength="5.93" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−3,5</text><text x="26.4" y="91.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−3</text><text x="22.9" y="81.65" font-size="3.1" textLength="5.93" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−2,5</text><text x="26.4" y="72.2" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−2</text><text x="22.9" y="62.75" font-size="3.1" textLength="5.93" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−1,5</text><text x="26.4" y="53.3" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−1</text><text x="22.9" y="43.85" font-size="3.1" textLength="5.93" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−0,5</text><text x="24.65" y="24.96" font-size="3.1" textLength="4.297" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">0,5</text><text x="28.15" y="15.51" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">1</text><text x="24.65" y="6.06" font-size="3.1" textLength="4.297" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">1,5</text><path d="M2.75 32.51V34.11M12.2 32.51V34.11M21.65 32.51V34.11M40.55 32.51V34.11M50 32.51V34.11M59.45 32.51V34.11M68.9 32.51V34.11M78.35 32.51V34.11M87.8 32.51V34.11M30.3 99.45H31.9M30.3 90H31.9M30.3 80.55H31.9M30.3 71.1H31.9M30.3 61.65H31.9M30.3 52.2H31.9M30.3 42.75H31.9M30.3 23.86H31.9M30.3 14.41H31.9M30.3 4.96H31.9" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><text x="29.4" y="37.21" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">0</text><text x="98.2" y="37.71" font-size="3.8" textLength="1.995" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">x</text><text x="34.1" y="3.6" font-size="3.8" textLength="1.816" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">y</text><path d="M20.84 0L21.8 5.84L22.8 11.7L23.8 17.35L24.8 22.79L25.8 28.02L26.8 33.04L28 38.78L29.2 44.21L30.4 49.34L31.8 54.94L33.2 60.13L34.8 65.55L36.6 71L38.4 75.76L40 79.42L41 81.43L42 83.23L43.2 85.11L44.2 86.44L45.2 87.56L46 88.31L46.8 88.92L47.6 89.39L48.2 89.66L48.8 89.85L49.4 89.96L49.8 90L50.2 90L50.8 89.93L51.2 89.85L52 89.58L52.8 89.17L53.4 88.78L54 88.31L54.8 87.56L55.8 86.44L56.8 85.11L58 83.23L59 81.43L60.2 78.99L61.6 75.76L63.4 71L65.2 65.55L66.8 60.13L68.2 54.94L69.6 49.34L70.8 44.21L72 38.78L73.2 33.04L74.2 28.02L75.2 22.79L76.2 17.35L77.2 11.7L78.2 5.84L79.16 0" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 90a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#b30062" stroke="#b30062" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.85 33.31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M72.15 33.31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M30.1 52.2a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="94.8" font-size="3.4" textLength="9.717" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#b30062">(1; −3)</text></svg>
+  <ol>
+    <li>Вершина (1; −3), парабола проходит через точку (0; −1)</li>
+    <li>−1 = a · (0 − 1)² − 3, отсюда a = 2</li>
+    <li>y = 2(x − 1)² − 3 = 2x² − 4x − 1</li>
+  </ol>
+  <h2 id="zadachi">Задачи на параболу с решением</h2>
+  <p><b>1.</b> Мяч бросили вверх, его высота в метрах через t секунд h = 20t − 5t². Найдите наибольшую высоту и время полёта.</p>
+  <ol>
+    <li>a = −5 &lt; 0, значит, наибольшее значение – в вершине</li>
+    <li>t<sub>0</sub> = −20 : (2 · (−5)) = 2 с</li>
+    <li>h<sub>0</sub> = 20 · 2 − 5 · 2² = 20 м</li>
+    <li>Мяч упадёт, когда h = 0: 5t(4 − t) = 0, t = 4 с</li>
+  </ol>
+  <p><b>2.</b> Забором длиной 40 м огораживают прямоугольный участок. При каких сторонах площадь наибольшая?</p>
+  <ol>
+    <li>Пусть одна сторона x, тогда другая 20 − x</li>
+    <li>S = x(20 − x) = −x² + 20x</li>
+    <li>x<sub>0</sub> = −20 : (−2) = 10</li>
+    <li>Участок – квадрат 10 × 10 м, площадь 100 м²</li>
+  </ol>
+  <p><b>3.</b> При каком c парабола y = x² − 6x + c касается оси x?</p>
+  <ol>
+    <li>Касание – это D = 0</li>
+    <li>36 − 4c = 0</li>
+    <li>c = 9</li>
+  </ol>
+  <h2 id="listy">Шаблоны параболы и листы для печати</h2>
+  <p>Шаблоны y = x², y = 2x² и y = 0,5x² для тетради в клетку, памятка, таблицы, исследование функции, задачи и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="parabola-shablon"><a href="parabola-shablon.pdf" download><img src="parabola-shablon.webp" width="480" height="679" alt="Шаблоны параболы для вырезания: Пять шаблонов в натуральную величину" loading="lazy"><span>Шаблоны для вырезания</span></a></li>
+    <li id="parabola-svoystva"><a href="parabola-svoystva.pdf" download><img src="parabola-svoystva.webp" width="480" height="679" alt="Квадратичная функция: свойства: Памятка с рисунками и таблицей" loading="lazy"><span>Памятка: свойства</span></a></li>
+    <li id="parabola-znaki"><a href="parabola-znaki.pdf" download><img src="parabola-znaki.webp" width="480" height="679" alt="Знаки коэффициентов параболы: Восемь рисунков: a, b, c и D" loading="lazy"><span>Знаки a, b, c и D</span></a></li>
+    <li id="parabola-vershina"><a href="parabola-vershina.pdf" download><img src="parabola-vershina.webp" width="480" height="679" alt="Найди вершину параболы: 12 функций с ответами" loading="lazy"><span>Вершина параболы</span></a></li>
+    <li id="parabola-polnyy-kvadrat"><a href="parabola-polnyy-kvadrat.pdf" download><img src="parabola-polnyy-kvadrat.webp" width="480" height="679" alt="Выдели полный квадрат: Десять функций с образцом" loading="lazy"><span>Полный квадрат</span></a></li>
+    <li id="parabola-issledovanie"><a href="parabola-issledovanie.pdf" download><img src="parabola-issledovanie.webp" width="480" height="679" alt="Исследуй квадратичную функцию: План из восьми пунктов и сетка" loading="lazy"><span>Исследуй функцию</span></a></li>
+    <li id="parabola-prochitay"><a href="parabola-prochitay.pdf" download><img src="parabola-prochitay.webp" width="480" height="679" alt="Прочитай параболу по рисунку: Четыре параболы с вопросами" loading="lazy"><span>Прочитай параболу</span></a></li>
+    <li id="parabola-zadachi"><a href="parabola-zadachi.pdf" download><img src="parabola-zadachi.webp" width="480" height="679" alt="Задачи на параболу: Мяч, участок, мост и билеты" loading="lazy"><span>Задачи</span></a></li>
+    <li id="parabola-kartochki"><a href="parabola-kartochki.pdf" download><img src="parabola-kartochki.webp" width="480" height="679" alt="Карточки: парабола: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="parabola-verno"><a href="parabola-verno.pdf" download><img src="parabola-verno.webp" width="480" height="679" alt="Верно или неверно: парабола: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="parabola-samostoyatelnaya"><a href="parabola-samostoyatelnaya.pdf" download><img src="parabola-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: квадратичная функция: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="parabola-kontrolnaya"><a href="parabola-kontrolnaya.pdf" download><img src="parabola-kontrolnaya.webp" width="480" height="679" alt="Контрольная: квадратичная функция: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Берут знак из скобки: у y = (x + 3)² вершина в точке −3, а не 3.</li>
+    <li>Теряют минус в формуле x<sub>0</sub> = −b : (2a).</li>
+    <li>Считают, что −x² = (−x)². На самом деле −3² = −9, а (−3)² = 9.</li>
+    <li>Соединяют точки ломаной. Парабола плавная, а вершина округлая.</li>
+    <li>Пишут, что вся функция возрастает. Возрастание бывает только с одной стороны от вершины.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое парабола?</h3>
+  <p>График функции y = ax² + bx + c при a, не равном нулю. Это симметричная кривая с одной вершиной.</p>
+  <h3>Как найти вершину параболы?</h3>
+  <p>x<sub>0</sub> = −b : (2a), потом подставить x<sub>0</sub> в формулу функции.</p>
+  <h3>Как узнать, куда направлены ветви?</h3>
+  <p>По знаку a: плюс – вверх, минус – вниз.</p>
+  <h3>Сколько точек нужно, чтобы построить параболу?</h3>
+  <p>Обычно хватает пяти: вершина и по две точки с каждой стороны.</p>
+  <h3>Можно ли найти формулу по трём точкам?</h3>
+  <p>Да, если они не лежат на одной прямой и все x разные. Подставьте точки в y = ax² + bx + c и решите систему.</p>
+  <p>Рядом: <a href="../grafik-funkcii/">график функции</a>, <a href="../diskriminant/">дискриминант</a>, <a href="../teorema-vieta/">теорема Виета</a>, <a href="../neravenstva/">неравенства</a>, <a href="../proizvodnaya/">производная</a>.</p>
+  <div class="cta">
+    <p>Распечатайте шаблоны на плотной бумаге: с ними параболу в тетради чертят за минуту.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/parabola-stranica.js"></script>
+</body>
+</html>
