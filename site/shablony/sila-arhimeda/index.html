@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сила Архимеда – формула, калькулятор, задачи с решением | Книжкой</title>
+<meta name="description" content="Формула силы Архимеда и онлайн-калькулятор: сила, объём, плотность. Утонет или всплывёт тело, задачи с решением, лабораторная работа, листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/sila-arhimeda/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/sila-arhimeda/">
+<meta property="og:title" content="Сила Архимеда – формула, калькулятор, задачи с решением">
+<meta property="og:description" content="Формула силы Архимеда и онлайн-калькулятор: сила, объём, плотность. Утонет или всплывёт тело, задачи с решением, лабораторная работа, листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-sila-arhimeda.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Сила Архимеда: формула и калькулятор","item":"https://xn--f1adebcpk.xn--p1ai/shablony/sila-arhimeda/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Сила Архимеда: формула и калькулятор</h1>
+  <p>На тело в жидкости или газе действует выталкивающая сила. Она направлена вверх и равна весу вытесненной жидкости: F = ρ · g · V. Здесь ρ – плотность жидкости, g = 9,8 Н/кг, V – объём погружённой части тела.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formula">формула</a>, <a href="#ot-chego">от чего зависит</a>, <a href="#plavanie">плавание тел</a>, <a href="#zadachi">задачи с решением</a>, <a href="#opyt">опыт и лабораторная</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="ar">
+  <h2 id="raschet">Рассчитать силу Архимеда</h2>
+  <p>Выберите задачу и впишите то, что известно.</p>
+  <div class="sostav">
+    <div id="ar-polya">
+    <label>Что посчитать <select id="ar-tip"><option value="s" selected>силу, объём или плотность жидкости</option><option value="p">утонет или всплывёт</option><option value="o">по весу в воздухе и в жидкости</option></select></label>
+    <div class="pa-polya" id="ar-r-s"><label>Жидкость или газ <select id="ar-sreda"><option value="">своё значение</option><option value="1000" selected>вода</option><option value="13600">ртуть</option><option value="1800">серная кислота</option><option value="1350">мёд</option><option value="1030">вода морская</option><option value="1030">молоко</option><option value="930">масло подсолнечное</option><option value="800">керосин</option><option value="800">спирт</option><option value="800">нефть</option><option value="710">бензин</option><option value="1,29">воздух</option></select></label><label>Плотность, кг/м³ <input id="ar-ro" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1000" inputmode="decimal"></label><div class="pa-para"><label>Объём тела <input id="ar-V" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="500" inputmode="decimal"></label><select id="ar-V-e" aria-label="Единица"><option>м³</option><option>дм³ (л)</option><option selected>см³ (мл)</option></select></div><div class="pa-para"><label>Сила Архимеда <input id="ar-F" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="ar-F-e" aria-label="Единица"><option selected>Н</option><option>кН</option></select></div><label>Погружено, % <input id="ar-ch" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100" inputmode="decimal"></label></div>
+    <div class="pa-polya" id="ar-r-p" hidden><label>Тело <select id="ar-telo"><option value="">своё значение</option><option value="22600">осмий</option><option value="22400">иридий</option><option value="21500">платина</option><option value="19300">золото</option><option value="11300">свинец</option><option value="10500">серебро</option><option value="8900">медь</option><option value="8500">латунь</option><option value="7800">железо, сталь</option><option value="7300">олово</option><option value="7100">цинк</option><option value="7000">чугун</option><option value="4000">корунд</option><option value="2700">алюминий</option><option value="2700">мрамор</option><option value="2500">стекло оконное</option><option value="2300">фарфор</option><option value="2300">бетон</option><option value="1800">кирпич</option><option value="1600">сахар-рафинад</option><option value="1200">оргстекло</option><option value="1100">капрон</option><option value="920">полиэтилен</option><option value="900" selected>лёд</option><option value="700">дуб сухой</option><option value="400">сосна сухая</option><option value="240">пробка</option></select></label><label>Плотность тела, кг/м³ <input id="ar-rt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="900" inputmode="decimal"></label><label>Жидкость или газ <select id="ar-sreda2"><option value="">своё значение</option><option value="1000" selected>вода</option><option value="13600">ртуть</option><option value="1800">серная кислота</option><option value="1350">мёд</option><option value="1030">вода морская</option><option value="1030">молоко</option><option value="930">масло подсолнечное</option><option value="800">керосин</option><option value="800">спирт</option><option value="800">нефть</option><option value="710">бензин</option><option value="1,29">воздух</option></select></label><label>Плотность, кг/м³ <input id="ar-rz" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1000" inputmode="decimal"></label><div class="pa-para"><label>Объём, если нужен <input id="ar-Vp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label><select id="ar-Vp-e" aria-label="Единица"><option selected>м³</option><option>дм³ (л)</option><option>см³ (мл)</option></select></div></div>
+    <div class="pa-polya" id="ar-r-o" hidden><label>Вес в воздухе, Н <input id="ar-P1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7,8" inputmode="decimal"></label><label>Вес в жидкости, Н <input id="ar-P2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6,8" inputmode="decimal"></label><label>Плотность жидкости, кг/м³ <input id="ar-ro2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1000" inputmode="decimal"></label></div>
+    <label>g <select id="ar-g"><option value="10" selected>10 Н/кг</option><option value="9.8">9,8 Н/кг</option></select></label>
+    </div>
+    <div class="sk-primery" id="ar-primery"><button type="button" class="btn" data-t="tip=s;sreda=1000;ro=1000;V=500;V-e=см³ (мл);F=;ch=100">500 см³ в воде</button><button type="button" class="btn" data-t="tip=s;sreda=1000;ro=1000;V=;F=12;F-e=Н;ch=100">объём по силе</button><button type="button" class="btn" data-t="tip=p;telo=900;rt=900;sreda2=1000;rz=1000;Vp=1;Vp-e=м³">лёд в воде</button><button type="button" class="btn" data-t="tip=p;telo=7800;rt=7800;sreda2=1000;rz=1000;Vp=100;Vp-e=см³ (мл)">железо в воде</button><button type="button" class="btn" data-t="tip=p;telo=7800;rt=7800;sreda2=13600;rz=13600;Vp=">железо в ртути</button><button type="button" class="btn" data-t="tip=o;P1=7,8;P2=6,8;ro2=1000">опыт с динамометром</button></div>
+    <div id="ar-out" role="status"><p class="sk-formula">F<sub>А</sub> = 5 Н</p>  <ol>
+    <li>V = 500 см³ = 0,0005 м³</li>
+    <li>F<sub>А</sub> = ρ · g · V = 1000 · 10 · 0,0005 = 5 Н</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="ar-uroven"><option value="0" selected>все подряд</option><option value="1">найти силу Архимеда</option><option value="2">найти объём</option><option value="3">найти плотность жидкости</option><option value="4">вес в воздухе и в воде</option><option value="5">какая часть под водой</option><option value="6">плавает или тонет</option><option value="7">верно – неверно</option></select></label><div id="ar-quiz"></div></div>
+</div>
+  <h2 id="formula">Формула силы Архимеда</h2>
+  <p><span class="sk-formula">F<sub>А</sub> = ρ<sub>ж</sub> · g · V</span></p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Что ищем</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Сила Архимеда</td><td>F = ρ · g · V</td></tr>
+      <tr><td>Объём тела</td><td>V = F : (ρ · g)</td></tr>
+      <tr><td>Плотность жидкости</td><td>ρ = F : (g · V)</td></tr>
+      <tr><td>Сила по опыту</td><td>F = P<sub>1</sub> − P<sub>2</sub></td></tr>
+      <tr><td>Вес в жидкости</td><td>P = mg − F</td></tr>
+      <tr><td>Часть под водой</td><td>ρ<sub>т</sub> : ρ<sub>ж</sub></td></tr>
+    </tbody>
+  </table></div>
+  <p>Закон Архимеда: на тело, погружённое в жидкость или газ, действует выталкивающая сила, равная весу жидкости или газа в объёме погружённой части тела.</p>
+  <h2 id="ot-chego">От чего зависит сила Архимеда</h2>
+  <ul>
+    <li>От плотности жидкости: в солёной воде сила больше, чем в пресной.</li>
+    <li>От объёма погружённой части: чем он больше, тем больше сила.</li>
+  </ul>
+  <p>Не зависит от массы и вещества тела, от его формы и от глубины, если тело уже целиком под водой.</p>
+  <figure>
+    <img src="sila-arhimeda.webp" width="1200" height="800" alt="Листы по физике: памятка «Сила Архимеда», чертежи и опыт с динамометром" loading="lazy">
+    <figcaption>Памятка, чертежи и бланк лабораторной печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="plavanie">Условия плавания тел</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Сравнение</th><th>Что будет</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>ρ<sub>т</sub> &gt; ρ<sub>ж</sub></td><td>тело тонет</td><td>железо в воде</td></tr>
+      <tr><td>ρ<sub>т</sub> = ρ<sub>ж</sub></td><td>плавает на любой глубине</td><td>варёное яйцо в подобранном растворе соли</td></tr>
+      <tr><td>ρ<sub>т</sub> &lt; ρ<sub>ж</sub></td><td>всплывает</td><td>лёд и дерево в воде</td></tr>
+    </tbody>
+  </table></div>
+<svg viewBox="-2 -3 64 64" role="img" aria-label="Тело в жидкости" style="display:block;width:100%;max-width:260px;margin:8px auto"><path d="M1 16H59V53.6H1Z" fill="#d6ebfb"/><path d="M1 16H59" fill="none" stroke="#1565c0" stroke-width="0.5"/><path d="M0.6 4V54H59.4V4" fill="none" stroke="#222222" stroke-width="0.8"/><path d="M21 14.6H39V28.6H21Z" fill="#ffe08a" stroke="#222222" stroke-width="0.6"/><path d="M21 16H39" fill="none" stroke="#1565c0" stroke-width="0.4"/><path d="M27 21.6L27 10.38" fill="none" stroke="#1565c0" stroke-width="0.9"/><path d="M27 6.6L28.59 10.38L25.41 10.38Z" fill="#1565c0"/><path d="M33 21.6L33 32.82" fill="none" stroke="#c62828" stroke-width="0.9"/><path d="M33 36.6L31.41 32.82L34.59 32.82Z" fill="#c62828"/><text x="20" y="10.6" font-size="5.4" text-anchor="middle" fill="#1565c0">F<tspan font-size="3.8" dy="1.2">А</tspan></text><text x="44" y="36.6" font-size="5.4" text-anchor="middle" fill="#c62828">mg</text></svg>
+  <p>У плавающего тела сила Архимеда равна силе тяжести. Лёд (900 кг/м³) в воде погружён на 900 : 1000 = 0,9 своего объёма. Поэтому над водой видна только десятая часть льдины.</p>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Тело объёмом 500 см³ целиком в воде. Найдите силу Архимеда.</p>
+  <ol>
+    <li>V = 500 см³ = 0,0005 м³</li>
+    <li>F<sub>А</sub> = ρ · g · V = 1000 · 10 · 0,0005 = 5 Н</li>
+  </ol>
+  <p><b>2.</b> Железный груз объёмом 100 см³ опустили в воду. Сколько он весит в воде?</p>
+  <ol>
+    <li>Сравним плотности: 7800 &gt; 1000 кг/м³.</li>
+    <li>Тело утонет: сила тяжести больше силы Архимеда.</li>
+    <li>V = 100 см³ = 0,0001 м³</li>
+    <li>Сила тяжести: mg = ρ<sub>т</sub> · V · g = 7800 · 0,0001 · 10 = 7,8 Н</li>
+    <li>F<sub>А</sub> = ρ<sub>ж</sub> · g · V = 1000 · 10 · 0,0001 = 1 Н</li>
+    <li>Вес в жидкости: P = mg − F<sub>А</sub> = 6,8 Н</li>
+  </ol>
+  <p><b>3.</b> Груз весит 7,8 Н в воздухе и 6,8 Н в воде. Найдите его объём и плотность.</p>
+  <ol>
+    <li>F<sub>А</sub> = P<sub>1</sub> − P<sub>2</sub> = 7,8 − 6,8 = 1 Н</li>
+    <li>V = F<sub>А</sub> : (ρ · g) = 1 : (1000 · 10) = 0,0001 м³, это 100 см³</li>
+    <li>m = P<sub>1</sub> : g = 7,8 : 10 = 0,78 кг</li>
+    <li>Плотность тела: ρ = m : V = 7800 кг/м³</li>
+  </ol>
+  <p>Плотность 7800 кг/м³ у железа и стали.</p>
+  <h2 id="opyt">Опыт: как измерить силу Архимеда</h2>
+  <ol>
+    <li>Подвесьте груз к динамометру и запишите вес в воздухе.</li>
+    <li>Опустите груз в стакан с водой целиком, не касаясь дна.</li>
+    <li>Запишите новый вес. Разница и есть сила Архимеда.</li>
+    <li>Повторите в солёной воде: сила станет больше.</li>
+  </ol>
+  <p>Готовый бланк лабораторной работы для 7 класса есть среди листов ниже.</p>
+  <h2 id="listy">Сила Архимеда: листы для печати</h2>
+  <p>Памятка, лабораторная, чертежи, задачи и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="sila-arhimeda-pamyatka"><a href="sila-arhimeda-pamyatka.pdf" download><img src="sila-arhimeda-pamyatka.webp" width="480" height="679" alt="Сила Архимеда: памятка с формулами: Формула, три случая, плотности" loading="lazy"><span>Памятка</span></a></li>
+    <li id="sila-arhimeda-laboratornaya"><a href="sila-arhimeda-laboratornaya.pdf" download><img src="sila-arhimeda-laboratornaya.webp" width="480" height="679" alt="Лабораторная работа: выталкивающая сила: Бланк для 7 класса с таблицей и выводом" loading="lazy"><span>Лабораторная работа</span></a></li>
+    <li id="sila-arhimeda-dorisuy"><a href="sila-arhimeda-dorisuy.pdf" download><img src="sila-arhimeda-dorisuy.webp" width="480" height="679" alt="Дорисуй тело в жидкости и силы: Шесть сосудов с ответами" loading="lazy"><span>Дорисуй тело и силы</span></a></li>
+    <li id="sila-arhimeda-dinamometr"><a href="sila-arhimeda-dinamometr.pdf" download><img src="sila-arhimeda-dinamometr.webp" width="480" height="679" alt="Опыт с динамометром: найди силу Архимеда: Восемь рисунков с ответами" loading="lazy"><span>Опыт с динамометром</span></a></li>
+    <li id="sila-arhimeda-tablica"><a href="sila-arhimeda-tablica.pdf" download><img src="sila-arhimeda-tablica.webp" width="480" height="679" alt="Найди силу Архимеда: заполни таблицу: 12 жидкостей и объёмов" loading="lazy"><span>Таблица</span></a></li>
+    <li id="sila-arhimeda-plavanie"><a href="sila-arhimeda-plavanie.pdf" download><img src="sila-arhimeda-plavanie.webp" width="480" height="679" alt="Плавание тел: утонет или всплывёт: 13 тел, сравнение плотностей" loading="lazy"><span>Утонет или всплывёт</span></a></li>
+    <li id="sila-arhimeda-zadachi"><a href="sila-arhimeda-zadachi.pdf" download><img src="sila-arhimeda-zadachi.webp" width="480" height="679" alt="Задачи на силу Архимеда, 7 класс: Восемь задач с решением" loading="lazy"><span>Задачи</span></a></li>
+    <li id="sila-arhimeda-zadachi-2"><a href="sila-arhimeda-zadachi-2.pdf" download><img src="sila-arhimeda-zadachi-2.webp" width="480" height="679" alt="Задачи на плавание тел посложнее: Плот, лодка, воздушный шар" loading="lazy"><span>Задачи посложнее</span></a></li>
+    <li id="sila-arhimeda-kartochki"><a href="sila-arhimeda-kartochki.pdf" download><img src="sila-arhimeda-kartochki.webp" width="480" height="679" alt="Карточки: сила Архимеда: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="sila-arhimeda-verno"><a href="sila-arhimeda-verno.pdf" download><img src="sila-arhimeda-verno.webp" width="480" height="679" alt="Верно или неверно: сила Архимеда: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="sila-arhimeda-samostoyatelnaya"><a href="sila-arhimeda-samostoyatelnaya.pdf" download><img src="sila-arhimeda-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: сила Архимеда: Два варианта по пять заданий" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="sila-arhimeda-kontrolnaya"><a href="sila-arhimeda-kontrolnaya.pdf" download><img src="sila-arhimeda-kontrolnaya.webp" width="480" height="679" alt="Контрольная: сила Архимеда и плавание: Два варианта посложнее" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Подставляют плотность тела. В формуле плотность жидкости.</li>
+    <li>Берут весь объём у плавающего тела. Нужен объём погружённой части.</li>
+    <li>Не переводят см³ в м³: 1 см³ = 0,000001 м³.</li>
+    <li>Думают, что на глубине сила больше. Для тела целиком под водой она не меняется.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чему равна сила Архимеда?</h3>
+  <p>Весу жидкости, которую вытеснило тело: F = ρ · g · V.</p>
+  <h3>Действует ли сила Архимеда в воздухе?</h3>
+  <p>Да. Воздух тоже выталкивает тела вверх, но слабо: на 1 м³ – около 13 Н. Поэтому летают шары с гелием и горячим воздухом.</p>
+  <h3>Почему железный корабль плавает, а гвоздь тонет?</h3>
+  <p>Внутри корабля воздух. Его средняя плотность меньше, чем у воды.</p>
+  <h3>Что больше у плавающего тела: сила тяжести или сила Архимеда?</h3>
+  <p>Они равны.</p>
+  <h3>Какое g брать в задачах?</h3>
+  <p>Обычно 9,8 или 10 Н/кг. В условии это пишут отдельно.</p>
+  <p>Рядом: <a href="../plotnost-veshchestv/">плотность веществ</a>, <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../sila-treniya/">сила трения</a>, <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../obyom-figur/">объём фигур</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>.</p>
+  <div class="cta">
+    <p>Распечатайте бланк лабораторной и проведите опыт дома или в классе.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/arhimed-stranica.js"></script>
+</body>
+</html>
