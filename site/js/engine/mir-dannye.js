@@ -123,6 +123,8 @@ export const PAGES={
  'stroenie-cvetka':'Строение цветка',
  'stroenie-lista':'Строение листа',
  'myshcy-cheloveka':'Мышцы человека',
- 'bessoyuznoe-slozhnoe-predlozhenie':'Бессоюзное сложное предложение'
+ 'bessoyuznoe-slozhnoe-predlozhenie':'Бессоюзное сложное предложение',
+ 'endokrinnaya-sistema':'Эндокринная система',
+ 'gornye-porody':'Горные породы'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
