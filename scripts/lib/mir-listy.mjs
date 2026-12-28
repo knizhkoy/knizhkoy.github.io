@@ -156,7 +156,8 @@ export const TYPES={
  'mollyuski':['table','cards','quiz','match'],
  'mlekopitayushchie':['table','cards','quiz','match'],
  'pokrytosemennye':['table','cards','quiz','match'],
- 'vodorosli':['table','cards','quiz','match']
+ 'vodorosli':['table','cards','quiz','match'],
+ 'chervi':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
