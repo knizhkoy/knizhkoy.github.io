@@ -16,7 +16,7 @@ export function narisovat(page, list, { font, bold = font, vid }) {
     if (q.d) {
       const [x, y, k] = q.m;
       if (q.zerkalo) page.pushOperators(pushGraphicsState(), concatTransformationMatrix(-1, 0, 0, 1, 2 * x * MM, 0));
-      page.drawSvgPath(q.d, { x: x * MM, y: (H - y) * MM, scale: k * MM, ...(q.fill ? { color: cvet(q.fill) } : {}), ...(q.stroke ? { borderColor: cvet(q.stroke), borderWidth: q.lw / Math.abs(k) } : {}) });
+      page.drawSvgPath(q.d, { x: x * MM, y: (H - y) * MM, scale: k * MM, ...(q.fill && q.fill !== 'none' ? { color: cvet(q.fill) } : {}), ...(q.stroke && q.stroke !== 'none' ? { borderColor: cvet(q.stroke), borderWidth: q.lw / Math.abs(k) } : {}) });
       if (q.zerkalo) page.pushOperators(popGraphicsState());
       continue;
     }

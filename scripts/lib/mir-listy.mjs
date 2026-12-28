@@ -95,7 +95,14 @@ export const TYPES={
  'cvety-nazvaniya-dlya-detey':['table','cards','quiz','match'],
  'prirodnye-yavleniya-dlya-detey':['table','cards','quiz','match'],
  'zhivotnye-afriki-dlya-detey':['table','cards','quiz','match'],
- 'zapovedniki-rossii-4-klass':['table','cards','quiz','match']
+ 'zapovedniki-rossii-4-klass':['table','cards','quiz','match'],
+ 'pticy-nazvaniya-dlya-detey':['table','cards','quiz','match'],
+ 'ryby-nazvaniya-dlya-detey':['table','cards','quiz','match'],
+ 'padezhi-russkogo-yazyka':['table','cards','quiz'],
+ 'stepeni-sravneniya-prilagatelnyh':['table','cards','quiz'],
+ 'lesnye-zhivotnye-dlya-detey':['table','cards','quiz','match'],
+ 'dostoprimechatelnosti-rossii':['table','cards','quiz','match'],
+ 'dni-voinskoy-slavy-rossii':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

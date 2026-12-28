@@ -87,6 +87,13 @@ export const PAGES={
  'cvety-nazvaniya-dlya-detey':'Цветы: названия и картинки',
  'prirodnye-yavleniya-dlya-detey':'Природные явления для детей',
  'zhivotnye-afriki-dlya-detey':'Животные Африки для детей',
- 'zapovedniki-rossii-4-klass':'Заповедники России'
+ 'zapovedniki-rossii-4-klass':'Заповедники России',
+ 'pticy-nazvaniya-dlya-detey':'Птицы: названия и картинки',
+ 'ryby-nazvaniya-dlya-detey':'Рыбы: названия и картинки',
+ 'padezhi-russkogo-yazyka':'Падежи русского языка',
+ 'stepeni-sravneniya-prilagatelnyh':'Степени сравнения прилагательных',
+ 'lesnye-zhivotnye-dlya-detey':'Лесные животные для детей',
+ 'dostoprimechatelnosti-rossii':'Достопримечательности России',
+ 'dni-voinskoy-slavy-rossii':'Дни воинской славы России'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

@@ -117,3 +117,17 @@ table.sheets.trig-osn th, table.sheets.trig-osn td { padding: 4px 2px; text-alig
 .si-legenda { font-weight: 700; } .si-legenda span::before { content: ""; display: inline-block; width: 22px; height: 4px; margin-right: 7px; vertical-align: middle; background: #1565c0; } .si-legenda .si-2::before { background: #b30062; } .si-legenda span { margin-right: 14px; white-space: nowrap; }
 /* Неравенства */
 .ne-os { display: block; width: 100%; max-width: 560px; height: auto; margin: 10px 0; }
+/* График функции */
+.gf-polya { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; margin: 0 0 10px; }
+.gf-polya label { display: block; font-weight: 700; } .gf-polya input { width: 100%; box-sizing: border-box; border-left-width: 10px; font-size: 1.1rem; }
+.gf-polya #gf-1 { border-left-color: #1565c0; } .gf-polya #gf-2 { border-left-color: #b30062; } .gf-polya #gf-3 { border-left-color: #2e7d32; }
+.gf-esche summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.gf-pole { max-width: 700px; aspect-ratio: 5 / 4; margin: 12px 0 8px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-sizing: border-box; cursor: grab; overflow: hidden; } .gf-pole:active { cursor: grabbing; }
+.gf-ris { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; } #gf-quiz .gf-ris { max-width: 360px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.gf-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; } .gf-knopki .btn { min-width: 48px; padding: 6px 12px; } .sostav .gf-galka { display: flex; flex-direction: row; align-items: center; gap: 9px; min-height: 44px; font-weight: 700; } .gf-galka input { width: 21px; height: 21px; margin: 0; accent-color: #b30062; }
+.sostav-otvet h3[class^="gf-"] { padding-left: 12px; border-left: 8px solid #1565c0; } .sostav-otvet h3.gf-2 { border-color: #b30062; } .sostav-otvet h3.gf-3 { border-color: #2e7d32; }
+table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family: inherit; font-size: inherit; letter-spacing: 0; } table.sheets.gf-sv th { text-align: left; width: 34%; } table.sheets.gf-sv td { text-align: left; } .gf-t td { min-width: 44px; text-align: center; }
+/* Степень окисления */
+.so-f { display: inline-flex; align-items: flex-end; font-weight: 700; white-space: nowrap; } .so-f span { display: inline-flex; flex-direction: column; align-items: center; min-width: 1.05em; line-height: 1.15; } .so-f i { font-style: normal; font-size: .58em; color: #b30062; min-height: 1.15em; } .so-f sub { font-size: .62em; line-height: 1; margin: 0 2px -.12em 0; } .so-f sup { font-size: .62em; line-height: 1; align-self: center; }
+.article .so-bolshaya { font-size: 2rem; margin: 4px 0 8px; overflow-x: auto; } .so-ryad { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 1.35rem; }
+.so-tab { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin: 0 0 12px; } .so-tab button { min-height: 46px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; padding: 0; } .so-tab button[aria-pressed="true"] { background: #ffd200; }
