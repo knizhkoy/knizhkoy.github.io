@@ -140,3 +140,7 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .vm { white-space: nowrap; }
 .vk::before { content: ""; position: absolute; left: 0; right: 0; top: .14em; border-top: .07em solid; }
 .vk::after { content: ""; position: absolute; right: .01em; top: .06em; width: .17em; height: .17em; border: solid; border-width: .07em .07em 0 0; transform: rotate(45deg); }
+.vr-t td { text-align: center; min-width: 2.2em; }
+.vr-t td.da, .vr-i .da { background: #ffe27a; font-weight: 700; }
+.vr-i span { display: inline-block; padding: 1px 7px; margin: 2px 0; border: 1px solid #22222255; border-radius: 4px; }
+.vr-dl li { overflow-wrap: anywhere; }

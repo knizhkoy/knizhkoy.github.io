@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теория вероятности – формулы, задачи, калькулятор онлайн | Книжкой</title>
+<meta name="description" content="Теория вероятности: калькуляторы с решением – кубики, монета, шары, схема Бернулли, сочетания. Формулы, задачи с ответами для 7–11 класса, листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/teoriya-veroyatnosti/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/teoriya-veroyatnosti/">
+<meta property="og:title" content="Теория вероятности – формулы, задачи, калькулятор онлайн">
+<meta property="og:description" content="Теория вероятности: калькуляторы с решением – кубики, монета, шары, схема Бернулли, сочетания. Формулы, задачи с ответами для 7–11 класса, листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-teoriya-veroyatnosti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Теория вероятности","item":"https://xn--f1adebcpk.xn--p1ai/shablony/teoriya-veroyatnosti/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Теория вероятности</h1>
+  <p>Вероятность показывает, как часто может случиться событие: 0 – никогда, 1 – всегда, 0,5 – в половине случаев. Калькуляторы ниже решают задачи про исходы, кубики, монеты, шары и повторные попытки и показывают решение.</p>
+  <p>Сразу к нужному: <a href="#klassicheskaya">формула m : n</a>, <a href="#kubiki">кубики</a>, <a href="#moneta">монета</a>, <a href="#shary">шары</a>, <a href="#bernulli">схема Бернулли</a>, <a href="#kombinatorika">сочетания</a>, <a href="#formuly">формулы</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="veroyatnost">
+  <h2 id="klassicheskaya">Классическая вероятность</h2>
+  <p>Впишите, сколько всего исходов и сколько из них подходит.</p>
+  <div class="sostav">
+    <div class="pa-polya"><label>Подходящих, m <input id="vr-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6" inputmode="decimal"></label><label>Всего, n <input id="vr-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="16" inputmode="decimal"></label></div>
+    <div id="vr-kl" class="sostav-otvet" role="status"><p class="hint" style="min-height:11em">Загружаем…</p></div>
+  </div>
+  <p class="sk-formula">P(A) = m : n</p>
+  <h2 id="kubiki">Кубики: вероятность суммы</h2>
+  <div class="sostav">
+    <div class="pa-polya po-tri"><label>Кубиков <select id="vr-kz"><option value="1">один</option><option value="2" selected>два</option><option value="3">три</option></select></label><label>Сумма <select id="vr-kv"><option value="rovno" selected>равна</option><option value="min">не меньше</option><option value="max">не больше</option></select></label><label>Число <input id="vr-ks" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7" inputmode="decimal"></label></div>
+    <div id="vr-ku" class="sostav-otvet" role="status"><p class="hint" style="min-height:28em">Загружаем…</p></div>
+  </div>
+  <p>В таблице все 36 исходов для двух кубиков. Каждая клетка выпадает одинаково часто, поэтому вероятность – число выделенных клеток, делённое на 36.</p>
+  <h2 id="moneta">Монета: сколько раз выпадет орёл</h2>
+  <div class="sostav">
+    <div class="pa-polya po-tri"><label>Бросков <input id="vr-mn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label><label>Орлов <select id="vr-mv"><option value="rovno" selected>ровно</option><option value="min">не меньше</option><option value="max">не больше</option></select></label><label>Число <input id="vr-mk" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label></div>
+    <div id="vr-mo" class="sostav-otvet" role="status"><p class="hint" style="min-height:15em">Загружаем…</p></div>
+  </div>
+  <p>Каждый бросок удваивает число исходов: для трёх бросков их 2 · 2 · 2 = 8.</p>
+  <h2 id="shary">Шары из мешка без возвращения</h2>
+  <div class="sostav">
+    <div class="pa-polya po-tri"><label>Белых <input id="vr-sa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="decimal"></label><label>Чёрных <input id="vr-sb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label><label>Вынимают <input id="vr-st" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label></div>
+    <div class="pa-polya"><label>Белых среди них <select id="vr-sv"><option value="rovno" selected>ровно</option><option value="min">не меньше</option><option value="max">не больше</option></select></label><label>Число белых <input id="vr-sk" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label></div>
+    <div id="vr-sh" class="sostav-otvet" role="status"><p class="hint" style="min-height:13em">Загружаем…</p></div>
+  </div>
+  <p>Так же решают задачи про бракованные детали, выученные билеты и команды: «белые» – то, что вас интересует, «чёрные» – всё остальное.</p>
+  <h2 id="bernulli">Повторные попытки: схема Бернулли</h2>
+  <div class="sostav">
+    <div class="pa-polya"><label>Попыток, n <input id="vr-bn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="decimal"></label><label>Вероятность успеха, p <input id="vr-bp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,8" inputmode="decimal"></label><label>Успехов <select id="vr-bv"><option value="rovno" selected>ровно</option><option value="min">не меньше</option><option value="max">не больше</option></select></label><label>Число успехов, k <input id="vr-bk" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label></div>
+    <div id="vr-be" class="sostav-otvet" role="status"><p class="hint" style="min-height:13em">Загружаем…</p></div>
+  </div>
+  <p class="sk-formula">P = C(n; k) · p<sup>k</sup> · q<sup>n − k</sup>,  q = 1 − p</p>
+  <h2 id="kombinatorika">Перестановки, размещения и сочетания</h2>
+  <div class="sostav">
+    <div class="pa-polya"><label>Всего предметов, n <input id="vr-cn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label><label>Выбирают, k <input id="vr-ck" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label></div>
+    <div id="vr-co" class="sostav-otvet" role="status"><p class="hint" style="min-height:22em">Загружаем…</p></div>
+  </div>
+  <p>Порядок важен (капитан и помощник) – размещения. Порядок не важен (двое дежурных) – сочетания. Расставляют всех – перестановки.</p>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="vr-uroven"><option value="0" selected>все подряд</option><option value="1">шары, билеты, карандаши</option><option value="2">один кубик и числа</option><option value="3">два кубика</option><option value="4">монета</option><option value="5">два события сразу</option><option value="6">без возвращения</option><option value="7">сочетания и перестановки</option></select></label><div id="vr-quiz"></div></div>
+</div>
+  <figure>
+    <img src="teoriya-veroyatnosti.webp" width="1200" height="800" alt="Листы по теории вероятности: формулы, кубики, дерево исходов" loading="lazy">
+    <figcaption>Памятки, таблица двух кубиков и задачи печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="formuly">Формулы теории вероятности</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Событие не случится</td><td>P(не A) = 1 − P(A)</td></tr>
+      <tr><td>A или B, вместе не бывают</td><td>P(A) + P(B)</td></tr>
+      <tr><td>A или B, могут совпасть</td><td>P(A) + P(B) − P(AB)</td></tr>
+      <tr><td>A и B, независимые</td><td>P(A) · P(B)</td></tr>
+      <tr><td>B при условии A</td><td>P(AB) : P(A)</td></tr>
+      <tr><td>Полная вероятность</td><td>P(H<sub>1</sub>) · P(A | H<sub>1</sub>) + P(H<sub>2</sub>) · P(A | H<sub>2</sub>)</td></tr>
+      <tr><td>Хотя бы один раз из n</td><td>1 − q<sup>n</sup></td></tr>
+    </tbody>
+  </table></div>
+  <p>«Или» обычно означает сложение, «и» – умножение. Перед сложением проверьте, могут ли события случиться вместе, перед умножением – влияет ли одно на другое.</p>
+  <h2 id="derevo">Дерево вероятностей</h2>
+  <p>Дождь идёт с вероятностью 0,4. В дождь автобус опаздывает с вероятностью 0,3, в сухую погоду – 0,1. Какова вероятность, что он опоздает?</p>
+ <svg class="rt-ris" viewBox="0 0 104 54" role="img" aria-label="Дерево: дождь 0,4 и сухо 0,6, от каждого ветки опоздал и вовремя"><path d="M3.50 27.00L37.58 14.50" transform="translate(0 0) scale(1)" fill="none" stroke="#555555" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="46" y="16.084" font-size="4.84" textLength="13.823" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">дождь</text><path d="M16.58 17.90h7.92v5.70h-7.92Z" transform="translate(0 0) scale(1)" fill="#ffffff"/><text x="20.54" y="22.176" font-size="3.96" textLength="5.489" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0,4</text><path d="M54.42 14.50L78.85 8.25" transform="translate(0 0) scale(1)" fill="none" stroke="#555555" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="90" y="9.834" font-size="4.84" textLength="17.506" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">опоздал</text><path d="M62.68 8.52h7.92v5.70h-7.92Z" transform="translate(0 0) scale(1)" fill="#ffffff"/><text x="66.636" y="12.801" font-size="3.96" textLength="5.489" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0,3</text><path d="M54.42 14.50L78.85 20.75" transform="translate(0 0) scale(1)" fill="none" stroke="#555555" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="90" y="22.334" font-size="4.84" textLength="18.218" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">вовремя</text><path d="M62.68 14.77h7.92v5.70h-7.92Z" transform="translate(0 0) scale(1)" fill="#ffffff"/><text x="66.636" y="19.051" font-size="3.96" textLength="5.489" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0,7</text><path d="M3.50 27.00L38.94 39.50" transform="translate(0 0) scale(1)" fill="none" stroke="#555555" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="46" y="41.084" font-size="4.84" textLength="9.549" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">сухо</text><path d="M17.26 30.40h7.92v5.70h-7.92Z" transform="translate(0 0) scale(1)" fill="#ffffff"/><text x="21.222" y="34.676" font-size="3.96" textLength="5.489" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0,6</text><path d="M53.06 39.50L78.85 33.25" transform="translate(0 0) scale(1)" fill="none" stroke="#555555" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="90" y="34.834" font-size="4.84" textLength="17.506" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">опоздал</text><path d="M61.99 33.52h7.92v5.70h-7.92Z" transform="translate(0 0) scale(1)" fill="#ffffff"/><text x="65.954" y="37.801" font-size="3.96" textLength="5.489" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0,1</text><path d="M53.06 39.50L78.85 45.75" transform="translate(0 0) scale(1)" fill="none" stroke="#555555" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><text x="90" y="47.334" font-size="4.84" textLength="18.218" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">вовремя</text><path d="M61.99 39.77h7.92v5.70h-7.92Z" transform="translate(0 0) scale(1)" fill="#ffffff"/><text x="65.954" y="44.051" font-size="3.96" textLength="5.489" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0,9</text></svg>
+  <p>Вдоль веток умножаем, подходящие ветки складываем: 0,4 · 0,3 + 0,6 · 0,1 = 0,18.</p>
+  <p>Если автобус уже опоздал, вероятность, что шёл дождь, равна 0,12 : 0,18 ≈ 0,67. Это формула Байеса.</p>
+  <h2 id="reshat">Как решать задачу на вероятность</h2>
+  <ol>
+    <li>Поймите, что считать исходом, и проверьте, что все исходы одинаково возможны.</li>
+    <li>Посчитайте все исходы n: перечислите, составьте таблицу или найдите сочетания.</li>
+    <li>Посчитайте подходящие исходы m.</li>
+    <li>Разделите m на n и проверьте, что ответ от 0 до 1.</li>
+    <li>Если просят «хотя бы один», найдите противоположное событие и вычтите из единицы.</li>
+  </ol>
+  <h2 id="chastota">Частота и вероятность</h2>
+  <p>Частота – сколько раз событие случилось, делённое на число опытов. Монету бросили 40 раз, орёл выпал 22 раза: частота 0,55, а вероятность 0,5. Чем больше бросков, тем ближе частота к вероятности. На листах есть опыт с кубиком на 60 бросков.</p>
+  <h2 id="listy">Задачи и памятки для печати</h2>
+  <p>Листы А4 для 7–11 класса. Ответы напечатаны на последней странице файла.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="teoriya-veroyatnosti-pamyatka"><a href="teoriya-veroyatnosti-pamyatka.pdf" download><img src="teoriya-veroyatnosti-pamyatka.webp" width="480" height="679" alt="Вероятность: главное на одном листе: Определение, сложение, умножение, противоположное событие" loading="lazy"><span>Памятка: главное</span></a></li>
+    <li id="teoriya-veroyatnosti-formuly"><a href="teoriya-veroyatnosti-formuly.pdf" download><img src="teoriya-veroyatnosti-formuly.webp" width="480" height="679" alt="Таблица формул для ЕГЭ по вероятности: Сложение, умножение, полная вероятность, Байес, Бернулли" loading="lazy"><span>Формулы, 10–11 класс</span></a></li>
+    <li id="teoriya-veroyatnosti-kombinatorika"><a href="teoriya-veroyatnosti-kombinatorika.pdf" download><img src="teoriya-veroyatnosti-kombinatorika.webp" width="480" height="679" alt="Памятка: перестановки и сочетания: Когда порядок важен, а когда нет" loading="lazy"><span>Памятка: комбинаторика</span></a></li>
+    <li id="teoriya-veroyatnosti-summa-kubikov"><a href="teoriya-veroyatnosti-summa-kubikov.pdf" download><img src="teoriya-veroyatnosti-summa-kubikov.webp" width="480" height="679" alt="Сумма на двух кубиках: все 36 исходов: Готовая таблица и вероятность каждой суммы" loading="lazy"><span>Таблица двух кубиков</span></a></li>
+    <li id="teoriya-veroyatnosti-zadaniya-kubiki"><a href="teoriya-veroyatnosti-zadaniya-kubiki.pdf" download><img src="teoriya-veroyatnosti-zadaniya-kubiki.webp" width="480" height="679" alt="Два кубика: заполни таблицу сумм: Пустая таблица и десять вопросов с ответами" loading="lazy"><span>Два кубика: задания</span></a></li>
+    <li id="teoriya-veroyatnosti-moneta"><a href="teoriya-veroyatnosti-moneta.pdf" download><img src="teoriya-veroyatnosti-moneta.webp" width="480" height="679" alt="Монета три раза: дерево исходов: Восемь исходов и восемь вопросов" loading="lazy"><span>Монета: дерево исходов</span></a></li>
+    <li id="teoriya-veroyatnosti-derevo"><a href="teoriya-veroyatnosti-derevo.pdf" download><img src="teoriya-veroyatnosti-derevo.webp" width="480" height="679" alt="Впиши вероятности на ветки дерева: Два дерева: шары без возвращения и автобус в дождь" loading="lazy"><span>Дерево: впиши числа</span></a></li>
+    <li id="teoriya-veroyatnosti-mozhet-li"><a href="teoriya-veroyatnosti-mozhet-li.pdf" download><img src="teoriya-veroyatnosti-mozhet-li.webp" width="480" height="679" alt="Невозможно, маловероятно, обязательно: Двенадцать событий для 5–7 класса" loading="lazy"><span>Может ли так случиться</span></a></li>
+    <li id="teoriya-veroyatnosti-opyt"><a href="teoriya-veroyatnosti-opyt.pdf" download><img src="teoriya-veroyatnosti-opyt.webp" width="480" height="679" alt="Опыт с кубиком: 60 бросков: Таблица для подсчёта частоты и три вопроса" loading="lazy"><span>Опыт: частота</span></a></li>
+    <li id="teoriya-veroyatnosti-zadachi-7"><a href="teoriya-veroyatnosti-zadachi-7.pdf" download><img src="teoriya-veroyatnosti-zadachi-7.webp" width="480" height="679" alt="Простые задачи на вероятность, 7–8 класс: Восемь задач в одно действие с ответами" loading="lazy"><span>Задачи, 7–8 класс</span></a></li>
+    <li id="teoriya-veroyatnosti-zadachi-9"><a href="teoriya-veroyatnosti-zadachi-9.pdf" download><img src="teoriya-veroyatnosti-zadachi-9.webp" width="480" height="679" alt="Задачи на вероятность к ОГЭ, 9 класс: Восемь задач на кубики, монеты, жребий" loading="lazy"><span>Задачи, 9 класс</span></a></li>
+    <li id="teoriya-veroyatnosti-zadachi-11"><a href="teoriya-veroyatnosti-zadachi-11.pdf" download><img src="teoriya-veroyatnosti-zadachi-11.webp" width="480" height="679" alt="Задачи на вероятность к ЕГЭ: Восемь задач: полная вероятность, условная, Бернулли" loading="lazy"><span>Задачи, 10–11 класс</span></a></li>
+    <li id="teoriya-veroyatnosti-zadachi-kombinatorika"><a href="teoriya-veroyatnosti-zadachi-kombinatorika.pdf" download><img src="teoriya-veroyatnosti-zadachi-kombinatorika.webp" width="480" height="679" alt="Задачи: сколько вариантов: Восемь задач на перебор, перестановки и выбор" loading="lazy"><span>Задачи: комбинаторика</span></a></li>
+    <li id="teoriya-veroyatnosti-verno"><a href="teoriya-veroyatnosti-verno.pdf" download><img src="teoriya-veroyatnosti-verno.webp" width="480" height="679" alt="Верно или неверно: вероятность: Шестнадцать утверждений о случайности с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="teoriya-veroyatnosti-samostoyatelnaya"><a href="teoriya-veroyatnosti-samostoyatelnaya.pdf" download><img src="teoriya-veroyatnosti-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная по вероятности, 7–8 класс: Два варианта по пять заданий и ответы" loading="lazy"><span>Самостоятельная, 7–8 класс</span></a></li>
+    <li id="teoriya-veroyatnosti-kontrolnaya"><a href="teoriya-veroyatnosti-kontrolnaya.pdf" download><img src="teoriya-veroyatnosti-kontrolnaya.webp" width="480" height="679" alt="Проверочная по вероятности, 9 класс: Два варианта: кубики, монета, шары, два события" loading="lazy"><span>Проверочная, 9 класс</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Ждут решку после пяти орлов. Монета не помнит прошлых бросков, вероятность снова 0,5.</li>
+    <li>Считают «орёл и решка» одним исходом. Их два: ОР и РО.</li>
+    <li>Складывают вероятности независимых событий, когда нужны оба сразу. Их перемножают.</li>
+    <li>Забывают, что второй шар вынимают из мешка, где одним шаром меньше.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как найти вероятность события?</h3>
+  <p>Разделите число подходящих исходов на число всех равновозможных. Чётное число на кубике: 3 исхода из 6, вероятность 0,5.</p>
+  <h3>Как перевести вероятность в проценты?</h3>
+  <p>Умножьте на 100. Вероятность 0,125 – это 12,5 %.</p>
+  <h3>Какая сумма на двух кубиках выпадает чаще всего?</h3>
+  <p>Семь: 6 способов из 36, вероятность 1/6. Реже всего выпадают 2 и 12.</p>
+  <h3>Чем сочетания отличаются от размещений?</h3>
+  <p>В размещениях порядок важен, в сочетаниях нет. Сочетаний меньше в k! раз.</p>
+  <h3>В каком классе проходят вероятность?</h3>
+  <p>Предмет «Вероятность и статистика» начинается в 7 классе и идёт до 11. Задачи есть и в ОГЭ, и в ЕГЭ.</p>
+  <h3>Может ли событие с вероятностью 0,99 не случиться?</h3>
+  <p>Да. В среднем так бывает один раз из ста.</p>
+  <p>Рядом: <a href="../drobi/">дроби</a>, <a href="../procenty/">проценты</a>, <a href="../desyatichnye-drobi/">десятичные дроби</a>, <a href="../vektory/">векторы</a>.</p>
+  <div class="cta">
+    <p>Распечатайте таблицу двух кубиков и дерево исходов – по ним проще понять тему.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/veroyatnost-stranica.js"></script>
+</body>
+</html>

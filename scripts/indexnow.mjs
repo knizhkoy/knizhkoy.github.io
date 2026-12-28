@@ -41,7 +41,7 @@ export function payload(urlList) {
 }
 
 function changedFiles(from, to) {
-  const out = execFileSync('git', ['diff', '--name-only', from, to, '--', 'site'], { cwd: ROOT, encoding: 'utf8' });
+  const out = execFileSync('git', ['diff', '--no-renames', '--name-only', from, to, '--', 'site'], { cwd: ROOT, encoding: 'utf8' });
   return out.split('\n').filter(Boolean);
 }
 
