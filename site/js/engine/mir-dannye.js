@@ -139,6 +139,9 @@ export const PAGES={
  'biosfera':'Биосфера',
  'litosfera':'Литосфера',
  'stroenie-uha':'Строение уха',
- 'bakterii':'Бактерии'
+ 'bakterii':'Бактерии',
+ 'zemnovodnye':'Земноводные',
+ 'golosemennye':'Голосеменные',
+ 'chlenistonogie':'Членистоногие'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
