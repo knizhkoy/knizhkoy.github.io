@@ -129,7 +129,9 @@ export const TYPES={
  'pishchevaritelnaya-sistema':['table','cards','quiz','match'],
  'skelet-cheloveka':['table','cards','quiz','match'],
  'stroenie-cvetka':['table','cards','quiz','match'],
- 'stroenie-lista':['table','cards','quiz','match']
+ 'stroenie-lista':['table','cards','quiz','match'],
+ 'myshcy-cheloveka':['table','cards','quiz','match'],
+ 'bessoyuznoe-slozhnoe-predlozhenie':['table','bw','cards','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
