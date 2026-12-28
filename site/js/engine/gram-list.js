@@ -15,7 +15,7 @@ function block(p,s,x,y,w,z=5,c=C,b=false,center=false){const rows=wrap(s,w,z,b);
 function title(t,sub,name=false){const p=[tx(t,105,18,Math.max(7,Math.min(8.1,186/shirina(t,1,true))),C,true),tx(sub,105,27,Math.max(4.4,Math.min(4.6,185/shirina(sub,1,true))),G)];if(name)p.push(left('Имя:',12,36,4.6),l(28,37,198,37));return p;}
 const page=p=>Object.assign(p,{width:210,height:297});
 export function svgGramParts(p){return p.map(q=>q.ipa?'<text x="'+q.x+'" y="'+q.y+'" font-size="'+q.size+'" style="font-family:GramIPA, Liberation Serif, serif;font-weight:400;text-anchor:'+(q.sleva?'start':'middle')+';fill:'+q.c+'">'+escape(q.t)+'</text>':q.t?vSvg([q]).replace('<text ','<text style="text-anchor:'+(q.sleva?'start':'middle')+';fill:'+q.c+'" '):vSvg([q])).join('');}
-const displayName=d=>d.id==='vremya-na-angliyskom'?d.h1:d.h1.replace(/ на английском.*$/i,'').replace(/ в английском.*$/i,'');
+const displayName=d=>['vremya-na-angliyskom','voprosy-v-angliyskom','poryadok-slov-v-angliyskom','complex-object'].includes(d.id)?d.h1:d.h1.replace(/ на английском.*$/i,'').replace(/ в английском.*$/i,'');
 const names={gap:'Раскрой скобки',transform:'Преобразуй предложение',error:'Найди и исправь ошибку',compare:'Выбери нужную форму',hint:'Слова-подсказки'};
 const instr={gap:'Впиши подходящее слово или форму.',transform:'Выполни преобразование по указанию.',error:'Исправь ошибку и запиши верный вариант.',compare:'Выбери верное по смыслу, запиши ответ.',hint:'Впиши подходящее слово по смыслу.'};
 function questions(d,kind,part=0){

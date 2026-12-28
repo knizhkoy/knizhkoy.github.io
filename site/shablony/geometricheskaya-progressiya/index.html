@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геометрическая прогрессия – формулы и калькулятор | Книжкой</title>
+<meta name="description" content="Геометрическая прогрессия: калькулятор с решением. Формула n-го члена, знаменатель, сумма, бесконечно убывающая прогрессия. Задачи, тренажёр и листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/geometricheskaya-progressiya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/geometricheskaya-progressiya/">
+<meta property="og:title" content="Геометрическая прогрессия – формулы и калькулятор">
+<meta property="og:description" content="Геометрическая прогрессия: калькулятор с решением. Формула n-го члена, знаменатель, сумма, бесконечно убывающая прогрессия. Задачи, тренажёр и листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-geometricheskaya-progressiya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Геометрическая прогрессия","item":"https://xn--f1adebcpk.xn--p1ai/shablony/geometricheskaya-progressiya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Геометрическая прогрессия</h1>
+  <p>Впишите три известных числа – калькулятор найдёт остальные и покажет решение по шагам. Ниже формулы, бесконечная сумма, задачи, тренажёр и листы с заданиями.</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#summa">сумма прогрессии</a>, <a href="#beskonechnaya">бесконечная сумма</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="progressiya" data-vid="g">
+  <h2 id="kalkulyator">Калькулятор геометрической прогрессии</h2>
+  <div class="sostav">
+    <p>Заполните любые три поля, два оставьте пустыми.</p>
+    <div class="sk-polya sk-p3"><label><span>Первый член b<sub>1</sub></span> <input id="pr-b1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label><label><span>Знаменатель q</span> <input id="pr-q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><label><span>Номер n</span> <input id="pr-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8"></label><label><span>Член b<sub>n</sub></span> <input id="pr-bn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label><span>Сумма S<sub>n</sub></span> <input id="pr-S" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="sk-primery" id="pr-primery"><button type="button" class="btn" data-t="1|2|10||">степени двойки</button><button type="button" class="btn" data-t="81|1/3|6||">q = 1/3</button><button type="button" class="btn" data-t="3|2|||93">n по сумме</button><button type="button" class="btn" data-t="3||5|48|">найти q</button><button type="button" class="btn" data-t="|2|6|96|">найти b₁</button></div>
+    <p class="sostav-knopki" style="margin-top:14px"><button type="button" class="btn" id="pr-ochistit">Очистить поля</button></p>
+    <div id="pr-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:18em">Загружаем…</p></div>
+  </div>
+  <h2 id="ryad">Продолжить ряд чисел</h2>
+  <div class="sostav">
+<label>Первые числа через точку с запятой <input id="pr-ryad" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3; 6; 12; 24"></label>
+    <div class="sk-primery" id="pr-primery2"><button type="button" class="btn" data-t="81; 27; 9">81; 27; 9</button><button type="button" class="btn" data-t="1; −2; 4; −8">1; −2; 4; −8</button><button type="button" class="btn" data-t="5; 0,5; 0,05">5; 0,5; 0,05</button><button type="button" class="btn" data-t="2; 5; 8">2; 5; 8</button></div>
+    <div id="pr-ryad-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:9em">Загружаем…</p></div>
+  </div>
+  <h2 id="dva-chlena">Найти знаменатель по двум членам</h2>
+  <div class="sostav">
+    <div class="sk-polya"><label>Номер <input id="pr-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><label>Член с этим номером <input id="pr-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6"></label><label>Другой номер <input id="pr-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5"></label><label>Член с этим номером <input id="pr-y" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="48"></label></div>
+    <div class="sk-primery" id="pr-primery3"><button type="button" class="btn" data-t="3|12|6|−96">b<sub>3</sub> = 12, b<sub>6</sub> = −96</button><button type="button" class="btn" data-t="3|20|5|80">b<sub>3</sub> = 20, b<sub>5</sub> = 80</button></div>
+    <div id="pr-dva-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:12em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задачи <select id="pr-uroven"><option value="1" selected>знаменатель и следующий член</option><option value="2">найти n-й член</option><option value="3">найти сумму</option><option value="4">знаменатель по двум членам</option><option value="5">текстовые задачи, как на ОГЭ</option></select></label><div id="pr-quiz"></div></div>
+</div>
+  <h2 id="chto">Что такое геометрическая прогрессия</h2>
+  <p>Геометрическая прогрессия – ряд чисел, в котором каждое следующее получают из предыдущего умножением на одно и то же число. Это число называют знаменателем и обозначают буквой q.</p>
+  <p>Ряд 3; 6; 12; 24 – геометрическая прогрессия: каждый раз умножают на 2, значит, q = 2. В ряду 81; 27; 9; 3 умножают на 1/3, числа уменьшаются. Если q отрицательный, знаки чередуются: 1; −2; 4; −8.</p>
+  <p>Нулей в геометрической прогрессии не бывает: ни первый член, ни знаменатель не равны нулю.</p>
+  <h2 id="formuly">Формулы геометрической прогрессии</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Член с номером n</td><td><b>b<sub>n</sub> = b<sub>1</sub> · q<sup>n − 1</sup></b></td></tr>
+      <tr><td>Знаменатель по соседним членам</td><td>q = b<sub>n + 1</sub> : b<sub>n</sub></td></tr>
+      <tr><td>Знаменатель по любым двум</td><td>q<sup>m − k</sup> = b<sub>m</sub> : b<sub>k</sub></td></tr>
+      <tr><td>Сумма первых n членов</td><td><b>S<sub>n</sub> = b<sub>1</sub>(q<sup>n</sup> − 1) : (q − 1)</b></td></tr>
+      <tr><td>Сумма, если известен последний член</td><td>S<sub>n</sub> = (b<sub>n</sub> · q − b<sub>1</sub>) : (q − 1)</td></tr>
+      <tr><td>Сумма при q = 1</td><td>S<sub>n</sub> = b<sub>1</sub> · n</td></tr>
+      <tr><td>Бесконечно убывающая, |q| &lt; 1</td><td><b>S = b<sub>1</sub> : (1 − q)</b></td></tr>
+      <tr><td>Свойство соседних членов</td><td>b<sub>n</sub>² = b<sub>n − 1</sub> · b<sub>n + 1</sub></td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="geometricheskaya-progressiya.webp" width="1200" height="800" alt="Листы с формулами и заданиями на геометрическую прогрессию" loading="lazy">
+    <figcaption>Памятка с формулами и задания с ответами печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="chlen">Как найти член геометрической прогрессии</h2>
+  <p class="sk-formula">b<sub>n</sub> = b<sub>1</sub> · q<sup>n − 1</sup></p>
+  <p>До пятого члена четыре шага, поэтому знаменатель берут в четвёртой степени.</p>
+  <p>Пример. b<sub>1</sub> = 3, q = 2, нужен восьмой член: b<sub>8</sub> = 3 · 2<sup>7</sup> = 3 · 128 = 384.</p>
+  <p>Степени удобно смотреть в <a href="../tablica-stepeney/">таблице степеней</a>.</p>
+  <h2 id="znamenatel">Как найти знаменатель геометрической прогрессии</h2>
+  <p>Разделите любой член на предыдущий: в ряду 5; 15; 45 знаменатель 15 : 5 = 3.</p>
+  <p>Если известны два члена не подряд, разделите один на другой – получится степень q. Пример: b<sub>2</sub> = 6, b<sub>5</sub> = 48. Шагов три: q<sup>3</sup> = 48 : 6 = 8, значит, q = 2.</p>
+  <p>При чётном числе шагов ответа два. Для b<sub>3</sub> = 20 и b<sub>5</sub> = 80 выходит q² = 4, поэтому q = 2 или q = −2. Если в условии сказано, что все члены положительны, берут только 2.</p>
+  <h2 id="summa">Сумма геометрической прогрессии</h2>
+  <p class="sk-formula">S<sub>n</sub> = b<sub>1</sub>(q<sup>n</sup> − 1) : (q − 1)</p>
+  <p>Пример. b<sub>1</sub> = 3, q = 2, нужна сумма восьми членов: S<sub>8</sub> = 3 · (256 − 1) : (2 − 1) = 765.</p>
+  <p>Откуда формула. Запишите сумму S = 3 + 6 + 12 + 24 и умножьте её на 2: 2S = 6 + 12 + 24 + 48. Вычтите первую строку из второй – почти всё сократится: S = 48 − 3 = 45.</p>
+  <p>При q = 1 формула не годится: в знаменателе ноль. Но тогда все члены равны и сумму находят умножением.</p>
+  <h2 id="beskonechnaya">Бесконечно убывающая геометрическая прогрессия</h2>
+  <p class="sk-formula">S = b<sub>1</sub> : (1 − q)</p>
+  <p>Если знаменатель больше −1 и меньше 1, члены становятся всё ближе к нулю. Тогда у бесконечной суммы есть точное значение.</p>
+  <p>Представьте торт. Съели половину, потом половину остатка, потом ещё половину остатка. 1/2 + 1/4 + 1/8 + … приближается к целому торту: S = 0,5 : (1 − 0,5) = 1.</p>
+  <p>Так переводят периодические дроби в обыкновенные. 0,777… = 0,7 + 0,07 + 0,007 + … Здесь b<sub>1</sub> = 0,7, q = 0,1, и сумма 0,7 : 0,9 = 7/9.</p>
+  <p>Название немного обманывает: при отрицательном q числа не убывают, а чередуют знаки. Убывают их модули.</p>
+  <h2 id="zadachi">Задачи на геометрическую прогрессию</h2>
+  <h3>Бактерии</h3>
+  <p>Бактерия делится надвое каждые 20 минут. Сколько их станет через 3 часа?</p>
+  <p>За 3 часа пройдёт 9 делений. Из одной бактерии получится 1 · 2<sup>9</sup> = 512.</p>
+  <h3>Просмотры</h3>
+  <p>В первый час ролик посмотрели 3 человека, в каждый следующий – вдвое больше, чем в предыдущий. Сколько человек посмотрели его за седьмой час?</p>
+  <p>b<sub>1</sub> = 3, q = 2: b<sub>7</sub> = 3 · 2<sup>6</sup> = 192.</p>
+  <h3>Мяч</h3>
+  <p>Мяч падает с высоты 81 см и каждый раз отскакивает на треть прежней высоты. На какую высоту он поднимется после четвёртого отскока?</p>
+  <p>Высоту четыре раза умножают на 1/3: 81 · (1/3)<sup>4</sup> = 1 см.</p>
+  <p>Следите, что считать первым членом. В задаче про мяч 81 см – высота до отскоков, поэтому степень 4, а не 3.</p>
+  <h2 id="sravnenie">Чем отличаются арифметическая и геометрическая прогрессии</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Признак</th><th>Арифметическая</th><th>Геометрическая</th></tr></thead>
+    <tbody>
+      <tr><td>Что делают</td><td>прибавляют d</td><td>умножают на q</td></tr>
+      <tr><td>Пример</td><td>3; 6; 9; 12</td><td>3; 6; 12; 24</td></tr>
+      <tr><td>Член n</td><td>a<sub>1</sub> + (n − 1)d</td><td>b<sub>1</sub> · q<sup>n − 1</sup></td></tr>
+      <tr><td>Сумма</td><td>(a<sub>1</sub> + a<sub>n</sub>) : 2 · n</td><td>b<sub>1</sub>(q<sup>n</sup> − 1) : (q − 1)</td></tr>
+      <tr><td>Растёт</td><td>ровными шагами</td><td>всё быстрее, если q &gt; 1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ряд 5; 5; 5; 5 – и та и другая прогрессия сразу: d = 0, q = 1. Подробно о первой – на странице <a href="../arifmeticheskaya-progressiya/">арифметической прогрессии</a>.</p>
+  <h2 id="listy">Задания на геометрическую прогрессию для печати</h2>
+  <p>Листы А4. Решения напечатаны на второй странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="geometricheskaya-progressiya-pamyatka"><a href="geometricheskaya-progressiya-pamyatka.pdf" download><img src="geometricheskaya-progressiya-pamyatka.webp" width="480" height="679" alt="Геометрическая прогрессия: все формулы: Знаменатель, член с номером n, сумма и бесконечная прогрессия" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="geometricheskaya-progressiya-sravnenie"><a href="geometricheskaya-progressiya-sravnenie.pdf" download><img src="geometricheskaya-progressiya-sravnenie.webp" width="480" height="679" alt="Арифметическая и геометрическая прогрессии: таблица: Формулы двух прогрессий рядом на одном листе" loading="lazy"><span>Две прогрессии: таблица формул</span></a></li>
+    <li id="geometricheskaya-progressiya-prodolzhi"><a href="geometricheskaya-progressiya-prodolzhi.pdf" download><img src="geometricheskaya-progressiya-prodolzhi.webp" width="480" height="679" alt="Продолжи геометрическую прогрессию: Четырнадцать рядов: найти знаменатель и три следующих числа" loading="lazy"><span>Продолжи ряд: 14 прогрессий</span></a></li>
+    <li id="geometricheskaya-progressiya-chlen"><a href="geometricheskaya-progressiya-chlen.pdf" download><img src="geometricheskaya-progressiya-chlen.webp" width="480" height="679" alt="Найди член геометрической прогрессии: Десять заданий на формулу n-го члена с решениями" loading="lazy"><span>Задания: n-й член</span></a></li>
+    <li id="geometricheskaya-progressiya-summa"><a href="geometricheskaya-progressiya-summa.pdf" download><img src="geometricheskaya-progressiya-summa.webp" width="480" height="679" alt="Сумма геометрической прогрессии: Десять заданий на сумму первых n членов с решениями" loading="lazy"><span>Задания: сумма прогрессии</span></a></li>
+    <li id="geometricheskaya-progressiya-beskonechnaya"><a href="geometricheskaya-progressiya-beskonechnaya.pdf" download><img src="geometricheskaya-progressiya-beskonechnaya.webp" width="480" height="679" alt="Бесконечно убывающая геометрическая прогрессия: Десять заданий на бесконечную сумму и периодические дроби" loading="lazy"><span>Бесконечная сумма и дроби</span></a></li>
+    <li id="geometricheskaya-progressiya-znamenatel"><a href="geometricheskaya-progressiya-znamenatel.pdf" download><img src="geometricheskaya-progressiya-znamenatel.webp" width="480" height="679" alt="Знаменатель геометрической прогрессии: Восемь заданий: найти знаменатель по двум членам" loading="lazy"><span>Задания: знаменатель по двум членам</span></a></li>
+    <li id="geometricheskaya-progressiya-tablica"><a href="geometricheskaya-progressiya-tablica.pdf" download><img src="geometricheskaya-progressiya-tablica.webp" width="480" height="679" alt="Геометрическая прогрессия: заполни таблицу: Тринадцать строк, в каждой не хватает двух чисел" loading="lazy"><span>Заполни таблицу</span></a></li>
+    <li id="geometricheskaya-progressiya-zadachi"><a href="geometricheskaya-progressiya-zadachi.pdf" download><img src="geometricheskaya-progressiya-zadachi.webp" width="480" height="679" alt="Задачи на геометрическую прогрессию, ОГЭ: Восемь текстовых задач в духе задания 14 с решениями" loading="lazy"><span>Текстовые задачи, ОГЭ</span></a></li>
+    <li id="geometricheskaya-progressiya-samostoyatelnaya"><a href="geometricheskaya-progressiya-samostoyatelnaya.pdf" download><img src="geometricheskaya-progressiya-samostoyatelnaya.webp" width="480" height="679" alt="Геометрическая прогрессия: самостоятельная работа: Два варианта по пять заданий и лист с ответами" loading="lazy"><span>Самостоятельная, 2 варианта</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Берут степень n вместо n − 1. Для пятого члена нужна q<sup>4</sup>.</li>
+    <li>Ставят степень на всё произведение. В записи 3 · 2<sup>4</sup> в степень возводят только 2.</li>
+    <li>Забывают скобки у отрицательного знаменателя: (−2)<sup>4</sup> = 16, а −2<sup>4</sup> = −16.</li>
+    <li>Теряют второй ответ: если q² = 9, подходят 3 и −3.</li>
+    <li>Считают бесконечную сумму при q больше 1. Её нет: числа растут без предела.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как понять, что ряд – геометрическая прогрессия?</h3>
+  <p>Разделите каждое число на предыдущее. Если все частные одинаковы, это геометрическая прогрессия.</p>
+  <h3>Может ли знаменатель быть отрицательным?</h3>
+  <p>Да. Тогда знаки чередуются: 2; −6; 18; −54, здесь q = −3.</p>
+  <h3>Может ли знаменатель быть дробью?</h3>
+  <p>Да. В ряду 80; 40; 20 знаменатель 1/2.</p>
+  <h3>Почему q называют знаменателем, а не множителем?</h3>
+  <p>Так сложилось исторически: знаменателем отношения называли частное двух чисел. К знаменателю дроби это слово здесь не относится.</p>
+  <h3>Почему прогрессия называется геометрической?</h3>
+  <p>Для положительных чисел каждый член – среднее геометрическое двух соседних. В ряду 3; 6; 12 число 6 равно √(3 · 12).</p>
+  <h3>Нужна ли она на ОГЭ?</h3>
+  <p>Да, вместе с арифметической: в задании 14 встречаются обе. Бесконечную сумму обычно проходят в 9–10 классе.</p>
+  <p>Рядом: <a href="../arifmeticheskaya-progressiya/">арифметическая прогрессия</a>, <a href="../tablica-stepeney/">таблица степеней</a>, <a href="../logarifmy/">логарифмы</a>, <a href="../procenty/">проценты</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку и лист задач: с формулами перед глазами решать проще.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/progressii-stranica.js"></script>
+</body>
+</html>

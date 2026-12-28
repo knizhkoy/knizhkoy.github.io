@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Арифметическая прогрессия – формулы и калькулятор | Книжкой</title>
+<meta name="description" content="Арифметическая прогрессия: калькулятор с решением. Формула n-го члена, разность, сумма прогрессии. Примеры, задачи ОГЭ, тренажёр и листы с ответами для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/arifmeticheskaya-progressiya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/arifmeticheskaya-progressiya/">
+<meta property="og:title" content="Арифметическая прогрессия – формулы и калькулятор">
+<meta property="og:description" content="Арифметическая прогрессия: калькулятор с решением. Формула n-го члена, разность, сумма прогрессии. Примеры, задачи ОГЭ, тренажёр и листы с ответами для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-arifmeticheskaya-progressiya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Арифметическая прогрессия","item":"https://xn--f1adebcpk.xn--p1ai/shablony/arifmeticheskaya-progressiya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Арифметическая прогрессия</h1>
+  <p>Впишите три известных числа – калькулятор найдёт остальные и покажет решение по шагам. Ниже формулы, разобранные примеры, тренажёр и листы с заданиями.</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#summa">сумма прогрессии</a>, <a href="#zadachi">задачи ОГЭ</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="progressiya" data-vid="a">
+  <h2 id="kalkulyator">Калькулятор арифметической прогрессии</h2>
+  <div class="sostav">
+    <p>Заполните любые три поля, два оставьте пустыми.</p>
+    <div class="sk-polya sk-p3"><label><span>Первый член a<sub>1</sub></span> <input id="pr-a1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label><label><span>Разность d</span> <input id="pr-d" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4"></label><label><span>Номер n</span> <input id="pr-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label><label><span>Член a<sub>n</sub></span> <input id="pr-an" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label><span>Сумма S<sub>n</sub></span> <input id="pr-S" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="sk-primery" id="pr-primery"><button type="button" class="btn" data-t="1|1|100||">сумма от 1 до 100</button><button type="button" class="btn" data-t="5|3||62|">найти номер</button><button type="button" class="btn" data-t="3|4|||210">n по сумме</button><button type="button" class="btn" data-t="20||9|4|">найти разность</button><button type="button" class="btn" data-t="|−2|12||60">найти a₁</button></div>
+    <p class="sostav-knopki" style="margin-top:14px"><button type="button" class="btn" id="pr-ochistit">Очистить поля</button></p>
+    <div id="pr-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:18em">Загружаем…</p></div>
+  </div>
+  <h2 id="ryad">Продолжить ряд чисел</h2>
+  <div class="sostav">
+<label>Первые числа через точку с запятой <input id="pr-ryad" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3; 7; 11; 15"></label>
+    <div class="sk-primery" id="pr-primery2"><button type="button" class="btn" data-t="20; 17; 14">20; 17; 14</button><button type="button" class="btn" data-t="1,5; 2; 2,5">1,5; 2; 2,5</button><button type="button" class="btn" data-t="1/3; 2/3; 1">1/3; 2/3; 1</button><button type="button" class="btn" data-t="2; 4; 8">2; 4; 8</button></div>
+    <div id="pr-ryad-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:9em">Загружаем…</p></div>
+  </div>
+  <h2 id="dva-chlena">Найти разность по двум членам</h2>
+  <div class="sostav">
+    <div class="sk-polya"><label>Номер <input id="pr-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label><label>Член с этим номером <input id="pr-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="11"></label><label>Другой номер <input id="pr-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7"></label><label>Член с этим номером <input id="pr-y" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="27"></label></div>
+    <div class="sk-primery" id="pr-primery3"><button type="button" class="btn" data-t="2|5|6|−7">a<sub>2</sub> = 5, a<sub>6</sub> = −7</button><button type="button" class="btn" data-t="4|0|10|15">a<sub>4</sub> = 0, a<sub>10</sub> = 15</button></div>
+    <div id="pr-dva-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:12em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задачи <select id="pr-uroven"><option value="1" selected>разность и следующий член</option><option value="2">найти n-й член</option><option value="3">найти сумму</option><option value="4">разность по двум членам</option><option value="5">текстовые задачи, как на ОГЭ</option></select></label><div id="pr-quiz"></div></div>
+</div>
+  <h2 id="chto">Что такое арифметическая прогрессия</h2>
+  <p>Арифметическая прогрессия – ряд чисел, в котором каждое следующее больше или меньше предыдущего на одно и то же число. Это число называют разностью и обозначают буквой d.</p>
+  <p>Ряд 3; 7; 11; 15 – арифметическая прогрессия: каждый раз прибавляют 4, значит, d = 4. В ряду 20; 15; 10; 5 прибавляют −5, прогрессия убывает. Если d = 0, все числа одинаковы.</p>
+  <p>Числа ряда называют членами и нумеруют: a<sub>1</sub> – первый член, a<sub>2</sub> – второй, a<sub>n</sub> – член с номером n.</p>
+  <h2 id="formuly">Формулы арифметической прогрессии</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Член с номером n</td><td><b>a<sub>n</sub> = a<sub>1</sub> + (n − 1) · d</b></td></tr>
+      <tr><td>Разность по соседним членам</td><td>d = a<sub>n + 1</sub> − a<sub>n</sub></td></tr>
+      <tr><td>Разность по любым двум</td><td>d = (a<sub>m</sub> − a<sub>k</sub>) : (m − k)</td></tr>
+      <tr><td>Номер члена</td><td>n = (a<sub>n</sub> − a<sub>1</sub>) : d + 1</td></tr>
+      <tr><td>Сумма первых n членов</td><td><b>S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>) : 2 · n</b></td></tr>
+      <tr><td>Сумма, если a<sub>n</sub> неизвестен</td><td>S<sub>n</sub> = (2a<sub>1</sub> + (n − 1) · d) : 2 · n</td></tr>
+      <tr><td>Свойство соседних членов</td><td>a<sub>n</sub> = (a<sub>n − 1</sub> + a<sub>n + 1</sub>) : 2</td></tr>
+      <tr><td>Свойство крайних членов</td><td>a<sub>1</sub> + a<sub>n</sub> = a<sub>2</sub> + a<sub>n − 1</sub></td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="arifmeticheskaya-progressiya.webp" width="1200" height="800" alt="Листы с формулами и заданиями на арифметическую прогрессию" loading="lazy">
+    <figcaption>Памятка с формулами и задания с ответами печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="chlen">Как найти член арифметической прогрессии</h2>
+  <p class="sk-formula">a<sub>n</sub> = a<sub>1</sub> + (n − 1) · d</p>
+  <p>До второго члена один шаг, до третьего – два, до десятого – девять. Поэтому разность умножают на n − 1, а не на n.</p>
+  <p>Пример. a<sub>1</sub> = 3, d = 4, нужен десятый член. До него 9 шагов: a<sub>10</sub> = 3 + 9 · 4 = 39.</p>
+  <p>Если раскрыть скобки, получится формула одной строкой: a<sub>n</sub> = 4n − 1. По ней легко найти любой член: a<sub>25</sub> = 4 · 25 − 1 = 99. Число перед n – это всегда разность.</p>
+  <h2 id="raznost">Как найти разность арифметической прогрессии</h2>
+  <p>Вычтите из любого члена предыдущий: в ряду 5; 9; 13 разность 9 − 5 = 4.</p>
+  <p>Если известны два члена не подряд, разделите их разницу на число шагов. Пример: a<sub>3</sub> = 11, a<sub>7</sub> = 27. От третьего до седьмого 4 шага: d = (27 − 11) : 4 = 4. Потом вернитесь к первому: a<sub>1</sub> = 11 − 2 · 4 = 3.</p>
+  <h2 id="nomer">Есть ли число в прогрессии</h2>
+  <p>Подставьте число вместо a<sub>n</sub> и найдите номер. Если n – целое положительное число, такой член есть.</p>
+  <p>Пример. Есть ли 77 в прогрессии 5; 11; 17; …? Здесь d = 6. Номер: n = (77 − 5) : 6 + 1 = 13. Да, это тринадцатый член.</p>
+  <p>А 45 в прогрессии 3; 8; 13; … нет: n = (45 − 3) : 5 + 1 = 9,4 – не целое число.</p>
+  <h2 id="summa">Сумма арифметической прогрессии</h2>
+  <p class="sk-formula">S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>) : 2 · n</p>
+  <p>Сложите первый и последний члены, разделите пополам и умножьте на число членов. Объяснение простое: первый с последним, второй с предпоследним и так далее дают одинаковые суммы.</p>
+  <p>Говорят, так в детстве считал Карл Гаусс. Учитель попросил сложить числа от 1 до 100. Мальчик заметил, что 1 + 100 = 101, 2 + 99 = 101 и таких пар 50. Ответ 101 · 50 = 5050.</p>
+  <p>Пример. a<sub>1</sub> = 3, d = 4, нужна сумма десяти членов. Сначала последний: a<sub>10</sub> = 39. Затем сумма: (3 + 39) : 2 · 10 = 210.</p>
+  <p>Если известна сумма, а n нет, получится квадратное уравнение. Для a<sub>1</sub> = 3, d = 4 и S<sub>n</sub> = 210 выходит 2n² + n − 210 = 0, откуда n = 10. Второй корень отрицательный, его отбрасывают. Проверить можно <a href="../diskriminant/">калькулятором дискриминанта</a>.</p>
+  <h2 id="zadachi">Задачи на прогрессию: ОГЭ, задание 14</h2>
+  <p>В таких задачах прогрессия спрятана в тексте: ряды в зале, деньги в копилке, километры по дням. Ищите слова «на столько же больше» или «на столько же меньше».</p>
+  <h3>Ряды в амфитеатре</h3>
+  <p>В первом ряду 18 мест, в каждом следующем на 3 места больше. Сколько мест в двенадцатом ряду?</p>
+  <p>Здесь a<sub>1</sub> = 18, d = 3, n = 12. a<sub>12</sub> = 18 + 11 · 3 = 51.</p>
+  <h3>Копилка</h3>
+  <p>Игорь откладывает в первую неделю 200 рублей, а в каждую следующую – на 50 рублей больше. Сколько он накопит за 12 недель?</p>
+  <p>a<sub>12</sub> = 200 + 11 · 50 = 750. S<sub>12</sub> = (200 + 750) : 2 · 12 = 5700 рублей.</p>
+  <h3>Брёвна</h3>
+  <p>В нижнем ряду 15 брёвен, в каждом следующем на одно меньше, в верхнем 6. Сколько всего брёвен?</p>
+  <p>a<sub>1</sub> = 15, d = −1, последний член 6. Рядов n = (6 − 15) : (−1) + 1 = 10. S<sub>10</sub> = (15 + 6) : 2 · 10 = 105.</p>
+  <p>Прочитайте вопрос дважды: в одних задачах спрашивают последний член, в других – сумму.</p>
+  <h2 id="listy">Задания на арифметическую прогрессию для печати</h2>
+  <p>Листы А4. Решения напечатаны на второй странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="arifmeticheskaya-progressiya-pamyatka"><a href="arifmeticheskaya-progressiya-pamyatka.pdf" download><img src="arifmeticheskaya-progressiya-pamyatka.webp" width="480" height="679" alt="Арифметическая прогрессия: все формулы: Разность, член с номером n, сумма и свойство прогрессии" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="arifmeticheskaya-progressiya-prodolzhi"><a href="arifmeticheskaya-progressiya-prodolzhi.pdf" download><img src="arifmeticheskaya-progressiya-prodolzhi.webp" width="480" height="679" alt="Продолжи арифметическую прогрессию: Четырнадцать рядов: найти разность и три следующих числа" loading="lazy"><span>Продолжи ряд: 14 прогрессий</span></a></li>
+    <li id="arifmeticheskaya-progressiya-kakaya"><a href="arifmeticheskaya-progressiya-kakaya.pdf" download><img src="arifmeticheskaya-progressiya-kakaya.webp" width="480" height="679" alt="Арифметическая или геометрическая прогрессия: Четырнадцать рядов чисел, среди них есть ловушки" loading="lazy"><span>Какая это прогрессия?</span></a></li>
+    <li id="arifmeticheskaya-progressiya-chlen"><a href="arifmeticheskaya-progressiya-chlen.pdf" download><img src="arifmeticheskaya-progressiya-chlen.webp" width="480" height="679" alt="Найди член арифметической прогрессии: Десять заданий на формулу n-го члена с решениями" loading="lazy"><span>Задания: n-й член</span></a></li>
+    <li id="arifmeticheskaya-progressiya-summa"><a href="arifmeticheskaya-progressiya-summa.pdf" download><img src="arifmeticheskaya-progressiya-summa.webp" width="480" height="679" alt="Сумма арифметической прогрессии: Десять заданий на сумму, первое – от 1 до 100" loading="lazy"><span>Задания: сумма прогрессии</span></a></li>
+    <li id="arifmeticheskaya-progressiya-nomer"><a href="arifmeticheskaya-progressiya-nomer.pdf" download><img src="arifmeticheskaya-progressiya-nomer.webp" width="480" height="679" alt="Номер члена арифметической прогрессии: Десять заданий: есть ли число в прогрессии и какой у него номер" loading="lazy"><span>Задания: номер члена</span></a></li>
+    <li id="arifmeticheskaya-progressiya-raznost"><a href="arifmeticheskaya-progressiya-raznost.pdf" download><img src="arifmeticheskaya-progressiya-raznost.webp" width="480" height="679" alt="Разность арифметической прогрессии: Восемь заданий: найти разность по двум членам" loading="lazy"><span>Задания: разность по двум членам</span></a></li>
+    <li id="arifmeticheskaya-progressiya-formula"><a href="arifmeticheskaya-progressiya-formula.pdf" download><img src="arifmeticheskaya-progressiya-formula.webp" width="480" height="679" alt="Формула n-го члена арифметической прогрессии: Десять заданий: составить формулу и прочитать готовую" loading="lazy"><span>Задания: формула n-го члена</span></a></li>
+    <li id="arifmeticheskaya-progressiya-tablica"><a href="arifmeticheskaya-progressiya-tablica.pdf" download><img src="arifmeticheskaya-progressiya-tablica.webp" width="480" height="679" alt="Арифметическая прогрессия: заполни таблицу: Тринадцать строк, в каждой не хватает двух чисел" loading="lazy"><span>Заполни таблицу</span></a></li>
+    <li id="arifmeticheskaya-progressiya-zadachi"><a href="arifmeticheskaya-progressiya-zadachi.pdf" download><img src="arifmeticheskaya-progressiya-zadachi.webp" width="480" height="679" alt="Задачи на арифметическую прогрессию, ОГЭ: Восемь текстовых задач в духе задания 14 с решениями" loading="lazy"><span>Текстовые задачи, ОГЭ</span></a></li>
+    <li id="arifmeticheskaya-progressiya-samostoyatelnaya"><a href="arifmeticheskaya-progressiya-samostoyatelnaya.pdf" download><img src="arifmeticheskaya-progressiya-samostoyatelnaya.webp" width="480" height="679" alt="Арифметическая прогрессия: самостоятельная работа: Два варианта по пять заданий и лист с ответами" loading="lazy"><span>Самостоятельная, 2 варианта</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Умножают разность на n вместо n − 1. До десятого члена девять шагов, а не десять.</li>
+    <li>Теряют минус. В ряду 20; 17; 14 разность −3, а не 3.</li>
+    <li>Путают номер и значение: a<sub>5</sub> – это пятое число, а не число 5.</li>
+    <li>Отвечают последним членом, когда просили сумму.</li>
+    <li>Считают прогрессией ряд 1; 4; 9; 16. Разности 3, 5, 7 разные – это квадраты.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как понять, что ряд – арифметическая прогрессия?</h3>
+  <p>Вычтите из каждого числа предыдущее. Если все разности одинаковы, это арифметическая прогрессия.</p>
+  <h3>Может ли разность быть отрицательной?</h3>
+  <p>Да. Тогда прогрессия убывает: 10; 7; 4; 1. Разность бывает и дробной, и нулевой.</p>
+  <h3>Как найти сумму чисел от 1 до 100?</h3>
+  <p>S = (1 + 100) : 2 · 100 = 5050.</p>
+  <h3>Чем отличается от геометрической прогрессии?</h3>
+  <p>В арифметической прибавляют одно и то же число, в <a href="../geometricheskaya-progressiya/">геометрической</a> умножают на одно и то же число.</p>
+  <h3>Почему прогрессия так называется?</h3>
+  <p>Каждый член – среднее арифметическое двух соседних. В ряду 3; 7; 11 число 7 равно (3 + 11) : 2.</p>
+  <h3>В каком классе проходят прогрессии?</h3>
+  <p>В 9 классе. На ОГЭ по математике прогрессиям посвящено задание 14.</p>
+  <p>Рядом: <a href="../geometricheskaya-progressiya/">геометрическая прогрессия</a>, <a href="../diskriminant/">дискриминант</a>, <a href="../srednee-arifmeticheskoe/">среднее арифметическое</a>, <a href="../procenty/">проценты</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку и лист задач: с формулами перед глазами решать проще.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/progressii-stranica.js"></script>
+</body>
+</html>

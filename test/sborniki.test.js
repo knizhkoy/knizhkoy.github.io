@@ -9,6 +9,7 @@ import { FRAZ, POSL, bezSlova, otgadki, ryady, sPropuskom } from '../site/js/eng
 import { listySbornika } from '../site/js/engine/sbornik-list.js';
 import { shirina } from '../site/js/engine/shirina.js';
 import { NABORY_LISTOV } from '../scripts/lib/sborniki-listy.mjs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 
 const PLOHO = /undefined|null|NaN|—|\[object|\|/;
 const PAPKI = { frazeologizmy: F, zagadki: Z, poslovicy: P, skorogovorki: S };
@@ -54,7 +55,7 @@ test('Свои листы: текст не выходит за поля, у за
 
 test('Страницы сборников: листы и картинки есть, каждая запись в списке один раз', () => {
   for (const [papka, { VSE }] of Object.entries(PAPKI)) {
-    for (const { id, n, alt, t } of NABORY_LISTOV[papka].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && existsSync(url(papka, `${id}.${r}`)), `${id}.${r}`);
+    for (const { id, n, alt, t } of NABORY_LISTOV[papka].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && (est(url(papka, `${id}.${r}`)) || est(url(papka, `../../pdf/${papka}/${id}.${r}`))), `${id}.${r}`);
     const html = readFileSync(url(papka, 'index.html'), 'utf8');
     assert.deepEqual([...html.matchAll(/data-n="(\d+)"/g)].map((q) => Number(q[1])).sort((a, b) => a - b), [...VSE.keys()]);
     for (const [, src] of html.matchAll(/<img[^>]* src="([^"]+)"/g)) assert.ok(existsSync(url(papka, src)), `${papka}/${src}`);

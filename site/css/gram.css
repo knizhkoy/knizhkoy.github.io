@@ -23,4 +23,10 @@
 .gram-chasy{display:block;width:190px;height:190px;margin:10px 0 4px}
 .gram-frazy{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .gram-frazy b{font-size:1.15rem}
+.gram-chasti{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.gram-chasti span{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border:1px solid #1a1a1a;border-radius:6px;background:#ececec;color:#1a1a1a}
+.gram-chasti small{font-size:.8rem}
+.gram-chasti .gram-m-kto{background:#fff3c9}.gram-chasti .gram-m-kak{background:#fbe3ef}.gram-chasti .gram-m-delo{background:#e4f3df}.gram-chasti .gram-m-chto{background:#e2eefc}.gram-chasti .gram-m-gde{background:#efe6fa}.gram-chasti .gram-m-kogda{background:#ffe4cf}
 .gram-krug{display:block;width:100%;max-width:560px;height:auto;margin:10px 0;border:2px solid #1a1a1a;border-radius:6px;background:#fff;box-sizing:border-box}
+#gram .gram-pair + .gram-pair{margin-top:.6rem}
+@media(max-width:480px){#gram .gram-pair{grid-template-columns:repeat(2,minmax(0,1fr))}#gram .gram-pair > label:last-child:nth-child(odd){grid-column:1 / -1}}

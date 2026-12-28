@@ -50,7 +50,7 @@ test('листы: сетка и вопросы на одной странице,
 
 test('на странице карточка каждой темы, в игре и составителе те же темы', () => {
   const html = chitat('krossvordy/index.html'); const igra = JSON.parse(chitat('krossvordy/krossvordy.json'));
-  for (const t of VSE) { assert.equal(html.split(`href="krossvord-${t.id}.pdf"`).length, 2, t.id); assert.deepEqual(igra[t.id].s.map(([s]) => s), t.slova.map(([s]) => s)); }
+  for (const t of VSE) { assert.equal(html.split(`href="../../pdf/krossvordy/krossvord-${t.id}.pdf"`).length, 2, t.id); assert.deepEqual(igra[t.id].s.map(([s]) => s), t.slova.map(([s]) => s)); }
   const opcii = (h) => [...h.matchAll(/<option value="([a-z-]+)"/g)].map((m) => m[1]).sort();
   assert.deepEqual(opcii(html), VSE.map((t) => t.id).sort());
   assert.deepEqual(opcii(chitat('sostavit-krossvord/index.html')), TEMY.map((t) => t.id).sort());

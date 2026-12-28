@@ -3,6 +3,8 @@ import { levo, liniya, listy, OTV, pole, T, tablica, zagolovok } from './chasti-
 import { shirina } from '../../site/js/engine/shirina.js';
 import { chasy, vremya } from '../../site/js/engine/gram-konstruktor-3.js';
 import { SLOVAR } from '../../site/js/engine/frazovye.js';
+import { DOP2 } from './gram-dop-2.mjs';
+import { DOP3 } from './gram-dop-3.mjs';
 
 const vpis = (t, x, y, size, w, o = {}) => T(t, x, y, Math.min(size, (w * size) / shirina(t, size, true)), { zhirno: true, ...o });
 const PODPIS = ["o'clock", 'five past', 'ten past', 'quarter past', 'twenty past', 'twenty-five past', 'half past', 'twenty-five to', 'twenty to', 'quarter to', 'ten to', 'five to'];
@@ -28,6 +30,7 @@ const karty = () => { const a = [...new Map([...SLOVAR].reverse().map((q) => [q.
 
 const L = (tip, t, alt, f) => ({ tip, t, alt, f });
 export const DOP = {
+  ...DOP2, ...DOP3,
   'vremya-na-angliyskom': [
     L('chasy', 'часы-подсказка', 'циферблат с past и to, таблица примеров', listy(podskazka(false))),
     L('chasy-chb', 'часы-подсказка чёрно-белая', 'циферблат с past и to без цвета', listy(podskazka(true))),

@@ -7,6 +7,7 @@ import { triVarianta } from '../site/js/engine/sbornik.js';
 import { listySbornika } from '../site/js/engine/sbornik-list.js';
 import { shirina } from '../site/js/engine/shirina.js';
 import { EMBLEMY, NABORY_LISTOV } from '../scripts/lib/art-listy.mjs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 
 const PLOHO = /undefined|null|NaN|—|\[object|\|/;
 const PAPKI = { 'artikulyacionnaya-gimnastika': ['art', A], viktoriny: ['vikt', V] };
@@ -41,9 +42,9 @@ test('Артикуляционная и викторины: свой лист н
     for (const q of listy.flat()) if (q.t && q.sleva) assert.ok(q.x + shirina(q.t, q.size, q.zhirno) < 200 && q.y > 30 && q.y < 286, q.t);
     const html = readFileSync(url(papka, 'index.html'), 'utf8');
     assert.deepEqual([...html.matchAll(/data-n="(\d+)"/g)].map((q) => Number(q[1])).sort((a, b) => a - b), [...VSE.keys()]);
-    for (const { id, n, alt, t } of NABORY_LISTOV[papka].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && existsSync(url(papka, `${id}.${r}`)), `${id}.${r}`);
+    for (const { id, n, alt, t } of NABORY_LISTOV[papka].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && (est(url(papka, `${id}.${r}`)) || est(url(papka, `../../pdf/${papka}/${id}.${r}`))), `${id}.${r}`);
     for (const [, src] of html.matchAll(/<img[^>]* src="([^"]+)"/g)) assert.ok(existsSync(url(papka, src)), src);
-    for (const [, src] of html.matchAll(/href="([^":#]+\.pdf)"/g)) assert.ok(existsSync(url(papka, src)), src);
+    for (const [, src] of html.matchAll(/href="([^":#]+\.pdf)"/g)) assert.ok(est(url(papka, src)), src);
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${a}"`), `${papka}#${a}`);
     assert.equal(new Set([...html.matchAll(/ id="([^"]+)"/g)].map((q) => q[1])).size, [...html.matchAll(/ id="([^"]+)"/g)].length, `${papka}: id повторяются`);
     assert.doesNotMatch(html.split('<main')[1].split('</main>')[0].replace(/<[^>]+>/g, ' '), PLOHO);
