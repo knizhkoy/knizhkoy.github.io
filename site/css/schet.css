@@ -88,3 +88,19 @@
 .odnosostav-list li { padding:8px 0; line-height:1.65 }
 .odnosostav-list li + li { border-top:1px solid #ddd }
 .odnosostav-list strong { font-weight:600 }
+/* Таблица синусов: шесть столбцов помещаются на телефоне */
+table.sheets.trig-osn { width: 100%; max-width: 640px; }
+table.sheets.trig-osn th, table.sheets.trig-osn td { padding: 4px 2px; text-align: center; white-space: nowrap; letter-spacing: 0; }
+.trig-osn .btn { min-width: 52px; min-height: 0; padding: 5px 4px; font-size: 15px; box-shadow: none; }
+@media (max-width: 480px) { table.sheets.trig-osn th { font-size: 10px; } table.sheets.trig-osn td { font-size: 14px; } .trig-osn .btn { min-width: 46px; font-size: 14px; } }
+/* Формулы по физике: дробь, корень, карточки */
+.fz { white-space: nowrap; font-size: 1.25em; font-weight: 700; }
+.fz sub { font-size: .65em; line-height: 0; }
+.fz-d { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 2px; }
+.fz-d > span:first-child { border-bottom: 2px solid currentColor; padding: 0 4px 1px; } .fz-d > span:last-child { padding: 1px 4px 0; }
+.fz-d > i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fz-k > span { display: inline-block; border-top: 2px solid currentColor; padding: 2px 2px 0; }
+.fz-spisok { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; margin: 14px 0; }
+.fz-k1 { border: 2px solid #1a1a1a; border-radius: 6px; background: #fff; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.fz-k1 h4 { margin: 0; font-size: 1rem; } .fz-k1 p { margin: 0; } .fz-k1 .fz-b { font-size: .9rem; line-height: 1.45; color: #444; } .fz-k1 .btn { margin-top: auto; align-self: flex-start; min-height: 0; padding: 6px 12px; box-shadow: none; }
+.fz-polya { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 10px 0; }

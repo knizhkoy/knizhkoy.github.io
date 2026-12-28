@@ -29,7 +29,7 @@ function questions(d,kind,part=0){
  const options=shuffle(q.options,rnd);
  if(kind==='compare'||kind==='hint'){
   const long=options.some(o=>shirina(o,4.4)>77),single=long&&options.length<=3;
-  options.forEach((o,k)=>{const x=single?29:29+(k%2)*85,y=top+10.5+Math.floor(k/(single?1:2))*5;block(p,String.fromCharCode(65+k)+') '+o,x,y,single?168:82,4.4,answer&&o===q.answer?R:C,answer&&o===q.answer);});
+  options.forEach((o,k)=>{const x=single?29:29+(k%2)*85,y=top+10.5+(rr-1)*5.3+Math.floor(k/(single?1:2))*5;block(p,String.fromCharCode(65+k)+') '+o,x,y,single?168:82,4.4,answer&&o===q.answer?R:C,answer&&o===q.answer);});
   p.push(l(12,top+height-.8,198,top+height-.8,'#ddd',.2));
  }else {
   const show=kind==='gap'&&!/\([^)]*\)/.test(prompt);

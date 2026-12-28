@@ -32,6 +32,60 @@ export const MEMO = {
     zag: 'Третья форма глагола', pravila: [['правильные: -ed', 'play – played, wash – washed'], ['неправильные', 'see – seen, write – written, do – done'], ['for – сколько', 'for two years, for a week'], ['since – с какого времени', 'since Monday, since 2020'], ['с yesterday нельзя', 'I saw it yesterday. – Past Simple']],
     slova: ['already – уже', 'just – только что', 'yet – ещё не, уже?', 'ever – когда-нибудь', 'never – никогда', 'so far – до сих пор'],
   },
+  'past-continuous': {
+    kogda: "Действие было в процессе в момент или период прошлого",
+    bloki: [["",["I, he, she, it","you, we, they"],[["I was reading.","They were reading."],["I wasn't reading.","They weren't reading."],["Was he reading?","Were they reading?"],["Yes, he was. No, he wasn't.","Yes, they were. No, they weren't."]]]],
+    zag: "Как писать форму с -ing", pravila: [["Обычно добавляем -ing","help – helping, cook – cooking"],["Немая e выпадает","ride – riding, close – closing"],["Краткий гласный + 1 согл.","hop – hopping, cut – cutting"],["-ie меняется на y","untie – untying, lie – lying"],["Две e сохраняются","free – freeing, see – seeing"]],
+    slova: ["at five yesterday – вчера в пять","at that moment – в тот момент","while – пока, в то время как","when – когда","all morning – всё утро","as – когда, пока"],
+  },
+  'past-perfect': {
+    kogda: "Действие или состояние к моменту в прошлом",
+    bloki: [["",["с правильным глаголом","с неправильным"],[["She had finished.","They had gone."],["She hadn't finished.","They hadn't gone."],["Had she finished?","Had they gone?"],["Yes, she had. No, she hadn't.","Yes, they had. No, they hadn't."]]]],
+    zag: "Как образуется Past Perfect", pravila: [["Утверждение: had + V3","I had finished. She had gone."],["Отрицание: had not + V3","We hadn't eaten."],["Вопрос: Had + кто + V3?","Had they arrived?"],["Правильные глаголы: -ed","help – helped, try – tried"],["Неправильные: форма V3","see – seen, write – written"]],
+    slova: ["by then – к тому времени","by the time – к моменту, когда","before – до того как","already – уже","just – только что","never before – никогда раньше"],
+  },
+  'present-perfect-continuous': {
+    kogda: "Процесс начался раньше и связан с настоящим",
+    bloki: [["",["I, you, we, they","he, she, it"],[["I have been reading.","She has been reading."],["I haven't been reading.","She hasn't been reading."],["Have you been reading?","Has she been reading?"],["Yes, I have. No, I haven't.","Yes, she has. No, she hasn't."]]]],
+    zag: "Как построить предложение", pravila: [["I/you/we/they: have been","We have been climbing."],["He/she/it: has been","She has been baking."],["Not после have или has","I haven't been sleeping well."],["Вопрос: Have/Has в начале","Has Tom been practising?"],["For – срок, since – начало","for an hour, since Monday"]],
+    slova: ["for an hour – уже час","since Monday – с понедельника","how long – сколько времени","all day – весь день","lately – в последнее время","recently – недавно, в последнее время"],
+  },
+  'future-continuous': {
+    kogda: "Действие будет идти в момент или период будущего",
+    bloki: [["",["для всех лиц","he, she, it – так же"],[["I will be reading.","She will be reading."],["I won't be reading.","She won't be reading."],["Will you be reading?","Will she be reading?"],["Yes, I will. No, I won't.","Yes, she will. No, she won't."]]]],
+    zag: "Как построить Future Continuous", pravila: [["Утверждение: will be","I will be cooking."],["Отрицание: won't be","We won't be walking."],["Вопрос: Will в начале","Will he be skating?"],["Время после when","when you arrive"],["Глагол состояния: will","I will know the answer."]],
+    slova: ["at noon tomorrow – завтра в полдень","this time tomorrow – в это время завтра","all day – весь день","from two to four – с двух до четырёх","when – когда","while – пока, в то время как"],
+  },
+  'modalnye-glagoly-v-angliyskom': {
+    kogda: "Умение, разрешение, обязанность, совет, предположение",
+    bloki: [["",["can – уметь, мочь","must – нужно","should – совет"],[["I can swim.","You must stop.","You should rest."],["I can't swim.","You mustn't run.","You shouldn't run."],["Can you swim?","Must I stop?","Should I rest?"],["Yes, I can. No, I can't.","Yes. No, you needn't.","Yes. No, you shouldn't."]]]],
+    zag: "Модальные глаголы: формы и смысл", pravila: [["После can/must без to","I can swim. I must go."],["Can не получает -s","She can dance."],["Вопрос: модальный в начале","Could you help?"],["Запрет: mustn't","You mustn't touch it."],["Не обязаны: don't have to","You don't have to wait."]],
+    slova: ["can – могу, умею","could – мог, умел","must – обязательно нужно","have to – приходится","should – стоит, следует","may/might – возможно"],
+  },
+  'uslovnye-predlozheniya-v-angliyskom': {
+    kogda: "Условие и результат: факт, возможность или воображение",
+    tabl: {"kol":["тип","когда","после if","вторая часть"],"shir":[22,56,54,54],"ryady":[["0","так бывает всегда","Present Simple","Present Simple","If you heat ice, it melts."],["1","возможно в будущем","Present Simple","will + глагол","If it rains, we will stay at home."],["2","воображаем сейчас","Past Simple","would + глагол","If I had a boat, I would sail to the island."],["3","прошлое не изменить","had + 3-я форма","would have + 3-я форма","If Tom had hurried, he would have caught the bus."]]},
+    zag: "Четыре основных типа", pravila: [["0: факт, закономерность","If + Present Simple, Present Simple"],["1: возможное будущее","If + Present Simple, will + V1"],["2: воображаемое условие","If + Past Simple, would + V1"],["3: другое прошлое","If + Past Perfect, would have + V3"],["Unless – если не","Unless it rains, we'll go."]],
+    slova: ["if – если","unless – если не","every time – каждый раз","tomorrow – завтра","if I were you – на вашем месте","imagine – представьте себе"],
+  },
+  'stepeni-sravneniya-v-angliyskom': {
+    kogda: "Сравниваем признаки или выделяем один предмет из группы",
+    tabl: {"kol":["слово","сравнительная","превосходная"],"shir":[50,66,70],"ryady":[["tall","taller","the tallest"],["big","bigger","the biggest"],["happy","happier","the happiest"],["interesting","more interesting","the most interesting"],["good","better","the best"],["bad","worse","the worst"],["little","less","the least"],["far","farther","the farthest"]]},
+    zag: "Как образовать степени сравнения", pravila: [["Короткие: -er, -est","long – longer – the longest"],["Немая e: -r, -st","large – larger – the largest"],["Удвоение согласной","big – bigger – the biggest"],["Согласная + y: y → i","happy – happier – the happiest"],["Длинные: more, most","useful – more useful – the most useful"]],
+    slova: ["than – чем","the most – самый","as tall as – такой же высокий, как","much – намного","a bit – немного","less / the least – менее / наименее"],
+  },
+  'there-is-there-are': {
+    kogda: "Сообщаем, что что-то есть, было или будет",
+    tabl: {"kol":["вид","один или не считаем","несколько"],"shir":[26,80,80],"ryady":[["+","There is a book.","There are two books."],["−","There isn't a book.","There aren't any books."],["?","Is there a book?","Are there any books?"],["ответ","Yes, there is. No, there isn't.","Yes, there are. No, there aren't."],["вчера","There was a book.","There were two books."],["завтра","There will be a book.","There will be two books."]]},
+    zag: "Формы оборота с there", pravila: [["Один предмет: there is","There is a book. There is milk."],["Два и больше: there are","There are two books."],["Вопрос: Is/Are перед there","Is there a book? Are there books?"],["Отрицание: isn't / aren't","There isn't any milk."],["Прошлое / будущее","There was / were; there will be"]],
+    slova: ["a/an – один предмет","some – некоторое количество","any – в вопросах и отрицаниях","no – ни одного, совсем нет","yesterday – вчера","tomorrow – завтра"],
+  },
+  'predlogi-v-angliyskom': {
+    kogda: "Показываем место, направление движения или время",
+    tabl: {"kol":["предлог","время","место и движение"],"shir":[26,80,80],"ryady":[["at","at six o'clock, at night","at home, at the door"],["on","on Monday, on 5 May","on the table, on the wall"],["in","in June, in summer, in 2026","in the box, in the city"],["to","from nine to five","go to school"],["by","by Friday – к пятнице","by bus – на автобусе"],["for","for two hours – два часа","leave for Rome – уехать в Рим"]]},
+    zag: "At, on, in и движение", pravila: [["At: точка, часы","at the door; at seven"],["On: поверхность, дата","on the desk; on Monday"],["In: внутри, период","in a box; in July"],["Движение к цели: to","go to school"],["Без предлога","go home; next week; last year"]],
+    slova: ["under – под","behind – позади","next to – рядом","between – между","into – внутрь","across – с одной стороны на другую"],
+  },
   'future-simple': {
     kogda: 'Решил прямо сейчас, обещаю или думаю, что так будет',
     bloki: [['', ['решение, обещание', 'предсказание'], [['I will help you.', 'It will rain soon.'], ["I won't be late.", "It won't rain today."], ['Will you help me?', 'Will it rain today?'], ["Yes, I will. No, I won't.", "Yes, it will. No, it won't."]]]],
@@ -93,10 +147,24 @@ function blok(p, [zag, kol, ryady], y, hh, bw) {
   });
   return y;
 }
+/** Таблица памятки: kol – заголовки, shir – ширины, ryady – строки; последняя ячейка сверх столбцов – пример на всю ширину. */
+function tablica(p, { kol, shir, ryady }, y, bw) {
+  const pr = ryady[0].length > kol.length; const h = pr ? 23 : 13.6; const v = pr ? 11 : h;
+  let x = 12; const cx = shir.map((w) => { const c = x + w / 2; x += w; return c; });
+  shir.forEach((w, k) => box(p, cx[k] - w / 2, y, w, 9.5, bw ? '#e8e8e8' : FON.z)); const zs = Math.min(...kol.map((t, k) => fit(t, shir[k] - 4, 5.8))); kol.forEach((t, k) => mid(p, t, cx[k], y + 6.7, zs)); y += 9.5;
+  const raz = shir.map((w, k) => Math.min(...ryady.map((r) => fit(r[k], w - 5, k || pr ? (pr ? 5.8 : 7.4) : 7.4)))); if (pr) raz.fill(Math.min(...raz.slice(1)), 1);
+  const ps = pr && Math.min(...ryady.map((r) => fit(r[kol.length], 186 - shir[0] - 8, 7.6)));
+  ryady.forEach((r, i) => {
+    const f = bw ? '#ffffff' : pr ? FON[['+', '?', 's', '−'][i % 4]] : i % 2 ? '#ffffff' : FON.s; box(p, 12, y, 186, h, f); box(p, 12, y, shir[0], h, undefined);
+    kol.forEach((_, k) => { if (k && !pr) p.push({ d: `M0 0V${r1(h)}`, m: [r1(cx[k] - shir[k] / 2), r1(y), 1], stroke: '#999999', lw: 0.35 }); mid(p, r[k], cx[k], y + (k ? v : h) / 2 + raz[k] * 0.36, raz[k], pr && k ? G : k && !bw && !pr ? R : T); });
+    if (pr) lev(p, r[kol.length], 12 + shir[0] + 4, y + 18.2, ps, T, true); y += h;
+  });
+  return y;
+}
 function vremya(id, nazv, bw) {
   const d = MEMO[id]; const p = novyy(210, 297); shapka(p, nazv, d.kogda, 210);
-  const dva = d.bloki.length > 1; let y = 36;
-  for (const b of d.bloki) y = blok(p, b, y, dva ? 19.5 : 26, bw) + (dva ? 7 : 8);
+  const dva = d.bloki?.length > 1; let y = d.tabl ? tablica(p, d.tabl, 36, bw) + 7 : 36;
+  for (const b of d.bloki ?? []) y = blok(p, b, y, dva ? 19.5 : 26, bw) + (dva ? 7 : 8);
   lev(p, d.zag, 12, y + 5, 6.6, T, true); y += 9;
   const niz = 283 - (d.slova.length ? 40 : 0); const h = Math.min(14, (niz - y) / d.pravila.length);
   d.pravila.forEach(([a, b], i) => { box(p, 12, y, 186, h, bw || i % 2 ? '#ffffff' : FON.s); lev(p, a, 15, y + h / 2 + 1.9, fit(a, 60, 5.4, false)); lev(p, b, 80, y + h / 2 + 2, fit(b, 114, 5.9), T, true); y += h; });
