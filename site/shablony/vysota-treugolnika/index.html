@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Высота треугольника: как найти, формулы, расчёт онлайн | Книжкой</title>
+<meta name="description" content="Высота треугольника: калькулятор по сторонам, площади, углу и координатам с решением и чертежом. Формулы, свойства, задачи 7–9 класса, листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/vysota-treugolnika/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/vysota-treugolnika/">
+<meta property="og:title" content="Высота треугольника: как найти, формулы, расчёт онлайн">
+<meta property="og:description" content="Высота треугольника: калькулятор по сторонам, площади, углу и координатам с решением и чертежом. Формулы, свойства, задачи 7–9 класса, листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-vysota-treugolnika.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Высота треугольника","item":"https://xn--f1adebcpk.xn--p1ai/shablony/vysota-treugolnika/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Высота треугольника</h1>
+  <p>Высота – перпендикуляр, проведённый из вершины треугольника к прямой, на которой лежит противоположная сторона. Высот три. Чаще всего высоту находят через площадь: h = 2S : a, где a – сторона, к которой проведена высота.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formula">формулы</a>, <a href="#gde">где лежит высота</a>, <a href="#pryamougolnyy">к гипотенузе</a>, <a href="#ravnobedrennyy">в равнобедренном</a>, <a href="#ravnostoronniy">в равностороннем</a>, <a href="#koordinaty">по координатам</a>, <a href="#provesti">как провести</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы А4</a>.</p>
+<div id="vst">
+  <h2 id="raschet">Найти высоту треугольника</h2>
+  <p>Выберите, что известно, и впишите числа. Можно писать 7,5 и 5√3. В треугольнике ABC высота AH идёт к стороне BC, BE – к AC, CF – к AB.</p>
+  <div class="sostav">
+    <div id="vst-polya">
+    <label>Что известно <select id="vst-tip"><option value="s" selected>три стороны</option><option value="g">площадь, сторона, высота: два числа из трёх</option><option value="p">два катета прямоугольного треугольника</option><option value="q">отрезки гипотенузы</option><option value="r">равнобедренный: боковая сторона и основание</option><option value="v">равносторонний: сторона или высота</option><option value="u">сторона AB и угол B</option><option value="d">две стороны и две высоты: три числа из четырёх</option><option value="k">координаты вершин</option></select></label>
+    <div class="pa-polya"><label>Площадь <input id="vst-S" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Сторона BC <input id="vst-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="14"></label><label>Высота AH <input id="vst-h" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Сторона AC <input id="vst-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="13"></label><label>Высота BE <input id="vst-hb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Сторона AB <input id="vst-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="15"></label><label>Угол B, ° <input id="vst-B" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Катет BC <input id="vst-ka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Катет AC <input id="vst-kb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Отрезок AH <input id="vst-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Отрезок HB <input id="vst-y" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Боковая сторона <input id="vst-bok" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Основание <input id="vst-osn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Сторона <input id="vst-st" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Точка A <input id="vst-kA" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Точка B <input id="vst-kB" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Точка C <input id="vst-kC" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    </div>
+    <div class="sk-primery" id="vst-primery"><button type="button" class="btn" data-t="tip=s|a=14|b=13|c=15">три стороны</button><button type="button" class="btn" data-t="tip=s|a=9|b=17|c=10">тупоугольный</button><button type="button" class="btn" data-t="tip=g|S=30|a=12">площадь 30</button><button type="button" class="btn" data-t="tip=p|ka=8|kb=6">катеты 6 и 8</button><button type="button" class="btn" data-t="tip=q|x=4|y=9">отрезки 4 и 9</button><button type="button" class="btn" data-t="tip=r|bok=13|osn=10">равнобедренный</button><button type="button" class="btn" data-t="tip=v|st=4">равносторонний</button><button type="button" class="btn" data-t="tip=u|c=14|B=30">угол 30°</button><button type="button" class="btn" data-t="tip=d|a=12|h=5|b=10">две высоты</button><button type="button" class="btn" data-t="tip=k|kA=−1; 6|kB=−3; 0|kC=5; 4">по координатам</button></div>
+    <div id="vst-out" role="status"><p class="sk-formula">AH = 12, BE ≈ 12,92, CF = 11,2</p>  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Треугольник ABC с тремя высотами"><path d="M54.67 11L24.67 51L71.33 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M54.67 11L24.67 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.67 51L71.33 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M54.67 11L71.33 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M54.67 11L54.67 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.67 51L64.43 34.43" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M71.33 51L41.47 28.6" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M54.67 47.6L51.27 47.6L51.27 51" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M61.29 35.74L59.98 32.6L63.12 31.29" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.19 30.64L42.15 33.36L39.43 31.32" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="55.002" y="8.563" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="20.82" y="54.606" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="74.82" y="55.231" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="54.667" y="57.05" font-size="5" textLength="3.255" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">H</text><text x="68.353" y="34.597" font-size="5" textLength="2.61" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">E</text><text x="38.067" y="27.85" font-size="5" textLength="2.54" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">F</text><text x="57.898" y="46.762" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text></svg>  <p>Треугольник остроугольный, разносторонний.</p>  <ol>
+    <li>Половина периметра: p = (14 + 13 + 15) : 2 = 21</li>
+    <li>Площадь по формуле Герона: S = √(21 · 7 · 8 · 6) = √7056 = 84</li>
+    <li>AH = 2S : BC = 168 : 14 = 12</li>
+    <li>BE = 2S : AC = 168 : 13 ≈ 12,92</li>
+    <li>CF = 2S : AB = 168 : 15 = 11,2</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="vst-uroven"><option value="0" selected>все подряд</option><option value="1">площадь, сторона, высота</option><option value="2">углы</option><option value="3">высота к гипотенузе</option><option value="4">равнобедренный и равносторонний</option><option value="5">две высоты</option><option value="6">верно или неверно</option></select></label><div id="vst-quiz"></div></div>
+</div>
+  <h2 id="formula">Формулы высоты треугольника</h2>
+  <p class="sk-formula">h = 2S : a</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что известно</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>площадь и сторона</td><td>h = 2S : a</td></tr>
+      <tr><td>сторона AB и угол B</td><td>AH = AB · sin B</td></tr>
+      <tr><td>две стороны и высота</td><td>BC · AH = AC · BE</td></tr>
+      <tr><td>катеты a, b и гипотенуза c</td><td>h = ab : c</td></tr>
+      <tr><td>отрезки гипотенузы</td><td>h² = AH · HB</td></tr>
+      <tr><td>равнобедренный: боковая b, основание a</td><td>h = √(b² − (a : 2)²)</td></tr>
+      <tr><td>равносторонний, сторона a</td><td>h = a√3 : 2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если известны только три стороны, сначала находят площадь по формуле Герона. Стороны 14, 13 и 15:</p>
+  <ol>
+    <li>Половина периметра: p = (14 + 13 + 15) : 2 = 21</li>
+    <li>Площадь по формуле Герона: S = √(21 · 7 · 8 · 6) = √7056 = 84</li>
+    <li>AH = 2S : BC = 168 : 14 = 12</li>
+  </ol>
+  <p>Площадь 30, сторона 12:</p>
+  <ol>
+    <li>S = BC · AH : 2, поэтому AH = 2S : BC</li>
+    <li>AH = 2 · 30 : 12 = 60 : 12 = 5</li>
+  </ol>
+  <p>Стороны 12 и 10, высота к первой 5. Высота ко второй:</p>
+  <ol>
+    <li>Площадь одна и та же: BC · AH : 2 = AC · BE : 2</li>
+    <li>BC · AH = AC · BE, поэтому BE = BC · AH : AC</li>
+    <li>BE = 12 · 5 : 10 = 6</li>
+  </ol>
+  <p>Сторона AB равна 14, угол B – 30°:</p>
+  <ol>
+    <li>В прямоугольном треугольнике ABH сторона AB – гипотенуза, AH – катет против угла B</li>
+    <li>AH = AB · sin B = 14 · sin 30° = 7</li>
+  </ol>
+  <figure>
+    <img src="vysota-treugolnika.webp" width="1200" height="800" alt="Листы по геометрии: где лежит высота, построение угольником, задачи по чертежам" loading="lazy">
+    <figcaption>Памятка, построение угольником и задачи по чертежам печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="gde">Где лежит высота</h2>
+  <p>В остроугольном треугольнике все три высоты внутри.</p>
+  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Остроугольный треугольник и три высоты"><path d="M40.28 11L18.35 51L77.65 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M40.28 11L18.35 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.35 51L77.65 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.28 11L77.65 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.28 11L40.28 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.35 51L50.01 21.42" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M77.65 51L32.06 26" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.28 47.6L43.68 47.6L43.68 51" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M47.53 23.74L49.85 26.22L52.33 23.9" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.04 27.63L33.4 30.62L30.42 28.98" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="39.952" y="8.563" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="14.875" y="55.249" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="81.493" y="54.618" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="40.28" y="57.05" font-size="5" textLength="3.255" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">H</text><text x="53.118" y="20.315" font-size="5" textLength="2.61" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">E</text><text x="28.329" y="25.757" font-size="5" textLength="2.54" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">F</text><text x="43.961" y="38.526" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text></svg>
+  <p>В тупоугольном внутри только одна – из вершины тупого угла. Две другие падают на продолжения сторон.</p>
+  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Тупоугольный треугольник: две высоты снаружи"><path d="M23.12 11L39.57 35.62L72.88 35.62Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M23.12 11L39.57 35.62" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M39.57 35.62L72.88 35.62" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.12 11L72.88 35.62" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.12 11L23.12 35.62" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.12 35.62L39.57 35.62" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M39.57 35.62L46.12 22.38" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M72.88 35.62L49.85 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M49.85 51L39.57 35.62" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.12 32.22L26.52 32.22L26.52 35.62" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.61 25.43L47.66 26.93L49.17 23.89" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M52.68 49.11L50.79 46.28L47.96 48.17" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="20.838" y="9.217" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="37.686" y="41.225" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="77.122" y="37.241" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="23.124" y="41.665" font-size="5" textLength="3.255" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">H</text><text x="48.005" y="20.369" font-size="5" textLength="2.61" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">E</text><text x="49.021" y="56.968" font-size="5" textLength="2.54" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">F</text></svg>
+  <p>В прямоугольном две высоты совпадают с катетами, третья идёт к гипотенузе.</p>
+  <p>Прямые, на которых лежат высоты, всегда пересекаются в одной точке. Её называют ортоцентром. У остроугольного треугольника она внутри, у прямоугольного – в вершине прямого угла, у тупоугольного – снаружи.</p>
+  <p>Чем длиннее сторона, тем короче высота к ней: площадь ведь одна и та же.</p>
+  <h2 id="pryamougolnyy">Высота в прямоугольном треугольнике</h2>
+  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Прямоугольный треугольник с высотой к гипотенузе"><path d="M21.33 11L74.67 51L21.33 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M21.33 11L74.67 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M74.67 51L21.33 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M21.33 11L21.33 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M21.33 51L40.53 25.4" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M21.33 47.6L24.73 47.6L24.73 51" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M38.49 28.12L35.77 26.08L37.81 23.36" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="18.51" y="55.976" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="78.699" y="54.144" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="19.433" y="8.999" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="43.083" y="23.8" font-size="5" textLength="3.255" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">H</text><text x="48" y="55.704" font-size="4.8" textLength="2.722" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">8</text><text x="17.061" y="32.728" font-size="4.8" textLength="2.722" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">6</text><text x="35.802" y="43.58" font-size="4.8" textLength="6.653" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">4,8</text></svg>
+  <p>Высота к гипотенузе равна произведению катетов, делённому на гипотенузу. Катеты 8 и 6:</p>
+  <ol>
+    <li>Гипотенуза AB = √(8² + 6²) = √100 = 10</li>
+    <li>Площадь двумя способами: BC · AC : 2 = AB · CH : 2, поэтому CH = BC · AC : AB = 48 : 10 = 4,8</li>
+    <li>Отрезки гипотенузы: AH = AC² : AB = 3,6, HB = BC² : AB = 6,4</li>
+  </ol>
+  <p>Если известны отрезки гипотенузы, высота – корень из их произведения. Отрезки 4 и 9:</p>
+  <ol>
+    <li>CH² = AH · HB = 4 · 9 = 36</li>
+    <li>CH = √36 = 6</li>
+  </ol>
+  <h2 id="ravnobedrennyy">Высота в равнобедренном треугольнике</h2>
+  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Равнобедренный треугольник с высотой к основанию"><path d="M48 11L26.95 51L69.05 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M48 11L26.95 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M26.95 51L69.05 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 11L69.05 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 11L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M39.73 31.23L36.01 29.27" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38.94 32.73L35.22 30.77" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M59.99 29.27L56.27 31.23" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M60.78 30.77L57.06 32.73" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.47 48.9L37.47 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.53 48.9L58.53 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 47.6L44.6 47.6L44.6 51" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="48" y="8.55" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="23.309" y="54.997" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="72.691" y="54.997" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="3.255" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">H</text><text x="42.432" y="32.728" font-size="4.8" textLength="5.443" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">12</text></svg>
+  <p>Высота к основанию делит его пополам, поэтому её находят по теореме Пифагора. Боковая сторона 13, основание 10:</p>
+  <ol>
+    <li>Высота к основанию делит его пополам: BH = 10 : 2 = 5</li>
+    <li>По теореме Пифагора AH = √(13² − 5²) = √144 = 12</li>
+    <li>Высота к боковой стороне: BE = BC · AH : AC ≈ 9,23</li>
+  </ol>
+  <h2 id="ravnostoronniy">Высота в равностороннем треугольнике</h2>
+  <p>Все три высоты равны a√3 : 2, они же медианы и биссектрисы. Сторона 4:</p>
+  <ol>
+    <li>AH = a√3 : 2 = 4√3 : 2 = √12 = 2√3 ≈ 3,46</li>
+  </ol>
+  <p>И обратно: сторона равна 2h : √3. Высота 3 – сторона 2√3 ≈ 3,46.</p>
+  <h2 id="koordinaty">Высота по координатам вершин</h2>
+  <p>Высота перпендикулярна стороне BC. A (−1; 6), B (−3; 0), C (5; 4):</p>
+  <ol>
+    <li>BC = √((5 − (−3))² + (4 − 0)²) = √80 = 4√5 ≈ 8,94</li>
+    <li>Площадь: S = 20</li>
+    <li>AH = 2S : BC ≈ 4,47</li>
+    <li>Уравнение BC: x − 2y + 3 = 0</li>
+    <li>Уравнение высоты AH: 2x + y − 4 = 0</li>
+    <li>Они пересекаются в точке H (1; 2)</li>
+  </ol>
+  <h2 id="provesti">Как провести высоту угольником</h2>
+  <ol>
+    <li>Найдите сторону, к которой нужна высота. Если один из углов при ней тупой, продолжите сторону за его вершину.</li>
+    <li>Приложите к стороне угольник одной стороной прямого угла.</li>
+    <li>Двигайте его вдоль стороны, пока вторая сторона не дойдёт до вершины.</li>
+    <li>Проведите отрезок и поставьте знак прямого угла.</li>
+  </ol>
+  <h2 id="zadachi">Задачи на высоту с решением</h2>
+  <p><b>1.</b> Высоты BE и CF остроугольного треугольника пересекаются в точке O, ∠A = 56°. Найдите угол BOC. <b>Решение.</b> В четырёхугольнике AEOF два прямых угла: ∠EOF = 360° − 90° − 90° − 56° = 124°. Угол BOC вертикальный с ним – тоже 124°.</p>
+  <p><b>2.</b> Стороны треугольника 13, 14 и 15 см. Найдите наименьшую высоту. <b>Решение.</b> Площадь по формуле Герона 84 см². Наименьшая высота идёт к большей стороне: 168 : 15 = 11,2 см.</p>
+  <p><b>3.</b> В треугольнике ABC ∠C = 90°, ∠B = 30°, AB = 16 см, CH – высота. Найдите AH. <b>Решение.</b> AC = 8 см. ∠ACH = 30°, поэтому AH = 8 : 2 = 4 см.</p>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятки, построение угольником, таблицы, готовые чертежи, доказательства с пропусками, задачи, самостоятельная и проверочная. Ко всем заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="vysota-treugolnika-svoystva"><a href="vysota-treugolnika-svoystva.pdf" download><img src="vysota-treugolnika-svoystva.webp" width="480" height="679" alt="Высота треугольника: шесть случаев: Остроугольный, тупоугольный, прямоугольный" loading="lazy"><span>Памятка: где лежит</span></a></li>
+    <li id="vysota-treugolnika-formuly"><a href="vysota-treugolnika-formuly.pdf" download><img src="vysota-treugolnika-formuly.webp" width="480" height="679" alt="Высота: формулы на одном листе: По площади, сторонам, углу, катетам" loading="lazy"><span>Памятка: формулы</span></a></li>
+    <li id="vysota-treugolnika-ugolnik"><a href="vysota-treugolnika-ugolnik.pdf" download><img src="vysota-treugolnika-ugolnik.webp" width="480" height="679" alt="Как провести высоту угольником: Четыре шага и два рисунка" loading="lazy"><span>Памятка: угольник</span></a></li>
+    <li id="vysota-treugolnika-postroy"><a href="vysota-treugolnika-postroy.pdf" download><img src="vysota-treugolnika-postroy.webp" width="480" height="679" alt="Проведи высоты: 12 треугольников: Одна высота, потом все три, ответы" loading="lazy"><span>Проведи высоты</span></a></li>
+    <li id="vysota-treugolnika-ploshchad"><a href="vysota-treugolnika-ploshchad.pdf" download><img src="vysota-treugolnika-ploshchad.webp" width="480" height="679" alt="Площадь, сторона, высота: таблица: Десять строк, найти третье число" loading="lazy"><span>Таблица: площадь</span></a></li>
+    <li id="vysota-treugolnika-ravnobedrennyy"><a href="vysota-treugolnika-ravnobedrennyy.pdf" download><img src="vysota-treugolnika-ravnobedrennyy.webp" width="480" height="679" alt="Высота равнобедренного: таблица: Боковая, основание, высота" loading="lazy"><span>Таблица: равнобедренный</span></a></li>
+    <li id="vysota-treugolnika-gipotenuza"><a href="vysota-treugolnika-gipotenuza.pdf" download><img src="vysota-treugolnika-gipotenuza.webp" width="480" height="679" alt="Высота из прямого угла: таблица: Катеты, гипотенуза, отрезки" loading="lazy"><span>Таблица: гипотенуза</span></a></li>
+    <li id="vysota-treugolnika-tri-storony"><a href="vysota-treugolnika-tri-storony.pdf" download><img src="vysota-treugolnika-tri-storony.webp" width="480" height="679" alt="Высота по трём сторонам: таблица: Формула Герона, площадь целая" loading="lazy"><span>Таблица: три стороны</span></a></li>
+    <li id="vysota-treugolnika-koordinaty"><a href="vysota-treugolnika-koordinaty.pdf" download><img src="vysota-treugolnika-koordinaty.webp" width="480" height="679" alt="Высота по координатам: Уравнение, точка H, длина" loading="lazy"><span>По координатам</span></a></li>
+    <li id="vysota-treugolnika-chertezhi-ugly"><a href="vysota-treugolnika-chertezhi-ugly.pdf" download><img src="vysota-treugolnika-chertezhi-ugly.webp" width="480" height="679" alt="По рисунку: высота и углы: Восемь задач для 7 класса" loading="lazy"><span>По рисунку: углы</span></a></li>
+    <li id="vysota-treugolnika-chertezhi"><a href="vysota-treugolnika-chertezhi.pdf" download><img src="vysota-treugolnika-chertezhi.webp" width="480" height="679" alt="По рисунку: длина высоты: Восемь задач для 8 класса" loading="lazy"><span>По рисунку: длина</span></a></li>
+    <li id="vysota-treugolnika-chertezhi-pryamoy"><a href="vysota-treugolnika-chertezhi-pryamoy.pdf" download><img src="vysota-treugolnika-chertezhi-pryamoy.webp" width="480" height="679" alt="По рисунку: высота из прямого угла: Восемь задач с прямым углом" loading="lazy"><span>По рисунку: прямой угол</span></a></li>
+    <li id="vysota-treugolnika-dokazatelstva"><a href="vysota-treugolnika-dokazatelstva.pdf" download><img src="vysota-treugolnika-dokazatelstva.webp" width="480" height="679" alt="Высота: доказательства с пропусками: Четыре свойства, пропуски по чертежу" loading="lazy"><span>Доказательства</span></a></li>
+    <li id="vysota-treugolnika-zadachi"><a href="vysota-treugolnika-zadachi.pdf" download><img src="vysota-treugolnika-zadachi.webp" width="480" height="679" alt="Задачи на высоту, 7 класс: Восемь задач с решением" loading="lazy"><span>Задачи, 7 класс</span></a></li>
+    <li id="vysota-treugolnika-zadachi-2"><a href="vysota-treugolnika-zadachi-2.pdf" download><img src="vysota-treugolnika-zadachi-2.webp" width="480" height="679" alt="Задачи на высоту, 8–9 класс: Площадь, гипотенуза, три стороны" loading="lazy"><span>Задачи, 8–9 класс</span></a></li>
+    <li id="vysota-treugolnika-kartochki"><a href="vysota-treugolnika-kartochki.pdf" download><img src="vysota-treugolnika-kartochki.webp" width="480" height="679" alt="Карточки: высота: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="vysota-treugolnika-verno"><a href="vysota-treugolnika-verno.pdf" download><img src="vysota-treugolnika-verno.webp" width="480" height="679" alt="Верно или неверно: высота: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="vysota-treugolnika-samostoyatelnaya"><a href="vysota-treugolnika-samostoyatelnaya.pdf" download><img src="vysota-treugolnika-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: высота: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="vysota-treugolnika-kontrolnaya"><a href="vysota-treugolnika-kontrolnaya.pdf" download><img src="vysota-treugolnika-kontrolnaya.webp" width="480" height="679" alt="Проверочная: высота, 8–9 класс: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Рисуют высоту в тупоугольном треугольнике внутри, хотя она падает на продолжение стороны.</li>
+    <li>Забывают двойку: h = S : a вместо h = 2S : a.</li>
+    <li>Берут сторону, к которой высота не проведена.</li>
+    <li>Путают высоту с медианой и делят сторону пополам в любом треугольнике.</li>
+    <li>Считают, что высота к гипотенузе равна её половине. Половине равна медиана.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое высота треугольника?</h3>
+  <p>Перпендикуляр из вершины к противоположной стороне или к её продолжению.</p>
+  <h3>Как найти высоту, если известна площадь?</h3>
+  <p>Удвоить площадь и разделить на сторону, к которой проведена высота.</p>
+  <h3>Как найти высоту по трём сторонам?</h3>
+  <p>Найти площадь по формуле Герона, удвоить её и разделить на нужную сторону.</p>
+  <h3>Чему равна высота к гипотенузе?</h3>
+  <p>Произведению катетов, делённому на гипотенузу.</p>
+  <h3>Может ли высота быть снаружи треугольника?</h3>
+  <p>Да, в тупоугольном треугольнике две высоты снаружи.</p>
+  <h3>Когда высота делит сторону пополам?</h3>
+  <p>Когда две другие стороны равны, то есть треугольник равнобедренный.</p>
+  <p>Рядом: <a href="../mediana-treugolnika/">медиана треугольника</a>, <a href="../bissektrisa/">биссектриса</a>, <a href="../ploshchad-treugolnika/">площадь треугольника</a>, <a href="../pryamougolnyy-treugolnik/">прямоугольный треугольник</a>, <a href="../ravnobedrennyy-treugolnik/">равнобедренный треугольник</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../tablica-sinusov/">таблица синусов</a>.</p>
+  <div class="cta">
+    <p>Распечатайте лист «Проведи высоты» и дайте ребёнку угольник: сначала одна высота, потом все три.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/vysota-stranica.js"></script>
+</body>
+</html>

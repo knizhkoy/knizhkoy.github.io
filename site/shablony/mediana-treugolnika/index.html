@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медиана треугольника: формулы, свойства, расчёт онлайн | Книжкой</title>
+<meta name="description" content="Медиана треугольника: калькулятор по сторонам, углу и координатам с решением и чертежом. Свойства, формулы, задачи 7–9 класса и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/mediana-treugolnika/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/mediana-treugolnika/">
+<meta property="og:title" content="Медиана треугольника: формулы, свойства, расчёт онлайн">
+<meta property="og:description" content="Медиана треугольника: калькулятор по сторонам, углу и координатам с решением и чертежом. Свойства, формулы, задачи 7–9 класса и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-mediana-treugolnika.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Медиана треугольника","item":"https://xn--f1adebcpk.xn--p1ai/shablony/mediana-treugolnika/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Медиана треугольника</h1>
+  <p>Медиана – отрезок, который соединяет вершину треугольника с серединой противоположной стороны. Медиан три, они пересекаются в одной точке. Эта точка делит каждую медиану в отношении 2 : 1, считая от вершины.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formula">формула длины</a>, <a href="#svoystva">свойства</a>, <a href="#tochka">точка пересечения</a>, <a href="#pryamougolnyy">в прямоугольном</a>, <a href="#ravnobedrennyy">в равнобедренном</a>, <a href="#koordinaty">по координатам</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы А4</a>.</p>
+<div id="mdn">
+  <h2 id="raschet">Найти медиану треугольника</h2>
+  <p>Выберите, что известно, и впишите числа. Можно писать 7,5 и 5√3. В треугольнике ABC медиана AM идёт к стороне BC, BN – к AC, CK – к AB.</p>
+  <div class="sostav">
+    <div id="mdn-polya">
+    <label>Что известно <select id="mdn-tip"><option value="s" selected>три стороны</option><option value="u">две стороны и угол между ними</option><option value="p">два катета прямоугольного треугольника</option><option value="o">точка пересечения: одно из чисел AM, AO, OM</option><option value="t">две стороны и медиана – найти третью сторону</option><option value="m">три медианы – найти стороны</option><option value="k">координаты вершин</option></select></label>
+    <div class="pa-polya"><label>Сторона BC <input id="mdn-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8"></label><label>Сторона AC <input id="mdn-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7"></label><label>Сторона AB <input id="mdn-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="9"></label><label>Угол A, ° <input id="mdn-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Медиана AM <input id="mdn-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Отрезок AO <input id="mdn-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Отрезок OM <input id="mdn-y" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Медиана AM к BC <input id="mdn-ma" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Медиана BN к AC <input id="mdn-mb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Медиана CK к AB <input id="mdn-mc" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Точка A <input id="mdn-kA" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Точка B <input id="mdn-kB" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><label>Точка C <input id="mdn-kC" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    </div>
+    <div class="sk-primery" id="mdn-primery"><button type="button" class="btn" data-t="tip=s|a=8|b=7|c=9">три стороны</button><button type="button" class="btn" data-t="tip=s|a=16|b=17|c=17">равнобедренный</button><button type="button" class="btn" data-t="tip=u|b=10|c=6|A=60">угол 60°</button><button type="button" class="btn" data-t="tip=p|a=6|b=8">катеты 6 и 8</button><button type="button" class="btn" data-t="tip=o|m=18">AM = 18</button><button type="button" class="btn" data-t="tip=t|b=11|c=13|m=8">найти сторону</button><button type="button" class="btn" data-t="tip=m|ma=9|mb=12|mc=15">три медианы</button><button type="button" class="btn" data-t="tip=k|kA=1; 2|kB=4; 8|kC=6; 4">по координатам</button></div>
+    <div id="mdn-out" role="status"><p class="sk-formula">AM = 7, BN ≈ 7,76, CK ≈ 6,02</p>  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Треугольник ABC с тремя медианами"><path d="M59.93 11L24.15 51L71.85 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M59.93 11L24.15 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.15 51L71.85 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M59.93 11L71.85 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M59.93 11L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.15 51L65.89 31" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M71.85 51L42.04 31" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M36.07 48.9L36.07 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M59.93 48.9L59.93 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M64.68 19.59L60.65 20.79" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M65.16 21.21L61.14 22.41" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M70.64 39.59L66.61 40.79" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M71.13 41.21L67.1 42.41" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M53.68 21.13L50.55 18.33" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M52.55 22.4L49.42 19.6" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.41 23.67L48.28 20.87" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.79 41.13L32.66 38.33" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M34.66 42.4L31.53 39.6" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.52 43.67L30.39 40.87" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><text x="60.958" y="8.677" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="20.285" y="54.571" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="75.307" y="55.274" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">M</text><text x="69.721" y="30.964" font-size="5" textLength="3.285" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">N</text><text x="38.508" y="30.432" font-size="5" textLength="3.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">K</text><text x="54.419" y="46.266" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text></svg>  <ol>
+    <li>BM = MC = BC : 2 = 4</li>
+    <li>AM = √(2 · AB² + 2 · AC² − BC²) : 2 = √(2 · 9² + 2 · 7² − 8²) : 2 = √196 : 2 = 14 : 2 = 7</li>
+    <li>BN = √(2 · AB² + 2 · BC² − AC²) : 2 = √(2 · 9² + 2 · 8² − 7²) : 2 = √241 : 2 ≈ 7,76</li>
+    <li>CK = √(2 · AC² + 2 · BC² − AB²) : 2 = √(2 · 7² + 2 · 8² − 9²) : 2 = √145 : 2 ≈ 6,02</li>
+    <li>Медианы пересекаются в точке O: AO = 2 · AM : 3 ≈ 4,67, OM = AM : 3 ≈ 2,33</li>
+    <li>Площадь ≈ 26,83. Медиана делит её пополам: по 13,42</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="mdn-uroven"><option value="0" selected>все подряд</option><option value="1">середина стороны и периметр</option><option value="2">точка пересечения 2 : 1</option><option value="3">медиана к гипотенузе</option><option value="4">длина медианы</option><option value="5">площадь</option><option value="6">координаты</option><option value="7">верно или неверно</option></select></label><div id="mdn-quiz"></div></div>
+</div>
+  <h2 id="formula">Формула медианы треугольника</h2>
+  <p class="sk-formula">m = √(2b² + 2c² − a²) : 2</p>
+  <p>Здесь a – сторона, к которой проведена медиана, b и c – две другие. Удвойте квадраты сторон b и c, вычтите квадрат стороны a, извлеките корень и разделите на 2. Для сторон 8, 7 и 9:</p>
+  <ol>
+    <li>AM = √(2 · AB² + 2 · AC² − BC²) : 2 = √(2 · 9² + 2 · 7² − 8²) : 2 = √196 : 2 = 14 : 2 = 7</li>
+  </ol>
+  <p>Если известны две стороны и угол между ними, третью сторону искать не нужно:</p>
+  <ol>
+    <li>Достроим треугольник до параллелограмма. Его диагональ вдвое длиннее медианы.</li>
+    <li>2AM = √(AB² + AC² + 2 · AB · AC · cos A) = √(6² + 10² + 2 · 6 · 10 · cos 60°)</li>
+    <li>AM = √196 : 2 = 14 : 2 = 7</li>
+  </ol>
+  <p>Обратная задача: две стороны 13 и 11, медиана между ними 8. Третья сторона:</p>
+  <ol>
+    <li>BC² = 2 · AB² + 2 · AC² − 4 · AM² = 2 · 13² + 2 · 11² − 4 · 8² = 324</li>
+    <li>BC = √324 = 18</li>
+  </ol>
+  <p>По трём медианам 9, 12 и 15 находят все стороны и площадь:</p>
+  <ol>
+    <li>BC = 2 · √(2 · BN² + 2 · CK² − AM²) : 3 = 2 · √657 : 3 ≈ 17,09</li>
+    <li>AC = 2 · √(2 · AM² + 2 · CK² − BN²) : 3 = 2 · √468 : 3 ≈ 14,42</li>
+    <li>AB = 2 · √(2 · AM² + 2 · BN² − CK²) : 3 = 2 · √225 : 3 = 10</li>
+    <li>Из трёх медиан можно сложить треугольник, его площадь = 54. Площадь нашего треугольника в 4 : 3 раза больше: S = 72</li>
+  </ol>
+  <figure>
+    <img src="mediana-treugolnika.webp" width="1200" height="800" alt="Листы по геометрии: свойства медианы, шесть треугольников, задачи по чертежам" loading="lazy">
+    <figcaption>Свойства, формулы и задачи по чертежам печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="svoystva">Свойства медианы</h2>
+  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Медиана делит треугольник на два с равной площадью"><path d="M40.28 11L18.35 51L77.65 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M40.28 11L18.35 51L48 51Z" transform="translate(0 0) scale(1)" fill="#f5a742"/><path d="M40.28 11L18.35 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.35 51L77.65 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.28 11L77.65 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.28 11L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.17 48.9L33.17 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M62.83 48.9L62.83 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><text x="39.645" y="8.598" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="14.691" y="54.965" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="81.55" y="54.493" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">M</text></svg>
+  <ul>
+    <li>Делит сторону пополам: BM = MC.</li>
+    <li>Делит треугольник на два с равной площадью. Основания равны, а высота общая.</li>
+    <li>Все три медианы пересекаются в одной точке, она всегда внутри треугольника.</li>
+    <li>Три медианы делят треугольник на шесть треугольников с равной площадью.</li>
+    <li>К самой длинной стороне идёт самая короткая медиана.</li>
+    <li>Медиана меньше полусуммы двух сторон, между которыми проведена.</li>
+  </ul>
+  <h2 id="tochka">Точка пересечения медиан</h2>
+  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Три медианы пересекаются в точке O"><path d="M40.28 11L18.35 51L77.65 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M40.28 11L18.35 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.35 51L77.65 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.28 11L77.65 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.28 11L48 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.35 51L58.97 31" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M77.65 51L29.31 31" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.17 48.9L33.17 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M62.83 48.9L62.83 53.1" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.58 18.95L47.51 21.81" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.74 20.19L48.67 23.05" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M69.26 38.95L66.19 41.81" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M70.42 40.19L67.35 43.05" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.46 20.52L33.77 18.5" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36.64 22.01L32.96 19.99" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.82 23.5L32.14 21.48" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M26.49 40.52L22.81 38.5" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.67 42.01L21.99 39.99" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.86 43.5L21.17 41.48" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><text x="39.645" y="8.598" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="14.632" y="54.861" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="81.56" y="54.469" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="48" y="57.05" font-size="5" textLength="4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">M</text><text x="62.779" y="30.923" font-size="5" textLength="3.285" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">N</text><text x="25.387" y="31.175" font-size="5" textLength="3.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">K</text><text x="49.995" y="45.064" font-size="5" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">O</text></svg>
+  <p>Точка O делит каждую медиану на две трети и одну треть: AO = 2 · AM : 3, OM = AM : 3. Большая часть – у вершины. Медиана 18 см:</p>
+  <ol>
+    <li>Точка O делит медиану в отношении 2 : 1, считая от вершины: AO : OM = 2 : 1</li>
+    <li>Одна часть: OM = AM : 3 = 18 : 3 = 6</li>
+    <li>Две части: AO = 2 · OM = 12</li>
+  </ol>
+  <p>Точка пересечения медиан – центр тяжести. Вырежьте треугольник из картона, проведите медианы и поставьте его этой точкой на тупой конец карандаша: он не упадёт.</p>
+  <h2 id="pryamougolnyy">Медиана в прямоугольном треугольнике</h2>
+  <svg class="rt-ris pa-ris" viewBox="0 0 96 62" role="img" aria-label="Прямоугольный треугольник с медианой к гипотенузе"><path d="M33 11L63 51L33 51Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M33 11L63 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 51L33 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 11L33 51" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 51L48 31" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M42.18 19.74L38.82 22.26" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M57.18 39.74L53.82 42.26" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 47.6L36.4 47.6L36.4 51" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="30.176" y="55.976" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="66.801" y="54.701" font-size="5" textLength="2.955" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="31.656" y="8.768" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="50.55" y="29.4" font-size="5" textLength="3.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">K</text><text x="48" y="55.704" font-size="4.8" textLength="2.722" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">6</text><text x="28.728" y="32.728" font-size="4.8" textLength="2.722" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">8</text><text x="43.71" y="45.136" font-size="4.8" textLength="2.722" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">5</text></svg>
+  <p>Медиана, проведённая из прямого угла к гипотенузе, равна половине гипотенузы. Катеты 6 и 8:</p>
+  <ol>
+    <li>Гипотенуза AB = √(6² + 8²) = √100 = 10</li>
+    <li>Медиана к гипотенузе равна её половине: CK = AB : 2 = 5</li>
+  </ol>
+  <p>Верно и обратное: если медиана равна половине стороны, к которой проведена, угол напротив этой стороны прямой. А ещё медиана CK делит треугольник на два равнобедренных: CK = AK = KB.</p>
+  <h2 id="ravnobedrennyy">Медиана в равнобедренном и равностороннем треугольнике</h2>
+  <p>В равнобедренном треугольнике медиана к основанию – ещё и биссектриса, и высота. Поэтому её находят по теореме Пифагора. Боковая сторона 17, основание 16: медиана √(17² − 8²) = 15.</p>
+  <p>В равностороннем треугольнике все три медианы равны a√3 : 2. Сторона 6 – медиана 3√3 ≈ 5,2.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Линия</th><th>Что делит</th><th>Где пересекаются</th></tr></thead>
+    <tbody>
+      <tr><td>медиана</td><td>сторону пополам</td><td>внутри, 2 : 1</td></tr>
+      <tr><td>биссектриса</td><td>угол пополам</td><td>центр вписанной окружности</td></tr>
+      <tr><td>высота</td><td>прямой угол со стороной</td><td>внутри, в вершине или снаружи</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="koordinaty">Медиана по координатам вершин</h2>
+  <p>Сначала находят середину стороны, потом расстояние от вершины до неё. A (1; 2), B (4; 8), C (6; 4):</p>
+  <ol>
+    <li>Середина BC: M ((4 + 6) : 2; (8 + 4) : 2) = M (5; 6)</li>
+    <li>AM = √((5 − 1)² + (6 − 2)²) = √32 = 4√2 ≈ 5,66</li>
+    <li>Точка пересечения медиан – среднее арифметическое координат вершин: O (3,67; 4,67) (округлено до сотых)</li>
+    <li>Уравнение прямой AM: x − y + 1 = 0</li>
+  </ol>
+  <h2 id="zadachi">Задачи на медиану с решением</h2>
+  <p><b>1.</b> Периметр треугольника ABC 40 см, AB = 12 см, AC = 14 см, AM – медиана. Найдите BM. <b>Решение.</b> BC = 40 − 12 − 14 = 14 см, BM = 7 см.</p>
+  <p><b>2.</b> Медианы AM = 9 см и BN = 12 см перпендикулярны. Найдите площадь треугольника ABC. <b>Решение.</b> AO = 6 см, BO = 8 см, площадь AOB 24 см². Это треть всей площади, S = 72 см².</p>
+  <p><b>3.</b> Медиана к гипотенузе 13 см, один из катетов 10 см. Найдите площадь. <b>Решение.</b> Гипотенуза 26 см, другой катет √(676 − 100) = 24 см, S = 10 · 24 : 2 = 120 см².</p>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Свойства и формулы, «узнай линию», построение, таблицы, готовые чертежи, доказательства с пропусками, задачи, самостоятельная и проверочная. Ко всем заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="mediana-treugolnika-svoystva"><a href="mediana-treugolnika-svoystva.pdf" download><img src="mediana-treugolnika-svoystva.webp" width="480" height="679" alt="Медиана, свойства: шесть рисунков: Середина, 2 : 1, площадь, гипотенуза" loading="lazy"><span>Памятка: свойства</span></a></li>
+    <li id="mediana-treugolnika-formuly"><a href="mediana-treugolnika-formuly.pdf" download><img src="mediana-treugolnika-formuly.webp" width="480" height="679" alt="Медиана: формулы на одном листе: По сторонам, углу, координатам" loading="lazy"><span>Памятка: формулы</span></a></li>
+    <li id="mediana-treugolnika-tri-linii"><a href="mediana-treugolnika-tri-linii.pdf" download><img src="mediana-treugolnika-tri-linii.webp" width="480" height="679" alt="Медиана, биссектриса и высота: Пять рисунков: что делит и где пересекается" loading="lazy"><span>Памятка: три линии</span></a></li>
+    <li id="mediana-treugolnika-uznay"><a href="mediana-treugolnika-uznay.pdf" download><img src="mediana-treugolnika-uznay.webp" width="480" height="679" alt="Узнай линию: медиана или нет: Десять рисунков с ответами" loading="lazy"><span>Узнай линию</span></a></li>
+    <li id="mediana-treugolnika-postroy"><a href="mediana-treugolnika-postroy.pdf" download><img src="mediana-treugolnika-postroy.webp" width="480" height="679" alt="Проведи три медианы: Шесть треугольников, работа с линейкой" loading="lazy"><span>Проведи медианы</span></a></li>
+    <li id="mediana-treugolnika-tochka"><a href="mediana-treugolnika-tochka.pdf" download><img src="mediana-treugolnika-tochka.webp" width="480" height="679" alt="Точка пересечения медиан: таблица: Десять строк, отношение 2 : 1" loading="lazy"><span>Таблица: 2 : 1</span></a></li>
+    <li id="mediana-treugolnika-gipotenuza"><a href="mediana-treugolnika-gipotenuza.pdf" download><img src="mediana-treugolnika-gipotenuza.webp" width="480" height="679" alt="Медиана из прямого угла: таблица: Десять прямоугольных треугольников" loading="lazy"><span>Таблица: гипотенуза</span></a></li>
+    <li id="mediana-treugolnika-dlina"><a href="mediana-treugolnika-dlina.pdf" download><img src="mediana-treugolnika-dlina.webp" width="480" height="679" alt="Длина медианы: таблица: По трём сторонам, целые ответы" loading="lazy"><span>Таблица: длина</span></a></li>
+    <li id="mediana-treugolnika-koordinaty"><a href="mediana-treugolnika-koordinaty.pdf" download><img src="mediana-treugolnika-koordinaty.webp" width="480" height="679" alt="Медиана по координатам: Восемь треугольников: точка, длина, уравнение" loading="lazy"><span>По координатам</span></a></li>
+    <li id="mediana-treugolnika-chertezhi"><a href="mediana-treugolnika-chertezhi.pdf" download><img src="mediana-treugolnika-chertezhi.webp" width="480" height="679" alt="По рисунку: отрезки медианы: Восемь задач для 7 и 8 класса" loading="lazy"><span>По рисунку: отрезки</span></a></li>
+    <li id="mediana-treugolnika-chertezhi-pryamoy"><a href="mediana-treugolnika-chertezhi-pryamoy.pdf" download><img src="mediana-treugolnika-chertezhi-pryamoy.webp" width="480" height="679" alt="По рисунку: медиана из прямого угла: Восемь задач с прямым углом" loading="lazy"><span>По рисунку: прямой угол</span></a></li>
+    <li id="mediana-treugolnika-chertezhi-ploshchad"><a href="mediana-treugolnika-chertezhi-ploshchad.pdf" download><img src="mediana-treugolnika-chertezhi-ploshchad.webp" width="480" height="679" alt="По рисунку: площадь и длина медианы: Восемь задач для 8 и 9 класса" loading="lazy"><span>По рисунку: площадь</span></a></li>
+    <li id="mediana-treugolnika-dokazatelstva"><a href="mediana-treugolnika-dokazatelstva.pdf" download><img src="mediana-treugolnika-dokazatelstva.webp" width="480" height="679" alt="Медиана: доказательства с пропусками: Четыре свойства, пропуски по чертежу" loading="lazy"><span>Доказательства</span></a></li>
+    <li id="mediana-treugolnika-zadachi"><a href="mediana-treugolnika-zadachi.pdf" download><img src="mediana-treugolnika-zadachi.webp" width="480" height="679" alt="Задачи на медиану, 7 класс: Восемь задач с решением" loading="lazy"><span>Задачи, 7 класс</span></a></li>
+    <li id="mediana-treugolnika-zadachi-2"><a href="mediana-treugolnika-zadachi-2.pdf" download><img src="mediana-treugolnika-zadachi-2.webp" width="480" height="679" alt="Задачи на медиану, 8–9 класс: Длина, гипотенуза, площадь" loading="lazy"><span>Задачи, 8–9 класс</span></a></li>
+    <li id="mediana-treugolnika-kartochki"><a href="mediana-treugolnika-kartochki.pdf" download><img src="mediana-treugolnika-kartochki.webp" width="480" height="679" alt="Карточки: медиана: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="mediana-treugolnika-verno"><a href="mediana-treugolnika-verno.pdf" download><img src="mediana-treugolnika-verno.webp" width="480" height="679" alt="Верно или неверно: медиана: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="mediana-treugolnika-samostoyatelnaya"><a href="mediana-treugolnika-samostoyatelnaya.pdf" download><img src="mediana-treugolnika-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: медиана: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="mediana-treugolnika-kontrolnaya"><a href="mediana-treugolnika-kontrolnaya.pdf" download><img src="mediana-treugolnika-kontrolnaya.webp" width="480" height="679" alt="Проверочная: медиана, 8–9 класс: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Считают, что медиана делит угол пополам. Угол делит биссектриса.</li>
+    <li>Путают части: у вершины две трети медианы, у стороны – одна.</li>
+    <li>В формуле вычитают не ту сторону. Вычитают ту, к которой проведена медиана.</li>
+    <li>Забывают разделить корень на 2.</li>
+    <li>Свойство «половина гипотенузы» применяют к медиане, проведённой к катету.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое медиана треугольника?</h3>
+  <p>Отрезок от вершины до середины противоположной стороны.</p>
+  <h3>Как найти медиану по трём сторонам?</h3>
+  <p>Удвоить квадраты двух сторон рядом с ней, вычесть квадрат третьей, извлечь корень и разделить на 2.</p>
+  <h3>В каком отношении делятся медианы?</h3>
+  <p>2 : 1, считая от вершины. Две трети – от вершины до точки пересечения, одна треть – от точки до стороны.</p>
+  <h3>Чему равна медиана к гипотенузе?</h3>
+  <p>Половине гипотенузы.</p>
+  <h3>Делит ли медиана площадь пополам?</h3>
+  <p>Да, в любом треугольнике.</p>
+  <h3>Когда медиана – это ещё высота и биссектриса?</h3>
+  <p>Когда треугольник равнобедренный, а медиана проведена к основанию.</p>
+  <p>Рядом: <a href="../bissektrisa/">биссектриса</a>, <a href="../vysota-treugolnika/">высота треугольника</a>, <a href="../ploshchad-treugolnika/">площадь треугольника</a>, <a href="../pryamougolnyy-treugolnik/">прямоугольный треугольник</a>, <a href="../ravnobedrennyy-treugolnik/">равнобедренный треугольник</a>, <a href="../teorema-kosinusov/">теорема косинусов</a>, <a href="../podobie-treugolnikov/">подобие треугольников</a>.</p>
+  <div class="cta">
+    <p>Распечатайте лист «Проведи три медианы» и вырежьте треугольник из картона: на точке пересечения он держится на кончике карандаша.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/mediana-stranica.js"></script>
+</body>
+</html>
