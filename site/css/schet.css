@@ -151,3 +151,4 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .tu-dva { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .tu-dva .fz-k1 { margin: 0; min-width: 0; }
 @media (min-width: 720px) { .tu-dva { grid-template-columns: repeat(3, 1fr); } }
+.pa-t.ok-t td:last-child { white-space: normal; } @media (max-width: 480px) { table.sheets.ok-t :is(th, td) { padding: 6px 5px; font-size: 14px; } }
