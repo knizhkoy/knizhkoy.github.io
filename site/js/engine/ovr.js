@@ -1,7 +1,7 @@
 // «Окислительно-восстановительные реакции»: коэффициенты, электронный баланс, окислитель и восстановитель, вид реакции, задания.
 import { indeks, ionTekst, okislenie, so } from './okislenie.js';
 
-export { indeks }; const nod = (a, b) => (b ? nod(b, a % b) : Math.abs(a) || 1); const nok = (a, b) => (a * b) / nod(a, b); const D = (n, d = 1) => { const s = d < 0 ? -1 : 1; const g = nod(n, d); return [(s * n) / g || 0, (s * d) / g]; };
+export { indeks, yadro }; const nod = (a, b) => (b ? nod(b, a % b) : Math.abs(a) || 1); const nok = (a, b) => (a * b) / nod(a, b); const D = (n, d = 1) => { const s = d < 0 ? -1 : 1; const g = nod(n, d); return [(s * n) / g || 0, (s * d) / g]; };
 /** Реакции для заданий и подсказки: 1 – простые, 2 – кислоты и металлы, 3 – сложные. */
 export const REAKCII = `1|Fe + Cl2 = FeCl3
 1|Al + O2 = Al2O3

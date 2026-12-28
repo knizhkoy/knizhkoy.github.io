@@ -142,6 +142,12 @@ export const PAGES={
  'bakterii':'Бактерии',
  'zemnovodnye':'Земноводные',
  'golosemennye':'Голосеменные',
- 'chlenistonogie':'Членистоногие'
+ 'chlenistonogie':'Членистоногие',
+ 'presmykayushchiesya':'Пресмыкающиеся',
+ 'stroenie-griba':'Строение гриба',
+ 'mollyuski':'Моллюски',
+ 'mlekopitayushchie':'Млекопитающие',
+ 'pokrytosemennye':'Покрытосеменные растения',
+ 'vodorosli':'Водоросли'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

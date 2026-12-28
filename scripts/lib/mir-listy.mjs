@@ -150,7 +150,13 @@ export const TYPES={
  'bakterii':['table','cards','quiz','match'],
  'zemnovodnye':['table','cards','quiz','match'],
  'golosemennye':['table','cards','quiz','match'],
- 'chlenistonogie':['table','cards','quiz','match']
+ 'chlenistonogie':['table','cards','quiz','match'],
+ 'presmykayushchiesya':['table','cards','quiz','match'],
+ 'stroenie-griba':['table','cards','quiz','match'],
+ 'mollyuski':['table','cards','quiz','match'],
+ 'mlekopitayushchie':['table','cards','quiz','match'],
+ 'pokrytosemennye':['table','cards','quiz','match'],
+ 'vodorosli':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
