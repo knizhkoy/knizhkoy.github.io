@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теорема косинусов и синусов – решить треугольник онлайн | Книжкой</title>
+<meta name="description" content="Теорема косинусов и теорема синусов: формулы, доказательство, калькулятор треугольника с решением, вид треугольника. Задачи на чертежах с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/teorema-kosinusov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/teorema-kosinusov/">
+<meta property="og:title" content="Теорема косинусов и синусов – решить треугольник онлайн">
+<meta property="og:description" content="Теорема косинусов и теорема синусов: формулы, доказательство, калькулятор треугольника с решением, вид треугольника. Задачи на чертежах с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-teorema-kosinusov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Теорема косинусов","item":"https://xn--f1adebcpk.xn--p1ai/shablony/teorema-kosinusov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Теорема косинусов</h1>
+  <p>Квадрат стороны треугольника равен сумме квадратов двух других сторон минус удвоенное произведение этих сторон на косинус угла между ними. Впишите три известные величины – программа выберет теорему, найдёт остальные стороны и углы и покажет решение.</p>
+  <p>Сразу к нужному: <a href="#reshit">решить треугольник</a>, <a href="#formula">формулы</a>, <a href="#sinusy">теорема синусов</a>, <a href="#kakaya">какая теорема нужна</a>, <a href="#vid">вид треугольника</a>, <a href="#znacheniya">значения</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="kosinusy">
+  <h2 id="reshit">Решить треугольник онлайн</h2>
+  <p>Сторона a лежит против угла A, b – против B, c – против C. Заполните ровно три поля, хотя бы одно из них – сторона.</p>
+  <div class="sostav">
+    <div class="pa-polya po-tri"><label>a = BC <input id="ko-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7" inputmode="text"></label><label>b = AC <input id="ko-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8" inputmode="text"></label><label>c = AB <input id="ko-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="text"></label><label>Угол A, ° <input id="ko-uA" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Угол B, ° <input id="ko-uB" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Угол C, ° <input id="ko-uC" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label></div>
+    <div class="sk-primery" id="ko-primery"><button type="button" class="btn" data-t="a:7;b:8;c:5">три стороны</button><button type="button" class="btn" data-t="b:5;c:8;uA:60">две стороны и угол между ними</button><button type="button" class="btn" data-t="a:10;uB:45;uC:60">сторона и два угла</button><button type="button" class="btn" data-t="a:5;b:8;uA:30">два ответа</button><button type="button" class="btn" data-t="-">очистить</button></div>
+    <div id="ko-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:40em">Загружаем…</p></div>
+  </div>
+  <h2 id="formula">Формула теоремы косинусов</h2>
+ <svg class="rt-ris" viewBox="0 0 83.84667732333014 60" role="img" aria-label="Треугольник ABC: сторона a против угла A, b против B, c против C"><path d="M12 49L37.63 11L71.85 49Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M12 49L37.63 11" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.63 11L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 49L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M14.91 44.69A5.2 5.2 0 0 1 17.2 49" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M34.72 15.31A5.2 5.2 0 0 0 41.11 14.86" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M66.65 49A5.2 5.2 0 0 1 68.37 45.14" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="7.947" y="53.099" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="37.311" y="8.365" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="76.04" y="52.811" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="57.788" y="29.054" font-size="5" textLength="2.48" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">a</text><text x="41.923" y="53.9" font-size="5" textLength="2.68" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">b</text><text x="21.318" y="29.441" font-size="5" textLength="2.165" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">c</text><text x="23.478" y="44.697" font-size="5" textLength="1.265" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0"> </text><text x="38.538" y="25.768" font-size="5" textLength="1.265" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0"> </text><text x="59.971" y="45.512" font-size="5" textLength="1.265" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0"> </text></svg>
+  <p class="sk-formula">a² = b² + c² − 2bc · cos A</p>
+  <p>Для других сторон запись такая же: b² = a² + c² − 2ac · cos B, c² = a² + b² − 2ab · cos C. Угол всегда берут тот, что лежит против искомой стороны.</p>
+  <p>Если известны три стороны, из формулы выражают косинус угла:</p>
+  <p class="sk-formula">cos A = (b² + c² − a²) : 2bc</p>
+  <p>При угле 90° косинус равен нулю, и остаётся a² = b² + c². Теорема Пифагора – частный случай теоремы косинусов.</p>
+  <h2 id="sinusy">Теорема синусов</h2>
+  <p class="sk-formula">a : sin A = b : sin B = c : sin C = 2R</p>
+  <p>Стороны треугольника пропорциональны синусам противолежащих углов, а R – радиус описанной окружности.</p>
+  <p>Задача: ∠A = 30°, ∠B = 45°, BC = 6 см. Найдём AC. AC = BC · sin B : sin A = 6 · √2/2 : 1/2 = 6√2 ≈ 8,49 см.</p>
+  <h2 id="kakaya">Какая теорема нужна</h2>
+  <div class="fz-spisok"><div class="fz-k1"><b>Три стороны</b><svg class="rt-ris" viewBox="0 0 83.84667732333014 60" role="img" aria-label="Известны три стороны"><path d="M12 49L37.63 11L71.85 49Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M12 49L37.63 11" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.63 11L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 49L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="7.947" y="53.099" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="37.311" y="8.365" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="76.04" y="52.811" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="57.788" y="29.054" font-size="5" textLength="2.48" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">a</text><text x="41.923" y="53.9" font-size="5" textLength="2.68" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">b</text><text x="21.318" y="29.441" font-size="5" textLength="2.165" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">c</text></svg><p class="fz-b">Теорема косинусов: находим косинус угла.</p></div><div class="fz-k1"><b>Две стороны и угол между ними</b><svg class="rt-ris" viewBox="0 0 83.84667732333014 60" role="img" aria-label="Известны две стороны и угол между ними"><path d="M12 49L37.63 11L71.85 49Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M12 49L37.63 11" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.63 11L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 49L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M14.91 44.69A5.2 5.2 0 0 1 17.2 49" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="7.947" y="53.099" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="37.311" y="8.365" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="76.04" y="52.811" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="41.923" y="53.9" font-size="5" textLength="2.68" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">b</text><text x="21.318" y="29.441" font-size="5" textLength="2.165" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">c</text><text x="23.478" y="44.697" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">A</text></svg><p class="fz-b">Теорема косинусов: находим третью сторону.</p></div><div class="fz-k1"><b>Сторона и два угла</b><svg class="rt-ris" viewBox="0 0 83.84667732333014 60" role="img" aria-label="Известны сторона и два угла"><path d="M12 49L37.63 11L71.85 49Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M12 49L37.63 11" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.63 11L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 49L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M14.91 44.69A5.2 5.2 0 0 1 17.2 49" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M66.65 49A5.2 5.2 0 0 1 68.37 45.14" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="7.947" y="53.099" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="37.311" y="8.365" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="76.04" y="52.811" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="41.923" y="53.9" font-size="5" textLength="2.68" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">b</text><text x="23.478" y="44.697" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">A</text><text x="59.971" y="45.512" font-size="5" textLength="2.795" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">C</text></svg><p class="fz-b">Третий угол из 180°, потом теорема синусов.</p></div><div class="fz-k1"><b>Две стороны и угол против одной</b><svg class="rt-ris" viewBox="0 0 83.84667732333014 60" role="img" aria-label="Известны две стороны и угол против одной из них"><path d="M12 49L37.63 11L71.85 49Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M12 49L37.63 11" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.63 11L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 49L71.85 49" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M14.91 44.69A5.2 5.2 0 0 1 17.2 49" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="7.947" y="53.099" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="37.311" y="8.365" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="76.04" y="52.811" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="57.788" y="29.054" font-size="5" textLength="2.48" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">a</text><text x="41.923" y="53.9" font-size="5" textLength="2.68" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">b</text><text x="23.478" y="44.697" font-size="5" textLength="3.025" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">A</text></svg><p class="fz-b">Теорема синусов. Бывает два ответа, один или ни одного.</p></div></div>
+  <h2 id="vid">Остроугольный, прямоугольный или тупоугольный</h2>
+  <p>Сравните квадрат большей стороны с суммой квадратов двух других. Больше – угол тупой, меньше – острый, поровну – прямой.</p>
+  <div class="sostav">
+    <div class="pa-polya po-tri"><label>Первая сторона <input id="ko-v1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="text"></label><label>Вторая сторона <input id="ko-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="text"></label><label>Третья сторона <input id="ko-v3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8" inputmode="text"></label></div>
+    <div id="ko-vid" class="sostav-otvet" role="status"><p class="hint" style="min-height:12em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="ko-uroven"><option value="0" selected>все подряд</option><option value="1">третья сторона, угол 60°, 90° или 120°</option><option value="2">угол по трём сторонам</option><option value="3">косинус угла</option><option value="4">сторона по теореме синусов</option><option value="5">радиус описанной окружности</option><option value="6">вид треугольника</option></select></label><div id="ko-quiz"></div></div>
+</div>
+  <figure>
+    <img src="teorema-kosinusov.webp" width="1200" height="800" alt="Листы с формулами, чертежами и задачами" loading="lazy">
+    <figcaption>Памятка, чертежи, задачи и проверочные печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="znacheniya">Синусы и косинусы углов треугольника</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Угол</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>120°</th><th>135°</th><th>150°</th></tr></thead>
+    <tbody>
+      <tr><td>sin</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr>
+      <tr><td>cos</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>−1/2</td><td>−√2/2</td><td>−√3/2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Синусы смежных углов равны: sin 120° = sin 60°. Косинусы отличаются знаком: cos 120° = −cos 60°. Остальные углы – в <a href="../tablica-sinusov/">таблице синусов и косинусов</a>.</p>
+  <h2 id="primery">Задачи с решением</h2>
+  <div class="fz-spisok"><div class="fz-k1"><b>Третья сторона</b><svg class="rt-ris" viewBox="0 0 102 53.17691453623974" role="img" aria-label="Стороны 3 и 8, угол между ними 60 градусов"><path d="M16.5 42.18L12 11L90 42.18Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M16.5 42.18L12 11" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 11L90 42.18" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M16.5 42.18L90 42.18" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.74 16.15A5.2 5.2 0 0 0 16.83 12.93" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="13.495" y="47.591" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="9.161" y="9.338" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="94.507" y="44.988" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="9.859" y="29.022" font-size="5" textLength="2.835" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">3</text><text x="52.337" y="25.045" font-size="5" textLength="2.835" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">8</text><text x="53.25" y="47.077" font-size="5" textLength="2.27" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">?</text><text x="20.042" y="23.014" font-size="5" textLength="7.855" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">60°</text></svg><p class="fz-b">AC² = 9 + 64 − 2 · 3 · 8 · 0,5 = 49, AC = 7.</p></div><div class="fz-k1"><b>Угол по трём сторонам</b><svg class="rt-ris" viewBox="0 0 102 44.383425820890096" role="img" aria-label="Стороны 7, 8 и 13, найти угол против стороны 13"><path d="M12 33.38L47.54 11L90 33.38Z" transform="translate(0 0) scale(1)" fill="#fff3c9"/><path d="M12 33.38L47.54 11" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M47.54 11L90 33.38" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 33.38L90 33.38" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M43.14 13.77A5.2 5.2 0 0 0 52.14 13.42" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><text x="7.59" y="36.6" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="47.362" y="8.357" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="94.456" y="36.43" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="70.508" y="20.693" font-size="5" textLength="2.835" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">8</text><text x="51" y="38.283" font-size="5" textLength="5.67" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">13</text><text x="27.734" y="20.76" font-size="5" textLength="2.835" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">7</text><text x="47.885" y="21.793" font-size="5" textLength="2.27" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">?</text></svg><p class="fz-b">cos B = (49 + 64 − 169) : (2 · 7 · 8) = −0,5, угол 120°.</p></div></div>
+  <p>Диагонали параллелограмма находят так же: одна лежит против острого угла, другая – против тупого. Стороны 6 и 10, углы 60° и 120°: 36 + 100 − 60 = 76 и 36 + 100 + 60 = 196, диагонали √76 ≈ 8,72 и 14.</p>
+  <h2 id="dokazatelstvo">Доказательство теоремы косинусов</h2>
+  <ol>
+    <li>Поставим вершину A в начало координат, а сторону AC положим на ось x. Тогда C(b; 0).</li>
+    <li>Точка B лежит на расстоянии c от начала под углом A к оси: B(c · cos A; c · sin A).</li>
+    <li>По формуле расстояния a² = (c · cos A − b)² + (c · sin A)².</li>
+    <li>Раскроем скобки: a² = c² · (cos² A + sin² A) + b² − 2bc · cos A.</li>
+    <li>Сумма cos² A + sin² A равна 1, поэтому a² = b² + c² − 2bc · cos A.</li>
+  </ol>
+  <p>Доказательство не зависит от того, острый угол A, прямой или тупой.</p>
+  <h2 id="listy">Формулы и задачи для печати</h2>
+  <p>Листы А4 для 9 класса. Ответы напечатаны на последней странице файла.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="teorema-kosinusov-pamyatka"><a href="teorema-kosinusov-pamyatka.pdf" download><img src="teorema-kosinusov-pamyatka.webp" width="480" height="679" alt="Косинусы и синусы: формулы на одном листе: Две теоремы, чертёж и когда применять" loading="lazy"><span>Памятка: формулы</span></a></li>
+    <li id="teorema-kosinusov-kakaya"><a href="teorema-kosinusov-kakaya.pdf" download><img src="teorema-kosinusov-kakaya.webp" width="480" height="679" alt="Какая теорема нужна: схема: Четыре случая с чертежами и первым шагом" loading="lazy"><span>Схема: какая теорема</span></a></li>
+    <li id="teorema-kosinusov-znacheniya"><a href="teorema-kosinusov-znacheniya.pdf" download><img src="teorema-kosinusov-znacheniya.webp" width="480" height="679" alt="Синусы и косинусы углов треугольника: Значения от 30° до 150° и правила знаков" loading="lazy"><span>Значения для задач</span></a></li>
+    <li id="teorema-kosinusov-chertezhi-kosinusy"><a href="teorema-kosinusov-chertezhi-kosinusy.pdf" download><img src="teorema-kosinusov-chertezhi-kosinusy.webp" width="480" height="679" alt="Готовые чертежи: сторона и угол: Восемь треугольников на косинусы с ответами" loading="lazy"><span>Чертежи: косинусы</span></a></li>
+    <li id="teorema-kosinusov-chertezhi-sinusy"><a href="teorema-kosinusov-chertezhi-sinusy.pdf" download><img src="teorema-kosinusov-chertezhi-sinusy.webp" width="480" height="679" alt="Готовые чертежи: сторона против угла: Восемь треугольников на синусы с ответами" loading="lazy"><span>Чертежи: синусы</span></a></li>
+    <li id="teorema-kosinusov-reshi"><a href="teorema-kosinusov-reshi.pdf" download><img src="teorema-kosinusov-reshi.webp" width="480" height="679" alt="Таблица: реши треугольник: Девять треугольников, по три величины в каждом" loading="lazy"><span>Таблица: решить</span></a></li>
+    <li id="teorema-kosinusov-vid"><a href="teorema-kosinusov-vid.pdf" download><img src="teorema-kosinusov-vid.webp" width="480" height="679" alt="Остроугольный, прямоугольный, тупоугольный: Двенадцать треугольников по трём сторонам" loading="lazy"><span>Вид треугольника</span></a></li>
+    <li id="teorema-kosinusov-zadachi-kosinusy"><a href="teorema-kosinusov-zadachi-kosinusy.pdf" download><img src="teorema-kosinusov-zadachi-kosinusy.webp" width="480" height="679" alt="Задачи: стороны, углы, диагонали: Семь задач на косинусы с решением" loading="lazy"><span>Задачи: косинусы</span></a></li>
+    <li id="teorema-kosinusov-zadachi-sinusy"><a href="teorema-kosinusov-zadachi-sinusy.pdf" download><img src="teorema-kosinusov-zadachi-sinusy.webp" width="480" height="679" alt="Задачи: синусы и описанная окружность: Восемь задач на синусы с решением" loading="lazy"><span>Задачи: синусы</span></a></li>
+    <li id="teorema-kosinusov-zadachi-praktika"><a href="teorema-kosinusov-zadachi-praktika.pdf" download><img src="teorema-kosinusov-zadachi-praktika.webp" width="480" height="679" alt="Расстояния на местности: Семь задач: озеро, катер, остров, гора" loading="lazy"><span>Дороги, остров, гора</span></a></li>
+    <li id="teorema-kosinusov-verno"><a href="teorema-kosinusov-verno.pdf" download><img src="teorema-kosinusov-verno.webp" width="480" height="679" alt="Верно или неверно: косинусы и синусы: Шестнадцать утверждений о треугольниках с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="teorema-kosinusov-samostoyatelnaya"><a href="teorema-kosinusov-samostoyatelnaya.pdf" download><img src="teorema-kosinusov-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: косинусы и синусы, 9 класс: Два варианта по пять заданий и ответы" loading="lazy"><span>Самостоятельная, 9 класс</span></a></li>
+    <li id="teorema-kosinusov-kontrolnaya"><a href="teorema-kosinusov-kontrolnaya.pdf" download><img src="teorema-kosinusov-kontrolnaya.webp" width="480" height="679" alt="Проверочная: косинусы и синусы, 9 класс: Два варианта: диагонали, радиус, доказательство" loading="lazy"><span>Проверочная, 9 класс</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Берут косинус не того угла. Нужен угол между двумя известными сторонами.</li>
+    <li>Теряют минус у косинуса тупого угла: −2bc · (−0,5) даёт плюс.</li>
+    <li>Забывают извлечь корень и пишут в ответ квадрат стороны.</li>
+    <li>По теореме синусов находят только острый угол и не проверяют тупой.</li>
+    <li>Считают на калькуляторе в радианах, а угол дан в градусах.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Когда применять теорему косинусов, а когда синусов?</h3>
+  <p>Косинусов – когда известны три стороны или две стороны и угол между ними. Синусов – когда известны сторона и угол против неё.</p>
+  <h3>Как найти угол, если косинус некрасивый?</h3>
+  <p>Найдите ближайшее значение в таблице косинусов или нажмите на калькуляторе cos⁻¹. Например, cos A = 0,7857 даёт угол около 38,2°.</p>
+  <h3>Почему по теореме синусов бывает два ответа?</h3>
+  <p>Синусы смежных углов равны. Если sin B = 0,8, угол может быть около 53° или 127°. Подходит тот, с которым сумма углов меньше 180°.</p>
+  <h3>Можно ли применять теорему к прямоугольному треугольнику?</h3>
+  <p>Да, но проще сразу взять теорему Пифагора: косинус прямого угла равен нулю.</p>
+  <h3>В каком классе проходят эти теоремы?</h3>
+  <p>В 9 классе. На ОГЭ теорема косинусов есть в справочных материалах, но выбирать её нужно самому.</p>
+  <p>Рядом: <a href="../tablica-sinusov/">таблица синусов и косинусов</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../ploshchad-treugolnika/">площадь треугольника</a>, <a href="../vektory/">векторы</a>.</p>
+  <div class="cta">
+    <p>Распечатайте формулы на одном листе и положите рядом с тетрадью.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kosinusy-stranica.js"></script>
+</body>
+</html>

@@ -66,10 +66,15 @@ export const vysotaPoTeni = (h, t, T) => (h * T) / t;
 
 /* ---------- Чертежи ---------- */
 /** Подписи: [P, Q, 'текст', R] – у отрезка PQ с другой стороны от R; ['u', V, P, Q, 'текст'] – в углу V. */
+/** Расстояние подписи от вершины угла: дальше, если углы надписи задевают стороны, но не за противоположную сторону. */
+function otstup(R0, v, w, s, t, a, b, [hw, hh]) {
+  const vne = (n, z) => (n[0] * z[1] - n[1] * z[0]) * Math.sign(n[0] * w[1] - n[1] * w[0]); const d = [b[0] - a[0], b[1] - a[1]]; const z = w[0] * d[1] - w[1] * d[0]; const do_ = z ? ((a[0] - v[0]) * d[1] - (a[1] - v[1]) * d[0]) / z : R0; const max = Math.max(R0, do_ * 0.72);
+  let R = R0; while (R < max && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([i, j]) => { const u = [w[0] * R + i * hw, w[1] * R + j * hh]; return vne(s, u) < 0.5 || vne(t, u) < 0.5; })) R += 0.4; return Math.min(R, max);
+}
 export function risunok(f, pod = [], { x = 0, y = 0, k = 1, size = 5, sp = 4.6, lw = 0.55, cvet = true } = {}) {
   const L = chertezh(f, { x, y, k, size, lw, cvet }); const P = (n) => [x + f.t[n][0] * k, y + f.t[n][1] * k]; const c = cvet ? '#1565c0' : '#222222';
   for (const q of pod) {
-    if (q[0] === 'u') { const [v, a, b] = [P(q[1]), P(q[2]), P(q[3])]; const e = (m) => { const l = Math.hypot(m[0] - v[0], m[1] - v[1]); return [(m[0] - v[0]) / l, (m[1] - v[1]) / l]; }; const [s, t] = [e(a), e(b)]; const w = [s[0] + t[0], s[1] + t[1]]; const l = Math.hypot(...w) || 1; const R = sp * (l > 1.5 ? 2.6 : 1.8); L.push({ t: q[4], x: v[0] + (w[0] / l) * R, y: v[1] + (w[1] / l) * R + sp * 0.36, size: sp, c }); continue; }
+    if (q[0] === 'u') { const [v, a, b] = [P(q[1]), P(q[2]), P(q[3])]; const e = (m) => { const l = Math.hypot(m[0] - v[0], m[1] - v[1]); return [(m[0] - v[0]) / l, (m[1] - v[1]) / l]; }; const [s, t] = [e(a), e(b)]; const w = [s[0] + t[0], s[1] + t[1]]; const l = Math.hypot(...w) || 1; const R = otstup(sp * (l > 1.5 ? 2.6 : 1.8), v, [w[0] / l, w[1] / l], s, t, a, b, [String(q[4]).length * sp * 0.27, sp * 0.38]); L.push({ t: q[4], x: v[0] + (w[0] / l) * R, y: v[1] + (w[1] / l) * R + sp * 0.36, size: sp, c }); continue; }
     const [a, b, r] = [P(q[0]), P(q[1]), P(q[3])]; const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let [nx, ny] = [(b[1] - a[1]) / d, (a[0] - b[0]) / d]; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if ((r[0] - m[0]) * nx + (r[1] - m[1]) * ny > 0) [nx, ny] = [-nx, -ny]; const t = String(q[2]); const ot = sp * 0.62 + Math.abs(nx) * t.replace(/[_{}]/g, '').length * sp * 0.27; L.push({ t, x: m[0] + nx * ot, y: m[1] + ny * ot + sp * 0.36, size: sp, c });
   }
   return L;
