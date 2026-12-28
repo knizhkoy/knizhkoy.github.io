@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Равноускоренное движение: формулы, графики, калькулятор | Книжкой</title>
+<meta name="description" content="Равноускоренное движение: формулы ускорения, скорости и пути, графики, свободное падение. Калькулятор с решением, задачи и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/ravnouskorennoe-dvizhenie/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/ravnouskorennoe-dvizhenie/">
+<meta property="og:title" content="Равноускоренное движение: формулы, графики, калькулятор">
+<meta property="og:description" content="Равноускоренное движение: формулы ускорения, скорости и пути, графики, свободное падение. Калькулятор с решением, задачи и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-ravnouskorennoe-dvizhenie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Равноускоренное движение: формулы и графики","item":"https://xn--f1adebcpk.xn--p1ai/shablony/ravnouskorennoe-dvizhenie/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Равноускоренное движение: формулы и графики</h1>
+  <p>Равноускоренное движение – это движение, при котором скорость за каждую секунду меняется на одну и ту же величину. Эту величину называют ускорением и измеряют в м/с². Главные формулы: v = v<sub>0</sub> + a · t и s = v<sub>0</sub> · t + a · t² : 2.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#grafik">графики</a>, <a href="#tormoz">тормозной путь</a>, <a href="#padenie">свободное падение</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="us">
+  <h2 id="raschet">Калькулятор равноускоренного движения</h2>
+  <p>Впишите любые три величины, две оставьте пустыми. При торможении ускорение пишите с минусом.</p>
+  <div class="sostav">
+    <div id="us-polya">
+    <label>Что считаем <select id="us-tip"><option value="d" selected>разгон или торможение</option><option value="p">свободное падение или бросок вверх</option></select></label>
+    <div class="pa-polya" id="us-blok-d"><div class="pa-para"><label>Начальная скорость <input id="us-v0" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><select id="us-v0-e" aria-label="Единица"><option>м/с</option><option>км/ч</option></select></div><div class="pa-para"><label>Конечная скорость <input id="us-v" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label><select id="us-v-e" aria-label="Единица"><option>м/с</option><option>км/ч</option></select></div><label>Ускорение, м/с² <input id="us-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label><label>Время, с <input id="us-t" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="decimal"></label><label>Перемещение, м <input id="us-s" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="pa-polya" id="us-blok-p" hidden><label>Высота падения, м <input id="us-h" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="45" inputmode="decimal"></label><label>Или время падения, с <input id="us-pt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Или скорость броска вверх, м/с <input id="us-pv" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Ускорение g, м/с² <input id="us-g" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="9,8" inputmode="decimal"></label></div>
+    </div>
+    <div class="sk-primery" id="us-primery"><button type="button" class="btn" data-t="tip=d;v0=2;v=;a=3;t=4;s=;v0-e=м/с;v-e=м/с">разгон</button><button type="button" class="btn" data-t="tip=d;v0=0;v=54;a=;t=10;s=;v0-e=м/с;v-e=км/ч">найти ускорение</button><button type="button" class="btn" data-t="tip=d;v0=72;v=0;a=-5;t=;s=;v0-e=км/ч;v-e=м/с">торможение</button><button type="button" class="btn" data-t="tip=d;v0=0;v=;a=2;t=;s=36;v0-e=м/с;v-e=м/с">путь известен</button><button type="button" class="btn" data-t="tip=d;v0=10;v=;a=-4;t=5;s=;v0-e=м/с;v-e=м/с">остановка и назад</button><button type="button" class="btn" data-t="tip=p;h=45;pt=;pv=;g=10">падение с высоты</button><button type="button" class="btn" data-t="tip=p;h=;pt=;pv=20;g=10">бросок вверх</button></div>
+    <div id="us-out" role="status"><p class="sk-formula">v = 14 м/с, s = 32 м</p><svg viewBox="0 0 66 42" role="img" aria-label="График скорости от времени" style="display:block;width:100%;max-width:360px;margin:8px auto"><path d="M11.00 9.00L11.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M19.00 9.00L19.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M27.00 9.00L27.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M35.00 9.00L35.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M43.00 9.00L43.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M51.00 9.00L51.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 9.00L51.00 9.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 17.00L51.00 17.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 25.00L51.00 25.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 33.00L51.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11 33L11 7.36" fill="none" stroke="#222" stroke-width="0.8"/><path d="M11 4L12.41 7.36L9.59 7.36Z" fill="#222"/><path d="M11 33L53.64 33" fill="none" stroke="#222" stroke-width="0.8"/><path d="M57 33L53.64 34.41L53.64 31.59Z" fill="#222"/><text x="19" y="6" font-size="4" text-anchor="middle" fill="#222">v, м/с</text><text x="56" y="30.6" font-size="4" text-anchor="middle" fill="#222">t, с</text><text x="6.5" y="26.4" font-size="3.6" text-anchor="middle" fill="#222">5</text><text x="6.5" y="18.4" font-size="3.6" text-anchor="middle" fill="#222">10</text><text x="6.5" y="10.4" font-size="3.6" text-anchor="middle" fill="#222">15</text><text x="7.5" y="34.4" font-size="3.6" text-anchor="middle" fill="#222">0</text><text x="19" y="37.6" font-size="3.6" text-anchor="middle" fill="#222">1</text><text x="27" y="37.6" font-size="3.6" text-anchor="middle" fill="#222">2</text><text x="35" y="37.6" font-size="3.6" text-anchor="middle" fill="#222">3</text><text x="43" y="37.6" font-size="3.6" text-anchor="middle" fill="#222">4</text><text x="51" y="37.6" font-size="3.6" text-anchor="middle" fill="#222">5</text><path d="M11.00 29.80L43.00 10.60" fill="none" stroke="#c62828" stroke-width="0.9"/></svg>  <ol>
+    <li>v = v<sub>0</sub> + a · t = 2 + 3 · 4 = 14 м/с</li>
+    <li>s = v<sub>0</sub> · t + a · t² : 2 = 2 · 4 + 3 · 4² : 2 = 32 м</li>
+    <li>Скорость по величине растёт: движение ускоренное.</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="us-uroven"><option value="0" selected>все подряд</option><option value="1">ускорение</option><option value="2">скорость через время</option><option value="3">перемещение</option><option value="4">тормозной путь</option><option value="5">свободное падение</option><option value="6">верно – неверно</option></select></label><div id="us-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы равноускоренного движения</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Ускорение</td><td>a = (v − v<sub>0</sub>) : t</td></tr>
+      <tr><td>Скорость</td><td>v = v<sub>0</sub> + a · t</td></tr>
+      <tr><td>Перемещение</td><td>s = v<sub>0</sub> · t + a · t² : 2</td></tr>
+      <tr><td>Перемещение без ускорения</td><td>s = (v<sub>0</sub> + v) : 2 · t</td></tr>
+      <tr><td>Перемещение без времени</td><td>s = (v² − v<sub>0</sub>²) : (2 · a)</td></tr>
+      <tr><td>Координата</td><td>x = x<sub>0</sub> + v<sub>0</sub> · t + a · t² : 2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если тело трогается с места, v<sub>0</sub> = 0, и формулы короче: v = a · t, s = a · t² : 2. Чтобы перевести км/ч в м/с, делят на 3,6.</p>
+  <h2 id="uskorenie">Что показывает ускорение</h2>
+  <p>Ускорение 2 м/с² значит, что каждую секунду скорость растёт на 2 м/с. Минус у ускорения говорит, что оно направлено против оси. Если тело едет вперёд, оно при этом тормозит.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что движется</th><th>Примерное ускорение, м/с²</th></tr></thead>
+    <tbody>
+      <tr><td>Лифт</td><td>1</td></tr>
+      <tr><td>Поезд метро</td><td>1,2</td></tr>
+      <tr><td>Велосипедист</td><td>1,5</td></tr>
+      <tr><td>Легковой автомобиль</td><td>2,5</td></tr>
+      <tr><td>Бегун на старте</td><td>4</td></tr>
+      <tr><td>Торможение автомобиля</td><td>−6</td></tr>
+      <tr><td>Свободное падение</td><td>9,8</td></tr>
+      <tr><td>Свободное падение на Луне</td><td>1,6</td></tr>
+      <tr><td>Гепард на старте</td><td>10</td></tr>
+      <tr><td>Гоночная машина на торможении</td><td>−45</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="grafik">График скорости</h2>
+  <p>График v(t) при равноускоренном движении – прямая. Чем она круче, тем больше ускорение. Прямая идёт вверх – скорость растёт, вниз – уменьшается, горизонтально – тело движется равномерно.</p>
+<svg viewBox="0 0 90 66" role="img" aria-label="График скорости от времени" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M11.00 9.00L11.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M19.00 9.00L19.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M27.00 9.00L27.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M35.00 9.00L35.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M43.00 9.00L43.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M51.00 9.00L51.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M59.00 9.00L59.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M67.00 9.00L67.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M75.00 9.00L75.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 9.00L75.00 9.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 17.00L75.00 17.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 25.00L75.00 25.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 33.00L75.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 41.00L75.00 41.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 49.00L75.00 49.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 57.00L75.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11 57L11 7.36" fill="none" stroke="#222" stroke-width="0.8"/><path d="M11 4L12.41 7.36L9.59 7.36Z" fill="#222"/><path d="M11 57L77.64 57" fill="none" stroke="#222" stroke-width="0.8"/><path d="M81 57L77.64 58.41L77.64 55.59Z" fill="#222"/><text x="19" y="6" font-size="4" text-anchor="middle" fill="#222">v, м/с</text><text x="80" y="54.6" font-size="4" text-anchor="middle" fill="#222">t, с</text><text x="6.5" y="50.4" font-size="3.6" text-anchor="middle" fill="#222">2</text><text x="6.5" y="42.4" font-size="3.6" text-anchor="middle" fill="#222">4</text><text x="6.5" y="34.4" font-size="3.6" text-anchor="middle" fill="#222">6</text><text x="6.5" y="26.4" font-size="3.6" text-anchor="middle" fill="#222">8</text><text x="6.5" y="18.4" font-size="3.6" text-anchor="middle" fill="#222">10</text><text x="6.5" y="10.4" font-size="3.6" text-anchor="middle" fill="#222">12</text><text x="7.5" y="58.4" font-size="3.6" text-anchor="middle" fill="#222">0</text><text x="19" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">1</text><text x="27" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">2</text><text x="35" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">3</text><text x="43" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">4</text><text x="51" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">5</text><text x="59" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">6</text><text x="67" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">7</text><text x="75" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">8</text><path d="M11.00 49.00L51.00 9.00" fill="none" stroke="#c62828" stroke-width="0.9"/><text x="54.5" y="8" font-size="4.4" text-anchor="middle" fill="#c62828">1</text><path d="M11.00 9.00L59.00 57.00" fill="none" stroke="#1565c0" stroke-width="0.9"/><text x="62.5" y="56" font-size="4.4" text-anchor="middle" fill="#1565c0">2</text><path d="M11.00 33.00L67.00 33.00" fill="none" stroke="#2e7d32" stroke-width="0.9"/><text x="70.5" y="32" font-size="4.4" text-anchor="middle" fill="#2e7d32">3</text></svg>
+  <ul>
+    <li>1 – разгон: за 5 с скорость выросла с 2 до 12 м/с, a = 2 м/с².</li>
+    <li>2 – торможение: за 6 с скорость упала с 12 м/с до нуля, a = −2 м/с².</li>
+    <li>3 – скорость постоянна, a = 0.</li>
+  </ul>
+  <p>Площадь под графиком равна перемещению. Для первого графика это трапеция: (2 + 12) : 2 · 5 = 35 м.</p>
+  <figure>
+    <img src="ravnouskorennoe-dvizhenie.webp" width="1200" height="800" alt="Листы по физике: памятка «Равноускоренное движение», графики скорости, тормозной путь" loading="lazy">
+    <figcaption>Памятка, графики и таблицы печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="tormoz">Тормозной путь</h2>
+  <p>До полной остановки тело проходит s = v<sub>0</sub>² : (2 · a), где a – ускорение по величине. Скорость стоит в квадрате: едем вдвое быстрее – тормозной путь вчетверо длиннее.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Скорость, км/ч</th><th>Сухо, a = 5</th><th>Снег, a = 2</th><th>Лёд, a = 1</th></tr></thead>
+    <tbody>
+      <tr><td>36</td><td>10 м</td><td>25 м</td><td>50 м</td></tr>
+      <tr><td>54</td><td>22,5 м</td><td>56,25 м</td><td>112,5 м</td></tr>
+      <tr><td>72</td><td>40 м</td><td>100 м</td><td>200 м</td></tr>
+      <tr><td>90</td><td>62,5 м</td><td>156,3 м</td><td>312,5 м</td></tr>
+      <tr><td>108</td><td>90 м</td><td>225 м</td><td>450 м</td></tr>
+    </tbody>
+  </table></div>
+  <p>К этому прибавляют путь за время реакции водителя: за секунду при 72 км/ч машина проедет ещё 20 м.</p>
+  <h2 id="padenie">Свободное падение</h2>
+  <p>Если воздух не мешает, все тела падают с одним ускорением g = 9,8 м/с². В задачах его часто округляют до 10. Формулы те же, только вместо a пишут g, а вместо s – высоту h.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Высота, с которой упало тело</td><td>h = g · t² : 2</td></tr>
+      <tr><td>Время падения</td><td>t = √(2 · h : g)</td></tr>
+      <tr><td>Скорость у земли</td><td>v = g · t</td></tr>
+      <tr><td>Высота броска вверх</td><td>h = v<sub>0</sub>² : (2 · g)</td></tr>
+      <tr><td>Время подъёма</td><td>t = v<sub>0</sub> : g</td></tr>
+    </tbody>
+  </table></div>
+  <p>Камень упал с высоты 45 м, g = 10 м/с²:</p>
+  <ol>
+    <li>h = g · t² : 2, значит, t = √(2 · h : g)</li>
+    <li>t = √(2 · 45 : 10) = 3 с</li>
+    <li>Скорость у земли: v = g · t = 10 · 3 = 30 м/с</li>
+  </ol>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Автомобиль ехал со скоростью 72 км/ч и начал тормозить с ускорением 5 м/с². Сколько времени и метров нужно до остановки?</p>
+  <ol>
+    <li>v<sub>0</sub> = 72 км/ч = 20 м/с, v = 0, a = −5 м/с²</li>
+    <li>t = (v − v<sub>0</sub>) : a = (0 − 20) : (−5) = 4 с</li>
+    <li>s = v<sub>0</sub> · t + a · t² : 2 = 20 · 4 + (−5) · 4² : 2 = 40 м</li>
+  </ol>
+  <p><b>2.</b> Санки съезжают с горы длиной 36 м с ускорением 2 м/с². Сколько времени займёт спуск?</p>
+  <ol>
+    <li>v² = v<sub>0</sub>² + 2 · a · s = 0² + 2 · 2 · 36 = 144</li>
+    <li>v = 12 м/с</li>
+    <li>t = (v − v<sub>0</sub>) : a = (12 − 0) : 2 = 6 с</li>
+  </ol>
+  <p><b>3.</b> Координата тела меняется по закону x = 5 + 3t + 2t². Найдите начальную скорость, ускорение и скорость через 4 с.</p>
+  <ol>
+    <li>Сравниваем с x = x<sub>0</sub> + v<sub>0</sub> · t + a · t² : 2</li>
+    <li>v<sub>0</sub> = 3 м/с; a : 2 = 2, значит, a = 4 м/с²</li>
+    <li>v = 3 + 4 · 4 = 19 м/с</li>
+  </ol>
+  <p><b>4.</b> Мимо стоящей машины проехал велосипедист, его скорость 10 м/с. Машина сразу тронулась с ускорением 2,5 м/с². Когда она его догонит?</p>
+  <ol>
+    <li>Пути равны: 10 · t = 2,5 · t² : 2</li>
+    <li>Делим на t: 10 = 1,25 · t</li>
+    <li>t = 8 с, оба проедут по 80 м</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, графики скорости, таблицы, задачи, бланк лабораторной и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="ravnouskorennoe-dvizhenie-pamyatka"><a href="ravnouskorennoe-dvizhenie-pamyatka.pdf" download><img src="ravnouskorennoe-dvizhenie-pamyatka.webp" width="480" height="679" alt="Равноускоренное движение, памятка: Формулы скорости, пути, падения" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-grafiki"><a href="ravnouskorennoe-dvizhenie-grafiki.pdf" download><img src="ravnouskorennoe-dvizhenie-grafiki.webp" width="480" height="679" alt="Прочитай график скорости: Четыре графика v(t) с ответами" loading="lazy"><span>Прочитай график</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-postroy-grafik"><a href="ravnouskorennoe-dvizhenie-postroy-grafik.pdf" download><img src="ravnouskorennoe-dvizhenie-postroy-grafik.webp" width="480" height="679" alt="Построй график скорости: Четыре уравнения и пустые оси" loading="lazy"><span>Построй график</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-tablica"><a href="ravnouskorennoe-dvizhenie-tablica.pdf" download><img src="ravnouskorennoe-dvizhenie-tablica.webp" width="480" height="679" alt="Равноускоренное движение: таблица: 11 строк: три величины из пяти" loading="lazy"><span>Заполни таблицу</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-tormoznoy-put"><a href="ravnouskorennoe-dvizhenie-tormoznoy-put.pdf" download><img src="ravnouskorennoe-dvizhenie-tormoznoy-put.webp" width="480" height="679" alt="Тормозной путь автомобиля: Сухая дорога, снег и лёд" loading="lazy"><span>Тормозной путь</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-svobodnoe-padenie"><a href="ravnouskorennoe-dvizhenie-svobodnoe-padenie.pdf" download><img src="ravnouskorennoe-dvizhenie-svobodnoe-padenie.webp" width="480" height="679" alt="Свободное падение: таблица: Скорость и путь за 1–8 секунд" loading="lazy"><span>Свободное падение</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-zadachi"><a href="ravnouskorennoe-dvizhenie-zadachi.pdf" download><img src="ravnouskorennoe-dvizhenie-zadachi.webp" width="480" height="679" alt="Задачи на равноускоренное движение: Восемь задач с решением" loading="lazy"><span>Задачи, 9 класс</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-zadachi-2"><a href="ravnouskorennoe-dvizhenie-zadachi-2.pdf" download><img src="ravnouskorennoe-dvizhenie-zadachi-2.webp" width="480" height="679" alt="Задачи: падение, бросок, погоня: Шесть задач с решением" loading="lazy"><span>Задачи посложнее</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-opyt"><a href="ravnouskorennoe-dvizhenie-opyt.pdf" download><img src="ravnouskorennoe-dvizhenie-opyt.webp" width="480" height="679" alt="Опыт: измерь ускорение шарика: Бланк лабораторной с таблицей" loading="lazy"><span>Лабораторная работа</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-kartochki"><a href="ravnouskorennoe-dvizhenie-kartochki.pdf" download><img src="ravnouskorennoe-dvizhenie-kartochki.webp" width="480" height="679" alt="Карточки: равноускоренное движение: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-verno"><a href="ravnouskorennoe-dvizhenie-verno.pdf" download><img src="ravnouskorennoe-dvizhenie-verno.webp" width="480" height="679" alt="Верно или неверно: ускорение: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-samostoyatelnaya"><a href="ravnouskorennoe-dvizhenie-samostoyatelnaya.pdf" download><img src="ravnouskorennoe-dvizhenie-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: ускорение и путь: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="ravnouskorennoe-dvizhenie-kontrolnaya"><a href="ravnouskorennoe-dvizhenie-kontrolnaya.pdf" download><img src="ravnouskorennoe-dvizhenie-kontrolnaya.webp" width="480" height="679" alt="Контрольная: равноускоренное движение: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Подставляют скорость в км/ч, а время в секундах.</li>
+    <li>Забывают минус у ускорения при торможении.</li>
+    <li>Не возводят время в квадрат в формуле пути.</li>
+    <li>Умножают конечную скорость на время. Так можно делать только при равномерном движении.</li>
+    <li>Считают, что в верхней точке броска ускорение равно нулю. Нулю равна только скорость.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какое движение называют равноускоренным?</h3>
+  <p>Движение с постоянным ускорением: за равные промежутки времени скорость меняется одинаково.</p>
+  <h3>Как найти ускорение?</h3>
+  <p>Из конечной скорости вычесть начальную и разделить на время: a = (v − v<sub>0</sub>) : t.</p>
+  <h3>Чем равноускоренное движение отличается от равномерного?</h3>
+  <p>При равномерном скорость постоянна, ускорение равно нулю. При равноускоренном скорость всё время меняется.</p>
+  <h3>Торможение – это равноускоренное движение?</h3>
+  <p>Да, если ускорение постоянно. Иногда его называют равнозамедленным, а формулы те же.</p>
+  <h3>Зависит ли ускорение падения от массы?</h3>
+  <p>Нет. Без воздуха тяжёлые и лёгкие тела падают одинаково.</p>
+  <p>Рядом: <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../impuls-tela/">импульс тела</a>, <a href="../sila-tyazhesti/">сила тяжести</a>, <a href="../mehanicheskaya-rabota/">механическая работа</a>, <a href="../zadachi-na-dvizhenie/">задачи на движение</a>, <a href="../formuly-po-fizike/">формулы по физике</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку и лист «Прочитай график»: графики часто встречаются на экзамене.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/uskorenie-stranica.js"></script>
+</body>
+</html>
