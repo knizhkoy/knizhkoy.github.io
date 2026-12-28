@@ -5,7 +5,8 @@ import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 
 import { posix } from 'node:path';
 
 const PDF = '../knizhkoy-pdf/';
-const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'matematicheskie-raskraski'];
+const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'matematicheskie-raskraski',
+  'cepi-pitaniya', 'podelki-na-8-marta', 'proekt-professii', 'semeynye-tradicii', 'prirodnye-zony', 'proekt-moya-semya', 'rebusy', 'proekt-krasnaya-kniga', 'professii-dlya-detey', 'razvitie-rechi'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

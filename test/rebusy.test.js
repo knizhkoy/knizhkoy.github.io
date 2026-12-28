@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { kartinki, narisovat, nepohozhiy, norm, prochitat, razbor, sostavit, varianty, zapis } from '../site/js/engine/rebus.js';
 import { chtoNarisovano, listy, otvety, poyasnit, verno, W } from '../site/js/engine/rebus-list.js';
 import { shirina } from '../site/js/engine/shirina.js';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 import { LISTY, zagolovok } from '../scripts/lib/rebusy.mjs';
 
 const chitat = (p) => readFileSync(new URL(`../site/shablony/${p}`, import.meta.url), 'utf8');
@@ -37,7 +38,7 @@ test('листы: всё внутри полей, клеток столько, �
 
 test('на странице есть карточка каждого листа, в игре все слова', () => {
   const html = chitat('rebusy/index.html'); const igra = JSON.parse(chitat('rebusy/rebusy.json'));
-  for (const l of LISTY) for (const f of [`rebusy-${l.id}.pdf`, `rebusy-${l.id}-chb.pdf`]) assert.equal(html.split(`href="${f}"`).length, 2, f);
+  for (const l of LISTY) for (const f of [`rebusy-${l.id}.pdf`, `rebusy-${l.id}-chb.pdf`]) { assert.equal(html.split(`href="../../pdf/rebusy/${f}"`).length, 2, f); assert.ok(est(new URL(`../site/pdf/rebusy/${f}`, import.meta.url)), f); }
   assert.equal(Object.values(igra).flat().length, LISTY.reduce((n, l) => n + l.rebusy.length, 0));
   for (const [slovo, z] of Object.values(igra).flat()) assert.ok(verno({ slovo, chasti: razbor(z) }), slovo);
   const v = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);

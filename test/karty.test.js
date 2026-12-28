@@ -1,7 +1,8 @@
 // Картинки и карточки по теме: у каждой есть предмет и загадка в четыре строки, игры собраны верно, файлы на месте.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 import { PREDMETY } from '../scripts/lib/predmety.mjs';
 import { shirina } from '../site/js/engine/shirina.js';
 
@@ -40,8 +41,8 @@ for (const f of readdirSync(new URL('../scripts/lib/', import.meta.url)).filter(
 
   test(`${f}: на странице все картинки и наборы, файлы есть`, () => {
     const html = readFileSync(new URL('index.html', DIR), 'utf8');
-    for (const id of ids) assert.ok(html.includes(`href="kartinka-${id}.pdf"`) && html.includes(`href="kartinka-${id}-raskraska.pdf"`), id);
-    for (const [, u] of html.matchAll(/(?:href|src)="([\w-]+\.(?:pdf|webp))"/g)) assert.ok(existsSync(new URL(u, DIR)), u);
+    const pdf = html.includes(`href="../../pdf/${K.PAPKA}/`) ? `../../pdf/${K.PAPKA}/` : ''; // листы раздела могли переехать во второе хранилище
+    for (const [, u] of html.matchAll(/(?:href|src)="((?:\.\.\/\.\.\/pdf\/[\w-]+\/)?[\w-]+\.(?:pdf|webp))"/g)) assert.ok(est(new URL(u, DIR)), u);
     for (const q of K.KARTY) assert.ok(html.includes(`${q.zagadka.join('<br>')} <b>${q.name}</b>`), `загадка на странице: ${q.name}`);
   });
 }

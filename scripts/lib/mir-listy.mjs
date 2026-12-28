@@ -63,7 +63,20 @@ export const TYPES={
  'formy-zemnoy-poverhnosti-2-klass':['table','cards','quiz','match'],
  'vodnye-bogatstva-2-klass':['table','cards','quiz','match'],
  'orientirovanie-na-mestnosti-2-klass':['table','cards','quiz','match'],
- 'moskovskiy-kreml-2-klass':['table','cards','quiz','match']
+ 'moskovskiy-kreml-2-klass':['table','cards','quiz','match'],
+ 'emocii-dlya-detey':['table','bw','cards','match','quiz'],
+ 'nashi-blizhayshie-sosedi-3-klass':['table','cards','quiz','match'],
+ 'gorod-na-neve-2-klass':['table','cards','quiz','match'],
+ 'zhizn-drevnih-slavyan-4-klass':['table','cards','quiz','match'],
+ 'otechestvennaya-voyna-1812-goda-4-klass':['table','cards','quiz','match'],
+ 'ekaterina-velikaya-4-klass':['table','cards','quiz','match'],
+ 'rossiya-na-karte-2-klass':['table','cards','quiz','match'],
+ 'velikaya-otechestvennaya-voyna-4-klass':['table','cards','quiz','match'],
+ 'puteshestvie-po-materikam-2-klass':['table','cards','quiz','match'],
+ 'goroda-geroi':['table','cards','quiz','match'],
+ 'ekonomika-rodnogo-kraya':['table','bw','cards','match','quiz'],
+ 'goroda-rossii':['table','bw','cards','match','quiz'],
+ 'strany-mira-proekt':['table','bw','cards','match','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

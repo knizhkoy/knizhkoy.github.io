@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 import { CEPI, EDYAT, MESTA, NELZYA, PITANIE, SVYAZI, ZV, edoki, kartinka, nachala, obyasnit, propusk, sOshibkoy, svyaziMesta } from '../site/js/engine/cepi.js';
 import { listCepi, listKartochek } from '../site/js/engine/cepi-list.js';
 import { NABORY_LISTOV, OSHIBKI, PARY, SET_STRELKI, VSTAV } from '../scripts/lib/cepi-listy.mjs';
@@ -75,7 +76,7 @@ test('Листы: задания по верным связям, у соедин
     for (const [, d] of PARY) if (d !== b) assert.ok(!vse.has(`${ZV[a].k} ${ZV[d].k}`), `подходит и ${ZV[a].n} → ${ZV[d].n}`);
   }
   assert.ok(VSTAV.length === 9 && OSHIBKI.length === 10);
-  for (const { id, n, alt, t } of NABORY_LISTOV['cepi-pitaniya'].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && existsSync(new URL(`${id}.${r}`, PAPKA)), `${id}.${r}`);
+  for (const { id, n, alt, t } of NABORY_LISTOV['cepi-pitaniya'].LISTY) for (const r of ['pdf', 'webp']) assert.ok(n && alt && t && est(new URL(r === 'pdf' ? `../../pdf/cepi-pitaniya/${id}.pdf` : `${id}.${r}`, PAPKA)), `${id}.${r}`);
   const html = readFileSync(new URL('index.html', PAPKA), 'utf8');
   for (const [, src] of html.matchAll(/<img[^>]* src="([^"]+)"/g)) assert.ok(existsSync(new URL(src, PAPKA)), src);
   for (const [, n] of html.matchAll(/data-cep="(\d+)"/g)) assert.ok(CEPI[n], n);
