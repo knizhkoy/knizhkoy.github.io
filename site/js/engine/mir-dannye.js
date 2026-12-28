@@ -131,6 +131,7 @@ export const PAGES={
  'stroenie-semeni':'Строение семени',
  'stroenie-atmosfery':'Строение атмосферы',
  'stroenie-glaza':'Строение глаза',
- 'gidrosfera':'Гидросфера'
+ 'gidrosfera':'Гидросфера',
+ 'stroenie-steblya':'Строение стебля'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
