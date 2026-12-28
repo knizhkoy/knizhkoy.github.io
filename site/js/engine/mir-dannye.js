@@ -109,6 +109,9 @@ export const PAGES={
  'imya-sushchestvitelnoe':'Имя существительное',
  'glagol':'Глагол',
  'predlogi':'Предлоги',
- 'imya-chislitelnoe':'Имя числительное'
+ 'imya-chislitelnoe':'Имя числительное',
+ 'slozhnosochinennoe-predlozhenie':'Сложносочинённое предложение',
+ 'klimaticheskie-poyasa':'Климатические пояса',
+ 'pryamaya-rech':'Прямая речь'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

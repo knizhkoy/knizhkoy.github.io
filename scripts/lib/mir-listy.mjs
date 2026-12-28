@@ -117,7 +117,10 @@ export const TYPES={
  'imya-sushchestvitelnoe':['table','bw','cards','quiz'],
  'glagol':['table','bw','cards','quiz'],
  'predlogi':['table','bw','cards','quiz'],
- 'imya-chislitelnoe':['table','bw','cards','quiz']
+ 'imya-chislitelnoe':['table','bw','cards','quiz'],
+ 'slozhnosochinennoe-predlozhenie':['table','bw','cards','quiz'],
+ 'klimaticheskie-poyasa':['table','cards','quiz','match'],
+ 'pryamaya-rech':['table','bw','cards','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

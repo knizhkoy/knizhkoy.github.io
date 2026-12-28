@@ -60,11 +60,13 @@ const otvet = (x) => (x.vid === 'pary' ? x.levo.map((s, i) => `${s} – ${x.prav
 const abzac = (s, z = 4.8, b = false, shag = z * 1.28) => { const a = po(s, W, z, b); return { h: a.length * shag, risuy: (y) => a.map((q, i) => t(q, L, y + i * shag, z, b)) }; };
 
 export const rabochiy = (u) => listami(shapka(u.list.title, ''), u.list.zadaniya.map((x, i) => VID[x.vid](x, i + 1)), 6.5);
-const testVarianta = (u, tema, v) => listami(shapka(`Проверочный тест: ${tema}`, `Вариант ${v + 1}. Обведите букву верного ответа`), u.test[v].map((q, i) => {
-  const a = po(`${i + 1}. ${q.q}`, W, 4.8, true), o = q.options.map((s, k) => `${'абв'[k]}) ${s}`), odna = o.reduce((n, s) => n + shirina(s, 4.8) + 10, 0) <= W;
-  const r = odna ? [] : o.map((s) => po(s, W - 6, 4.8)), h = a.length * 6 + (odna ? 6 : r.reduce((n, s) => n + s.length, 0) * 5.8);
-  return { h, risuy: (y) => { const out = a.map((s, k) => t(s, L, y + k * 6, 4.8, true)); let yy = y + a.length * 6, x = L + 4; if (odna) for (const s of o) { out.push(t(s, x, yy, 4.8)); x += shirina(s, 4.8) + 10; } else for (const s of r) for (const z of s) { out.push(t(z, L + 4, yy, 4.8)); yy += 5.8; } return out; } };
-}), 4.2);
+const testKrupno = (u, tema, v, m) => { const z = 4.8 * m, S = 6 * m, O = 5.8 * m; return listami(shapka(`Проверочный тест: ${tema}`, `Вариант ${v + 1}. Обведите букву верного ответа`), u.test[v].map((q, i) => {
+  const a = po(`${i + 1}. ${q.q}`, W, z, true), o = q.options.map((s, k) => `${'абв'[k]}) ${s}`), odna = o.reduce((n, s) => n + shirina(s, z) + 10, 0) <= W;
+  const r = odna ? [] : o.map((s) => po(s, W - 6, z)), h = a.length * S + (odna ? S : r.reduce((n, s) => n + s.length, 0) * O);
+  return { h, risuy: (y) => { const out = a.map((s, k) => t(s, L, y + k * S, z, true)); let yy = y + a.length * S, x = L + 4; if (odna) for (const s of o) { out.push(t(s, x, yy, z)); x += shirina(s, z) + 10; } else for (const s of r) for (const q of s) { out.push(t(q, L + 4, yy, z)); yy += O; } return out; } };
+}), 4.2); };
+/** Тест: если десять вопросов не входят на один лист, шрифт чуть меньше (до 4 мм), чтобы не печатать второй. */
+const testVarianta = (u, tema, v) => { for (const m of [1, .95, .9, .85]) { const r = testKrupno(u, tema, v, m); if (r.length === 1) return r; } return testKrupno(u, tema, v, 1); };
 export const otvety = (u, tema) => listami(shapka(`Ответы: ${tema}`, 'Для взрослых. Свои слова ребёнка, верные по смыслу, тоже засчитывайте', false), [
   abzac('Рабочий лист', 5.4, true), ...u.list.zadaniya.map((x, i) => abzac(`${i + 1}. ${otvet(x)}`, 4.4)),
   ...u.test.flatMap((v, k) => [abzac(`Тест, вариант ${k + 1}`, 5.4, true), abzac(v.map((q, i) => `${i + 1}${'абв'[q.options.indexOf(q.answer)]}`).join(', '), 5), abzac(v.map((q, i) => `${i + 1}. ${q.explanation}`).join(' '), 4.1)]),
