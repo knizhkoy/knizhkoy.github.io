@@ -40,7 +40,7 @@ export function find(list, query) {
       const inRest = words.filter((w) => !hit(t, w) && (hit(slova(x.w), w) || hit(slova(x.g), w))).length;
       // Из равных разделов первым — с названием короче: он общий, остальные — его части
       const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) - t.filter((w) => !SKIP.has(w)).length / 100 : x.p === 1 ? 0.5 : x.p === 4 && words.length === 1 ? -0.05 : 0;
-      return { x, score: base + inTitle * 3 + inRest + (plain ? (inRest ? 2.1 : 0.1) : 0) + (shablon && t.some((v) => v.startsWith('шаблон')) ? 0.2 : 0) + (x.o ? 0.16 : celikom.every((w) => t.includes(w)) ? 0.15 : 0), miss: words.length - inTitle - inRest, i };
+      return { x, score: base + inTitle * 3 + inRest + (plain ? (inRest ? 2.1 : 0.1) : 0) + (shablon && t.some((v) => v.startsWith('шаблон')) ? 0.2 : 0) + (x.o ? 0.2 : celikom.every((w) => t.includes(w)) ? 0.15 : 0), miss: words.length - inTitle - inRest, i };
     })
     .filter((r) => r.miss <= words.length / 2 && r.miss < words.length);
   const best = Math.min(...hits.map((r) => r.miss));

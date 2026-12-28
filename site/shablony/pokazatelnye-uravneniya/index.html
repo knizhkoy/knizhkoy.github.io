@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Показательные уравнения – решение онлайн, примеры с ответами | Книжкой</title>
+<meta name="description" content="Показательные уравнения: калькулятор с решением по шагам, одно основание, замена, вынесение за скобку, тренажёр и листы А4 для 10–11 классов.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/pokazatelnye-uravneniya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/pokazatelnye-uravneniya/">
+<meta property="og:title" content="Показательные уравнения – решение онлайн, примеры с ответами">
+<meta property="og:description" content="Показательные уравнения: калькулятор с решением по шагам, одно основание, замена, вынесение за скобку, тренажёр и листы А4 для 10–11 классов.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-pokazatelnye-uravneniya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Показательные уравнения: решение онлайн и примеры","item":"https://xn--f1adebcpk.xn--p1ai/shablony/pokazatelnye-uravneniya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Показательные уравнения: решение онлайн и примеры</h1>
+  <p>Показательное уравнение – это уравнение, где неизвестное стоит в показателе степени: 2<sup>x</sup> = 8. Впишите своё уравнение, и программа решит его по шагам. Она умеет приводить к одному основанию, делать замену и выносить степень за скобку.</p>
+  <p>Сразу к нужному: <a href="#reshit">решить уравнение</a>, <a href="#pravilo">главное правило</a>, <a href="#osnovanie">одно основание</a>, <a href="#skobka">вынести за скобку</a>, <a href="#zamena">замена</a>, <a href="#odnorodnye">однородные</a>, <a href="#logarifm">логарифм</a>, <a href="#neravenstva">неравенства</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="pu">
+  <h2 id="reshit">Калькулятор показательных уравнений</h2>
+  <p>Показатель пишите как обычно: 3x − 1, x/2, x^2 − 5x + 6. Дробь – через косую черту: 1/3.</p>
+  <div class="sostav">
+    <div class="pa-polya"><label style="grid-column:1/-1">Вид уравнения <select id="pu-tip"><option value="o" selected>степень = число или другая степень</option><option value="z">замена: A · a²ˣ + B · aˣ + C = 0</option><option value="v">сумма степеней: P · aˣ⁺ᵐ + Q · aˣ⁺ⁿ = число</option></select></label></div><div id="pu-b-o"><div class="pa-polya"><label>Основание слева <input id="pu-o-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="text"></label><label>Показатель слева <input id="pu-o-p" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3x-1" inputmode="text"></label><label>Число справа <input id="pu-o-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="32" inputmode="text"></label><label>Показатель справа (можно пусто) <input id="pu-o-q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label></div></div><div id="pu-b-z" hidden><div class="pa-polya"><label>Основание a <input id="pu-z-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="text"></label><label>A <input id="pu-z-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label><label>B <input id="pu-z-B" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-5" inputmode="text"></label><label>C <input id="pu-z-C" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="text"></label></div></div><div id="pu-b-v" hidden><div class="pa-polya"><label>Основание a <input id="pu-v-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label><label>P <input id="pu-v-P" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label><label>m <input id="pu-v-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="text"></label><label>Q <input id="pu-v-Q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-1" inputmode="text"></label><label>n <input id="pu-v-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="text"></label><label>Число справа <input id="pu-v-C" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="72" inputmode="text"></label></div></div>
+    <div class="sk-primery" id="pu-primery"><button type="button" class="btn" data-t="o;2;3x-1;32;">2^(3x−1) = 32</button><button type="button" class="btn" data-t="o;4;x;8;">4^x = 8</button><button type="button" class="btn" data-t="o;4;x+1;8;x-2">4^(x+1) = 8^(x−2)</button><button type="button" class="btn" data-t="o;3;x^2-3x;1/9;">3^(x²−3x) = 1/9</button><button type="button" class="btn" data-t="o;2;x;3;">2^x = 3</button><button type="button" class="btn" data-t="o;2;x;-4;">2^x = −4</button><button type="button" class="btn" data-t="z;2;1;-5;4">4^x − 5·2^x + 4 = 0</button><button type="button" class="btn" data-t="v;3;1;2;-1;0;72">3^(x+2) − 3^x = 72</button></div>
+    <div id="pu-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:24em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="pu-uroven"><option value="0" selected>все подряд</option><option value="1">простейшие</option><option value="2">показатель kx + m</option><option value="3">разные основания</option><option value="4">степени в обеих частях</option><option value="5">x² в показателе</option><option value="6">замена t</option><option value="7">вынести за скобку</option><option value="8">верно – неверно</option></select></label><div id="pu-quiz"></div></div>
+</div>
+  <figure>
+    <img src="pokazatelnye-uravneniya.webp" width="1200" height="800" alt="Листы по алгебре: показательные уравнения, памятка и таблица степеней" loading="lazy">
+    <figcaption>Памятка, таблица степеней и уравнения печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="pravilo">Главное правило</h2>
+  <p class="sk-formula">если a<sup>m</sup> = a<sup>n</sup>, то m = n</p>
+  <p>Правило работает при a > 0 и a ≠ 1. Поэтому первый шаг почти всегда один: записать обе части степенями одного числа.</p>
+  <p>Степень положительного числа всегда больше нуля. Уравнения 2<sup>x</sup> = −4 и 2<sup>x</sup> = 0 корней не имеют.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Число</th><th>Степень</th><th>Число</th><th>Степень</th></tr></thead>
+    <tbody>
+      <tr><td>4, 8, 16, 32, 64</td><td>2<sup>2</sup>, 2<sup>3</sup>, 2<sup>4</sup>, 2<sup>5</sup>, 2<sup>6</sup></td><td>1/2, 1/4, 1/8</td><td>2<sup>−1</sup>, 2<sup>−2</sup>, 2<sup>−3</sup></td></tr>
+      <tr><td>9, 27, 81, 243</td><td>3<sup>2</sup>, 3<sup>3</sup>, 3<sup>4</sup>, 3<sup>5</sup></td><td>1/3, 1/9, 1/27</td><td>3<sup>−1</sup>, 3<sup>−2</sup>, 3<sup>−3</sup></td></tr>
+      <tr><td>25, 125, 625</td><td>5<sup>2</sup>, 5<sup>3</sup>, 5<sup>4</sup></td><td>0,2; 0,04</td><td>5<sup>−1</sup>, 5<sup>−2</sup></td></tr>
+      <tr><td>1</td><td>a<sup>0</sup></td><td>√2, √3</td><td>2<sup>1/2</sup>, 3<sup>1/2</sup></td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="osnovanie">Приводим к одному основанию</h2>
+<h3>Простое уравнение</h3>
+  <ol>
+    <li>2<sup>3x − 1</sup> = 32</li>
+    <li>2<sup>3x − 1</sup> = 2<sup>5</sup></li>
+    <li>3x − 1 = 5</li>
+    <li>x = 2</li>
+  </ol>
+<h3>Основания разные, но родственные</h3>
+  <ol>
+    <li>4<sup>x + 1</sup> = 8<sup>x − 2</sup>. Оба числа – степени двойки.</li>
+    <li>2<sup>2(x + 1)</sup> = 2<sup>3(x − 2)</sup></li>
+    <li>2x + 2 = 3x − 6</li>
+    <li>x = 8</li>
+  </ol>
+<h3>Квадрат в показателе</h3>
+  <ol>
+    <li>3<sup>x² − 3x</sup> = 1/9</li>
+    <li>3<sup>x² − 3x</sup> = 3<sup>−2</sup></li>
+    <li>x² − 3x + 2 = 0</li>
+    <li>x₁ = 1, x₂ = 2</li>
+  </ol>
+  <p>Корни удобно подобрать по <a href="../teorema-vieta/">теореме Виета</a>.</p>
+  <h2 id="skobka">Выносим степень за скобку</h2>
+  <p>Способ для сумм, где показатели отличаются на число.</p>
+  <ol>
+    <li>3<sup>x + 2</sup> − 3<sup>x</sup> = 72</li>
+    <li>3<sup>x</sup> · (3<sup>2</sup> − 1) = 72</li>
+    <li>3<sup>x</sup> · 8 = 72, значит, 3<sup>x</sup> = 9</li>
+    <li>x = 2</li>
+  </ol>
+  <p>Выносите степень с меньшим показателем. Тогда в скобках останутся целые числа.</p>
+  <h2 id="zamena">Метод замены</h2>
+  <p>Если в уравнении есть и 4<sup>x</sup>, и 2<sup>x</sup>, вспомните: 4<sup>x</sup> = (2<sup>x</sup>)². Замена t = 2<sup>x</sup> даёт квадратное уравнение.</p>
+  <ol>
+    <li>4<sup>x</sup> − 5 · 2<sup>x</sup> + 4 = 0</li>
+    <li>t² − 5t + 4 = 0, где t > 0</li>
+    <li>t = 1 или t = 4</li>
+    <li>2<sup>x</sup> = 1, x = 0</li>
+    <li>2<sup>x</sup> = 4, x = 2</li>
+  </ol>
+  <p>Отрицательные t и ноль отбрасываем сразу. В уравнении 9<sup>x</sup> − 8 · 3<sup>x</sup> − 9 = 0 получится t = 9 и t = −1. Остаётся только 3<sup>x</sup> = 9, x = 2.</p>
+  <h2 id="odnorodnye">Однородные уравнения и одинаковые показатели</h2>
+  <p>Если показатели равны, а основания разные, делим обе части на одну из степеней: 2<sup>x</sup> = 5<sup>x</sup>, (2/5)<sup>x</sup> = 1, x = 0. Делить можно: степень не бывает нулём.</p>
+  <ol>
+    <li>3 · 4<sup>x</sup> − 5 · 6<sup>x</sup> + 2 · 9<sup>x</sup> = 0. Делим на 9<sup>x</sup>.</li>
+    <li>3 · (2/3)<sup>2x</sup> − 5 · (2/3)<sup>x</sup> + 2 = 0</li>
+    <li>t = (2/3)<sup>x</sup>: 3t² − 5t + 2 = 0, t = 1 или t = 2/3</li>
+    <li>x = 0 или x = 1</li>
+  </ol>
+  <h2 id="logarifm">Когда нужен логарифм</h2>
+  <p>Числа 2 и 3 нельзя записать степенями одного рационального числа. Тогда ответ – логарифм: 2<sup>x</sup> = 3, x = log<sub>2</sub> 3 ≈ 1,585.</p>
+  <p>Посчитать его можно на странице <a href="../logarifmy/">«Логарифмы»</a>. На экзамене ответ оставляют в виде log<sub>2</sub> 3.</p>
+  <h2 id="neravenstva">Показательные неравенства</h2>
+  <p>Приводим к одному основанию и сравниваем показатели. Если основание больше 1, знак сохраняется. Если меньше 1 – переворачивается.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Неравенство</th><th>Как решаем</th><th>Ответ</th></tr></thead>
+    <tbody>
+      <tr><td>2<sup>x</sup> > 8</td><td>2<sup>x</sup> > 2<sup>3</sup></td><td>x > 3</td></tr>
+      <tr><td>(1/2)<sup>x</sup> > 4</td><td>(1/2)<sup>x</sup> > (1/2)<sup>−2</sup></td><td>x < −2</td></tr>
+      <tr><td>3<sup>x</sup> > −5</td><td>степень больше нуля</td><td>x – любое</td></tr>
+      <tr><td>3<sup>x</sup> < 0</td><td>степень больше нуля</td><td>решений нет</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="listy">Показательные уравнения с ответами для печати</h2>
+  <p>Листы А4 для 10–11 классов и подготовки к ЕГЭ. Ответы – на последней странице файла.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="pokazatelnye-uravneniya-pamyatka"><a href="pokazatelnye-uravneniya-pamyatka.pdf" download><img src="pokazatelnye-uravneniya-pamyatka.webp" width="480" height="679" alt="Показательные уравнения: памятка: Шесть способов решения на одном листе" loading="lazy"><span>Памятка</span></a></li>
+    <li id="pokazatelnye-uravneniya-svoystva"><a href="pokazatelnye-uravneniya-svoystva.pdf" download><img src="pokazatelnye-uravneniya-svoystva.webp" width="480" height="679" alt="Свойства степеней для уравнений: Восемь формул и где они нужны" loading="lazy"><span>Свойства степеней</span></a></li>
+    <li id="pokazatelnye-uravneniya-tablica-stepeney"><a href="pokazatelnye-uravneniya-tablica-stepeney.pdf" download><img src="pokazatelnye-uravneniya-tablica-stepeney.webp" width="480" height="679" alt="Таблица степеней от 2 до 10: Показатели от 1 до 6" loading="lazy"><span>Таблица степеней</span></a></li>
+    <li id="pokazatelnye-uravneniya-predstav"><a href="pokazatelnye-uravneniya-predstav.pdf" download><img src="pokazatelnye-uravneniya-predstav.webp" width="480" height="679" alt="Представь число в виде степени: 20 чисел: целые и дроби" loading="lazy"><span>Число как степень</span></a></li>
+    <li id="pokazatelnye-uravneniya-prosteyshie"><a href="pokazatelnye-uravneniya-prosteyshie.pdf" download><img src="pokazatelnye-uravneniya-prosteyshie.webp" width="480" height="679" alt="Простейшие показательные уравнения: 20 уравнений с ответами" loading="lazy"><span>Простейшие</span></a></li>
+    <li id="pokazatelnye-uravneniya-lineynyy"><a href="pokazatelnye-uravneniya-lineynyy.pdf" download><img src="pokazatelnye-uravneniya-lineynyy.webp" width="480" height="679" alt="Показатель kx + m: 16 уравнений с одним основанием" loading="lazy"><span>Показатель kx + m</span></a></li>
+    <li id="pokazatelnye-uravneniya-raznye-osnovaniya"><a href="pokazatelnye-uravneniya-raznye-osnovaniya.pdf" download><img src="pokazatelnye-uravneniya-raznye-osnovaniya.webp" width="480" height="679" alt="Приведи к одному основанию: 16 уравнений, ответы дробные" loading="lazy"><span>К одному основанию</span></a></li>
+    <li id="pokazatelnye-uravneniya-obe-chasti"><a href="pokazatelnye-uravneniya-obe-chasti.pdf" download><img src="pokazatelnye-uravneniya-obe-chasti.webp" width="480" height="679" alt="Степени в обеих частях: 16 уравнений с разными основаниями" loading="lazy"><span>Обе части</span></a></li>
+    <li id="pokazatelnye-uravneniya-kvadrat"><a href="pokazatelnye-uravneniya-kvadrat.pdf" download><img src="pokazatelnye-uravneniya-kvadrat.webp" width="480" height="679" alt="Квадратный трёхчлен в показателе: 16 уравнений, до двух корней" loading="lazy"><span>x² в показателе</span></a></li>
+    <li id="pokazatelnye-uravneniya-zamena"><a href="pokazatelnye-uravneniya-zamena.pdf" download><img src="pokazatelnye-uravneniya-zamena.webp" width="480" height="679" alt="Показательные уравнения: замена: 16 уравнений, сводятся к квадратным" loading="lazy"><span>Замена t</span></a></li>
+    <li id="pokazatelnye-uravneniya-vynesenie"><a href="pokazatelnye-uravneniya-vynesenie.pdf" download><img src="pokazatelnye-uravneniya-vynesenie.webp" width="480" height="679" alt="Вынесение за скобку: 14 уравнений со сдвигом показателя" loading="lazy"><span>За скобку</span></a></li>
+    <li id="pokazatelnye-uravneniya-odnorodnye"><a href="pokazatelnye-uravneniya-odnorodnye.pdf" download><img src="pokazatelnye-uravneniya-odnorodnye.webp" width="480" height="679" alt="Однородные показательные уравнения: 14 уравнений: делим на степень" loading="lazy"><span>Однородные</span></a></li>
+    <li id="pokazatelnye-uravneniya-neravenstva"><a href="pokazatelnye-uravneniya-neravenstva.pdf" download><img src="pokazatelnye-uravneniya-neravenstva.webp" width="480" height="679" alt="Показательные неравенства: 16 неравенств с ответами" loading="lazy"><span>Неравенства</span></a></li>
+    <li id="pokazatelnye-uravneniya-oshibki"><a href="pokazatelnye-uravneniya-oshibki.pdf" download><img src="pokazatelnye-uravneniya-oshibki.webp" width="480" height="679" alt="Найди ошибку: показательные уравнения: Восемь неверных записей" loading="lazy"><span>Найди ошибку</span></a></li>
+    <li id="pokazatelnye-uravneniya-verno"><a href="pokazatelnye-uravneniya-verno.pdf" download><img src="pokazatelnye-uravneniya-verno.webp" width="480" height="679" alt="Верно или неверно: степени и уравнения: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="pokazatelnye-uravneniya-zadachi"><a href="pokazatelnye-uravneniya-zadachi.pdf" download><img src="pokazatelnye-uravneniya-zadachi.webp" width="480" height="679" alt="Задачи на показательный рост: Бактерии, распад, вклад, восемь задач" loading="lazy"><span>Задачи</span></a></li>
+    <li id="pokazatelnye-uravneniya-samostoyatelnaya"><a href="pokazatelnye-uravneniya-samostoyatelnaya.pdf" download><img src="pokazatelnye-uravneniya-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: показательные уравнения: Два варианта по пять уравнений" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="pokazatelnye-uravneniya-proverochnaya"><a href="pokazatelnye-uravneniya-proverochnaya.pdf" download><img src="pokazatelnye-uravneniya-proverochnaya.webp" width="480" height="679" alt="Проверочная: показательные уравнения: Два варианта посложнее, 10–11 классы" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Складывают показатели у суммы: 2<sup>x</sup> + 2<sup>x</sup> – это 2<sup>x + 1</sup>, а не 2<sup>2x</sup>.</li>
+    <li>Теряют скобки: 8<sup>x − 2</sup> = 2<sup>3(x − 2)</sup> = 2<sup>3x − 6</sup>, а не 2<sup>3x − 2</sup>.</li>
+    <li>Оставляют отрицательное t после замены.</li>
+    <li>Умножают основание на число: 3 · 3<sup>x</sup> = 3<sup>x + 1</sup>, а не 9<sup>x</sup>.</li>
+    <li>Пишут корень у 5<sup>x</sup> = 0. Его нет.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какие уравнения называют показательными?</h3>
+  <p>Те, где неизвестное стоит в показателе степени: 5<sup>x</sup> = 25, 2<sup>x + 1</sup> + 2<sup>x</sup> = 12.</p>
+  <h3>Чем они отличаются от степенных?</h3>
+  <p>В степенном неизвестное внизу: x³ = 8. В показательном – наверху: 2<sup>x</sup> = 8.</p>
+  <h3>Почему основание должно быть положительным?</h3>
+  <p>Отрицательное число нельзя возвести в любую дробную степень. Например, (−4)<sup>1/2</sup> среди действительных чисел не существует.</p>
+  <h3>Сколько корней бывает у показательного уравнения?</h3>
+  <p>У 2<sup>x</sup> = b один корень при b > 0 и ни одного при b ≤ 0. Если в показателе квадрат или нужна замена, корней может быть два.</p>
+  <h3>В каком классе проходят показательные уравнения?</h3>
+  <p>В 10 или 11 классе, перед логарифмами. Простейшие уравнения есть в первой части ЕГЭ, сложные – во второй.</p>
+  <p>Рядом: <a href="../logarifmy/">логарифмы</a>, <a href="../svoystva-stepeney/">свойства степеней</a>, <a href="../tablica-stepeney/">таблица степеней</a>, <a href="../teorema-vieta/">теорема Виета</a>, <a href="../neravenstva/">неравенства</a>, <a href="../trigonometricheskie-uravneniya/">тригонометрические уравнения</a>.</p>
+  <div class="cta">
+    <p>Повторите степени двойки, тройки и пятёрки по таблице. После этого большинство уравнений решается в две строки.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/pokaz-stranica.js"></script>
+</body>
+</html>
