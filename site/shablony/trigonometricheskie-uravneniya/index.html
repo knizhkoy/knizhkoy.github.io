@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тригонометрические уравнения – решить онлайн с решением | Книжкой</title>
+<meta name="description" content="Решить тригонометрическое уравнение онлайн: корни, круг, отбор на отрезке. Формулы, частные случаи, таблица арксинусов, задания с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/trigonometricheskie-uravneniya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/trigonometricheskie-uravneniya/">
+<meta property="og:title" content="Тригонометрические уравнения – решить онлайн с решением">
+<meta property="og:description" content="Решить тригонометрическое уравнение онлайн: корни, круг, отбор на отрезке. Формулы, частные случаи, таблица арксинусов, задания с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-trigonometricheskie-uravneniya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Тригонометрические уравнения","item":"https://xn--f1adebcpk.xn--p1ai/shablony/trigonometricheskie-uravneniya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Тригонометрические уравнения</h1>
+  <p>Тригонометрическое уравнение – это уравнение, где неизвестная стоит под знаком синуса, косинуса, тангенса или котангенса. Впишите своё: программа покажет корни на круге, решение по шагам и выберет корни на отрезке.</p>
+  <p>Сразу к нужному: <a href="#prostye">решить sin x = a</a>, <a href="#formuly">формулы корней</a>, <a href="#chastnye">частные случаи</a>, <a href="#slozhnye">квадратные и однородные</a>, <a href="#sam">тренажёр</a>, <a href="#sposoby">способы</a>, <a href="#arki">таблица арксинусов</a>, <a href="#otbor">отбор корней</a>, <a href="#listy">листы А4</a>.</p>
+<div id="trig-ur">
+  <h2 id="prostye">Решить простейшее уравнение онлайн</h2>
+  <p>Уравнение вида sin (kx + b) = a. Число можно писать с корнем и дробью: √3/2, −1/2, 0,3. Сдвиг и концы отрезка – через π или в градусах.</p>
+  <div class="sostav">
+    <div class="pa-polya"><label>Функция <select id="tu-f"><option value="sin" selected>sin</option><option value="cos">cos</option><option value="tg">tg</option><option value="ctg">ctg</option></select></label><label>Чему равна, a <input id="tu-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1/2" inputmode="text"></label><label>Число при x, k <input id="tu-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label><label>Сдвиг, b <input id="tu-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Отрезок от <input id="tu-p-ot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="text"></label><label>до <input id="tu-p-do" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2π" inputmode="text"></label></div>
+    <div class="sk-primery" id="tu-primery"><button type="button" class="btn" data-t="cos;-√2/2;1;">cos x = −√2/2</button><button type="button" class="btn" data-t="tg;√3;1;">tg x = √3</button><button type="button" class="btn" data-t="sin;√3/2;2;-π/6">sin (2x − π/6)</button><button type="button" class="btn" data-t="cos;0;3;">cos 3x = 0</button><button type="button" class="btn" data-t="sin;0,3;1;">sin x = 0,3</button><button type="button" class="btn" data-t="sin;2;1;">sin x = 2</button></div>
+    <div id="tu-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:40em">Загружаем…</p></div>
+  </div>
+  <h2 id="formuly">Формулы корней</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Уравнение</th><th>Когда есть корни</th><th>Корни</th></tr></thead>
+    <tbody>
+      <tr><td>sin x = a</td><td>a от −1 до 1</td><td>x = (−1)<sup>n</sup> · arcsin a + πn</td></tr>
+      <tr><td>cos x = a</td><td>a от −1 до 1</td><td>x = ±arccos a + 2πn</td></tr>
+      <tr><td>tg x = a</td><td>всегда</td><td>x = arctg a + πn</td></tr>
+      <tr><td>ctg x = a</td><td>всегда</td><td>x = arcctg a + πn</td></tr>
+    </tbody>
+  </table></div>
+  <p>Здесь n – любое целое число: 0, 1, −1, 2, −2 и так далее. Каждое значение n даёт свой корень, поэтому корней бесконечно много.</p>
+  <p>Корни синуса удобно писать и двумя строками: x = arcsin a + 2πn и x = π − arcsin a + 2πn.</p>
+  <p>Минус у числа: arcsin (−a) = −arcsin a, arctg (−a) = −arctg a, но arccos (−a) = π − arccos a и arcctg (−a) = π − arcctg a.</p>
+  <h2 id="chastnye">Частные случаи: 0, 1 и −1</h2>
+  <div class="fz-spisok tu-dva"><div class="fz-k1"><b>sin x = 0</b><svg class="rt-ris" viewBox="10 3 80 78" role="img" aria-label="sin x = 0: точки 0 и π на круге"><path d="M17.06 42H82.94M50 74.94V9.06" transform="translate(0 0) scale(1)" fill="none" stroke="#8a8a8a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 42A27 27 0 1 0 77 42A27 27 0 1 0 23 42Z" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 42H77" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M74.66 42A2.34 2.34 0 1 0 79.34 42A2.34 2.34 0 1 0 74.66 42Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="84.96" y="39.35" font-size="7.8" textLength="4.423" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0</text><path d="M20.66 42A2.34 2.34 0 1 0 25.34 42A2.34 2.34 0 1 0 20.66 42Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="15.04" y="39.35" font-size="7.8" textLength="4.68" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">π</text></svg><p class="fz-b">x = πn</p></div><div class="fz-k1"><b>sin x = 1</b><svg class="rt-ris" viewBox="10 3 80 78" role="img" aria-label="sin x = 1: точки π/2 на круге"><path d="M17.06 42H82.94M50 74.94V9.06" transform="translate(0 0) scale(1)" fill="none" stroke="#8a8a8a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 42A27 27 0 1 0 77 42A27 27 0 1 0 23 42Z" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.7 15H74.3" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M47.66 15A2.34 2.34 0 1 0 52.34 15A2.34 2.34 0 1 0 47.66 15Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="59.44" y="11.96" font-size="7.8" textLength="12.285" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">π/2</text></svg><p class="fz-b">x = π/2 + 2πn</p></div><div class="fz-k1"><b>sin x = −1</b><svg class="rt-ris" viewBox="10 3 80 78" role="img" aria-label="sin x = −1: точки 3π/2 на круге"><path d="M17.06 42H82.94M50 74.94V9.06" transform="translate(0 0) scale(1)" fill="none" stroke="#8a8a8a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 42A27 27 0 1 0 77 42A27 27 0 1 0 23 42Z" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.7 69H74.3" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M47.66 69A2.34 2.34 0 1 0 52.34 69A2.34 2.34 0 1 0 47.66 69Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="61.54" y="77.66" font-size="7.8" textLength="16.708" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">3π/2</text></svg><p class="fz-b">x = −π/2 + 2πn</p></div><div class="fz-k1"><b>cos x = 0</b><svg class="rt-ris" viewBox="10 3 80 78" role="img" aria-label="cos x = 0: точки π/2 и 3π/2 на круге"><path d="M17.06 42H82.94M50 74.94V9.06" transform="translate(0 0) scale(1)" fill="none" stroke="#8a8a8a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 42A27 27 0 1 0 77 42A27 27 0 1 0 23 42Z" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 15V69" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M47.66 15A2.34 2.34 0 1 0 52.34 15A2.34 2.34 0 1 0 47.66 15Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="59.44" y="11.96" font-size="7.8" textLength="12.285" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">π/2</text><path d="M47.66 69A2.34 2.34 0 1 0 52.34 69A2.34 2.34 0 1 0 47.66 69Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="61.54" y="77.66" font-size="7.8" textLength="16.708" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">3π/2</text></svg><p class="fz-b">x = π/2 + πn</p></div><div class="fz-k1"><b>cos x = 1</b><svg class="rt-ris" viewBox="10 3 80 78" role="img" aria-label="cos x = 1: точки 0 на круге"><path d="M17.06 42H82.94M50 74.94V9.06" transform="translate(0 0) scale(1)" fill="none" stroke="#8a8a8a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 42A27 27 0 1 0 77 42A27 27 0 1 0 23 42Z" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M77 17.7V66.3" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M74.66 42A2.34 2.34 0 1 0 79.34 42A2.34 2.34 0 1 0 74.66 42Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="84.96" y="39.35" font-size="7.8" textLength="4.423" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">0</text></svg><p class="fz-b">x = 2πn</p></div><div class="fz-k1"><b>cos x = −1</b><svg class="rt-ris" viewBox="10 3 80 78" role="img" aria-label="cos x = −1: точки π на круге"><path d="M17.06 42H82.94M50 74.94V9.06" transform="translate(0 0) scale(1)" fill="none" stroke="#8a8a8a" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 42A27 27 0 1 0 77 42A27 27 0 1 0 23 42Z" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 17.7V66.3" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M20.66 42A2.34 2.34 0 1 0 25.34 42A2.34 2.34 0 1 0 20.66 42Z" transform="translate(0 0) scale(1)" fill="#b30062"/><text x="15.04" y="39.35" font-size="7.8" textLength="4.68" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">π</text></svg><p class="fz-b">x = π + 2πn</p></div></div>
+  <p>Синус – высота точки на круге, косинус – её сдвиг вправо или влево. Поэтому для синуса проводят горизонтальную линию, для косинуса – вертикальную.</p>
+  <h2 id="slozhnye">Решить квадратное или однородное уравнение</h2>
+  <p>Выберите вид и впишите коэффициенты. Коэффициент может быть с корнем: √3. Если слагаемого нет, поставьте 0.</p>
+  <div class="sostav">
+    <label>Вид уравнения <select id="tu-vid"><option value="s2s" selected>a sin² x + b sin x + c = 0</option><option value="c2c">a cos² x + b cos x + c = 0</option><option value="s2c">a sin² x + b cos x + c = 0</option><option value="c2s">a cos² x + b sin x + c = 0</option><option value="d2s">a cos 2x + b sin x + c = 0</option><option value="d2c">a cos 2x + b cos x + c = 0</option><option value="t2t">a tg² x + b tg x + c = 0</option><option value="odn">a sin x + b cos x = 0</option><option value="odn2">a sin² x + b sin x · cos x + c cos² x = 0</option><option value="vsp">a sin x + b cos x = c</option></select></label><div class="pa-polya po-tri"><label>a <input id="tu-sa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="text"></label><label>b <input id="tu-sb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label><label>c <input id="tu-sc" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="−1" inputmode="text"></label></div><div class="pa-polya"><label>Отрезок от <input id="tu-s-ot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="text"></label><label>до <input id="tu-s-do" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2π" inputmode="text"></label></div>
+    <div id="tu-sout" class="sostav-otvet" role="status"><p class="hint" style="min-height:38em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="tu-uroven"><option value="0" selected>все подряд</option><option value="1">наименьший положительный корень</option><option value="2">наибольший отрицательный корень</option><option value="3">сложный аргумент</option><option value="4">сколько корней на отрезке</option><option value="5">сводимые к квадратному</option><option value="6">корень вида cos πx/6</option></select></label><div id="tu-quiz"></div></div>
+</div>
+  <figure>
+    <img src="trigonometricheskie-uravneniya.webp" width="1200" height="800" alt="Листы с формулами, кругами и уравнениями" loading="lazy">
+    <figcaption>Формулы, круги и проверочные печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="sposoby">Как решать тригонометрические уравнения</h2>
+  <p>Любое уравнение сводят к простейшему. Способ подсказывает вид записи.</p>
+  <ul>
+    <li><b>Одна функция в квадрате и в первой степени</b> – замена: t = sin x, дальше квадратное уравнение.</li>
+    <li><b>sin² x вместе с cos x</b> – замените sin² x на 1 − cos² x, останется один косинус.</li>
+    <li><b>cos 2x вместе с sin x или cos x</b> – формула двойного угла: 1 − 2 sin² x или 2 cos² x − 1.</li>
+    <li><b>sin 2x вместе с sin x или cos x</b> – sin 2x = 2 sin x cos x, перенесите всё влево и вынесите множитель.</li>
+    <li><b>a sin x + b cos x = 0</b> – разделите на cos x, получится тангенс.</li>
+    <li><b>a sin x + b cos x = c</b> – разделите на √(a² + b²) и сверните в синус суммы.</li>
+    <li><b>Сумма синусов или косинусов</b> – преобразуйте в произведение: cos 3x + cos x = 2 cos 2x · cos x.</li>
+  </ul>
+  <h2 id="primery">Примеры с решением</h2>
+  <div class="fz-spisok"><div class="fz-k1"><b>2 sin² x + 3 cos x − 3 = 0</b><p class="fz-b">Заменим sin² x = 1 − cos² x. Пусть t = cos x. Получаем −2 t² + 3 t − 1 = 0. D = 1. t<sub>1</sub> = 1/2, t<sub>2</sub> = 1. cos x = 1/2: x = ±π/3 + 2πn. cos x = 1: x = 2πn.</p></div><div class="fz-k1"><b>cos 2x + sin x = 0</b><p class="fz-b">Заменим cos 2x = 1 − 2 sin² x. Пусть t = sin x. Получаем −2 t² + t + 1 = 0. D = 9. t<sub>1</sub> = −1/2, t<sub>2</sub> = 1. sin x = −1/2: x = (−1)<sup>n + 1</sup> · π/6 + πn. sin x = 1: x = π/2 + 2πn.</p></div><div class="fz-k1"><b>√3 sin x + cos x = 0</b><p class="fz-b">Если cos x = 0, то и sin x = 0, а так не бывает. Разделим обе части на cos x. √3 tg x + 1 = 0, tg x = −√3/3. tg x = −√3/3: x = −π/6 + πn.</p></div><div class="fz-k1"><b>sin x + cos x = 1</b><p class="fz-b">Разделим на √(a² + b²) = √2. Свернём по формуле синуса суммы: sin (x + π/4) = √2/2. x = (−1)<sup>n</sup> · π/4 − π/4 + πn.</p></div></div>
+  <h2 id="arki">Таблица арксинусов, арккосинусов и арктангенсов</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Число</th><th>0</th><th>1/2</th><th>√2/2</th><th>√3/2</th><th>1</th></tr></thead>
+    <tbody>
+      <tr><td>arcsin a</td><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td></tr>
+      <tr><td>arccos a</td><td>π/2</td><td>π/3</td><td>π/4</td><td>π/6</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Число</th><th>0</th><th>√3/3</th><th>1</th><th>√3</th></tr></thead>
+    <tbody>
+      <tr><td>arctg a</td><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td></tr>
+      <tr><td>arcctg a</td><td>π/2</td><td>π/3</td><td>π/4</td><td>π/6</td></tr>
+    </tbody>
+  </table></div>
+  <p>Арксинус числа a – угол от −π/2 до π/2, у которого синус равен a. Арккосинус берут от 0 до π. Если числа в таблице нет, аркус оставляют в ответе: sin x = 0,3, x = (−1)<sup>n</sup> · arcsin 0,3 + πn. Сами значения собраны в <a href="../tablica-sinusov/">таблице синусов</a>.</p>
+  <h2 id="otbor">Отбор корней на отрезке</h2>
+  <p>Так устроено задание 13 на профильном ЕГЭ: в пункте «а» решают уравнение, в пункте «б» выбирают корни на отрезке. Возьмём 2 cos² x + cos x − 1 = 0 и отрезок [2π; 7π/2]. Корни уравнения: x = π + 2πn и x = ±π/3 + 2πn.</p>
+  <ol>
+    <li>Первая серия: 2π ≤ π + 2πn ≤ 7π/2. Разделим на π и найдём n: 0,5 ≤ n ≤ 1,25, подходит n = 1. Корень 3π.</li>
+    <li>Вторая серия: 2π ≤ π/3 + 2πn ≤ 7π/2, 5/6 ≤ n ≤ 19/12, подходит n = 1. Корень 7π/3.</li>
+    <li>Третья серия: 2π ≤ −π/3 + 2πn ≤ 7π/2, 7/6 ≤ n ≤ 23/12. Целых чисел тут нет, корней нет.</li>
+    <li>Ответ пункта «б»: 7π/3 и 3π.</li>
+  </ol>
+  <p>Другой способ – обвести отрезок на круге и отметить точки каждой серии. Для этого есть лист с пустыми кругами.</p>
+  <h2 id="listy">Уравнения и формулы для печати</h2>
+  <p>Листы А4 для 10–11 класса. Ответы напечатаны на последней странице файла.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="trigonometricheskie-uravneniya-pamyatka"><a href="trigonometricheskie-uravneniya-pamyatka.pdf" download><img src="trigonometricheskie-uravneniya-pamyatka.webp" width="480" height="679" alt="sin x = a, cos x = a, tg x = a: памятка: Четыре формулы, отрицательные числа и что такое n" loading="lazy"><span>Памятка: формулы</span></a></li>
+    <li id="trigonometricheskie-uravneniya-krug"><a href="trigonometricheskie-uravneniya-krug.pdf" download><img src="trigonometricheskie-uravneniya-krug.webp" width="480" height="679" alt="Частные случаи 0, 1 и −1 с чертежами: Шесть кругов с точками и ответами" loading="lazy"><span>Частные случаи</span></a></li>
+    <li id="trigonometricheskie-uravneniya-arki"><a href="trigonometricheskie-uravneniya-arki.pdf" download><img src="trigonometricheskie-uravneniya-arki.webp" width="480" height="679" alt="Таблица арксинусов, арккосинусов и арктангенсов: Положительные и отрицательные значения" loading="lazy"><span>Таблица аркусов</span></a></li>
+    <li id="trigonometricheskie-uravneniya-sposoby"><a href="trigonometricheskie-uravneniya-sposoby.pdf" download><img src="trigonometricheskie-uravneniya-sposoby.webp" width="480" height="679" alt="Схема: какой способ выбрать: Семь видов уравнений и первый шаг" loading="lazy"><span>Схема: способы</span></a></li>
+    <li id="trigonometricheskie-uravneniya-sinus-kosinus"><a href="trigonometricheskie-uravneniya-sinus-kosinus.pdf" download><img src="trigonometricheskie-uravneniya-sinus-kosinus.webp" width="480" height="679" alt="Реши: синус и косинус: Шестнадцать коротких уравнений с ответами" loading="lazy"><span>Синус и косинус</span></a></li>
+    <li id="trigonometricheskie-uravneniya-tangens"><a href="trigonometricheskie-uravneniya-tangens.pdf" download><img src="trigonometricheskie-uravneniya-tangens.webp" width="480" height="679" alt="Реши: тангенс и котангенс: Четырнадцать коротких уравнений с ответами" loading="lazy"><span>Тангенс и котангенс</span></a></li>
+    <li id="trigonometricheskie-uravneniya-argument"><a href="trigonometricheskie-uravneniya-argument.pdf" download><img src="trigonometricheskie-uravneniya-argument.webp" width="480" height="679" alt="Реши: под знаком 2x, x/3, x + π/6: Двенадцать уравнений со сложным аргументом" loading="lazy"><span>Сложный аргумент</span></a></li>
+    <li id="trigonometricheskie-uravneniya-kvadratnye"><a href="trigonometricheskie-uravneniya-kvadratnye.pdf" download><img src="trigonometricheskie-uravneniya-kvadratnye.webp" width="480" height="679" alt="Замена t = sin x: восемь уравнений: Сводятся к квадратному, ответы в конце" loading="lazy"><span>Через квадратное</span></a></li>
+    <li id="trigonometricheskie-uravneniya-odnorodnye"><a href="trigonometricheskie-uravneniya-odnorodnye.pdf" download><img src="trigonometricheskie-uravneniya-odnorodnye.webp" width="480" height="679" alt="Деление на cos x и вспомогательный угол: Восемь уравнений с синусом и косинусом вместе" loading="lazy"><span>Синус вместе с косинусом</span></a></li>
+    <li id="trigonometricheskie-uravneniya-razlozhenie"><a href="trigonometricheskie-uravneniya-razlozhenie.pdf" download><img src="trigonometricheskie-uravneniya-razlozhenie.webp" width="480" height="679" alt="Разложи на множители: Восемь уравнений на формулы sin 2x и сумму" loading="lazy"><span>Разложить на множители</span></a></li>
+    <li id="trigonometricheskie-uravneniya-otbor"><a href="trigonometricheskie-uravneniya-otbor.pdf" download><img src="trigonometricheskie-uravneniya-otbor.webp" width="480" height="679" alt="Отбор корней на отрезке, как в ЕГЭ: Семь заданий с ответами" loading="lazy"><span>Отбор корней, ЕГЭ</span></a></li>
+    <li id="trigonometricheskie-uravneniya-krugi"><a href="trigonometricheskie-uravneniya-krugi.pdf" download><img src="trigonometricheskie-uravneniya-krugi.webp" width="480" height="679" alt="Пустые круги для отбора корней: Шесть кругов с засечками через 30 и 45 градусов" loading="lazy"><span>Пустые круги</span></a></li>
+    <li id="trigonometricheskie-uravneniya-verno"><a href="trigonometricheskie-uravneniya-verno.pdf" download><img src="trigonometricheskie-uravneniya-verno.webp" width="480" height="679" alt="Верно или неверно: корни и формулы: Шестнадцать утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="trigonometricheskie-uravneniya-samostoyatelnaya"><a href="trigonometricheskie-uravneniya-samostoyatelnaya.pdf" download><img src="trigonometricheskie-uravneniya-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: пять уравнений, 10 класс: Два варианта и ответы" loading="lazy"><span>Самостоятельная, 10 класс</span></a></li>
+    <li id="trigonometricheskie-uravneniya-kontrolnaya"><a href="trigonometricheskie-uravneniya-kontrolnaya.pdf" download><img src="trigonometricheskie-uravneniya-kontrolnaya.webp" width="480" height="679" alt="Проверочная: уравнения и отбор корней: Два варианта по четыре задания и ответы" loading="lazy"><span>Проверочная, 10–11 класс</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Делят обе части на sin x или cos x, когда множитель общий, и теряют корни. Его выносят за скобку.</li>
+    <li>Забывают вторую серию корней у синуса и косинуса.</li>
+    <li>Пишут период 2πn у тангенса. У тангенса и котангенса период πn.</li>
+    <li>Делят на число при x только угол, а период оставляют прежним: из 2x = π/3 + 2πn следует x = π/6 + πn.</li>
+    <li>Не отбрасывают t больше 1 после замены t = sin x.</li>
+    <li>Считают arccos (−1/2) = −π/3. Правильно 2π/3.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что значит n в ответе?</h3>
+  <p>Любое целое число. Функция повторяется через период, поэтому к найденному углу прибавляют целое число периодов.</p>
+  <h3>Почему у sin x = 2 нет корней?</h3>
+  <p>Синус и косинус – координаты точки на круге с радиусом 1. Они не бывают больше 1 и меньше −1.</p>
+  <h3>Откуда берётся (−1) в степени n?</h3>
+  <p>Это короткая запись двух серий. При чётном n получается arcsin a + 2πk, при нечётном – π − arcsin a + 2πk.</p>
+  <h3>Ответ отличается от учебника. Это ошибка?</h3>
+  <p>Не обязательно. Одни и те же корни записывают по-разному. Подставьте n = 0, 1, −1 и сравните углы.</p>
+  <h3>Когда можно делить на cos x?</h3>
+  <p>В однородном уравнении a sin x + b cos x = 0, где a не равно нулю. Там cos x не может быть нулём: иначе и sin x был бы нулём.</p>
+  <h3>В каком классе это проходят?</h3>
+  <p>В 10 классе, а повторяют в 11 перед ЕГЭ.</p>
+  <p>Рядом: <a href="../tablica-sinusov/">таблица синусов и косинусов</a>, <a href="../uravneniya/">квадратные уравнения</a>, <a href="../teorema-kosinusov/">теорема косинусов</a>, <a href="../formuly-sokrashchennogo-umnozheniya/">формулы сокращённого умножения</a>.</p>
+  <div class="cta">
+    <p>Распечатайте формулы и круги и решайте с ними, пока не запомнятся.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/trig-ur-stranica.js"></script>
+</body>
+</html>

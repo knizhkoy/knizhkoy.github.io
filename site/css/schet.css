@@ -148,3 +148,6 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .ov-p input { width: 100%; box-sizing: border-box; }
 .ov-u { overflow-wrap: anywhere; }
 .ov-b td:first-child { white-space: nowrap; }
+.tu-dva { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tu-dva .fz-k1 { margin: 0; min-width: 0; }
+@media (min-width: 720px) { .tu-dva { grid-template-columns: repeat(3, 1fr); } }
