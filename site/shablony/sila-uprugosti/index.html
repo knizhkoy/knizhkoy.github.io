@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сила упругости – формула, закон Гука, калькулятор | Книжкой</title>
+<meta name="description" content="Сила упругости: формула F = kx, закон Гука, жёсткость пружины, энергия. Калькулятор с рисунком и решением по шагам, задачи и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/sila-uprugosti/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/sila-uprugosti/">
+<meta property="og:title" content="Сила упругости – формула, закон Гука, калькулятор">
+<meta property="og:description" content="Сила упругости: формула F = kx, закон Гука, жёсткость пружины, энергия. Калькулятор с рисунком и решением по шагам, задачи и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-sila-uprugosti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Сила упругости и закон Гука","item":"https://xn--f1adebcpk.xn--p1ai/shablony/sila-uprugosti/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Сила упругости и закон Гука</h1>
+  <p>Сила упругости возникает, когда тело растягивают, сжимают или изгибают. Она направлена против деформации и старается вернуть прежнюю форму. По закону Гука F = k · x, где k – жёсткость в Н/м, а x – удлинение в метрах.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#pruzhina">груз на пружине</a>, <a href="#soedinenie">две пружины</a>, <a href="#energiya">энергия и работа</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="up">
+  <h2 id="raschet">Калькулятор силы упругости</h2>
+  <p>Выберите, что считаем, и впишите известные числа. Лишнее поле оставьте пустым – его страница найдёт сама.</p>
+  <div class="sostav">
+    <div id="up-polya">
+    <label>Что считаем <select id="up-tip"><option value="h" selected>закон Гука: сила, жёсткость, удлинение</option><option value="g">груз на пружине</option><option value="d">две пружины вместе</option><option value="e">энергия пружины и работа</option></select></label>
+    <div class="pa-polya" id="up-blok-h"><div class="pa-para"><label>Сила <input id="up-F" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="up-F-e" aria-label="Единица"><option selected>Н</option><option>кН</option></select></div><div class="pa-para"><label>Жёсткость <input id="up-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="200" inputmode="decimal"></label><select id="up-k-e" aria-label="Единица"><option selected>Н/м</option><option>кН/м</option><option>Н/см</option></select></div><div class="pa-para"><label>Удлинение <input id="up-x" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="decimal"></label><select id="up-x-e" aria-label="Единица"><option selected>см</option><option>м</option><option>мм</option></select></div></div>
+    <div class="pa-polya" id="up-blok-g" hidden><div class="pa-para"><label>Масса груза <input id="up-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="300" inputmode="decimal"></label><select id="up-m-e" aria-label="Единица"><option>кг</option><option selected>г</option><option>т</option></select></div><div class="pa-para"><label>Жёсткость пружины <input id="up-gk" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100" inputmode="decimal"></label><select id="up-gk-e" aria-label="Единица"><option selected>Н/м</option><option>кН/м</option><option>Н/см</option></select></div><div class="pa-para"><label>Удлинение пружины <input id="up-gx" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="up-gx-e" aria-label="Единица"><option selected>см</option><option>м</option><option>мм</option></select></div><label>g, м/с² <input id="up-g" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label></div>
+    <div class="pa-polya" id="up-blok-d" hidden><label>Как соединены <select id="up-vid"><option value="ryadom" selected>рядом (параллельно)</option><option value="drug">друг за другом (последовательно)</option></select></label><label>Жёсткость первой, Н/м <input id="up-k1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100" inputmode="decimal"></label><label>Жёсткость второй, Н/м <input id="up-k2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="300" inputmode="decimal"></label></div>
+    <div class="pa-polya" id="up-blok-e" hidden><div class="pa-para"><label>Жёсткость k <input id="up-ek" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="400" inputmode="decimal"></label><select id="up-ek-e" aria-label="Единица"><option selected>Н/м</option><option>кН/м</option><option>Н/см</option></select></div><div class="pa-para"><label>Удлинение вначале, если было <input id="up-x1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="up-x1-e" aria-label="Единица"><option selected>см</option><option>м</option><option>мм</option></select></div><div class="pa-para"><label>Удлинение в конце <input id="up-x2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="decimal"></label><select id="up-x2-e" aria-label="Единица"><option selected>см</option><option>м</option><option>мм</option></select></div></div>
+    </div>
+    <div class="sk-primery" id="up-primery"><button type="button" class="btn" data-t="tip=h;F=;k=200;k-e=Н/м;x=4;x-e=см">найти силу</button><button type="button" class="btn" data-t="tip=h;F=6;F-e=Н;k=;x=3;x-e=см">найти жёсткость</button><button type="button" class="btn" data-t="tip=g;m=300;m-e=г;gk=100;gk-e=Н/м;gx=;g=10">груз на пружине</button><button type="button" class="btn" data-t="tip=g;m=2;m-e=кг;gk=;gx=5;gx-e=см;g=9,8">груз 2 кг</button><button type="button" class="btn" data-t="tip=d;vid=ryadom;k1=100;k2=300">две рядом</button><button type="button" class="btn" data-t="tip=d;vid=drug;k1=100;k2=300">друг за другом</button><button type="button" class="btn" data-t="tip=e;ek=400;ek-e=Н/м;x1=;x2=5;x2-e=см">энергия</button><button type="button" class="btn" data-t="tip=e;ek=1000;ek-e=Н/м;x1=2;x1-e=см;x2=4;x2-e=см">работа</button></div>
+    <div id="up-out" role="status"><p class="sk-formula">F = 8 Н</p>  <ol>
+    <li>x = 4 см = 0,04 м</li>
+    <li>F = k · x = 200 · 0,04 = 8 Н</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="up-uroven"><option value="0" selected>все подряд</option><option value="1">сила упругости</option><option value="2">жёсткость</option><option value="3">удлинение</option><option value="4">груз на пружине</option><option value="5">две пружины</option><option value="6">верно – неверно</option></select></label><div id="up-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы силы упругости</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Сила упругости</td><td>F = k · x</td></tr>
+      <tr><td>Жёсткость</td><td>k = F : x</td></tr>
+      <tr><td>Удлинение</td><td>x = F : k</td></tr>
+      <tr><td>Удлинение по длине</td><td>x = l − l<sub>0</sub></td></tr>
+      <tr><td>Груз висит на пружине</td><td>k · x = m · g</td></tr>
+      <tr><td>Энергия пружины</td><td>E = k · x² : 2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Удлинение подставляют в метрах: 4 см = 0,04 м. В старших классах пишут F = −k · x: минус напоминает, что сила направлена против смещения.</p>
+  <h2 id="guka">Закон Гука простыми словами</h2>
+  <p>Тянем вдвое сильнее – пружина удлиняется вдвое больше. Так происходит, пока деформация упругая: силу убрали, и форма вернулась. Если перетянуть, пружина останется длиннее, и закон Гука уже не работает.</p>
+  <p>Жёсткость показывает, какая сила растянет пружину на 1 метр. Она зависит от материала, толщины проволоки, числа и размера витков.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что</th><th>Примерная жёсткость, Н/м</th></tr></thead>
+    <tbody>
+      <tr><td>Школьный динамометр</td><td>40</td></tr>
+      <tr><td>Резиновый жгут</td><td>100</td></tr>
+      <tr><td>Пружина авторучки</td><td>300</td></tr>
+      <tr><td>Пружина эспандера</td><td>500</td></tr>
+      <tr><td>Пружина подвески автомобиля</td><td>25 000</td></tr>
+    </tbody>
+  </table></div>
+  <p>График F(x) – прямая из начала координат. Чем она круче, тем жёстче пружина. Здесь у первой k = 12 : 0,03 = 400 Н/м, у второй k = 8 : 0,08 = 100 Н/м.</p>
+<svg viewBox="0 0 90 66" role="img" aria-label="График силы упругости от удлинения для двух пружин" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M11.00 9.00L11.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M19.00 9.00L19.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M27.00 9.00L27.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M35.00 9.00L35.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M43.00 9.00L43.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M51.00 9.00L51.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M59.00 9.00L59.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M67.00 9.00L67.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M75.00 9.00L75.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 9.00L75.00 9.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 17.00L75.00 17.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 25.00L75.00 25.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 33.00L75.00 33.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 41.00L75.00 41.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 49.00L75.00 49.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11.00 57.00L75.00 57.00" fill="none" stroke="#b9c4cf" stroke-width="0.15"/><path d="M11 57L11 7.36" fill="none" stroke="#222" stroke-width="0.8"/><path d="M11 4L12.41 7.36L9.59 7.36Z" fill="#222"/><path d="M11 57L77.64 57" fill="none" stroke="#222" stroke-width="0.8"/><path d="M81 57L77.64 58.41L77.64 55.59Z" fill="#222"/><text x="19" y="6" font-size="4" text-anchor="middle" fill="#222">F, Н</text><text x="80" y="54.6" font-size="4" text-anchor="middle" fill="#222">x, см</text><text x="6.5" y="50.4" font-size="3.6" text-anchor="middle" fill="#222">2</text><text x="6.5" y="42.4" font-size="3.6" text-anchor="middle" fill="#222">4</text><text x="6.5" y="34.4" font-size="3.6" text-anchor="middle" fill="#222">6</text><text x="6.5" y="26.4" font-size="3.6" text-anchor="middle" fill="#222">8</text><text x="6.5" y="18.4" font-size="3.6" text-anchor="middle" fill="#222">10</text><text x="6.5" y="10.4" font-size="3.6" text-anchor="middle" fill="#222">12</text><text x="7.5" y="58.4" font-size="3.6" text-anchor="middle" fill="#222">0</text><text x="19" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">1</text><text x="27" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">2</text><text x="35" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">3</text><text x="43" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">4</text><text x="51" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">5</text><text x="59" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">6</text><text x="67" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">7</text><text x="75" y="61.6" font-size="3.6" text-anchor="middle" fill="#222">8</text><path d="M11.00 57.00L35.00 9.00" fill="none" stroke="#c62828" stroke-width="0.9"/><text x="38.5" y="8" font-size="4.4" text-anchor="middle" fill="#c62828">1</text><path d="M11.00 57.00L75.00 25.00" fill="none" stroke="#1565c0" stroke-width="0.9"/><text x="78.5" y="24" font-size="4.4" text-anchor="middle" fill="#1565c0">2</text></svg>
+  <h2 id="pruzhina">Груз на пружине</h2>
+  <p>Груз висит неподвижно, значит, сила упругости равна силе тяжести: k · x = m · g. Так работает пружинный динамометр. Пример: груз 300 г, жёсткость 100 Н/м, g = 10 м/с².</p>
+<svg viewBox="0 0 116 77" role="img" aria-label="Пружина без груза и с грузом, сила упругости направлена вверх, сила тяжести вниз" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M8 4H96" fill="none" stroke="#222" stroke-width="1.1" stroke-linejoin="round"/><path d="M26 4V6L31 7.22L21 9.67L31 12.11L21 14.56L31 17L21 19.44L31 21.89L21 24.33L31 26.78L26 28V30" fill="none" stroke="#444" stroke-width="0.6" stroke-linejoin="round"/><path d="M26 30H58M74 48H44" fill="none" stroke="#999" stroke-width="0.25" stroke-linejoin="round"/><path d="M48 30L48 45.06" fill="none" stroke="#2e7d32" stroke-width="0.7" stroke-linejoin="round"/><path d="M48 48L46.77 45.06L49.23 45.06Z" fill="#2e7d32"/><text x="58.5" y="41" font-size="4.2" text-anchor="middle" fill="#2e7d32">x = 3 см</text><path d="M74 4V6L79 8.22L69 12.67L79 17.11L69 21.56L79 26L69 30.44L79 34.89L69 39.33L79 43.78L74 46V48" fill="none" stroke="#444" stroke-width="0.6" stroke-linejoin="round"/><path d="M66 48h16v11h-16Z" fill="#cfe3f7" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M86 53L86 35.2" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/><path d="M86 31L87.76 35.2L84.24 35.2Z" fill="#c62828"/><text x="99" y="36" font-size="4.4" text-anchor="middle" fill="#c62828">F = 3 Н</text><path d="M74 53L74 68.8" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/><path d="M74 73L72.24 68.8L75.76 68.8Z" fill="#1565c0"/><text x="80" y="71" font-size="4.4" text-anchor="middle" fill="#1565c0">mg</text><text x="26" y="37" font-size="3.8" text-anchor="middle" fill="#555">без груза</text></svg>
+  <ol>
+    <li>Груз висит неподвижно: сила упругости равна силе тяжести, k · x = m · g</li>
+    <li>m = 300 г = 0,3 кг</li>
+    <li>F = m · g = 0,3 · 10 = 3 Н</li>
+    <li>x = F : k = 3 : 100 = 0,03 м = 3 см</li>
+  </ol>
+  <figure>
+    <img src="sila-uprugosti.webp" width="1200" height="800" alt="Листы по физике: памятка «Сила упругости», пружина с линейкой, динамометр из резинки" loading="lazy">
+    <figcaption>Памятка, рисунки пружин и шкала для динамометра печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="soedinenie">Жёсткость двух пружин</h2>
+  <p><b>Рядом, параллельно.</b> Обе пружины растягиваются одинаково, а силы складываются: k = k<sub>1</sub> + k<sub>2</sub>. Для 100 и 300 Н/м получится 400 Н/м.</p>
+  <p><b>Друг за другом, последовательно.</b> Сила одна, а удлинения складываются: k = k<sub>1</sub> · k<sub>2</sub> : (k<sub>1</sub> + k<sub>2</sub>). Для 100 и 300 Н/м получится 75 Н/м – меньше, чем у самой мягкой.</p>
+  <p>Поэтому половина пружины вдвое жёстче целой: целая – это две половины друг за другом.</p>
+  <h2 id="energiya">Работа силы упругости и энергия</h2>
+  <p>Растянутая или сжатая пружина запасает энергию E = k · x² : 2. Удлинение стоит в квадрате: растянули вдвое сильнее – энергии вчетверо больше.</p>
+  <p>Работа силы упругости при возвращении из x<sub>1</sub> в x<sub>2</sub> равна разности энергий: A = k · x<sub>1</sub>² : 2 − k · x<sub>2</sub>² : 2. Сколько работы нужно, чтобы растянуть пружину жёсткостью 1000 Н/м с 2 до 4 см?</p>
+  <ol>
+    <li>x<sub>1</sub> = 2 см = 0,02 м</li>
+    <li>x<sub>2</sub> = 4 см = 0,04 м</li>
+    <li>E<sub>1</sub> = k · x<sub>1</sub>² : 2 = 1000 · 0,02² : 2 = 0,2 Дж</li>
+    <li>E<sub>2</sub> = k · x<sub>2</sub>² : 2 = 1000 · 0,04² : 2 = 0,8 Дж</li>
+    <li>Чтобы растянуть, нужно совершить работу A = E<sub>2</sub> − E<sub>1</sub> = 0,8 − 0,2 = 0,6 Дж</li>
+  </ol>
+  <h2 id="zadachi">Задачи на силу упругости с решением</h2>
+  <p><b>1.</b> Длина пружины 12 см. Под действием силы 5 Н она стала 14,5 см. Найдите жёсткость.</p>
+  <ol>
+    <li>x = 14,5 − 12 = 2,5 см = 0,025 м</li>
+    <li>k = F : x = 5 : 0,025 = 200 Н/м</li>
+  </ol>
+  <p><b>2.</b> Под силой 2 Н длина пружины 10 см, под силой 4 Н – 12 см. Найдите жёсткость и длину без нагрузки.</p>
+  <ol>
+    <li>Сила выросла на 2 Н, длина – на 2 см</li>
+    <li>k = 2 : 0,02 = 100 Н/м</li>
+    <li>Сила 2 Н растягивает пружину на 2 : 100 = 0,02 м = 2 см</li>
+    <li>Без нагрузки: 10 − 2 = 8 см</li>
+  </ol>
+  <p><b>3.</b> Пружина жёсткостью 200 Н/м сжата на 6 см. На какую высоту она подбросит шарик массой 36 г? g = 10 м/с².</p>
+  <ol>
+    <li>E = 200 · 0,06² : 2 = 0,36 Дж</li>
+    <li>Вся энергия переходит в m · g · h</li>
+    <li>h = 0,36 : (0,036 · 10) = 1 м</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, пружины с линейкой, графики, таблицы, шкала для самодельного динамометра, лабораторная и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="sila-uprugosti-pamyatka"><a href="sila-uprugosti-pamyatka.pdf" download><img src="sila-uprugosti-pamyatka.webp" width="480" height="679" alt="Сила упругости, памятка с формулами: Закон Гука, рисунок и две пружины" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="sila-uprugosti-pruzhiny"><a href="sila-uprugosti-pruzhiny.pdf" download><img src="sila-uprugosti-pruzhiny.webp" width="480" height="679" alt="Пружина и груз: найди жёсткость: Четыре рисунка с линейкой" loading="lazy"><span>Пружина и линейка</span></a></li>
+    <li id="sila-uprugosti-grafik"><a href="sila-uprugosti-grafik.pdf" download><img src="sila-uprugosti-grafik.webp" width="480" height="679" alt="Прочитай график силы упругости: Четыре графика F(x) с ответами" loading="lazy"><span>Графики F(x)</span></a></li>
+    <li id="sila-uprugosti-tablica"><a href="sila-uprugosti-tablica.pdf" download><img src="sila-uprugosti-tablica.webp" width="480" height="679" alt="Закон Гука: заполни таблицу: 12 строк: сила, жёсткость, удлинение" loading="lazy"><span>Таблица: закон Гука</span></a></li>
+    <li id="sila-uprugosti-energiya"><a href="sila-uprugosti-energiya.pdf" download><img src="sila-uprugosti-energiya.webp" width="480" height="679" alt="Энергия пружины: таблица: Восемь пружин и два вопроса" loading="lazy"><span>Энергия пружины</span></a></li>
+    <li id="sila-uprugosti-dinamometr"><a href="sila-uprugosti-dinamometr.pdf" download><img src="sila-uprugosti-dinamometr.webp" width="480" height="679" alt="Динамометр из резинки: Шкала для вырезания и шаги" loading="lazy"><span>Сделай динамометр</span></a></li>
+    <li id="sila-uprugosti-zadachi"><a href="sila-uprugosti-zadachi.pdf" download><img src="sila-uprugosti-zadachi.webp" width="480" height="679" alt="Задачи на силу упругости, 7 класс: Восемь задач с решением" loading="lazy"><span>Задачи: закон Гука</span></a></li>
+    <li id="sila-uprugosti-zadachi-2"><a href="sila-uprugosti-zadachi-2.pdf" download><img src="sila-uprugosti-zadachi-2.webp" width="480" height="679" alt="Задачи: энергия и две пружины: Шесть задач с решением" loading="lazy"><span>Задачи посложнее</span></a></li>
+    <li id="sila-uprugosti-opyt"><a href="sila-uprugosti-opyt.pdf" download><img src="sila-uprugosti-opyt.webp" width="480" height="679" alt="Опыт: измерь жёсткость пружины: Бланк лабораторной с таблицей" loading="lazy"><span>Лабораторная работа</span></a></li>
+    <li id="sila-uprugosti-kartochki"><a href="sila-uprugosti-kartochki.pdf" download><img src="sila-uprugosti-kartochki.webp" width="480" height="679" alt="Карточки: сила упругости: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="sila-uprugosti-verno"><a href="sila-uprugosti-verno.pdf" download><img src="sila-uprugosti-verno.webp" width="480" height="679" alt="Верно или неверно: сила упругости: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="sila-uprugosti-samostoyatelnaya"><a href="sila-uprugosti-samostoyatelnaya.pdf" download><img src="sila-uprugosti-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: сила упругости: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="sila-uprugosti-kontrolnaya"><a href="sila-uprugosti-kontrolnaya.pdf" download><img src="sila-uprugosti-kontrolnaya.webp" width="480" height="679" alt="Контрольная: сила упругости: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Подставляют сантиметры вместо метров. Ответ выходит в 100 раз больше.</li>
+    <li>Берут всю длину пружины вместо удлинения x = l − l<sub>0</sub>.</li>
+    <li>Забывают перевести граммы в килограммы.</li>
+    <li>Складывают жёсткости пружин, соединённых друг за другом. Так можно, только если они стоят рядом.</li>
+    <li>Пишут E = k · x : 2 и теряют квадрат.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое сила упругости?</h3>
+  <p>Сила, которая возникает при деформации тела и возвращает его к прежней форме.</p>
+  <h3>По какой формуле находят силу упругости?</h3>
+  <p>F = k · x: жёсткость умножают на удлинение в метрах.</p>
+  <h3>В чём измеряется жёсткость?</h3>
+  <p>В ньютонах на метр. 1 Н/см = 100 Н/м.</p>
+  <h3>Куда направлена сила упругости?</h3>
+  <p>Против деформации: растянутую пружину она сжимает, сжатую распрямляет.</p>
+  <h3>Чем упругая деформация отличается от пластической?</h3>
+  <p>После упругой форма возвращается сама, как у резинки. После пластической не возвращается, как у пластилина.</p>
+  <p>Рядом: <a href="../sila-tyazhesti/">сила тяжести</a>, <a href="../sila-treniya/">сила трения</a>, <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../kineticheskaya-i-potencialnaya-energiya/">кинетическая и потенциальная энергия</a>, <a href="../mehanicheskaya-rabota/">механическая работа</a>, <a href="../formuly-po-fizike/">формулы по физике</a>.</p>
+  <div class="cta">
+    <p>Распечатайте шкалу и соберите динамометр из резинки: опыт занимает один вечер.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/uprugost-stranica.js"></script>
+</body>
+</html>
