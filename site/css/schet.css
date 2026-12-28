@@ -152,3 +152,4 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .tu-dva .fz-k1 { margin: 0; min-width: 0; }
 @media (min-width: 720px) { .tu-dva { grid-template-columns: repeat(3, 1fr); } }
 .pa-t.ok-t td:last-child { white-space: normal; } @media (max-width: 480px) { table.sheets.ok-t :is(th, td) { padding: 6px 5px; font-size: 14px; } }
+.al-ris { display: block; width: 100%; height: auto; margin: 10px 0; } .al-izomery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; margin: 10px 0; } .al-izomery > div { border: 1px solid var(--line, #ddd); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; } .al-spisok { margin: 10px 0 0; padding-left: 20px; } .al-spisok li { margin: 6px 0; overflow-wrap: anywhere; }
