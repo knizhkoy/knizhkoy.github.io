@@ -133,7 +133,9 @@ export const TYPES={
  'myshcy-cheloveka':['table','cards','quiz','match'],
  'bessoyuznoe-slozhnoe-predlozhenie':['table','bw','cards','quiz'],
  'endokrinnaya-sistema':['table','cards','quiz','match'],
- 'gornye-porody':['table','cards','quiz','match']
+ 'gornye-porody':['table','cards','quiz','match'],
+ 'stroenie-serdca':['table','cards','quiz','match'],
+ 'tkani-rasteniy':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

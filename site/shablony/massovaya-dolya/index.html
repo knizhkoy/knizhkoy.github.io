@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Массовая доля – формула, калькулятор раствора, задачи | Книжкой</title>
+<meta name="description" content="Массовая доля вещества в растворе и элемента в веществе: формулы, калькулятор с решением, смешивание и разбавление, таблица, задачи и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/massovaya-dolya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/massovaya-dolya/">
+<meta property="og:title" content="Массовая доля – формула, калькулятор раствора, задачи">
+<meta property="og:description" content="Массовая доля вещества в растворе и элемента в веществе: формулы, калькулятор с решением, смешивание и разбавление, таблица, задачи и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-massovaya-dolya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Массовая доля","item":"https://xn--f1adebcpk.xn--p1ai/shablony/massovaya-dolya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Массовая доля</h1>
+  <p>Массовая доля показывает, какую часть от всей массы составляет вещество. Чтобы её найти, массу вещества делят на массу раствора и умножают на 100 %. В химии её обозначают буквой ω («омега») или w.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#rastvor">доля в растворе</a>, <a href="#smeshat">смешать и разбавить</a>, <a href="#element">доля элемента</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="md">
+  <h2 id="raschet">Калькулятор массовой доли</h2>
+  <p>Впишите любые два числа из четырёх, остальные страница найдёт сама и покажет решение.</p>
+  <div class="sostav">
+    <div id="md-polya">
+    <label>Что считаем <select id="md-tip"><option value="r" selected>раствор: вещество, вода, доля</option><option value="s">смешать, разбавить, выпарить</option><option value="e">доля элемента в веществе</option></select></label>
+    <div class="pa-polya" id="md-blok-r"><div class="pa-para"><label>Масса вещества <input id="md-v" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="20" inputmode="decimal"></label><select id="md-v-e" aria-label="Единица"><option selected>г</option><option>кг</option><option>мг</option></select></div><div class="pa-para"><label>Масса воды <input id="md-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="180" inputmode="decimal"></label><select id="md-a-e" aria-label="Единица"><option selected>г</option><option>мл</option><option>кг</option><option>л</option></select></div><div class="pa-para"><label>Масса раствора <input id="md-r" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="md-r-e" aria-label="Единица"><option selected>г</option><option>кг</option><option>мл</option></select></div><div id="md-p-ro" hidden><label>Плотность раствора, г/мл <input id="md-ro" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,1" inputmode="decimal"></label></div><label>Массовая доля, % <input id="md-w" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div>
+    <div class="pa-polya" id="md-blok-s" hidden><label>Масса раствора, г <input id="md-m1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="150" inputmode="decimal"></label><label>Доля в нём, % <input id="md-w1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="20" inputmode="decimal"></label><label>Что делаем <select id="md-op"><option value="smesh">смешать с другим раствором</option><option value="voda" selected>добавить воду</option><option value="sol">добавить само вещество</option><option value="upar">выпарить воду</option><option value="do">получить нужную долю</option></select></label><div id="md-p-m2"><label>Масса воды, г <input id="md-m2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="decimal"></label></div><div id="md-p-w2" hidden><label>Доля во втором растворе, % <input id="md-w2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label></div><div id="md-p-wn" hidden><label>Нужная доля, % <input id="md-wn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label></div></div>
+    <div class="pa-polya" id="md-blok-e" hidden><label>Формула вещества <input id="md-f" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="H2SO4"></label><label>Масса образца, г, если нужна <input id="md-me" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div>
+    </div>
+    <div class="sk-primery" id="md-primery"><button type="button" class="btn" data-t="tip=r;v=20;v-e=г;a=180;a-e=г;r=;w=">соль в воде</button><button type="button" class="btn" data-t="tip=r;v=;a=;r=400;r-e=г;w=5">сколько соли и воды</button><button type="button" class="btn" data-t="tip=r;v=;a=;r=200;r-e=мл;ro=1,1;w=10">раствор в мл</button><button type="button" class="btn" data-t="tip=s;op=voda;m1=150;w1=20;m2=50">разбавить водой</button><button type="button" class="btn" data-t="tip=s;op=smesh;m1=100;w1=10;m2=300;w2=30">смешать два</button><button type="button" class="btn" data-t="tip=s;op=do;m1=200;w1=15;wn=10">получить 10 %</button><button type="button" class="btn" data-t="tip=e;f=H2SO4;me=">H₂SO₄</button><button type="button" class="btn" data-t="tip=e;f=Fe2O3;me=40">железо в руде</button></div>
+    <div id="md-out" role="status"><p class="sk-formula">ω = 10 %</p><svg viewBox="-1 -1 62 62" role="img" aria-label="Квадрат из 100 клеток: закрашено 10 %" style="display:block;width:100%;max-width:150px;margin:8px 0"><path d="M0 0h60v60h-60Z" fill="#e6f2fb"/><path d="M0 0h60v6h-60Z" fill="#f3a64c"/><path d="M6 0v60M0 6h60M12 0v60M0 12h60M18 0v60M0 18h60M24 0v60M0 24h60M30 0v60M0 30h60M36 0v60M0 36h60M42 0v60M0 42h60M48 0v60M0 48h60M54 0v60M0 54h60" fill="none" stroke="#7d97ab" stroke-width="0.2"/><path d="M0 0h60v60h-60Z" fill="none" stroke="#33475b" stroke-width="0.5"/></svg>  <ol>
+    <li>m<sub>р-ра</sub> = m<sub>в-ва</sub> + m<sub>воды</sub> = 20 + 180 = 200 г</li>
+    <li>ω = m<sub>в-ва</sub> : m<sub>р-ра</sub> · 100 % = 20 : 200 · 100 % = 10 %</li>
+  </ol></div>
+  </div>
+  <p>Квадрат – это 100 клеток раствора. Оранжевые клетки – вещество, голубые – вода.</p>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="md-uroven"><option value="0" selected>все подряд</option><option value="1">доля вещества в растворе</option><option value="2">масса вещества, воды, раствора</option><option value="3">смешать, разбавить, выпарить</option><option value="4">доля элемента в веществе</option><option value="5">верно – неверно</option></select></label><div id="md-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы массовой доли</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Доля вещества в растворе</td><td>ω = m<sub>в-ва</sub> : m<sub>р-ра</sub> · 100&nbsp;%</td></tr>
+      <tr><td>Масса раствора</td><td>m<sub>р-ра</sub> = m<sub>в-ва</sub> + m<sub>воды</sub></td></tr>
+      <tr><td>Масса вещества</td><td>m<sub>в-ва</sub> = m<sub>р-ра</sub> · ω : 100&nbsp;%</td></tr>
+      <tr><td>Масса раствора по доле</td><td>m<sub>р-ра</sub> = m<sub>в-ва</sub> : ω · 100&nbsp;%</td></tr>
+      <tr><td>Масса раствора по объёму</td><td>m<sub>р-ра</sub> = V · ρ</td></tr>
+      <tr><td>Доля элемента в веществе</td><td>ω = n · A<sub>r</sub> : M<sub>r</sub> · 100&nbsp;%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Долю можно записать и числом от 0 до 1: 20 % – это 0,2. Если в задаче нужен ответ в процентах, умножьте на 100.</p>
+  <h2 id="rastvor">Массовая доля вещества в растворе</h2>
+  <p>Раствор – это вещество вместе с водой. Поэтому сначала складывают их массы. Пример: в 180 г воды растворили 20 г соли.</p>
+  <ol>
+    <li>m<sub>р-ра</sub> = m<sub>в-ва</sub> + m<sub>воды</sub> = 20 + 180 = 200 г</li>
+    <li>ω = m<sub>в-ва</sub> : m<sub>р-ра</sub> · 100 % = 20 : 200 · 100 % = 10 %</li>
+  </ol>
+  <p>Обратная задача: сколько соли и воды нужно для 400 г раствора с долей 5 %?</p>
+  <ol>
+    <li>m<sub>в-ва</sub> = m<sub>р-ра</sub> · ω : 100 % = 400 · 5 : 100 = 20 г</li>
+    <li>m<sub>воды</sub> = m<sub>р-ра</sub> − m<sub>в-ва</sub> = 400 − 20 = 380 г</li>
+  </ol>
+  <p>Воду можно отмерить мерным стаканом: 1 мл воды весит 1 г. Для готового раствора так считать нельзя, нужна его плотность.</p>
+  <figure>
+    <img src="massovaya-dolya.webp" width="1200" height="800" alt="Листы по химии: памятка «Массовая доля», сто клеток и доли элементов" loading="lazy">
+    <figcaption>Памятка, сто клеток и таблицы печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="smeshat">Смешать, разбавить, выпарить</h2>
+  <p>Во всех таких задачах сначала находят массу самого вещества, а потом делят её на массу нового раствора.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что сделали</th><th>Масса вещества</th><th>Масса раствора</th></tr></thead>
+    <tbody>
+      <tr><td>Добавили воду</td><td>та же</td><td>больше</td></tr>
+      <tr><td>Выпарили воду</td><td>та же</td><td>меньше</td></tr>
+      <tr><td>Добавили вещество</td><td>больше</td><td>больше</td></tr>
+      <tr><td>Смешали два раствора</td><td>сумма</td><td>сумма</td></tr>
+    </tbody>
+  </table></div>
+  <p>К 150 г раствора с долей 20 % добавили 50 г воды:</p>
+  <ol>
+    <li>Вещества в растворе: 150 · 20 : 100 = 30 г</li>
+    <li>Воду добавили, вещества столько же.</li>
+    <li>Нового раствора: 150 + 50 = 200 г</li>
+    <li>ω = 30 : 200 · 100 % = 15 %</li>
+  </ol>
+  <p>Смешали 100 г раствора с долей 10 % и 300 г с долей 30 %:</p>
+  <ol>
+    <li>Вещества в растворе: 100 · 10 : 100 = 10 г</li>
+    <li>Во втором растворе: 300 · 30 : 100 = 90 г</li>
+    <li>Всего вещества: 10 + 90 = 100 г</li>
+    <li>Нового раствора: 100 + 300 = 400 г</li>
+    <li>ω = 100 : 400 · 100 % = 25 %</li>
+  </ol>
+  <h2 id="element">Массовая доля элемента в веществе</h2>
+  <p>Возьмите из таблицы Менделеева относительные атомные массы, найдите M<sub>r</sub> вещества и разделите на неё массу всех атомов элемента. Пример – серная кислота H<sub>2</sub>SO<sub>4</sub>:</p>
+  <ol>
+    <li>Относительные атомные массы: A<sub>r</sub>(H) = 1; A<sub>r</sub>(S) = 32; A<sub>r</sub>(O) = 16</li>
+    <li>M<sub>r</sub>(H<sub>2</sub>SO<sub>4</sub>) = 2 · 1 + 32 + 4 · 16 = 98</li>
+    <li>ω(H) = 2 · 1 : 98 · 100 % ≈ 2,04 %</li>
+    <li>ω(S) = 32 : 98 · 100 % ≈ 32,65 %</li>
+    <li>ω(O) = 4 · 16 : 98 · 100 % ≈ 65,31 %</li>
+  </ol>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Вещество</th><th>Формула</th><th>M<sub>r</sub></th><th>Массовые доли</th></tr></thead>
+    <tbody>
+      <tr><td>вода</td><td>H<sub>2</sub>O</td><td>18</td><td>H – 11,1 %, O – 88,9 %</td></tr>
+      <tr><td>углекислый газ</td><td>CO<sub>2</sub></td><td>44</td><td>C – 27,3 %, O – 72,7 %</td></tr>
+      <tr><td>поваренная соль</td><td>NaCl</td><td>58,5</td><td>Na – 39,3 %, Cl – 60,7 %</td></tr>
+      <tr><td>пищевая сода</td><td>NaHCO<sub>3</sub></td><td>84</td><td>Na – 27,4 %, H – 1,2 %, C – 14,3 %, O – 57,1 %</td></tr>
+      <tr><td>мел, мрамор</td><td>CaCO<sub>3</sub></td><td>100</td><td>Ca – 40 %, C – 12 %, O – 48 %</td></tr>
+      <tr><td>серная кислота</td><td>H<sub>2</sub>SO<sub>4</sub></td><td>98</td><td>H – 2 %, S – 32,7 %, O – 65,3 %</td></tr>
+      <tr><td>гидроксид натрия</td><td>NaOH</td><td>40</td><td>Na – 57,5 %, O – 40 %, H – 2,5 %</td></tr>
+      <tr><td>оксид железа(III)</td><td>Fe<sub>2</sub>O<sub>3</sub></td><td>160</td><td>Fe – 70 %, O – 30 %</td></tr>
+      <tr><td>оксид алюминия</td><td>Al<sub>2</sub>O<sub>3</sub></td><td>102</td><td>Al – 52,9 %, O – 47,1 %</td></tr>
+      <tr><td>кварц, песок</td><td>SiO<sub>2</sub></td><td>60</td><td>Si – 46,7 %, O – 53,3 %</td></tr>
+      <tr><td>медный купорос</td><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td>250</td><td>Cu – 25,6 %, S – 12,8 %, O – 57,6 %, H – 4 %</td></tr>
+      <tr><td>глюкоза</td><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td>180</td><td>C – 40 %, H – 6,7 %, O – 53,3 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Атомные массы округлены до целых, у хлора – 35,5. Так принято в школьных задачах.</p>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Сколько воды добавить к 30 г сахара, чтобы получить раствор с долей 12 %?</p>
+  <ol>
+    <li>m<sub>р-ра</sub> = m<sub>в-ва</sub> : ω · 100 % = 30 : 12 · 100 = 250 г</li>
+    <li>m<sub>воды</sub> = m<sub>р-ра</sub> − m<sub>в-ва</sub> = 250 − 30 = 220 г</li>
+  </ol>
+  <p><b>2.</b> Сколько воды добавить к 200 г раствора с долей 15 %, чтобы получить 10 %?</p>
+  <ol>
+    <li>Вещества в растворе: 200 · 15 : 100 = 30 г</li>
+    <li>Доля должна уменьшиться: добавим воду, вещества останется столько же.</li>
+    <li>Нового раствора: 30 : 10 · 100 = 300 г</li>
+    <li>Воды добавить: 300 − 200 = 100 г</li>
+  </ol>
+  <p><b>3.</b> В веществе 75 % углерода и 25 % водорода. Какая у него простейшая формула?</p>
+  <ol>
+    <li>Делим доли на атомные массы: 75 : 12 = 6,25 и 25 : 1 = 25</li>
+    <li>Делим на меньшее число: 6,25 : 6,25 = 1 и 25 : 6,25 = 4</li>
+    <li>Формула CH<sub>4</sub>, это метан</li>
+  </ol>
+  <p><b>4.</b> Сколько железа в 40 г оксида железа Fe<sub>2</sub>O<sub>3</sub>?</p>
+  <ol>
+    <li>M<sub>r</sub>(Fe<sub>2</sub>O<sub>3</sub>) = 2 · 56 + 3 · 16 = 160</li>
+    <li>ω(Fe) = 112 : 160 · 100 % = 70 %</li>
+    <li>m(Fe) = 40 · 70 : 100 = 28 г</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, сто клеток, таблицы, задачи, практическая и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="massovaya-dolya-pamyatka"><a href="massovaya-dolya-pamyatka.pdf" download><img src="massovaya-dolya-pamyatka.webp" width="480" height="679" alt="Массовая доля, памятка с формулами: Доля в растворе и доля элемента" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="massovaya-dolya-sto-kletok"><a href="massovaya-dolya-sto-kletok.pdf" download><img src="massovaya-dolya-sto-kletok.webp" width="480" height="679" alt="Сто клеток: закрась массовую долю: Шесть квадратов: закрасить или назвать" loading="lazy"><span>Сто клеток</span></a></li>
+    <li id="massovaya-dolya-tablica"><a href="massovaya-dolya-tablica.pdf" download><img src="massovaya-dolya-tablica.webp" width="480" height="679" alt="Растворы: заполни таблицу: 12 строк: соль, вода, раствор, доля" loading="lazy"><span>Таблица растворов</span></a></li>
+    <li id="massovaya-dolya-prigotovit"><a href="massovaya-dolya-prigotovit.pdf" download><img src="massovaya-dolya-prigotovit.webp" width="480" height="679" alt="Приготовь раствор: соль и вода: Таблица от 0,9 до 20 %, с ответами" loading="lazy"><span>Сколько соли и воды</span></a></li>
+    <li id="massovaya-dolya-elementy"><a href="massovaya-dolya-elementy.pdf" download><img src="massovaya-dolya-elementy.webp" width="480" height="679" alt="Массовые доли элементов в веществах: 12 веществ: таблица и бланк" loading="lazy"><span>Доли элементов</span></a></li>
+    <li id="massovaya-dolya-zadachi"><a href="massovaya-dolya-zadachi.pdf" download><img src="massovaya-dolya-zadachi.webp" width="480" height="679" alt="Задачи на массовую долю, 8 класс: Восемь задач с решением" loading="lazy"><span>Задачи, 8 класс</span></a></li>
+    <li id="massovaya-dolya-zadachi-2"><a href="massovaya-dolya-zadachi-2.pdf" download><img src="massovaya-dolya-zadachi-2.webp" width="480" height="679" alt="Задачи: смешать, разбавить, выпарить: Шесть задач на два действия" loading="lazy"><span>Смешивание растворов</span></a></li>
+    <li id="massovaya-dolya-zadachi-3"><a href="massovaya-dolya-zadachi-3.pdf" download><img src="massovaya-dolya-zadachi-3.webp" width="480" height="679" alt="Задачи: массовая доля элемента: Восемь задач, две на вывод формулы" loading="lazy"><span>Доля элемента</span></a></li>
+    <li id="massovaya-dolya-prakticheskaya"><a href="massovaya-dolya-prakticheskaya.pdf" download><img src="massovaya-dolya-prakticheskaya.webp" width="480" height="679" alt="Практическая: раствор с нужной долей: Бланк с расчётом и таблицей" loading="lazy"><span>Практическая работа</span></a></li>
+    <li id="massovaya-dolya-kartochki"><a href="massovaya-dolya-kartochki.pdf" download><img src="massovaya-dolya-kartochki.webp" width="480" height="679" alt="Карточки: массовая доля: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="massovaya-dolya-verno"><a href="massovaya-dolya-verno.pdf" download><img src="massovaya-dolya-verno.webp" width="480" height="679" alt="Верно или неверно: массовая доля: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="massovaya-dolya-samostoyatelnaya"><a href="massovaya-dolya-samostoyatelnaya.pdf" download><img src="massovaya-dolya-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: массовая доля: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="massovaya-dolya-kontrolnaya"><a href="massovaya-dolya-kontrolnaya.pdf" download><img src="massovaya-dolya-kontrolnaya.webp" width="480" height="679" alt="Контрольная: массовая доля: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Делят на массу воды, а не всего раствора.</li>
+    <li>Складывают проценты при смешивании. Складывать можно только граммы.</li>
+    <li>Считают, что 200 мл раствора весят 200 г. Так можно только с водой.</li>
+    <li>Забывают число атомов: в H<sub>2</sub>SO<sub>4</sub> четыре атома кислорода, это 4 · 16.</li>
+    <li>Добавили соль, а массу раствора оставили прежней. Она тоже выросла.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое массовая доля простыми словами?</h3>
+  <p>Это часть от целого по массе. Доля соли 5 % значит, что в каждых 100 г раствора 5 г соли.</p>
+  <h3>Может ли массовая доля быть больше 100 %?</h3>
+  <p>Нет. Вещество – часть раствора и не может весить больше него.</p>
+  <h3>Какой буквой обозначают массовую долю?</h3>
+  <p>Греческой ω («омега»), в части учебников – латинской w.</p>
+  <h3>Как из массовой доли получить массу вещества?</h3>
+  <p>Массу раствора умножить на долю и разделить на 100 %: 250 г · 8 % : 100 % = 20 г.</p>
+  <h3>Чем массовая доля отличается от концентрации?</h3>
+  <p>Массовая доля – отношение масс. Молярная концентрация показывает, сколько молей вещества в одном литре раствора.</p>
+  <p>Рядом: <a href="../molyarnaya-massa/">молярная масса</a>, <a href="../tablica-rastvorimosti/">таблица растворимости</a>, <a href="../tablica-mendeleeva/">таблица Менделеева</a>, <a href="../procenty/">проценты</a>, <a href="../tipy-himicheskih-reakciy/">типы химических реакций</a>, <a href="../plotnost-veshchestv/">плотность веществ</a>.</p>
+  <div class="cta">
+    <p>Распечатайте памятку и таблицу растворов: удобно повторить перед контрольной.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/dolya-stranica.js"></script>
+</body>
+</html>
