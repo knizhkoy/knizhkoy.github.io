@@ -76,7 +76,21 @@ export const TYPES={
  'goroda-geroi':['table','cards','quiz','match'],
  'ekonomika-rodnogo-kraya':['table','bw','cards','match','quiz'],
  'goroda-rossii':['table','bw','cards','match','quiz'],
- 'strany-mira-proekt':['table','bw','cards','match','quiz']
+ 'strany-mira-proekt':['table','bw','cards','match','quiz'],
+ 'materiki-i-okeany':['table','bw','cards','match','quiz'],
+ 'komnatnye-rasteniya':['table','bw','cards','match','quiz'],
+ 'simvoly-rossii':['table','bw','cards','match','quiz'],
+ 'zolotoe-kolco-rossii':['table','bw','cards','match','quiz'],
+ 'svoystva-vody':['table','bw','cards','observe','match','quiz'],
+ 'morskie-obitateli':['table','bw','cards','match','quiz'],
+ 'derevya-kustarniki-travy':['table','bw','cards','match','quiz'],
+ 'transport-dlya-detey':['table','bw','cards','match','quiz'],
+ 'pochemu-raduga-raznocvetnaya-1-klass':['table','cards','quiz','match'],
+ 'narody-rossii':['table','cards','quiz','match'],
+ 'vidy-sporta':['table','cards','quiz','match'],
+ 'muzykalnye-instrumenty':['table','cards','quiz','match'],
+ 'porody-sobak-dlya-detey':['table','cards','quiz','match'],
+ 'ovoshchi-i-frukty-dlya-detey':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={

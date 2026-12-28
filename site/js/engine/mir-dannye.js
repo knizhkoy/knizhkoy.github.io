@@ -68,6 +68,20 @@ export const PAGES={
  'goroda-geroi':'Города-герои',
  'ekonomika-rodnogo-kraya':'Экономика родного края',
  'goroda-rossii':'Города России',
- 'strany-mira-proekt':'Страны мира: проект'
+ 'strany-mira-proekt':'Страны мира: проект',
+ 'materiki-i-okeany':'Материки и океаны',
+ 'komnatnye-rasteniya':'Комнатные растения',
+ 'simvoly-rossii':'Символы России',
+ 'zolotoe-kolco-rossii':'Золотое кольцо России',
+ 'svoystva-vody':'Свойства воды',
+ 'morskie-obitateli':'Морские обитатели',
+ 'derevya-kustarniki-travy':'Деревья, кустарники, травы',
+ 'transport-dlya-detey':'Транспорт для детей',
+ 'pochemu-raduga-raznocvetnaya-1-klass':'Почему радуга разноцветная',
+ 'narody-rossii':'Народы России',
+ 'vidy-sporta':'Виды спорта',
+ 'muzykalnye-instrumenty':'Музыкальные инструменты',
+ 'porody-sobak-dlya-detey':'Породы собак для детей',
+ 'ovoshchi-i-frukty-dlya-detey':'Овощи и фрукты для детей'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}
