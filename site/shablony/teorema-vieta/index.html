@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теорема Виета – калькулятор, формулы, примеры с решением | Книжкой</title>
+<meta name="description" content="Теорема Виета онлайн: подбор корней с таблицей множителей, метод переброски, уравнение по корням, тренажёр и листы А4 с ответами для 8 класса.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/teorema-vieta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/teorema-vieta/">
+<meta property="og:title" content="Теорема Виета – калькулятор, формулы, примеры с решением">
+<meta property="og:description" content="Теорема Виета онлайн: подбор корней с таблицей множителей, метод переброски, уравнение по корням, тренажёр и листы А4 с ответами для 8 класса.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-teorema-vieta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Теорема Виета: формулы, примеры и калькулятор","item":"https://xn--f1adebcpk.xn--p1ai/shablony/teorema-vieta/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Теорема Виета: формулы, примеры и калькулятор</h1>
+  <p>Впишите коэффициенты квадратного уравнения. Программа подберёт корни по теореме Виета, покажет таблицу множителей и проверку. Ещё она составит уравнение по корням и найдёт второй корень, если первый известен.</p>
+  <p>Сразу к нужному: <a href="#podobrat">подобрать корни</a>, <a href="#formula">формулы</a>, <a href="#kak">как подбирать</a>, <a href="#znaki">знаки корней</a>, <a href="#perebroska">метод переброски</a>, <a href="#obratnaya">обратная теорема</a>, <a href="#bystro">корень 1 или −1</a>, <a href="#vyrazheniya">выражения с корнями</a>, <a href="#kubicheskoe">кубическое уравнение</a>, <a href="#sam">тренажёр</a>, <a href="#listy">листы А4</a>.</p>
+<div id="vt">
+  <h2 id="podobrat">Калькулятор: корни по теореме Виета</h2>
+  <p>Коэффициенты – целые, десятичные или дроби вида 1/2. Пустое a считаем единицей.</p>
+  <div class="sostav">
+    <div class="pa-polya"><label style="grid-column:1/-1">Что сделать <select id="vt-tip"><option value="k" selected>подобрать корни: ax² + bx + c = 0</option><option value="s">составить уравнение по корням</option><option value="p">найти второй корень и коэффициент</option></select></label></div><div id="vt-b-k"><div class="pa-polya"><label>a <input id="vt-k-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label><label>b <input id="vt-k-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-7" inputmode="text"></label><label>c <input id="vt-k-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="text"></label></div></div><div id="vt-b-s" hidden><div class="pa-polya"><label>Корень x₁ <input id="vt-s-x1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label><label>Корень x₂ <input id="vt-s-x2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-5" inputmode="text"></label></div></div><div id="vt-b-p" hidden><p class="hint">Неизвестный коэффициент, b или c, оставьте пустым.</p><div class="pa-polya"><label>a <input id="vt-p-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label><label>b <input id="vt-p-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-8" inputmode="text"></label><label>c <input id="vt-p-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Корень x₁ <input id="vt-p-x1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label></div></div>
+    <div class="sk-primery" id="vt-primery"><button type="button" class="btn" data-t="k;1;-7;10">x² − 7x + 10</button><button type="button" class="btn" data-t="k;1;3;-10">x² + 3x − 10</button><button type="button" class="btn" data-t="k;1;11;24">x² + 11x + 24</button><button type="button" class="btn" data-t="k;2;-7;3">2x² − 7x + 3</button><button type="button" class="btn" data-t="k;1;-4;1">x² − 4x + 1</button><button type="button" class="btn" data-t="s;3;-5">корни 3 и −5</button><button type="button" class="btn" data-t="s;1/2;3">корни 1/2 и 3</button><button type="button" class="btn" data-t="p;1;-8;;3">x² − 8x + c, корень 3</button><button type="button" class="btn" data-t="-">очистить</button></div>
+    <div id="vt-out" class="sostav-otvet" role="status"><p class="hint" style="min-height:46em">Загружаем…</p></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="vt-uroven"><option value="0" selected>все подряд</option><option value="1">подбери корни</option><option value="2">сумма и произведение</option><option value="3">составь уравнение</option><option value="4">второй корень</option><option value="5">a не равно 1</option><option value="6">выражения с корнями</option><option value="7">знаки корней</option><option value="8">верно – неверно</option></select></label><div id="vt-quiz"></div></div>
+</div>
+  <figure>
+    <img src="teorema-vieta.webp" width="1200" height="800" alt="Листы по алгебре: теорема Виета, подбор корней и памятка" loading="lazy">
+    <figcaption>Памятка, уравнения для подбора и самостоятельная печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="formula">Теорема Виета: формулы</h2>
+  <p>Для приведённого уравнения x² + px + q = 0 сумма корней равна второму коэффициенту с противоположным знаком, а произведение – свободному члену.</p>
+  <p class="sk-formula">x₁ + x₂ = −p, &nbsp; x₁ · x₂ = q</p>
+  <p>Если перед x² стоит число a, на него делят и сумму, и произведение.</p>
+  <p class="sk-formula">x₁ + x₂ = −b : a, &nbsp; x₁ · x₂ = c : a</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Уравнение</th><th>Сумма</th><th>Произведение</th><th>Корни</th></tr></thead>
+    <tbody>
+      <tr><td>x² − 7x + 10 = 0</td><td>7</td><td>10</td><td>2 и 5</td></tr>
+      <tr><td>x² + 3x − 10 = 0</td><td>−3</td><td>−10</td><td>−5 и 2</td></tr>
+      <tr><td>x² + 11x + 24 = 0</td><td>−11</td><td>24</td><td>−8 и −3</td></tr>
+      <tr><td>2x² − 8x + 6 = 0</td><td>4</td><td>3</td><td>1 и 3</td></tr>
+    </tbody>
+  </table></div>
+  <p>Теорема верна, когда дискриминант не меньше нуля. Если D = 0, один корень считают дважды: у x² − 6x + 9 = 0 это 3 и 3.</p>
+<h3 id="dokazatelstvo">Доказательство</h3>
+  <p>По формуле корней x₁ = (−p − √D) : 2 и x₂ = (−p + √D) : 2, где D = p² − 4q. Складываем: корни из D сокращаются, остаётся −2p : 2 = −p.</p>
+  <p>Умножаем по формуле разности квадратов: (p² − D) : 4 = (p² − p² + 4q) : 4 = q.</p>
+  <h2 id="kak">Как подобрать корни</h2>
+  <ol>
+    <li>Проверьте, что перед x² стоит 1.</li>
+    <li>Запишите сумму (−b) и произведение (c).</li>
+    <li>По знакам поймите, какие числа ищете.</li>
+    <li>Разложите c на два множителя и найдите пару с нужной суммой.</li>
+    <li>Проверьте: сложите и умножьте.</li>
+  </ol>
+  <p>Пример: x² − 11x + 24 = 0. Произведение 24, сумма 11. Пары: 1 и 24 (25), 2 и 12 (14), 3 и 8 (11). Ответ: 3 и 8.</p>
+  <p>Подбирайте от произведения, а не от суммы. У числа 24 всего четыре пары натуральных множителей, а чисел с суммой 11 бесконечно много.</p>
+  <h2 id="znaki">Как определить знаки корней</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>c</th><th>−b</th><th>Корни</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>плюс</td><td>плюс</td><td>оба положительные</td><td>x² − 7x + 12 = 0: 3 и 4</td></tr>
+      <tr><td>плюс</td><td>минус</td><td>оба отрицательные</td><td>x² + 7x + 12 = 0: −4 и −3</td></tr>
+      <tr><td>минус</td><td>плюс</td><td>разные, больше по модулю положительный</td><td>x² − 4x − 12 = 0: −2 и 6</td></tr>
+      <tr><td>минус</td><td>минус</td><td>разные, больше по модулю отрицательный</td><td>x² + 4x − 12 = 0: −6 и 2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Таблица – для a = 1. Если a другое, смотрите на знаки c : a и −b : a. При c больше нуля сначала убедитесь, что корни вообще есть.</p>
+  <h2 id="perebroska">Метод переброски: если a не равно 1</h2>
+  <p>Умножаем c на a и решаем уравнение с единицей перед x². Потом каждый корень делим на a.</p>
+  <ol>
+    <li>2x² − 7x + 3 = 0. Перебрасываем двойку: 3 · 2 = 6.</li>
+    <li>y² − 7y + 6 = 0. Сумма 7, произведение 6: это 1 и 6.</li>
+    <li>Делим на 2: x₁ = 1 : 2 = 0,5, x₂ = 6 : 2 = 3.</li>
+  </ol>
+  <p>Почему так можно: умножим уравнение на a и обозначим y = ax. Получится y² + by + ac = 0.</p>
+  <h2 id="obratnaya">Обратная теорема Виета</h2>
+  <p>Если сумма двух чисел равна S, а произведение P, эти числа – корни уравнения</p>
+  <p class="sk-formula">x² − Sx + P = 0</p>
+  <p>Составим уравнение с корнями 3 и −5. Сумма −2, произведение −15. Получаем x² + 2x − 15 = 0.</p>
+  <p>Так же находят два числа по сумме и произведению. Сумма 15, произведение 56: x² − 15x + 56 = 0, числа 7 и 8.</p>
+  <h2 id="bystro">Когда один корень 1 или −1</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Условие</th><th>Корни</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>a + b + c = 0</td><td>1 и c : a</td><td>3x² − 5x + 2 = 0: 1 и 2/3</td></tr>
+      <tr><td>a − b + c = 0</td><td>−1 и −c : a</td><td>2x² + 7x + 5 = 0: −1 и −2,5</td></tr>
+    </tbody>
+  </table></div>
+  <p>Это выручает при больших числах. В уравнении 2024x² − 2025x + 1 = 0 сумма коэффициентов ноль, поэтому корни 1 и 1/2024.</p>
+  <h2 id="vyrazheniya">Выражения с корнями без решения уравнения</h2>
+  <p>Обозначим S = x₁ + x₂, P = x₁ · x₂.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pa-t">
+    <thead><tr><th>Выражение</th><th>Формула</th><th>x² − 5x + 6 = 0</th></tr></thead>
+    <tbody>
+      <tr><td>x₁² + x₂²</td><td>S² − 2P</td><td>25 − 12 = 13</td></tr>
+      <tr><td>(x₁ − x₂)²</td><td>S² − 4P</td><td>25 − 24 = 1</td></tr>
+      <tr><td>x₁³ + x₂³</td><td>S³ − 3PS</td><td>125 − 90 = 35</td></tr>
+      <tr><td>1/x₁ + 1/x₂</td><td>S : P</td><td>5/6</td></tr>
+      <tr><td>x₁/x₂ + x₂/x₁</td><td>(S² − 2P) : P</td><td>13/6</td></tr>
+    </tbody>
+  </table></div>
+  <p>Такие задания часто дают с некрасивыми корнями: x² − 5x + 3 = 0. Корни с радикалами, а сумма их квадратов – просто 25 − 6 = 19.</p>
+  <h2 id="kubicheskoe">Теорема Виета для кубического уравнения</h2>
+  <p>Для x³ + bx² + cx + d = 0 с корнями x₁, x₂, x₃:</p>
+  <ul>
+    <li>x₁ + x₂ + x₃ = −b</li>
+    <li>x₁x₂ + x₁x₃ + x₂x₃ = c</li>
+    <li>x₁x₂x₃ = −d</li>
+  </ul>
+  <p>Пример: x³ − 6x² + 11x − 6 = 0. Сумма 6, произведение 6. Подходят 1, 2 и 3: 1 · 2 + 1 · 3 + 2 · 3 = 11. Целые корни ищут среди делителей числа d.</p>
+  <h2 id="listy">Теорема Виета: примеры и задания для печати</h2>
+  <p>Листы А4 по алгебре для 8 и 9 классов. Ответы напечатаны на последней странице файла.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="teorema-vieta-pamyatka"><a href="teorema-vieta-pamyatka.pdf" download><img src="teorema-vieta-pamyatka.webp" width="480" height="679" alt="Теорема Виета: памятка с примером: Формулы, разбор, обратная теорема, быстрые случаи" loading="lazy"><span>Памятка</span></a></li>
+    <li id="teorema-vieta-znaki"><a href="teorema-vieta-znaki.pdf" download><img src="teorema-vieta-znaki.webp" width="480" height="679" alt="Знаки корней: таблица: Шесть случаев с примерами" loading="lazy"><span>Знаки корней</span></a></li>
+    <li id="teorema-vieta-perebroska"><a href="teorema-vieta-perebroska.pdf" download><img src="teorema-vieta-perebroska.webp" width="480" height="679" alt="Метод переброски: памятка: Как подбирать корни, когда a не равно 1" loading="lazy"><span>Метод переброски</span></a></li>
+    <li id="teorema-vieta-vyrazheniya-pamyatka"><a href="teorema-vieta-vyrazheniya-pamyatka.pdf" download><img src="teorema-vieta-vyrazheniya-pamyatka.webp" width="480" height="679" alt="Выражения с корнями: формулы: Сумма квадратов, кубов, обратных величин" loading="lazy"><span>Формулы с корнями</span></a></li>
+    <li id="teorema-vieta-mnozhiteli"><a href="teorema-vieta-mnozhiteli.pdf" download><img src="teorema-vieta-mnozhiteli.webp" width="480" height="679" alt="Множители и суммы для подбора: 16 чисел от 12 до 96" loading="lazy"><span>Таблица множителей</span></a></li>
+    <li id="teorema-vieta-podbor-1"><a href="teorema-vieta-podbor-1.pdf" download><img src="teorema-vieta-podbor-1.webp" width="480" height="679" alt="Подбери корни: положительные: 20 простых уравнений с ответами" loading="lazy"><span>Подбор: первый шаг</span></a></li>
+    <li id="teorema-vieta-podbor-2"><a href="teorema-vieta-podbor-2.pdf" download><img src="teorema-vieta-podbor-2.webp" width="480" height="679" alt="Подбери корни: отрицательные и разные: 20 уравнений, следи за знаками" loading="lazy"><span>Подбор: знаки</span></a></li>
+    <li id="teorema-vieta-podbor-3"><a href="teorema-vieta-podbor-3.pdf" download><img src="teorema-vieta-podbor-3.webp" width="480" height="679" alt="Подбери корни: большие числа: 20 уравнений с двузначными корнями" loading="lazy"><span>Подбор: большие числа</span></a></li>
+    <li id="teorema-vieta-podbor-a"><a href="teorema-vieta-podbor-a.pdf" download><img src="teorema-vieta-podbor-a.webp" width="480" height="679" alt="Уравнения с a, не равным 1: 16 уравнений на метод переброски" loading="lazy"><span>Подбор: a не 1</span></a></li>
+    <li id="teorema-vieta-bystrye"><a href="teorema-vieta-bystrye.pdf" download><img src="teorema-vieta-bystrye.webp" width="480" height="679" alt="Быстрые случаи: корень 1 или −1: 16 уравнений, где a + b + c = 0 или a − b + c = 0" loading="lazy"><span>Корень 1 или −1</span></a></li>
+    <li id="teorema-vieta-summa"><a href="teorema-vieta-summa.pdf" download><img src="teorema-vieta-summa.webp" width="480" height="679" alt="Сумма и произведение корней: таблица: 12 уравнений, решать их не нужно" loading="lazy"><span>Сумма и произведение</span></a></li>
+    <li id="teorema-vieta-znaki-korney"><a href="teorema-vieta-znaki-korney.pdf" download><img src="teorema-vieta-znaki-korney.webp" width="480" height="679" alt="Определи знаки корней: 16 уравнений без решения" loading="lazy"><span>Какие знаки?</span></a></li>
+    <li id="teorema-vieta-sostav"><a href="teorema-vieta-sostav.pdf" download><img src="teorema-vieta-sostav.webp" width="480" height="679" alt="Составь уравнение по корням: 16 пар корней, целые и дроби" loading="lazy"><span>Уравнение по корням</span></a></li>
+    <li id="teorema-vieta-vtoroy-koren"><a href="teorema-vieta-vtoroy-koren.pdf" download><img src="teorema-vieta-vtoroy-koren.webp" width="480" height="679" alt="Найди второй корень и коэффициент: 16 уравнений с известным корнем" loading="lazy"><span>Второй корень</span></a></li>
+    <li id="teorema-vieta-vyrazheniya"><a href="teorema-vieta-vyrazheniya.pdf" download><img src="teorema-vieta-vyrazheniya.webp" width="480" height="679" alt="Вычисли, не находя корней: 16 выражений с корнями уравнений" loading="lazy"><span>Не находя корней</span></a></li>
+    <li id="teorema-vieta-oshibki"><a href="teorema-vieta-oshibki.pdf" download><img src="teorema-vieta-oshibki.webp" width="480" height="679" alt="Найди ошибку: теорема Виета: Восемь неверных решений" loading="lazy"><span>Найди ошибку</span></a></li>
+    <li id="teorema-vieta-verno"><a href="teorema-vieta-verno.pdf" download><img src="teorema-vieta-verno.webp" width="480" height="679" alt="Верно или неверно: теорема Виета: 18 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="teorema-vieta-zadachi"><a href="teorema-vieta-zadachi.pdf" download><img src="teorema-vieta-zadachi.webp" width="480" height="679" alt="Задачи на теорему Виета, 8 класс: Восемь задач: коэффициенты, числа, прямоугольник" loading="lazy"><span>Задачи, 8 класс</span></a></li>
+    <li id="teorema-vieta-zadachi-parametr"><a href="teorema-vieta-zadachi-parametr.pdf" download><img src="teorema-vieta-zadachi-parametr.webp" width="480" height="679" alt="Задачи с параметром, 8–9 классы: Восемь задач посложнее" loading="lazy"><span>Задачи с параметром</span></a></li>
+    <li id="teorema-vieta-samostoyatelnaya"><a href="teorema-vieta-samostoyatelnaya.pdf" download><img src="teorema-vieta-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: теорема Виета: Два варианта по пять заданий, 8 класс" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="teorema-vieta-proverochnaya"><a href="teorema-vieta-proverochnaya.pdf" download><img src="teorema-vieta-proverochnaya.webp" width="480" height="679" alt="Проверочная работа: теорема Виета: Два варианта посложнее" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Забывают сменить знак у суммы: при b = −7 сумма корней 7.</li>
+    <li>Не делят на a: у 2x² − 6x + 4 = 0 сумма корней 3, а не 6.</li>
+    <li>После переброски не делят корни на a.</li>
+    <li>Пишут сумму корней там, где корней нет. Сначала проверьте дискриминант.</li>
+    <li>Упорно подбирают, когда корни не целые. Если пара не нашлась, считайте через <a href="../diskriminant/">дискриминант</a>.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как звучит теорема Виета?</h3>
+  <p>Сумма корней приведённого квадратного уравнения равна второму коэффициенту, взятому с противоположным знаком, а произведение корней равно свободному члену.</p>
+  <h3>Что лучше: Виет или дискриминант?</h3>
+  <p>При a = 1 и небольших целых числах быстрее подбор. Если за полминуты пара не нашлась, надёжнее дискриминант.</p>
+  <h3>Можно ли применять теорему, если a не равно 1?</h3>
+  <p>Да. Сумма корней −b : a, произведение c : a. Для подбора удобен метод переброски.</p>
+  <h3>Что делать, если корни не целые?</h3>
+  <p>Теорема всё равно верна. У x² − 4x + 1 = 0 корни 2 − √3 и 2 + √3: их сумма 4, произведение 4 − 3 = 1. Но подобрать такие корни трудно.</p>
+  <h3>В каком классе проходят теорему Виета?</h3>
+  <p>В 8 классе, после формулы корней квадратного уравнения. В 9 классе она нужна в задачах с параметром.</p>
+  <h3>Кто такой Виет?</h3>
+  <p>Франсуа Виет – французский математик XVI века. Он одним из первых стал обозначать буквами не только неизвестные, но и коэффициенты.</p>
+  <p>Рядом: <a href="../diskriminant/">дискриминант</a>, <a href="../uravneniya/">уравнения</a>, <a href="../formuly-sokrashchennogo-umnozheniya/">формулы сокращённого умножения</a>, <a href="../kvadratnyy-koren/">квадратный корень</a>, <a href="../grafik-funkcii/">графики функций</a>, <a href="../tablica-kvadratov/">таблица квадратов</a>.</p>
+  <div class="cta">
+    <p>Начните с листа «Подбор: первый шаг»: там оба корня положительные. Потом возьмите лист со знаками.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/viet-stranica.js"></script>
+</body>
+</html>
