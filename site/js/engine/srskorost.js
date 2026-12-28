@@ -10,7 +10,7 @@ export const vremya = (t, e) => { if (e !== 'ч') return ''; const m = Math.roun
 const drugie = (v, nab) => { const m = v * NAB[nab].k; return nab === 'м/с' ? `${okr(v)} м/с ${ravno(v * 3.6, 'км/ч')}` : `${okr(v)} ${nab} ${ravno(m, 'м/с')}`; };
 /** Участки: у каждого заданы две величины из трёх (s, v, t), остановка – скорость 0 и время. */
 export function uchastki(A, nab = 'км/ч') {
-  const e = NAB[nab]; const S = []; const L = A.filter((q) => q.s !== undefined || q.v !== undefined || q.t !== undefined); if (L.length < 1) throw new Error('Впишите хотя бы один участок: путь и время или скорость.');
+  const e = NAB[nab]; const S = []; const L = A.filter((q) => q.s !== undefined || q.v !== undefined || q.t !== undefined); if (L.length < 1) throw new Error('Впишите две величины хотя бы для одного участка.');
   const U = L.map((q, i) => {
     const n = `Участок ${i + 1}`; let { s, v, t } = q; const k = [s, v, t].filter((x) => x !== undefined).length;
     if (v === 0 || s === 0) { if (!t) throw new Error(`${n}: для остановки впишите время.`); S.push(`${n}: остановка ${okr(t)} ${e.t}, путь 0`); return { s: 0, v: 0, t }; }
