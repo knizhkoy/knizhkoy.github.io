@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Преломление света – закон, формула, показатель, задачи | Книжкой</title>
+<meta name="description" content="Преломление света: закон и формула, показатель преломления, полное отражение, длина волны и цвет. Калькулятор с чертежом луча, задачи и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/prelomlenie-sveta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/prelomlenie-sveta/">
+<meta property="og:title" content="Преломление света – закон, формула, показатель, задачи">
+<meta property="og:description" content="Преломление света: закон и формула, показатель преломления, полное отражение, длина волны и цвет. Калькулятор с чертежом луча, задачи и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-prelomlenie-sveta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Преломление света","item":"https://xn--f1adebcpk.xn--p1ai/shablony/prelomlenie-sveta/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Преломление света</h1>
+  <p>Преломление – это изменение направления луча на границе двух прозрачных сред. Закон преломления: n<sub>1</sub> · sin α = n<sub>2</sub> · sin β. Углы считают от перпендикуляра к поверхности. Входя в более плотную среду, луч отклоняется к перпендикуляру, выходя из неё – от него.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#zakon">закон</a>, <a href="#pokazatel">показатель</a>, <a href="#polnoe">полное отражение</a>, <a href="#volna">длина волны и цвет</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="ps">
+  <h2 id="raschet">Калькулятор преломления света</h2>
+  <p>Выберите среды и впишите угол падения. Нет нужной среды – впишите её показатель сами.</p>
+  <div class="sostav">
+    <div id="ps-polya">
+    <label>Что найти <select id="ps-tip"><option value="u" selected>угол преломления</option><option value="n">показатель преломления</option><option value="p">предельный угол полного отражения</option><option value="v">скорость и длину волны в среде</option></select></label>
+    <div class="pa-polya"><div class="pa-para" id="ps-blok-sr1"><label>Первая среда <select id="ps-s1"><option value="0" selected>воздух, 1</option><option value="1">лёд, 1,31</option><option value="2">вода, 1,33</option><option value="3">спирт, 1,36</option><option value="4">глицерин, 1,47</option><option value="5">оргстекло, 1,49</option><option value="6">стекло, 1,5</option><option value="7">алмаз, 2,42</option></select></label><label>или свой показатель <input id="ps-n1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div><div class="pa-para" id="ps-blok-sr2"><label>Вторая среда <select id="ps-s2"><option value="0">воздух, 1</option><option value="1">лёд, 1,31</option><option value="2" selected>вода, 1,33</option><option value="3">спирт, 1,36</option><option value="4">глицерин, 1,47</option><option value="5">оргстекло, 1,49</option><option value="6">стекло, 1,5</option><option value="7">алмаз, 2,42</option></select></label><label>или показатель второй <input id="ps-n2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div><div class="pa-para" id="ps-blok-pa"><label>Угол падения α, ° <input id="ps-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label></div><div class="pa-para" id="ps-blok-pb" hidden><label>Угол преломления β, ° <input id="ps-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="28,1" inputmode="decimal"></label></div><div class="pa-para" id="ps-blok-pl" hidden><label>Длина волны в вакууме, нм <input id="ps-dl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="600" inputmode="decimal"></label></div></div>
+    </div>
+    <div class="sk-primery" id="ps-primery"><button type="button" class="btn" data-t="tip=u;s1=0;s2=2;a=60">воздух → вода</button><button type="button" class="btn" data-t="tip=u;s1=0;s2=6;a=45">воздух → стекло</button><button type="button" class="btn" data-t="tip=u;s1=6;s2=0;a=30">стекло → воздух</button><button type="button" class="btn" data-t="tip=u;s1=6;s2=0;a=50">полное отражение</button><button type="button" class="btn" data-t="tip=n;s1=0;a=45;b=28,1">найти показатель</button><button type="button" class="btn" data-t="tip=p;s1=2;s2=0">предельный угол</button><button type="button" class="btn" data-t="tip=v;s1=7;dl=">скорость в алмазе</button><button type="button" class="btn" data-t="tip=v;s1=6;dl=600">длина волны</button></div>
+    <div id="ps-out" role="status"><p class="sk-formula">β ≈ 40,6°</p><svg viewBox="0 0 110 84" role="img" aria-label="Угол падения 60°, угол преломления 40,6°" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M0 42h110v42h-110Z" fill="#dcedf8"/><path d="M0 42h110" fill="none" stroke="#222" stroke-width="0.6" stroke-linejoin="round"/><path d="M55 0V2.4M55 4V6.4M55 8V10.4M55 12V14.4M55 16V18.4M55 20V22.4M55 24V26.4M55 28V30.4M55 32V34.4M55 36V38.4M55 40V42.4M55 44V46.4M55 48V50.4M55 52V54.4M55 56V58.4M55 60V62.4M55 64V66.4M55 68V70.4M55 72V74.4M55 76V78.4M55 80V82.4" fill="none" stroke="#777" stroke-width="0.3" stroke-linejoin="round"/><path d="M1 10.82L55 42" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/><path d="M1 10.82L20.04 21.82" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/><path d="M23.68 23.92L19.16 23.35L20.92 20.29Z" fill="#c62828"/><path d="M55 42L109 10.82" fill="none" stroke="#e08a8a" stroke-width="0.5" stroke-linejoin="round"/><path d="M55 42L86.66 23.72" fill="none" stroke="#e08a8a" stroke-width="0.5" stroke-linejoin="round"/><path d="M88.48 22.67L87.1 24.48L86.22 22.96Z" fill="#e08a8a"/><path d="M55 42L90.18 83" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/><path d="M55 42L74.07 64.23" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/><path d="M76.81 67.42L72.74 65.38L75.41 63.08Z" fill="#1565c0"/><path d="M47.21 37.5L47.72 36.71L48.31 35.98L48.98 35.31L49.71 34.72L50.5 34.21L51.34 33.78L52.22 33.44L53.13 33.2L54.06 33.05L55 33" fill="none" stroke="#2e7d32" stroke-width="0.5" stroke-linejoin="round"/><text x="46.5" y="28.78" font-size="4.4" text-anchor="middle" fill="#2e7d32">60°</text><path d="M61.51 49.59L60.96 50.03L60.37 50.43L59.76 50.79L59.13 51.11L58.47 51.38L57.8 51.6L57.11 51.77L56.41 51.9L55.71 51.97L55 52" fill="none" stroke="#2e7d32" stroke-width="0.5" stroke-linejoin="round"/><text x="61.94" y="62.26" font-size="4.4" text-anchor="middle" fill="#2e7d32">40,6°</text><text x="101.37" y="40" font-size="3.9600000000000004" text-anchor="middle" fill="#444">воздух</text><text x="6.25" y="82" font-size="3.9600000000000004" text-anchor="middle" fill="#444">вода</text></svg>  <ol>
+    <li>n<sub>1</sub> · sin α = n<sub>2</sub> · sin β</li>
+    <li>sin β = n<sub>1</sub> · sin α : n<sub>2</sub> = 1 · 0,866 : 1,33 ≈ 0,6511</li>
+    <li>β ≈ 40,6°</li>
+    <li>Вторая среда плотнее: луч отклонился к перпендикуляру</li>
+  </ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="ps-uroven"><option value="0" selected>все подряд</option><option value="1">углы падения и отражения</option><option value="2">куда отклонится луч</option><option value="3">закон преломления</option><option value="4">скорость света в среде</option><option value="5">верно – неверно</option></select></label><div id="ps-quiz"></div></div>
+</div>
+  <h2 id="zakon">Закон преломления света</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Закон отражения</td><td>угол отражения равен углу падения</td></tr>
+      <tr><td>Закон преломления</td><td>n<sub>1</sub> · sin α = n<sub>2</sub> · sin β</td></tr>
+      <tr><td>Из воздуха в среду</td><td>sin α : sin β = n</td></tr>
+      <tr><td>Показатель преломления</td><td>n = c : v</td></tr>
+      <tr><td>Предельный угол</td><td>sin α<sub>0</sub> = n<sub>2</sub> : n<sub>1</sub></td></tr>
+      <tr><td>Длина волны в среде</td><td>λ = λ<sub>0</sub> : n</td></tr>
+    </tbody>
+  </table></div>
+  <p>Падающий, отражённый и преломлённый лучи лежат в одной плоскости с перпендикуляром. Если луч падает прямо, угол падения 0, и он идёт дальше не отклоняясь.</p>
+  <p>Почему луч поворачивает? В разных средах у света разная скорость. Так же тележка, которая заехала одним колесом в песок, сворачивает в его сторону.</p>
+  <h2 id="pokazatel">Показатель преломления</h2>
+  <p>Показатель показывает, во сколько раз свет в среде медленнее, чем в вакууме. Единиц у него нет. Скорость света в вакууме – 300 000 км/с.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Среда</th><th>Показатель</th><th>Скорость, км/с</th></tr></thead>
+    <tbody>
+      <tr><td>воздух</td><td>1</td><td>300 000</td></tr>
+      <tr><td>лёд</td><td>1,31</td><td>229 000</td></tr>
+      <tr><td>вода</td><td>1,33</td><td>225 600</td></tr>
+      <tr><td>спирт</td><td>1,36</td><td>220 600</td></tr>
+      <tr><td>глицерин</td><td>1,47</td><td>204 100</td></tr>
+      <tr><td>оргстекло</td><td>1,49</td><td>201 300</td></tr>
+      <tr><td>стекло</td><td>1,5</td><td>200 000</td></tr>
+      <tr><td>алмаз</td><td>2,42</td><td>124 000</td></tr>
+    </tbody>
+  </table></div>
+  <p>У стекла показатель зависит от сорта: от 1,5 до 1,9. Для воздуха берут 1, точное значение 1,0003.</p>
+  <figure>
+    <img src="prelomlenie-sveta.webp" width="1200" height="800" alt="Листы по физике: памятка «Преломление света», чертежи лучей, призма и радуга" loading="lazy">
+    <figcaption>Памятка, чертежи под транспортир и раскраска с призмой печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="polnoe">Полное отражение</h2>
+  <p>Когда свет выходит из воды или стекла в воздух, угол преломления больше угла падения. При некотором угле луч скользит вдоль границы – это предельный угол. Дальше свет не выходит и весь отражается. Для воды:</p>
+  <ol>
+    <li>На границе β = 90°, sin β = 1</li>
+    <li>sin α<sub>0</sub> = n<sub>2</sub> : n<sub>1</sub> = 1 : 1,33 ≈ 0,7519</li>
+    <li>α<sub>0</sub> ≈ 48,8°</li>
+    <li>При угле падения больше 48,8° луч весь отражается</li>
+  </ol>
+  <p>Так работают световоды в кабелях интернета, отражатели на велосипеде и блеск огранённого алмаза. Предельный угол у стекла 41,8°, у алмаза всего 24,4°.</p>
+  <h2 id="volna">Длина волны и цвет при преломлении</h2>
+  <p>В среде свет идёт медленнее, и длина волны уменьшается в n раз. Частота не меняется, поэтому цвет остаётся прежним. Свет с длиной волны 600 нм входит в стекло с n = 1,5:</p>
+  <ol>
+    <li>v = c : n = 300 000 : 1,5 = 200 000 км/с</li>
+    <li>Длина волны в среде: λ = λ<sub>0</sub> : n = 600 : 1,5 = 400 нм</li>
+    <li>Частота: c : λ<sub>0</sub> = 500 ТГц, она в среде не меняется</li>
+    <li>Цвет тоже прежний: оранжевый</li>
+  </ol>
+  <p>Белый свет – смесь цветов. Показатель стекла для фиолетового чуть больше, чем для красного, поэтому призма отклоняет фиолетовый сильнее всего, красный – слабее. Белый луч раскладывается в спектр. Это дисперсия, она же создаёт радугу в каплях дождя.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Цвет</th><th>Длина волны в вакууме, нм</th></tr></thead>
+    <tbody>
+      <tr><td>красный</td><td>760–620</td></tr>
+      <tr><td>оранжевый</td><td>620–590</td></tr>
+      <tr><td>жёлтый</td><td>590–560</td></tr>
+      <tr><td>зелёный</td><td>560–500</td></tr>
+      <tr><td>голубой</td><td>500–480</td></tr>
+      <tr><td>синий</td><td>480–450</td></tr>
+      <tr><td>фиолетовый</td><td>450–380</td></tr>
+    </tbody>
+  </table></div>
+  <p>Границы цветов условные: один оттенок плавно переходит в другой.</p>
+  <h2 id="zadachi">Задачи на преломление света с решением</h2>
+  <p><b>1.</b> Луч падает из воздуха на воду под углом 30°. Найдите угол преломления, n = 1,33.</p>
+  <ol>
+    <li>sin α = sin 30° = 0,5</li>
+    <li>sin β = 0,5 : 1,33 ≈ 0,376</li>
+    <li>β ≈ 22,1°</li>
+  </ol>
+  <p><b>2.</b> Луч идёт из стекла с n = 1,5 в воздух под углом 45°. Выйдет ли он?</p>
+  <ol>
+    <li>sin β = 1,5 · sin 45° ≈ 1,5 · 0,707 ≈ 1,06</li>
+    <li>Синус не бывает больше 1</li>
+    <li>Луч не выйдет, он полностью отразится</li>
+  </ol>
+  <p><b>3.</b> Глубина бассейна 2 м. Какой она кажется, если смотреть прямо вниз?</p>
+  <ol>
+    <li>Кажущаяся глубина меньше в n раз: h : n</li>
+    <li>2 : 1,33 ≈ 1,5 м</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, чертежи лучей, таблица показателей, призма, домашние опыты, лабораторная и контрольная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="prelomlenie-sveta-pamyatka"><a href="prelomlenie-sveta-pamyatka.pdf" download><img src="prelomlenie-sveta-pamyatka.webp" width="480" height="679" alt="Преломление света, памятка: Чертёж, три формулы, показатели" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="prelomlenie-sveta-luchi"><a href="prelomlenie-sveta-luchi.pdf" download><img src="prelomlenie-sveta-luchi.webp" width="480" height="679" alt="Дорисуй преломлённый луч: Шесть границ сред с ответами" loading="lazy"><span>Дорисуй луч</span></a></li>
+    <li id="prelomlenie-sveta-ugly"><a href="prelomlenie-sveta-ugly.pdf" download><img src="prelomlenie-sveta-ugly.webp" width="480" height="679" alt="Углы падения и отражения: Четыре чертежа с ответами" loading="lazy"><span>Углы падения</span></a></li>
+    <li id="prelomlenie-sveta-postroenie"><a href="prelomlenie-sveta-postroenie.pdf" download><img src="prelomlenie-sveta-postroenie.webp" width="480" height="679" alt="Построй преломлённый луч: Шесть чертежей под транспортир" loading="lazy"><span>Построй луч</span></a></li>
+    <li id="prelomlenie-sveta-pokazateli"><a href="prelomlenie-sveta-pokazateli.pdf" download><img src="prelomlenie-sveta-pokazateli.webp" width="480" height="679" alt="Таблица показателей преломления: Среды, скорость света, предельный угол" loading="lazy"><span>Таблица показателей</span></a></li>
+    <li id="prelomlenie-sveta-tablica"><a href="prelomlenie-sveta-tablica.pdf" download><img src="prelomlenie-sveta-tablica.webp" width="480" height="679" alt="Закон преломления: заполни таблицу: Десять строк: два синуса и n" loading="lazy"><span>Закон преломления</span></a></li>
+    <li id="prelomlenie-sveta-volna"><a href="prelomlenie-sveta-volna.pdf" download><img src="prelomlenie-sveta-volna.webp" width="480" height="679" alt="Длина волны и цвет в среде: Семь цветов и два вопроса" loading="lazy"><span>Длина волны и цвет</span></a></li>
+    <li id="prelomlenie-sveta-prizma"><a href="prelomlenie-sveta-prizma.pdf" download><img src="prelomlenie-sveta-prizma.webp" width="480" height="679" alt="Призма и радуга, раскраска: Семь лучей спектра" loading="lazy"><span>Призма и радуга</span></a></li>
+    <li id="prelomlenie-sveta-opyt"><a href="prelomlenie-sveta-opyt.pdf" download><img src="prelomlenie-sveta-opyt.webp" width="480" height="679" alt="Опыты: монета и ложка в воде: Бланк домашнего опыта" loading="lazy"><span>Опыты дома</span></a></li>
+    <li id="prelomlenie-sveta-laboratornaya"><a href="prelomlenie-sveta-laboratornaya.pdf" download><img src="prelomlenie-sveta-laboratornaya.webp" width="480" height="679" alt="Лабораторная: показатель преломления стекла: Бланк с таблицей и местом под чертёж" loading="lazy"><span>Лабораторная работа</span></a></li>
+    <li id="prelomlenie-sveta-zadachi"><a href="prelomlenie-sveta-zadachi.pdf" download><img src="prelomlenie-sveta-zadachi.webp" width="480" height="679" alt="Задачи на преломление света, 8 класс: Восемь задач с решением" loading="lazy"><span>Задачи, 8 класс</span></a></li>
+    <li id="prelomlenie-sveta-zadachi-2"><a href="prelomlenie-sveta-zadachi-2.pdf" download><img src="prelomlenie-sveta-zadachi-2.webp" width="480" height="679" alt="Задачи: полное отражение, 11 класс: Шесть задач посложнее с решением" loading="lazy"><span>Задачи, 11 класс</span></a></li>
+    <li id="prelomlenie-sveta-kartochki"><a href="prelomlenie-sveta-kartochki.pdf" download><img src="prelomlenie-sveta-kartochki.webp" width="480" height="679" alt="Карточки: преломление света: 16 карточек с ответами" loading="lazy"><span>Карточки</span></a></li>
+    <li id="prelomlenie-sveta-verno"><a href="prelomlenie-sveta-verno.pdf" download><img src="prelomlenie-sveta-verno.webp" width="480" height="679" alt="Верно или неверно: преломление света: 16 утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="prelomlenie-sveta-samostoyatelnaya"><a href="prelomlenie-sveta-samostoyatelnaya.pdf" download><img src="prelomlenie-sveta-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: преломление света: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="prelomlenie-sveta-kontrolnaya"><a href="prelomlenie-sveta-kontrolnaya.pdf" download><img src="prelomlenie-sveta-kontrolnaya.webp" width="480" height="679" alt="Контрольная: преломление света: Два варианта по пять заданий" loading="lazy"><span>Контрольная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Считают угол от поверхности. Нужно от перпендикуляра.</li>
+    <li>Делят углы вместо их синусов.</li>
+    <li>Путают, где n<sub>1</sub>, а где n<sub>2</sub>: первая среда – та, откуда идёт луч.</li>
+    <li>Думают, что в воде меняется цвет света. Меняются скорость и длина волны.</li>
+    <li>Ищут полное отражение при переходе из воздуха в воду. Его там не бывает.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое преломление света?</h3>
+  <p>Изменение направления луча на границе двух сред, например воздуха и воды.</p>
+  <h3>Как звучит закон преломления?</h3>
+  <p>Отношение синуса угла падения к синусу угла преломления для двух сред постоянно и равно n<sub>2</sub> : n<sub>1</sub>.</p>
+  <h3>Чему равен показатель преломления воды и стекла?</h3>
+  <p>У воды 1,33, у обычного стекла около 1,5.</p>
+  <h3>Почему ложка в стакане кажется сломанной?</h3>
+  <p>Лучи от её нижней части преломляются на выходе из воды, и мы видим эту часть не там, где она есть.</p>
+  <h3>Что меняется при преломлении: длина волны или частота?</h3>
+  <p>Длина волны и скорость. Частота остаётся прежней.</p>
+  <p>Рядом: <a href="../stroenie-glaza/">строение глаза</a>, <a href="../tablica-sinusov/">таблица синусов</a>, <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../pryamougolnyy-treugolnik/">прямоугольный треугольник</a>, <a href="../zakon-oma/">закон Ома</a>.</p>
+  <div class="cta">
+    <p>Распечатайте бланк опыта с монетой: чашка, монета и вода найдутся на любой кухне.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/prelom-stranica.js"></script>
+</body>
+</html>
