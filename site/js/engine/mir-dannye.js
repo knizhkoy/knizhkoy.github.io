@@ -151,6 +151,10 @@ export const PAGES={
  'vodorosli':'Водоросли',
  'chervi':'Черви',
  'paporotniki':'Папоротники, хвощи, плауны',
- 'mhi':'Мхи'
+ 'mhi':'Мхи',
+ 'socvetiya':'Соцветия',
+ 'kishechnopolostnye':'Кишечнополостные',
+ 'lishayniki':'Лишайники',
+ 'prosteyshie':'Простейшие'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

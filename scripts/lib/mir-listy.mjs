@@ -159,7 +159,11 @@ export const TYPES={
  'vodorosli':['table','cards','quiz','match'],
  'chervi':['table','cards','quiz','match'],
  'paporotniki':['table','cards','quiz','match'],
- 'mhi':['table','cards','quiz','match']
+ 'mhi':['table','cards','quiz','match'],
+ 'socvetiya':['table','cards','quiz','match'],
+ 'kishechnopolostnye':['table','cards','quiz','match'],
+ 'lishayniki':['table','cards','quiz','match'],
+ 'prosteyshie':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
