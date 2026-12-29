@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Углы треугольника: сумма углов, калькулятор, доказательство | Книжкой</title>
+<meta name="description" content="Сумма углов треугольника равна 180°. Калькулятор углов с чертежом и решением, внешний угол, доказательство теоремы, задачи и листы А4 для 7 класса.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/ugly-treugolnika/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/ugly-treugolnika/">
+<meta property="og:title" content="Углы треугольника: сумма углов, калькулятор, доказательство">
+<meta property="og:description" content="Сумма углов треугольника равна 180°. Калькулятор углов с чертежом и решением, внешний угол, доказательство теоремы, задачи и листы А4 для 7 класса.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-ugly-treugolnika.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Углы треугольника","item":"https://xn--f1adebcpk.xn--p1ai/shablony/ugly-treugolnika/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Углы треугольника</h1>
+  <p>Сумма углов любого треугольника равна 180°. Чтобы найти третий угол, сложите два известных и вычтите сумму из 180°. Например, если два угла 50° и 60°, третий равен 180° − 110° = 70°.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор углов</a>, <a href="#summa">сумма углов и доказательство</a>, <a href="#vneshniy">внешний угол</a>, <a href="#vidy">виды треугольников</a>, <a href="#osobye">равнобедренный и прямоугольный</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="treugly">
+  <h2 id="raschet">Калькулятор углов треугольника</h2>
+  <p>Выберите, что известно, и впишите числа. Страница найдёт углы, начертит треугольник и покажет решение.</p>
+  <div class="sostav">
+    <div id="tu-polya">
+    <label>Что известно <select id="tu-tip"><option value="d" selected>два угла</option><option value="p">прямоугольный, острый угол</option><option value="r">равнобедренный, один угол</option><option value="v">внешний угол и угол A</option><option value="o">отношение углов</option><option value="x">углы с буквой x</option><option value="s">три стороны</option></select></label>
+    <div class="pa-polya" id="tu-blok-d"><label>Угол A, ° <input id="tu-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="text"></label><label>Угол B, ° <input id="tu-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="text"></label></div>
+    <div class="pa-polya" id="tu-blok-p" hidden><label>Острый угол A, ° <input id="tu-pa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="35" inputmode="text"></label></div>
+    <div class="pa-polya" id="tu-blok-r" hidden><label>Какой угол дан <select id="tu-rk"><option value="v" selected>при вершине</option><option value="o">при основании</option></select></label><label>Угол, ° <input id="tu-ru" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="40" inputmode="text"></label></div>
+    <div class="pa-polya" id="tu-blok-v" hidden><label>Внешний угол при C, ° <input id="tu-vn" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="120" inputmode="text"></label><label>Угол A, ° <input id="tu-va" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="70" inputmode="text"></label></div>
+    <div class="pa-polya" id="tu-blok-o" hidden><label>Отношение A : B : C <input id="tu-ot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2 : 3 : 4" inputmode="text"></label></div>
+    <div class="pa-polya" id="tu-blok-x" hidden><label>Угол A <input id="tu-x1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="x" inputmode="text"></label><label>Угол B <input id="tu-x2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2x" inputmode="text"></label><label>Угол C <input id="tu-x3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="x + 20" inputmode="text"></label></div>
+    <div class="pa-polya" id="tu-blok-s" hidden><label>Сторона a (BC) <input id="tu-sa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label><label>Сторона b (AC) <input id="tu-sb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="text"></label><label>Сторона c (AB) <input id="tu-sc" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="text"></label></div>
+    </div>
+    <div class="sk-primery" id="tu-primery"><button type="button" class="btn" data-t="tip=d;a=50;b=60">50° и 60°</button><button type="button" class="btn" data-t="tip=p;pa=35">прямоугольный, 35°</button><button type="button" class="btn" data-t="tip=r;rk=v;ru=40">равнобедренный, вершина 40°</button><button type="button" class="btn" data-t="tip=v;vn=120;va=70">внешний угол 120°</button><button type="button" class="btn" data-t="tip=o;ot=2 : 3 : 4">отношение 2 : 3 : 4</button><button type="button" class="btn" data-t="tip=x;x1=x;x2=2x;x3=x + 20">углы с x</button><button type="button" class="btn" data-t="tip=s;sa=3;sb=4;sc=5">стороны 3, 4, 5</button></div>
+    <div id="tu-out" role="status"><p class="sk-formula">∠A = 50°, ∠B = 60°, ∠C = 70°</p><svg viewBox="0 0 100 62" role="img" aria-label="Треугольник ABC, углы: 50°, 60°, 70°" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M25.94 49.00L59.50 9.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M59.50 9.00L74.06 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M25.94 49.00L74.06 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M31.34 49.00L31.33 48.66L31.30 48.33L31.24 48.00L31.17 47.67L31.08 47.34L30.97 47.03L30.83 46.72L30.68 46.42L30.51 46.13L30.32 45.85L30.12 45.58L29.90 45.33L29.66 45.09L29.41 44.86" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="42.837" y="43.064" font-size="5.4" textLength="8.483" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">50°</text><path d="M56.03 13.14L56.35 13.38L56.69 13.61L57.04 13.81L57.41 13.98L57.78 14.12L58.17 14.23L58.56 14.32L58.96 14.37L59.37 14.40L59.77 14.39L60.17 14.36L60.57 14.29L60.97 14.20L61.35 14.07" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="56.643" y="27.164" font-size="5.4" textLength="8.483" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">60°</text><path d="M72.21 43.93L71.78 44.11L71.36 44.32L70.96 44.58L70.59 44.86L70.24 45.18L69.92 45.53L69.64 45.90L69.38 46.30L69.17 46.72L68.99 47.15L68.85 47.60L68.74 48.06L68.68 48.53L68.66 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="61.818" y="42.371" font-size="5.4" textLength="8.483" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">70°</text><text x="21.439" y="52.944" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="59.503" y="6.344" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="78.561" y="52.944" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text></svg><p>Треугольник остроугольный, разносторонний.</p><ol class="sk-shagi"><li>Сумма углов треугольника 180°</li><li>∠C = 180° − (50° + 60°) = 180° − 110° = 70°</li></ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="tu-uroven"><option value="0" selected>все подряд</option><option value="1">третий угол</option><option value="2">прямоугольный треугольник</option><option value="3">равнобедренный треугольник</option><option value="4">внешний угол</option><option value="5">отношение углов</option><option value="6">вид треугольника</option><option value="7">углы с x</option><option value="8">верно – неверно</option></select></label><div id="tu-quiz"></div></div>
+</div>
+  <h2 id="summa">Чему равна сумма углов треугольника</h2>
+  <p><b>Теорема.</b> Сумма углов треугольника равна 180°.</p>
+<svg viewBox="0 0 100 62" role="img" aria-label="Треугольник ABC, углы: 1, 2, 3" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M20.72 49.00L45.72 9.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.72 9.00L79.28 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20.72 49.00L79.28 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M26.12 49.00L26.11 48.61L26.06 48.22L25.99 47.84L25.90 47.46L25.77 47.09L25.62 46.73L25.44 46.38L25.24 46.05L25.02 45.73L24.77 45.43L24.50 45.14L24.21 44.88L23.91 44.64L23.58 44.42" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="32.334" y="44.507" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">1</text><path d="M42.85 13.58L43.28 13.82L43.72 14.02L44.18 14.18L44.65 14.29L45.12 14.37L45.61 14.40L46.09 14.39L46.57 14.33L47.05 14.23L47.51 14.09L47.96 13.91L48.39 13.69L48.80 13.43L49.19 13.14" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="46.535" y="22.671" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">2</text><path d="M75.81 44.86L75.56 45.09L75.32 45.33L75.10 45.58L74.89 45.85L74.71 46.13L74.54 46.42L74.39 46.72L74.25 47.03L74.14 47.34L74.05 47.67L73.97 48.00L73.92 48.33L73.89 48.66L73.88 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="66.087" y="44.792" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">3</text><path d="M11.72 9.00L79.72 9.00" transform="translate(0 0) scale(1)" fill="none" stroke="#2e7d32" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M38.72 9.00L38.73 9.51L38.79 10.01L38.88 10.51L39.01 11.00L39.17 11.48L39.36 11.94L39.59 12.39L39.85 12.83L40.15 13.24L40.47 13.63L40.82 14.00L41.19 14.34L41.59 14.65L42.01 14.94" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="34.102" y="17.381" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">4</text><path d="M50.21 14.36L50.54 14.07L50.85 13.76L51.13 13.43L51.40 13.09L51.64 12.72L51.86 12.35L52.06 11.96L52.23 11.56L52.38 11.15L52.50 10.73L52.59 10.30L52.66 9.87L52.70 9.44L52.72 9.00" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="58.908" y="17.096" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">5</text><text x="16.221" y="52.944" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="45.715" y="6.344" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="83.779" y="52.944" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text></svg>
+  <p><b>Доказательство.</b></p>
+  <ol>
+    <li>Проведём через вершину B прямую, параллельную стороне AC.</li>
+    <li>Углы 1 и 4 равны как накрест лежащие при параллельных прямых и секущей AB.</li>
+    <li>Углы 3 и 5 равны как накрест лежащие при параллельных прямых и секущей BC.</li>
+    <li>Углы 4, 2 и 5 вместе образуют развёрнутый угол: ∠4 + ∠2 + ∠5 = 180°.</li>
+    <li>Заменим равные углы: ∠1 + ∠2 + ∠3 = 180°.</li>
+  </ol>
+  <p><b>Проверка на бумаге.</b> Вырежьте любой треугольник, оторвите три уголка и сложите их рядом, вершинами в одну точку, без промежутков. Получится развёрнутый угол.</p>
+  <h2 id="vneshniy">Внешний угол треугольника</h2>
+  <p>Внешний угол – угол, смежный с углом треугольника. Чтобы его построить, продолжите одну из сторон.</p>
+<svg viewBox="0 0 100 62" role="img" aria-label="Треугольник ABC, углы: 1, 2, 3, внешний угол 4" style="display:block;width:100%;max-width:420px;margin:8px auto"><path d="M10.21 49.00L38.22 9.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M38.22 9.00L71.79 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M10.21 49.00L71.79 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.61 49.00L15.60 48.63L15.56 48.26L15.50 47.90L15.41 47.54L15.30 47.18L15.16 46.84L15.00 46.51L14.82 46.18L14.62 45.88L14.39 45.58L14.15 45.30L13.89 45.04L13.61 44.80L13.31 44.58" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="22.376" y="44.613" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">1</text><path d="M35.12 13.42L35.55 13.69L36.00 13.92L36.47 14.11L36.96 14.25L37.45 14.34L37.95 14.39L38.46 14.39L38.96 14.35L39.46 14.26L39.94 14.12L40.41 13.94L40.86 13.71L41.29 13.44L41.69 13.14" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="38.724" y="22.442" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">2</text><path d="M68.32 44.86L68.06 45.09L67.83 45.33L67.61 45.58L67.40 45.85L67.21 46.13L67.04 46.42L66.89 46.72L66.76 47.03L66.65 47.34L66.55 47.67L66.48 48.00L66.43 48.33L66.40 48.66L66.39 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="58.594" y="44.792" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">3</text><path d="M71.79 49.00L91.79 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M78.79 49.00L78.69 47.87L78.42 46.77L77.97 45.73L77.37 44.77L76.61 43.93L75.73 43.22L74.74 42.66L73.68 42.26L72.57 42.04L71.44 42.01L70.31 42.16L69.23 42.48L68.21 42.98L67.29 43.64" transform="translate(0 0) scale(1)" fill="none" stroke="#2e7d32" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="75.69" y="42.572" font-size="5.4" textLength="3.062" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#2e7d32">4</text><text x="5.714" y="52.944" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="38.222" y="6.344" font-size="5.4" textLength="3.191" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="71.786" y="55.944" font-size="5.4" textLength="3.019" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text></svg>
+  <p><b>Теорема.</b> Внешний угол равен сумме двух внутренних углов, не смежных с ним: ∠4 = ∠1 + ∠2.</p>
+  <p><b>Доказательство.</b> Углы 3 и 4 смежные: ∠3 + ∠4 = 180°. Сумма углов треугольника тоже 180°: ∠1 + ∠2 + ∠3 = 180°. Значит, ∠4 = ∠1 + ∠2.</p>
+  <p>Поэтому внешний угол больше любого внутреннего, не смежного с ним.</p>
+  <h2 id="vidy">Виды треугольников по углам</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Вид</th><th>Углы</th><th>Например</th></tr></thead>
+    <tbody>
+      <tr><td>остроугольный</td><td>все углы меньше 90°</td><td>50°, 60°, 70°</td></tr>
+      <tr><td>прямоугольный</td><td>один угол 90°</td><td>30°, 60°, 90°</td></tr>
+      <tr><td>тупоугольный</td><td>один угол больше 90°</td><td>30°, 40°, 110°</td></tr>
+    </tbody>
+  </table></div>
+  <p>По сторонам треугольники бывают разносторонние, равнобедренные и равносторонние. Против равных сторон лежат равные углы, против большей стороны – больший угол.</p>
+  <p>Прямой или тупой угол в треугольнике может быть только один. Острых углов всегда не меньше двух.</p>
+  <figure>
+    <img src="ugly-treugolnika.webp" width="1200" height="800" alt="Листы по геометрии: памятка об углах треугольника, чертежи и доказательство" loading="lazy">
+    <figcaption>Памятка, чертежи и доказательство с пропусками печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="osobye">Углы равнобедренного, равностороннего и прямоугольного треугольника</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Треугольник</th><th>Правило</th><th>Как найти угол</th></tr></thead>
+    <tbody>
+      <tr><td>равнобедренный</td><td>углы при основании равны</td><td>угол при основании = (180° − угол при вершине) : 2</td></tr>
+      <tr><td>равносторонний</td><td>все углы по 60°</td><td>180° : 3 = 60°</td></tr>
+      <tr><td>прямоугольный</td><td>острые углы в сумме 90°</td><td>второй острый угол = 90° − первый</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="storony">Как найти углы по трём сторонам</h2>
+  <p>В 9 классе углы находят по теореме косинусов: cos A = (b² + c² − a²) : (2bc). Сторона a лежит против угла A.</p>
+  <p>Для сторон a = 3, b = 4, c = 5:</p>
+<ol class="sk-shagi"><li>cos A = (b² + c² − a²) : (2bc) = (16 + 25 − 9) : 40 = 0,8</li><li>∠A ≈ 36,9°</li><li>cos B = (a² + c² − b²) : (2ac) = 0,6, ∠B ≈ 53,1°</li><li>cos C = (a² + b² − c²) : (2ab) = 0, ∠C = 90°</li></ol>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Углы треугольника относятся как 1 : 2 : 3. Найдите углы.</p>
+<ol class="sk-shagi"><li>Пусть углы x, 2x, 3x</li><li>x + 2x + 3x = 180, 6x = 180, x = 30</li><li>Углы: 30°, 60°, 90°</li></ol>
+  <p><b>2.</b> В треугольнике ABC стороны AB и BC равны, угол B равен 50°. Найдите углы A и C.</p>
+<ol class="sk-shagi"><li>Углы при основании равны</li><li>Вместе они составляют 180° − 50° = 130°</li><li>∠A = ∠C = 130° : 2 = 65°</li></ol>
+  <p><b>3.</b> Внешний угол при вершине C равен 110°, угол A равен 45°. Найдите углы B и C.</p>
+<ol class="sk-shagi"><li>Внешний угол равен сумме двух внутренних, не смежных с ним</li><li>∠B = 110° − 45° = 65°</li><li>∠C и внешний угол смежные: ∠C = 180° − 110° = 70°</li></ol>
+  <p><b>4.</b> Один угол треугольника в 2 раза больше другого, а третий равен 60°. Найдите углы.</p>
+<ol class="sk-shagi"><li>Сумма углов 180°: x + 2x + 60 = 180</li><li>3x = 120, x = 40</li><li>Подставим x: 40°, 80°, 60°</li></ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, чертежи, виды треугольников, доказательство с пропусками, карточки, самостоятельная и проверочная. Ответы на отдельной странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="ugly-treugolnika-pamyatka"><a href="ugly-treugolnika-pamyatka.pdf" download><img src="ugly-treugolnika-pamyatka.webp" width="480" height="679" alt="Углы треугольника: памятка: Сумма углов, внешний угол, четыре чертежа" loading="lazy"><span>Памятка</span></a></li>
+    <li id="ugly-treugolnika-tretiy-ugol"><a href="ugly-treugolnika-tretiy-ugol.pdf" download><img src="ugly-treugolnika-tretiy-ugol.webp" width="480" height="679" alt="Найди третий угол треугольника: Десять строк: третий угол и вид треугольника" loading="lazy"><span>Третий угол</span></a></li>
+    <li id="ugly-treugolnika-chertezhi"><a href="ugly-treugolnika-chertezhi.pdf" download><img src="ugly-treugolnika-chertezhi.webp" width="480" height="679" alt="По рисунку: сумма углов треугольника: Восемь чертежей, один угол неизвестен" loading="lazy"><span>По рисунку: сумма углов</span></a></li>
+    <li id="ugly-treugolnika-ravnobedrennyy"><a href="ugly-treugolnika-ravnobedrennyy.pdf" download><img src="ugly-treugolnika-ravnobedrennyy.webp" width="480" height="679" alt="Углы равнобедренного и прямоугольного треугольника: Восемь чертежей с одним данным углом" loading="lazy"><span>Равнобедренный и прямоугольный</span></a></li>
+    <li id="ugly-treugolnika-vneshniy"><a href="ugly-treugolnika-vneshniy.pdf" download><img src="ugly-treugolnika-vneshniy.webp" width="480" height="679" alt="Внешний угол треугольника: задачи по рисунку: Восемь чертежей с внешним углом" loading="lazy"><span>Внешний угол</span></a></li>
+    <li id="ugly-treugolnika-usloviya"><a href="ugly-treugolnika-usloviya.pdf" download><img src="ugly-treugolnika-usloviya.webp" width="480" height="679" alt="Найди углы треугольника по условию: Отношение, разность, во сколько раз" loading="lazy"><span>По условию</span></a></li>
+    <li id="ugly-treugolnika-vidy"><a href="ugly-treugolnika-vidy.pdf" download><img src="ugly-treugolnika-vidy.webp" width="480" height="679" alt="Виды треугольников по углам и сторонам: Девять треугольников, подпиши вид" loading="lazy"><span>Виды треугольников</span></a></li>
+    <li id="ugly-treugolnika-izmer"><a href="ugly-treugolnika-izmer.pdf" download><img src="ugly-treugolnika-izmer.webp" width="480" height="679" alt="Измерь углы треугольника транспортиром: Шесть треугольников, проверка суммы" loading="lazy"><span>Измерь и сложи</span></a></li>
+    <li id="ugly-treugolnika-dokazatelstvo"><a href="ugly-treugolnika-dokazatelstvo.pdf" download><img src="ugly-treugolnika-dokazatelstvo.webp" width="480" height="679" alt="Доказательство суммы углов треугольника: Чертёж и строчки с пропусками" loading="lazy"><span>Доказательство</span></a></li>
+    <li id="ugly-treugolnika-kartochki"><a href="ugly-treugolnika-kartochki.pdf" download><img src="ugly-treugolnika-kartochki.webp" width="480" height="679" alt="Карточки: углы треугольника: Восемь понятий, на обороте ответ" loading="lazy"><span>Карточки</span></a></li>
+    <li id="ugly-treugolnika-zadachi"><a href="ugly-treugolnika-zadachi.pdf" download><img src="ugly-treugolnika-zadachi.webp" width="480" height="679" alt="Задачи на углы треугольника: Восемь задач с ответами" loading="lazy"><span>Задачи</span></a></li>
+    <li id="ugly-treugolnika-verno"><a href="ugly-treugolnika-verno.pdf" download><img src="ugly-treugolnika-verno.webp" width="480" height="679" alt="Верно или неверно: углы треугольника: Шестнадцать утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="ugly-treugolnika-samostoyatelnaya"><a href="ugly-treugolnika-samostoyatelnaya.pdf" download><img src="ugly-treugolnika-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: сумма углов треугольника: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="ugly-treugolnika-kontrolnaya"><a href="ugly-treugolnika-kontrolnaya.pdf" download><img src="ugly-treugolnika-kontrolnaya.webp" width="480" height="679" alt="Проверочная: углы треугольника: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Угол при вершине вычитают из 180° и забывают разделить на 2.</li>
+    <li>Внешний угол путают с внутренним при той же вершине. Их сумма равна 180°.</li>
+    <li>В отношении 2 : 3 : 4 делят 180° на 3. Делить нужно на сумму частей: 2 + 3 + 4 = 9.</li>
+    <li>Если дан один угол равнобедренного треугольника, рассматривают один случай. Угол 50° может быть и при вершине, и при основании.</li>
+    <li>Измеряют угол по другой шкале транспортира и получают сумму не 180°.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чему равна сумма углов треугольника?</h3>
+  <p>180°, в любом треугольнике.</p>
+  <h3>Как найти третий угол треугольника?</h3>
+  <p>Сложите два известных угла и вычтите сумму из 180°.</p>
+  <h3>Может ли в треугольнике быть два тупых угла?</h3>
+  <p>Нет. Их сумма уже больше 180°.</p>
+  <h3>Чему равна сумма внешних углов треугольника?</h3>
+  <p>360°, если взять по одному внешнему углу при каждой вершине.</p>
+  <h3>Чему равна сумма углов четырёхугольника?</h3>
+  <p>360°. Диагональ делит выпуклый четырёхугольник на два треугольника: 180° + 180°.</p>
+  <h3>В каком классе проходят сумму углов треугольника?</h3>
+  <p>В 7 классе на геометрии.</p>
+  <p>Рядом: <a href="../smezhnye-ugly/">смежные и вертикальные углы</a>, <a href="../parallelnye-pryamye/">параллельные прямые</a>, <a href="../ravnobedrennyy-treugolnik/">равнобедренный треугольник</a>, <a href="../pryamougolnyy-treugolnik/">прямоугольный треугольник</a>, <a href="../bissektrisa/">биссектриса</a>, <a href="../mediana-treugolnika/">медиана</a>, <a href="../vysota-treugolnika/">высота</a>, <a href="../priznaki-ravenstva-treugolnikov/">признаки равенства треугольников</a>, <a href="../ploshchad-treugolnika/">площадь треугольника</a>.</p>
+  <div class="cta">
+    <p>Начните с памятки, потом решите лист «Найди третий угол» и проверьте ответы.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/treugly-stranica.js"></script>
+</body>
+</html>
