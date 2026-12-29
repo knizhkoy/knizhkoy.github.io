@@ -75,3 +75,4 @@ export function zadachaUg(vid = 0, rnd = Math.random) {
   if (vid === 8) { const s = rnd() < 0.5; const x = vz([10, 12, 15, 20, 25, 30]); const k = vz([2, 3]); const m = vz([5, 10, 15, 20]); const a = k * x + m; const [p, q] = s ? [`${k}x + ${m}`, `${180 - a - x > 0 ? `x + ${180 - a - x}` : `${180 - a}`}`] : [`${k}x + ${m}`, `x + ${a - x}`]; const r = sX(s ? 's' : 'v', p, q); return { vopros: `${s ? 'Смежные' : 'Вертикальные'} углы равны (${p})° и (${q})°. Найдите x.`, ...odno(x), otvet: ch(x), razbor: r.shagi }; }
   const [t, da, p] = vz(UTVERZHDENIYA); return { vopros: `Верно ли утверждение: «${t}»`, verno: (s) => (da ? /^\s*(да|верно|\+)/i : /^\s*(нет|неверно|не верно|[-–−])/i).test(s), otvet: da ? 'да' : 'нет', razbor: [p] };
 }
+export { duga, metka, ot, T, vyr, zap };

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сила тока: формулы, единицы измерения, калькулятор, задачи | Книжкой</title>
+<meta name="description" content="Сила тока: определение, формулы I = q/t и I = U/R, амперы и миллиамперы, показания амперметра. Калькулятор с решением по шагам, задачи и листы А4 для 8 класса.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/sila-toka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/sila-toka/">
+<meta property="og:title" content="Сила тока: формулы, единицы измерения, калькулятор, задачи">
+<meta property="og:description" content="Сила тока: определение, формулы I = q/t и I = U/R, амперы и миллиамперы, показания амперметра. Калькулятор с решением по шагам, задачи и листы А4 для 8 класса.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-sila-toka.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Сила тока","item":"https://xn--f1adebcpk.xn--p1ai/shablony/sila-toka/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Сила тока</h1>
+  <p>Сила тока показывает, какой заряд проходит через поперечное сечение проводника за 1 секунду. Формула: I = q : t. Единица – ампер (А). Измеряют силу тока амперметром.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#edinicy">амперы и миллиамперы</a>, <a href="#ampermetr">амперметр</a>, <a href="#chto-takoe">что такое электрический ток</a>, <a href="#pribory">ток в домашних приборах</a>, <a href="#zadachi">задачи с решением</a>, <a href="#listy">листы А4</a>.</p>
+<div id="tok">
+  <h2 id="raschet">Калькулятор силы тока</h2>
+  <p>Впишите две величины, третью оставьте пустой. Можно с единицей: 200 мА, 5 мин, 2,2 кВт.</p>
+  <div class="sostav">
+    <div id="tk-polya">
+    <label>Что известно <select id="tk-tip"><option value="z" selected>заряд и время: I = q : t</option><option value="o">напряжение и сопротивление: I = U : R</option><option value="p">мощность и напряжение: I = P : U</option><option value="n">работа и заряд: U = A : q</option></select></label>
+    <div class="pa-polya" id="tk-blok-z"><label>Сила тока I, А <input id="tk-z-I" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Заряд q, Кл <input id="tk-z-q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="text"></label><label>Время t, с <input id="tk-z-t" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1 мин" inputmode="text"></label></div>
+    <div class="pa-polya" id="tk-blok-o" hidden><label>Сила тока I, А <input id="tk-o-I" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Напряжение U, В <input id="tk-o-U" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="220" inputmode="text"></label><label>Сопротивление R, Ом <input id="tk-o-R" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="44" inputmode="text"></label></div>
+    <div class="pa-polya" id="tk-blok-p" hidden><label>Сила тока I, А <input id="tk-p-I" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Мощность P, Вт <input id="tk-p-P" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,2 кВт" inputmode="text"></label><label>Напряжение U, В <input id="tk-p-U" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="220" inputmode="text"></label></div>
+    <div class="pa-polya" id="tk-blok-n" hidden><label>Напряжение U, В <input id="tk-n-U" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="text"></label><label>Работа тока A, Дж <input id="tk-n-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="600" inputmode="text"></label><label>Заряд q, Кл <input id="tk-n-q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="text"></label></div>
+    </div>
+    <div class="sk-primery" id="tk-primery"><button type="button" class="btn" data-t="tip=z;I=;q=30;t=1 мин">30 Кл за минуту</button><button type="button" class="btn" data-t="tip=z;I=200 мА;q=;t=5 мин">заряд за 5 минут</button><button type="button" class="btn" data-t="tip=o;I=;U=220;R=44">220 В и 44 Ом</button><button type="button" class="btn" data-t="tip=p;I=;P=2,2 кВт;U=220">чайник 2,2 кВт</button><button type="button" class="btn" data-t="tip=o;I=0,5;U=12;R=">найти сопротивление</button><button type="button" class="btn" data-t="tip=n;U=;A=600;q=50">напряжение по работе</button></div>
+    <div id="tk-out" role="status"><p class="sk-formula">I = 0,5 А (500 мА)</p><ol class="sk-shagi"><li>1 мин = 60 с</li><li>I = q : t = 30 : 60 = 0,5 А</li><li>Через сечение проводника прошло N = q : e = 30 : (1,6 · 10<sup>−19</sup>) ≈ 1,88 · 10<sup>20</sup> электронов</li></ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="tk-uroven"><option value="0" selected>все подряд</option><option value="1">заряд и время</option><option value="2">перевод единиц</option><option value="3">напряжение и сопротивление</option><option value="4">мощность и ток</option><option value="5">работа и напряжение</option><option value="6">показания амперметра</option><option value="7">цена деления</option><option value="8">верно – неверно</option></select></label><div id="tk-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы силы тока</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что известно</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>заряд и время</td><td>I = q : t</td></tr>
+      <tr><td>напряжение и сопротивление</td><td>I = U : R (закон Ома)</td></tr>
+      <tr><td>мощность и напряжение</td><td>I = P : U</td></tr>
+    </tbody>
+  </table></div>
+  <p>Из первой формулы: q = I · t и t = q : I. В формулах заряд берут в кулонах, время в секундах, напряжение в вольтах, сопротивление в омах, мощность в ваттах.</p>
+  <p>Подробнее про <a href="../zakon-oma/">закон Ома и соединение проводников</a>.</p>
+  <h2 id="edinicy">Единицы: амперы, миллиамперы, микроамперы</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Единица</th><th>В амперах</th></tr></thead>
+    <tbody>
+      <tr><td>1 килоампер (кА)</td><td>1000 А</td></tr>
+      <tr><td>1 миллиампер (мА)</td><td>0,001 А</td></tr>
+      <tr><td>1 микроампер (мкА)</td><td>0,000001 А</td></tr>
+    </tbody>
+  </table></div>
+  <p>Чтобы перевести миллиамперы в амперы, разделите на 1000: 350 мА = 0,35 А. Чтобы перевести амперы в миллиамперы, умножьте на 1000: 0,06 А = 60 мА.</p>
+  <p>1 ампер – это 1 кулон за 1 секунду. Через сечение провода за это время проходит примерно 6,25 · 10<sup>18</sup> электронов.</p>
+  <h2 id="ampermetr">Как измерить силу тока амперметром</h2>
+<svg viewBox="-1 -1 62 48" role="img" aria-label="Амперметр: шкала до 2 А, 20 делений, стрелка на делении 13" style="display:block;width:100%;max-width:320px;margin:8px auto"><path d="M0 0h60v46h-60Z" transform="translate(0 0) scale(1)" fill="#ffffff" stroke="#222222" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9.69 24.20L10.98 22.07L12.48 20.09L14.20 18.29L16.09 16.68L18.15 15.29L20.35 14.12L22.66 13.20L25.06 12.54L27.52 12.13L30.00 12.00L32.48 12.13L34.94 12.54L37.34 13.20L39.65 14.12L41.85 15.29L43.91 16.68L45.80 18.29L47.52 20.09L49.02 22.07L50.31 24.20" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M10.98 22.07L12.63 23.20M12.48 20.09L14.01 21.39M14.20 18.29L15.57 19.74M16.09 16.68L17.30 18.27M20.35 14.12L21.19 15.94M22.66 13.20L23.30 15.10M25.06 12.54L25.49 14.49M27.52 12.13L27.73 14.12M32.48 12.13L32.27 14.12M34.94 12.54L34.51 14.49M37.34 13.20L36.70 15.10M39.65 14.12L38.81 15.94M43.91 16.68L42.70 18.27M45.80 18.29L44.43 19.74M47.52 20.09L45.99 21.39M49.02 22.07L47.37 23.20" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M9.69 24.20L12.87 25.89M18.15 15.29L20.01 18.37M30.00 12.00L30.00 15.60M41.85 15.29L39.99 18.37M50.31 24.20L47.13 25.89" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="5.631" y="23.543" font-size="4" textLength="2.268" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">0</text><text x="15.785" y="12.842" font-size="4" textLength="5.544" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">0,5</text><text x="30" y="8.9" font-size="4" textLength="2.268" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">1</text><text x="44.215" y="12.842" font-size="4" textLength="5.544" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">1,5</text><text x="54.369" y="23.543" font-size="4" textLength="2.268" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">2</text><path d="M30.00 35.00L37.02 14.15" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M28.60 35.00h2.8" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="30" y="42.4" font-size="5.4" textLength="3.267" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">А</text></svg>
+  <ol>
+    <li>В учебной цепи с батарейкой отключите питание и включите амперметр последовательно, в разрыв цепи.</li>
+    <li>Клемму «+» амперметра подключите со стороны «+» источника.</li>
+    <li>Найдите цену деления: возьмите два соседних числа, вычтите и разделите на число делений между ними.</li>
+    <li>Умножьте цену деления на число делений от нуля до стрелки.</li>
+  </ol>
+  <p>На рисунке цена деления (0,5 − 0) : 5 = 0,1 А. Стрелка на 13-м делении, сила тока 1,3 А.</p>
+  <p>У амперметра маленькое сопротивление. Прямо к источнику его не подключают: будет короткое замыкание. Вольтметр включают параллельно.</p>
+  <figure>
+    <img src="sila-toka.webp" width="1200" height="800" alt="Листы по физике: памятка о силе тока, шкалы амперметров и таблица домашних приборов" loading="lazy">
+    <figcaption>Памятка, шкалы амперметров и таблицы печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="chto-takoe">Что такое электрический ток</h2>
+  <p>Электрический ток – упорядоченное движение заряженных частиц. В металлах движутся электроны, в растворах солей и кислот – ионы.</p>
+  <p>За направление тока приняли направление движения положительных зарядов: во внешней цепи от «+» источника к «−». Электроны движутся в обратную сторону.</p>
+  <p>Чтобы ток шёл, нужны свободные заряды, источник тока и замкнутая цепь.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Действие тока</th><th>Где видно</th></tr></thead>
+    <tbody>
+      <tr><td>тепловое</td><td>утюг, чайник, лампа накаливания</td></tr>
+      <tr><td>магнитное</td><td>электромагнит, электродвигатель, звонок</td></tr>
+      <tr><td>химическое</td><td>покрытие металлом, получение меди из раствора</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="napryazhenie">Сила тока и напряжение</h2>
+  <p>Сила тока показывает, сколько заряда проходит за секунду. Напряжение показывает, какую работу совершает ток при переносе заряда 1 Кл: U = A : q. Единица напряжения – вольт (В).</p>
+  <p>При одном и том же сопротивлении сила тока прямо пропорциональна напряжению: напряжение больше в 2 раза – ток больше в 2 раза.</p>
+  <p>В последовательной цепи сила тока одинаковая во всех местах. В параллельной токи веток складываются.</p>
+  <h2 id="pribory">Сила тока в домашних приборах</h2>
+  <p>Напряжение в розетке 230 В. В таблице примерная оценка по формуле I = P : U. Мощность своего прибора посмотрите на его табличке.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Прибор</th><th>Мощность</th><th>Сила тока</th></tr></thead>
+    <tbody>
+      <tr><td>светодиодная лампа</td><td>10 Вт</td><td>0,04 А</td></tr>
+      <tr><td>зарядка телефона</td><td>20 Вт</td><td>0,09 А</td></tr>
+      <tr><td>ноутбук</td><td>65 Вт</td><td>0,28 А</td></tr>
+      <tr><td>телевизор</td><td>100 Вт</td><td>0,43 А</td></tr>
+      <tr><td>холодильник</td><td>150 Вт</td><td>0,65 А</td></tr>
+      <tr><td>микроволновка</td><td>1200 Вт</td><td>5,2 А</td></tr>
+      <tr><td>пылесос</td><td>1800 Вт</td><td>7,8 А</td></tr>
+      <tr><td>утюг</td><td>2000 Вт</td><td>8,7 А</td></tr>
+      <tr><td>стиральная машина</td><td>2100 Вт</td><td>9,1 А</td></tr>
+      <tr><td>электрочайник</td><td>2200 Вт</td><td>9,6 А</td></tr>
+      <tr><td>духовка</td><td>3000 Вт</td><td>13 А</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="bezopasnost">Какой ток опасен</h2>
+  <p>Опасность зависит от силы тока, времени и пути тока через тело. Ток 100 мА может привести к гибели. Проверять действие тока на себе нельзя.</p>
+  <ul>
+    <li>Не трогайте оголённые провода и не разбирайте электроприборы.</li>
+    <li>Не берите включённые приборы мокрыми руками.</li>
+    <li>Опыты проводите с учебным набором на батарейках, вместе со взрослым. Розетка для опытов не подходит.</li>
+    <li>Если кого-то ударило током, не касайтесь его. Позовите взрослых и звоните 112. Электричество отключают, только если это безопасно.</li>
+  </ul>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Сила тока в фонарике 250 мА. Какой заряд пройдёт через лампу за 10 минут?</p>
+<ol class="sk-shagi"><li>250 мА = 0,25 А</li><li>10 мин = 600 с</li><li>q = I · t = 0,25 · 600 = 150 Кл</li></ol>
+  <p><b>2.</b> Сопротивление спирали электроплитки 44 Ом, напряжение 220 В. Найдите силу тока.</p>
+<ol class="sk-shagi"><li>I = U : R = 220 : 44 = 5 А</li></ol>
+  <p><b>3.</b> Напряжение на лампе 12 В, сила тока 0,2 А. Какую работу совершит ток за 1 минуту?</p>
+<ol class="sk-shagi"><li>Заряд: q = I · t = 0,2 · 60 = 12 Кл</li><li>Работа: A = U · q = 12 · 12 = 144 Дж</li></ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, шкалы амперметров, перевод единиц, таблицы с пропусками, карточки, задачи, самостоятельная и проверочная. Ответы на отдельной странице.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="sila-toka-pamyatka"><a href="sila-toka-pamyatka.pdf" download><img src="sila-toka-pamyatka.webp" width="480" height="679" alt="Сила тока: памятка: Формулы, единицы, амперметр" loading="lazy"><span>Памятка</span></a></li>
+    <li id="sila-toka-ampermetr"><a href="sila-toka-ampermetr.pdf" download><img src="sila-toka-ampermetr.webp" width="480" height="679" alt="Сними показания амперметра: Восемь шкал с разной ценой деления" loading="lazy"><span>Амперметр</span></a></li>
+    <li id="sila-toka-edinicy"><a href="sila-toka-edinicy.pdf" download><img src="sila-toka-edinicy.webp" width="480" height="679" alt="Амперы и миллиамперы: перевод: Десять переводов единиц силы тока" loading="lazy"><span>Перевод единиц</span></a></li>
+    <li id="sila-toka-zaryad"><a href="sila-toka-zaryad.pdf" download><img src="sila-toka-zaryad.webp" width="480" height="679" alt="Сила тока, заряд и время: таблица: Десять строк на формулу I = q : t" loading="lazy"><span>Заряд и время</span></a></li>
+    <li id="sila-toka-zakon-oma"><a href="sila-toka-zakon-oma.pdf" download><img src="sila-toka-zakon-oma.webp" width="480" height="679" alt="Сила тока и сопротивление: таблица: Десять строк на формулу I = U : R" loading="lazy"><span>Ток и сопротивление</span></a></li>
+    <li id="sila-toka-napryazhenie"><a href="sila-toka-napryazhenie.pdf" download><img src="sila-toka-napryazhenie.webp" width="480" height="679" alt="Напряжение и работа тока: таблица: Десять строк на формулу U = A : q" loading="lazy"><span>Напряжение</span></a></li>
+    <li id="sila-toka-pribory"><a href="sila-toka-pribory.pdf" download><img src="sila-toka-pribory.webp" width="480" height="679" alt="Сила тока в домашних приборах: Мощность одиннадцати приборов при 230 В" loading="lazy"><span>Домашние приборы</span></a></li>
+    <li id="sila-toka-deystviya"><a href="sila-toka-deystviya.pdf" download><img src="sila-toka-deystviya.webp" width="480" height="679" alt="Действия тока: тепловое, магнитное, химическое: Десять явлений, назови действие тока" loading="lazy"><span>Действия тока</span></a></li>
+    <li id="sila-toka-kartochki"><a href="sila-toka-kartochki.pdf" download><img src="sila-toka-kartochki.webp" width="480" height="679" alt="Карточки: электрический ток: Восемь понятий, на обороте объяснение" loading="lazy"><span>Карточки</span></a></li>
+    <li id="sila-toka-zadachi"><a href="sila-toka-zadachi.pdf" download><img src="sila-toka-zadachi.webp" width="480" height="679" alt="Задачи на силу тока: Восемь задач с ответами" loading="lazy"><span>Задачи</span></a></li>
+    <li id="sila-toka-verno"><a href="sila-toka-verno.pdf" download><img src="sila-toka-verno.webp" width="480" height="679" alt="Верно или неверно: сила тока: Шестнадцать утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="sila-toka-samostoyatelnaya"><a href="sila-toka-samostoyatelnaya.pdf" download><img src="sila-toka-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: сила тока: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="sila-toka-kontrolnaya"><a href="sila-toka-kontrolnaya.pdf" download><img src="sila-toka-kontrolnaya.webp" width="480" height="679" alt="Проверочная: сила тока: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Забывают перевести минуты в секунды: за 5 минут проходит 300 секунд.</li>
+    <li>Подставляют миллиамперы вместо ампер.</li>
+    <li>Включают амперметр параллельно. Так включают вольтметр.</li>
+    <li>Думают, что после лампы ток становится меньше. В последовательной цепи он одинаковый.</li>
+    <li>Путают силу тока и напряжение: амперы и вольты.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>В чём измеряется сила тока?</h3>
+  <p>В амперах (А). Маленькие токи измеряют в миллиамперах: 1 А = 1000 мА.</p>
+  <h3>Как обозначается сила тока?</h3>
+  <p>Латинской буквой I.</p>
+  <h3>Каким прибором измеряют силу тока?</h3>
+  <p>Амперметром. Его включают последовательно.</p>
+  <h3>Как найти силу тока, если известны напряжение и сопротивление?</h3>
+  <p>Разделите напряжение на сопротивление: I = U : R.</p>
+  <h3>От чего зависит сила тока?</h3>
+  <p>От напряжения и сопротивления. При том же сопротивлении больше напряжение – больше ток. При том же напряжении больше сопротивление – меньше ток.</p>
+  <h3>Почему единица названа ампером?</h3>
+  <p>В честь французского физика Андре-Мари Ампера.</p>
+  <p>Рядом: <a href="../zakon-oma/">закон Ома</a>, <a href="../zakon-kulona/">закон Кулона</a>, <a href="../mehanicheskaya-rabota/">механическая работа</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../proporciya/">пропорция</a>, <a href="../gazovye-zakony/">газовые законы</a>.</p>
+  <div class="cta">
+    <p>Начните с памятки, потом снимите показания восьми амперметров.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/tok-stranica.js"></script>
+</body>
+</html>

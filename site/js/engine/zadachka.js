@@ -12,7 +12,7 @@ export function zadachka(el, igra, novaya, podskazka = '') {
   const pokazat = () => { if (!schitana) { schitana = true; vsego++; } razbor.innerHTML = `<p>Ответ: <b>${z.otvet}</b></p>${z.razbor}`; razbor.hidden = false; schet(); };
   q('form').addEventListener('submit', (e) => {
     e.preventDefault(); if (!pole.value.trim()) return; schitaem(igra); const da = z.verno(pole.value);
-    if (!schitana) { schitana = true; vsego++; if (da) verno++; } itog.textContent = da ? 'Верно!' : 'Пока нет. Проверьте вычисления или откройте решение.'; itog.className = `sk-itog ${da ? 'da' : 'net'}`; schet(); if (da) pokazat();
+    if (!schitana) { schitana = true; vsego++; if (da) verno++; } itog.textContent = da ? 'Верно!' : 'Пока нет. Проверьте ещё раз или откройте решение.'; itog.className = `sk-itog ${da ? 'da' : 'net'}`; schet(); if (da) pokazat();
   });
   el.addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k === 'dalshe') { schitaem(igra); dalshe(); } if (k === 'razbor') pokazat(); });
   dalshe(); return dalshe;
