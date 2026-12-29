@@ -163,7 +163,11 @@ export const TYPES={
  'socvetiya':['table','cards','quiz','match'],
  'kishechnopolostnye':['table','cards','quiz','match'],
  'lishayniki':['table','cards','quiz','match'],
- 'prosteyshie':['table','cards','quiz','match']
+ 'prosteyshie':['table','cards','quiz','match'],
+ 'rakoobraznye':['table','cards','quiz','match'],
+ 'paukoobraznye':['table','cards','quiz','match'],
+ 'vegetativnoe-razmnozhenie':['table','cards','quiz','match'],
+ 'iglokozhie':['table','cards','quiz','match']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
