@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Газовые законы: формулы, изопроцессы, калькулятор, задачи | Книжкой</title>
+<meta name="description" content="Газовые законы: формулы Бойля – Мариотта, Гей-Люссака и Шарля, уравнение Менделеева – Клапейрона, графики изопроцессов. Калькулятор по шагам, задачи и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/gazovye-zakony/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/gazovye-zakony/">
+<meta property="og:title" content="Газовые законы: формулы, изопроцессы, калькулятор, задачи">
+<meta property="og:description" content="Газовые законы: формулы Бойля – Мариотта, Гей-Люссака и Шарля, уравнение Менделеева – Клапейрона, графики изопроцессов. Калькулятор по шагам, задачи и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-gazovye-zakony.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Газовые законы и изопроцессы","item":"https://xn--f1adebcpk.xn--p1ai/shablony/gazovye-zakony/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Газовые законы и изопроцессы</h1>
+  <p>Газовые законы связывают давление p, объём V и температуру T. Если масса газа не меняется, то p₁ · V₁ : T₁ = p₂ · V₂ : T₂. Когда одна величина постоянна, получается изопроцесс. Калькулятор найдёт любую величину и покажет решение с графиками.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formuly">формулы</a>, <a href="#izotermicheskiy">изотермический процесс</a>, <a href="#izobarnyy">изобарный</a>, <a href="#izohornyy">изохорный</a>, <a href="#mendeleev">Менделеев – Клапейрон</a>, <a href="#tablica">таблица газов</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы А4</a>.</p>
+<div id="gazy">
+  <h2 id="raschet">Калькулятор газовых законов</h2>
+  <p>Выберите закон и впишите известное. Поле, которое нужно найти, оставьте пустым.</p>
+  <div class="sostav">
+    <div id="gz-polya">
+    <label>Закон <select id="gz-tip"><option value="T" selected>Бойля – Мариотта: T не меняется</option><option value="p">Гей-Люссака: p не меняется</option><option value="V">Шарля: V не меняется</option><option value="o">объединённый газовый закон</option><option value="m">Менделеева – Клапейрона, по массе</option><option value="n">Менделеева – Клапейрона, по молям</option></select></label>
+    <div class="pa-polya"><label>Давление p₁ <input id="gz-p1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100" inputmode="decimal"></label><label>Объём V₁ <input id="gz-V1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6" inputmode="decimal"></label><label>Температура 1 <input id="gz-T1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="pa-polya"><label>Давление p₂ <input id="gz-p2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Объём V₂ <input id="gz-V2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><label>Температура 2 <input id="gz-T2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="pa-polya"><label>Давление p <input id="gz-mp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Объём V <input id="gz-mV" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Количество вещества ν, моль <input id="gz-nu" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Масса m <input id="gz-mm" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Молярная масса M, г/моль <input id="gz-mM" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Температура T <input id="gz-mT" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="pa-polya"><label>Давление в <select id="gz-ep"><option value="кПа" selected>кПа</option><option value="Па">Па</option><option value="МПа">МПа</option><option value="атм">атм</option><option value="мм рт. ст.">мм рт. ст.</option></select></label><label>Объём в <select id="gz-ev"><option value="л" selected>л</option><option value="м³">м³</option><option value="мл">мл</option><option value="см³">см³</option></select></label><label>Температура в <select id="gz-et"><option value="°C" selected>°C</option><option value="К">К</option></select></label><label>Масса в <select id="gz-em"><option value="г" selected>г</option><option value="кг">кг</option></select></label></div>
+    </div>
+    <div class="sk-primery" id="gz-primery"><button type="button" class="btn" data-n="0">шприц сжали</button><button type="button" class="btn" data-n="1">шарик на морозе</button><button type="button" class="btn" data-n="2">шина в дороге</button><button type="button" class="btn" data-n="3">сжали и нагрели</button><button type="button" class="btn" data-n="4">баллон с кислородом</button><button type="button" class="btn" data-n="5">1 моль газа</button></div>
+    <div id="gz-out" role="status"><p class="sk-formula">p<sub>2</sub> = 300 кПа</p><ol class="sk-shagi"><li>Температура не меняется, процесс изотермический. Закон Бойля – Мариотта: p<sub>1</sub> · V<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub></li><li>p<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> : V<sub>2</sub></li><li>p<sub>2</sub> = 100 · 6 : 2 = 300 кПа</li><li>Проверка: давление выросло в 3 раза, объём уменьшился в 3 раза.</li></ol><svg viewBox="0 0 156 43" role="img" aria-label="Изотермический процесс в осях pV, pT и VT" style="display:block;width:100%;max-width:600px;margin:8px auto"><path d="M7 36V2M5.9 4.4L7 2L8.1 4.4M7 36H48M45.6 34.9L48 36L45.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="3.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="47" y="41" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="4.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M16.36 11.83L17.02 13.43L17.69 14.83L18.35 16.07L19.01 17.17L19.68 18.15L20.34 19.04L21 19.84L21.66 20.57L22.33 21.24L22.99 21.85L23.65 22.42L24.32 22.94L24.98 23.42L25.64 23.87L26.3 24.28L26.97 24.67L27.63 25.04L28.29 25.38L28.96 25.7L29.62 26L30.28 26.28L30.95 26.55L31.61 26.81L32.27 27.05L32.94 27.28L33.6 27.5L34.26 27.7L34.92 27.9L35.59 28.09L36.25 28.27L36.91 28.44L37.58 28.6L38.24 28.76L38.9 28.91L39.56 29.05L40.23 29.19L40.89 29.33L41.55 29.45L42.22 29.58L42.88 29.7" fill="none" stroke="#b30062" stroke-width="0.85" stroke-linejoin="round"/><path d="M28.87 24.39L30.95 26.55L27.95 26.66" fill="none" stroke="#b30062" stroke-width="0.7" stroke-linejoin="round"/><path d="M15.46 11.83a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M41.98 29.7a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><text x="19.56" y="13.23" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="46.08" y="31.1" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M59 36V2M57.9 4.4L59 2L60.1 4.4M59 36H100M97.6 34.9L100 36L97.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="55.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="99" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="56.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M78.5 9.9L78.5 30.2" fill="none" stroke="#b30062" stroke-width="0.85" stroke-linejoin="round"/><path d="M79.72 19.34L78.5 22.08L77.28 19.34" fill="none" stroke="#b30062" stroke-width="0.7" stroke-linejoin="round"/><path d="M77.6 9.9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M77.6 30.2a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><text x="81.7" y="11.3" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="81.7" y="31.6" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M111 36V2M109.9 4.4L111 2L112.1 4.4M111 36H152M149.6 34.9L152 36L149.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="107.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="151" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="108.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M130.5 30.2L130.5 9.9" fill="none" stroke="#b30062" stroke-width="0.85" stroke-linejoin="round"/><path d="M129.28 20.76L130.5 18.02L131.72 20.76" fill="none" stroke="#b30062" stroke-width="0.7" stroke-linejoin="round"/><path d="M129.6 30.2a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M129.6 9.9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><text x="133.7" y="31.6" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="133.7" y="11.3" font-size="4.14" text-anchor="middle" fill="#222">2</text></svg></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="gz-uroven"><option value="0" selected>все подряд</option><option value="1">изотермический процесс</option><option value="2">изобарный процесс</option><option value="3">изохорный процесс</option><option value="4">объединённый закон</option><option value="5">Менделеев – Клапейрон</option><option value="6">узнать процесс по графику</option><option value="7">верно – неверно</option></select></label><div id="gz-quiz"></div></div>
+</div>
+  <h2 id="formuly">Формулы газовых законов</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Процесс</th><th>Что постоянно</th><th>Закон</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>изотермический</td><td>температура</td><td>Бойля – Мариотта</td><td>p₁ · V₁ = p₂ · V₂</td></tr>
+      <tr><td>изобарный</td><td>давление</td><td>Гей-Люссака</td><td>V₁ : T₁ = V₂ : T₂</td></tr>
+      <tr><td>изохорный</td><td>объём</td><td>Шарля</td><td>p₁ : T₁ = p₂ : T₂</td></tr>
+      <tr><td>любой</td><td>масса</td><td>объединённый</td><td>p₁ · V₁ : T₁ = p₂ · V₂ : T₂</td></tr>
+    </tbody>
+  </table></div>
+  <p>Температуру всегда переводят в кельвины: T = t + 273. Например, 27 °C – это 300 К.</p>
+  <figure>
+    <img src="gazovye-zakony.webp" width="1200" height="800" alt="Листы по физике: памятка о газовых законах и графики изопроцессов" loading="lazy">
+    <figcaption>Памятка, графики, таблицы и бланки лабораторных печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="izotermicheskiy">Изотермический процесс: закон Бойля – Мариотта</h2>
+<svg viewBox="0 0 156 43" role="img" aria-label="Изотермический процесс в осях pV, pT и VT" style="display:block;width:100%;max-width:600px;margin:8px auto"><path d="M7 36V2M5.9 4.4L7 2L8.1 4.4M7 36H48M45.6 34.9L48 36L45.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="3.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="47" y="41" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="4.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M16.36 11.83L17.02 13.43L17.69 14.83L18.35 16.07L19.01 17.17L19.68 18.15L20.34 19.04L21 19.84L21.66 20.57L22.33 21.24L22.99 21.85L23.65 22.42L24.32 22.94L24.98 23.42L25.64 23.87L26.3 24.28L26.97 24.67L27.63 25.04L28.29 25.38L28.96 25.7L29.62 26L30.28 26.28L30.95 26.55L31.61 26.81L32.27 27.05L32.94 27.28L33.6 27.5L34.26 27.7L34.92 27.9L35.59 28.09L36.25 28.27L36.91 28.44L37.58 28.6L38.24 28.76L38.9 28.91L39.56 29.05L40.23 29.19L40.89 29.33L41.55 29.45L42.22 29.58L42.88 29.7" fill="none" stroke="#b30062" stroke-width="0.85" stroke-linejoin="round"/><path d="M28.87 24.39L30.95 26.55L27.95 26.66" fill="none" stroke="#b30062" stroke-width="0.7" stroke-linejoin="round"/><path d="M15.46 11.83a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M41.98 29.7a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><text x="19.56" y="13.23" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="46.08" y="31.1" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M59 36V2M57.9 4.4L59 2L60.1 4.4M59 36H100M97.6 34.9L100 36L97.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="55.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="99" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="56.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M78.5 9.9L78.5 30.2" fill="none" stroke="#b30062" stroke-width="0.85" stroke-linejoin="round"/><path d="M79.72 19.34L78.5 22.08L77.28 19.34" fill="none" stroke="#b30062" stroke-width="0.7" stroke-linejoin="round"/><path d="M77.6 9.9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M77.6 30.2a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><text x="81.7" y="11.3" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="81.7" y="31.6" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M111 36V2M109.9 4.4L111 2L112.1 4.4M111 36H152M149.6 34.9L152 36L149.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="107.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="151" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="108.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M130.5 30.2L130.5 9.9" fill="none" stroke="#b30062" stroke-width="0.85" stroke-linejoin="round"/><path d="M129.28 20.76L130.5 18.02L131.72 20.76" fill="none" stroke="#b30062" stroke-width="0.7" stroke-linejoin="round"/><path d="M129.6 30.2a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M129.6 9.9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><text x="133.7" y="31.6" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="133.7" y="11.3" font-size="4.14" text-anchor="middle" fill="#222">2</text></svg>
+  <p>Температура и масса газа постоянны. Произведение давления на объём не меняется: p · V = const. Сжали газ в 3 раза – давление выросло в 3 раза.</p>
+  <p>График в осях pV – гипербола, её называют изотермой. Чем выше температура, тем дальше изотерма от осей. Пример: воздух в шприце медленно сжимают.</p>
+  <h2 id="izobarnyy">Изобарный процесс: закон Гей-Люссака</h2>
+<svg viewBox="0 0 156 43" role="img" aria-label="Изобарный процесс в осях pV, pT и VT" style="display:block;width:100%;max-width:600px;margin:8px auto"><path d="M7 36V2M5.9 4.4L7 2L8.1 4.4M7 36H48M45.6 34.9L48 36L45.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="3.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="47" y="41" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="4.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M14.8 20.05L40.15 20.05" fill="none" stroke="#1565c0" stroke-width="0.85" stroke-linejoin="round"/><path d="M27.27 18.83L30.01 20.05L27.27 21.27" fill="none" stroke="#1565c0" stroke-width="0.7" stroke-linejoin="round"/><path d="M13.9 20.05a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#1565c0" stroke="#1565c0" stroke-width="0.2" stroke-linejoin="round"/><path d="M39.25 20.05a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#1565c0" stroke="#1565c0" stroke-width="0.2" stroke-linejoin="round"/><text x="14.8" y="17.65" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="40.15" y="17.65" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M59 36V2M57.9 4.4L59 2L60.1 4.4M59 36H100M97.6 34.9L100 36L97.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="55.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="99" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="56.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M66.8 20.05L92.15 20.05" fill="none" stroke="#1565c0" stroke-width="0.85" stroke-linejoin="round"/><path d="M79.27 18.83L82.01 20.05L79.27 21.27" fill="none" stroke="#1565c0" stroke-width="0.7" stroke-linejoin="round"/><path d="M65.9 20.05a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#1565c0" stroke="#1565c0" stroke-width="0.2" stroke-linejoin="round"/><path d="M91.25 20.05a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#1565c0" stroke="#1565c0" stroke-width="0.2" stroke-linejoin="round"/><text x="66.8" y="17.65" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="92.15" y="17.65" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M111 36V2M109.9 4.4L111 2L112.1 4.4M111 36H152M149.6 34.9L152 36L149.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="107.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="151" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="108.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M111 36L112.09 35.19M112.95 34.55L114.04 33.74M114.9 33.1L115.99 32.29M116.85 31.65L117.94 30.84M118.8 30.2L119.89 29.39M120.75 28.75L121.84 27.94" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><path d="M122.7 27.3L145.32 10.48" fill="none" stroke="#1565c0" stroke-width="0.85" stroke-linejoin="round"/><path d="M133.34 17.86L136.27 17.21L134.8 19.82" fill="none" stroke="#1565c0" stroke-width="0.7" stroke-linejoin="round"/><path d="M121.8 27.3a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#1565c0" stroke="#1565c0" stroke-width="0.2" stroke-linejoin="round"/><path d="M144.42 10.48a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#1565c0" stroke="#1565c0" stroke-width="0.2" stroke-linejoin="round"/><text x="122.1" y="24.9" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="144.72" y="8.08" font-size="4.14" text-anchor="middle" fill="#222">2</text></svg>
+  <p>Давление и масса газа постоянны. Объём прямо пропорционален абсолютной температуре: V : T = const. Нагрели газ – он расширился.</p>
+  <p>График в осях VT – прямая, её продолжение идёт в начало координат. Пример: газ под лёгким подвижным поршнем нагревают.</p>
+  <h2 id="izohornyy">Изохорный процесс: закон Шарля</h2>
+<svg viewBox="0 0 156 43" role="img" aria-label="Изохорный процесс в осях pV, pT и VT" style="display:block;width:100%;max-width:600px;margin:8px auto"><path d="M7 36V2M5.9 4.4L7 2L8.1 4.4M7 36H48M45.6 34.9L48 36L45.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="3.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="47" y="41" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="4.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M26.5 30.2L26.5 9.9" fill="none" stroke="#2e7d32" stroke-width="0.85" stroke-linejoin="round"/><path d="M25.28 20.76L26.5 18.02L27.72 20.76" fill="none" stroke="#2e7d32" stroke-width="0.7" stroke-linejoin="round"/><path d="M25.6 30.2a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.2" stroke-linejoin="round"/><path d="M25.6 9.9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.2" stroke-linejoin="round"/><text x="29.7" y="31.6" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="29.7" y="11.3" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M59 36V2M57.9 4.4L59 2L60.1 4.4M59 36H100M97.6 34.9L100 36L97.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="55.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">p</text><text x="99" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="56.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M59 36L60.09 35.19M60.95 34.55L62.04 33.74M62.9 33.1L63.99 32.29M64.85 31.65L65.94 30.84M66.8 30.2L67.89 29.39M68.75 28.75L69.84 27.94" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><path d="M70.7 27.3L93.32 10.48" fill="none" stroke="#2e7d32" stroke-width="0.85" stroke-linejoin="round"/><path d="M81.34 17.86L84.27 17.21L82.8 19.82" fill="none" stroke="#2e7d32" stroke-width="0.7" stroke-linejoin="round"/><path d="M69.8 27.3a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.2" stroke-linejoin="round"/><path d="M92.42 10.48a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.2" stroke-linejoin="round"/><text x="70.1" y="24.9" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="92.72" y="8.08" font-size="4.14" text-anchor="middle" fill="#222">2</text><path d="M111 36V2M109.9 4.4L111 2L112.1 4.4M111 36H152M149.6 34.9L152 36L149.6 37.1" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><text x="107.2" y="5" font-size="4.6" text-anchor="middle" fill="#222">V</text><text x="151" y="41" font-size="4.6" text-anchor="middle" fill="#222">T</text><text x="108.4" y="40" font-size="3.9099999999999997" text-anchor="middle" fill="#555">0</text><path d="M118.8 20.05L144.15 20.05" fill="none" stroke="#2e7d32" stroke-width="0.85" stroke-linejoin="round"/><path d="M131.27 18.83L134.01 20.05L131.27 21.27" fill="none" stroke="#2e7d32" stroke-width="0.7" stroke-linejoin="round"/><path d="M117.9 20.05a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.2" stroke-linejoin="round"/><path d="M143.25 20.05a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.2" stroke-linejoin="round"/><text x="118.8" y="17.65" font-size="4.14" text-anchor="middle" fill="#222">1</text><text x="144.15" y="17.65" font-size="4.14" text-anchor="middle" fill="#222">2</text></svg>
+  <p>Объём и масса газа постоянны. Давление прямо пропорционально абсолютной температуре: p : T = const.</p>
+  <p>График в осях pT – прямая, её продолжение идёт в начало координат. Пример: закрытый баллон нагрелся на солнце, давление в нём выросло. Поэтому баллоны и аэрозоли берегут от солнца, нагрева и огня.</p>
+  <h2 id="mendeleev">Уравнение Менделеева – Клапейрона</h2>
+  <p>Оно связывает давление, объём, температуру и количество газа: p · V = m : M · R · T, или p · V = ν · R · T. Здесь R = 8,31 Дж/(моль·К) – универсальная газовая постоянная.</p>
+  <ul>
+    <li>p – давление в паскалях;</li>
+    <li>V – объём в кубических метрах, 1 л = 0,001 м³;</li>
+    <li>m – масса в килограммах, M – молярная масса в кг/моль;</li>
+    <li>T – температура в кельвинах.</li>
+  </ul>
+  <p>Пример: 1 моль газа при 0 °C и давлении 101 325 Па занимает V = 1 · 8,31 · 273 : 101 325 ≈ 0,0224 м³, то есть 22,4 л. Это молярный объём при нормальных условиях.</p>
+  <h2 id="tablica">Молярная масса и плотность газов</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Газ</th><th>M, г/моль</th><th>Плотность, г/л</th></tr></thead>
+    <tbody>
+      <tr><td>водород</td><td>2</td><td>0,089</td></tr>
+      <tr><td>гелий</td><td>4</td><td>0,179</td></tr>
+      <tr><td>метан</td><td>16</td><td>0,71</td></tr>
+      <tr><td>неон</td><td>20</td><td>0,89</td></tr>
+      <tr><td>азот</td><td>28</td><td>1,25</td></tr>
+      <tr><td>воздух</td><td>29</td><td>1,29</td></tr>
+      <tr><td>кислород</td><td>32</td><td>1,43</td></tr>
+      <tr><td>аргон</td><td>40</td><td>1,79</td></tr>
+      <tr><td>углекислый газ</td><td>44</td><td>1,96</td></tr>
+    </tbody>
+  </table></div>
+  <p>Плотность указана при 0 °C и нормальном давлении. Её находят так: ρ = M : 22,4.</p>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <ol>
+    <li>Газ занимал 8 л при 100 кПа. Его сжали до 2 л при той же температуре. p₂ = 100 · 8 : 2 = 400 кПа.</li>
+    <li>Газ объёмом 6 л нагрели от 27 до 127 °C при постоянном давлении. V₂ = 6 · 400 : 300 = 8 л.</li>
+    <li>В баллоне при 27 °C давление 15 МПа. На морозе −23 °C станет p₂ = 15 · 250 : 300 = 12,5 МПа.</li>
+    <li>Газ 120 кПа, 10 л, 300 К сжали до 5 л и нагрели до 450 К. p₂ = 120 · 10 · 450 : (5 · 300) = 360 кПа.</li>
+    <li>Кислород в баллоне 40 л при 15 МПа и 27 °C: m = 15 000 000 · 0,04 · 0,032 : (8,31 · 300) ≈ 7,7 кг.</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, формулы, графики, таблица кельвинов, шесть таблиц с ответами, бланки двух лабораторных, задачи и проверочные.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="gazovye-zakony-pamyatka"><a href="gazovye-zakony-pamyatka.pdf" download><img src="gazovye-zakony-pamyatka.webp" width="480" height="679" alt="Газовые законы: памятка: Три изопроцесса с графиками и формулами" loading="lazy"><span>Памятка</span></a></li>
+    <li id="gazovye-zakony-formuly"><a href="gazovye-zakony-formuly.pdf" download><img src="gazovye-zakony-formuly.webp" width="480" height="679" alt="Формулы: газовые законы: Одиннадцать формул в таблице" loading="lazy"><span>Формулы</span></a></li>
+    <li id="gazovye-zakony-grafiki"><a href="gazovye-zakony-grafiki.pdf" download><img src="gazovye-zakony-grafiki.webp" width="480" height="679" alt="Графики изопроцессов в трёх осях: Девять графиков: pV, pT и VT" loading="lazy"><span>Графики</span></a></li>
+    <li id="gazovye-zakony-razbor"><a href="gazovye-zakony-razbor.pdf" download><img src="gazovye-zakony-razbor.webp" width="480" height="679" alt="Как решать задачи на газовые законы: Пять шагов и разбор" loading="lazy"><span>Разбор задачи</span></a></li>
+    <li id="gazovye-zakony-kelviny"><a href="gazovye-zakony-kelviny.pdf" download><img src="gazovye-zakony-kelviny.webp" width="480" height="679" alt="Градусы Цельсия и кельвины: таблица: Перевод от −273 до 1500 °C" loading="lazy"><span>Кельвины</span></a></li>
+    <li id="gazovye-zakony-gazy"><a href="gazovye-zakony-gazy.pdf" download><img src="gazovye-zakony-gazy.webp" width="480" height="679" alt="Газы: молярная масса и плотность: Девять газов рядом с воздухом" loading="lazy"><span>Таблица газов</span></a></li>
+    <li id="gazovye-zakony-kartochki"><a href="gazovye-zakony-kartochki.pdf" download><img src="gazovye-zakony-kartochki.webp" width="480" height="679" alt="Карточки: газовые законы: Десять терминов, оборот отдельно" loading="lazy"><span>Карточки</span></a></li>
+    <li id="gazovye-zakony-uznay"><a href="gazovye-zakony-uznay.pdf" download><img src="gazovye-zakony-uznay.webp" width="480" height="679" alt="Узнай изопроцесс по графику: Девять графиков, есть ответы" loading="lazy"><span>Узнай процесс</span></a></li>
+    <li id="gazovye-zakony-nacherti"><a href="gazovye-zakony-nacherti.pdf" download><img src="gazovye-zakony-nacherti.webp" width="480" height="679" alt="Начерти графики изопроцессов: Пустые оси и образец" loading="lazy"><span>Начерти графики</span></a></li>
+    <li id="gazovye-zakony-zhizn"><a href="gazovye-zakony-zhizn.pdf" download><img src="gazovye-zakony-zhizn.webp" width="480" height="679" alt="Какой это процесс: случаи из жизни: Шарик, шина, баллон, шприц" loading="lazy"><span>Процессы вокруг</span></a></li>
+    <li id="gazovye-zakony-perevod"><a href="gazovye-zakony-perevod.pdf" download><img src="gazovye-zakony-perevod.webp" width="480" height="679" alt="Переведи температуру в кельвины: Двадцать чисел с ответами" loading="lazy"><span>Перевод</span></a></li>
+    <li id="gazovye-zakony-boyl-mariott"><a href="gazovye-zakony-boyl-mariott.pdf" download><img src="gazovye-zakony-boyl-mariott.webp" width="480" height="679" alt="Закон Бойля – Мариотта: таблица: Девять строк, температура одна" loading="lazy"><span>Бойль – Мариотт</span></a></li>
+    <li id="gazovye-zakony-gey-lyussak"><a href="gazovye-zakony-gey-lyussak.pdf" download><img src="gazovye-zakony-gey-lyussak.webp" width="480" height="679" alt="Закон Гей-Люссака: таблица: Девять строк, давление одно" loading="lazy"><span>Гей-Люссак</span></a></li>
+    <li id="gazovye-zakony-sharl"><a href="gazovye-zakony-sharl.pdf" download><img src="gazovye-zakony-sharl.webp" width="480" height="679" alt="Закон Шарля: таблица: Девять строк, объём один" loading="lazy"><span>Шарль</span></a></li>
+    <li id="gazovye-zakony-obedinennyy"><a href="gazovye-zakony-obedinennyy.pdf" download><img src="gazovye-zakony-obedinennyy.webp" width="480" height="679" alt="Объединённый газовый закон: таблица: Найди давление, объём или температуру" loading="lazy"><span>Объединённый закон</span></a></li>
+    <li id="gazovye-zakony-mendeleev"><a href="gazovye-zakony-mendeleev.pdf" download><img src="gazovye-zakony-mendeleev.webp" width="480" height="679" alt="Уравнение Менделеева – Клапейрона: таблица: Девять строк, R = 8,31" loading="lazy"><span>Менделеев – Клапейрон</span></a></li>
+    <li id="gazovye-zakony-lab-izoterma"><a href="gazovye-zakony-lab-izoterma.pdf" download><img src="gazovye-zakony-lab-izoterma.webp" width="480" height="679" alt="Лабораторная: изотермический процесс: Бланк: шприц и манометр" loading="lazy"><span>Лабораторная: шприц</span></a></li>
+    <li id="gazovye-zakony-lab-gey-lyussak"><a href="gazovye-zakony-lab-gey-lyussak.pdf" download><img src="gazovye-zakony-lab-gey-lyussak.webp" width="480" height="679" alt="Лабораторная: закон Гей-Люссака: Бланк: трубка и вода" loading="lazy"><span>Лабораторная: трубка</span></a></li>
+    <li id="gazovye-zakony-zadachi-10"><a href="gazovye-zakony-zadachi-10.pdf" download><img src="gazovye-zakony-zadachi-10.webp" width="480" height="679" alt="Газовые законы: задачи, 10 класс: Восемь задач с решением" loading="lazy"><span>Задачи, 10 класс</span></a></li>
+    <li id="gazovye-zakony-zadachi-slozhnye"><a href="gazovye-zakony-zadachi-slozhnye.pdf" download><img src="gazovye-zakony-zadachi-slozhnye.webp" width="480" height="679" alt="Газовые законы: сложные задачи: Пузырёк, поршень, ртуть, баллон" loading="lazy"><span>Сложные задачи</span></a></li>
+    <li id="gazovye-zakony-verno"><a href="gazovye-zakony-verno.pdf" download><img src="gazovye-zakony-verno.webp" width="480" height="679" alt="Верно или неверно: газовые законы: Двенадцать утверждений о газах" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="gazovye-zakony-samostoyatelnaya"><a href="gazovye-zakony-samostoyatelnaya.pdf" download><img src="gazovye-zakony-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: газовые законы: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="gazovye-zakony-kontrolnaya"><a href="gazovye-zakony-kontrolnaya.pdf" download><img src="gazovye-zakony-kontrolnaya.webp" width="480" height="679" alt="Проверочная: газовые законы: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Подставляют градусы Цельсия. Газ нагрели от 20 до 40 °C – температура выросла не вдвое, а от 293 до 313 К.</li>
+    <li>Путают законы Шарля и Гей-Люссака. Запомните: у Гей-Люссака меняется объём, у Шарля – давление.</li>
+    <li>Берут p₁ и p₂ в разных единицах.</li>
+    <li>В уравнении Менделеева – Клапейрона забывают перевести литры в кубометры или берут m и M в разных единицах.</li>
+    <li>Применяют законы, когда часть газа вышла. Тогда масса другая, и нужно уравнение Менделеева – Клапейрона.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какие бывают изопроцессы?</h3>
+  <p>Изотермический (постоянная температура), изобарный (постоянное давление) и изохорный (постоянный объём). Масса газа во всех трёх не меняется.</p>
+  <h3>Что такое идеальный газ?</h3>
+  <p>Модель: молекулы считают точками, которые взаимодействуют только при ударах. Воздух при обычных условиях близок к идеальному газу.</p>
+  <h3>Почему температура в кельвинах?</h3>
+  <p>При постоянном давлении объём пропорционален T, при постоянном объёме давление пропорционально T. Она отсчитывается от −273 °C, где тепловое движение молекул минимально.</p>
+  <h3>Чему равна R?</h3>
+  <p>Универсальная газовая постоянная R = 8,31 Дж/(моль·К). Она одинакова для всех газов.</p>
+  <h3>В каком классе проходят газовые законы?</h3>
+  <p>В 10 классе, в разделе «Молекулярная физика». Задачи встречаются в ЕГЭ.</p>
+  <p>Рядом: <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../kolichestvo-teploty/">количество теплоты</a>, <a href="../ravnouskorennoe-dvizhenie/">равноускоренное движение</a>, <a href="../mehanicheskie-kolebaniya/">механические колебания</a>, <a href="../zakon-kulona/">закон Кулона</a>, <a href="../tablica-mendeleeva/">таблица Менделеева</a>.</p>
+  <div class="cta">
+    <p>Начните с памятки и графиков, а потом переходите к задачам.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/gazy-stranica.js"></script>
+</body>
+</html>
