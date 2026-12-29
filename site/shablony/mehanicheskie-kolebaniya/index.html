@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Механические колебания: формулы, период, частота, график | Книжкой</title>
+<meta name="description" content="Механические колебания: период, частота, амплитуда, формулы маятника и груза на пружине. Калькулятор с решением, график, виды колебаний, задачи и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/mehanicheskie-kolebaniya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/mehanicheskie-kolebaniya/">
+<meta property="og:title" content="Механические колебания: формулы, период, частота, график">
+<meta property="og:description" content="Механические колебания: период, частота, амплитуда, формулы маятника и груза на пружине. Калькулятор с решением, график, виды колебаний, задачи и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-mehanicheskie-kolebaniya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Механические колебания","item":"https://xn--f1adebcpk.xn--p1ai/shablony/mehanicheskie-kolebaniya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Механические колебания</h1>
+  <p>Механические колебания – это движения, которые повторяются через равные или почти равные промежутки времени: качается маятник, дрожит струна, прыгает груз на пружине. Их описывают амплитудой, периодом и частотой. Впишите известные числа – калькулятор найдёт остальное и покажет решение.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#velichiny">период, частота, амплитуда</a>, <a href="#formuly">формулы</a>, <a href="#vidy">виды колебаний</a>, <a href="#mayatnik">нитяной маятник</a>, <a href="#pruzhina">груз на пружине</a>, <a href="#grafik">график</a>, <a href="#uravnenie">уравнение</a>, <a href="#rezonans">резонанс</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы А4</a>.</p>
+<div id="kb">
+  <h2 id="raschet">Калькулятор колебаний</h2>
+  <p>Выберите, что считаем, и впишите то, что известно. Неизвестное поле оставьте пустым.</p>
+  <div class="sostav">
+    <div id="kb-polya">
+    <label>Что считаем <select id="kb-tip"><option value="p" selected>период и частота</option><option value="n">нитяной маятник</option><option value="s">груз на пружине</option><option value="u">уравнение и график колебаний</option></select></label>
+    <div class="pa-polya" id="kb-blok-p"><div class="pa-para"><label>Время <input id="kb-t" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label><select id="kb-t-e" aria-label="Единица"><option>с</option><option>мс</option><option selected>мин</option><option>ч</option></select></div><label>Число колебаний <input id="kb-N" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label><div class="pa-para"><label>Или период <input id="kb-T" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="kb-T-e" aria-label="Единица"><option selected>с</option><option>мс</option><option>мин</option><option>ч</option></select></div><div class="pa-para"><label>Или частота <input id="kb-nu" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="kb-nu-e" aria-label="Единица"><option selected>Гц</option><option>кГц</option><option>МГц</option></select></div></div>
+    <div class="pa-polya" id="kb-blok-n" hidden><div class="pa-para"><label>Длина нити <input id="kb-l" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label><select id="kb-l-e" aria-label="Единица"><option selected>м</option><option>см</option><option>мм</option></select></div><div class="pa-para"><label>Период <input id="kb-nT" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="kb-nT-e" aria-label="Единица"><option selected>с</option><option>мс</option><option>мин</option><option>ч</option></select></div><label>Ускорение g, м/с² <select id="kb-g"><option value="9,8" selected>Земля, 9,8</option><option value="10">для задач, 10</option><option value="1,6">Луна, 1,6</option><option value="3,7">Марс, 3,7</option><option value="24,8">Юпитер, 24,8</option><option value="">найти g</option></select></label></div>
+    <div class="pa-polya" id="kb-blok-s" hidden><div class="pa-para"><label>Масса груза <input id="kb-m" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="400" inputmode="decimal"></label><select id="kb-m-e" aria-label="Единица"><option>кг</option><option selected>г</option></select></div><div class="pa-para"><label>Жёсткость пружины <input id="kb-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="40" inputmode="decimal"></label><select id="kb-k-e" aria-label="Единица"><option selected>Н/м</option><option>кН/м</option></select></div><div class="pa-para"><label>Период <input id="kb-pT" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><select id="kb-pT-e" aria-label="Единица"><option selected>с</option><option>мс</option><option>мин</option><option>ч</option></select></div></div>
+    <div class="pa-polya" id="kb-blok-u" hidden><label>Амплитуда, см <input id="kb-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="decimal"></label><label>Период, с <input id="kb-gT" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><label>Начало движения <select id="kb-vid"><option value="cos" selected>из крайней точки, косинус</option><option value="sin">из равновесия, синус</option></select></label><label>Момент времени, с, если нужен <input id="kb-gt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div>
+    </div>
+    <div class="sk-primery" id="kb-primery"><button type="button" class="btn" data-t="tip=p;t=1;t-e=мин;N=30;T=;nu=">30 колебаний за минуту</button><button type="button" class="btn" data-t="tip=p;t=;N=;T=;nu=50;nu-e=Гц">частота 50 Гц</button><button type="button" class="btn" data-t="tip=n;l=1;l-e=м;nT=;g=9,8">маятник 1 м</button><button type="button" class="btn" data-t="tip=n;l=1;l-e=м;nT=;g=1,6">маятник 1 м на Луне</button><button type="button" class="btn" data-t="tip=n;l=;nT=2;nT-e=с;g=9,8">длина по периоду 2 с</button><button type="button" class="btn" data-t="tip=n;l=1;l-e=м;nT=2;nT-e=с;g=">найти g</button><button type="button" class="btn" data-t="tip=s;m=400;m-e=г;k=40;k-e=Н/м;pT=">груз на пружине</button><button type="button" class="btn" data-t="tip=s;m=1;m-e=кг;k=;pT=0,5;pT-e=с">найти жёсткость</button><button type="button" class="btn" data-t="tip=u;A=5;gT=2;gt=0,25;vid=cos">уравнение и график</button><button type="button" class="btn" data-t="tip=u;A=3;gT=0,4;gt=;vid=sin">синус, T = 0,4 с</button></div>
+    <div id="kb-out" role="status"><p class="sk-formula">T = 2 с, ν = 0,5 Гц</p><ol class="sk-shagi"><li>t = 1 мин = 60 с</li><li>T = t : N = 60 : 30 = 2 с</li><li>ν = N : t = 30 : 60 = 0,5 Гц</li><li>ω = 2π · ν ≈ 6,283 · 0,5 ≈ 3,142 рад/с</li></ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="kb-uroven"><option value="0" selected>все подряд</option><option value="1">период и частота</option><option value="2">нитяной маятник</option><option value="3">груз на пружине</option><option value="4">уравнение колебаний</option><option value="5">прочитать график</option><option value="6">верно – неверно</option></select></label><div id="kb-quiz"></div></div>
+</div>
+  <h2 id="velichiny">Амплитуда, период и частота</h2>
+<svg viewBox="0 0 150 70" role="img" aria-label="Нитяной маятник и груз на пружине в трёх положениях: крайние и равновесие" style="display:block;width:100%;max-width:560px;margin:8px auto"><path d="M24 6H52" fill="none" stroke="#222" stroke-width="1.1" stroke-linejoin="round"/><path d="M38 6L16.4 46.62" fill="none" stroke="#9a9a9a" stroke-width="0.45" stroke-linejoin="round"/><path d="M38 6L38 52" fill="none" stroke="#9a9a9a" stroke-width="0.45" stroke-linejoin="round"/><path d="M38 6L59.6 46.62" fill="none" stroke="#222" stroke-width="0.45" stroke-linejoin="round"/><path d="M16.4 46.62A46 46 0 0 0 59.6 46.62" fill="none" stroke="#c9a227" stroke-width="0.35" stroke-linejoin="round"/><path d="M13 46.62a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="#cfe3f7" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><path d="M34.6 52a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="#cfe3f7" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><path d="M56.2 46.62a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="#1565c0" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="16.4" y="56.02" font-size="4.4" text-anchor="middle" fill="#222">1</text><text x="38" y="61.4" font-size="4.4" text-anchor="middle" fill="#222">2</text><text x="59.6" y="56.02" font-size="4.4" text-anchor="middle" fill="#222">3</text><path d="M82 6H142" fill="none" stroke="#222" stroke-width="1.1" stroke-linejoin="round"/><path d="M82 37H144" fill="none" stroke="#c9a227" stroke-width="0.35" stroke-linejoin="round"/><path d="M88 6V8L91.6 8.88L84.4 10.63L91.6 12.38L84.4 14.13L91.6 15.88L84.4 17.63L91.6 19.38L84.4 21.13L88 22V24" fill="none" stroke="#444" stroke-width="0.6" stroke-linejoin="round"/><path d="M83 24h10v8h-10Z" fill="#1565c0" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="88" y="58" font-size="4.4" text-anchor="middle" fill="#222">1</text><path d="M112 6V8L115.6 9.44L108.4 12.31L115.6 15.19L108.4 18.06L115.6 20.94L108.4 23.81L115.6 26.69L108.4 29.56L112 31V33" fill="none" stroke="#444" stroke-width="0.6" stroke-linejoin="round"/><path d="M107 33h10v8h-10Z" fill="#cfe3f7" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="112" y="58" font-size="4.4" text-anchor="middle" fill="#222">2</text><path d="M136 6V8L139.6 10L132.4 14L139.6 18L132.4 22L139.6 26L132.4 30L139.6 34L132.4 38L136 40V42" fill="none" stroke="#444" stroke-width="0.6" stroke-linejoin="round"/><path d="M131 42h10v8h-10Z" fill="#1565c0" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="136" y="58" font-size="4.4" text-anchor="middle" fill="#222">3</text></svg>
+  <p>Точка 2 – положение равновесия, точки 1 и 3 – крайние. Одно полное колебание – путь из точки 1 в точку 3 и обратно.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Величина</th><th>Что это</th><th>Единица</th></tr></thead>
+    <tbody>
+      <tr><td>Амплитуда A</td><td>самое большое отклонение от равновесия</td><td>м, см</td></tr>
+      <tr><td>Период T</td><td>время одного полного колебания</td><td>с</td></tr>
+      <tr><td>Частота ν</td><td>число колебаний за 1 секунду</td><td>Гц</td></tr>
+      <tr><td>Циклическая частота ω</td><td>число колебаний за 2π секунд</td><td>рад/с</td></tr>
+      <tr><td>Фаза</td><td>выражение под знаком синуса или косинуса</td><td>рад</td></tr>
+    </tbody>
+  </table></div>
+  <p>Период и частота – обратные величины: T = 1 : ν. Если период 0,2 с, частота 5 Гц.</p>
+  <h2 id="formuly">Формулы механических колебаний</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что найти</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Период</td><td>T = t : N</td></tr>
+      <tr><td>Частота</td><td>ν = N : t = 1 : T</td></tr>
+      <tr><td>Циклическая частота</td><td>ω = 2π · ν = 2π : T</td></tr>
+      <tr><td>Уравнение колебаний</td><td>x = A · cos (ωt + φ)</td></tr>
+      <tr><td>Период нитяного маятника</td><td>T = 2π · √(l : g)</td></tr>
+      <tr><td>Период груза на пружине</td><td>T = 2π · √(m : k)</td></tr>
+      <tr><td>Наибольшая скорость</td><td>v = A · ω</td></tr>
+      <tr><td>Наибольшее ускорение</td><td>a = A · ω²</td></tr>
+      <tr><td>Энергия груза на пружине</td><td>E = k · A² : 2</td></tr>
+    </tbody>
+  </table></div>
+  <p>t – время, N – число колебаний, l – длина нити, g – ускорение свободного падения, m – масса, k – жёсткость пружины.</p>
+  <figure>
+    <img src="mehanicheskie-kolebaniya.webp" width="1200" height="800" alt="Листы по физике: памятка о колебаниях, график и карточки" loading="lazy">
+    <figcaption>Памятка, графики, таблицы и бланк опыта печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="vidy">Виды механических колебаний</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Вид</th><th>Что происходит</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>Свободные</td><td>тело вывели из равновесия и отпустили</td><td>струна, маятник</td></tr>
+      <tr><td>Вынужденные</td><td>действует внешняя сила, которая повторяется</td><td>игла швейной машины</td></tr>
+      <tr><td>Затухающие</td><td>амплитуда уменьшается из-за трения</td><td>качели после толчка</td></tr>
+      <tr><td>Гармонические</td><td>x меняется по закону синуса или косинуса</td><td>маятник при малых углах</td></tr>
+      <tr><td>Автоколебания</td><td>система сама берёт энергию от источника</td><td>часы с маятником</td></tr>
+    </tbody>
+  </table></div>
+  <p>Чтобы появились свободные колебания, нужны два условия: сила, которая возвращает тело к равновесию, и малое трение.</p>
+  <h2 id="mayatnik">Математический маятник</h2>
+  <p>Математический маятник – это маленький груз на длинной нерастяжимой нити. При малых колебаниях период зависит только от длины нити и ускорения свободного падения. Масса груза на период не влияет.</p>
+  <ul>
+    <li>Нить в 4 раза длиннее – период в 2 раза больше.</li>
+    <li>Маятник длиной 1 м на Земле качается с периодом 2 с, на Луне – около 5 с.</li>
+    <li>По маятнику можно измерить g: g = 4π² · l : T².</li>
+  </ul>
+  <h2 id="pruzhina">Груз на пружине</h2>
+  <p>Период груза на пружине зависит от массы и жёсткости: T = 2π · √(m : k). Чем тяжелее груз, тем медленнее колебания. Чем жёстче пружина, тем они чаще. От g период не зависит.</p>
+  <p>Как найти жёсткость пружины, показано на странице <a href="/shablony/sila-uprugosti/">«Сила упругости»</a>.</p>
+  <h2 id="energiya">Энергия и скорость при колебаниях</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Величина</th><th>В крайней точке</th><th>В равновесии</th></tr></thead>
+    <tbody>
+      <tr><td>скорость</td><td>0</td><td>наибольшая</td></tr>
+      <tr><td>ускорение вдоль пути</td><td>наибольшее</td><td>0</td></tr>
+      <tr><td>потенциальная энергия</td><td>наибольшая</td><td>наименьшая</td></tr>
+      <tr><td>кинетическая энергия</td><td>0</td><td>наибольшая</td></tr>
+    </tbody>
+  </table></div>
+  <p>Энергия переходит из потенциальной в кинетическую и обратно. Без трения их сумма не меняется. С трением механическая энергия понемногу уходит в тепло, и колебания затухают.</p>
+  <h2 id="grafik">Как прочитать график колебаний</h2>
+<svg viewBox="0 0 134 75" role="img" aria-label="График колебаний: амплитуда 4 см, период 4 с" style="display:block;width:100%;max-width:560px;margin:8px auto"><path d="M13 7V69M26.72 7V69M40.44 7V69M54.16 7V69M67.88 7V69M81.6 7V69M95.33 7V69M109.05 7V69M122.77 7V69M13 7H131M13 13.2H131M13 19.4H131M13 25.6H131M13 31.8H131M13 38H131M13 44.2H131M13 50.4H131M13 56.6H131M13 62.8H131M13 69H131" fill="none" stroke="#cfdbe6" stroke-width="0.2" stroke-linejoin="round"/><path d="M13 38H131M128.6 36.9L131 38L128.6 39.1M13 69V5M11.9 7.4L13 5L14.1 7.4" fill="none" stroke="#222" stroke-width="0.42" stroke-linejoin="round"/><text x="19" y="6.4" font-size="4" text-anchor="middle" fill="#222">x, см</text><text x="128.5" y="35.6" font-size="4" text-anchor="middle" fill="#222">t, с</text><text x="10.6" y="39.2" font-size="3.6" text-anchor="middle" fill="#444">0</text><path d="M26.72 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="26.72" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">1</text><path d="M40.44 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="40.44" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">2</text><path d="M54.16 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="54.16" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">3</text><path d="M67.88 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="67.88" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">4</text><path d="M81.6 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="81.6" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">5</text><path d="M95.33 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="95.33" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">6</text><path d="M109.05 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="109.05" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">7</text><path d="M122.77 37.2v1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="122.77" y="73.2" font-size="3.6" text-anchor="middle" fill="#444">8</text><path d="M12.2 31.8h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="10.63" y="33" font-size="3.6" text-anchor="middle" fill="#444">1</text><path d="M12.2 44.2h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="9.66" y="45.4" font-size="3.6" text-anchor="middle" fill="#444">−1</text><path d="M12.2 25.6h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="10.63" y="26.8" font-size="3.6" text-anchor="middle" fill="#444">2</text><path d="M12.2 50.4h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="9.66" y="51.6" font-size="3.6" text-anchor="middle" fill="#444">−2</text><path d="M12.2 19.4h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="10.63" y="20.6" font-size="3.6" text-anchor="middle" fill="#444">3</text><path d="M12.2 56.6h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="9.66" y="57.8" font-size="3.6" text-anchor="middle" fill="#444">−3</text><path d="M12.2 13.2h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="10.63" y="14.4" font-size="3.6" text-anchor="middle" fill="#444">4</text><path d="M12.2 62.8h1.6" fill="none" stroke="#222" stroke-width="0.3" stroke-linejoin="round"/><text x="9.66" y="64" font-size="3.6" text-anchor="middle" fill="#444">−4</text><path d="M13 38L13.69 36.05L14.37 34.12L15.06 32.21L15.74 30.34L16.43 28.51L17.12 26.74L17.8 25.04L18.49 23.42L19.17 21.89L19.86 20.46L20.55 19.14L21.23 17.94L21.92 16.85L22.6 15.9L23.29 15.09L23.98 14.41L24.66 13.89L25.35 13.51L26.03 13.28L26.72 13.2L27.41 13.28L28.09 13.51L28.78 13.89L29.47 14.41L30.15 15.09L30.84 15.9L31.52 16.85L32.21 17.94L32.9 19.14L33.58 20.46L34.27 21.89L34.95 23.42L35.64 25.04L36.33 26.74L37.01 28.51L37.7 30.34L38.38 32.21L39.07 34.12L39.76 36.05L40.44 38L41.13 39.95L41.81 41.88L42.5 43.79L43.19 45.66L43.87 47.49L44.56 49.26L45.24 50.96L45.93 52.58L46.62 54.11L47.3 55.54L47.99 56.86L48.67 58.06L49.36 59.15L50.05 60.1L50.73 60.91L51.42 61.59L52.1 62.11L52.79 62.49L53.48 62.72L54.16 62.8L54.85 62.72L55.53 62.49L56.22 62.11L56.91 61.59L57.59 60.91L58.28 60.1L58.97 59.15L59.65 58.06L60.34 56.86L61.02 55.54L61.71 54.11L62.4 52.58L63.08 50.96L63.77 49.26L64.45 47.49L65.14 45.66L65.83 43.79L66.51 41.88L67.2 39.95L67.88 38L68.57 36.05L69.26 34.12L69.94 32.21L70.63 30.34L71.31 28.51L72 26.74L72.69 25.04L73.37 23.42L74.06 21.89L74.74 20.46L75.43 19.14L76.12 17.94L76.8 16.85L77.49 15.9L78.17 15.09L78.86 14.41L79.55 13.89L80.23 13.51L80.92 13.28L81.6 13.2L82.29 13.28L82.98 13.51L83.66 13.89L84.35 14.41L85.03 15.09L85.72 15.9L86.41 16.85L87.09 17.94L87.78 19.14L88.47 20.46L89.15 21.89L89.84 23.42L90.52 25.04L91.21 26.74L91.9 28.51L92.58 30.34L93.27 32.21L93.95 34.12L94.64 36.05L95.33 38L96.01 39.95L96.7 41.88L97.38 43.79L98.07 45.66L98.76 47.49L99.44 49.26L100.13 50.96L100.81 52.58L101.5 54.11L102.19 55.54L102.87 56.86L103.56 58.06L104.24 59.15L104.93 60.1L105.62 60.91L106.3 61.59L106.99 62.11L107.67 62.49L108.36 62.72L109.05 62.8L109.73 62.72L110.42 62.49L111.1 62.11L111.79 61.59L112.48 60.91L113.16 60.1L113.85 59.15L114.53 58.06L115.22 56.86L115.91 55.54L116.59 54.11L117.28 52.58L117.97 50.96L118.65 49.26L119.34 47.49L120.02 45.66L120.71 43.79L121.4 41.88L122.08 39.95L122.77 38" fill="none" stroke="#b30062" stroke-width="0.75" stroke-linejoin="round"/></svg>
+  <ol>
+    <li>Амплитуда – высота вершины над осью t: A = 4 см.</li>
+    <li>Период – время между соседними вершинами: 5 − 1 = 4 с.</li>
+    <li>Частота: ν = 1 : 4 = 0,25 Гц.</li>
+    <li>График начинается из нуля и идёт вверх, значит, это синус: x = 4 · sin (0,5πt).</li>
+  </ol>
+  <p>Между двумя соседними пересечениями с осью проходит только половина периода.</p>
+  <h2 id="uravnenie">Уравнение гармонических колебаний</h2>
+  <p>Координату тела записывают так: x = A · cos (ωt + φ). A – амплитуда, ω – циклическая частота, φ – начальная фаза. Если в начале тело в крайней точке x = A, берут косинус. Если оно проходит равновесие и движется в сторону плюса – синус.</p>
+  <p>Разберём x = 5 · cos (4πt), x в сантиметрах. Амплитуда 5 см, ω = 4π рад/с. Период T = 2π : 4π = 0,5 с, частота 2 Гц.</p>
+  <h2 id="rezonans">Резонанс</h2>
+  <p>Резонанс – резкий рост амплитуды вынужденных колебаний, когда частота внешней силы близка к собственной частоте тела. Качели раскачивают резонансом: толкают в такт. На станках и мостах резонанс опасен, поэтому колебания гасят.</p>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <ol>
+    <li>Маятник сделал 40 колебаний за 80 с. T = 80 : 40 = 2 с, ν = 1 : 2 = 0,5 Гц.</li>
+    <li>Длина нити 2,5 м, g = 10 м/с². T = 6,28 · √(2,5 : 10) = 6,28 · 0,5 = 3,14 с.</li>
+    <li>Груз 0,4 кг на пружине 40 Н/м. T = 6,28 · √(0,4 : 40) = 6,28 · 0,1 ≈ 0,63 с.</li>
+    <li>Амплитуда 3 см. За одно колебание тело проходит 4 · 3 = 12 см, за 5 колебаний – 60 см.</li>
+    <li>Какой длины маятник с периодом 1 с? l = g · T² : (4π²) = 9,8 : 39,5 ≈ 0,25 м.</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, формулы, виды колебаний, графики, таблицы периодов, бланки двух опытов, задачи 9 и 11 класса, самостоятельная и проверочная. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="mehanicheskie-kolebaniya-pamyatka"><a href="mehanicheskie-kolebaniya-pamyatka.pdf" download><img src="mehanicheskie-kolebaniya-pamyatka.webp" width="480" height="679" alt="Механические колебания: памятка: Величины, два маятника, правила" loading="lazy"><span>Памятка</span></a></li>
+    <li id="mehanicheskie-kolebaniya-formuly"><a href="mehanicheskie-kolebaniya-formuly.pdf" download><img src="mehanicheskie-kolebaniya-formuly.webp" width="480" height="679" alt="Формулы: механические колебания: Одиннадцать формул в таблице" loading="lazy"><span>Формулы</span></a></li>
+    <li id="mehanicheskie-kolebaniya-vidy"><a href="mehanicheskie-kolebaniya-vidy.pdf" download><img src="mehanicheskie-kolebaniya-vidy.webp" width="480" height="679" alt="Виды колебаний: таблица с примерами: Свободные, вынужденные, резонанс" loading="lazy"><span>Виды колебаний</span></a></li>
+    <li id="mehanicheskie-kolebaniya-energiya"><a href="mehanicheskie-kolebaniya-energiya.pdf" download><img src="mehanicheskie-kolebaniya-energiya.webp" width="480" height="679" alt="Энергия при колебаниях маятника: Скорость и энергия в трёх точках" loading="lazy"><span>Энергия</span></a></li>
+    <li id="mehanicheskie-kolebaniya-kak-chitat"><a href="mehanicheskie-kolebaniya-kak-chitat.pdf" download><img src="mehanicheskie-kolebaniya-kak-chitat.webp" width="480" height="679" alt="Как читать график колебаний: Амплитуда, период, уравнение" loading="lazy"><span>График: разбор</span></a></li>
+    <li id="mehanicheskie-kolebaniya-kartochki"><a href="mehanicheskie-kolebaniya-kartochki.pdf" download><img src="mehanicheskie-kolebaniya-kartochki.webp" width="480" height="679" alt="Карточки: термины о колебаниях: Десять терминов, оборот отдельно" loading="lazy"><span>Карточки</span></a></li>
+    <li id="mehanicheskie-kolebaniya-period"><a href="mehanicheskie-kolebaniya-period.pdf" download><img src="mehanicheskie-kolebaniya-period.webp" width="480" height="679" alt="Период и частота: заполни таблицу: Десять строк с ответами" loading="lazy"><span>Период и частота</span></a></li>
+    <li id="mehanicheskie-kolebaniya-nit"><a href="mehanicheskie-kolebaniya-nit.pdf" download><img src="mehanicheskie-kolebaniya-nit.webp" width="480" height="679" alt="Нитяной маятник: таблица периодов: Длина нити от 10 см до 98 м" loading="lazy"><span>Нитяной маятник</span></a></li>
+    <li id="mehanicheskie-kolebaniya-pruzhina"><a href="mehanicheskie-kolebaniya-pruzhina.pdf" download><img src="mehanicheskie-kolebaniya-pruzhina.webp" width="480" height="679" alt="Груз на пружине: таблица периодов: Десять строк с ответами" loading="lazy"><span>Груз на пружине</span></a></li>
+    <li id="mehanicheskie-kolebaniya-grafik"><a href="mehanicheskie-kolebaniya-grafik.pdf" download><img src="mehanicheskie-kolebaniya-grafik.webp" width="480" height="679" alt="Прочитай график колебаний: Шесть графиков, есть ответы" loading="lazy"><span>Прочитай график</span></a></li>
+    <li id="mehanicheskie-kolebaniya-postroy"><a href="mehanicheskie-kolebaniya-postroy.pdf" download><img src="mehanicheskie-kolebaniya-postroy.webp" width="480" height="679" alt="Построй график колебаний: Четыре пустые сетки и образец" loading="lazy"><span>Построй график</span></a></li>
+    <li id="mehanicheskie-kolebaniya-uravneniya"><a href="mehanicheskie-kolebaniya-uravneniya.pdf" download><img src="mehanicheskie-kolebaniya-uravneniya.webp" width="480" height="679" alt="Уравнение колебаний: найди величины: Амплитуда, период, частота" loading="lazy"><span>Уравнения</span></a></li>
+    <li id="mehanicheskie-kolebaniya-sostav"><a href="mehanicheskie-kolebaniya-sostav.pdf" download><img src="mehanicheskie-kolebaniya-sostav.webp" width="480" height="679" alt="Составь уравнение колебаний: По амплитуде и периоду" loading="lazy"><span>Составь уравнение</span></a></li>
+    <li id="mehanicheskie-kolebaniya-raspredeli"><a href="mehanicheskie-kolebaniya-raspredeli.pdf" download><img src="mehanicheskie-kolebaniya-raspredeli.webp" width="480" height="679" alt="Свободные или вынужденные колебания: Двенадцать примеров" loading="lazy"><span>Свободные и вынужденные</span></a></li>
+    <li id="mehanicheskie-kolebaniya-opyt-g"><a href="mehanicheskie-kolebaniya-opyt-g.pdf" download><img src="mehanicheskie-kolebaniya-opyt-g.webp" width="480" height="679" alt="Опыт: измерить g маятником: Бланк лабораторной работы" loading="lazy"><span>Опыт: измерь g</span></a></li>
+    <li id="mehanicheskie-kolebaniya-opyt-period"><a href="mehanicheskie-kolebaniya-opyt-period.pdf" download><img src="mehanicheskie-kolebaniya-opyt-period.webp" width="480" height="679" alt="Опыт: от чего зависит период: Длина нити, масса, размах" loading="lazy"><span>Опыт: период</span></a></li>
+    <li id="mehanicheskie-kolebaniya-zadachi-9"><a href="mehanicheskie-kolebaniya-zadachi-9.pdf" download><img src="mehanicheskie-kolebaniya-zadachi-9.webp" width="480" height="679" alt="Задачи: колебания, 9 класс: Восемь задач с ответами" loading="lazy"><span>Задачи, 9 класс</span></a></li>
+    <li id="mehanicheskie-kolebaniya-zadachi-11"><a href="mehanicheskie-kolebaniya-zadachi-11.pdf" download><img src="mehanicheskie-kolebaniya-zadachi-11.webp" width="480" height="679" alt="Задачи: колебания, 11 класс: Семь задач с решением" loading="lazy"><span>Задачи, 11 класс</span></a></li>
+    <li id="mehanicheskie-kolebaniya-verno"><a href="mehanicheskie-kolebaniya-verno.pdf" download><img src="mehanicheskie-kolebaniya-verno.webp" width="480" height="679" alt="Верно или неверно: колебания: Четырнадцать утверждений" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="mehanicheskie-kolebaniya-samostoyatelnaya"><a href="mehanicheskie-kolebaniya-samostoyatelnaya.pdf" download><img src="mehanicheskie-kolebaniya-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: период и частота: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="mehanicheskie-kolebaniya-kontrolnaya"><a href="mehanicheskie-kolebaniya-kontrolnaya.pdf" download><img src="mehanicheskie-kolebaniya-kontrolnaya.webp" width="480" height="679" alt="Проверочная: механические колебания: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Делят число колебаний на время и называют это периодом. N : t – частота.</li>
+    <li>Амплитудой считают расстояние между крайними точками. Это две амплитуды.</li>
+    <li>Период берут между соседними нулями графика. Там только полпериода.</li>
+    <li>Забывают корень: нить длиннее в 4 раза, а период – в 2.</li>
+    <li>Подставляют длину в сантиметрах, а массу в граммах. Нужны метры и килограммы.</li>
+    <li>Думают, что тяжёлый груз на нити качается быстрее. Масса не важна.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чем колебания отличаются от вращения?</h3>
+  <p>При колебаниях тело проходит положение равновесия туда и обратно. При вращении движется по окружности в одну сторону.</p>
+  <h3>Что такое 1 герц?</h3>
+  <p>Одно колебание в секунду. Единицу назвали в честь немецкого физика Генриха Герца.</p>
+  <h3>От чего зависит период маятника?</h3>
+  <p>От длины нити и ускорения свободного падения. От массы груза и малой амплитуды не зависит.</p>
+  <h3>Чем свободные колебания отличаются от вынужденных?</h3>
+  <p>Свободные возникают после толчка и затухают из-за трения. Вынужденные поддерживает внешняя сила, и их частота равна частоте этой силы.</p>
+  <h3>В каком классе проходят механические колебания?</h3>
+  <p>Период, частоту, маятник и резонанс изучают в 9 классе. В 11 классе добавляют уравнение, фазу, скорость и ускорение.</p>
+  <p>Рядом: <a href="../sila-uprugosti/">сила упругости</a>, <a href="../kineticheskaya-i-potencialnaya-energiya/">кинетическая и потенциальная энергия</a>, <a href="../ravnouskorennoe-dvizhenie/">равноускоренное движение</a>, <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../grafik-funkcii/">график функции</a>.</p>
+  <div class="cta">
+    <p>Начните с памятки, а потом измерьте g дома: нужны нитка, гайка и секундомер.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kolebaniya-stranica.js"></script>
+</body>
+</html>

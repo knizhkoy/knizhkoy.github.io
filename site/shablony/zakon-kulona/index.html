@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Закон Кулона: формула, калькулятор, задачи с решением | Книжкой</title>
+<meta name="description" content="Закон Кулона: формула, определение, единицы, коэффициент k. Калькулятор силы, заряда и расстояния с решением, касание шариков, третий заряд, задачи и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/zakon-kulona/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/zakon-kulona/">
+<meta property="og:title" content="Закон Кулона: формула, калькулятор, задачи с решением">
+<meta property="og:description" content="Закон Кулона: формула, определение, единицы, коэффициент k. Калькулятор силы, заряда и расстояния с решением, касание шариков, третий заряд, задачи и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-zakon-kulona.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Закон Кулона","item":"https://xn--f1adebcpk.xn--p1ai/shablony/zakon-kulona/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Закон Кулона</h1>
+  <p>Закон Кулона показывает, с какой силой взаимодействуют два неподвижных точечных заряда. Сила прямо пропорциональна произведению модулей зарядов и обратно пропорциональна квадрату расстояния между ними: F = k · |q₁| · |q₂| : r². Впишите числа – калькулятор переведёт единицы и покажет решение.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#formula">формула</a>, <a href="#znaki">притяжение и отталкивание</a>, <a href="#edinicy">единицы заряда</a>, <a href="#sreda">сила в среде</a>, <a href="#grafik">как меняется сила</a>, <a href="#sohranenie">шарики коснулись</a>, <a href="#tretiy">третий заряд</a>, <a href="#opyt">опыт Кулона</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы А4</a>.</p>
+<div id="kulon">
+  <h2 id="raschet">Калькулятор по закону Кулона</h2>
+  <p>Отрицательный заряд пишите с минусом. Единица e – заряд электрона по модулю.</p>
+  <div class="sostav">
+    <div id="ku-polya">
+    <label>Задача <select id="ku-tip"><option value="f" selected>закон Кулона</option><option value="k">одинаковые шарики коснулись</option><option value="t">третий заряд в равновесии</option><option value="e">поле точечного заряда</option><option value="z">заряд и число электронов</option></select></label>
+    <div class="pa-polya" id="ku-blok-f"><label>Что найти <select id="ku-chto"><option value="F" selected>силу</option><option value="r">расстояние</option><option value="q2">второй заряд</option><option value="q">два равных заряда</option></select></label><div class="pa-para" id="ku-p-q1"><label>Заряд q₁ <input id="ku-q1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><select id="ku-q1-e" aria-label="Единица"><option selected>нКл</option><option>мкКл</option><option>мКл</option><option>пКл</option><option>Кл</option><option>e</option></select></div><div class="pa-para" id="ku-p-q2"><label>Заряд q₂ <input id="ku-q2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="−3"></label><select id="ku-q2-e" aria-label="Единица"><option selected>нКл</option><option>мкКл</option><option>мКл</option><option>пКл</option><option>Кл</option><option>e</option></select></div><div class="pa-para" id="ku-p-r"><label>Расстояние <input id="ku-r" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label><select id="ku-r-e" aria-label="Единица"><option selected>см</option><option>м</option><option>мм</option><option>нм</option></select></div><div class="pa-para" id="ku-p-F"><label>Сила <input id="ku-F" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="9"></label><select id="ku-F-e" aria-label="Единица"><option>Н</option><option selected>мН</option><option>мкН</option><option>кН</option></select></div><label>Среда и её ε <select id="ku-eps"><option value="1" selected>воздух, 1</option><option value="2,1">керосин, 2,1</option><option value="2,5">масло, 2,5</option><option value="6">слюда, 6</option><option value="7">стекло, 7</option><option value="81">вода, 81</option></select></label></div>
+    <div class="pa-polya" id="ku-blok-k" hidden><label>Первый заряд <input id="ku-ka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6"></label><label>Второй заряд <input id="ku-kb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="−2"></label><div><label for="ku-k-e">Единица</label><select id="ku-k-e" aria-label="Единица"><option selected>нКл</option><option>мкКл</option><option>мКл</option><option>пКл</option><option>Кл</option><option>e</option></select></div></div>
+    <div class="pa-polya" id="ku-blok-t" hidden><label>Первый заряд, нКл <input id="ku-ta" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1"></label><label>Второй заряд, нКл <input id="ku-tb" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4"></label><label>Расстояние, см <input id="ku-tr" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12"></label></div>
+    <div class="pa-polya" id="ku-blok-e" hidden><div class="pa-para"><label>Заряд <input id="ku-eq" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5"></label><select id="ku-eq-e" aria-label="Единица"><option selected>нКл</option><option>мкКл</option><option>мКл</option><option>пКл</option><option>Кл</option><option>e</option></select></div><div class="pa-para"><label>Расстояние до точки <input id="ku-er" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label><select id="ku-er-e" aria-label="Единица"><option selected>см</option><option>м</option><option>мм</option><option>нм</option></select></div><label>Среда <select id="ku-eeps"><option value="1" selected>воздух, 1</option><option value="2,1">керосин, 2,1</option><option value="2,5">масло, 2,5</option><option value="6">слюда, 6</option><option value="7">стекло, 7</option><option value="81">вода, 81</option></select></label></div>
+    <div class="pa-polya" id="ku-blok-z" hidden><div class="pa-para"><label>Заряд <input id="ku-zq" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3,2"></label><select id="ku-zq-e" aria-label="Единица"><option selected>нКл</option><option>мкКл</option><option>мКл</option><option>пКл</option><option>Кл</option><option>e</option></select></div><label>Или число электронов <input id="ku-zN" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    </div>
+    <div class="sk-primery" id="ku-primery"><button type="button" class="btn" data-t="tip=f;chto=F;q1=2;q1-e=нКл;q2=−3;q2-e=нКл;r=3;r-e=см;eps=1">сила: 2 и −3 нКл, 3 см</button><button type="button" class="btn" data-t="tip=f;chto=F;q1=1;q1-e=e;q2=−1;q2-e=e;r=0,053;r-e=нм;eps=1">электрон и протон</button><button type="button" class="btn" data-t="tip=f;chto=F;q1=2;q1-e=нКл;q2=−3;q2-e=нКл;r=3;r-e=см;eps=81">те же заряды в воде</button><button type="button" class="btn" data-t="tip=f;chto=r;q1=1;q1-e=мкКл;q2=4;q2-e=мкКл;F=9;F-e=мН;eps=1">найти расстояние</button><button type="button" class="btn" data-t="tip=f;chto=q2;q1=2;q1-e=мкКл;r=2;r-e=м;F=18;F-e=мН;eps=1">найти второй заряд</button><button type="button" class="btn" data-t="tip=f;chto=q;r=30;r-e=см;F=0,1;F-e=Н;eps=1">два равных заряда</button><button type="button" class="btn" data-t="tip=k;ka=6;kb=−2;k-e=нКл">шарики коснулись</button><button type="button" class="btn" data-t="tip=t;ta=1;tb=4;tr=12">третий заряд между</button><button type="button" class="btn" data-t="tip=t;ta=9;tb=−1;tr=10">третий заряд снаружи</button><button type="button" class="btn" data-t="tip=e;eq=5;eq-e=нКл;er=10;er-e=см;eeps=1">поле заряда</button><button type="button" class="btn" data-t="tip=z;zq=3,2;zq-e=нКл;zN=">число электронов</button></div>
+    <div id="ku-out" role="status"><p class="sk-formula">F = 6·10⁻⁵ Н = 60 мкН</p><svg viewBox="0 0 136 36" role="img" aria-label="Два заряда притягиваются" style="display:block;width:100%;max-width:460px;margin:8px auto"><path d="M32 18a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#fbd0d0" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M35 18h6M38 15v6" fill="none" stroke="#b00020" stroke-width="1" stroke-linejoin="round"/><path d="M92 18a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#cfe3f7" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M95 18h6" fill="none" stroke="#0b57a4" stroke-width="1" stroke-linejoin="round"/><path d="M44 18H59M56.4 16.6L59 18L56.4 19.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><path d="M92 18H77M79.6 16.6L77 18L79.6 19.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><text x="51.5" y="15" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="84.5" y="15" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="38" y="9.4" font-size="5" text-anchor="middle" fill="#222">q₁</text><text x="98" y="9.4" font-size="5" text-anchor="middle" fill="#222">q₂</text><path d="M38 25v7M98 25v7M38 29.5H98" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><text x="68" y="28" font-size="5" text-anchor="middle" fill="#222">r</text></svg><ol class="sk-shagi"><li>q<sub>1</sub> = 2 нКл = 2·10⁻⁹ Кл</li><li>q<sub>2</sub> = −3 нКл = −3·10⁻⁹ Кл</li><li>r = 3 см = 0,03 м</li><li>F = k · |q<sub>1</sub>| · |q<sub>2</sub>| : r²</li><li>F = 9·10⁹ · 2·10⁻⁹ · 3·10⁻⁹ : 0,03² = 6·10⁻⁵ Н</li><li>Знаки зарядов разные: заряды притягиваются.</li></ol></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="ku-uroven"><option value="0" selected>все подряд</option><option value="1">найти силу</option><option value="2">как изменится сила</option><option value="3">шарики коснулись</option><option value="4">расстояние и заряд</option><option value="5">число электронов</option><option value="6">верно – неверно</option></select></label><div id="ku-quiz"></div></div>
+</div>
+  <h2 id="formula">Формула закона Кулона</h2>
+  <p>F = k · |q₁| · |q₂| : r²</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Буква</th><th>Что это</th><th>Единица</th></tr></thead>
+    <tbody>
+      <tr><td>F</td><td>сила взаимодействия</td><td>Н</td></tr>
+      <tr><td>q₁ и q₂</td><td>заряды, берут их модули</td><td>Кл</td></tr>
+      <tr><td>r</td><td>расстояние между зарядами</td><td>м</td></tr>
+      <tr><td>k</td><td>коэффициент: 9·10⁹</td><td>Н·м²/Кл²</td></tr>
+    </tbody>
+  </table></div>
+  <p>Коэффициент k показывает, с какой силой действуют друг на друга два заряда по 1 Кл на расстоянии 1 м. Это 9 миллиардов ньютонов, поэтому в задачах заряды намного меньше кулона.</p>
+  <p>Можно записать k через электрическую постоянную: k = 1 : (4πε₀), где ε₀ = 8,85·10⁻¹² Кл²/(Н·м²).</p>
+  <p>Закон верен для точечных зарядов. Так называют заряженные тела, размеры которых намного меньше расстояния между ними. Для равномерно заряженных шаров r берут между центрами.</p>
+  <figure>
+    <img src="zakon-kulona.webp" width="1200" height="800" alt="Листы по физике: памятка о законе Кулона, стрелки сил и график" loading="lazy">
+    <figcaption>Памятка, рисунки со стрелками сил, таблицы и задачи печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="znaki">Когда заряды притягиваются, а когда отталкиваются</h2>
+<svg viewBox="0 0 136 106" role="img" aria-label="Одноимённые заряды отталкиваются, разноимённые притягиваются" style="display:block;width:100%;max-width:480px;margin:8px auto"><path d="M32 17a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#fbd0d0" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M35 17h6M38 14v6" fill="none" stroke="#b00020" stroke-width="1" stroke-linejoin="round"/><path d="M92 17a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#fbd0d0" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M95 17h6M98 14v6" fill="none" stroke="#b00020" stroke-width="1" stroke-linejoin="round"/><path d="M32 17H17M19.6 15.6L17 17L19.6 18.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><path d="M104 17H119M116.4 15.6L119 17L116.4 18.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><text x="24.5" y="14" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="111.5" y="14" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="38" y="8.4" font-size="5" text-anchor="middle" fill="#222">q₁</text><text x="98" y="8.4" font-size="5" text-anchor="middle" fill="#222">q₂</text><path d="M38 24v7M98 24v7M38 28.5H98" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><text x="68" y="27" font-size="5" text-anchor="middle" fill="#222">r</text><path d="M32 53a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#cfe3f7" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M35 53h6" fill="none" stroke="#0b57a4" stroke-width="1" stroke-linejoin="round"/><path d="M92 53a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#cfe3f7" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M95 53h6" fill="none" stroke="#0b57a4" stroke-width="1" stroke-linejoin="round"/><path d="M32 53H17M19.6 51.6L17 53L19.6 54.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><path d="M104 53H119M116.4 51.6L119 53L116.4 54.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><text x="24.5" y="50" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="111.5" y="50" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="38" y="44.4" font-size="5" text-anchor="middle" fill="#222">q₁</text><text x="98" y="44.4" font-size="5" text-anchor="middle" fill="#222">q₂</text><path d="M38 60v7M98 60v7M38 64.5H98" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><text x="68" y="63" font-size="5" text-anchor="middle" fill="#222">r</text><path d="M32 89a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#fbd0d0" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M35 89h6M38 86v6" fill="none" stroke="#b00020" stroke-width="1" stroke-linejoin="round"/><path d="M92 89a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#cfe3f7" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M95 89h6" fill="none" stroke="#0b57a4" stroke-width="1" stroke-linejoin="round"/><path d="M44 89H59M56.4 87.6L59 89L56.4 90.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><path d="M92 89H77M79.6 87.6L77 89L79.6 90.4" fill="none" stroke="#b30062" stroke-width="0.8" stroke-linejoin="round"/><text x="51.5" y="86" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="84.5" y="86" font-size="5" text-anchor="middle" fill="#b30062">F</text><text x="38" y="80.4" font-size="5" text-anchor="middle" fill="#222">q₁</text><text x="98" y="80.4" font-size="5" text-anchor="middle" fill="#222">q₂</text><path d="M38 96v7M98 96v7M38 100.5H98" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><text x="68" y="99" font-size="5" text-anchor="middle" fill="#222">r</text></svg>
+  <ul>
+    <li>Одинаковые знаки – заряды отталкиваются.</li>
+    <li>Разные знаки – притягиваются.</li>
+    <li>Силы равны по модулю и направлены в противоположные стороны, даже если один заряд намного больше другого.</li>
+  </ul>
+  <p>Знаки в формулу не подставляют. По ним определяют направление силы.</p>
+  <h2 id="edinicy">Единицы заряда</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Единица</th><th>В кулонах</th></tr></thead>
+    <tbody>
+      <tr><td>1 милликулон, мКл</td><td>10⁻³ Кл</td></tr>
+      <tr><td>1 микрокулон, мкКл</td><td>10⁻⁶ Кл</td></tr>
+      <tr><td>1 нанокулон, нКл</td><td>10⁻⁹ Кл</td></tr>
+      <tr><td>1 пикокулон, пКл</td><td>10⁻¹² Кл</td></tr>
+      <tr><td>модуль заряда электрона, e</td><td>1,6·10⁻¹⁹ Кл</td></tr>
+    </tbody>
+  </table></div>
+  <p>Заряд любого тела равен целому числу элементарных зарядов: q = N · e. Если у шарика забрать 10 миллиардов электронов, он получит заряд +1,6 нКл.</p>
+  <h2 id="sreda">Закон Кулона в среде</h2>
+  <p>В диэлектрике сила меньше, чем в вакууме. Во сколько раз – показывает диэлектрическая проницаемость ε: F = k · |q₁| · |q₂| : (ε · r²).</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Вещество</th><th>ε</th></tr></thead>
+    <tbody>
+      <tr><td>вакуум, воздух</td><td>1</td></tr>
+      <tr><td>керосин</td><td>2,1</td></tr>
+      <tr><td>масло</td><td>2,5</td></tr>
+      <tr><td>слюда</td><td>6</td></tr>
+      <tr><td>стекло</td><td>7</td></tr>
+      <tr><td>вода</td><td>81</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="grafik">Как сила зависит от расстояния и зарядов</h2>
+<svg viewBox="0 0 144 80" role="img" aria-label="График силы Кулона от расстояния: расстояние вдвое больше – сила вчетверо меньше" style="display:block;width:100%;max-width:520px;margin:8px auto"><path d="M30.49 7V73M46.97 7V73M63.46 7V73M79.95 7V73M96.43 7V73M112.92 7V73M129.41 7V73M14 66.77H136M14 60.55H136M14 54.32H136M14 48.09H136M14 41.87H136M14 35.64H136M14 29.42H136M14 23.19H136M14 16.96H136M14 10.74H136" fill="none" stroke="#cfdbe6" stroke-width="0.25" stroke-linejoin="round"/><path d="M14 4V73H139M12.8 6.4L14 4L15.2 6.4M136.6 71.8L139 73L136.6 74.2" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="23" y="6" font-size="4.6" text-anchor="middle" fill="#222">F, мН</text><text x="134" y="70.4" font-size="4.6" text-anchor="middle" fill="#222">r, см</text><text x="11.4" y="77" font-size="4" text-anchor="middle" fill="#444">0</text><text x="30.49" y="78.4" font-size="4" text-anchor="middle" fill="#444">1</text><text x="46.97" y="78.4" font-size="4" text-anchor="middle" fill="#444">2</text><text x="63.46" y="78.4" font-size="4" text-anchor="middle" fill="#444">3</text><text x="79.95" y="78.4" font-size="4" text-anchor="middle" fill="#444">4</text><text x="96.43" y="78.4" font-size="4" text-anchor="middle" fill="#444">5</text><text x="112.92" y="78.4" font-size="4" text-anchor="middle" fill="#444">6</text><text x="129.41" y="78.4" font-size="4" text-anchor="middle" fill="#444">7</text><text x="9.6" y="68.07" font-size="4" text-anchor="middle" fill="#444">4</text><text x="9.6" y="61.85" font-size="4" text-anchor="middle" fill="#444">8</text><text x="9.6" y="55.62" font-size="4" text-anchor="middle" fill="#444">12</text><text x="9.6" y="49.39" font-size="4" text-anchor="middle" fill="#444">16</text><text x="9.6" y="43.17" font-size="4" text-anchor="middle" fill="#444">20</text><text x="9.6" y="36.94" font-size="4" text-anchor="middle" fill="#444">24</text><text x="9.6" y="30.72" font-size="4" text-anchor="middle" fill="#444">28</text><text x="9.6" y="24.49" font-size="4" text-anchor="middle" fill="#444">32</text><text x="9.6" y="18.26" font-size="4" text-anchor="middle" fill="#444">36</text><text x="9.6" y="12.04" font-size="4" text-anchor="middle" fill="#444">40</text><path d="M29.64 10.74L30.75 18.7L31.86 25.24L32.97 30.66L34.07 35.2L35.18 39.06L36.29 42.35L37.4 45.18L38.51 47.64L39.62 49.79L40.73 51.68L41.83 53.34L42.94 54.82L44.05 56.13L45.16 57.31L46.27 58.37L47.38 59.33L48.48 60.19L49.59 60.98L50.7 61.69L51.81 62.35L52.92 62.94L54.03 63.49L55.14 64L56.24 64.47L57.35 64.9L58.46 65.3L59.57 65.67L60.68 66.01L61.79 66.33L62.9 66.63L64 66.91L65.11 67.17L66.22 67.41L67.33 67.64L68.44 67.86L69.55 68.06L70.65 68.25L71.76 68.44L72.87 68.61L73.98 68.77L75.09 68.92L76.2 69.06L77.31 69.2L78.41 69.33L79.52 69.45L80.63 69.57L81.74 69.68L82.85 69.79L83.96 69.89L85.07 69.98L86.17 70.08L87.28 70.16L88.39 70.25L89.5 70.33L90.61 70.4L91.72 70.48L92.82 70.55L93.93 70.62L95.04 70.68L96.15 70.74L97.26 70.8L98.37 70.86L99.48 70.92L100.58 70.97L101.69 71.02L102.8 71.07L103.91 71.12L105.02 71.16L106.13 71.21L107.24 71.25L108.34 71.29L109.45 71.33L110.56 71.37L111.67 71.4L112.78 71.44L113.89 71.47L114.99 71.51L116.1 71.54L117.21 71.57L118.32 71.6L119.43 71.63L120.54 71.66L121.65 71.69L122.75 71.71L123.86 71.74L124.97 71.76L126.08 71.79L127.19 71.81L128.3 71.83L129.41 71.86" fill="none" stroke="#b30062" stroke-width="0.9" stroke-linejoin="round"/><path d="M29.19 16.96a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M45.67 58.99a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M62.16 66.77a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/><path d="M111.62 71.44a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z" fill="#b30062" stroke="#b30062" stroke-width="0.2" stroke-linejoin="round"/></svg>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Что сделали</th><th>Как изменилась сила</th></tr></thead>
+    <tbody>
+      <tr><td>расстояние больше в 2 раза</td><td>меньше в 4 раза</td></tr>
+      <tr><td>расстояние больше в 3 раза</td><td>меньше в 9 раз</td></tr>
+      <tr><td>расстояние меньше в 2 раза</td><td>больше в 4 раза</td></tr>
+      <tr><td>один заряд больше в 2 раза</td><td>больше в 2 раза</td></tr>
+      <tr><td>оба заряда больше в 2 раза</td><td>больше в 4 раза</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="sohranenie">Одинаковые шарики коснулись</h2>
+  <p>Заряд не исчезает и не появляется: сумма зарядов до касания равна сумме после. Одинаковые металлические шарики делят её поровну: q = (q₁ + q₂) : 2. Знаки здесь подставляют обязательно.</p>
+  <p>Были заряды 6 нКл и −2 нКл. После касания у каждого (6 − 2) : 2 = 2 нКл. Раньше шарики притягивались, теперь отталкиваются. Произведение модулей было 12, стало 4 – на прежнем расстоянии сила в 3 раза меньше.</p>
+  <h2 id="tretiy">Где третий заряд будет в равновесии</h2>
+<svg viewBox="0 0 150 42" role="img" aria-label="Два заряда на прямой и точка, где третий заряд в равновесии" style="display:block;width:100%;max-width:520px;margin:8px auto"><path d="M4 14H146" fill="none" stroke="#999" stroke-width="0.4" stroke-linejoin="round"/><path d="M10 14a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#fbd0d0" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M13 14h6M16 11v6" fill="none" stroke="#b00020" stroke-width="1" stroke-linejoin="round"/><path d="M128 14a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#fbd0d0" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M131 14h6M134 11v6" fill="none" stroke="#b00020" stroke-width="1" stroke-linejoin="round"/><path d="M51.33 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" fill="#fff" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><text x="16" y="5" font-size="5" text-anchor="middle" fill="#222">q₁</text><text x="134" y="5" font-size="5" text-anchor="middle" fill="#222">q₂</text><text x="55.33" y="7" font-size="5" text-anchor="middle" fill="#b30062">q</text><path d="M16 22v5M55.33 20v7M16 25H55.33" fill="none" stroke="#b30062" stroke-width="0.4" stroke-linejoin="round"/><text x="35.67" y="30.5" font-size="5" text-anchor="middle" fill="#b30062">x</text><path d="M16 29v7M134 29v7M16 34H134" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><text x="75" y="39.5" font-size="5" text-anchor="middle" fill="#222">r</text></svg>
+  <p>Заряды одного знака: точка между ними, ближе к меньшему по модулю. Если заряды равны – посередине. Для 1 нКл и 4 нКл на расстоянии 12 см x = 12 : (1 + √4) = 4 см от меньшего.</p>
+<svg viewBox="0 0 150 42" role="img" aria-label="Два заряда на прямой и точка, где третий заряд в равновесии" style="display:block;width:100%;max-width:520px;margin:8px auto"><path d="M4 14H146" fill="none" stroke="#999" stroke-width="0.4" stroke-linejoin="round"/><path d="M10 14a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#fbd0d0" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M13 14h6M16 11v6" fill="none" stroke="#b00020" stroke-width="1" stroke-linejoin="round"/><path d="M88.67 14a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#cfe3f7" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><path d="M91.67 14h6" fill="none" stroke="#0b57a4" stroke-width="1" stroke-linejoin="round"/><path d="M130 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" fill="#fff" stroke="#222" stroke-width="0.4" stroke-linejoin="round"/><text x="16" y="5" font-size="5" text-anchor="middle" fill="#222">q₁</text><text x="94.67" y="5" font-size="5" text-anchor="middle" fill="#222">q₂</text><text x="134" y="7" font-size="5" text-anchor="middle" fill="#b30062">q</text><path d="M94.67 22v5M134 20v7M94.67 25H134" fill="none" stroke="#b30062" stroke-width="0.4" stroke-linejoin="round"/><text x="114.33" y="30.5" font-size="5" text-anchor="middle" fill="#b30062">d</text><path d="M16 29v7M94.67 29v7M16 34H94.67" fill="none" stroke="#777" stroke-width="0.35" stroke-linejoin="round"/><text x="55.33" y="39.5" font-size="5" text-anchor="middle" fill="#222">r</text></svg>
+  <p>Заряды разных знаков: точка снаружи, за меньшим по модулю зарядом. Если модули равны, такой точки нет. Для 9 нКл и −1 нКл на расстоянии 10 см d = 10 : (√9 − 1) = 5 см от заряда −1 нКл. Величина и знак третьего заряда на место точки не влияют.</p>
+  <h2 id="opyt">Как Кулон открыл закон</h2>
+  <p>Французский физик Шарль Кулон опубликовал закон в 1785 году. Он сделал крутильные весы: на тонкой нити висел стержень с заряженным шариком, рядом закрепляли второй шарик. Шарики отталкивались, нить закручивалась. По углу Кулон находил силу и заметил, что при расстоянии вдвое меньше она вчетверо больше.</p>
+  <p>Формула похожа на закон всемирного тяготения, но электрическая сила намного больше. Электрон и протон в атоме водорода притягиваются электрически примерно в 2·10³⁹ раз сильнее, чем за счёт тяготения.</p>
+  <h2 id="zadachi">Задачи на закон Кулона с решением</h2>
+  <ol>
+    <li>Заряды 1 нКл и 1 нКл, расстояние 1 см. F = 9·10⁹ · 10⁻⁹ · 10⁻⁹ : 0,01² = 9·10⁻⁵ Н.</li>
+    <li>Заряды 1 мкКл и 4 мкКл, сила 9 мН. r² = 9·10⁹ · 10⁻⁶ · 4·10⁻⁶ : 0,009 = 4, r = 2 м.</li>
+    <li>Два равных заряда на расстоянии 30 см, сила 0,1 Н. q² = 0,1 · 0,3² : (9·10⁹) = 10⁻¹², |q| = 1 мкКл.</li>
+    <li>Расстояние уменьшили с 8 см до 2 см, то есть в 4 раза. Сила выросла в 4² = 16 раз.</li>
+    <li>Заряд пылинки −4,8·10⁻¹⁹ Кл. N = 4,8 : 1,6 = 3 лишних электрона.</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, формулы, стрелки сил, таблицы, график, третий заряд, бланк опыта с воздушными шариками, задачи и проверочные. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="zakon-kulona-pamyatka"><a href="zakon-kulona-pamyatka.pdf" download><img src="zakon-kulona-pamyatka.webp" width="480" height="679" alt="Закон Кулона: памятка: Притяжение, отталкивание, формула" loading="lazy"><span>Памятка</span></a></li>
+    <li id="zakon-kulona-formuly"><a href="zakon-kulona-formuly.pdf" download><img src="zakon-kulona-formuly.webp" width="480" height="679" alt="Закон Кулона: все формулы: Одиннадцать формул в таблице" loading="lazy"><span>Формулы</span></a></li>
+    <li id="zakon-kulona-razbor"><a href="zakon-kulona-razbor.pdf" download><img src="zakon-kulona-razbor.webp" width="480" height="679" alt="Как решать задачи на закон Кулона: Пять шагов с рисунком" loading="lazy"><span>Разбор задачи</span></a></li>
+    <li id="zakon-kulona-sredy"><a href="zakon-kulona-sredy.pdf" download><img src="zakon-kulona-sredy.webp" width="480" height="679" alt="Диэлектрическая проницаемость: таблица: Десять веществ" loading="lazy"><span>Таблица сред</span></a></li>
+    <li id="zakon-kulona-kartochki"><a href="zakon-kulona-kartochki.pdf" download><img src="zakon-kulona-kartochki.webp" width="480" height="679" alt="Карточки: заряд и закон Кулона: Десять терминов, оборот отдельно" loading="lazy"><span>Карточки</span></a></li>
+    <li id="zakon-kulona-strelki"><a href="zakon-kulona-strelki.pdf" download><img src="zakon-kulona-strelki.webp" width="480" height="679" alt="Нарисуй стрелки сил Кулона: Восемь пар зарядов, есть ответы" loading="lazy"><span>Стрелки сил</span></a></li>
+    <li id="zakon-kulona-sila"><a href="zakon-kulona-sila.pdf" download><img src="zakon-kulona-sila.webp" width="480" height="679" alt="Найди силу Кулона: таблица: Десять пар зарядов" loading="lazy"><span>Найди силу</span></a></li>
+    <li id="zakon-kulona-izmenenie"><a href="zakon-kulona-izmenenie.pdf" download><img src="zakon-kulona-izmenenie.webp" width="480" height="679" alt="Как изменится сила Кулона: Десять строк с ответами" loading="lazy"><span>Как изменится сила</span></a></li>
+    <li id="zakon-kulona-edinicy"><a href="zakon-kulona-edinicy.pdf" download><img src="zakon-kulona-edinicy.webp" width="480" height="679" alt="Переведи заряд в кулоны: Милли, микро, нано, пико" loading="lazy"><span>Перевод в кулоны</span></a></li>
+    <li id="zakon-kulona-kasanie"><a href="zakon-kulona-kasanie.pdf" download><img src="zakon-kulona-kasanie.webp" width="480" height="679" alt="Заряженные шарики коснулись: Новый заряд и сила" loading="lazy"><span>Шарики коснулись</span></a></li>
+    <li id="zakon-kulona-elektrony"><a href="zakon-kulona-elektrony.pdf" download><img src="zakon-kulona-elektrony.webp" width="480" height="679" alt="Заряд и число электронов: Сколько электронов забрали" loading="lazy"><span>Число электронов</span></a></li>
+    <li id="zakon-kulona-grafik"><a href="zakon-kulona-grafik.pdf" download><img src="zakon-kulona-grafik.webp" width="480" height="679" alt="График силы Кулона от расстояния: Таблица, сетка и образец" loading="lazy"><span>График F от r</span></a></li>
+    <li id="zakon-kulona-tretiy"><a href="zakon-kulona-tretiy.pdf" download><img src="zakon-kulona-tretiy.webp" width="480" height="679" alt="Где третий заряд в равновесии: Четыре рисунка с ответами" loading="lazy"><span>Третий заряд</span></a></li>
+    <li id="zakon-kulona-opyt"><a href="zakon-kulona-opyt.pdf" download><img src="zakon-kulona-opyt.webp" width="480" height="679" alt="Опыт с шариками: притяжение зарядов: Бланк домашнего опыта" loading="lazy"><span>Опыт с шариками</span></a></li>
+    <li id="zakon-kulona-zadachi-10"><a href="zakon-kulona-zadachi-10.pdf" download><img src="zakon-kulona-zadachi-10.webp" width="480" height="679" alt="Задачи на закон Кулона, 10 класс: Восемь задач с ответами" loading="lazy"><span>Задачи, 10 класс</span></a></li>
+    <li id="zakon-kulona-zadachi-slozhnye"><a href="zakon-kulona-zadachi-slozhnye.pdf" download><img src="zakon-kulona-zadachi-slozhnye.webp" width="480" height="679" alt="Закон Кулона: сложные задачи: Шесть задач с решением" loading="lazy"><span>Сложные задачи</span></a></li>
+    <li id="zakon-kulona-verno"><a href="zakon-kulona-verno.pdf" download><img src="zakon-kulona-verno.webp" width="480" height="679" alt="Верно или неверно: закон Кулона: Двенадцать утверждений" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="zakon-kulona-samostoyatelnaya"><a href="zakon-kulona-samostoyatelnaya.pdf" download><img src="zakon-kulona-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: закон Кулона: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="zakon-kulona-kontrolnaya"><a href="zakon-kulona-kontrolnaya.pdf" download><img src="zakon-kulona-kontrolnaya.webp" width="480" height="679" alt="Проверочная: закон Кулона: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Не возводят расстояние в квадрат.</li>
+    <li>Подставляют сантиметры и нанокулоны вместо метров и кулонов.</li>
+    <li>Подставляют заряды со знаком и получают отрицательную силу.</li>
+    <li>Путают мКл и мкКл: первая единица больше в 1000 раз.</li>
+    <li>После касания шариков складывают модули, а нужны заряды со знаками.</li>
+    <li>Думают, что на меньший заряд действует большая сила. Силы равны.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как сформулировать закон Кулона?</h3>
+  <p>Сила взаимодействия двух неподвижных точечных зарядов в вакууме прямо пропорциональна произведению их модулей и обратно пропорциональна квадрату расстояния между ними.</p>
+  <h3>Чему равен коэффициент k?</h3>
+  <p>k = 9·10⁹ Н·м²/Кл². Точнее 8,99·10⁹, в школьных задачах берут 9.</p>
+  <h3>Почему в формуле стоят модули?</h3>
+  <p>По формуле находят величину силы. Направление определяют по знакам зарядов.</p>
+  <h3>Работает ли закон Кулона для больших тел?</h3>
+  <p>Для равномерно заряженных шаров – да, если брать расстояние между центрами. Другие тела мысленно делят на маленькие части.</p>
+  <h3>В каком классе проходят закон Кулона?</h3>
+  <p>Формулу изучают в 10 классе. Притяжение и отталкивание зарядов знакомо с 8 класса.</p>
+  <p>Рядом: <a href="../soedinenie-provodnikov/">соединение проводников</a>, <a href="../zakon-oma/">закон Ома</a>, <a href="../magnitnoe-pole/">магнитное поле</a>, <a href="../stroenie-atoma/">строение атома</a>, <a href="../sila-tyazhesti/">сила тяжести</a>, <a href="../zakony-nyutona/">законы Ньютона</a>, <a href="../formuly-po-fizike/">формулы по физике</a>.</p>
+  <div class="cta">
+    <p>Начните с памятки, а потом проверьте отталкивание дома: натрите два воздушных шарика шерстяным шарфом и сблизьте.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kulon-stranica.js"></script>
+</body>
+</html>

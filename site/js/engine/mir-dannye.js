@@ -149,6 +149,8 @@ export const PAGES={
  'mlekopitayushchie':'Млекопитающие',
  'pokrytosemennye':'Покрытосеменные растения',
  'vodorosli':'Водоросли',
- 'chervi':'Черви'
+ 'chervi':'Черви',
+ 'paporotniki':'Папоротники, хвощи, плауны',
+ 'mhi':'Мхи'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

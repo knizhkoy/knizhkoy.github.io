@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Последовательное и параллельное соединение проводников | Книжкой</title>
+<meta name="description" content="Последовательное и параллельное соединение проводников: формулы, схемы, смешанное соединение. Калькулятор сопротивления схемы по шагам, задачи и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/soedinenie-provodnikov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/soedinenie-provodnikov/">
+<meta property="og:title" content="Последовательное и параллельное соединение проводников">
+<meta property="og:description" content="Последовательное и параллельное соединение проводников: формулы, схемы, смешанное соединение. Калькулятор сопротивления схемы по шагам, задачи и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-soedinenie-provodnikov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Последовательное и параллельное соединение проводников","item":"https://xn--f1adebcpk.xn--p1ai/shablony/soedinenie-provodnikov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Последовательное и параллельное соединение проводников</h1>
+  <p>При последовательном соединении проводники стоят друг за другом: ток в них одинаковый, а сопротивления складываются. При параллельном концы проводников подключены к одним и тем же точкам: напряжение одинаковое, а токи складываются. Калькулятор нарисует вашу схему и найдёт общее сопротивление по шагам.</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор схем</a>, <a href="#posledovatelnoe">последовательное</a>, <a href="#parallelnoe">параллельное</a>, <a href="#sravnenie">сравнение</a>, <a href="#smeshannoe">смешанное</a>, <a href="#odinakovye">одинаковые резисторы</a>, <a href="#gde">где встречается</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы А4</a>.</p>
+<div id="soed">
+  <h2 id="raschet">Калькулятор: общее сопротивление схемы</h2>
+  <p>Запишите сопротивления в омах. Плюс – последовательно, черта | – параллельно, скобки – как в математике. Знаки можно вставить кнопками.</p>
+  <div class="sostav">
+    <div id="so-polya">
+    <label>Что считаем <select id="so-tip"><option value="s" selected>схему из 2–8 резисторов</option><option value="n">неизвестный резистор</option></select></label>
+    <div id="so-blok-s"><label>Схема <input id="so-zap" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2 + (3 | 6)"></label>
+    <div class="sk-primery" id="so-znaki"><button type="button" class="btn" data-z=" + ">+ последовательно</button><button type="button" class="btn" data-z=" | ">| параллельно</button><button type="button" class="btn" data-z="(">(</button><button type="button" class="btn" data-z=")">)</button><button type="button" class="btn" data-z="x">стереть</button></div>
+    <div class="pa-polya"><label>Напряжение, В <input id="so-U" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label><label>Или сила тока, А <input id="so-I" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label></div></div>
+    <div class="pa-polya" id="so-blok-n" hidden><label>Соединение <select id="so-nv"><option value="p">последовательное</option><option value="l" selected>параллельное</option></select></label><label>Общее сопротивление, Ом <input id="so-nR" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label><label>Первый резистор, Ом <input id="so-nr" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label></div>
+    </div>
+    <div class="sk-primery" id="so-primery"><button type="button" class="btn" data-t="4 + 6">два последовательно</button><button type="button" class="btn" data-t="3 | 6">два параллельно</button><button type="button" class="btn" data-t="2 + (3 | 6)">один и два параллельно</button><button type="button" class="btn" data-t="12 | (4 + 2)">один параллельно двум</button><button type="button" class="btn" data-t="(3 | 6) + (4 | 4)">две пары</button><button type="button" class="btn" data-t="(1 + 5) | (2 + 10)">две ветви по два</button><button type="button" class="btn" data-t="1 + (6 | 3) + 5">вход, пара, выход</button><button type="button" class="btn" data-t="2 + (12 | (3 + 1))">ветвь внутри ветви</button><button type="button" class="btn" data-t="6 | 6 | 6">три одинаковых</button></div>
+    <div id="so-out" role="status"><p class="sk-formula">R = 4 Ом, I = 3 А, U = 12 В</p><svg viewBox="0 0 56 47.4" role="img" aria-label="Схема: 2 + (3 | 6) Ом" style="display:block;width:100%;max-width:246px;margin:8px auto"><path d="M4 16.7L24 16.7" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M7.5 13.5H20.5V19.9H7.5Z" fill="#fff3c4" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="14" y="18.2" font-size="4.2" text-anchor="middle" fill="#222">R₁</text><text x="14" y="12.1" font-size="4.4" text-anchor="middle" fill="#1565c0">2 Ом</text><path d="M24 16.7L26 16.7" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M50 16.7L52 16.7" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M26 10L26 23.4" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M50 10L50 23.4" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M26 10L50 10" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M31.5 6.8H44.5V13.2H31.5Z" fill="#fff3c4" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="38" y="11.5" font-size="4.2" text-anchor="middle" fill="#222">R₂</text><text x="38" y="5.4" font-size="4.4" text-anchor="middle" fill="#1565c0">3 Ом</text><path d="M26 23.4L50 23.4" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M31.5 20.2H44.5V26.6H31.5Z" fill="#fff3c4" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="38" y="24.9" font-size="4.2" text-anchor="middle" fill="#222">R₃</text><text x="38" y="18.8" font-size="4.4" text-anchor="middle" fill="#1565c0">6 Ом</text><path d="M25.2 16.7a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z" fill="#222" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M49.2 16.7a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z" fill="#222" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M4 16.7L4 36.8L26.6 36.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M29.4 36.8L52 36.8L52 16.7" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M26.6 32.4L26.6 41.2" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M29.4 34.4L29.4 39.2" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/><text x="28" y="45.8" font-size="4.4" text-anchor="middle" fill="#1565c0">12 В</text><path d="M10.4 36.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z" fill="#fff" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="14" y="38.4" font-size="4.4" text-anchor="middle" fill="#222">А</text><text x="14" y="45.8" font-size="4.4" text-anchor="middle" fill="#1565c0">3 А</text></svg><ol class="sk-shagi"><li>R<sub>23</sub> = R<sub>2</sub> · R<sub>3</sub> : (R<sub>2</sub> + R<sub>3</sub>) = 3 · 6 : 9 = 2 Ом</li><li>R = R<sub>1</sub> + R<sub>23</sub> = 2 + 2 = 4 Ом</li><li>I = U : R = 12 : 4 = 3 А</li><li>Ток одинаковый, 3 А: U<sub>1</sub> = 3 · 2 = 6 В; U<sub>23</sub> = 3 · 2 = 6 В</li><li>Напряжение одинаковое, 6 В: I<sub>2</sub> = 6 : 3 = 2 А; I<sub>3</sub> = 6 : 6 = 1 А</li></ol><div class="sk-shirokaya" tabindex="0" role="region" aria-label="Токи и напряжения"><table class="sheets"><thead><tr><th>Резистор</th><th>U, В</th><th>I, А</th><th>P, Вт</th></tr></thead><tbody><tr><td>R<sub>1</sub> = 2 Ом</td><td>6</td><td>3</td><td>18</td></tr><tr><td>R<sub>2</sub> = 3 Ом</td><td>6</td><td>2</td><td>12</td></tr><tr><td>R<sub>3</sub> = 6 Ом</td><td>6</td><td>1</td><td>6</td></tr></tbody></table></div></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="so-uroven"><option value="0" selected>все подряд</option><option value="1">последовательное соединение</option><option value="2">параллельное соединение</option><option value="3">смешанное соединение</option><option value="4">ток и напряжение в схеме</option><option value="5">неизвестный резистор</option><option value="6">верно – неверно</option></select></label><div id="so-quiz"></div></div>
+</div>
+  <h2 id="posledovatelnoe">Последовательное соединение проводников</h2>
+<svg viewBox="0 0 52 28.8" role="img" aria-label="Схема: 1 + 1 Ом" style="display:block;width:100%;max-width:229px;margin:8px auto"><path d="M4 10L26 10" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M8.5 6.8H21.5V13.2H8.5Z" fill="#fff3c4" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="15" y="11.5" font-size="4.2" text-anchor="middle" fill="#222">R₁</text><path d="M26 10L48 10" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M30.5 6.8H43.5V13.2H30.5Z" fill="#fff3c4" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="37" y="11.5" font-size="4.2" text-anchor="middle" fill="#222">R₂</text><path d="M4 10L4 23.4L24.6 23.4" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M27.4 23.4L48 23.4L48 10" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M24.6 19L24.6 27.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M27.4 21L27.4 25.8" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.4 23.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z" fill="#fff" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="13" y="25" font-size="4.4" text-anchor="middle" fill="#222">А</text></svg>
+  <p>Конец первого проводника соединяют с началом второго. Путь у тока один.</p>
+  <ul>
+    <li>Сила тока одинакова: I = I₁ = I₂.</li>
+    <li>Напряжения складываются: U = U₁ + U₂.</li>
+    <li>Сопротивления складываются: R = R₁ + R₂.</li>
+    <li>На большем сопротивлении больше напряжение.</li>
+  </ul>
+  <p>Недостаток: если цепь оборвётся в одном приборе, выключатся все.</p>
+  <h2 id="parallelnoe">Параллельное соединение проводников</h2>
+<svg viewBox="0 0 52 42.2" role="img" aria-label="Схема: 1 | 1 Ом" style="display:block;width:100%;max-width:229px;margin:8px auto"><path d="M4 16.7L6 16.7" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M46 16.7L48 16.7" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M6 10L6 23.4" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M46 10L46 23.4" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M6 10L46 10" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M19.5 6.8H32.5V13.2H19.5Z" fill="#fff3c4" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="26" y="11.5" font-size="4.2" text-anchor="middle" fill="#222">R₁</text><path d="M6 23.4L46 23.4" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M19.5 20.2H32.5V26.6H19.5Z" fill="#fff3c4" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="26" y="24.9" font-size="4.2" text-anchor="middle" fill="#222">R₂</text><path d="M5.2 16.7a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z" fill="#222" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M45.2 16.7a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z" fill="#222" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M4 16.7L4 36.8L24.6 36.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M27.4 36.8L48 36.8L48 16.7" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M24.6 32.4L24.6 41.2" fill="none" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><path d="M27.4 34.4L27.4 39.2" fill="none" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.4 36.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z" fill="#fff" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/><text x="13" y="38.4" font-size="4.4" text-anchor="middle" fill="#222">А</text></svg>
+  <p>Начала проводников соединяют в одной точке, концы – в другой. Точки называют узлами, а пути между ними – ветвями.</p>
+  <ul>
+    <li>Напряжение одинаково: U = U₁ = U₂.</li>
+    <li>Токи складываются: I = I₁ + I₂.</li>
+    <li>Обратные величины сопротивлений складываются: 1 : R = 1 : R₁ + 1 : R₂.</li>
+    <li>Для двух проводников удобнее R = R₁ · R₂ : (R₁ + R₂).</li>
+  </ul>
+  <p>Общее сопротивление всегда меньше самого маленького. Каждая ветвь – ещё один путь для тока.</p>
+  <h2 id="sravnenie">Чем отличаются соединения: таблица</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Величина</th><th>Последовательное</th><th>Параллельное</th></tr></thead>
+    <tbody>
+      <tr><td>сила тока</td><td>одинакова</td><td>складывается</td></tr>
+      <tr><td>напряжение</td><td>складывается</td><td>одинаково</td></tr>
+      <tr><td>сопротивление</td><td>R = R₁ + R₂</td><td>R = R₁ · R₂ : (R₁ + R₂)</td></tr>
+      <tr><td>n одинаковых</td><td>R = n · R₁</td><td>R = R₁ : n</td></tr>
+      <tr><td>одна лампа перегорела</td><td>гаснут все</td><td>остальные горят</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="soedinenie-provodnikov.webp" width="1200" height="800" alt="Листы по физике: памятка о соединении проводников и схемы" loading="lazy">
+    <figcaption>Памятка, схемы, таблицы и бланки лабораторных печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="smeshannoe">Смешанное соединение: как упростить схему</h2>
+  <ol>
+    <li>Найдите самый внутренний участок, где резисторы стоят только подряд или только параллельно.</li>
+    <li>Замените его одним резистором и перерисуйте схему.</li>
+    <li>Повторяйте, пока не останется один резистор. Это и есть общее сопротивление.</li>
+    <li>Найдите общий ток: I = U : R.</li>
+    <li>Идите обратно: на последовательных участках одинаковый ток, на параллельных ветвях – одинаковое напряжение.</li>
+  </ol>
+  <p>В схеме 2 + (3 | 6) сначала считаем параллельные: 3 · 6 : 9 = 2 Ом. Потом складываем: 2 + 2 = 4 Ом. При напряжении 12 В общий ток 12 : 4 = 3 А.</p>
+  <h2 id="odinakovye">Одинаковые резисторы</h2>
+  <p>Одинаковые резисторы считают в одно действие. Последовательно – сопротивление умножают на их число, параллельно – делят.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Резисторы</th><th>Последовательно</th><th>Параллельно</th></tr></thead>
+    <tbody>
+      <tr><td>2 по 10 Ом</td><td>20 Ом</td><td>5 Ом</td></tr>
+      <tr><td>3 по 6 Ом</td><td>18 Ом</td><td>2 Ом</td></tr>
+      <tr><td>5 по 100 Ом</td><td>500 Ом</td><td>20 Ом</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="gde">Где встречается каждое соединение</h2>
+  <ul>
+    <li>Последовательно: выключатель и лампа, предохранитель и прибор, амперметр, старые ёлочные гирлянды, батарейки в фонарике.</li>
+    <li>Параллельно: розетки и лампы в квартире, лампы в люстре, фары, вольтметр.</li>
+  </ul>
+  <p>Дома приборы соединяют параллельно: на каждом 220–230 В, и любой можно включить отдельно. Но токи складываются, поэтому много мощных приборов в одном удлинителе перегружают провод.</p>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <ol>
+    <li>Резисторы 5 Ом и 7 Ом подряд, напряжение 24 В. R = 5 + 7 = 12 Ом, I = 24 : 12 = 2 А.</li>
+    <li>Резисторы 6 Ом и 3 Ом параллельно. R = 6 · 3 : (6 + 3) = 2 Ом.</li>
+    <li>В ветвях токи 0,4 А и 0,6 А. Общий ток 0,4 + 0,6 = 1 А.</li>
+    <li>Гирлянда из 20 одинаковых ламп, соединённых последовательно, в сети 220 В. На каждой 220 : 20 = 11 В.</li>
+    <li>Два резистора параллельно дают 6 Ом, первый 10 Ом. Второй: 6 · 10 : (10 − 6) = 15 Ом.</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, формулы, разбор схемы, 20 схем с ответами, таблицы, бланки двух лабораторных, задачи и проверочные.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="soedinenie-provodnikov-pamyatka"><a href="soedinenie-provodnikov-pamyatka.pdf" download><img src="soedinenie-provodnikov-pamyatka.webp" width="480" height="679" alt="Последовательное и параллельное соединение: Две схемы и таблица сравнения" loading="lazy"><span>Памятка</span></a></li>
+    <li id="soedinenie-provodnikov-formuly"><a href="soedinenie-provodnikov-formuly.pdf" download><img src="soedinenie-provodnikov-formuly.webp" width="480" height="679" alt="Формулы: соединение проводников: Одиннадцать формул в таблице" loading="lazy"><span>Формулы</span></a></li>
+    <li id="soedinenie-provodnikov-razbor"><a href="soedinenie-provodnikov-razbor.pdf" download><img src="soedinenie-provodnikov-razbor.webp" width="480" height="679" alt="Как упростить смешанную схему: Четыре шага с рисунками" loading="lazy"><span>Разбор схемы</span></a></li>
+    <li id="soedinenie-provodnikov-tablica"><a href="soedinenie-provodnikov-tablica.pdf" download><img src="soedinenie-provodnikov-tablica.webp" width="480" height="679" alt="Таблица: два резистора параллельно: Готовые ответы от 2 до 20 Ом" loading="lazy"><span>Таблица ответов</span></a></li>
+    <li id="soedinenie-provodnikov-kartochki"><a href="soedinenie-provodnikov-kartochki.pdf" download><img src="soedinenie-provodnikov-kartochki.webp" width="480" height="679" alt="Карточки: соединение проводников: Десять терминов, оборот отдельно" loading="lazy"><span>Карточки</span></a></li>
+    <li id="soedinenie-provodnikov-vidy"><a href="soedinenie-provodnikov-vidy.pdf" download><img src="soedinenie-provodnikov-vidy.webp" width="480" height="679" alt="Какое соединение на схеме: Восемь схем, есть ответы" loading="lazy"><span>Определи соединение</span></a></li>
+    <li id="soedinenie-provodnikov-prostye"><a href="soedinenie-provodnikov-prostye.pdf" download><img src="soedinenie-provodnikov-prostye.webp" width="480" height="679" alt="Найди общее сопротивление: простые схемы: Восемь схем с ответами" loading="lazy"><span>Простые схемы</span></a></li>
+    <li id="soedinenie-provodnikov-smeshannoe"><a href="soedinenie-provodnikov-smeshannoe.pdf" download><img src="soedinenie-provodnikov-smeshannoe.webp" width="480" height="679" alt="Смешанное соединение: шесть схем: Найди общее сопротивление" loading="lazy"><span>Смешанные схемы</span></a></li>
+    <li id="soedinenie-provodnikov-slozhnye"><a href="soedinenie-provodnikov-slozhnye.pdf" download><img src="soedinenie-provodnikov-slozhnye.webp" width="480" height="679" alt="Сложные электрические схемы: найди R: Шесть схем, до шести резисторов" loading="lazy"><span>Сложные схемы</span></a></li>
+    <li id="soedinenie-provodnikov-ampermetr"><a href="soedinenie-provodnikov-ampermetr.pdf" download><img src="soedinenie-provodnikov-ampermetr.webp" width="480" height="679" alt="Найди показание амперметра: Шесть схем с источником" loading="lazy"><span>Показание амперметра</span></a></li>
+    <li id="soedinenie-provodnikov-narisuy"><a href="soedinenie-provodnikov-narisuy.pdf" download><img src="soedinenie-provodnikov-narisuy.webp" width="480" height="679" alt="Нарисуй электрическую схему по описанию: Четыре задания и образец" loading="lazy"><span>Нарисуй схему</span></a></li>
+    <li id="soedinenie-provodnikov-posledovatelno"><a href="soedinenie-provodnikov-posledovatelno.pdf" download><img src="soedinenie-provodnikov-posledovatelno.webp" width="480" height="679" alt="Последовательное соединение: таблица: Девять строк с ответами" loading="lazy"><span>Таблица: подряд</span></a></li>
+    <li id="soedinenie-provodnikov-parallelno"><a href="soedinenie-provodnikov-parallelno.pdf" download><img src="soedinenie-provodnikov-parallelno.webp" width="480" height="679" alt="Параллельное соединение: таблица: Найди токи в ветвях" loading="lazy"><span>Таблица: ветви</span></a></li>
+    <li id="soedinenie-provodnikov-odinakovye"><a href="soedinenie-provodnikov-odinakovye.pdf" download><img src="soedinenie-provodnikov-odinakovye.webp" width="480" height="679" alt="Одинаковые резисторы: заполни таблицу: Умножь или раздели" loading="lazy"><span>Одинаковые резисторы</span></a></li>
+    <li id="soedinenie-provodnikov-neizvestnyy"><a href="soedinenie-provodnikov-neizvestnyy.pdf" download><img src="soedinenie-provodnikov-neizvestnyy.webp" width="480" height="679" alt="Найди неизвестный резистор: Известны общее и одно сопротивление" loading="lazy"><span>Неизвестный резистор</span></a></li>
+    <li id="soedinenie-provodnikov-pribory"><a href="soedinenie-provodnikov-pribory.pdf" download><img src="soedinenie-provodnikov-pribory.webp" width="480" height="679" alt="Как соединены приборы дома: Двенадцать примеров" loading="lazy"><span>Приборы дома</span></a></li>
+    <li id="soedinenie-provodnikov-lab-posledovatelno"><a href="soedinenie-provodnikov-lab-posledovatelno.pdf" download><img src="soedinenie-provodnikov-lab-posledovatelno.webp" width="480" height="679" alt="Лабораторная: последовательное соединение: Бланк с таблицей и выводом" loading="lazy"><span>Лабораторная: подряд</span></a></li>
+    <li id="soedinenie-provodnikov-lab-parallelno"><a href="soedinenie-provodnikov-lab-parallelno.pdf" download><img src="soedinenie-provodnikov-lab-parallelno.webp" width="480" height="679" alt="Лабораторная: параллельное соединение: Бланк с таблицей и выводом работы" loading="lazy"><span>Лабораторная: ветви</span></a></li>
+    <li id="soedinenie-provodnikov-zadachi-8"><a href="soedinenie-provodnikov-zadachi-8.pdf" download><img src="soedinenie-provodnikov-zadachi-8.webp" width="480" height="679" alt="Соединение проводников: задачи, 8 класс: Восемь задач с решением" loading="lazy"><span>Задачи, 8 класс</span></a></li>
+    <li id="soedinenie-provodnikov-zadachi-slozhnye"><a href="soedinenie-provodnikov-zadachi-slozhnye.pdf" download><img src="soedinenie-provodnikov-zadachi-slozhnye.webp" width="480" height="679" alt="Соединение проводников: сложные задачи: Кольцо, вольтметр, лампы" loading="lazy"><span>Сложные задачи</span></a></li>
+    <li id="soedinenie-provodnikov-verno"><a href="soedinenie-provodnikov-verno.pdf" download><img src="soedinenie-provodnikov-verno.webp" width="480" height="679" alt="Верно или неверно: соединение проводников: Двенадцать утверждений о токе" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="soedinenie-provodnikov-samostoyatelnaya"><a href="soedinenie-provodnikov-samostoyatelnaya.pdf" download><img src="soedinenie-provodnikov-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: соединение проводников: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="soedinenie-provodnikov-kontrolnaya"><a href="soedinenie-provodnikov-kontrolnaya.pdf" download><img src="soedinenie-provodnikov-kontrolnaya.webp" width="480" height="679" alt="Проверочная: соединение проводников: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Складывают сопротивления параллельных ветвей.</li>
+    <li>Находят 1 : R и забывают перевернуть дробь.</li>
+    <li>Применяют формулу R₁ · R₂ : (R₁ + R₂) сразу к трём резисторам. Считайте по два.</li>
+    <li>Берут напряжение всей цепи для одного резистора, хотя он стоит последовательно с другими.</li>
+    <li>Включают вольтметр последовательно, а амперметр параллельно. Амперметр от этого может сгореть.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какой ток при последовательном соединении?</h3>
+  <p>Одинаковый во всех проводниках. Его находят по закону Ома: общее напряжение делят на общее сопротивление.</p>
+  <h3>Почему при параллельном соединении сопротивление меньше?</h3>
+  <p>У тока появляется ещё один путь. Это похоже на вторую дверь: людям легче выйти.</p>
+  <h3>Как посчитать три параллельных резистора?</h3>
+  <p>Сначала найдите сопротивление первых двух, потом по той же формуле добавьте третий. Или сложите 1 : R каждого и переверните.</p>
+  <h3>Какие лампы горят ярче: последовательно или параллельно?</h3>
+  <p>Одинаковые лампы от одной батарейки ярче горят параллельно: на каждой полное напряжение.</p>
+  <h3>В каком классе проходят соединение проводников?</h3>
+  <p>В 8 классе, после закона Ома. Смешанные схемы встречаются в ОГЭ и ЕГЭ.</p>
+  <p>Рядом: <a href="../zakon-oma/">закон Ома</a>, <a href="../zakon-kulona/">закон Кулона</a>, <a href="../magnitnoe-pole/">магнитное поле</a>, <a href="../kolichestvo-teploty/">количество теплоты</a>, <a href="../formuly-po-fizike/">формулы по физике</a>, <a href="../sila-uprugosti/">сила упругости</a>.</p>
+  <div class="cta">
+    <p>Начните с памятки и простых схем, а потом переходите к смешанным.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/soedinenie-stranica.js"></script>
+</body>
+</html>
