@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Линейная функция: график y = kx + b, калькулятор, задачи | Книжкой</title>
+<meta name="description" content="Линейная функция y = kx + b: график онлайн, свойства, k и b, формула прямой по двум точкам, точка пересечения прямых. Калькулятор с решением и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/lineynaya-funkciya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/lineynaya-funkciya/">
+<meta property="og:title" content="Линейная функция: график y = kx + b, калькулятор, задачи">
+<meta property="og:description" content="Линейная функция y = kx + b: график онлайн, свойства, k и b, формула прямой по двум точкам, точка пересечения прямых. Калькулятор с решением и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-lineynaya-funkciya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Линейная функция y = kx + b","item":"https://xn--f1adebcpk.xn--p1ai/shablony/lineynaya-funkciya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Линейная функция y = kx + b</h1>
+  <p>Линейная функция – это функция вида y = kx + b, где k и b – числа. Её график – прямая. Число k показывает наклон: при k > 0 функция возрастает, при k &lt; 0 убывает. Число b показывает, где прямая пересекает ось y: в точке (0; b).</p>
+  <p>Сразу к нужному: <a href="#raschet">график онлайн</a>, <a href="#kb">что значат k и b</a>, <a href="#postroit">как построить график</a>, <a href="#dve-tochki">формула по двум точкам</a>, <a href="#po-grafiku">формула по графику</a>, <a href="#pryamye">две прямые</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы А4</a>.</p>
+<div id="lin">
+  <h2 id="raschet">График линейной функции онлайн</h2>
+  <p>Впишите k и b – страница начертит прямую, найдёт точки на осях и свойства. Можно задать прямую двумя точками, найти точку пересечения двух прямых или проверить, лежит ли точка на прямой.</p>
+  <div class="sostav">
+    <div id="lf-polya">
+    <label>Что известно <select id="lf-tip"><option value="f" selected>формула y = kx + b</option><option value="d">две точки прямой</option><option value="t">число k и одна точка</option><option value="p">две прямые, найти пересечение</option><option value="l">прямая и точка: лежит или нет</option></select></label>
+    <div class="pa-polya" id="lf-blok-f"><label>k <input id="lf-k" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="text"></label><label>b <input id="lf-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-4" inputmode="text"></label></div>
+    <div class="pa-polya" id="lf-blok-d" hidden><label>x первой точки <input id="lf-x1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label><label>y первой точки <input id="lf-y1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="text"></label><label>x второй точки <input id="lf-x2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label><label>y второй точки <input id="lf-y2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-1" inputmode="text"></label></div>
+    <div class="pa-polya" id="lf-blok-t" hidden><label>k <input id="lf-kt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="text"></label><label>x точки <input id="lf-xt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label><label>y точки <input id="lf-yt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="text"></label></div>
+    <div class="pa-polya" id="lf-blok-p" hidden><label>k первой прямой <input id="lf-k1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="text"></label><label>b первой прямой <input id="lf-b1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-1" inputmode="text"></label><label>k второй прямой <input id="lf-k2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-1" inputmode="text"></label><label>b второй прямой <input id="lf-b2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="text"></label></div>
+    <div class="pa-polya" id="lf-blok-l" hidden><label>k <input id="lf-kl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="text"></label><label>b <input id="lf-bl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="-2" inputmode="text"></label><label>x точки <input id="lf-xl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="text"></label><label>y точки <input id="lf-yl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="text"></label></div>
+    </div>
+    <div class="sk-primery" id="lf-primery"><button type="button" class="btn" data-t="tip=f;k=2;b=-4">y = 2x − 4</button><button type="button" class="btn" data-t="tip=f;k=-1;b=3">убывает</button><button type="button" class="btn" data-t="tip=f;k=1/3;b=2">дробный k</button><button type="button" class="btn" data-t="tip=d;x1=1;y1=5;x2=3;y2=-1">две точки</button><button type="button" class="btn" data-t="tip=t;kt=2;xt=3;yt=1">точка и k</button><button type="button" class="btn" data-t="tip=p;k1=2;b1=-1;k2=-1;b2=5">пересечение</button><button type="button" class="btn" data-t="tip=l;kl=3;bl=-2;xl=4;yl=10">лежит ли точка</button></div>
+    <div id="lf-out" role="status"><p class="sk-formula">y = 2x − 4</p><svg viewBox="0 0 100 100" role="img" aria-label="График y = 2x − 4" style="display:block;width:100%;max-width:400px;margin:8px auto"><path d="M0 0V100M10 0V100M20 0V100M30 0V100M40 0V100M50 0V100M60 0V100M70 0V100M80 0V100M90 0V100M100 0V100M0 100H100M0 90H100M0 80H100M0 70H100M0 60H100M0 50H100M0 40H100M0 30H100M0 20H100M0 10H100M0 0H100" transform="translate(0 0) scale(1)" fill="none" stroke="#cfdbe6" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 50H100M97.6 48.9L100 50L97.6 51.1M50 100V0M48.9 2.4L50 0L51.1 2.4" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round"/><text x="10" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−4</text><text x="20" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−3</text><text x="30" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−2</text><text x="40" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−1</text><text x="60" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">1</text><text x="70" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">2</text><text x="80" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">3</text><text x="90" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">4</text><text x="45.3" y="91.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−4</text><text x="45.3" y="81.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−3</text><text x="45.3" y="71.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−2</text><text x="45.3" y="61.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−1</text><text x="47.05" y="41.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">1</text><text x="47.05" y="31.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">2</text><text x="47.05" y="21.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">3</text><text x="47.05" y="11.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">4</text><path d="M10 49.2V50.8M20 49.2V50.8M30 49.2V50.8M40 49.2V50.8M60 49.2V50.8M70 49.2V50.8M80 49.2V50.8M90 49.2V50.8M49.2 90H50.8M49.2 80H50.8M49.2 70H50.8M49.2 60H50.8M49.2 40H50.8M49.2 30H50.8M49.2 20H50.8M49.2 10H50.8" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><text x="48.3" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">0</text><text x="98.2" y="54.4" font-size="3.8" textLength="1.995" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">x</text><text x="53" y="3.6" font-size="3.8" textLength="1.816" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">y</text><path d="M45 100L47.6 94.8L50.2 89.6L52.8 84.4L55.4 79.2L58 74L60.6 68.8L63.2 63.6L65.8 58.4L68.4 53.2L71 48L73.6 42.8L76.2 37.6L78.8 32.4L81.4 27.2L84 22L86.6 16.8L89.2 11.6L91.8 6.4L94.4 1.2L95 0" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 90a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M69 50a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/></svg><table class="sheets"><tbody><tr><td><b>Угловой коэффициент</b></td><td>k = 2</td></tr><tr><td><b>Число b</b></td><td>b = −4</td></tr><tr><td><b>Поведение</b></td><td>возрастает</td></tr><tr><td><b>Точка на оси y</b></td><td>(0; −4)</td></tr><tr><td><b>Точка на оси x</b></td><td>(2; 0)</td></tr><tr><td><b>Четверти</b></td><td>I, III и IV</td></tr><tr><td><b>y &gt; 0</b></td><td>при x &gt; 2</td></tr><tr><td><b>y &lt; 0</b></td><td>при x &lt; 2</td></tr></tbody></table><ol class="sk-shagi"><li>k = 2 &gt; 0: функция возрастает.</li><li>При x = 0: y = −4. Точка (0; −4) на оси y.</li><li>При y = 0: 2x − 4 = 0, x = 4 : 2 = 2. Точка (2; 0) на оси x.</li><li>Отметьте обе точки и проведите через них прямую.</li></ol><p>Точки для графика:</p><div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица точек"><table class="sheets"><tbody><tr><td><b>x</b></td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><td><b>y</b></td><td>−8</td><td>−6</td><td>−4</td><td>−2</td><td>0</td></tr></tbody></table></div></div>
+  </div>
+  <h2 id="sam">Проверьте себя</h2>
+<div class="sostav"><label>Задания <select id="lf-uroven"><option value="0" selected>все подряд</option><option value="1">найти значение функции</option><option value="2">найти x по y</option><option value="3">k и b по формуле</option><option value="4">точка на оси x</option><option value="5">k по двум точкам</option><option value="6">пересечение прямых</option><option value="7">верно – неверно</option></select></label><div id="lf-quiz"></div></div>
+</div>
+  <h2 id="kb">Что показывают числа k и b</h2>
+  <p>Число k называют угловым коэффициентом. Когда x увеличивается на 1, значение функции меняется на k.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>k и b</th><th>Как идёт прямая</th><th>Четверти</th></tr></thead>
+    <tbody>
+      <tr><td>k > 0, b > 0</td><td>вверх, ось y пересекает выше нуля</td><td>I, II и III</td></tr>
+      <tr><td>k > 0, b &lt; 0</td><td>вверх, ось y пересекает ниже нуля</td><td>I, III и IV</td></tr>
+      <tr><td>k &lt; 0, b > 0</td><td>вниз, ось y пересекает выше нуля</td><td>I, II и IV</td></tr>
+      <tr><td>k &lt; 0, b &lt; 0</td><td>вниз, ось y пересекает ниже нуля</td><td>II, III и IV</td></tr>
+      <tr><td>b = 0</td><td>через начало координат</td><td>I и III или II и IV</td></tr>
+      <tr><td>k = 0, b ≠ 0</td><td>параллельно оси x</td><td>две верхние или две нижние</td></tr>
+    </tbody>
+  </table></div>
+  <p>При b = 0 и k ≠ 0 получается прямая пропорциональность y = kx. Это частный случай линейной функции.</p>
+  <h2 id="postroit">Как построить график линейной функции</h2>
+  <ol>
+    <li>Возьмите два разных значения x. Удобно взять 0 и ещё одно небольшое число.</li>
+    <li>Подставьте их в формулу и найдите y.</li>
+    <li>Отметьте две точки на координатной плоскости.</li>
+    <li>Проведите через них прямую и подпишите формулу.</li>
+  </ol>
+  <p>Пример: y = −2x + 4.</p>
+<svg viewBox="0 0 100 100" role="img" aria-label="График y = −2x + 4" style="display:block;width:100%;max-width:400px;margin:8px auto"><path d="M0 0V100M10 0V100M20 0V100M30 0V100M40 0V100M50 0V100M60 0V100M70 0V100M80 0V100M90 0V100M100 0V100M0 100H100M0 90H100M0 80H100M0 70H100M0 60H100M0 50H100M0 40H100M0 30H100M0 20H100M0 10H100M0 0H100" transform="translate(0 0) scale(1)" fill="none" stroke="#cfdbe6" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 50H100M97.6 48.9L100 50L97.6 51.1M50 100V0M48.9 2.4L50 0L51.1 2.4" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round"/><text x="10" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−4</text><text x="20" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−3</text><text x="30" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−2</text><text x="40" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−1</text><text x="60" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">1</text><text x="70" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">2</text><text x="80" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">3</text><text x="90" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">4</text><text x="45.3" y="91.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−4</text><text x="45.3" y="81.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−3</text><text x="45.3" y="71.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−2</text><text x="45.3" y="61.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−1</text><text x="47.05" y="41.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">1</text><text x="47.05" y="31.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">2</text><text x="47.05" y="21.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">3</text><text x="47.05" y="11.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">4</text><path d="M10 49.2V50.8M20 49.2V50.8M30 49.2V50.8M40 49.2V50.8M60 49.2V50.8M70 49.2V50.8M80 49.2V50.8M90 49.2V50.8M49.2 90H50.8M49.2 80H50.8M49.2 70H50.8M49.2 60H50.8M49.2 40H50.8M49.2 30H50.8M49.2 20H50.8M49.2 10H50.8" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><text x="48.3" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">0</text><text x="98.2" y="54.4" font-size="3.8" textLength="1.995" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">x</text><text x="53" y="3.6" font-size="3.8" textLength="1.816" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">y</text><path d="M45 0L47.6 5.2L50.2 10.4L52.8 15.6L55.4 20.8L58 26L60.6 31.2L63.2 36.4L65.8 41.6L68.4 46.8L71 52L73.6 57.2L76.2 62.4L78.8 67.6L81.4 72.8L84 78L86.6 83.2L89.2 88.4L91.8 93.6L94.4 98.8L95 100" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 10a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M69 50a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<ol class="sk-shagi"><li>k = −2 &lt; 0: функция убывает.</li><li>При x = 0: y = 4. Точка (0; 4) на оси y.</li><li>При y = 0: −2x + 4 = 0, x = −4 : (−2) = 2. Точка (2; 0) на оси x.</li><li>Отметьте обе точки и проведите через них прямую.</li></ol>
+  <figure>
+    <img src="lineynaya-funkciya.webp" width="1200" height="800" alt="Листы по алгебре: памятка о линейной функции, построение графиков и формула по графику" loading="lazy">
+    <figcaption>Памятка, таблицы и сетки для графиков печатаются на листах А4.</figcaption>
+  </figure>
+  <h2 id="dve-tochki">Как найти формулу прямой по двум точкам</h2>
+  <p>Формулы: k = (y<sub>2</sub> − y<sub>1</sub>) : (x<sub>2</sub> − x<sub>1</sub>), затем b = y<sub>1</sub> − k · x<sub>1</sub>. Пример: прямая проходит через точки (1; 5) и (3; −1).</p>
+<ol class="sk-shagi"><li>k = (y<sub>2</sub> − y<sub>1</sub>) : (x<sub>2</sub> − x<sub>1</sub>) = (−1 − 5) : (3 − 1) = −6 : 2 = −3</li><li>b = y<sub>1</sub> − k · x<sub>1</sub> = 5 − (−3) · 1 = 8</li><li>Функция: y = −3x + 8</li><li>Проверка: при x = 3 получаем y = −3 · 3 + 8 = −1.</li></ol>
+  <p>Если x у точек одинаковые, прямая вертикальная. Это не график функции.</p>
+  <h2 id="po-grafiku">Как найти формулу по графику</h2>
+  <ol>
+    <li>Найдите, где прямая пересекает ось y. Значение y в этой точке – число b.</li>
+    <li>От этой точки сдвиньтесь на 1 единицу вправо.</li>
+    <li>Посчитайте, на сколько поднялась или опустилась прямая. Это число k: вверх – плюс, вниз – минус.</li>
+  </ol>
+  <p>Если k так найти трудно, возьмите другую точку с целыми координатами и разделите изменение y на изменение x.</p>
+  <h2 id="pryamye">Взаимное расположение двух прямых</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Числа k и b</th><th>Прямые</th></tr></thead>
+    <tbody>
+      <tr><td>k разные</td><td>пересекаются в одной точке</td></tr>
+      <tr><td>k равны, b разные</td><td>параллельны</td></tr>
+      <tr><td>k равны, b равны</td><td>совпадают</td></tr>
+      <tr><td>k<sub>1</sub> · k<sub>2</sub> = −1</td><td>перпендикулярны</td></tr>
+    </tbody>
+  </table></div>
+  <p>Чтобы найти точку пересечения, приравняйте правые части. Пример: y = 2x − 1 и y = −x + 5.</p>
+<svg viewBox="0 0 100 100" role="img" aria-label="График y = 2x − 1 и y = −x + 5" style="display:block;width:100%;max-width:400px;margin:8px auto"><path d="M2 0V100M10 0V100M18 0V100M26 0V100M34 0V100M42 0V100M50 0V100M58 0V100M66 0V100M74 0V100M82 0V100M90 0V100M98 0V100M0 98H100M0 90H100M0 82H100M0 74H100M0 66H100M0 58H100M0 50H100M0 42H100M0 34H100M0 26H100M0 18H100M0 10H100M0 2H100" transform="translate(0 0) scale(1)" fill="none" stroke="#cfdbe6" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 50H100M97.6 48.9L100 50L97.6 51.1M50 100V0M48.9 2.4L50 0L51.1 2.4" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="round"/><text x="2" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−6</text><text x="10" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−5</text><text x="18" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−4</text><text x="26" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−3</text><text x="34" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−2</text><text x="42" y="53.9" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">−1</text><text x="58" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">1</text><text x="66" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">2</text><text x="74" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">3</text><text x="82" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">4</text><text x="90" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">5</text><text x="45.3" y="99.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−6</text><text x="45.3" y="91.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−5</text><text x="45.3" y="83.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−4</text><text x="45.3" y="75.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−3</text><text x="45.3" y="67.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−2</text><text x="45.3" y="59.1" font-size="3.1" textLength="3.391" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">−1</text><text x="47.05" y="43.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">1</text><text x="47.05" y="35.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">2</text><text x="47.05" y="27.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">3</text><text x="47.05" y="19.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">4</text><text x="47.05" y="11.1" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-weight="700" fill="#444">5</text><path d="M2 49.2V50.8M10 49.2V50.8M18 49.2V50.8M26 49.2V50.8M34 49.2V50.8M42 49.2V50.8M58 49.2V50.8M66 49.2V50.8M74 49.2V50.8M82 49.2V50.8M90 49.2V50.8M49.2 98H50.8M49.2 90H50.8M49.2 82H50.8M49.2 74H50.8M49.2 66H50.8M49.2 58H50.8M49.2 42H50.8M49.2 34H50.8M49.2 26H50.8M49.2 18H50.8M49.2 10H50.8" transform="translate(0 0) scale(1)" fill="none" stroke="#222" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/><text x="48.3" y="53.9" font-size="3.1" textLength="1.758" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#444">0</text><text x="98.2" y="54.4" font-size="3.8" textLength="1.995" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">x</text><text x="53" y="3.6" font-size="3.8" textLength="1.816" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222">y</text><path d="M29 100L31.6 94.8L34.2 89.6L36.8 84.4L39.4 79.2L42 74L44.6 68.8L47.2 63.6L49.8 58.4L52.4 53.2L55 48L57.6 42.8L60.2 37.6L62.8 32.4L65.4 27.2L68 22L70.6 16.8L73.2 11.6L75.8 6.4L78.4 1.2L79 0" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 0L44.2 4.2L48.4 8.4L52.6 12.6L56.8 16.8L61 21L65.2 25.2L69.4 29.4L73.6 33.6L77.8 37.8L82 42L86.2 46.2L90.4 50.4L94.6 54.6L98.8 58.8L100 60" transform="translate(0 0) scale(1)" fill="none" stroke="#2e7d32" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 58a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M53 50a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 10a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M89 50a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#222" stroke="#222" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M65 26a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z" transform="translate(0 0) scale(1)" fill="#b30062" stroke="#b30062" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<ol class="sk-shagi"><li>В точке пересечения y одинаковые: 2x − 1 = −x + 5</li><li>3 · x = 6, x = 2</li><li>y = 2 · 2 − 1 = 3</li><li>Точка пересечения (2; 3).</li></ol>
+  <h2 id="zadachi">Задачи с решением</h2>
+  <p><b>1.</b> Такси стоит 100 рублей за посадку и 20 рублей за километр. Сколько стоит поездка на 7 км?</p>
+<ol class="sk-shagi"><li>Формула цены: y = 20x + 100</li><li>y = 20 · 7 + 100 = 240 рублей</li></ol>
+  <p><b>2.</b> Прямая y = kx + 4 проходит через точку (3; −2). Найдите k.</p>
+<ol class="sk-shagi"><li>−2 = 3k + 4</li><li>3k = −6, k = −2</li></ol>
+  <p><b>3.</b> Запишите формулу прямой, которая параллельна y = 3x − 1 и проходит через точку (2; 10).</p>
+<ol class="sk-shagi"><li>У параллельных прямых k одинаковые: k = 3</li><li>10 = 3 · 2 + b, b = 4</li><li>y = 3x + 4</li></ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, таблицы с ответами, сетки для построения графиков, карточки, задачи, самостоятельная и проверочная.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="lineynaya-funkciya-pamyatka"><a href="lineynaya-funkciya-pamyatka.pdf" download><img src="lineynaya-funkciya-pamyatka.webp" width="480" height="679" alt="Линейная функция: памятка: Четыре случая k и b, формулы" loading="lazy"><span>Памятка</span></a></li>
+    <li id="lineynaya-funkciya-k-i-b"><a href="lineynaya-funkciya-k-i-b.pdf" download><img src="lineynaya-funkciya-k-i-b.webp" width="480" height="679" alt="Найди k и b по формуле: Двенадцать функций, возрастает или убывает" loading="lazy"><span>Числа k и b</span></a></li>
+    <li id="lineynaya-funkciya-znacheniya"><a href="lineynaya-funkciya-znacheniya.pdf" download><img src="lineynaya-funkciya-znacheniya.webp" width="480" height="679" alt="Таблица значений линейной функции: Шесть функций, пять значений x" loading="lazy"><span>Таблица значений</span></a></li>
+    <li id="lineynaya-funkciya-osi"><a href="lineynaya-funkciya-osi.pdf" download><img src="lineynaya-funkciya-osi.webp" width="480" height="679" alt="Точки пересечения с осями: Десять прямых, точки на осях x и y" loading="lazy"><span>Точки на осях</span></a></li>
+    <li id="lineynaya-funkciya-postroy"><a href="lineynaya-funkciya-postroy.pdf" download><img src="lineynaya-funkciya-postroy.webp" width="480" height="679" alt="Построй графики линейных функций: Две системы координат и таблицы" loading="lazy"><span>Построй графики</span></a></li>
+    <li id="lineynaya-funkciya-po-grafiku"><a href="lineynaya-funkciya-po-grafiku.pdf" download><img src="lineynaya-funkciya-po-grafiku.webp" width="480" height="679" alt="Найди формулу прямой по графику: Четыре прямые с вопросами" loading="lazy"><span>Формула по графику</span></a></li>
+    <li id="lineynaya-funkciya-znaki"><a href="lineynaya-funkciya-znaki.pdf" download><img src="lineynaya-funkciya-znaki.webp" width="480" height="679" alt="Знаки k и b по графику: Восемь прямых: сравни k и b с нулём" loading="lazy"><span>Знаки k и b</span></a></li>
+    <li id="lineynaya-funkciya-dve-tochki"><a href="lineynaya-funkciya-dve-tochki.pdf" download><img src="lineynaya-funkciya-dve-tochki.webp" width="480" height="679" alt="Формула прямой по двум точкам: Десять пар точек, найди k и b" loading="lazy"><span>По двум точкам</span></a></li>
+    <li id="lineynaya-funkciya-peresechenie"><a href="lineynaya-funkciya-peresechenie.pdf" download><img src="lineynaya-funkciya-peresechenie.webp" width="480" height="679" alt="Взаимное расположение прямых: Десять пар прямых и точка пересечения" loading="lazy"><span>Две прямые</span></a></li>
+    <li id="lineynaya-funkciya-kartochki"><a href="lineynaya-funkciya-kartochki.pdf" download><img src="lineynaya-funkciya-kartochki.webp" width="480" height="679" alt="Карточки: линейная функция: Восемь формул, на обороте описание прямой" loading="lazy"><span>Карточки</span></a></li>
+    <li id="lineynaya-funkciya-zadachi"><a href="lineynaya-funkciya-zadachi.pdf" download><img src="lineynaya-funkciya-zadachi.webp" width="480" height="679" alt="Задачи на линейную функцию: Такси, бак, свеча, тарифы" loading="lazy"><span>Задачи</span></a></li>
+    <li id="lineynaya-funkciya-verno"><a href="lineynaya-funkciya-verno.pdf" download><img src="lineynaya-funkciya-verno.webp" width="480" height="679" alt="Верно или неверно: линейная функция: Шестнадцать утверждений с пояснениями" loading="lazy"><span>Верно или неверно</span></a></li>
+    <li id="lineynaya-funkciya-samostoyatelnaya"><a href="lineynaya-funkciya-samostoyatelnaya.pdf" download><img src="lineynaya-funkciya-samostoyatelnaya.webp" width="480" height="679" alt="Самостоятельная: линейная функция: Два варианта по четыре задания" loading="lazy"><span>Самостоятельная</span></a></li>
+    <li id="lineynaya-funkciya-kontrolnaya"><a href="lineynaya-funkciya-kontrolnaya.pdf" download><img src="lineynaya-funkciya-kontrolnaya.webp" width="480" height="679" alt="Проверочная: линейная функция: Два варианта по пять заданий" loading="lazy"><span>Проверочная</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают k и b, когда формула записана наоборот: у y = 5 − 2x число k равно −2.</li>
+    <li>Теряют минус: при x = −3 выражение −2x равно 6, а не −6.</li>
+    <li>Ищут b на оси x. Число b смотрят на оси y.</li>
+    <li>Считают прямую x = 3 графиком функции. Она вертикальная, одному x отвечает много y.</li>
+    <li>Проводят прямую по одной точке. Нужны две.</li>
+  </ul>
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое линейная функция?</h3>
+  <p>Функция вида y = kx + b, где k и b – числа. Её график – прямая.</p>
+  <h3>Сколько точек нужно, чтобы построить график?</h3>
+  <p>Две. Третью точку берут для проверки.</p>
+  <h3>Когда линейная функция возрастает?</h3>
+  <p>Когда k больше нуля. Если k меньше нуля, она убывает.</p>
+  <h3>Как понять, что прямые параллельны?</h3>
+  <p>У них одинаковые k и разные b.</p>
+  <h3>Как узнать, лежит ли точка на прямой?</h3>
+  <p>Подставьте её x в формулу. Если получился y этой точки, она лежит на прямой.</p>
+  <h3>В каком классе это проходят?</h3>
+  <p>В 7 классе. В 8–9 классах прямые нужны для систем уравнений и заданий ОГЭ.</p>
+  <p>Рядом: <a href="../grafik-funkcii/">график функции</a>, <a href="../koordinatnaya-ploskost/">координатная плоскость</a>, <a href="../parabola/">парабола</a>, <a href="../sistema-uravneniy/">системы уравнений</a>, <a href="../uravneniya/">уравнения</a>, <a href="../parallelnye-pryamye/">параллельные прямые</a>.</p>
+  <div class="cta">
+    <p>Начните с памятки, потом постройте два графика на листе с сеткой.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/lin-stranica.js"></script>
+</body>
+</html>

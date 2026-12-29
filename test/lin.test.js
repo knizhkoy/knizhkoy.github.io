@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { drob, lezhit, peresech, poDvum, poTochke, razbor, svgL, UTVERZHDENIYA, vvod, zadachaLin, ZADANIYA } from '../site/js/engine/lin.js';
+import { izPrimera, otvetHtml, PRIMERY } from '../site/js/lin-stranica.js';
+
+const c = (...Q) => Q.map((q) => vvod(String(q)));
+test('свойства прямой', () => { const r = razbor(...c(2, -4)); assert.equal(r.zapis, 'y = 2x − 4'); assert.equal(drob(r.x0), '2'); assert.deepEqual(r.svoystva.find(([n]) => n === 'Четверти')[1], 'I, III и IV'); assert.equal(razbor(...c('1/3', 2)).zapis, 'y = (1/3)x + 2'); assert.equal(razbor(...c(0, 3)).zapis, 'y = 3'); assert.equal(razbor(...c(-1, 0)).zapis, 'y = −x'); });
+test('по двум точкам и по точке', () => { assert.equal(poDvum(...c(1, 5, 3, -1)).zapis, 'y = −3x + 8'); assert.equal(poTochke(...c(2, 3, 1)).zapis, 'y = 2x − 5'); assert.throws(() => poDvum(...c(2, 1, 2, 5)), /вертикальная/); assert.throws(() => poDvum(...c(2, 1, 2, 1)), /одна и та же/); });
+test('две прямые и точка', () => { assert.deepEqual(peresech(...c(2, -1, -1, 5)).tochka.map(drob), ['2', '3']); assert.equal(peresech(...c(2, 1, 2, 5)).tochka, null); assert.match(peresech(...c(2, 1, 2, 5)).svoystva[1][1], /параллельны/); assert.match(peresech(...c(2, 1, 2, 1)).svoystva[1][1], /совпадают/); assert.match(peresech(...c(2, 1, '-1/2', 5)).svoystva[2][1], /перпендикулярны/); assert.ok(lezhit(...c(3, -2, 4, 10)).da); assert.ok(!lezhit(...c(3, -2, 4, 11)).da); });
+test('примеры, чертежи и задания', () => { for (const [, t] of PRIMERY) assert.doesNotMatch(otvetHtml(...izPrimera(t)), /NaN|undefined/); for (const [k, b] of [[0, 0], [100, 0], [0.01, 5], [-7, 300]]) assert.doesNotMatch(svgL(razbor(...c(k, b))), /NaN|undefined/); for (const [u] of ZADANIYA) for (let i = 0; i < 400; i++) { const q = zadachaLin(u); assert.ok(q.verno(q.otvet), `${q.vopros} ${q.otvet}`); assert.ok(!q.verno('абв'), q.vopros); assert.doesNotMatch(q.vopros + q.razbor.join(), /NaN|undefined|null/); } assert.equal(UTVERZHDENIYA.length, 16); });
