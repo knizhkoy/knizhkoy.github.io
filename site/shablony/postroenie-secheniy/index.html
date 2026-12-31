@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Построение сечений многогранников: куб и пирамида | Книжкой</title>
+<meta name="description" content="Постройте сечение куба, параллелепипеда, тетраэдра и пирамиды по трём точкам. Интерактивный чертёж, метод следов, задачи и рабочие листы с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/postroenie-secheniy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/postroenie-secheniy/">
+<meta property="og:title" content="Построение сечений многогранников: куб и пирамида">
+<meta property="og:description" content="Постройте сечение куба, параллелепипеда, тетраэдра и пирамиды по трём точкам. Интерактивный чертёж, метод следов, задачи и рабочие листы с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-postroenie-secheniy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Построение сечений: куб, параллелепипед, тетраэдр, пирамида","item":"https://xn--f1adebcpk.xn--p1ai/shablony/postroenie-secheniy/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Построение сечений: куб, параллелепипед, тетраэдр, пирамида</h1>
+  <p>Сечение многогранника – многоугольник, полученный пересечением тела плоскостью. Выберите три точки на разных рёбрах, посмотрите готовое сечение и ход построения.</p>
+  <p class="sk-formula">Через три точки, не лежащие на одной прямой, проходит одна плоскость.</p>
+  <p>Сразу к нужному: <a href="#sech">построить сечение</a>, <a href="#sledy">метод следов</a>, <a href="#sc-trenazher">проверить себя</a>, <a href="#listy">листы для печати</a>.</p>
+<div id="sech">  <div class="sostav">
+<label>Тело <select id="sc-telo"><option value="kub">Куб</option><option value="par">Прямоугольный параллелепипед</option><option value="tetra">Тетраэдр</option><option value="piramida">Четырёхугольная пирамида</option></select></label>
+<label>Готовая задача <select id="sc-zad"><option value="0">1. Куб: середины трёх вертикальных рёбер</option><option value="1">2. Куб: три середины у вершины B</option><option value="2">3. Куб: трапеция</option><option value="3">4. Куб: пятиугольник</option><option value="4">5. Куб: шестиугольник</option><option value="5">6. Куб: шестиугольник через середины</option><option value="6">7. Прямоугольный параллелепипед: сечение параллельно основанию</option><option value="7">8. Прямоугольный параллелепипед: сечение параллельно боковому ребру</option><option value="8">9. Прямоугольный параллелепипед: параллелограмм</option><option value="9">10. Прямоугольный параллелепипед: пятиугольник</option><option value="10">11. Тетраэдр: сечение около вершины B</option><option value="11">12. Тетраэдр: трапеция</option><option value="12">13. Тетраэдр: прямоугольник (CS ⊥ AB)</option><option value="13">14. Тетраэдр: сечение параллельно основанию</option><option value="14">15. Четырёхугольная пирамида: сечение параллельно основанию</option><option value="15">16. Четырёхугольная пирамида: треугольник</option><option value="16">17. Четырёхугольная пирамида: трапеция</option><option value="17">18. Четырёхугольная пирамида: пятиугольник</option><option value="18">19. Тетраэдр: четырёхугольник</option><option value="19">20. Четырёхугольная пирамида: четырёхугольник</option></select></label>
+    <div id="sc-otvet" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+<div id="sc-svg"></div>
+<p class="sostav-knopki"><button type="button" class="btn" data-angle="-9" id="sc-left">Повернуть влево</button> <button type="button" class="btn" data-angle="9" id="sc-right">Повернуть вправо</button></p>
+<div class="sech-ryad"><label>Точка M <select id="sc-edge0"></select></label><label>Положение <span id="sc-val0">50%</span><input type="range" id="sc-t0" min="0" max="100" step="1" value="50" aria-label="Положение точки M на ребре"></label></div>
+<div class="sech-ryad"><label>Точка N <select id="sc-edge1"></select></label><label>Положение <span id="sc-val1">50%</span><input type="range" id="sc-t1" min="0" max="100" step="1" value="50" aria-label="Положение точки N на ребре"></label></div>
+<div class="sech-ryad"><label>Точка K <select id="sc-edge2"></select></label><label>Положение <span id="sc-val2">50%</span><input type="range" id="sc-t2" min="0" max="100" step="1" value="50" aria-label="Положение точки K на ребре"></label></div>
+  <p>Положение 0% – начало выбранного ребра, 100% – конец. Розовый цвет показывает сечение, пунктир – невидимые линии; синие пунктиры – вспомогательные прямые. Если вспомогательные точки слишком далеко, указаны рассчитанные положения точек на рёбрах.</p>
+<p class="sostav-knopki"><button type="button" class="btn" id="sc-snachala" data-step="start">Сначала</button> <button type="button" class="btn" id="sc-nazad" data-step="-1">Назад</button> <button type="button" class="btn primary" id="sc-dalshe" data-step="1">Дальше</button></p><p id="sc-step" role="status"></p>
+  </div><h2>Проверьте себя</h2><div class="sostav" id="sc-trenazher"><p id="tr-schet" class="hint"></p><div id="tr-pole"></div><p id="tr-vopros"></p><div id="tr-varianty" class="sostav-knopki"></div><p id="tr-otvet" role="status"></p><div id="tr-itog" hidden></div><p id="tr-knopki" class="sostav-knopki"></p></div></div>
+  <h2 id="pravila">Что такое секущая плоскость и сечение</h2>
+  <p>Секущая плоскость пересекает многогранник. В обычной задаче она проходит через его внутреннюю часть. Стороны полученного многоугольника лежат на гранях, вершины – на рёбрах. Если три точки одной грани задают её плоскость, сечение совпадает с этой гранью.</p>
+  <p>Три точки должны быть разными и не лежать на одной прямой. Иначе единственную плоскость определить нельзя.</p>
+  <h2 id="sledy">Метод следов: правила построения</h2>
+  <p>След – прямая пересечения секущей плоскости с плоскостью грани.</p>
+  <ol>
+    <li>Найдите две разные общие точки секущей плоскости и плоскости грани. Проведите прямую через них.</li>
+    <li>Продлите след до пересечения с прямой общего ребра соседней грани. Если прямые параллельны, точки пересечения нет.</li>
+    <li>Используйте найденную точку и ещё одну общую точку соседней грани, чтобы провести следующий след. Вспомогательная точка за ребром не является вершиной сечения.</li>
+    <li>Удобно построить след на плоскости основания: найдите две общие точки. Если секущая параллельна основанию, следа на его плоскости нет.</li>
+    <li>Если две параллельные плоскости пересечены секущей, следы параллельны. Проведите второй след через известную точку параллельно первому.</li>
+    <li>Соедините соседние вершины сечения отрезками внутри общих граней. Контур должен замкнуться.</li>
+  </ol>
+  <h2 id="kub">Куб</h2>
+  <p>В кубе возможны треугольник, четырёхугольник (в том числе трапеция, параллелограмм, прямоугольник или квадрат), пятиугольник и шестиугольник. У куба шесть граней, поэтому сторон сечения не больше шести. Сечение через середины трёх рёбер из одной вершины – треугольник.</p>
+  <h2 id="par">Прямоугольный параллелепипед</h2>
+  <p>Противоположные грани параллельны. Если секущая плоскость пересекает обе, следы параллельны. Сечение, параллельное основанию, равно основанию.</p>
+  <h2 id="tetra">Тетраэдр</h2>
+  <p>Тетраэдр имеет четыре грани. Его многоугольное сечение имеет три или четыре стороны. Плоскость через середины трёх рёбер из одной вершины даёт треугольник, подобный противоположной грани.</p>
+  <h2 id="piramida">Четырёхугольная пирамида</h2>
+  <p>Пирамида имеет пять граней. Сечение может иметь три, четыре или пять сторон. Сечение, параллельное основанию, подобно основанию.</p>
+  <h2 id="parallelnost">Параллельность граней</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kto-chto sech-tabl">
+    <thead><tr><th>Условие</th><th>Как строить</th></tr></thead>
+    <tbody>
+      <tr><td>Две точки в одной грани</td><td>Проводим прямую через них.</td></tr>
+      <tr><td>Параллельные плоскости граней</td><td>Через известную точку строим параллельный след.</td></tr>
+      <tr><td>След пересёк продолжение ребра</td><td>Используем вспомогательную точку для соседней грани.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="ploshchad">Площадь сечения: два примера</h2>
+  <p>Ребро куба 5 см. Сечение проходит через два противоположных параллельных ребра, не лежащих в одной грани. Найдите площадь.</p>
+  <p>Стороны прямоугольника – 5 и 5√2 см. S = 25√2 см².</p>
+  <p>Основание прямоугольного параллелепипеда 3 × 4 см, высота 7 см. Найдите площадь сечения через диагональ основания и два вертикальных ребра.</p>
+  <p>Диагональ основания 5 см. S = 5 · 7 = 35 см².</p>
+  <h2 id="oshibki">Где чаще ошибаются</h2>
+  <ul>
+    <li>Не соединяйте вершины, если отрезок не лежит на общей грани.</li>
+    <li>Не принимайте вспомогательную точку на продолжении ребра за вершину сечения.</li>
+    <li>Проверьте, что контур замкнут. Обозначьте невидимые линии пунктиром.</li>
+    <li>Не путайте угол на пространственном рисунке с его истинной величиной.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, заготовки куба, параллелепипеда, тетраэдра и пирамиды с точками M, N, K, отдельный набор ответов.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="postroenie-secheniy-pamyatka"><a href="postroenie-secheniy-pamyatka.pdf" download><img src="postroenie-secheniy-pamyatka.webp" width="480" height="679" alt="Построение сечений – памятка: правила построения и сечение куба" loading="lazy"><span>Памятка А4</span></a></li>
+    <li id="postroenie-secheniy-kub"><a href="postroenie-secheniy-kub.pdf" download><img src="postroenie-secheniy-kub.webp" width="480" height="679" alt="Построение сечений: куб: Куб: 6 заготовки с тремя точками" loading="lazy"><span>Куб · 6 чертежей</span></a></li>
+    <li id="postroenie-secheniy-par"><a href="postroenie-secheniy-par.pdf" download><img src="postroenie-secheniy-par.webp" width="480" height="679" alt="Построение сечений: параллелепипед: Параллелепипед: 4 заготовки с тремя точками" loading="lazy"><span>Параллелепипед · 4 чертежей</span></a></li>
+    <li id="postroenie-secheniy-tetra"><a href="postroenie-secheniy-tetra.pdf" download><img src="postroenie-secheniy-tetra.webp" width="480" height="679" alt="Построение сечений: тетраэдр: Тетраэдр: 4 заготовки с тремя точками" loading="lazy"><span>Тетраэдр · 4 чертежей</span></a></li>
+    <li id="postroenie-secheniy-piramida"><a href="postroenie-secheniy-piramida.pdf" download><img src="postroenie-secheniy-piramida.webp" width="480" height="679" alt="Построение сечений: пирамида: Пирамида: 4 заготовки с тремя точками" loading="lazy"><span>Пирамида · 4 чертежей</span></a></li>
+    <li id="postroenie-secheniy-otvety"><a href="postroenie-secheniy-otvety.pdf" download><img src="postroenie-secheniy-otvety.webp" width="480" height="679" alt="Ответы: построенные сечения: построения ко всем 18 чертежам" loading="lazy"><span>Все ответы · 9 листов</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько точек задают плоскость?</h3>
+  <p>Три разные точки, не лежащие на одной прямой.</p>
+  <h3>Может ли сечение куба быть пятиугольником?</h3>
+  <p>Да.</p>
+  <h3>Какое сечение куба имеет больше всего сторон?</h3>
+  <p>Шестиугольник.</p>
+  <h3>Что делать, если след выходит за ребро?</h3>
+  <p>Использовать точку на продолжении как вспомогательную.</p>
+  <h3>Когда следы параллельны?</h3>
+  <p>Если секущая пересекает две параллельные плоскости.</p>
+  <h3>Как проверить сечение?</h3>
+  <p>Все его вершины на рёбрах, стороны в гранях, контур замкнут.</p>
+  <h2 id="istochniki">Источники</h2>
+  <ul>
+    <li><a href="https://www.agpu.net/struktura-vuza/faculties/fmf/kafedra-infiITO/MetodicheskoyeObespecheniye/Kosereva/ITvOBuchenMatemat_KGF.pdf#page=68">АГПУ, § 4.5 «Построение сечений многогранников»</a>.</li>
+    <li><a href="https://schoolup.ru/uploads_admin/theory/math/C2.pdf?d=#page=84">К. А. Корянов, А. А. Прокофьев, «Многогранники: типы задач и методы их решения»</a>.</li>
+    <li><a href="https://openstax.org/books/prealgebra/pages/c-geometric-formulas">Формулы площадей</a>.</li>
+  </ul>
+  <p>Рядом: <a href="../obyom-figur/">Объём фигур</a>, <a href="../razvertka-kuba/">Развёртка куба</a>, <a href="../parallelnye-pryamye/">Параллельные прямые</a>.</p>
+  <div class="cta">
+    <p>Распечатайте чертежи и постройте сечения самостоятельно.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/sech-stranica.js"></script>
+</body>
+</html>

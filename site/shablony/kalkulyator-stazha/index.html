@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор стажа онлайн: сложить периоды работы | Книжкой</title>
+<meta name="description" content="Калькулятор стажа онлайн: сложите периоды работы по трудовой книжке, учтите день увольнения и пересечения дат, скачайте готовый лист расчёта в PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-stazha/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-stazha/">
+<meta property="og:title" content="Калькулятор стажа онлайн: сложить периоды работы">
+<meta property="og:description" content="Калькулятор стажа онлайн: сложите периоды работы по трудовой книжке, учтите день увольнения и пересечения дат, скачайте готовый лист расчёта в PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-stazha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор стажа онлайн: сложить периоды работы","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-stazha/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор стажа онлайн: сложить периоды работы</h1>
+
+  <p>Укажите даты приёма и увольнения по каждому месту работы. Страница сразу покажет длительность каждого периода, общий стаж в годах, месяцах и днях и предупредит о пересечении дат.</p>
+  <p>Данные никуда не отправляются: всё считается прямо на странице в вашем браузере.</p>
+
+  <p class="sk-formula">день увольнения входит (+1 дн.);  30 дн. = 1 мес.;  12 мес. = 1 год</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать стаж</a>, <a href="#kak">как пользоваться</a>, <a href="#vruchnuyu">расчёт вручную</a>, <a href="#uvolnenie">день увольнения</a>, <a href="#vidy">виды стажа</a>, <a href="#knizhka">трудовая книжка</a>, <a href="#oshibki">где ошибаются</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="stazh">
+  <h2 id="kalkulyator">Посчитать стаж по периодам работы</h2>
+  <div class="sostav">
+    <div id="st-stroki" class="st-stroki"></div>
+    <div class="st-deystviya"><button type="button" class="btn" id="st-dobavit">Добавить период</button><button type="button" class="btn primary" id="st-pdf">Скачать лист с расчётом</button></div>
+    <p id="st-pdf-status" class="hint" role="status"></p>
+    <div id="st-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <p><span class="hint">Это помощник для подсчёта. Точный страховой стаж считает Социальный фонд России, а выписку о стаже берут на Госуслугах.</span></p>
+  </div>
+
+  <h2 id="kak">Как пользоваться</h2>
+  <ol>
+    <li>Впишите даты приёма и увольнения для первого места работы. Поле «Место работы» заполнять необязательно – оно нужно для удобства и для PDF.</li>
+    <li>Если вы ещё трудитесь в этой организации, поставьте галочку «работаю сейчас» – расчёт пойдёт по сегодняшнюю дату.</li>
+    <li>Нажмите «Добавить период», чтобы внести следующую запись. Можно добавить до 30 строк.</li>
+    <li>Итог обновляется сразу при любом изменении. Если периоды наложились, совпадающие дни посчитаются один раз.</li>
+    <li>Нажмите «Скачать лист с расчётом», чтобы сохранить готовую таблицу в PDF для печати или проверки.</li>
+  </ol>
+
+  <h2 id="vruchnuyu">Как посчитать стаж вручную по шагам</h2>
+  <ol>
+    <li>Выпишите все пары дат из трудовой книжки или выписки с Госуслуг.</li>
+    <li>Посчитайте каждый период отдельно: полные годы и месяцы по календарю, затем оставшиеся дни.</li>
+    <li>Прибавьте 1 день, чтобы включить день увольнения.</li>
+    <li>Если периоды пересекаются, объедините их в один общий отрезок – общие дни считаются один раз.</li>
+    <li>Сложите отдельно все годы, все месяцы и все дни.</li>
+    <li>Переведите каждые 30 дней в 1 месяц, а каждые 12 месяцев – в 1 год.</li>
+  </ol>
+  <p><b>Решённый образец.</b> Коля работал в ООО «Рассвет» с 02.09.2019 по 15.06.2022 и у ООО «Заря» с 01.07.2022 по 20.11.2025. Первый период равен 2 годам 9 месяцам 14 дням, второй – 3 годам 4 месяцам 20 дням. Складываем порознь: 5 лет, 13 месяцев, 34 дня. Переводим 34 дня в 1 месяц и 4 дня (получается 14 месяцев), затем 14 месяцев в 1 год и 2 месяца. Итог: 6 лет 2 месяца 4 дня.</p>
+
+  <h2 id="pochemu">Почему складывают отдельно годы, месяцы и дни</h2>
+  <p>В разных месяцах разное число дней: 28, 29, 30 или 31. Если просто перевести всё в дни и разделить на 365, ответ сдвинется на несколько дней из-за високосных лет и длинных месяцев.</p>
+  <p>Поэтому сначала внутри каждого периода выделяют полные календарные годы и месяцы, а уже при сложении разных периодов переводят каждые 30 дней в месяц и каждые 12 месяцев в год.</p>
+
+  <h2 id="uvolnenie">Входит ли день увольнения в стаж</h2>
+  <p>Да, день увольнения входит в стаж. Он считается последним рабочим днём, поэтому при подсчёте длительности периода к разнице дат прибавляют 1 день.</p>
+  <p>Если дата приёма и дата увольнения совпадают, это 1 день стажа. Например, запись 01.03.2024 – 01.03.2024 даёт ровно 1 день.</p>
+
+  <h2 id="vidy">Чем отличаются общий, страховой и непрерывный стаж</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets st-tabl">
+    <thead><tr><th>Вид стажа</th><th>Что означает</th></tr></thead>
+    <tbody>
+      <tr><td><b>Страховой</b></td><td>Время работы и других периодов, за которые шли страховые взносы или которые засчитываются по закону. Используется для пенсии и больничных.</td></tr>
+      <tr><td><b>Общий трудовой</b></td><td>Суммарная длительность работы до 2002 года по прежним правилам. Нужен, чтобы оценить пенсионные права за те годы.</td></tr>
+      <tr><td><b>Непрерывный</b></td><td>Время работы подряд без длительных перерывов. Сейчас для большинства расчётов не применяется, но встречается в старых правилах.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Точный состав страхового стажа и право на отдельные периоды определяет только Социальный фонд России.</p>
+
+  <h2 id="knizhka">Что взять из трудовой книжки</h2>
+  <ul>
+    <li>Дату приёма на работу из соответствующей записи.</li>
+    <li>Дату увольнения. Если увольнения ещё нет, отметьте «работаю сейчас».</li>
+    <li>Краткое название организации, чтобы не запутаться в списке.</li>
+    <li>Сведения о работе по совместительству, если она внесена в книжку (обращайте внимание на пересечение дат).</li>
+  </ul>
+  <p>Если бумажной книжки нет под рукой, сверить периоды можно в электронной выписке о трудовой деятельности на Госуслугах.</p>
+
+  <h2 id="oshibki">Где ошибаются при подсчёте стажа</h2>
+  <ul>
+    <li>Забывают прибавить день увольнения и теряют по одному дню на каждой записи.</li>
+    <li>Складывают периоды работы по совместительству дважды, хотя совпадающие дни засчитываются один раз.</li>
+    <li>Делят общее число дней на 365 вместо календарного подсчёта и правила «30 дней = 1 месяц».</li>
+    <li>Путают дату приказа с датой фактического приёма или увольнения.</li>
+    <li>Не проверяют февраль в високосном году (29 дней в 2020 и 2024 годах).</li>
+  </ul>
+
+  <h2 id="listy">Листы для расчёта стажа: распечатать</h2>
+  <p>Четыре листа формата А4: пустой бланк для выписки периодов, бланк расчёта по шагам, памятка с правилами и подробный решённый образец.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-stazha-blank"><a href="kalkulyator-stazha-blank.pdf" download><img src="kalkulyator-stazha-blank.webp" width="480" height="679" alt="Бланк «Мои периоды работы»: таблица для записи периодов работы и подсчёта стажа" loading="lazy"><span>Бланк для выписки периодов работы</span></a></li>
+    <li id="kalkulyator-stazha-raschet"><a href="kalkulyator-stazha-raschet.pdf" download><img src="kalkulyator-stazha-raschet.webp" width="480" height="679" alt="Расчёт стажа вручную по шагам: бланк с семью шагами для подсчёта стажа" loading="lazy"><span>Бланк расчёта по шагам</span></a></li>
+    <li id="kalkulyator-stazha-pamyatka"><a href="kalkulyator-stazha-pamyatka.pdf" download><img src="kalkulyator-stazha-pamyatka.webp" width="480" height="679" alt="Как считать стаж: памятка: правила подсчёта стажа с днём увольнения и переводом" loading="lazy"><span>Памятка с правилами счёта</span></a></li>
+    <li id="kalkulyator-stazha-primer"><a href="kalkulyator-stazha-primer.pdf" download><img src="kalkulyator-stazha-primer.webp" width="480" height="679" alt="Решённый образец расчёта стажа: три периода работы Коли и разбор пересечения Оли" loading="lazy"><span>Подробный разбор с ответом</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему 01.01.2024 – 31.12.2024 это ровно 1 год?</h3>
+  <p>Потому что день увольнения 31 декабря входит в период. Получается полный календарный год с 1 января по 31 декабря включительно.</p>
+  <h3>Как считаются два места работы в одно и то же время?</h3>
+  <p>Совпадающие дни засчитываются один раз. Например, если Оля работала с 01.01.2024 по 31.03.2024 и по совместительству с 15.03.2024 по 30.04.2024, общий отрезок составит 4 месяца (121 день).</p>
+  <h3>Что делать, если я устроился и уволился в один день?</h3>
+  <p>Введите одинаковую дату в оба поля. Стаж за этот период составит 1 день.</p>
+  <h3>Можно ли считать работу по договору ГПХ?</h3>
+  <p>Помощник сложит любые введённые даты, но засчитает ли конкретный период в страховой стаж, проверяет Социальный фонд по уплаченным взносам.</p>
+  <h3>Сохраняются ли мои даты на сайте?</h3>
+  <p>Нет. Все вычисления выполняются прямо в браузере и никуда не передаются.</p>
+  <h3>Как получить официальное подтверждение стажа?</h3>
+  <p>Закажите выписку из индивидуального лицевого счёта на Госуслугах или обратитесь в отделение Социального фонда России.</p>
+
+  <p>Рядом: <a href="../kalendari-2027/">календари 2027</a>, <a href="../proizvodstvennyy-kalendar-2027/">производственный календарь 2027</a>, <a href="../titulnyy-list/">титульный лист</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу коллегам или друзьям.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/stazh-stranica.js"></script>
+</body>
+</html>

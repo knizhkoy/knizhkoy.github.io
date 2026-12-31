@@ -564,3 +564,158 @@ table.sheets.neglag-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap
   .zm-knopki { gap: 5px; }
   .article .zm-knopki .btn { padding: 5px 8px; font-size: .86rem; }
 }
+#obos:not([data-gotovo]){min-height:550px}
+#obos .obos-gruppa{min-width:0;border:0;padding:4px 0;margin:6px 0 12px}
+#obos .obos-gruppa legend{font-weight:700;max-width:100%}
+#obos input,#obos select,#obos button{max-width:100%;min-height:44px}
+#obos button{white-space:normal;overflow-wrap:anywhere}
+#obos button[aria-pressed=true]{background:var(--yellow-soft,#ffe27a);border-color:var(--ink,#222);font-weight:700}
+#obos .obos-slovo{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:3px;max-width:100%;margin-bottom:5px}
+#obos .obos-gap{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:3px;font-size:22px}
+#obos .obos-slovo:last-child{white-space:normal}
+#obos .sostav-otvet{overflow-wrap:anywhere}
+table.sheets.obos-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere}
+#chast:not([data-gotovo]){min-height:500px}
+#chast .chast-gruppa{border:0;padding:4px 0;margin:6px 0 12px;min-width:0}
+#chast .chast-gruppa legend{font-weight:700;max-width:100%}
+#chast input,#chast select,#chast button{max-width:100%;min-height:44px;box-sizing:border-box}
+#chast button{white-space:normal;overflow-wrap:anywhere}
+#chast .chast-gruppa button[aria-pressed=true]{background:var(--yellow-soft,#ffe27a);border-color:var(--ink,#222);font-weight:700}
+#chast .sostav-otvet{overflow-wrap:anywhere}
+table.sheets.chast-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere}
+/* Калькулятор стажа */
+.st-stroki { display: grid; gap: 10px; margin: 12px 0; }
+.st-ryad { display: grid; gap: 8px; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; }
+.st-ryad.st-peresek { border-color: #b36b00; background: #fff6e0; }
+.st-ryad.st-oshibka { border-color: #c4183c; background: #fdecef; }
+.st-shapka { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-weight: 700; }
+.st-daty { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-mesto input, .st-daty input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+.st-niz { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.sostav label.st-gal { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 400; cursor: pointer; }
+.sostav .st-gal input { width: 20px; height: 20px; min-height: 20px; flex: none; padding: 0; }
+.st-dlit { font-weight: 700; }
+.st-err { margin: 0; color: #c4183c; font-size: .95rem; font-weight: 600; }
+.st-warn { margin: 8px 0; padding: 8px 12px; border-left: 4px solid #b36b00; background: #fff1d6; }
+.st-deystviya { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.article .st-deystviya .btn { margin: 0; min-height: 44px; }
+.article .st-ubrat { margin: 0; padding: 4px 10px; min-height: 36px; font-size: .9rem; }
+.st-tabl td, .st-tabl th { padding: 6px 8px; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+.st-tabl { width: 100%; border-collapse: collapse; table-layout: auto; }
+@media (max-width: 480px) {
+  .st-daty { grid-template-columns: 1fr; }
+  .st-tabl th, .st-tabl td { padding: 6px 5px; font-size: .92rem; }
+  .st-ryad { padding: 8px 10px; }
+}
+/* Стили для страницы «Обращение» (добавить в site/css/schet.css) */
+.obrash-pole { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; margin: 12px 0; padding: 12px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; font: 400 clamp(1.15rem, 5vw, 1.55rem) / 1.4 "PT Sans", "Segoe UI", Roboto, Arial, sans-serif; }
+.obrash-slovo { display: inline-block; padding: 2px 3px; }
+.obrash-konec { display: inline-block; font-weight: 700; margin-left: 2px; }
+.obrash-gap { min-width: 34px; min-height: 36px; padding: 0 4px; border: 1.5px dashed #8a8270; border-radius: 50%; background: #fff; color: #595959; font: 700 1.2rem / 1 "PT Sans", Arial, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.obrash-gap:hover, .obrash-gap:focus-visible { border-color: #b30062; background: #fff3c9; }
+.obrash-gap.est { border: 2px solid #b30062; background: #ffe27a; color: #b30062; }
+.obrash-status { font-weight: 700; margin: 6px 0; }
+.obrash-status.da { color: #1d7a37; }
+.obrash-status.net { color: #c4183c; }
+.obrash-shema { display: inline-block; padding: 1px 8px; border: 1.5px solid #121212; border-radius: 4px; background: #fff3c9; font-weight: 700; white-space: nowrap; }
+.obrash-voprosy { display: grid; gap: 8px; margin: 10px 0; }
+.obrash-voprosy fieldset { margin: 0; padding: 8px 10px; border: 1px solid #d8d3c4; border-radius: 4px; background: #fff; }
+.obrash-voprosy legend { font-weight: 700; font-size: .96rem; padding: 0 4px; }
+.obrash-voprosy label { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; min-height: 36px; cursor: pointer; font-weight: 400; }
+.obrash-voprosy input[type="radio"] { width: 18px; height: 18px; margin: 0; }
+.obrash-tabl { width: 100%; table-layout: auto; }
+.obrash-tabl th, .obrash-tabl td { padding: 6px 8px; vertical-align: top; word-break: normal; overflow-wrap: normal; }
+@media (max-width: 420px) {
+  .obrash-tabl th, .obrash-tabl td { padding: 5px 5px; font-size: .88rem; line-height: 1.28; }
+}
+/* Стили страницы «Знаки зодиака» (добавить в site/css/schet.css) */
+.zd-kart { display: grid; grid-template-columns: 72px 1fr; gap: 10px 14px; align-items: center; }
+.zd-kart-pic { display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; border: 2px solid #121212; border-radius: 6px; background: #fffdf3; }
+.zd-kart-body p { margin: 0 0 4px; }
+.zd-meta { font-size: 0.96rem; line-height: 1.4; }
+.zd-kart-sozv { grid-column: 1 / -1; justify-self: start; padding: 4px; border: 1.5px solid #cfdceb; border-radius: 6px; background: #f8fbff; }
+@media (min-width: 640px) {
+  .zd-kart { grid-template-columns: 72px 1fr 120px; }
+  .zd-kart-sozv { grid-column: auto; justify-self: end; }
+}
+.zd-svg { display: block; flex: none; }
+.zd-sozv { display: block; }
+.zd-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.zd-table th, .zd-table td { padding: 6px 5px; font-size: 0.88rem; line-height: 1.25; vertical-align: middle; overflow-wrap: normal; word-break: normal; }
+.zd-table th { white-space: normal; }
+.zd-table-daty th:nth-child(1), .zd-table-daty td:nth-child(1) { width: 32%; }
+.zd-table-daty th:nth-child(2), .zd-table-daty td:nth-child(2) { width: 38%; }
+.zd-table-daty th:nth-child(3), .zd-table-daty td:nth-child(3) { width: 30%; text-align: center; }
+.zd-znak-cell { display: flex; align-items: center; gap: 5px; }
+.zd-znak-cell .zd-svg { width: 22px; height: 22px; }
+.zd-table-vostok th:nth-child(1), .zd-table-vostok td:nth-child(1) { width: 19%; }
+.zd-table-vostok th:nth-child(2), .zd-table-vostok td:nth-child(2) { width: 28%; }
+.zd-table-vostok th:nth-child(3), .zd-table-vostok td:nth-child(3) { width: 53%; }
+.zd-q-big { margin: 8px 0; font-size: clamp(1.35rem, 6vw, 1.85rem); font-weight: 700; text-align: center; }
+.zd-q-svg { display: flex; justify-content: center; margin: 8px 0; padding: 12px; border: 2px solid #121212; border-radius: 6px; background: #fffdf3; }
+.zd-dop { margin-top: 10px; }
+.zd-dop[hidden] { display: none; }
+.zd-stihii { display: grid; gap: 8px; grid-template-columns: 1fr; margin: 8px 0; }
+@media (min-width: 560px) { .zd-stihii { grid-template-columns: 1fr 1fr; } }
+.zd-stihiya { padding: 10px 12px; border: 2px solid #121212; border-radius: 6px; background: #fff; }
+.zd-stihiya b { display: block; margin-bottom: 3px; }
+.zd-mify { display: grid; gap: 8px; margin: 8px 0; }
+.zd-mif { padding: 8px 12px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.zd-mif p { margin: 0; }
+/* Греческий алфавит */
+.gr-setka { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; margin: 12px 0; }
+.article .gr-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; margin: 0; padding: 6px 4px; border: 2px solid #121212; border-radius: 4px; background: #fff; color: #121212; font: inherit; cursor: pointer; }
+.article .gr-btn:hover, .article .gr-btn:focus-visible { background: #fff6d6; }
+.article .gr-btn.gr-akt { background: #ffe27a; box-shadow: 0 0 0 2px #b30062; }
+.article .gr-btn.gr-btn-fin { background: #f3effa; }
+.article .gr-btn.gr-btn-fin.gr-akt { background: #ffe27a; }
+.gr-btn-b { font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+.gr-btn-n { font-size: .72rem; line-height: 1.1; color: #444; white-space: nowrap; }
+.gr-karta { display: grid; gap: 12px 18px; align-items: start; }
+.gr-para { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding: 12px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff3c9; }
+.gr-big, .gr-small { font-size: clamp(2.8rem, 12vw, 4.4rem); font-weight: 700; line-height: 1.05; }
+.gr-fin { color: #b30062; }
+.gr-info p { margin: 0 0 7px; }
+.gr-imya { font-size: 1.12rem; }
+.gr-kopi-ryad { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article .gr-kopi-ryad .btn { margin: 0; }
+.gr-tr-b { margin: 0; text-align: center; font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 700; line-height: 1.15; }
+.gr-tr-otv { margin: 0 0 6px; font-size: 1.1rem; }
+.gr-tabl th, .gr-tabl td { padding: 6px 6px; font-size: .92rem; line-height: 1.28; overflow-wrap: break-word; }
+.gr-tabl th { white-space: nowrap; }
+.gr-tabl td:first-child { white-space: nowrap; font-weight: 700; font-size: 1.02rem; }
+@media (min-width: 680px) { .gr-karta { grid-template-columns: 200px 1fr; } .gr-tabl th, .gr-tabl td { padding: 7px 10px; font-size: 1rem; } }
+@media (max-width: 390px) { .gr-tabl th, .gr-tabl td { padding: 5px 4px; font-size: .82rem; } .gr-tabl th { white-space: normal; } }
+/* Дополнения для страницы «Формулы площадей» (добавить в конец schet.css) */
+.formpl-tablica th, .formpl-tablica td { word-break: normal; overflow-wrap: break-word; }
+.formpl-tablica th:first-child, .formpl-tablica td:first-child { width: 44%; }
+.formpl-vyvod { display: grid; gap: 12px; margin: 12px 0; }
+.formpl-vyvod figure { margin: 0; padding: 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; text-align: center; }
+.formpl-vyvod svg { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto 6px; }
+.formpl-komnata { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+@media (max-width: 520px) { .formpl-komnata { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { .formpl-vyvod { grid-template-columns: 1fr 1fr; } }
+/* Стили страницы «Размеры детской одежды» (приставка rz-). */
+.rz-obhvaty { margin-top: 10px; }
+.rz-stroka { margin: 6px 0 0; overflow-wrap: anywhere; }
+.rz-razno { margin: 10px 0 4px; font-weight: 600; }
+.rz-tab { width: 100%; border-collapse: collapse; table-layout: auto; }
+.rz-tab th, .rz-tab td { padding: 6px 8px; font-size: 0.94rem; white-space: nowrap; }
+.rz-tab td:last-child { white-space: normal; }
+@media (max-width: 390px) {
+  .rz-tab th, .rz-tab td { padding: 5px 5px; font-size: 0.85rem; }
+  .rz-obhvaty { grid-template-columns: 1fr; }
+}
+#sech:not([data-gotovo]){min-height:480px}
+#sech input,#sech select,#sech button{max-width:100%;min-height:44px;box-sizing:border-box}
+#sech .sech-ryad{display:grid;grid-template-columns:minmax(85px,1fr) minmax(136px,1.7fr);gap:6px;align-items:center;margin:6px 0}
+#sech .sech-ryad input{width:100%;min-width:0}
+#sech .sech-ryad label{min-width:0}
+#sech .sech-ryad select{width:100%}
+#sech button{white-space:normal;overflow-wrap:anywhere}
+#sech svg{max-width:100%;height:auto}
+#sech #sc-svg{max-width:680px;margin:0 auto}
+#sech .sostav-otvet{overflow-wrap:anywhere}
+@font-face{font-family:PT;src:url(../fonts/PTSans-Regular.ttf);font-weight:400}
+@font-face{font-family:PT;src:url(../fonts/PTSans-Bold.ttf);font-weight:700}
+table.sheets.sech-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere}
