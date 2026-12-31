@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домино: распечатать, правила игры и детские наборы | Книжкой</title>
+<meta name="description" content="Соберите и распечатайте домино с точками, цифрами, фигурами и заданиями по математике. Играйте в «Козла» с компьютером, изучайте правила и решайте задачи.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/domino/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/domino/">
+<meta property="og:title" content="Домино: распечатать, правила игры и детские наборы">
+<meta property="og:description" content="Соберите и распечатайте домино с точками, цифрами, фигурами и заданиями по математике. Играйте в «Козла» с компьютером, изучайте правила и решайте задачи.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-domino.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Домино: распечатать, правила игры и детские наборы","item":"https://xn--f1adebcpk.xn--p1ai/shablony/domino/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Домино: распечатать, правила игры и детские наборы</h1>
+  <p>Выберите рисунки на костях и распечатайте свой набор. На этой странице можно сыграть в «Козла» и потренироваться считать.</p>
+  <p class="sk-formula">Приставляйте кости одинаковыми значениями друг к другу. В классическом наборе 28 костей.</p>
+  <p>Сразу к нужному: <a href="#sobrat">собрать домино</a>, <a href="#igrat">играть</a>, <a href="#pravila">правила</a>, <a href="#listy">листы для печати</a>.</p>
+<div id="domino">
+  <h2 id="sobrat">Собери своё домино</h2>
+  <p>Выберите, что будет на половинках, сколько значений в наборе и какого размера будут кости.</p>
+<div class="sostav"><div class="dm-controls">
+<label>Что на половинках <select id="dm-format"><option value="points" selected>Точки</option><option value="digits">Цифры</option><option value="shapes">Фигуры</option><option value="colors">Цвета</option><option value="sum">Сложение до 10</option><option value="times">Умножение</option><option value="letters">Буквы</option><option value="clock">Часы</option></select></label>
+<label>Набор <select id="dm-range"><option value="6" selected>0–6: 28 костей</option><option value="3">0–3: 10 костей</option></select></label>
+<label>Размер кости <select id="dm-size"><option value="36">36 × 18 мм</option><option value="44" selected>44 × 22 мм</option><option value="60">60 × 30 мм</option><option value="80">80 × 40 мм</option></select></label>
+</div><p id="dm-info" class="sk-itogo" role="status"></p>
+<div class="dm-buttons"><button class="btn primary" type="button" id="dm-pdf">Скачать PDF А4</button></div><p id="dm-pdf-status" role="status"></p>
+<div class="dm-preview" id="dm-preview"></div>
+  <p>Для сложения используются суммы до 10, для умножения – разные произведения. В домино с часами соединяйте циферблат и соответствующее время. При печати выберите масштаб 100 %.</p>
+</div>
+  <h2 id="igrat">Играть в домино «Козёл» с компьютером</h2>
+  <p>Сыграйте вдвоём. Выберите кость в руке, затем левый или правый конец. Если подходящей кости нет, берите с базара.</p>
+<div class="sostav"><p id="dm-score" class="sk-itogo"></p><p id="dm-counts"></p><p id="dm-status" role="status" aria-live="polite"></p>
+<h3>Цепочка</h3><p id="dm-ends"></p><div class="dm-chain" id="dm-chain" aria-label="Выложенные кости в порядке слева направо"></div>
+<h3>Ваши кости</h3><div class="dm-hand" id="dm-hand" aria-label="Ваша рука"></div>
+<div class="dm-buttons"><button class="btn primary" id="dm-left" type="button">Положить слева</button><button class="btn primary" id="dm-right" type="button">Положить справа</button><button class="btn" id="dm-take" type="button">Взять с базара</button><button class="btn" id="dm-pass" type="button">Пропустить ход</button></div>
+<div class="dm-chain" hidden id="dm-opponent" aria-label="Оставшиеся кости компьютера"></div>
+<div class="dm-buttons"><button class="btn primary" id="dm-next" type="button" hidden>Следующая раздача</button><button class="btn" id="dm-reset" type="button">Начать заново</button></div></div>
+  <h2 id="proverka">Проверьте себя</h2>
+<div class="sostav"><p id="dm-q"></p><form id="dm-quiz" class="sostav-poisk"><label>Ваш ответ <input id="dm-answer" inputmode="numeric" autocomplete="off" maxlength="8"></label><button class="btn primary" type="submit">Проверить</button></form><p role="status" id="dm-feedback"></p><p id="dm-solution" hidden></p><button class="btn" type="button" id="dm-other">Другая задача</button></div>
+</div>
+  <h2 id="skolko">Сколько костей в домино и почему</h2>
+  <p>Каждая кость разделена на два квадрата. На половинке бывает от 0 до 6 точек. Пустая половинка означает ноль. Дубль – кость с одинаковыми значениями, например 4–4.</p>
+  <p>Кости 2–5 и 5–2 – одна и та же кость: её можно повернуть. Поэтому с нулём есть 7 костей, с единицей без нуля – 6, с двойкой без нуля и единицы – 5. И так далее.</p>
+  <p class="sk-formula">7 + 6 + 5 + 4 + 3 + 2 + 1 = 28</p>
+  <p>Для любознательных: каждое число от 0 до 6 встречается на восьми половинках. На дубле оно встречается дважды, на шести других костях – по одному разу.</p>
+  <p class="sk-formula">8 · (0 + 1 + 2 + 3 + 4 + 5 + 6) = 8 · 21 = 168 точек</p>
+  <p>В наборе 0–3 всего 4 + 3 + 2 + 1 = 10 костей и 5 · (0 + 1 + 2 + 3) = 30 точек.</p>
+  <h2 id="pravila">Правила игры в домино «Козёл»</h2>
+  <ol>
+    <li>Переверните кости лицом вниз, перемешайте и раздайте по 7 каждому. Остаток – базар.</li>
+    <li>Первым ходит владелец самого маленького ненулевого дубля. Если таких дублей нет ни у кого, начинает владелец самой младшей кости. Он кладёт одну кость на стол.</li>
+    <li>По очереди добавляйте к одному из двух концов цепочки по одной кости. Числа рядом должны совпасть.</li>
+    <li>Нет подходящей кости? Берите по одной с базара, пока не найдёте подходящую. Если базар пуст, пропустите ход.</li>
+    <li>Раздача заканчивается, когда кто-то выложил последнюю кость или никто больше не может сходить.</li>
+  </ol>
+  <p>Цепочку можно поворачивать, чтобы она помещалась на столе. Дубль не даёт новых концов. Компьютер выбирает ход по своим костям и видимым концам цепочки.</p>
+  <h2 id="ryba">Что такое рыба и как считать очки</h2>
+  <p>Рыба – это положение, в котором никто не может продолжить цепочку, а базар пуст. В раздаче выигрывает тот, у кого меньше штрафных очков на оставшихся костях. При равенстве оба остаются без штрафа.</p>
+  <p>В «Козле» очки – штраф. В этой игре 0–0 стоит 25 очков, 6–6 – 50, остальные кости – столько, сколько на них точек. Выигравший раздачу не получает штраф. Проигравший записывает сумму своих оставшихся костей. При рыбе сравниваются штрафы обоих игроков.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Кость</th><th>Штраф</th></tr></thead>
+    <tbody>
+      <tr><td>1–4</td><td>5</td></tr>
+      <tr><td>2–6</td><td>8</td></tr>
+      <tr><td>0–0</td><td>25</td></tr>
+      <tr><td>6–6</td><td>50</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если остались 1–4 и 2–6, штраф равен 5 + 8 = 13. Кто первым набрал 101 или больше, проигрывает матч. Новую раздачу начинает победитель прошлой; после ничьей ход переходит к другому.</p>
+  <h2 id="igroki">Как играть вдвоём, втроём и вчетвером</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Игроков</th><th>Костей на руку / базар</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>7 / 14</td></tr>
+      <tr><td>3</td><td>7 / 7</td></tr>
+      <tr><td>4</td><td>7 / 0</td></tr>
+    </tbody>
+  </table></div>
+  <p>Втроём можно играть каждый за себя. Вчетвером часто играют парами: партнёры сидят напротив друг друга. Очки на руках партнёров складывают. При выходе одного игрока выигрывает его пара. При рыбе сравнивают суммы пар.</p>
+  <p>Если играете втроём, штраф записывает каждый проигравший. При рыбе все игроки с наименьшей суммой остаются без штрафа.</p>
+  <h2 id="malyshi">Домино с малышами</h2>
+  <p>Начните примерно с трёх лет с крупных костей на четырёх значениях. Сначала ребёнок ищет одинаковую фигуру или цвет и строит цепочку вместе со взрослым. Потом раздайте по три кости и ходите по очереди. Очки считать не нужно.</p>
+  <p>Держите мелкие кости подальше от детей младше трёх лет. Даже с крупными бумажными костями играйте под присмотром взрослого. Ножницы и резку картона поручите взрослому.</p>
+  <h2 id="matematika">Математическое домино в школе и дома</h2>
+  <p>На одной половине – число, на другой – пример. Чтобы приставить кость, нужно найти равное значение: например, 6 подходит к 2 + 4, а 24 – к 3 · 8.</p>
+  <p>Начните с набора 0–3, затем переходите к сложению и таблице умножения. В печатных математических цепочках найдите кость «Старт» и вычисляйте выражение справа. Присоедините к нему единственный подходящий ответ. Продолжайте до кости «Финиш». Не смешивайте листы для разных множителей.</p>
+  <h2 id="karton">Как сделать домино из картона</h2>
+  <ol>
+    <li>Скачайте лист нужного размера и распечатайте его.</li>
+    <li>Приклейте лист к тонкому картону. Дайте клею высохнуть.</li>
+    <li>Попросите взрослого вырезать кости по внешним прямым линиям. Не разрезайте кость пополам.</li>
+    <li>Храните кости каждого набора отдельно в конверте.</li>
+  </ol>
+  <h2 id="fokusy">Пять задач и фокусов с домино</h2>
+<ol><li>Сколько половинок в полном наборе? <details><summary>Ответ</summary><p>28 · 2 = 56.</p></details></li><li>Сколько костей имеют хотя бы одну шестёрку? <details><summary>Ответ</summary><p>7: от 0–6 до 6–6.</p></details></li><li>Найдите дубль с 8 точками. <details><summary>Ответ</summary><p>4–4, ведь 4 + 4 = 8.</p></details></li><li>Можно ли положить все 28 костей в одну цепочку? <details><summary>Ответ</summary><p>Да. Каждое число встречается чётное число раз, и набор позволяет замкнуть цепочку. Один порядок значений: 0–0–1–1–2–0–3–1–4–0–5–1–6–2–2–3–3–4–2–5–3–6–4–4–5–5–6–6–0. Каждые два соседних числа обозначают одну кость.</p></details></li><li>Оля убрала все семь дублей. Сколько точек осталось на костях? <details><summary>Ответ</summary><p>На дублях 2 · (0 + 1 + 2 + 3 + 4 + 5 + 6) = 42 точки. Осталось 168 − 42 = 126.</p></details></li></ol>
+  <h2 id="oshibki">О чём спорят в домино</h2>
+  <p>Правила «Козла» различаются. Перед игрой договоритесь о цене дублей, последней кости базара и первом ходе. Здесь берут все кости с базара.</p>
+  <ul>
+    <li>Нельзя ставить кость 2–3 к концу 4: ни одна сторона не совпадает.</li>
+    <li>Кость можно повернуть. Если на концах цепочки 2 и 5, кость 2–5 подходит с двух сторон.</li>
+    <li>При рыбе не выигрывает автоматически тот, кто последним положил кость. Сначала посчитайте штраф.</li>
+    <li>Пустая половинка означает 0, а не любое число.</li>
+  </ul>
+  <h2 id="listy">Домино для печати – листы А4</h2>
+  <p>Здесь есть классические кости, цветные фигуры, цифры и точки, математические цепочки, памятка и задачи с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="domino-klassicheskoe"><a href="domino-klassicheskoe.pdf" download><img src="domino-klassicheskoe.webp" width="480" height="679" alt="Классическое домино 0–6 для печати: 28 костей с точками от нуля до шести, линии для резки" loading="lazy"><span>28 костей с точками</span></a></li>
+    <li id="domino-malyshi"><a href="domino-malyshi.pdf" download><img src="domino-malyshi.webp" width="480" height="679" alt="Крупное домино 0–3 с фигурами и цветами: десять крупных цветных костей с четырьмя фигурами" loading="lazy"><span>Цветные фигуры для малышей</span></a></li>
+    <li id="domino-cifry"><a href="domino-cifry.pdf" download><img src="domino-cifry.webp" width="480" height="679" alt="Домино с цифрами и точками: цифры от нуля до шести и соответствующие количества точек" loading="lazy"><span>Цифры и точки</span></a></li>
+    <li id="domino-slozhenie"><a href="domino-slozhenie.pdf" download><img src="domino-slozhenie.webp" width="480" height="679" alt="Математическое домино на сложение до 10: цепочка из десяти костей с суммами до десяти и ответами" loading="lazy"><span>Сложение до 10 с ответами</span></a></li>
+    <li id="domino-umnozhenie"><a href="domino-umnozhenie.pdf" download><img src="domino-umnozhenie.webp" width="480" height="679" alt="Математическое домино: таблица умножения 2–9: восемь наборов из девяти костей и ключи к цепочкам" loading="lazy"><span>8 цепочек на умножение и ответы</span></a></li>
+    <li id="domino-pravila"><a href="domino-pravila.pdf" download><img src="domino-pravila.webp" width="480" height="679" alt="Памятка по правилам домино «Козёл»: правила хода с рисунками костей, базар и штрафные очки" loading="lazy"><span>Памятка с правилами</span></a></li>
+    <li id="domino-zadachi"><a href="domino-zadachi.pdf" download><img src="domino-zadachi.webp" width="480" height="679" alt="Задачи с костями домино и ответы: семь задач на счёт, ход и штраф с отдельным листом решений" loading="lazy"><span>Семь задач с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько костей в обычном домино?</h3>
+  <p>28 костей, 7 из них – дубли.</p>
+  <h3>Сколько очков на всех костях?</h3>
+  <p>168 точек в наборе 0–6. Штраф в «Козле» считают отдельно.</p>
+  <h3>Можно ли играть вдвоём?</h3>
+  <p>Да. Возьмите по 7 костей, остальные 14 положите на базар.</p>
+  <h3>Что означает пустая половинка?</h3>
+  <p>Ноль. Она подходит только к другой пустой половинке.</p>
+  <h3>Когда возникает рыба?</h3>
+  <p>Когда никто не может продолжить цепочку и базар пуст.</p>
+  <h3>Как распечатать крупное детское домино?</h3>
+  <p>Выберите набор 0–3, фигуры или цвета и размер кости 80 × 40 мм. Скачайте PDF и печатайте в масштабе 100 %.</p>
+  <p>Рядом: <a href="../tablica-umnozheniya/">Таблица умножения</a>, <a href="../sostav-chisla/">Состав числа</a>, <a href="../sudoku/">Судоку</a>, <a href="../vyrezalki/">Вырезалки</a>.</p>
+  <div class="cta">
+    <p>Поделитесь домино с теми, кто любит настольные игры.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/domino-stranica.js"></script>
+</body>
+</html>

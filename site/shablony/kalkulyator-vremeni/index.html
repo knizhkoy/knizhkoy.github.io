@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор времени онлайн: сложить и вычесть часы и минуты | Книжкой</title>
+<meta name="description" content="Сложить и вычесть часы и минуты до 20 строк, посчитать время через полночь, перевести минуты в десятичные часы и заполнить табель с экспортом в PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vremeni/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vremeni/">
+<meta property="og:title" content="Калькулятор времени онлайн: сложить и вычесть часы и минуты">
+<meta property="og:description" content="Сложить и вычесть часы и минуты до 20 строк, посчитать время через полночь, перевести минуты в десятичные часы и заполнить табель с экспортом в PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-vremeni.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор времени онлайн: сложить и вычесть часы и минуты","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vremeni/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор времени онлайн: сложить и вычесть часы и минуты</h1>
+
+  <p>Впишите время в удобном виде: 2:45, 2 ч 45 мин, 1:20:30 или 90 мин. Ответ считается сразу в целых секундах – без перевода часов на летнее время и без учёта часовых поясов.</p>
+
+  <p class="sk-formula">1 ч = 60 мин = 3 600 с &nbsp;·&nbsp; 1 сутки = 24 ч = 86 400 с</p>
+
+  <p>Сразу к нужному: <a href="#slozhit">сложить и вычесть</a>, <a href="#mezhdu">сколько прошло</a>, <a href="#sdvig">который будет час</a>, <a href="#tabel">табель</a>, <a href="#perevod">перевод часов</a>, <a href="#trenazher">проверить себя</a>, <a href="#tablica-minut">минуты в часы</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="vremya">
+  <h2 id="slozhit">Сложить и вычесть время</h2>
+  <p>До 20 строк со знаком «+» или «−». Можно смешивать форматы записи.</p>
+  <div class="sostav">
+    <div id="vr-stroki"></div>
+    <p class="sostav-knopki"><button type="button" class="btn" id="vr-sl-add">Добавить строку</button> <button type="button" class="btn" id="vr-sl-clear">Очистить</button></p>
+    <div id="vr-sl-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="mezhdu">Сколько прошло от … до …</h2>
+  <p>Если время окончания меньше начала и даты не указаны, считается переход через полночь.</p>
+  <div class="sostav">
+    <div class="sk-dva"><label>Начало <input id="vr-m-ot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="22:30"></label><label>Конец <input id="vr-m-do" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="06:15"></label></div>
+    <div class="sk-dva" style="margin-top:8px"><label>Дата начала (по желанию) <input id="vr-m-dat-ot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" placeholder="ДД.ММ.ГГГГ"></label><label>Дата конца (по желанию) <input id="vr-m-dat-do" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" placeholder="ДД.ММ.ГГГГ"></label></div>
+    <div id="vr-m-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="sdvig">Который будет час</h2>
+  <p>Прибавьте или вычтите промежуток от заданного времени суток.</p>
+  <div class="sostav">
+    <div class="sk-tri"><label>Начальное время <input id="vr-s-nach" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="18:40"></label><label>Действие <select id="vr-s-znak"><option value="+" selected>через (+)</option><option value="−">раньше (−)</option></select></label><label>Промежуток <input id="vr-s-len" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7 ч 50 мин"></label></div>
+    <div id="vr-s-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="tabel">Табель рабочего времени</h2>
+  <p>Впишите приход, уход и обед в минутах. Можно посчитать оплату по ставке за час и скачать лист PDF.</p>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Дней в табеле <select id="vr-tab-dni"><option value="7" selected>7 дней</option><option value="31">31 день</option></select></label><label>Ставка за час, ₽ (по желанию) <input id="vr-stavka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal" placeholder="Например, 450"></label></div>
+    <div class="vrm-tab-wrap" tabindex="0" role="region" aria-label="Табель рабочего времени"><table class="vrm-tab"><thead><tr><th>День</th><th>Приход</th><th>Уход</th><th>Обед, мин</th><th>Часы</th></tr></thead><tbody id="vr-tab-body"></tbody></table></div>
+    <div id="vr-tab-otvet" class="sostav-otvet" role="status"></div>
+    <p class="sostav-knopki" style="margin-top:10px"><button type="button" class="btn primary" id="vr-tab-pdf">Скачать лист с расчётом</button></p>
+    <p id="vr-tab-note" class="hint" role="status"></p>
+  </div>
+
+  <h2 id="perevod">Перевод часов</h2>
+  <p>Введите десятичные часы (например 2,5) или запись вида 2 ч 15 мин.</p>
+  <div class="sostav">
+    <label>Сколько часов или времени <input id="vr-per-vvod" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,5"></label>
+    <div id="vr-per-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="trenazher">Проверьте себя</h2>
+  <p>Выберите тему и количество вопросов. После ответа откроется короткий разбор.</p>
+  <div class="sostav">
+    <div id="vr-tr-box">
+      <div class="sostav-vybor"><label>Тема <select id="tr-nabor"><option value="vse" selected>Всё вперемешку</option></select></label><label>Вопросов <select id="tr-skolko"><option value="5" selected>5</option><option value="10">10</option></select></label></div>
+      <p id="tr-schet" role="status"></p>
+      <div id="tr-pole"></div>
+      <p id="tr-vopros"></p>
+      <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+      <p id="tr-otvet" role="status"></p>
+      <div id="tr-itog" class="sostav-otvet" hidden></div>
+      <p class="sostav-knopki" id="tr-knopki"></p>
+    </div>
+  </div>
+  </div>
+
+  <h2 id="stolbik-plus">Как складывать часы и минуты столбиком</h2>
+  <p>Запишите часы под часами, минуты под минутами. Сначала сложите минуты. Если получилось 60 или больше, вычтите 60 и перенесите 1 в столбец часов.</p>
+  <p>Почему переносим 60, а не 100? В одном часе 60 минут, а не 100. Это шестидесятеричный счёт, как на циферблате.</p>
+  <p class="sk-formula">2 ч 45 мин + 1 ч 35 мин = 3 ч 80 мин = 4 ч 20 мин</p>
+
+  <h2 id="stolbik-minus">Как вычитать часы и минуты</h2>
+  <p>Сначала сравните минуты. Если верхних минут меньше, чем нижних, займите 1 час. Этот час превращается в 60 минут.</p>
+  <p>Пример: 5 ч 15 мин − 2 ч 40 мин. Занимаем час: остаётся 4 ч и 15 + 60 = 75 мин. Вычитаем: 4 − 2 = 2 ч, 75 − 40 = 35 мин. Ответ: 2 ч 35 мин.</p>
+
+  <h2 id="polnoch">Время через полночь</h2>
+  <p>Когда событие начинается вечером, а кончается утром, разбейте путь на две части: до 24:00 и после 00:00.</p>
+  <ol>
+    <li>Вычтите время начала из 24:00.</li>
+    <li>К полученному времени прибавьте время после полуночи.</li>
+  </ol>
+  <p>От 22:30 до 06:15: 24:00 − 22:30 = 1 ч 30 мин. Прибавляем 6 ч 15 мин – получается 7 ч 45 мин.</p>
+
+  <h2 id="tablica-minut">Минуты в десятичные часы</h2>
+  <p>В отчётах и зарплатных ведомостях часы часто записывают с запятой. Чтобы перевести минуты в доли часа, разделите их на 60. Знак «=» означает точное число, «≈» – округлённое до сотых.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets vr-tbl-uzk">
+    <thead><tr><th>Минуты</th><th>Доля часа</th><th>Десятичные часы</th></tr></thead>
+    <tbody>
+      <tr><td><b>5 мин</b></td><td>1/12</td><td>≈ 0,08 ч</td></tr>
+      <tr><td><b>10 мин</b></td><td>1/6</td><td>≈ 0,17 ч</td></tr>
+      <tr><td><b>15 мин</b></td><td>1/4</td><td>= 0,25 ч</td></tr>
+      <tr><td><b>20 мин</b></td><td>2/6</td><td>≈ 0,33 ч</td></tr>
+      <tr><td><b>25 мин</b></td><td>5/12</td><td>≈ 0,42 ч</td></tr>
+      <tr><td><b>30 мин</b></td><td>2/4</td><td>= 0,5 ч</td></tr>
+      <tr><td><b>35 мин</b></td><td>7/12</td><td>≈ 0,58 ч</td></tr>
+      <tr><td><b>40 мин</b></td><td>4/6</td><td>≈ 0,67 ч</td></tr>
+      <tr><td><b>45 мин</b></td><td>3/4</td><td>= 0,75 ч</td></tr>
+      <tr><td><b>50 мин</b></td><td>5/6</td><td>≈ 0,83 ч</td></tr>
+      <tr><td><b>55 мин</b></td><td>11/12</td><td>≈ 0,92 ч</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="edinicy">Сколько минут и секунд в часе, сутках, неделе и году</h2>
+  <p>Опорные числа для проверки расчётов:</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets vr-tbl-uzk">
+    <thead><tr><th>Величина</th><th>Минуты</th><th>Секунды</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 минута</b></td><td>1</td><td>60</td></tr>
+      <tr><td><b>1 час</b></td><td>60</td><td>3 600</td></tr>
+      <tr><td><b>1 сутки</b></td><td>1 440</td><td>86 400</td></tr>
+      <tr><td><b>1 неделя</b></td><td>10 080</td><td>604 800</td></tr>
+      <tr><td><b>Год (365 дн.)</b></td><td>525 600</td><td>31 536 000</td></tr>
+      <tr><td><b>Високосный (366 дн.)</b></td><td>527 040</td><td>31 622 400</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="rabota-obed">Часы работы и обед</h2>
+  <p>Чтобы узнать чистую длительность смены, найдите разность между уходом и приходом, а затем вычтите обед. Например, с 09:00 до 18:00 проходит 9 часов; минус 60 минут обеда – остаётся 8 часов (= 8,00 ч).</p>
+  <p>Для ночной смены (например, с 22:00 до 06:00) используйте правило перехода через полночь: 2 ч + 6 ч = 8 ч.</p>
+
+  <h2 id="zadachi">Задачи на время с решением</h2>
+  <h3>1. Урок</h3>
+  <p>Первый урок начинается в 08:30 и длится 45 минут. Перемена – 15 минут. Во сколько начнётся второй урок?</p>
+  <p><b>Решение:</b> 45 мин + 15 мин = 60 мин = 1 ч. 08:30 + 1 ч = 09:30. <b>Ответ:</b> 09:30.</p>
+  <h3>2. Поезд</h3>
+  <p>Поезд отправился в 22:40 и прибыл на следующий день в 06:15. Сколько времени он был в пути?</p>
+  <p><b>Решение:</b> До полуночи: 24:00 − 22:40 = 1 ч 20 мин. После полуночи: 6 ч 15 мин. Вместе: 1 ч 20 мин + 6 ч 15 мин = 7 ч 35 мин. <b>Ответ:</b> 7 ч 35 мин.</p>
+  <h3>3. Киносеанс</h3>
+  <p>Коля и Лена пришли на киносеанс, который начинается в 17:25. Фильм идёт 1 ч 55 мин. Во сколько он закончится?</p>
+  <p><b>Решение:</b> 17 ч 25 мин + 1 ч 55 мин = 18 ч 80 мин = 19 ч 20 мин. <b>Ответ:</b> 19:20.</p>
+  <h3>4. Кружок</h3>
+  <p>Занятие по рисованию у Кати длилось с 14:45 до 16:20. Сколько минут она рисовала?</p>
+  <p><b>Решение:</b> Занимаем час: 16:20 = 15 ч 80 мин. 15 ч 80 мин − 14 ч 45 мин = 1 ч 35 мин = 95 мин. <b>Ответ:</b> 95 мин (1 ч 35 мин).</p>
+  <h3>5. Дорога</h3>
+  <p>Миша выехал из дома в 07:50. До школы он шёл 18 минут, а затем 22 минуты ехал на автобусе. Успеет ли он к 08:30?</p>
+  <p><b>Решение:</b> 18 мин + 22 мин = 40 мин. 07:50 + 40 мин = 08:30. <b>Ответ:</b> Да, придёт ровно в 08:30.</p>
+  <h3>6. Пересчёт</h3>
+  <p>Петя отработал на практике 2 ч 15 мин. Запишите это время в десятичных часах для отчёта.</p>
+  <p><b>Решение:</b> 15 мин : 60 = 0,25 ч. Значит, 2 ч 15 мин = 2,25 ч. <b>Ответ:</b> 2,25 ч.</p>
+
+  <h2 id="tablica-excel">Как считать время в электронной таблице</h2>
+  <p>В Excel и Google Таблицах время хранится как доля суток: 1 час = 1/24, 1 минута = 1/1440. Введите 09:00 в ячейку A1 и 18:00 в B1.</p>
+  <ul>
+    <li>Длительность смены: =B1−A1 (для формата чч:мм).</li>
+    <li>Если смена идёт через полночь: =ОСТАТ(B1−A1;1).</li>
+    <li>Перевод результата в десятичные часы: =(B1−A1)*24 (формат ячейки – «Числовой»).</li>
+    <li>Сумма больше 24 часов: задайте формат [ч]:мм, иначе таблица сбросит каждые 24 часа в ноль.</li>
+  </ul>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Занимают 100 минут вместо 60 при вычитании в столбик.</li>
+    <li>Читают 2:30 как 2,3 часа. На самом деле 30 мин = 0,5 ч, поэтому 2:30 = 2,5 ч.</li>
+    <li>Путают обычное вычитание с переходом через полночь: от 23:00 до 01:00 проходит 2 часа, а не 22.</li>
+    <li>Забывают вычесть обеденный перерыв из общей длительности смены.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Шесть наборов А4: памятка, таблица минут, табель на месяц, задачи двух уровней, циферблаты и расписание дня.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-vremeni-pamyatka"><a href="kalkulyator-vremeni-pamyatka.pdf" download><img src="kalkulyator-vremeni-pamyatka.webp" width="480" height="679" alt="Памятка: счёт времени и перевод: сложение, вычитание с занятием часа, переход через полночь и доли часа" loading="lazy"><span>Памятка с правилами</span></a></li>
+    <li id="kalkulyator-vremeni-tablica"><a href="kalkulyator-vremeni-tablica.pdf" download><img src="kalkulyator-vremeni-tablica.webp" width="480" height="679" alt="Таблица: минуты в десятичные часы: минуты от 1 до 60 в долях часа, десятичных часах и секундах" loading="lazy"><span>Таблица минут и десятичных часов</span></a></li>
+    <li id="kalkulyator-vremeni-tabel"><a href="kalkulyator-vremeni-tabel.pdf" download><img src="kalkulyator-vremeni-tabel.webp" width="480" height="679" alt="Табель рабочего времени на месяц: таблица на 31 день с приходом, уходом, обедом и итогом часов" loading="lazy"><span>Табель на месяц (31 день)</span></a></li>
+    <li id="kalkulyator-vremeni-zadachi"><a href="kalkulyator-vremeni-zadachi.pdf" download><img src="kalkulyator-vremeni-zadachi.webp" width="480" height="679" alt="Задачи на время: два уровня: простые и сложные задачи на время с ответами" loading="lazy"><span>Задачи двух уровней с ответами</span></a></li>
+    <li id="kalkulyator-vremeni-ciferblaty"><a href="kalkulyator-vremeni-ciferblaty.pdf" download><img src="kalkulyator-vremeni-ciferblaty.webp" width="480" height="679" alt="Который час: циферблаты с ответами: впиши время по стрелкам и дорисуй стрелки на часах" loading="lazy"><span>Циферблаты: впиши и дорисуй</span></a></li>
+    <li id="kalkulyator-vremeni-raspisanie"><a href="kalkulyator-vremeni-raspisanie.pdf" download><img src="kalkulyator-vremeni-raspisanie.webp" width="480" height="679" alt="Расписание дня с подсчётом времени: режим дня с началом, концом и подсчётом длительности каждого дела" loading="lazy"><span>Расписание дня и итог</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему 1 ч 30 мин – это 1,5 ч, а не 1,3 ч?</h3>
+  <p>Потому что в часе 60 минут. 30 : 60 = 0,5 ч, а не 0,3 ч.</p>
+  <h3>Как записать 45 минут в десятичных часах?</h3>
+  <p>Разделите 45 на 60: получится ровно 0,75 ч.</p>
+  <h3>Как посчитать время от вечера до утра?</h3>
+  <p>Прибавьте к конечному времени 24 часа и вычтите начальное. Например, от 22:30 до 06:15 проходит 7 ч 45 мин.</p>
+  <h3>Учитывается ли перевод часов и смена поясов?</h3>
+  <p>Нет. Все расчёты идут по единому времени в целых секундах.</p>
+  <h3>Что делать, если в сумме минут вышло больше 60?</h3>
+  <p>Разделите минуты на 60: целая часть добавится к часам, остаток запишите в минуты.</p>
+  <h3>Как посчитать сумму за работу по табелю?</h3>
+  <p>Переведите итоговое время в десятичные часы и умножьте на ставку за час.</p>
+
+  <p>Рядом: <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../kalkulyator-dney/">калькулятор дней</a>, <a href="../taymer-onlayn/">таймер онлайн</a>, <a href="../rezhim-dnya-dlya-detey/">режим дня для детей</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу другу или коллеге.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/vremya-stranica.js"></script>
+</body>
+</html>

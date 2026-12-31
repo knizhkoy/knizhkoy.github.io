@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор матриц онлайн с решением по шагам | Книжкой</title>
+<meta name="description" content="Сложение, умножение, транспонирование, определитель, обратная матрица, ранг, степень и решение систем. Точные дроби, разбор по шагам и листы с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/matricy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/matricy/">
+<meta property="og:title" content="Калькулятор матриц онлайн с решением по шагам">
+<meta property="og:description" content="Сложение, умножение, транспонирование, определитель, обратная матрица, ранг, степень и решение систем. Точные дроби, разбор по шагам и листы с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-matricy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор матриц онлайн с решением","item":"https://xn--f1adebcpk.xn--p1ai/shablony/matricy/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор матриц онлайн с решением</h1>
+
+  <p>Введите матрицу до 5 × 5 и выберите действие. Получите точный ответ и решение по шагам. Десятичные дроби, например 1,5, и обыкновенные, например 2/3, тоже подходят.</p>
+
+<p class="sk-formula">AB: число столбцов A = числу строк B.</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#proverka">проверить себя</a>, <a href="#umnozhenie">умножение</a>, <a href="#opredelitel">определитель</a>, <a href="#obratnaya">обратная матрица</a>, <a href="#rang">ранг</a>, <a href="#sistemy">системы</a>, <a href="#listy">листы</a>.</p>
+
+<div id="matr">
+
+  <h2 id="kalkulyator">Вычисления с матрицами</h2>
+  <div class="sostav">
+<label>Действие <select id="mt-op"><option value="add">Сложить A + B</option><option value="sub">Вычесть A − B</option><option value="scale">Умножить на число</option><option value="mul">Умножить A · B</option><option value="transpose">Транспонировать</option><option value="det" selected>Определитель</option><option value="inverse">Обратная матрица</option><option value="rank">Ранг</option><option value="power">Степень</option><option value="gauss">Система: Гаусс</option><option value="cramer">Система: Крамер</option><option value="solveinv">Система: обратная матрица</option></select></label>
+<fieldset id="mt-a" class="matr-field"><legend>Матрица A</legend><div class="sk-dva"><label>Строки <select id="mt-ar"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>Столбцы <select id="mt-ac"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label></div><div class="matr-scroll"><div class="matr-grid" id="mt-grid-a"></div></div><details><summary>Вставить из таблицы</summary><label>Ячейки таблицы <textarea id="mt-text-a" rows="3" autocomplete="off"></textarea></label><button type="button" class="btn" id="mt-paste-a">Вставить</button><p id="mt-paste-error-a" role="status"></p></details></fieldset>
+<fieldset id="mt-b" class="matr-field"><legend>Матрица B</legend><div class="sk-dva"><label>Строки <select id="mt-br"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>Столбцы <select id="mt-bc"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label></div><div class="matr-scroll"><div class="matr-grid" id="mt-grid-b"></div></div><details><summary>Вставить из таблицы</summary><label>Ячейки таблицы <textarea id="mt-text-b" rows="3" autocomplete="off"></textarea></label><button type="button" class="btn" id="mt-paste-b">Вставить</button><p id="mt-paste-error-b" role="status"></p></details></fieldset>
+<label id="mt-number-label"><span id="mt-number-name">Множитель</span> <input type="text" id="mt-number" value="2" autocomplete="off"></label>
+<p class="sostav-knopki"><button type="button" class="btn primary" id="mt-example">Пример</button><button type="button" class="btn" id="mt-clear">Очистить</button></p>
+    <div id="mt-result" class="sostav-otvet" role="status"></div>
+  </div>
+  <p>Для системы уравнений в A впишите коэффициенты, а в B – один столбец правых частей. При вставке из электронной таблицы копируйте вместе с разделителями ячеек.</p>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+<p id="tr-schet"></p><div id="tr-pole"></div><p id="tr-vopros"></p><div id="tr-varianty" class="sostav-knopki"></div><p id="tr-otvet" role="status"></p><div id="tr-itog" hidden></div><p id="tr-knopki" class="sostav-knopki"></p>
+  </div>
+
+</div>
+
+  <h2 id="razmer">Что такое матрица</h2>
+  <p>Матрица – прямоугольная таблица чисел. Размер записывают так: число строк × число столбцов. В матрице [1 2 3; 4 5 6] две строки и три столбца, размер 2 × 3.</p>
+
+  <h2 id="slozhenie">Сложение и умножение на число</h2>
+  <p>Складывать и вычитать можно только матрицы одинакового размера. Складывают или вычитают элементы на одинаковых местах. При умножении на число каждый элемент умножают на это число.</p>
+  <p>A = [1 2; 3 4], B = [5 6; 7 8]. A + B = [6  8] [10  12]. 2A = [2  4] [6  8].</p>
+
+  <h2 id="umnozhenie">Как умножать матрицы</h2>
+  <p>Умножаем строку первой матрицы на столбец второй: попарно перемножаем числа и складываем. Для A размера m × n и B размера n × p произведение имеет размер m × p.</p>
+  <p>Для этих же матриц AB = [19  22] [43  50]: первый элемент равен 1 · 5 + 2 · 7 = 19. BA = [23  34] [31  46]. Значит, AB не всегда равно BA.</p>
+
+  <h2 id="transponirovanie">Транспонирование и степень</h2>
+  <p>При транспонировании строки становятся столбцами. A в степени 3 означает A · A · A. Для степени нужна квадратная матрица. Нулевая степень – единичная матрица.</p>
+
+  <h2 id="opredelitel">Определитель второго и третьего порядка</h2>
+  <p>Для матрицы [a b; c d] определитель равен ad − bc. Например, det A = 1 · 4 − 2 · 3 = −2.</p>
+  <p>Для матрицы [a b c; d e f; g h i] правило треугольников: aei + bfg + cdh − ceg − bdi − afh. Например, для [1 2 3; 0 1 4; 5 6 0] определитель равен 1.</p>
+  <ul>
+    <li>При перестановке двух строк определитель меняет знак.</li>
+    <li>При умножении строки на число определитель умножается на это число.</li>
+    <li>При прибавлении к строке другой строки, умноженной на число, определитель не меняется.</li>
+    <li>Определитель треугольной матрицы равен произведению диагональных элементов.</li>
+  </ul>
+
+  <h2 id="obratnaya">Обратная матрица</h2>
+  <p>Обратная матрица A⁻¹ существует, если квадратная матрица A имеет ненулевой определитель. Для [a b; c d] меняем местами a и d, меняем знаки b и c и делим всё на ad − bc. Для A получаем [−2  1] [3/2  −1/2].</p>
+  <p>Для матрицы 3 × 3 используем метод Гаусса–Жордана: приписываем справа единичную матрицу, меняем строки, делим ведущий элемент и зануляем остальные элементы столбца. Для [1 2 3; 0 1 4; 5 6 0] результат [−24  18  5] [20  −15  −4] [−5  4  1].</p>
+  <ul>
+    <li>Исходная матрица. [1  2  3  1  0  0] [0  1  4  0  1  0] [5  6  0  0  0  1]</li>
+    <li>Из строки 3 вычитаем строку 1, умноженную на 5. [1  2  3  1  0  0] [0  1  4  0  1  0] [0  −4  −15  −5  0  1]</li>
+    <li>Из строки 1 вычитаем строку 2, умноженную на 2. [1  0  −5  1  −2  0] [0  1  4  0  1  0] [0  −4  −15  −5  0  1]</li>
+    <li>Из строки 3 вычитаем строку 2, умноженную на −4. [1  0  −5  1  −2  0] [0  1  4  0  1  0] [0  0  1  −5  4  1]</li>
+    <li>Из строки 1 вычитаем строку 3, умноженную на −5. [1  0  0  −24  18  5] [0  1  4  0  1  0] [0  0  1  −5  4  1]</li>
+    <li>Из строки 2 вычитаем строку 3, умноженную на 4. [1  0  0  −24  18  5] [0  1  0  20  −15  −4] [0  0  1  −5  4  1]</li>
+    <li>Слева получилась единичная матрица, справа – обратная. [−24  18  5] [20  −15  −4] [−5  4  1]</li>
+  </ul>
+
+  <h2 id="rang">Ранг матрицы</h2>
+  <p>Ранг – число ведущих элементов в ступенчатой форме матрицы. У [1 2; 2 4] вторая строка вдвое больше первой. После вычитания удвоенной первой строки она становится нулевой. Ранг равен 1.</p>
+
+  <h2 id="sistemy">Решение системы уравнений тремя способами</h2>
+  <p>Возьмём 2x + y = 5 и x − y = 1. Матрица A = [2 1; 1 −1], B = [5; 1].</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Способ</th><th>Решение</th></tr></thead>
+    <tbody>
+      <tr><td>Гаусс</td><td>Складываем уравнения: 3x = 6, x = 2, y = 1.</td></tr>
+      <tr><td>Крамер</td><td>D = −3, Dx = −6, Dy = −3. Делим Dx и Dy на D.</td></tr>
+      <tr><td>Через обратную</td><td>Умножаем A⁻¹ на B, получаем столбец [2; 1].</td></tr>
+    </tbody>
+  </table></div>
+  <p>Все три способа дают x, y: 2, 1; 2, 1; 2, 1. Метод Гаусса также показывает, есть ли бесконечно много решений или нет ни одного.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают число строк со столбцами.</li>
+    <li>Перемножают числа на одинаковых местах вместо строки на столбец.</li>
+    <li>Меняют порядок матриц при умножении.</li>
+    <li>Считают определитель прямоугольной матрицы.</li>
+    <li>Делят на ноль при поиске обратной матрицы.</li>
+    <li>Вычисляют с округлением до завершения решения.</li>
+  </ul>
+
+  <h2 id="listy">Матрицы: задания для печати</h2>
+  <p>Памятка, пять наборов заданий с отдельными ответами и ходом решения.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="matricy-pamyatka"><a href="matricy-pamyatka.pdf" download><img src="matricy-pamyatka.webp" width="480" height="679" alt="Матрицы: памятка с формулами: правила операций с матрицами" loading="lazy"><span>Формулы и правила</span></a></li>
+    <li id="matricy-deystviya"><a href="matricy-deystviya.pdf" download><img src="matricy-deystviya.webp" width="480" height="679" alt="Действия с матрицами: сумма, множитель и произведение" loading="lazy"><span>Вычисления с матрицами</span></a></li>
+    <li id="matricy-opredeliteli"><a href="matricy-opredeliteli.pdf" download><img src="matricy-opredeliteli.webp" width="480" height="679" alt="Определители: два уровня: два уровня определителей и ответы" loading="lazy"><span>Определители второго и третьего порядка</span></a></li>
+    <li id="matricy-obratnaya"><a href="matricy-obratnaya.pdf" download><img src="matricy-obratnaya.webp" width="480" height="679" alt="Обратная матрица: задания: поиск обратной матрицы методом Гаусса" loading="lazy"><span>Обратная матрица</span></a></li>
+    <li id="matricy-sistemy"><a href="matricy-sistemy.pdf" download><img src="matricy-sistemy.webp" width="480" height="679" alt="Решение систем матрицами: Гаусс, Крамер, обратная матрица" loading="lazy"><span>Три метода решения систем</span></a></li>
+    <li id="matricy-proverka"><a href="matricy-proverka.pdf" download><img src="matricy-proverka.webp" width="480" height="679" alt="Проверочная работа по матрицам: ранг, степень, транспонирование" loading="lazy"><span>Проверь себя</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как записывать размер?</h3>
+  <p>Сначала строки, затем столбцы.</p>
+  <h3>Что такое единичная матрица?</h3>
+  <p>Квадратная матрица с единицами на главной диагонали и нулями вне неё.</p>
+  <h3>Можно ли умножить любые две матрицы?</h3>
+  <p>Нет. Число столбцов первой должно совпасть с числом строк второй.</p>
+  <h3>Что значит det A = 0?</h3>
+  <p>Квадратная матрица A не имеет обратной.</p>
+  <h3>Чем метод Гаусса отличается от Крамера?</h3>
+  <p>Гаусс преобразует строки. Крамер использует определители и требует ненулевого определителя A.</p>
+  <h3>Как считается десятичный ответ?</h3>
+  <p>Точные дроби округляются до четырёх знаков после запятой, если точная десятичная запись длиннее.</p>
+
+  <p>Рядом: <a href="../sistema-uravneniy/">системы уравнений</a>, <a href="../vektory/">векторы</a>, <a href="../drobi/">дроби</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу для повторения.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/matr-stranica.js"></script>
+</body>
+</html>

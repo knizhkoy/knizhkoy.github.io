@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор обоев: сколько рулонов на комнату | Книжкой</title>
+<meta name="description" content="Посчитайте обои по полосам с учётом раппорта, запаса и проёмов. Таблица рулонов 0,53 и 1,06 м, расчёт краски, плитки, ламината и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/raschet-oboev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/raschet-oboev/">
+<meta property="og:title" content="Калькулятор обоев: сколько рулонов на комнату">
+<meta property="og:description" content="Посчитайте обои по полосам с учётом раппорта, запаса и проёмов. Таблица рулонов 0,53 и 1,06 м, расчёт краски, плитки, ламината и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-raschet-oboev.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор обоев: сколько рулонов на комнату","item":"https://xn--f1adebcpk.xn--p1ai/shablony/raschet-oboev/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор обоев: сколько рулонов на комнату</h1>
+
+  <p>Впишите размеры комнаты, высоту потолка и выберите рулон – ответ меняется сразу. Расчёт идёт по полосам, а не по площади, поэтому обрезки и стыковка рисунка не потеряются.</p>
+
+  <p class="sk-formula">полос = периметр : ширина рулона (вверх) · рулонов = полос : полос из рулона (вверх)</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">обои</a>, <a href="#kraska">краска</a>, <a href="#plitka">плитка</a>, <a href="#laminat">ламинат и плинтус</a>, <a href="#kak-schitat">как посчитать</a>, <a href="#tablica">таблица рулонов</a>, <a href="#rapport">повтор рисунка</a>, <a href="#proemy">окна и двери</a>, <a href="#oshibki">где ошибаются</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="oboi">
+  <h2 id="kalkulyator">Калькулятор обоев по полосам</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Как задать стены <select id="ob-rezhim"><option value="komnata" selected>длина и ширина комнаты</option><option value="steny">длина каждой стены</option></select></label><label>Высота потолка, м <input id="ob-vysota" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,7"></label></div>
+    <div id="ob-blok-komnata" class="sk-polya sk-p2"><label>Длина комнаты, м <input id="ob-dlina" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4"></label><label>Ширина комнаты, м <input id="ob-shirina" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div>
+    <div id="ob-blok-steny" hidden><label>Длины стен через пробел, м <input id="ob-steny" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4 3 4 3"></label></div>
+    <div class="sostav-vybor" style="margin-top:10px"><label>Размер рулона <select id="ob-rulon"><option value="053x10">0,53 × 10 м (узкий)</option><option value="106x10" selected>1,06 × 10 м (широкий)</option><option value="106x25">1,06 × 25 м (большой)</option><option value="svoy">Свой размер рулона</option></select></label><label>Запас на полосу, см <input id="ob-zapas" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label></div>
+    <div id="ob-blok-svoy" class="sk-polya sk-p2" hidden><label>Ширина рулона, м <input id="ob-rw" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,53"></label><label>Длина рулона, м <input id="ob-rl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label></div>
+    <div class="sostav-vybor" style="margin-top:10px"><label>Совмещение рисунка <select id="ob-sovm"><option value="bez" selected>Без подгона (свободное)</option><option value="pryamoy">Прямое совмещение</option><option value="sdvig">Со сдвигом (наполовину)</option></select></label><div id="ob-rapport-wrap" hidden><label>Повтор (раппорт), см <input id="ob-rapport" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="64"></label></div></div>
+    <div class="sk-polya sk-p3" style="margin-top:10px"><label>Окон, шт. <input id="ob-okna-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1"></label><label>Ширина окна, м <input id="ob-okno-w" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,4"></label><label>Высота окна, м <input id="ob-okno-h" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,5"></label></div>
+    <div class="sk-polya sk-p3"><label>Дверей, шт. <input id="ob-dveri-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1"></label><label>Ширина двери, м <input id="ob-dver-w" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,8"></label><label>Высота двери, м <input id="ob-dver-h" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label></div>
+    <label class="ob-gal"><input id="ob-vychet" type="checkbox"> Вычитать целые полосы в проёмах окон и дверей</label>
+    <div id="ob-otvet" class="sostav-otvet" role="status"></div>
+    <p class="sostav-knopki" style="margin-top:10px"><button type="button" class="btn primary" id="ob-pdf-btn">Скачать лист с расчётом (PDF)</button></p>
+    <p id="ob-pdf-status" class="hint" role="status"></p>
+  </div>
+  <p><span class="hint">Дробную часть пишите через запятую: 2,7 или 1,06.</span></p>
+
+  <h2 id="kraska">Расчёт краски</h2>
+  <div class="sostav">
+    <div class="sk-polya sk-p3"><label>Площадь, м² <input id="ob-kr-s" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="18"></label><label>Слоёв <input id="ob-kr-sloi" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><label>Расход, м²/л <input id="ob-kr-rashod" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="9"></label></div>
+    <div class="sk-polya sk-p2"><label>Банка, л <input id="ob-kr-banka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,5"></label><label>Запас, % <input id="ob-kr-zapas" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label></div>
+    <div id="ob-kr-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="plitka">Расчёт плитки</h2>
+  <div class="sostav">
+    <div class="sk-polya sk-p2"><label>Длина участка, м <input id="ob-pl-d" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label><label>Ширина участка, м <input id="ob-pl-sh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,5"></label></div>
+    <div class="sk-polya sk-p3"><label>Длина плитки, см <input id="ob-pl-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30"></label><label>Ширина плитки, см <input id="ob-pl-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30"></label><label>Шов, мм <input id="ob-pl-shov" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2"></label></div>
+    <div class="sk-polya sk-p3"><label>Раскладка <select id="ob-pl-rask"><option value="pryam" selected>Прямая</option><option value="diag">По диагонали</option></select></label><label>Запас, % <input id="ob-pl-zapas" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label><label>Штук в упаковке <input id="ob-pl-upak" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="11"></label></div>
+    <div id="ob-pl-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="laminat">Расчёт ламината и плинтуса</h2>
+  <div class="sostav">
+    <div class="sk-polya sk-p2"><label>Длина комнаты, м <input id="ob-lm-d" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4"></label><label>Ширина комнаты, м <input id="ob-lm-sh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3"></label></div>
+    <div class="sk-polya sk-p3"><label>Длина доски, мм <input id="ob-lm-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1200"></label><label>Ширина доски, мм <input id="ob-lm-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="200"></label><label>Досок в упаковке <input id="ob-lm-upak" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8"></label></div>
+    <div class="sk-polya sk-p3"><label>Запас, % <input id="ob-lm-zapas" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label><label>Ширина двери, м <input id="ob-lm-dver" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,8"></label><label>Длина плинтуса, м <input id="ob-lm-plintus" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,5"></label></div>
+    <div id="ob-lm-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="kak-schitat">Как посчитать обои самому по полосам</h2>
+  <p>Площадь стен разделить на площадь рулона – ошибка. На потолке и у пола остаются обрезки, а рисунок приходится совмещать. Поэтому обои считают целыми полосами.</p>
+  <ol>
+    <li>Сложите длины всех стен – это периметр комнаты.</li>
+    <li>Разделите периметр на ширину рулона и округлите вверх: столько полос понадобится.</li>
+    <li>К высоте стены прибавьте запас на подрезку (обычно 10 см) и шаг рисунка, если нужна стыковка.</li>
+    <li>Разделите длину рулона на длину полосы и округлите вниз: столько целых полос выйдет из рулона.</li>
+    <li>Разделите общее число полос на полосы из одного рулона и округлите вверх.</li>
+  </ol>
+  <p><b>Пример.</b> Комната 4 × 3 м, высота 2,7 м, широкие обои 1,06 × 10 м без подгона, запас 10 см. Периметр = (4 + 3) · 2 = 14 м. Полос: 14 : 1,06 ≈ 13,21 → 14 шт. Длина полосы: 2,7 + 0,1 = 2,8 м. Из рулона: 10 : 2,8 ≈ 3,57 → 3 полосы. Рулонов: 14 : 3 ≈ 4,67 → 5 шт. (с запасным – 6 шт.).</p>
+
+  <h2 id="tablica">Таблица рулонов по периметру и высоте</h2>
+  <p>Рулон длиной 10 м, без подгона рисунка, запас 10 см на каждую полосу, окна и двери не вычитаются.</p>
+  <h3>Узкие обои (0,53 × 10 м)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ob-tbl">
+    <thead><tr><th>Перим.</th><th>2,5 м</th><th>2,7 м</th><th>3,0 м</th></tr></thead>
+    <tbody>
+      <tr><td><b>10 м</b></td><td>7</td><td>7</td><td>7</td></tr>
+      <tr><td><b>12 м</b></td><td>8</td><td>8</td><td>8</td></tr>
+      <tr><td><b>14 м</b></td><td>9</td><td>9</td><td>9</td></tr>
+      <tr><td><b>16 м</b></td><td>11</td><td>11</td><td>11</td></tr>
+      <tr><td><b>18 м</b></td><td>12</td><td>12</td><td>12</td></tr>
+      <tr><td><b>20 м</b></td><td>13</td><td>13</td><td>13</td></tr>
+      <tr><td><b>22 м</b></td><td>14</td><td>14</td><td>14</td></tr>
+      <tr><td><b>24 м</b></td><td>16</td><td>16</td><td>16</td></tr>
+      <tr><td><b>26 м</b></td><td>17</td><td>17</td><td>17</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Широкие обои (1,06 × 10 м)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ob-tbl">
+    <thead><tr><th>Перим.</th><th>2,5 м</th><th>2,7 м</th><th>3,0 м</th></tr></thead>
+    <tbody>
+      <tr><td><b>10 м</b></td><td>4</td><td>4</td><td>4</td></tr>
+      <tr><td><b>12 м</b></td><td>4</td><td>4</td><td>4</td></tr>
+      <tr><td><b>14 м</b></td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><td><b>16 м</b></td><td>6</td><td>6</td><td>6</td></tr>
+      <tr><td><b>18 м</b></td><td>6</td><td>6</td><td>6</td></tr>
+      <tr><td><b>20 м</b></td><td>7</td><td>7</td><td>7</td></tr>
+      <tr><td><b>22 м</b></td><td>7</td><td>7</td><td>7</td></tr>
+      <tr><td><b>24 м</b></td><td>8</td><td>8</td><td>8</td></tr>
+      <tr><td><b>26 м</b></td><td>9</td><td>9</td><td>9</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="rapport">Повтор рисунка и знаки на этикетке</h2>
+  <p>Раппорт – расстояние в сантиметрах, через которое узор повторяется. Чем больше раппорт, тем больше уходит в обрезки при подгонке соседних полос.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ob-tbl">
+    <thead><tr><th>Знак</th><th>Что означает</th></tr></thead>
+    <tbody>
+      <tr><td><b>Без подгона</b></td><td>Рисунок не нужно совмещать, полосы клеят в любом порядке.</td></tr>
+      <tr><td><b>Прямая стыковка</b></td><td>Одинаковые элементы соседних полос ставят на одном уровне.</td></tr>
+      <tr><td><b>Сдвиг рисунка</b></td><td>Узор соседней полосы смещают на половину шага (например, 64/32 см).</td></tr>
+      <tr><td><b>Встречная поклейка</b></td><td>Каждую вторую полосу разворачивают на 180°.</td></tr>
+      <tr><td><b>Клей на стену</b></td><td>Клей наносят на стену, а не на полотно (обычно флизелин).</td></tr>
+      <tr><td><b>Клей на обои</b></td><td>Клей наносят на оборот полосы и дают ей пропитаться.</td></tr>
+      <tr><td><b>Моющиеся</b></td><td>Поверхность можно аккуратно протирать влажной губкой.</td></tr>
+      <tr><td><b>Светостойкие</b></td><td>Цвет не выгорает на солнце в обычной комнате.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Всегда проверяйте номер партии на рулонах: оттенок у одного и того же артикула из разных партий может заметно отличаться.</p>
+
+  <h2 id="proemy">Окна и двери: вычитать или нет</h2>
+  <p>При счёте по полосам вычитать площадь окна нельзя: над окном и под ним всё равно клеят обои. Вычитают только те целые полосы, которые целиком попадают в проём двери или широкого окна. Безопаснее сначала считать без вычета, а короткие куски над проёмами выкроить из остатков рулонов.</p>
+
+  <h2 id="shirina-oboev">Широкие и узкие обои</h2>
+  <ul>
+    <li><b>Узкие (0,53 × 10 м).</b> Проще клеить одному и удобнее обходить углы и батареи, но стыков в два раза больше.</li>
+    <li><b>Широкие (1,06 × 10 м).</b> Вдвое меньше швов и быстрее поклейка, но на кривых стенах сложнее выровнять первую полосу.</li>
+    <li><b>Большие (1,06 × 25 м).</b> Экономичнее по остаткам: из 25 м выходит больше целых полос, чем из двух с половиной рулонов по 10 м.</li>
+  </ul>
+
+  <h2 id="kley">Сколько нужно клея</h2>
+  <p>Точный расход указан на пачке. Ориентир для обычной пачки 250 г (на 25–30 м² стен): одной упаковки обычно хватает на 5 узких рулонов (0,53 × 10 м) или на 3 широких (1,06 × 10 м). Если обои тяжёлые или стены сильно впитывают влагу, берите клей с запасом на одну пачку.</p>
+
+  <h2 id="pro-krasku">Как считают краску</h2>
+  <p>Площадь стен или потолка умножают на число слоёв и делят на расход из инструкции (сколько квадратных метров покрывает один литр). К полученному числу прибавляют 10% запаса и округляют до целых банок вверх.</p>
+
+  <h2 id="pro-plitku">Как считают плитку</h2>
+  <p>К длине и ширине одной плитки прибавляют ширину шва. Площадь стены или пола делят на площадь плитки со швом, округляют вверх и добавляют запас: 10% для прямой раскладки, 15% для диагональной.</p>
+
+  <h2 id="pro-laminat">Как считают ламинат и плинтус</h2>
+  <p>Площадь пола умножают на запас (обычно 5–10%) и делят на площадь одной упаковки, округляя вверх. Для плинтуса из периметра вычитают ширину дверного проёма и делят на длину одной планки (часто 2,5 м).</p>
+
+  <h2 id="zamery">Как правильно измерить комнату</h2>
+  <ol>
+    <li>Измерьте каждую стену отдельно вверху и внизу – при неровных углах берите большее число.</li>
+    <li>Проверьте высоту потолка в каждом углу: перепад даже 3–4 см съест запас на подрезку.</li>
+    <li>Запишите ширину и высоту окон и дверей, а также ширину наличников и радиаторных ниш.</li>
+  </ol>
+
+  <h2 id="zadacha">Задача для 5–6 класса: ремонт в комнате</h2>
+  <p><b>Условие.</b> Света помогает Коле рассчитать обои для комнаты 4 × 3 м и высотой 2,5 м. Выбрали узкие рулоны 0,53 × 10 м без подгона рисунка и без запаса на подрезку. Сколько рулонов нужно купить?</p>
+  <p><b>Решение.</b> Периметр стен: (4 + 3) · 2 = 14 м. Число полос: 14 : 0,53 ≈ 26,4 → округляем вверх, нужно 27 полос. Из одного рулона: 10 : 2,5 = 4 целых полосы. Число рулонов: 27 : 4 = 6,75 → округляем вверх, нужно 7 рулонов.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Делят площадь стен на площадь рулона и получают на 1–2 рулона меньше, чем нужно.</li>
+    <li>Округляют число полос из рулона вверх вместо вниз – из остатка 1,2 м целую полосу 2,7 м не склеить.</li>
+    <li>Забывают добавить повтор рисунка (раппорт) и запас на подрезку у пола и потолка.</li>
+    <li>Берут рулоны из разных партий – полосы отличаются по тону.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати: замеры, таблица и задачи</h2>
+  <p>Четыре набора формата А4: бланк замеров комнаты, таблица рулонов, памятка со знаками на этикетке и проект «Ремонт в комнате» с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="raschet-oboev-blank-zamerov"><a href="raschet-oboev-blank-zamerov.pdf" download><img src="raschet-oboev-blank-zamerov.webp" width="480" height="679" alt="Бланк замеров комнаты для расчёта обоев: таблица стен, окон, дверей и этикетки рулона" loading="lazy"><span>Бланк замеров комнаты</span></a></li>
+    <li id="raschet-oboev-tablica-rulonov"><a href="raschet-oboev-tablica-rulonov.pdf" download><img src="raschet-oboev-tablica-rulonov.webp" width="480" height="679" alt="Таблица рулонов по периметру и высоте: сколько рулонов 0,53 и 1,06 м нужно на комнату 10–26 м" loading="lazy"><span>Таблица рулонов 0,53 и 1,06 м</span></a></li>
+    <li id="raschet-oboev-pamyatka-znaki"><a href="raschet-oboev-pamyatka-znaki.pdf" download><img src="raschet-oboev-pamyatka-znaki.webp" width="480" height="679" alt="Памятка: знаки на этикетке обоев: восемь главных значков маркировки обоев с пояснениями" loading="lazy"><span>Памятка: знаки на этикетке</span></a></li>
+    <li id="raschet-oboev-proekt-remont"><a href="raschet-oboev-proekt-remont.pdf" download><img src="raschet-oboev-proekt-remont.webp" width="480" height="679" alt="Проект «Ремонт в комнате» для 5–6 класса с ответами: шесть задач про обои, краску, плитку и ламинат с решениями" loading="lazy"><span>Проект «Ремонт» с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему нужно считать полосами, а не площадью?</h3>
+  <p>Из остатка рулона длиной 1,5 м нельзя сделать целую полосу высотой 2,7 м, а рисунок требует смещения. Счёт по полосам сразу учитывает эти обрезки.</p>
+  <h3>Сколько сантиметров закладывать на подрезку?</h3>
+  <p>Обычно берут 10 см на полосу (по 5 см сверху и снизу). Если пол или потолок заметно кривые, лучше добавить 15 см.</p>
+  <h3>Надо ли покупать один запасной рулон?</h3>
+  <p>Да, если обои редкие или с крупным рисунком: один рулон спасает при ошибке при поклейке и для мелкого ремонта позже.</p>
+  <h3>В чём разница между прямым совмещением и сдвигом?</h3>
+  <p>При прямом рисунке соседние полосы ставят на одном уровне. При сдвиге (например, 64/32 см) каждую следующую полосу смещают на половину шага.</p>
+  <h3>Влияет ли ширина двери на расход обоев?</h3>
+  <p>Только если в проём попадает целая полоса от пола до потолка. Остальные участки над и под окном всё равно оклеивают.</p>
+  <h3>Какой запас брать для плитки и ламината?</h3>
+  <p>Для прямой раскладки обычно 10% (для ламината бывает 5–7%), для диагональной – 15%.</p>
+
+  <p>Рядом: <a href="../formuly-ploshchadey/">формулы площадей</a>, <a href="../perimetr-i-ploshchad/">периметр и площадь</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу тем, кто делает ремонт.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/oboi-stranica.js"></script>
+</body>
+</html>

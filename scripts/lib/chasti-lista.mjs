@@ -25,13 +25,13 @@ export function tablica(x, y, shir, vys, stroki, { size = 4, levyy = [0], shapka
   return { chasti: out, niz: q };
 }
 /** Лист заданий: zad – [[вопрос, ответ], …]; otvety – напечатать ответы вместо строчек для решения. */
-export function zadaniya(nazv, pod, zad, { otvety = false, strok = 2, size = 4.4, verh = 38, shag = 9 } = {}) {
+export function zadaniya(nazv, pod, zad, { otvety = false, strok = 2, size = 4.4, verh = 38, shag = 9, shir = 186 } = {}) {
   const out = [...zagolovok(otvety ? `${nazv}: ответы` : nazv, otvety ? '' : pod)]; let y = verh;
   zad.forEach(([q, o], i) => {
-    const a = abzac(`${i + 1}. ${q}`, 12, y, 186, size); out.push(...a.chasti); y = a.niz;
-    if (otvety) { const b = abzac(o, 18, y + 1, 180, size, { zhirno: true, c: OTV }); out.push(...b.chasti); y = b.niz + 4; } else { for (let k = 0; k < strok; k++) out.push(liniya(18, y + 5 + k * shag, 198, y + 5 + k * shag, 0.2, '#888')); y += 5 + strok * shag; }
+    const a = abzac(`${i + 1}. ${q}`, 12, y, shir, size); out.push(...a.chasti); y = a.niz;
+    if (otvety) { const b = abzac(o, 18, y + 1, shir - 6, size, { zhirno: true, c: OTV }); out.push(...b.chasti); y = b.niz + 4; } else { for (let k = 0; k < strok; k++) out.push(liniya(18, y + 5 + k * shag, 198, y + 5 + k * shag, 0.2, '#888')); y += 5 + strok * shag; }
   });
-  if (y > 288 && shag > 7) return zadaniya(nazv, pod, zad, { otvety, strok, size, verh, shag: shag - 0.4 });
+  if (y > 288 && shag > 7) return zadaniya(nazv, pod, zad, { otvety, strok, size, verh, shag: shag - 0.4, shir });
   if (y > 288) throw new Error(`${nazv}: задания не помещаются, низ ${y.toFixed(0)}`);
   return out;
 }

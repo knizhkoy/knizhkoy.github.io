@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Транслит онлайн: русский текст латиницей и обратно | Книжкой</title>
+<meta name="description" content="Транслит русского текста латиницей и обратно: правила загранпаспорта, ГОСТ и адреса сайта. Таблица русских букв, запись имён, исправление раскладки.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/transliteraciya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/transliteraciya/">
+<meta property="og:title" content="Транслит онлайн: русский текст латиницей и обратно">
+<meta property="og:description" content="Транслит русского текста латиницей и обратно: правила загранпаспорта, ГОСТ и адреса сайта. Таблица русских букв, запись имён, исправление раскладки.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-transliteraciya.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Транслит онлайн: русский текст латиницей и обратно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/transliteraciya/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Транслит онлайн: русский текст латиницей и обратно</h1>
+  <p>Введите текст, выберите правила и получите запись латинскими или русскими буквами. Три помощника работают в браузере и не отправляют введённые данные.</p>
+  <p class="sk-formula">Транслит меняет буквы, а не смысл: привет → privet.</p>
+  <p>Сразу к нужному: <a href="#translit">транслит</a>, <a href="#zagranpasport">ФИО для паспорта</a>, <a href="#raskladka">раскладка</a>, <a href="#bukvy">таблица букв</a>, <a href="#imena">имена</a>, <a href="#listy">листы</a>.</p>
+<div id="translit" class="ym-hide-content ym-disable-keys">
+  <div class="sostav">
+<div class="sostav-vybor"><label>Направление <select id="tl-dir"><option value="forward" selected>Русский → латиница</option><option value="back">Латиница → русский</option></select></label><label>Правила <select id="tl-mode"><option value="obychn" selected>Простой транслит</option><option value="pas">Загранпаспорт (ИКАО)</option><option value="gost">ГОСТ 7.79-2000, система Б</option><option value="url">Адрес страницы сайта</option></select></label></div>
+<label>Текст (до 20 000 знаков)<textarea id="tl-text" class="ym-hide-content ym-disable-keys" maxlength="20000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="5">Привет, Коля!</textarea></label>
+<label>Результат<textarea id="tl-result" class="ym-hide-content ym-disable-keys" readonly autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="5"></textarea></label>
+<p class="sostav-knopki"><button type="button" class="btn" id="tl-copy">Скопировать</button><button type="button" class="btn" id="tl-swap">Поменять местами</button></p><p id="tl-message" role="status" class="hint"></p>
+  </div>
+  <h2 id="zagranpasport">Имя и фамилия в загранпаспорте</h2>
+  <p>Введите ФИО русскими буквами. Результат по таблице ИКАО. Если нужен прежний вариант написания имени или фамилии, можно подать заявление с подтверждающим документом. Решение принимает орган, выдающий паспорт.</p>
+  <div class="sostav">
+<label>ФИО <input id="tl-fio" class="ym-hide-content ym-disable-keys" type="text" value="Игорь" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<p id="tl-fio-result" class="sk-itogo" role="status"></p>
+<button type="button" class="btn" id="tl-fio-copy">Скопировать</button>
+<p id="tl-fio-note" role="status"></p>
+  </div>
+  <h2 id="raskladka">Исправить раскладку</h2>
+  <p>Если вы набрали русское слово на английской клавиатуре, поменяйте раскладку.</p>
+  <div class="sostav">
+<label>Раскладка <select id="tl-kb-dir"><option value="ru" selected>Английская → русская</option><option value="en">Русская → английская</option></select></label>
+<label>Текст<textarea id="tl-kb-text" class="ym-hide-content ym-disable-keys" maxlength="20000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="5">ghbdtn</textarea></label>
+<label>Результат<textarea id="tl-kb-result" class="ym-hide-content ym-disable-keys" readonly autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="5"></textarea></label>
+<button type="button" class="btn" id="tl-kb-copy">Скопировать</button>
+<p id="tl-kb-note" role="status"></p>
+  </div>
+</div>
+  <h2 id="bukvy">Таблица транслитерации русских букв</h2>
+  <p>Паспорт – таблица ИКАО. ГОСТ – система Б стандарта 7.79-2000. Адрес сайта – выбранная здесь простая схема без знаков.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets translit-bukvy">
+    <thead><tr><th>Буква</th><th>Паспорт</th><th>ГОСТ</th><th>Сайт</th></tr></thead>
+    <tbody>
+      <tr><td>А</td><td>A</td><td>a</td><td>a</td></tr>
+      <tr><td>Б</td><td>B</td><td>b</td><td>b</td></tr>
+      <tr><td>В</td><td>V</td><td>v</td><td>v</td></tr>
+      <tr><td>Г</td><td>G</td><td>g</td><td>g</td></tr>
+      <tr><td>Д</td><td>D</td><td>d</td><td>d</td></tr>
+      <tr><td>Е</td><td>E</td><td>e</td><td>e</td></tr>
+      <tr><td>Ё</td><td>E</td><td>yo</td><td>yo</td></tr>
+      <tr><td>Ж</td><td>ZH</td><td>zh</td><td>zh</td></tr>
+      <tr><td>З</td><td>Z</td><td>z</td><td>z</td></tr>
+      <tr><td>И</td><td>I</td><td>i</td><td>i</td></tr>
+      <tr><td>Й</td><td>I</td><td>j</td><td>y</td></tr>
+      <tr><td>К</td><td>K</td><td>k</td><td>k</td></tr>
+      <tr><td>Л</td><td>L</td><td>l</td><td>l</td></tr>
+      <tr><td>М</td><td>M</td><td>m</td><td>m</td></tr>
+      <tr><td>Н</td><td>N</td><td>n</td><td>n</td></tr>
+      <tr><td>О</td><td>O</td><td>o</td><td>o</td></tr>
+      <tr><td>П</td><td>P</td><td>p</td><td>p</td></tr>
+      <tr><td>Р</td><td>R</td><td>r</td><td>r</td></tr>
+      <tr><td>С</td><td>S</td><td>s</td><td>s</td></tr>
+      <tr><td>Т</td><td>T</td><td>t</td><td>t</td></tr>
+      <tr><td>У</td><td>U</td><td>u</td><td>u</td></tr>
+      <tr><td>Ф</td><td>F</td><td>f</td><td>f</td></tr>
+      <tr><td>Х</td><td>KH</td><td>x</td><td>kh</td></tr>
+      <tr><td>Ц</td><td>TS</td><td>c / cz</td><td>ts</td></tr>
+      <tr><td>Ч</td><td>CH</td><td>ch</td><td>ch</td></tr>
+      <tr><td>Ш</td><td>SH</td><td>sh</td><td>sh</td></tr>
+      <tr><td>Щ</td><td>SHCH</td><td>shh</td><td>shch</td></tr>
+      <tr><td>Ъ</td><td>IE</td><td>``</td><td>–</td></tr>
+      <tr><td>Ы</td><td>Y</td><td>y`</td><td>y</td></tr>
+      <tr><td>Ь</td><td>–</td><td>`</td><td>–</td></tr>
+      <tr><td>Э</td><td>E</td><td>e`</td><td>e</td></tr>
+      <tr><td>Ю</td><td>IU</td><td>yu</td><td>yu</td></tr>
+      <tr><td>Я</td><td>IA</td><td>ya</td><td>ya</td></tr>
+    </tbody>
+  </table></div>
+  <p>В ГОСТ буква Ц передаётся как c перед i, e, y, j; в остальных случаях используется cz. Символ ` – обратная кавычка. В столбцах «Паспорт» и «Сайт» тире означает, что знак пропускается.</p>
+  <h2 id="pasport">Транслит для загранпаспорта</h2>
+  <p>В паспорте Е, Ё и Э передаются буквой E, И и Й – I. Мягкий знак пропускается, твёрдый знак передаётся как IE. Ю – IU, Я – IA.</p>
+  <p>Например, IGOR – Игорь. Если паспорт уже выдан, ориентируйтесь на его написание.</p>
+  <h2 id="bilet">Для банковской карты и билета</h2>
+  <p>Имя в билете пишите латиницей точно как в действующем паспорте. Для карты следуйте правилам банка и сверяйте написание с документом.</p>
+  <h2 id="adres">Для сайта и имён файлов</h2>
+  <p>В режиме адреса сайта буквы становятся строчными, а пробелы и знаки – дефисами. Например, «Лесная тропа!» → lesnaya-tropa. Для имени файла расширение добавьте отдельно: .pdf, .jpg.</p>
+  <h2 id="pisma">Для писем и адреса доставки за границу</h2>
+  <p>Для адреса доставки сохраните написание, которое требует почта или магазин. Укажите страну, город, улицу, дом и индекс. Транслитерация не переводит названия и не заменяет проверку адреса.</p>
+  <h2 id="imena">Как пишутся имена в загранпаспорте</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets translit-imena">
+    <thead><tr><th>Имя</th><th>Латиницей</th></tr></thead>
+    <tbody>
+      <tr><td>Александр</td><td>ALEKSANDR</td></tr>
+      <tr><td>Алексей</td><td>ALEKSEI</td></tr>
+      <tr><td>Анатолий</td><td>ANATOLII</td></tr>
+      <tr><td>Андрей</td><td>ANDREI</td></tr>
+      <tr><td>Аркадий</td><td>ARKADII</td></tr>
+      <tr><td>Арсений</td><td>ARSENII</td></tr>
+      <tr><td>Артём</td><td>ARTEM</td></tr>
+      <tr><td>Борис</td><td>BORIS</td></tr>
+      <tr><td>Вадим</td><td>VADIM</td></tr>
+      <tr><td>Валентин</td><td>VALENTIN</td></tr>
+      <tr><td>Валерий</td><td>VALERII</td></tr>
+      <tr><td>Василий</td><td>VASILII</td></tr>
+      <tr><td>Виктор</td><td>VIKTOR</td></tr>
+      <tr><td>Виталий</td><td>VITALII</td></tr>
+      <tr><td>Владимир</td><td>VLADIMIR</td></tr>
+      <tr><td>Владислав</td><td>VLADISLAV</td></tr>
+      <tr><td>Геннадий</td><td>GENNADII</td></tr>
+      <tr><td>Георгий</td><td>GEORGII</td></tr>
+      <tr><td>Глеб</td><td>GLEB</td></tr>
+      <tr><td>Григорий</td><td>GRIGORII</td></tr>
+      <tr><td>Александра</td><td>ALEKSANDRA</td></tr>
+      <tr><td>Алёна</td><td>ALENA</td></tr>
+      <tr><td>Анастасия</td><td>ANASTASIIA</td></tr>
+      <tr><td>Анна</td><td>ANNA</td></tr>
+      <tr><td>Валентина</td><td>VALENTINA</td></tr>
+      <tr><td>Валерия</td><td>VALERIIA</td></tr>
+      <tr><td>Варвара</td><td>VARVARA</td></tr>
+      <tr><td>Вера</td><td>VERA</td></tr>
+      <tr><td>Виктория</td><td>VIKTORIIA</td></tr>
+      <tr><td>Галина</td><td>GALINA</td></tr>
+      <tr><td>Екатерина</td><td>EKATERINA</td></tr>
+      <tr><td>Елена</td><td>ELENA</td></tr>
+      <tr><td>Елизавета</td><td>ELIZAVETA</td></tr>
+      <tr><td>Ирина</td><td>IRINA</td></tr>
+      <tr><td>Ксения</td><td>KSENIIA</td></tr>
+      <tr><td>Лидия</td><td>LIDIIA</td></tr>
+      <tr><td>Любовь</td><td>LIUBOV</td></tr>
+      <tr><td>Ольга</td><td>OLGA</td></tr>
+      <tr><td>Светлана</td><td>SVETLANA</td></tr>
+      <tr><td>Юлия</td><td>IULIIA</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="sistemy">Почему систем несколько</h2>
+  <p>Для паспорта важно единое написание, для ГОСТ – передача кириллицы по стандарту, для сайта – короткий адрес. Одно имя может иметь разные варианты записи.</p>
+  <h2 id="raznica">Транслит и перевод – разные вещи</h2>
+  <p>Слово «дом» можно записать как dom. Перевод на английский – house. Транслитерация оставляет русское слово, перевод передаёт смысл.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают Ё и Й в разных системах. Для паспорта используйте его таблицу.</li>
+    <li>Считают обратный транслит точным. Сочетание shch может означать щ или шч, а y – ы или й.</li>
+    <li>Вставляют в билет результат калькулятора вместо написания из паспорта.</li>
+    <li>Путают транслит с исправлением раскладки: ghbdtn – это ошибка клавиатуры, а не запись звуков.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Таблица букв, список имён, задания на шифрование и расшифровку с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="transliteraciya-bukvy"><a href="transliteraciya-bukvy.pdf" download><img src="transliteraciya-bukvy.webp" width="480" height="679" alt="Таблица транслитерации 33 русских букв: Два листа букв по паспорту, ГОСТ и схеме сайта" loading="lazy"><span>Таблица букв, 2 листа</span></a></li>
+    <li id="transliteraciya-imena"><a href="transliteraciya-imena.pdf" download><img src="transliteraciya-imena.webp" width="480" height="679" alt="60 имён латиницей для загранпаспорта: Два листа имён латиницей по ИКАО" loading="lazy"><span>Имена, 2 листа</span></a></li>
+    <li id="transliteraciya-shifr"><a href="transliteraciya-shifr.pdf" download><img src="transliteraciya-shifr.webp" width="480" height="679" alt="Задания зашифруй и расшифруй по ГОСТ: Два уровня шифрования слов и листы ответов" loading="lazy"><span>Зашифруй слова, 4 листа</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли перевести текст с английского?</h3>
+  <p>Нет. Помощник заменяет буквы, но не переводит слова.</p>
+  <h3>Почему не восстанавливается буква Ё?</h3>
+  <p>В паспортной системе Е, Ё и Э записываются одинаково. Однозначного обратного перевода нет.</p>
+  <h3>Как пишется Щ?</h3>
+  <p>В паспорте SHCH, в системе Б ГОСТ shh, в простом транслите здесь sch.</p>
+  <h3>Можно ли изменить написание в паспорте?</h3>
+  <p>Можно подать заявление с документом, подтверждающим прежнее написание. Решение принимает орган, выдающий паспорт.</p>
+  <h3>Что делать со знаками в адресе сайта?</h3>
+  <p>Выберите режим адреса страницы: ненужные знаки станут дефисами.</p>
+  <h3>Как исправить ошибочную раскладку?</h3>
+  <p>Вставьте текст в третий помощник и выберите нужное направление.</p>
+  <h2 id="istochniki">Источники</h2>
+  <ul>
+    <li><a href="https://www.kdmid.ru/cons/passports/regulatory-framework/">МИД: действующие правила оформления паспортов</a></li>
+    <li><a href="https://www.kdmid.ru/cons/passports/list-of-documents-required-for-registration-of-foreign-passports/">МИД: документы и прежнее написание имени</a></li>
+    <li><a href="https://www.icao.int/publications/documents/9303_p3_cons_en.pdf#page=35">ИКАО Doc 9303, часть 3, таблица 6B</a></li>
+    <li><a href="https://protect.gost.ru/gost/details/b8b907b5-25ea-4fca-8e05-1eb35d0b75ef">Росстандарт: ГОСТ 7.79-2000</a></li>
+  </ul>
+  <p>Рядом: <a href="../alfavit/">Русский алфавит</a>, <a href="../angliyskiy-alfavit/">Английский алфавит</a>, <a href="../foneticheskiy-razbor/">Фонетический разбор</a>.</p>
+  <div class="cta">
+    <p>Распечатайте таблицы букв и разгадайте слова.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/translit-stranica.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор штрихкодов бесплатно: EAN-13, Code 128 | Книжкой</title>
+<meta name="description" content="Создайте штрихкод EAN-13, EAN-8, UPC-A, Code 128, Code 39 или ITF-14. Проверьте контрольную цифру, скачайте PNG, SVG, PDF или лист этикеток для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/generator-shtrih-kodov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/generator-shtrih-kodov/">
+<meta property="og:title" content="Генератор штрихкодов бесплатно: EAN-13, Code 128">
+<meta property="og:description" content="Создайте штрихкод EAN-13, EAN-8, UPC-A, Code 128, Code 39 или ITF-14. Проверьте контрольную цифру, скачайте PNG, SVG, PDF или лист этикеток для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-generator-shtrih-kodov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Генератор штрихкодов онлайн бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/generator-shtrih-kodov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Генератор штрихкодов онлайн бесплатно</h1>
+  <p>Сделайте штрихкод для товара, склада или коробки. Скачайте картинку или PDF с этикетками на А4.</p>
+  <p class="sk-formula">Введите данные → проверьте код → скачайте и распечатайте.</p>
+  <p>Сразу к нужному: <a href="#shtrih">генератор</a>, <a href="#etiketki">этикетки А4</a>, <a href="#termo">термопринтер</a>, <a href="#kontrol">контрольная цифра</a>, <a href="#listy">листы</a>.</p>
+<div id="shtrih" class="ym-hide-content ym-disable-keys">  <div class="sostav">
+<label>Вид штрихкода <select id="sh-type"><option value="ean13" selected>EAN-13</option><option value="ean8">EAN-8</option><option value="upca">UPC-A</option><option value="code128">Code 128</option><option value="code39">Code 39</option><option value="itf14">ITF-14</option></select></label>
+<label>Цифры или текст<input id="sh-data" type="text" value="460123456789" autocomplete="off" spellcheck="false" maxlength="200"></label>
+<div class="sostav-vybor"><label>Ширина узкой полосы, мм<input id="sh-module" type="text" value="0,33" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label>Масштаб, %<input id="sh-scale" type="text" value="100" autocomplete="off" spellcheck="false" inputmode="decimal"></label></div>
+<div class="sostav-vybor"><label>Высота полос, мм<input id="sh-height" type="text" value="23" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label>Текст над кодом<input id="sh-caption" type="text" value="" autocomplete="off" spellcheck="false" maxlength="100"></label></div>
+<label class="shtrih-check"><input type="checkbox" id="sh-digits" checked> Подписать цифры или текст под кодом</label>
+<div class="sostav-otvet"><p id="sh-result" role="status"></p><div id="sh-preview"></div><p id="sh-warning" class="hint" role="status"></p></div>
+<label>Разрешение PNG <select id="sh-dpi"><option value="300" selected>300 dpi</option><option value="600">600 dpi</option></select></label>
+<p id="sh-png-result" class="hint"></p>
+<p class="shtrih-buttons"><button id="sh-png" class="btn primary" type="button">Скачать PNG</button><button id="sh-svg" class="btn" type="button">SVG</button><button id="sh-pdf" class="btn" type="button">PDF</button></p>
+<p class="hint">Белые поля вокруг полос сохраняются всегда. Данные обрабатываются на вашем устройстве.</p>
+<h3 id="etiketki">Лист этикеток А4</h3>
+<label>Сетка <select id="sh-grid"><option value="3x8" selected>3 × 8</option><option value="4x10">4 × 10</option><option value="5x13">5 × 13</option><option value="custom">Своя сетка</option></select></label>
+<div id="sh-custom" hidden><div class="sostav-vybor"><label>Столбцы<input id="sh-grid-cols" type="text" value="3" autocomplete="off" spellcheck="false" inputmode="numeric"></label><label>Строки<input id="sh-grid-rows" type="text" value="8" autocomplete="off" spellcheck="false" inputmode="numeric"></label></div><div class="sostav-vybor"><label>Ширина этикетки, мм<input id="sh-grid-width" type="text" value="64" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label>Высота этикетки, мм<input id="sh-grid-height" type="text" value="32" autocomplete="off" spellcheck="false" inputmode="decimal"></label></div><div class="sostav-vybor"><label>Поле слева, мм<input id="sh-grid-left" type="text" value="6" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label>Поле справа, мм<input id="sh-grid-right" type="text" value="6" autocomplete="off" spellcheck="false" inputmode="decimal"></label></div><div class="sostav-vybor"><label>Поле сверху, мм<input id="sh-grid-top" type="text" value="10" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label>Поле снизу, мм<input id="sh-grid-bottom" type="text" value="10" autocomplete="off" spellcheck="false" inputmode="decimal"></label></div><div class="sostav-vybor"><label>Зазор между столбцами, мм<input id="sh-grid-gapX" type="text" value="2" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label>Зазор между строками, мм<input id="sh-grid-gapY" type="text" value="2" autocomplete="off" spellcheck="false" inputmode="decimal"></label></div></div>
+<label>Что печатать <select id="sh-fill"><option value="same" selected>Одинаковые этикетки</option><option value="list">По списку</option></select></label>
+<div id="sh-listbox" hidden><label>Введите до 200 строк: код; подпись<textarea id="sh-list" rows="5" maxlength="61000" spellcheck="false" autocomplete="off">460123456789;Товар 1
+460123456780;Товар 2</textarea></label><p class="hint">Одна строка – одна этикетка. Если листов несколько, PDF содержит все.</p></div>
+<label>Начать с этикетки №<input id="sh-start" type="text" value="1" autocomplete="off" spellcheck="false" inputmode="numeric"></label>
+<p id="sh-label-result" role="status"></p><button id="sh-label-pdf" type="button" class="btn primary">Скачать лист этикеток PDF</button>
+<h3 id="termo">Этикетка для термопринтера</h3>
+<label>Размер этикетки, мм <select id="sh-thermal"><option value="58x40" selected>58 × 40</option><option value="40x30">40 × 30</option><option value="30x20">30 × 20</option></select></label>
+<p id="sh-thermal-result" role="status"></p><button id="sh-thermal-pdf" type="button" class="btn">Скачать этикетку PDF</button>
+  </div></div>
+  <h2 id="vybor">Какой штрихкод выбрать</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets shtrih-table">
+    <thead><tr><th>Код</th><th>Для чего</th></tr></thead>
+    <tbody>
+      <tr><td>EAN-13</td><td>Товары, 13 цифр</td></tr>
+      <tr><td>EAN-8</td><td>Маленькая упаковка, 8 цифр</td></tr>
+      <tr><td>UPC-A</td><td>Товары, 12 цифр</td></tr>
+      <tr><td>Code 128</td><td>Склад, цифры и латиница</td></tr>
+      <tr><td>Code 39</td><td>Склад, цифры и заглавная латиница</td></tr>
+      <tr><td>ITF-14</td><td>Групповая упаковка, 14 цифр</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="ean">Из чего состоит EAN-13</h2>
+  <p>Под полосами напечатано 13 цифр. Первые цифры входят в префикс GS1, который связан с организацией GS1, выдавшей номер. Они не показывают страну производства.</p>
+  <p>Префикс предприятия и номер товара внутри него имеют разную длину. Последняя цифра – контрольная. Она нужна, чтобы заметить ошибку в номере.</p>
+  <h2 id="kontrol">Как посчитать контрольную цифру вручную</h2>
+  <p>Возьмём первые 12 цифр: 460123456789.</p>
+  <ol>
+    <li>Сложите цифры на нечётных местах слева: 4 + 0 + 2 + 4 + 6 + 8 = 24.</li>
+    <li>Сложите цифры на чётных местах: 6 + 1 + 3 + 5 + 7 + 9 = 31.</li>
+    <li>Умножьте вторую сумму на 3: 31 · 3 = 93.</li>
+    <li>Сложите: 24 + 93 = 117.</li>
+    <li>До следующего десятка не хватает 3. Контрольная цифра – 3.</li>
+  </ol>
+  <p class="sk-formula">Получился номер 4601234567893.</p>
+  <p>Если сумма уже кратна 10, контрольная цифра равна 0.</p>
+  <h2 id="razmer">Размеры и белые поля</h2>
+  <p>Стандартная ширина узкой полосы EAN-13 – 0,33 мм. Для обычной розницы применяют масштаб 80–200%. При масштабе 100% полная ширина кода с белыми полями составляет 37,29 мм.</p>
+  <p>Белое поле EAN-13 слева – 11 узких полос, справа – 7. Не обрезайте эти поля. Если этикетка слишком мала, выберите другую или измените размеры с учётом требований к коду.</p>
+  <h2 id="pechat">Как печатать штрихкод</h2>
+  <ul>
+    <li>Печатайте на белой матовой бумаге чёрными чернилами.</li>
+    <li>В настройках принтера выбирайте фактический размер, без подгонки под страницу.</li>
+    <li>Для PNG используйте 300 или 600 dpi. Полосы занимают целое число точек. Фактическая ширина немного отличается из-за округления.</li>
+    <li>Для чёткой печати выбирайте SVG или PDF. Проверьте один отпечаток перед печатью всей партии.</li>
+  </ul>
+  <h2 id="telefon">Как проверить код телефоном</h2>
+  <p>Откройте приложение для чтения штрихкодов. Наведите камеру на весь код, захватив белые поля. Сверьте считанный номер с исходным.</p>
+  <p>Чтение телефона не заменяет проверку качества товарного кода специальным прибором.</p>
+  <h2 id="nomer">Можно ли придумать номер самому</h2>
+  <p>Для собственного склада можно придумать уникальный внутренний код. Для продажи товара через торговую сеть нужен согласованный с ней номер. Официальные номера GTIN распределяются по правилам GS1.</p>
+  <p>Генератор проверяет написание и контрольную цифру, но не выдаёт номера и не подтверждает право на товарный код.</p>
+  <h2 id="qr">Штрихкод и QR-код</h2>
+  <p>Обычный штрихкод состоит из полос и хранит небольшой номер или короткий текст. QR-код состоит из квадратных клеток, в нём помещается больше данных, например ссылка.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают цифры или теряют начальный ноль.</li>
+    <li>Придумывают чужой товарный номер вместо получения своего.</li>
+    <li>Печатают код слишком низким, закрывают или обрезают белые поля.</li>
+    <li>Уменьшают PDF при печати, хотя размеры уже заданы в миллиметрах.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Разберите устройство EAN-13, потренируйтесь считать контрольную цифру и распечатайте пустую сетку этикеток.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="generator-shtrih-kodov-pamyatka"><a href="generator-shtrih-kodov-pamyatka.pdf" download><img src="generator-shtrih-kodov-pamyatka.webp" width="480" height="679" alt="Как устроен штрихкод EAN-13: полосы, цифры, пояснения к структуре номера" loading="lazy"><span>Памятка: EAN-13</span></a></li>
+    <li id="generator-shtrih-kodov-kontrol"><a href="generator-shtrih-kodov-kontrol.pdf" download><img src="generator-shtrih-kodov-kontrol.webp" width="480" height="679" alt="Найди контрольную цифру штрихкода: десять номеров без последней цифры, ответы отдельно" loading="lazy"><span>10 задач на контрольную цифру</span></a></li>
+    <li id="generator-shtrih-kodov-setka"><a href="generator-shtrih-kodov-setka.pdf" download><img src="generator-shtrih-kodov-setka.webp" width="480" height="679" alt="Пустая сетка этикеток 3 на 8: 24 прямоугольника с линиями разреза" loading="lazy"><span>Сетка этикеток 3 × 8</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему не принимается последняя цифра?</h3>
+  <p>Она не совпала с расчётной контрольной цифрой. Проверьте весь номер.</p>
+  <h3>Можно ли добавить текст?</h3>
+  <p>Да. Введите подпись над кодом. Она не изменяет закодированные данные.</p>
+  <h3>Что будет с нулём в начале номера?</h3>
+  <p>Он сохранится. Ввод обрабатывается как строка, а не число.</p>
+  <h3>Как пропустить уже использованные этикетки?</h3>
+  <p>Укажите номер первой свободной этикетки. Нумерация идёт слева направо и сверху вниз.</p>
+  <h3>Чем PNG отличается от SVG?</h3>
+  <p>PNG состоит из пикселей, а SVG сохраняет чёткие полосы при увеличении.</p>
+  <h3>Куда отправляются данные?</h3>
+  <p>Никуда. Генерация кода и файла идёт в браузере на вашем устройстве.</p>
+  <p>Рядом: <a href="../generator-sluchaynyh-chisel/">Генератор случайных чисел</a>, <a href="../prostye-chisla/">Простые числа</a>.</p>
+  <div class="cta">
+    <p>Сохраните страницу, чтобы делать новые штрихкоды.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/shtrih-stranica.js"></script>
+</body>
+</html>

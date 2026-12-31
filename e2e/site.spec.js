@@ -5385,6 +5385,182 @@ test('школьная страница: генератор паролей', asy
   await expect(page.locator('#pr-estimate').first()).toContainText('встречается часто');
 });
 
+test('школьная страница: калькулятор матриц', async ({ page }) => {
+  await page.goto('shablony/matricy/'); await expect(page.locator('#matr')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mt-result').first()).toContainText('Ответ: −2');
+  await page.locator('#mt-op').first().selectOption('mul');
+  await expect(page.locator('#mt-result').first()).toContainText('19');
+  await page.locator('#mt-op').first().selectOption('gauss');
+  await page.locator('#mt-example').first().click();
+  await expect(page.locator('#mt-result').first()).toContainText('Единственное решение');
+});
+
+test('школьная страница: морской бой', async ({ page }) => {
+  await page.goto('shablony/morskoy-boy/'); await expect(page.locator('#morboy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mb-count').first()).toContainText('10 из 10');
+  await page.locator('#mb-clear').first().click();
+  await expect(page.locator('#mb-count').first()).toContainText('0 из 10');
+  await page.locator('#mb-auto').first().click();
+  await expect(page.locator('#mb-count').first()).toContainText('10 из 10');
+  await page.locator('#mb-start').first().click();
+  await expect(page.locator('#mb-status').first()).toContainText('Ваш ход');
+});
+
+test('школьная страница: транслит онлайн', async ({ page }) => {
+  await page.goto('shablony/transliteraciya/'); await expect(page.locator('#translit')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#tl-fio-result').first()).toContainText('IGOR');
+  await page.locator('#tl-fio').first().fill('Илья');
+  await expect(page.locator('#tl-fio-result').first()).toContainText('ILIA');
+  await page.locator('#tl-swap').first().click();
+  await expect(page.locator('#tl-message').first()).toContainText('Обратный результат');
+});
+
+test('школьная страница: генератор штрихкодов', async ({ page }) => {
+  await page.goto('shablony/generator-shtrih-kodov/'); await expect(page.locator('#shtrih')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#sh-result').first()).toContainText('EAN-13: 4601234567893');
+  await page.locator('#sh-data').first().fill('400638133393');
+  await expect(page.locator('#sh-result').first()).toContainText('EAN-13: 4006381333931');
+  await page.locator('#sh-data').first().fill('4006381333930');
+  await expect(page.locator('#sh-result').first()).toContainText('Должна быть 1');
+});
+
+test('школьная страница: домино для печати и игры', async ({ page }) => {
+  await page.goto('shablony/domino/'); await expect(page.locator('#domino')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#dm-info').first()).toContainText('28 костей');
+  await page.locator('#dm-range').first().selectOption('3');
+  await expect(page.locator('#dm-info').first()).toContainText('10 костей');
+  await page.locator('#dm-size').first().selectOption('80');
+  await expect(page.locator('#dm-info').first()).toContainText('80 × 40 мм');
+  await page.locator('#dm-format').first().selectOption('clock');
+  await expect(page.locator('#dm-preview').first()).toContainText('Домино: Часы');
+});
+
+test('школьная страница: калькулятор времени', async ({ page }) => {
+  await page.goto('shablony/kalkulyator-vremeni/'); await expect(page.locator('#vremya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vr-sl-otvet').first()).toContainText('4 ч');
+  await page.locator('#vr-m-ot').first().fill('22:30');
+  await page.locator('#vr-m-do').first().fill('06:15');
+  await expect(page.locator('#vr-m-otvet').first()).toContainText('7 ч 45 мин');
+  await page.locator('#vr-per-vvod').first().fill('2,5');
+  await expect(page.locator('#vr-per-otvet').first()).toContainText('150 мин');
+});
+
+test('школьная страница: сколько лет: калькулятор возраста', async ({ page }) => {
+  await page.goto('shablony/skolko-let/'); await expect(page.locator('#let')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#lt-otvet').first()).toContainText('10 000 дней');
+  await page.locator('#lt-dr').first().fill('1995');
+  await expect(page.locator('#lt-otvet').first()).toContainText('Если день рождения уже был');
+  await page.locator('#lt-dr').first().fill('29.02.2020');
+  await page.locator('#lt-p29').first().selectOption('feb28');
+  await expect(page.locator('#lt-otvet').first()).toContainText('28 февраля');
+  await page.locator('#lt-let').first().fill('25');
+  await expect(page.locator('#lt-otvet3').first()).toContainText('Год рождения');
+});
+
+test('школьная страница: сколько грамм в ложке и стакане', async ({ page }) => {
+  await page.goto('shablony/skolko-gramm-v-lozhke/'); await expect(page.locator('#lozhka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#lz-gramm').first()).toContainText('12,8');
+  await page.locator('#lz-mera').first().selectOption('s200');
+  await page.locator('#lz-prod').first().selectOption('voda');
+  await expect(page.locator('#lz-gramm').first()).toContainText('200');
+  await page.locator('#lz-mera').first().selectOption('ch');
+  await page.locator('#lz-kol').first().fill('2');
+  await page.locator('#lz-prod').first().selectOption('sahar');
+  await page.locator('#lz-gorka').first().check();
+  await expect(page.locator('#lz-ot-rez').first()).toContainText('10 ст. л.');
+});
+
+test('школьная страница: колесо фортуны онлайн', async ({ page }) => {
+  await page.goto('shablony/koleso-fortuny/'); await expect(page.locator('#koleso')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kf-otvet').first()).toContainText('Нажмите «Крутить»');
+  await page.locator('#kf-bez-dvizh').first().check();
+  await page.locator('#kf-krutit').first().click();
+  await expect(page.locator('#kf-otvet').first()).toContainText('Выпало:');
+  await page.locator('#kf-kom-btn').first().click();
+  await expect(page.locator('#kf-kom-otvet').first()).toContainText('Команда 1');
+  await page.locator('#kf-test-1000').first().click();
+  await expect(page.locator('#kf-test-otvet').first()).toContainText('1000 честных запусков');
+});
+
+test('школьная страница: калькулятор онлайн', async ({ page }) => {
+  await page.goto('shablony/kalkulyator-onlayn/'); await expect(page.locator('#kalk')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kl-result').first()).toContainText('= 6');
+  await page.locator('#kl-input').first().fill('200+10%');
+  await expect(page.locator('#kl-result').first()).toContainText('= 220');
+  await page.locator('#kl-mode').first().selectOption('fraction');
+  await page.locator('#kl-input').first().fill('1/3+1/6');
+  await expect(page.locator('#kl-result').first()).toContainText('= 1/2');
+  await page.locator('#kl-order').first().click();
+  await expect(page.locator('#kl-steps').first()).toContainText('0,5');
+});
+
+test('школьная страница: кредитный калькулятор', async ({ page }) => {
+  await page.goto('shablony/kreditnyy-kalkulyator/'); await expect(page.locator('#kredit')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kr-result').first()).toContainText('10 661,85');
+  await page.locator('#kr-kind').first().selectOption('diff');
+  await expect(page.locator('#kr-result').first()).toContainText('11 200,00');
+  await page.locator('#kr-annual').first().fill('0');
+  await expect(page.locator('#kr-result').first()).toContainText('10 000,00');
+});
+
+test('школьная страница: шахматы', async ({ page }) => {
+  await page.goto('shablony/shahmaty/'); await expect(page.locator('#shahm')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#sm-rule').first()).toContainText('Конь ходит буквой Г');
+  await page.locator('#sm-piece').first().selectOption('R');
+  await expect(page.locator('#sm-rule').first()).toContainText('Ладья ходит');
+});
+
+test('школьная страница: русские шашки', async ({ page }) => {
+  await page.goto('shablony/shashki/'); await expect(page.locator('#shashk')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#ss-turn').first()).toContainText('Белые ходят');
+  await page.locator('#ss-mode').first().selectOption('local');
+  await page.locator('#ss-board [data-cell=\'42\']').first().click();
+  await page.locator('#ss-board [data-cell=\'35\']').first().click();
+  await expect(page.locator('#ss-last').first()).toContainText('c3–d4');
+  await page.locator('#ss-undo').first().click();
+  await expect(page.locator('#ss-last').first()).toContainText('ещё не было');
+});
+
+test('школьная страница: расчёт обоев', async ({ page }) => {
+  await page.goto('shablony/raschet-oboev/'); await expect(page.locator('#oboi')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#ob-itog-rul').first()).toContainText('5 шт.');
+  await page.locator('#ob-rulon').first().selectOption('053x10');
+  await expect(page.locator('#ob-itog-rul').first()).toContainText('9 шт.');
+  await page.locator('#ob-sovm').first().selectOption('pryamoy');
+  await expect(page.locator('#ob-itog-rul').first()).toContainText('14 шт.');
+});
+
+test('школьная страница: правила волейбола', async ({ page }) => {
+  await page.goto('shablony/pravila-voleybola/'); await expect(page.locator('#voley')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vl-info').first()).toContainText('Зона 1 (подача)');
+  await page.locator('#vl-btn-perehod').first().click();
+  await page.locator('#vl-perehod-sled').first().click();
+  await expect(page.locator('#vl-perehod-txt').first()).toContainText('Подаёт: Б');
+  await page.locator('#vl-tb-plus-a').first().click();
+  await expect(page.locator('#vl-tb-a').first()).toContainText('1');
+});
+
+test('школьная страница: правила баскетбола', async ({ page }) => {
+  await page.goto('shablony/pravila-basketbola/'); await expect(page.locator('#basket')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bk-zona-otvet').first()).toContainText('Трёхочковая дуга');
+  await page.locator('#bk-zona-select').first().selectOption('shtraf-liniya');
+  await expect(page.locator('#bk-zona-otvet').first()).toContainText('5,80 м');
+  await page.locator('[data-ochki=\'a:3\']').first().click();
+  await expect(page.locator('#bk-schet-a').first()).toContainText('3');
+  await page.locator('#bk-otmenit').first().click();
+  await expect(page.locator('#bk-schet-a').first()).toContainText('0');
+});
+
+test('школьная страница: калькулятор вкладов', async ({ page }) => {
+  await page.goto('shablony/kalkulyator-vkladov/'); await expect(page.locator('#vklad')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vk-itog').first()).toContainText('114');
+  await page.locator('#vk-summa').first().fill('200000');
+  await expect(page.locator('#vk-itog').first()).toContainText('229');
+  await page.locator('#vk-ndohod').first().fill('380000');
+  await page.locator('#vk-nklyuch').first().fill('21');
+  await expect(page.locator('#vk-t-itog').first()).toContainText('22');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -5641,7 +5817,7 @@ test('валентинка по ссылке: слова доходят до п�
   await expect(page.getByRole('link', { name: 'Сделать валентинку' })).toBeVisible();
 });
 
-const LICHNOE = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/', ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva', 'stolbik', 'procenty', 'desyatichnye-drobi', 'perimetr-i-ploshchad', 'edinicy-izmereniya', 'nod-i-nok', 'priznaki-delimosti', 'tablica-kvadratov', 'formuly-sokrashchennogo-umnozheniya', 'zadachi-na-dvizhenie', 'sklonenie-sushchestvitelnyh', 'spryazhenie-glagolov', 'nepravilnye-glagoly', 'tablica-rastvorimosti', 'strany-i-stolicy', 'angliyskie-slova', 'cveta-na-angliyskom', 'chisla-na-angliyskom', 'dni-nedeli-na-angliyskom', 'mesyacy-na-angliyskom', 'semya-na-angliyskom', 'zhivotnye-na-angliyskom', 'eda-na-angliyskom', 'professii-na-angliyskom', 'odezhda-na-angliyskom', 'chasti-tela-na-angliyskom', 'vremena-v-angliyskom', 'present-simple', 'present-continuous', 'past-simple', 'present-perfect', 'future-simple', 'glagol-to-be', 'mestoimeniya-v-angliyskom', 'mnozhestvennoe-chislo-v-angliyskom', 'artikli-v-angliyskom', 'vremena-goda', 'poleznye-iskopaemye', 'stroenie-rasteniya', 'krugovorot-vody', 'pereletnye-pticy', 'narodnye-promysly', 'zhivotnye-i-ih-detenyshi', 'professii-dlya-detey', 'opyty-dlya-detey', 'podvizhnye-igry', 'kartoteka-progulok', 'pravila-bezopasnosti-dlya-detey', 'dinozavry-dlya-detey', 'stroenie-cheloveka', 'griby-siedobnye-i-yadovitye', 'harakteristika-na-rebenka', 'kalkulyator-ocenok', 'srednee-arifmeticheskoe', 'sistemy-schisleniya', 'diskriminant', 'teorema-pifagora', 'tablica-istinnosti', 'ploshchad-treugolnika', 'ploshchad-trapecii', 'dlina-okruzhnosti', 'prostye-chisla', 'generator-sluchaynyh-chisel', 'dorozhnye-znaki', 'otkrytka-s-dnem-rozhdeniya', 'otkrytka-s-novym-godom', 'otkrytka-23-fevralya', 'otkrytka-8-marta', 'otkrytka-s-dnem-rozhdeniya-mame', 'otkrytka-s-dnem-rozhdeniya-prikolnaya', 'otkrytka-spokoynoy-nochi', 'otkrytka-s-yubileem', 'vpr-4-klass', 'vpr-po-matematike-4-klass', 'vpr-po-russkomu-yazyku-4-klass', 'vpr-po-okruzhayushchemu-miru-4-klass', 'vpr-po-angliyskomu-yazyku-4-klass', 'testy-po-matematike', 'testy-po-russkomu-yazyku', 'testy-po-okruzhayushchemu-miru', 'izlozheniya', 'kontrolnoe-spisyvanie', 'sochineniya', 'odnokorennye-slova', 'organy-chuvstv', 'organizm-cheloveka-3-klass', 'nashe-pitanie', 'opora-tela-i-dvizhenie', 'ogon-voda-i-gaz', 'shkola-kulinarov', 'kto-nas-zashchishchaet', 'narechie', 'sozvezdiya', 'paronimy', 'prichastnyy-oborot', 'mir-drevnosti-4-klass', 'srednie-veka-4-klass', 'esli-hochesh-byt-zdorov-2-klass', 'beregis-avtomobilya-2-klass', 'dorozhnye-znaki-3-klass', 'domashnie-opasnosti-2-klass', 'rezhim-dnya-dlya-detey', 'pozhar-2-klass', 'poleznye-iskopaemye-3-klass', 'chtoby-put-byl-schastlivym-3-klass', 'opasnye-mesta-3-klass', 'ekologicheskaya-bezopasnost-3-klass', 'priroda-i-nasha-bezopasnost-3-klass', 'na-vode-i-v-lesu-2-klass', 'drevnyaya-rus-4-klass', 'opasnye-neznakomcy-2-klass', 'rastenievodstvo-3-klass', 'zhivotnovodstvo-3-klass', 'kakaya-byvaet-promyshlennost-3-klass', 'chto-takoe-dengi-3-klass', 'semeynyy-byudzhet-3-klass', 'novoe-vremya-4-klass', 'dyhanie-i-krovoobrashchenie-3-klass', 'umey-preduprezhdat-bolezni-3-klass', 'zdorovyy-obraz-zhizni-3-klass', 'strana-gorodov-4-klass', 'dikie-i-domashnie-zhivotnye', 'gruppy-zhivotnyh', 'nasekomye', 'dikorastushchie-i-kulturnye-rasteniya', 'pervocvety', 'dvenadcat-mesyacev', 'den-kosmonavtiki', 'kulikovskaya-bitva-4-klass', 'dlya-chego-nuzhna-ekonomika-3-klass', 'noveyshee-vremya-4-klass', 'petr-velikiy-4-klass', 'lomonosov-4-klass', 'formy-zemnoy-poverhnosti-2-klass', 'vodnye-bogatstva-2-klass', 'orientirovanie-na-mestnosti-2-klass', 'moskovskiy-kreml-2-klass', 'gorod-na-neve-2-klass', 'zhizn-drevnih-slavyan-4-klass', 'otechestvennaya-voyna-1812-goda-4-klass', 'ekaterina-velikaya-4-klass', 'rossiya-na-karte-2-klass', 'nashi-blizhayshie-sosedi-3-klass', 'emocii-dlya-detey', 'goroda-rossii', 'strany-mira-proekt', 'velikaya-otechestvennaya-voyna-4-klass', 'puteshestvie-po-materikam-2-klass', 'goroda-geroi', 'ekonomika-rodnogo-kraya', 'materiki-i-okeany', 'komnatnye-rasteniya', 'simvoly-rossii', 'zolotoe-kolco-rossii', 'svoystva-vody', 'morskie-obitateli', 'derevya-kustarniki-travy', 'transport-dlya-detey', 'pochemu-raduga-raznocvetnaya-1-klass', 'narody-rossii', 'vidy-sporta', 'muzykalnye-instrumenty', 'porody-sobak-dlya-detey', 'ovoshchi-i-frukty-dlya-detey', 'vremena-glagola', 'poryadok-deystviy', 'logarifmy', 'proizvodnaya', 'kvadratnyy-koren', 'deeprichastnyy-oborot', 'slovosochetanie', 'imya-prilagatelnoe', 'n-i-nn', 'odnosostavnye-predlozheniya', 'mestoimeniya', 'velikie-polkovodcy-rossii', 'cvety-nazvaniya-dlya-detey', 'prirodnye-yavleniya-dlya-detey', 'zhivotnye-afriki-dlya-detey', 'zapovedniki-rossii-4-klass', 'tablica-sinusov', 'past-continuous', 'past-perfect', 'present-perfect-continuous', 'future-continuous', 'modalnye-glagoly-v-angliyskom', 'uslovnye-predlozheniya-v-angliyskom', 'stepeni-sravneniya-v-angliyskom', 'there-is-there-are', 'predlogi-v-angliyskom', 'gerundiy', 'passivnyy-zalog-v-angliyskom', 'prityazhatelnyy-padezh-v-angliyskom', 'kosvennaya-rech-v-angliyskom', 'vremya-na-angliyskom', 'frazovye-glagoly', 'voprosy-v-angliyskom', 'poryadok-slov-v-angliyskom', 'some-any', 'much-many', 'poryadkovye-chislitelnye-v-angliyskom', 'complex-object', 'to-be-going-to', 'used-to', 'have-got', 'infinitiv-v-angliyskom', 'narechiya-v-angliyskom', 'povelitelnoe-naklonenie-v-angliyskom', 'prichastie-v-angliyskom', 'formuly-po-fizike', 'molyarnaya-massa', 'valentnost', 'priznaki-ravenstva-treugolnikov', 'arifmeticheskaya-progressiya', 'geometricheskaya-progressiya', 'tablica-stepeney', 'svoystva-stepeney', 'sistema-uravneniy', 'neravenstva', 'grafik-funkcii', 'stepen-okisleniya', 'dostoprimechatelnosti-rossii', 'dni-voinskoy-slavy-rossii', 'pticy-nazvaniya-dlya-detey', 'ryby-nazvaniya-dlya-detey', 'padezhi-russkogo-yazyka', 'stepeni-sravneniya-prilagatelnyh', 'lesnye-zhivotnye-dlya-detey', 'parallelogramm', 'podobie-treugolnikov', 'vektory', 'teoriya-veroyatnosti', 'teorema-kosinusov', 'ovr', 'trigonometricheskie-uravneniya', 'elektronnaya-konfiguraciya', 'pryamougolnyy-treugolnik', 'romb', 'ravnobedrennyy-treugolnik', 'oksidy', 'trapeciya', 'bissektrisa', 'sredstva-vyrazitelnosti', 'deeprichastie', 'stroenie-kletki', 'vvodnye-slova', 'odnorodnye-chleny-predlozheniya', 'tipy-himicheskih-reakciy', 'fotosintez', 'slozhnopodchinennoe-predlozhenie', 'pristavki-pre-i-pri', 'stili-rechi', 'prichastie', 'imya-sushchestvitelnoe', 'glagol', 'predlogi', 'imya-chislitelnoe', 'sila-treniya', 'slozhnosochinennoe-predlozhenie', 'klimaticheskie-poyasa', 'pryamaya-rech', 'vpisannyy-ugol', 'nervnaya-sistema', 'vidy-predlozheniy', 'tipy-teksta', 'obyom-figur', 'vidy-skazuemyh', 'krovenosnaya-sistema', 'zakon-oma', 'teorema-vieta', 'otricatelnye-chisla', 'pokazatelnye-uravneniya', 'plotnost-veshchestv', 'pervoobraznaya-i-integral', 'mitoz', 'meyoz', 'soyuzy', 'zakony-nyutona', 'sila-arhimeda', 'himicheskaya-svyaz', 'kolichestvo-teploty', 'kineticheskaya-i-potencialnaya-energiya', 'pishchevaritelnaya-sistema', 'skelet-cheloveka', 'stroenie-cvetka', 'stroenie-lista', 'myshcy-cheloveka', 'bessoyuznoe-slozhnoe-predlozhenie', 'endokrinnaya-sistema', 'gornye-porody', 'sila-tyazhesti', 'stroenie-serdca', 'tkani-rasteniy', 'massovaya-dolya', 'stroenie-semeni', 'stroenie-atmosfery', 'impuls-tela', 'stroenie-glaza', 'mehanicheskaya-rabota', 'gidrosfera', 'stroenie-steblya', 'slozhnoe-predlozhenie', 'ravnouskorennoe-dvizhenie', 'parabola', 'sila-uprugosti', 'srednyaya-skorost', 'prelomlenie-sveta', 'magnitnoe-pole', 'proporciya', 'mediana-treugolnika', 'vysota-treugolnika', 'dyhatelnaya-sistema', 'stroenie-kornya', 'vydelitelnaya-sistema', 'parallelnye-pryamye', 'biosfera', 'litosfera', 'stroenie-uha', 'bakterii', 'alkany', 'zemnovodnye', 'golosemennye', 'chlenistonogie', 'presmykayushchiesya', 'stroenie-griba', 'mollyuski', 'mlekopitayushchie', 'pokrytosemennye', 'vodorosli', 'ionnye-uravneniya', 'chervi', 'korni-s-cheredovaniem', 'stroenie-atoma', 'kisloty', 'koordinatnaya-ploskost', 'mehanicheskie-kolebaniya', 'zakon-kulona', 'soedinenie-provodnikov', 'paporotniki', 'mhi', 'gazovye-zakony', 'kishechnopolostnye', 'socvetiya', 'lishayniki', 'prosteyshie', 'rakoobraznye', 'paukoobraznye', 'vegetativnoe-razmnozhenie', 'kolichestvo-veshchestva', 'iglokozhie', 'lineynaya-funkciya', 'smezhnye-ugly', 'sila-toka', 'tire-mezhdu-podlezhashchim-i-skazuemym', 'ugly-treugolnika', 'gidroliz-soley', 'glavnye-chleny-predlozheniya', 'pravopisanie-pristavok', 'kolichestvo-simvolov', 'delenie-s-ostatkom', 'kartochki-dlya-detey', 'taymer-onlayn', 'razryady-chisel', 'tablica-slozheniya', 'vidy-treugolnikov', 'storony-gorizonta', 'pryamougolnik', 'razdelitelnyy-myagkiy-znak', 'dlina-volny', 'teorema-sinusov', 'davlenie', 'vpisannaya-okruzhnost', 'modul-chisla', 'matematicheskie-rebusy', 'udareniya', 'chetyrehugolnik', 'tonkaya-linza', 'nakloneniya-glagola', 'kalendar-prirody', 'formuly-trigonometrii', 'okruglenie-chisel', 'sostav-pochvy', 'vidy-plodov', 'portfolio-uchenika', 'ne-s-glagolami', 'virusy', 'kalkulyator-dney', 'vitaminy', 'stroenie-zemli', 'obosoblennye-opredeleniya', 'chastica', 'kalkulyator-stazha', 'obrashchenie', 'znaki-zodiaka', 'grecheskiy-alfavit', 'formuly-ploshchadey', 'razmery-detskoy-odezhdy', 'postroenie-secheniy', 'tsya-i-tsya', 'kalkulyator-nds', 'azbuka-morze', 'generator-qr-koda', 'generator-paroley'].map((x) => `shablony/${x}/`)];
+const LICHNOE = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/', ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva', 'stolbik', 'procenty', 'desyatichnye-drobi', 'perimetr-i-ploshchad', 'edinicy-izmereniya', 'nod-i-nok', 'priznaki-delimosti', 'tablica-kvadratov', 'formuly-sokrashchennogo-umnozheniya', 'zadachi-na-dvizhenie', 'sklonenie-sushchestvitelnyh', 'spryazhenie-glagolov', 'nepravilnye-glagoly', 'tablica-rastvorimosti', 'strany-i-stolicy', 'angliyskie-slova', 'cveta-na-angliyskom', 'chisla-na-angliyskom', 'dni-nedeli-na-angliyskom', 'mesyacy-na-angliyskom', 'semya-na-angliyskom', 'zhivotnye-na-angliyskom', 'eda-na-angliyskom', 'professii-na-angliyskom', 'odezhda-na-angliyskom', 'chasti-tela-na-angliyskom', 'vremena-v-angliyskom', 'present-simple', 'present-continuous', 'past-simple', 'present-perfect', 'future-simple', 'glagol-to-be', 'mestoimeniya-v-angliyskom', 'mnozhestvennoe-chislo-v-angliyskom', 'artikli-v-angliyskom', 'vremena-goda', 'poleznye-iskopaemye', 'stroenie-rasteniya', 'krugovorot-vody', 'pereletnye-pticy', 'narodnye-promysly', 'zhivotnye-i-ih-detenyshi', 'professii-dlya-detey', 'opyty-dlya-detey', 'podvizhnye-igry', 'kartoteka-progulok', 'pravila-bezopasnosti-dlya-detey', 'dinozavry-dlya-detey', 'stroenie-cheloveka', 'griby-siedobnye-i-yadovitye', 'harakteristika-na-rebenka', 'kalkulyator-ocenok', 'srednee-arifmeticheskoe', 'sistemy-schisleniya', 'diskriminant', 'teorema-pifagora', 'tablica-istinnosti', 'ploshchad-treugolnika', 'ploshchad-trapecii', 'dlina-okruzhnosti', 'prostye-chisla', 'generator-sluchaynyh-chisel', 'dorozhnye-znaki', 'otkrytka-s-dnem-rozhdeniya', 'otkrytka-s-novym-godom', 'otkrytka-23-fevralya', 'otkrytka-8-marta', 'otkrytka-s-dnem-rozhdeniya-mame', 'otkrytka-s-dnem-rozhdeniya-prikolnaya', 'otkrytka-spokoynoy-nochi', 'otkrytka-s-yubileem', 'vpr-4-klass', 'vpr-po-matematike-4-klass', 'vpr-po-russkomu-yazyku-4-klass', 'vpr-po-okruzhayushchemu-miru-4-klass', 'vpr-po-angliyskomu-yazyku-4-klass', 'testy-po-matematike', 'testy-po-russkomu-yazyku', 'testy-po-okruzhayushchemu-miru', 'izlozheniya', 'kontrolnoe-spisyvanie', 'sochineniya', 'odnokorennye-slova', 'organy-chuvstv', 'organizm-cheloveka-3-klass', 'nashe-pitanie', 'opora-tela-i-dvizhenie', 'ogon-voda-i-gaz', 'shkola-kulinarov', 'kto-nas-zashchishchaet', 'narechie', 'sozvezdiya', 'paronimy', 'prichastnyy-oborot', 'mir-drevnosti-4-klass', 'srednie-veka-4-klass', 'esli-hochesh-byt-zdorov-2-klass', 'beregis-avtomobilya-2-klass', 'dorozhnye-znaki-3-klass', 'domashnie-opasnosti-2-klass', 'rezhim-dnya-dlya-detey', 'pozhar-2-klass', 'poleznye-iskopaemye-3-klass', 'chtoby-put-byl-schastlivym-3-klass', 'opasnye-mesta-3-klass', 'ekologicheskaya-bezopasnost-3-klass', 'priroda-i-nasha-bezopasnost-3-klass', 'na-vode-i-v-lesu-2-klass', 'drevnyaya-rus-4-klass', 'opasnye-neznakomcy-2-klass', 'rastenievodstvo-3-klass', 'zhivotnovodstvo-3-klass', 'kakaya-byvaet-promyshlennost-3-klass', 'chto-takoe-dengi-3-klass', 'semeynyy-byudzhet-3-klass', 'novoe-vremya-4-klass', 'dyhanie-i-krovoobrashchenie-3-klass', 'umey-preduprezhdat-bolezni-3-klass', 'zdorovyy-obraz-zhizni-3-klass', 'strana-gorodov-4-klass', 'dikie-i-domashnie-zhivotnye', 'gruppy-zhivotnyh', 'nasekomye', 'dikorastushchie-i-kulturnye-rasteniya', 'pervocvety', 'dvenadcat-mesyacev', 'den-kosmonavtiki', 'kulikovskaya-bitva-4-klass', 'dlya-chego-nuzhna-ekonomika-3-klass', 'noveyshee-vremya-4-klass', 'petr-velikiy-4-klass', 'lomonosov-4-klass', 'formy-zemnoy-poverhnosti-2-klass', 'vodnye-bogatstva-2-klass', 'orientirovanie-na-mestnosti-2-klass', 'moskovskiy-kreml-2-klass', 'gorod-na-neve-2-klass', 'zhizn-drevnih-slavyan-4-klass', 'otechestvennaya-voyna-1812-goda-4-klass', 'ekaterina-velikaya-4-klass', 'rossiya-na-karte-2-klass', 'nashi-blizhayshie-sosedi-3-klass', 'emocii-dlya-detey', 'goroda-rossii', 'strany-mira-proekt', 'velikaya-otechestvennaya-voyna-4-klass', 'puteshestvie-po-materikam-2-klass', 'goroda-geroi', 'ekonomika-rodnogo-kraya', 'materiki-i-okeany', 'komnatnye-rasteniya', 'simvoly-rossii', 'zolotoe-kolco-rossii', 'svoystva-vody', 'morskie-obitateli', 'derevya-kustarniki-travy', 'transport-dlya-detey', 'pochemu-raduga-raznocvetnaya-1-klass', 'narody-rossii', 'vidy-sporta', 'muzykalnye-instrumenty', 'porody-sobak-dlya-detey', 'ovoshchi-i-frukty-dlya-detey', 'vremena-glagola', 'poryadok-deystviy', 'logarifmy', 'proizvodnaya', 'kvadratnyy-koren', 'deeprichastnyy-oborot', 'slovosochetanie', 'imya-prilagatelnoe', 'n-i-nn', 'odnosostavnye-predlozheniya', 'mestoimeniya', 'velikie-polkovodcy-rossii', 'cvety-nazvaniya-dlya-detey', 'prirodnye-yavleniya-dlya-detey', 'zhivotnye-afriki-dlya-detey', 'zapovedniki-rossii-4-klass', 'tablica-sinusov', 'past-continuous', 'past-perfect', 'present-perfect-continuous', 'future-continuous', 'modalnye-glagoly-v-angliyskom', 'uslovnye-predlozheniya-v-angliyskom', 'stepeni-sravneniya-v-angliyskom', 'there-is-there-are', 'predlogi-v-angliyskom', 'gerundiy', 'passivnyy-zalog-v-angliyskom', 'prityazhatelnyy-padezh-v-angliyskom', 'kosvennaya-rech-v-angliyskom', 'vremya-na-angliyskom', 'frazovye-glagoly', 'voprosy-v-angliyskom', 'poryadok-slov-v-angliyskom', 'some-any', 'much-many', 'poryadkovye-chislitelnye-v-angliyskom', 'complex-object', 'to-be-going-to', 'used-to', 'have-got', 'infinitiv-v-angliyskom', 'narechiya-v-angliyskom', 'povelitelnoe-naklonenie-v-angliyskom', 'prichastie-v-angliyskom', 'formuly-po-fizike', 'molyarnaya-massa', 'valentnost', 'priznaki-ravenstva-treugolnikov', 'arifmeticheskaya-progressiya', 'geometricheskaya-progressiya', 'tablica-stepeney', 'svoystva-stepeney', 'sistema-uravneniy', 'neravenstva', 'grafik-funkcii', 'stepen-okisleniya', 'dostoprimechatelnosti-rossii', 'dni-voinskoy-slavy-rossii', 'pticy-nazvaniya-dlya-detey', 'ryby-nazvaniya-dlya-detey', 'padezhi-russkogo-yazyka', 'stepeni-sravneniya-prilagatelnyh', 'lesnye-zhivotnye-dlya-detey', 'parallelogramm', 'podobie-treugolnikov', 'vektory', 'teoriya-veroyatnosti', 'teorema-kosinusov', 'ovr', 'trigonometricheskie-uravneniya', 'elektronnaya-konfiguraciya', 'pryamougolnyy-treugolnik', 'romb', 'ravnobedrennyy-treugolnik', 'oksidy', 'trapeciya', 'bissektrisa', 'sredstva-vyrazitelnosti', 'deeprichastie', 'stroenie-kletki', 'vvodnye-slova', 'odnorodnye-chleny-predlozheniya', 'tipy-himicheskih-reakciy', 'fotosintez', 'slozhnopodchinennoe-predlozhenie', 'pristavki-pre-i-pri', 'stili-rechi', 'prichastie', 'imya-sushchestvitelnoe', 'glagol', 'predlogi', 'imya-chislitelnoe', 'sila-treniya', 'slozhnosochinennoe-predlozhenie', 'klimaticheskie-poyasa', 'pryamaya-rech', 'vpisannyy-ugol', 'nervnaya-sistema', 'vidy-predlozheniy', 'tipy-teksta', 'obyom-figur', 'vidy-skazuemyh', 'krovenosnaya-sistema', 'zakon-oma', 'teorema-vieta', 'otricatelnye-chisla', 'pokazatelnye-uravneniya', 'plotnost-veshchestv', 'pervoobraznaya-i-integral', 'mitoz', 'meyoz', 'soyuzy', 'zakony-nyutona', 'sila-arhimeda', 'himicheskaya-svyaz', 'kolichestvo-teploty', 'kineticheskaya-i-potencialnaya-energiya', 'pishchevaritelnaya-sistema', 'skelet-cheloveka', 'stroenie-cvetka', 'stroenie-lista', 'myshcy-cheloveka', 'bessoyuznoe-slozhnoe-predlozhenie', 'endokrinnaya-sistema', 'gornye-porody', 'sila-tyazhesti', 'stroenie-serdca', 'tkani-rasteniy', 'massovaya-dolya', 'stroenie-semeni', 'stroenie-atmosfery', 'impuls-tela', 'stroenie-glaza', 'mehanicheskaya-rabota', 'gidrosfera', 'stroenie-steblya', 'slozhnoe-predlozhenie', 'ravnouskorennoe-dvizhenie', 'parabola', 'sila-uprugosti', 'srednyaya-skorost', 'prelomlenie-sveta', 'magnitnoe-pole', 'proporciya', 'mediana-treugolnika', 'vysota-treugolnika', 'dyhatelnaya-sistema', 'stroenie-kornya', 'vydelitelnaya-sistema', 'parallelnye-pryamye', 'biosfera', 'litosfera', 'stroenie-uha', 'bakterii', 'alkany', 'zemnovodnye', 'golosemennye', 'chlenistonogie', 'presmykayushchiesya', 'stroenie-griba', 'mollyuski', 'mlekopitayushchie', 'pokrytosemennye', 'vodorosli', 'ionnye-uravneniya', 'chervi', 'korni-s-cheredovaniem', 'stroenie-atoma', 'kisloty', 'koordinatnaya-ploskost', 'mehanicheskie-kolebaniya', 'zakon-kulona', 'soedinenie-provodnikov', 'paporotniki', 'mhi', 'gazovye-zakony', 'kishechnopolostnye', 'socvetiya', 'lishayniki', 'prosteyshie', 'rakoobraznye', 'paukoobraznye', 'vegetativnoe-razmnozhenie', 'kolichestvo-veshchestva', 'iglokozhie', 'lineynaya-funkciya', 'smezhnye-ugly', 'sila-toka', 'tire-mezhdu-podlezhashchim-i-skazuemym', 'ugly-treugolnika', 'gidroliz-soley', 'glavnye-chleny-predlozheniya', 'pravopisanie-pristavok', 'kolichestvo-simvolov', 'delenie-s-ostatkom', 'kartochki-dlya-detey', 'taymer-onlayn', 'razryady-chisel', 'tablica-slozheniya', 'vidy-treugolnikov', 'storony-gorizonta', 'pryamougolnik', 'razdelitelnyy-myagkiy-znak', 'dlina-volny', 'teorema-sinusov', 'davlenie', 'vpisannaya-okruzhnost', 'modul-chisla', 'matematicheskie-rebusy', 'udareniya', 'chetyrehugolnik', 'tonkaya-linza', 'nakloneniya-glagola', 'kalendar-prirody', 'formuly-trigonometrii', 'okruglenie-chisel', 'sostav-pochvy', 'vidy-plodov', 'portfolio-uchenika', 'ne-s-glagolami', 'virusy', 'kalkulyator-dney', 'vitaminy', 'stroenie-zemli', 'obosoblennye-opredeleniya', 'chastica', 'kalkulyator-stazha', 'obrashchenie', 'znaki-zodiaka', 'grecheskiy-alfavit', 'formuly-ploshchadey', 'razmery-detskoy-odezhdy', 'postroenie-secheniy', 'tsya-i-tsya', 'kalkulyator-nds', 'azbuka-morze', 'generator-qr-koda', 'generator-paroley', 'matricy', 'morskoy-boy', 'transliteraciya', 'generator-shtrih-kodov', 'domino', 'kalkulyator-vremeni', 'skolko-let', 'skolko-gramm-v-lozhke', 'koleso-fortuny', 'kalkulyator-onlayn', 'kreditnyy-kalkulyator', 'shahmaty', 'shashki', 'raschet-oboev', 'pravila-voleybola', 'pravila-basketbola', 'kalkulyator-vkladov'].map((x) => `shablony/${x}/`)];
 // По 40 страниц на тест: все сразу не успевают за отведённые 90 секунд
 for (let n = 0; n < LICHNOE.length; n += 40) test(`счётчик не видит личного: имён файлов, вписанных слов, снимков (с ${n + 1}-й страницы)`, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));

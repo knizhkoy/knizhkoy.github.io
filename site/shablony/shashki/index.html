@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шашки: правила русских шашек, игра и доска для печати | Книжкой</title>
+<meta name="description" content="Играйте в русские шашки с компьютером или вдвоём. Узнайте правила боя, дамки и ничьей, решите 30 задач. Скачайте доску, шашки и памятку для печати А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/shashki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/shashki/">
+<meta property="og:title" content="Шашки: правила русских шашек, игра и доска для печати">
+<meta property="og:description" content="Играйте в русские шашки с компьютером или вдвоём. Узнайте правила боя, дамки и ничьей, решите 30 задач. Скачайте доску, шашки и памятку для печати А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-shashki.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Шашки: правила русских шашек, игра и доска для печати","item":"https://xn--f1adebcpk.xn--p1ai/shablony/shashki/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Шашки: правила русских шашек, игра и доска для печати</h1>
+  <p>Играйте с компьютером или вдвоём на одном телефоне. Здесь можно выучить правила, решить задачи и распечатать доску с шашками.</p>
+  <p class="sk-formula">В русских шашках бить обязательно. Простая ходит вперёд, а бьёт вперёд и назад.</p>
+  <p>Сразу к нужному: <a href="#igra">играть</a>, <a href="#udar">найти удар</a>, <a href="#pravila">правила шашек</a>, <a href="#listy">доска и листы</a>.</p>
+<div id="shashk">
+  <h2 id="igra">Играть в шашки онлайн</h2>
+  <p>Выберите соперника и цвет. Нажмите на шашку, затем на поле. Красная рамка отмечает шашки, которыми можно бить. Жёлтая отмечает последний ход.</p>
+<div class="sostav shashk-game-box"><div class="shashk-controls">
+<label>Вид игры <select id="ss-mode"><option value="computer" selected>С компьютером</option><option value="local">Вдвоём</option><option value="give-computer">Поддавки с компьютером</option><option value="give-local">Поддавки вдвоём</option></select></label>
+<label>Ваш цвет <select id="ss-side"><option value="1" selected>Белые</option><option value="-1">Чёрные</option></select></label>
+<label>Сложность <select id="ss-level"><option value="2" selected>Легко</option><option value="4">Средне</option><option value="6">Сложно</option></select></label>
+</div><p id="ss-turn" class="sk-itogo" role="status"></p><p id="ss-material"></p>
+<div class="shashk-board" id="ss-board" role="group" aria-label="Шашечная доска"></div><p id="ss-note" role="status"></p><p id="ss-last"></p>
+<div class="shashk-buttons"><button class="btn primary" id="ss-new" type="button">Новая партия</button><button class="btn" id="ss-undo" type="button">Взять ход назад</button><button class="btn" id="ss-draw" type="button" hidden>Оба согласны на ничью</button></div>
+<details><summary>Запись партии</summary><p id="ss-history"></p></details></div>
+  <p>При игре с компьютером отмена возвращает вас к предыдущему вашему ходу. Вдвоём можно отменить один ход.</p>
+  <h2 id="udar">Найди удар – 30 задач</h2>
+  <p>Выберите задачу. Нужно выиграть за один, два или три своих хода при любом ответе соперника. После вашей попытки можно открыть решение.</p>
+<div class="sostav shashk-game-box">
+<label>Задача <select id="ss-puzzle"><option value="1" selected>№ 1 – 1 ход</option><option value="2">№ 2 – 1 ход</option><option value="3">№ 3 – 1 ход</option><option value="4">№ 4 – 1 ход</option><option value="5">№ 5 – 1 ход</option><option value="6">№ 6 – 1 ход</option><option value="7">№ 7 – 1 ход</option><option value="8">№ 8 – 1 ход</option><option value="9">№ 9 – 1 ход</option><option value="10">№ 10 – 1 ход</option><option value="11">№ 11 – 2 хода</option><option value="12">№ 12 – 2 хода</option><option value="13">№ 13 – 2 хода</option><option value="14">№ 14 – 2 хода</option><option value="15">№ 15 – 2 хода</option><option value="16">№ 16 – 2 хода</option><option value="17">№ 17 – 2 хода</option><option value="18">№ 18 – 2 хода</option><option value="19">№ 19 – 2 хода</option><option value="20">№ 20 – 2 хода</option><option value="21">№ 21 – 3 хода</option><option value="22">№ 22 – 3 хода</option><option value="23">№ 23 – 3 хода</option><option value="24">№ 24 – 3 хода</option><option value="25">№ 25 – 3 хода</option><option value="26">№ 26 – 3 хода</option><option value="27">№ 27 – 3 хода</option><option value="28">№ 28 – 3 хода</option><option value="29">№ 29 – 3 хода</option><option value="30">№ 30 – 3 хода</option></select></label>
+<p id="ss-pstatus" role="status"></p><div id="ss-pboard" class="shashk-board" role="group" aria-label="Доска задачи"></div>
+<div class="shashk-buttons"><button class="btn" id="ss-pretry" type="button">Сначала</button><button class="btn" id="ss-psolve" type="button" disabled>Показать решение</button><button class="btn primary" id="ss-pnext" type="button">Другая задача</button></div><p id="ss-panswer" hidden></p></div>
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>Ответьте на вопросы о ходе, взятии, дамке и ничьей. В банке 66 вопросов.</p>
+<div class="sostav"><div class="shashk-controls">
+<label>Сколько вопросов <select id="ss-quiz-count"><option value="10" selected>10</option><option value="20">20</option><option value="66">Все 66</option></select></label>
+</div><p id="tr-schet" role="status"></p><div id="tr-pole"></div><p id="tr-vopros"></p><div id="tr-varianty" role="group" aria-label="Варианты ответа"></div><p id="tr-otvet" role="status"></p><div id="tr-itog" class="sostav-otvet" hidden></div><p id="tr-knopki" class="sostav-knopki"></p></div>
+</div>
+  <h2 id="rasstanovka">Как расставить шашки на доске</h2>
+  <p>У русской шашечной доски 8 рядов и 8 столбцов, всего 64 клетки. Поверните доску так, чтобы нижнее левое поле со стороны белых было тёмным. Оно называется a1.</p>
+  <p>У каждого игрока 12 шашек. Поставьте их на тёмные клетки в трёх ближайших к игроку рядах. Две средние горизонтали остаются пустыми. Белые ходят первыми.</p>
+  <p class="sk-formula">3 · 4 = 12 шашек у каждого; 12 + 12 = 24 шашки всего.</p>
+  <h2 id="pravila">Правила русских шашек: как ходить и бить</h2>
+  <p>Игроки ходят по очереди. За ход двигается одна шашка.</p>
+  <h2 id="hod">Как ходит простая шашка</h2>
+  <p>Без взятия простая шашка ходит на одну свободную клетку по диагонали вперёд. Белая движется к восьмой горизонтали, чёрная – к первой. Например, белая шашка c3 может пойти на b4 или d4, если поля свободны и боя нет.</p>
+  <h2 id="boy">Как бьют шашки</h2>
+  <p>Если соседняя диагональная клетка занята шашкой соперника, а следующая клетка за ней свободна, нужно перепрыгнуть через шашку соперника. Взятие разрешено в обе стороны.</p>
+  <p>Пример: белая стоит на d4, чёрная на c3, поле b2 свободно. Белая обязана пойти d4:b2. Это бой назад.</p>
+  <p>Если после взятия та же шашка может взять следующую, нужно продолжать. Все прыжки составляют один ход. Побитые шашки снимают только после завершения боя.</p>
+  <h2 id="vybor-boya">Обязательный бой и выбор хода</h2>
+  <p>Если хотя бы одна ваша шашка может взять чужую, обычный ход запрещён. При нескольких вариантах можно выбрать любой полный бой. Не обязательно выбирать тот, где берётся больше шашек.</p>
+  <p>Уже побитую шашку нельзя перепрыгивать повторно. Она преграждает путь до конца хода. Это правило важно в комбинациях, которые называют турецким ударом.</p>
+  <h2 id="damka">Как ходит и бьёт дамка</h2>
+  <p>Простая становится дамкой на последней горизонтали. На обычной доске её обозначают второй шашкой сверху, а на рисунке – двойным кольцом.</p>
+  <p>Дамка ходит по свободной диагонали на любое расстояние, вперёд и назад. Для взятия она перепрыгивает одну шашку соперника и встаёт на свободное поле за ней. Если с одного из этих полей бой продолжается, дамка должна выбрать продолжение.</p>
+  <p>Если простая достигла последней горизонтали во время боя, она сразу становится дамкой и бьёт дальше уже как дамка, если возможно. При обычном ходе превращение завершает ход.</p>
+  <h2 id="pobeda">Когда партия выиграна</h2>
+  <p>Вы выигрываете, когда соперник остался без шашек или не может сделать ни одного разрешённого хода. Число шашек на доске само по себе победу не определяет. Соперник может сдаться.</p>
+  <h2 id="nichya">Когда в шашках ничья</h2>
+  <ul>
+    <li>Оба игрока согласились на ничью.</li>
+    <li>Одна и та же позиция появилась три раза при ходе одной и той же стороны.</li>
+    <li>Три дамки или больше не взяли одинокую дамку соперника за 15 ходов сильнейшей стороны.</li>
+    <li>В малом окончании оба имеют дамки, но не изменилось соотношение сил: никто не взял шашку и не превратил простую в дамку.</li>
+  </ul>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Фигур осталось</th><th>Ходов каждого без изменения сил</th></tr></thead>
+    <tbody>
+      <tr><td>2–3</td><td>5</td></tr>
+      <tr><td>4–5</td><td>30</td></tr>
+      <tr><td>6–7</td><td>60</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если в окончании из 4–5 фигур оба ходили только дамками без взятий, ничья после 15 ходов каждого. При 6–7 фигурах – после 25. В особом окончании с тремя шашками вне большой диагонали a1–h8 против одинокой дамки на этой диагонали действует правило пяти ходов сильнейшей стороны.</p>
+  <p>В домашней игре можно договориться о ничьей. В соревнованиях некоторые сложные ничейные позиции оценивает судья, а предложение ничьей регулируют правила турнира.</p>
+  <h2 id="nachinayushchim">Первые советы начинающим</h2>
+  <ul>
+    <li>Перед каждым ходом проверьте, нет ли обязательного боя.</li>
+    <li>Не оставляйте простую шашку без защиты рядом с шашкой соперника.</li>
+    <li>Старайтесь проходить к последней горизонтали, не теряя шашек зря.</li>
+    <li>Просчитайте ответ соперника перед тем, как пойти.</li>
+    <li>Дамка сильнее простой, но тоже может попасть в ловушку.</li>
+  </ul>
+  <h2 id="rebenok">Как играть с ребёнком</h2>
+  <p>Сначала покажите одну простую шашку и её ход. Затем добавьте шашку соперника и покажите взятие. Потренируйте бой назад и превращение в дамку на небольших позициях.</p>
+  <p>Не начинайте с длинных расчётов. Для первых партий можно взять по три или четыре шашки и договориться о стартовых местах. Мелкие шашки держите подальше от детей младше трёх лет.</p>
+  <h2 id="poddavki">Поддавки</h2>
+  <p>В поддавках цель обратная: отдать все свои шашки сопернику или остаться без разрешённых ходов. Ходы, обязательный бой и превращение такие же, как в русских шашках. Выберите этот вид в списке над доской.</p>
+  <h2 id="drugie">Уголки и Чапаев</h2>
+  <p>Уголки: можно поставить по девять шашек квадратом 3 × 3 в противоположных углах. Цель – первым перевести все шашки в угол соперника. Ходите на соседнее свободное поле по горизонтали или вертикали. Можно перепрыгивать соседнюю шашку любого цвета, если за ней пусто. При прыжках шашки не снимают.</p>
+  <p>Чапаев: поставьте по восемь шашек на двух крайних рядах. По очереди щелчком сдвигайте свою шашку, чтобы выбить чужую за край доски. Побеждает тот, чьи шашки остались на доске. Это отдельная игра: правила боя обычных шашек тут не действуют. Играйте на ровном столе, не направляйте шашки в лицо.</p>
+  <h2 id="razlichiya">Русские и международные шашки</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Русские</th><th>Международные</th></tr></thead>
+    <tbody>
+      <tr><td>Доска 8 × 8</td><td>Доска 10 × 10</td></tr>
+      <tr><td>По 12 шашек</td><td>По 20 шашек</td></tr>
+      <tr><td>Любой полный бой</td><td>Наибольшее взятие</td></tr>
+    </tbody>
+  </table></div>
+  <p>В международных шашках при нескольких вариантах нужно взять наибольшее число фигур. Простая при бое не превращается сразу, если ещё должна продолжить взятие как простая. Правила превращения отличаются от русских.</p>
+  <h2 id="oshibki">Где чаще спорят</h2>
+  <ul>
+    <li>Простая может бить назад, но не может так ходить без взятия.</li>
+    <li>Выбирают любой полный бой, но нельзя оборвать его на середине.</li>
+    <li>До завершения боя побитые шашки остаются на доске.</li>
+    <li>В соревнованиях брать ход назад нельзя. Здесь отмена нужна для тренировки.</li>
+  </ul>
+  <h2 id="listy">Доска и шашки для печати – листы А4</h2>
+  <p>Распечатайте доску и отдельный лист с шашками. Есть памятка, два уровня задач с решениями и бланк записи партии. Для вырезания попросите взрослого помочь.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="shashki-doska"><a href="shashki-doska.pdf" download><img src="shashki-doska.webp" width="480" height="679" alt="Шашечная доска 8 × 8 с обозначением полей: 64 клетки с буквами и числами, размер поля 22 мм" loading="lazy"><span>Доска для печати</span></a></li>
+    <li id="shashki-shashki"><a href="shashki-shashki.pdf" download><img src="shashki-shashki.webp" width="480" height="679" alt="Шашки для вырезания и дамки: двенадцать белых и двенадцать чёрных простых, восемь дамок" loading="lazy"><span>24 шашки и 8 дамок</span></a></li>
+    <li id="shashki-pamyatka"><a href="shashki-pamyatka.pdf" download><img src="shashki-pamyatka.webp" width="480" height="679" alt="Правила русских шашек: памятка: ход простой, обязательное взятие, превращение и турецкий удар" loading="lazy"><span>Краткие правила с досками</span></a></li>
+    <li id="shashki-naydi-udar"><a href="shashki-naydi-udar.pdf" download><img src="shashki-naydi-udar.webp" width="480" height="679" alt="Найди удар: два уровня и решения: тридцать позиций с ходом белых и чёрных, решения отдельно" loading="lazy"><span>30 задач с ответами</span></a></li>
+    <li id="shashki-blank"><a href="shashki-blank.pdf" download><img src="shashki-blank.webp" width="480" height="679" alt="Бланк записи партии в русские шашки: таблица для сорока ходов белых и чёрных, имя и результат" loading="lazy"><span>Запись 40 ходов</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько шашек у каждого игрока?</h3>
+  <p>По 12 в русских шашках. Всего 24 шашки.</p>
+  <h3>Как поставить доску правильно?</h3>
+  <p>Тёмное поле a1 должно быть в левом нижнем углу со стороны белых.</p>
+  <h3>Обязательно ли бить назад?</h3>
+  <p>Если взятие назад – единственный доступный бой, то обязательно.</p>
+  <h3>Нужно ли выбирать самый длинный бой?</h3>
+  <p>В русских шашках нет. Разрешён любой полный вариант боя.</p>
+  <h3>Как простая превращается в дамку при бое?</h3>
+  <p>На последней горизонтали она становится дамкой и может продолжить тот же бой как дамка.</p>
+  <h3>Можно ли сыграть вдвоём без компьютера?</h3>
+  <p>Да. Выберите «Вдвоём» и по очереди ходите на одной доске.</p>
+  <p>Рядом: <a href="../sudoku/">Судоку</a>, <a href="../morskoy-boy/">Морской бой</a>, <a href="../labirinty/">Лабиринты</a>.</p>
+  <div class="cta">
+    <p>Поделитесь страницей с друзьями и сыграйте вместе.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/shashk-stranica.js"></script>
+</body>
+</html>

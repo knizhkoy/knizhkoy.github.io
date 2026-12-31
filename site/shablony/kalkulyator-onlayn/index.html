@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор онлайн: обычный, инженерный, с дробями | Книжкой</title>
+<meta name="description" content="Обычный и инженерный калькулятор: проценты, дроби, корни, степени, тригонометрия, память и история. Точные вычисления и порядок действий по шагам.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-onlayn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-onlayn/">
+<meta property="og:title" content="Калькулятор онлайн: обычный, инженерный, с дробями">
+<meta property="og:description" content="Обычный и инженерный калькулятор: проценты, дроби, корни, степени, тригонометрия, память и история. Точные вычисления и порядок действий по шагам.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-onlayn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-onlayn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор онлайн</h1>
+
+  <p>Считайте числа, дроби и проценты, пользуйтесь инженерными функциями. Введите выражение – ответ появится сразу.</p>
+
+<p class="sk-formula">2 + 2 · 2 = 6</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#procenty">проценты</a>, <a href="#poryadok">порядок действий</a>, <a href="#drobi">дроби</a>, <a href="#stepen">степени и корни</a>, <a href="#fokusy">фокусы</a>, <a href="#listy">листы</a>.</p>
+
+<div id="kalk">
+
+  <h2 id="kalkulyator">Обычный и инженерный калькулятор</h2>
+  <div class="sostav">
+<label>Режим <select id="kl-mode"><option value="normal" selected>Обычный</option><option value="engineering">Инженерный</option><option value="fraction">Дроби</option></select></label>
+<label id="kl-angle-label" hidden>Углы <select id="kl-angle"><option value="deg">Градусы</option><option value="rad">Радианы</option></select></label>
+<label for="kl-input">Выражение</label><input type="text" id="kl-input" value="2+2·2" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="600"><div id="kl-result" class="sostav-otvet kalk-result" role="status"></div>
+<div class="kalk-grid kalk-memory"><button class="btn kalk-key" type="button" data-key="MC" aria-label="MC">MC</button><button class="btn kalk-key" type="button" data-key="MR" aria-label="MR">MR</button><button class="btn kalk-key" type="button" data-key="M+" aria-label="M+">M+</button><button class="btn kalk-key" type="button" data-key="M-" aria-label="M−">M−</button></div><p id="kl-memory" class="hint"></p>
+<div class="kalk-grid"><button class="btn kalk-key" type="button" data-key="C" aria-label="Очистить">C</button><button class="btn kalk-key" type="button" data-key="back" aria-label="Стереть знак">⌫</button><button class="btn kalk-key" type="button" data-key="(" aria-label="(">(</button><button class="btn kalk-key" type="button" data-key=")" aria-label=")">)</button><button class="btn kalk-key" type="button" data-key="7" aria-label="7">7</button><button class="btn kalk-key" type="button" data-key="8" aria-label="8">8</button><button class="btn kalk-key" type="button" data-key="9" aria-label="9">9</button><button class="btn kalk-key" type="button" data-key="÷" aria-label="Деление">÷</button><button class="btn kalk-key" type="button" data-key="4" aria-label="4">4</button><button class="btn kalk-key" type="button" data-key="5" aria-label="5">5</button><button class="btn kalk-key" type="button" data-key="6" aria-label="6">6</button><button class="btn kalk-key" type="button" data-key="×" aria-label="Умножение">×</button><button class="btn kalk-key" type="button" data-key="1" aria-label="1">1</button><button class="btn kalk-key" type="button" data-key="2" aria-label="2">2</button><button class="btn kalk-key" type="button" data-key="3" aria-label="3">3</button><button class="btn kalk-key" type="button" data-key="−" aria-label="Вычитание">−</button><button class="btn kalk-key" type="button" data-key="sign" aria-label="Сменить знак">±</button><button class="btn kalk-key" type="button" data-key="0" aria-label="0">0</button><button class="btn kalk-key" type="button" data-key="," aria-label=",">,</button><button class="btn kalk-key" type="button" data-key="+" aria-label="Сложение">+</button><button class="btn kalk-key" type="button" data-key="%" aria-label="%">%</button><button class="btn kalk-key" type="button" data-key="/" aria-label="Дробная черта">/</button><button class="btn kalk-key" type="button" data-key=";" aria-label="Разделитель аргументов">;</button><button class="btn kalk-key" type="button" data-key="equal" aria-label="Получить результат и сохранить в истории">=</button></div>
+<div id="kl-engineering" hidden><h3>Инженерные функции</h3><div class="kalk-grid"><button class="btn kalk-key" type="button" data-key="^" aria-label="Степень">xʸ</button><button class="btn kalk-key" type="button" data-key="²" aria-label="Квадрат">x²</button><button class="btn kalk-key" type="button" data-key="³" aria-label="Куб">x³</button><button class="btn kalk-key" type="button" data-key="fn:sqrt" aria-label="Квадратный корень">√x</button><button class="btn kalk-key" type="button" data-key="fn:root" aria-label="Корень любой степени">ⁿ√x</button><button class="btn kalk-key" type="button" data-key="fn:inv" aria-label="Обратное число">1/x</button><button class="btn kalk-key" type="button" data-key="π" aria-label="Пи">π</button><button class="btn kalk-key" type="button" data-key="e" aria-label="Число e">e</button><button class="btn kalk-key" type="button" data-key="!" aria-label="Факториал">x!</button><button class="btn kalk-key" type="button" data-key="fn:sin" aria-label="Синус">sin</button><button class="btn kalk-key" type="button" data-key="fn:cos" aria-label="Косинус">cos</button><button class="btn kalk-key" type="button" data-key="fn:tg" aria-label="Тангенс">tg</button><button class="btn kalk-key" type="button" data-key="fn:ctg" aria-label="Котангенс">ctg</button><button class="btn kalk-key" type="button" data-key="fn:asin" aria-label="Арксинус">arcsin</button><button class="btn kalk-key" type="button" data-key="fn:acos" aria-label="Арккосинус">arccos</button><button class="btn kalk-key" type="button" data-key="fn:atg" aria-label="Арктангенс">arctg</button><button class="btn kalk-key" type="button" data-key="fn:actg" aria-label="Арккотангенс">arcctg</button><button class="btn kalk-key" type="button" data-key="fn:ln" aria-label="Натуральный логарифм">ln</button><button class="btn kalk-key" type="button" data-key="fn:lg" aria-label="Десятичный логарифм">lg</button><button class="btn kalk-key" type="button" data-key="fn:log" aria-label="Логарифм по основанию">log</button><button class="btn kalk-key" type="button" data-key="fn:abs" aria-label="Модуль">|x|</button><button class="btn kalk-key" type="button" data-key="fn:pow10" aria-label="Десять в степени">10ˣ</button></div></div>
+<p id="kl-message" role="status"></p><button id="kl-order" class="btn" type="button">Показать порядок действий</button><div id="kl-steps" hidden></div>
+<details><summary>История последних вычислений</summary><p>Нажмите на строку, чтобы вернуть выражение.</p><div id="kl-history"></div><button type="button" class="btn" id="kl-clear-history">Очистить историю</button></details>
+  </div>
+  <p>Вводите точку или запятую. Для функций с двумя аргументами используйте точку с запятой: root(3;8), log(2;8).</p>
+
+</div>
+
+  <h2 id="kak">Как пользоваться</h2>
+  <ul>
+    <li>Выберите режим. Обычный считает основные действия, инженерный добавляет функции, «Дроби» показывает точную дробь.</li>
+    <li>Наберите выражение кнопками или с клавиатуры. Ответ обновляется сразу.</li>
+    <li>Нажмите равенство, чтобы добавить вычисление в историю. C очищает строку, ⌫ стирает один знак.</li>
+  </ul>
+
+  <h2 id="procenty">Проценты на калькуляторе</h2>
+  <p>Процент – сотая часть. После плюса или минуса берём процент от числа слева. При умножении и делении процент заменяем дробью со знаменателем 100.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Выражение</th><th>Ответ</th></tr></thead>
+    <tbody>
+      <tr><td>200+10%</td><td> = 220</td></tr>
+      <tr><td>200−10%</td><td> = 180</td></tr>
+      <tr><td>200·10%</td><td> = 20</td></tr>
+      <tr><td>200:10%</td><td> = 2000</td></tr>
+      <tr><td>10%</td><td> = 0,1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Например, при 200 + 10% сначала находим 20, затем прибавляем к 200.</p>
+
+  <h2 id="poryadok">Порядок действий</h2>
+  <p>Сначала скобки, затем степени и корни, умножение и деление, сложение и вычитание. Действия одной очереди выполняют слева направо, а степени – справа налево.</p>
+  <p>2 + 3 · 4 = 14; (2 + 3) · 4 = 20; 2^3^2 = 512.</p>
+
+  <h2 id="drobi">Калькулятор дробей</h2>
+  <p>Пишите 1/3 + 1/6 = 0,5. В режиме «Дроби» можно увидеть обыкновенную дробь, смешанное число и десятичную запись, если результат рационален. Для смешанного числа вводите сумму целой и дробной частей: 2+1/3.</p>
+  <p>Конечные десятичные дроби считаются точно: 0,1 + 0,2 = 0,3. Если десятичная запись бесконечная, показываем округление.</p>
+
+  <h2 id="stepen">Степень и корень</h2>
+  <p>Знак ^ означает степень, x² и x³ – квадрат и куб. Квадратный корень пишется sqrt(x), корень любой степени – root(n;x), где n – показатель. Показатель корня от 1 до 1000.</p>
+  <p>2^5 = 32; sqrt(49) = 7; root(3;27) = 3.</p>
+  <p>Логарифм по основанию 2 числа 8: log(2;8). Модуль: abs(−5). Факториал целых чисел от 0 до 170: 5! = 120.</p>
+
+  <h2 id="ugly">Градусы и радианы</h2>
+  <p>Для тригонометрических функций выберите единицы угла. Полный оборот – 360° или 2π радиан. Например, sin(30°) = 0,5, sin(π/6) = 0,5 в режиме радиан.</p>
+  <p>Обратные функции возвращают угол в выбранных единицах. Арккотангенс принимает значения от 0 до π радиан, не включая концы.</p>
+
+  <h2 id="pamyat">Память M+ и MR</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Кнопка</th><th>Что делает</th></tr></thead>
+    <tbody>
+      <tr><td>M+</td><td>Прибавляет ответ к памяти</td></tr>
+      <tr><td>M−</td><td>Вычитает ответ из памяти</td></tr>
+      <tr><td>MR</td><td>Вставляет число из памяти</td></tr>
+      <tr><td>MC</td><td>Очищает память</td></tr>
+    </tbody>
+  </table></div>
+  <p>Память и история живут только до закрытия или перезагрузки страницы.</p>
+
+  <h2 id="klavishi">Клавиши на клавиатуре</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Клавиша</th><th>Действие</th></tr></thead>
+    <tbody>
+      <tr><td>0–9, точка, запятая</td><td>Ввод числа</td></tr>
+      <tr><td>+ − * / ^</td><td>Действия</td></tr>
+      <tr><td>Enter или =</td><td>Сохранить ответ в истории</td></tr>
+      <tr><td>Backspace</td><td>Стереть знак</td></tr>
+      <tr><td>Esc</td><td>Очистить</td></tr>
+    </tbody>
+  </table></div>
+  <p>Можно вставить выражение целиком, например 2(3+4).</p>
+
+  <h2 id="raznye">Почему калькуляторы дают разный ответ</h2>
+  <p>Простой калькулятор может считать сразу после нажатия следующего знака: 2+2 получается 4, затем 4·2 = 8. Калькулятор выражений соблюдает порядок действий: 2+2·2 = 6. Здесь используется второй способ.</p>
+
+  <h2 id="fokusy">Пять фокусов с калькулятором</h2>
+  <ul>
+    <li>Задумайте число. Умножьте на 2, прибавьте 8, разделите на 2 и вычтите задуманное. Всегда получится 4.</li>
+    <li>Введите 12345679 и умножьте на 9. Получится 111111111.</li>
+    <li>Умножьте 37 на 3, 6 или 9. Получатся 111, 222, 333.</li>
+    <li>Введите любое двухзначное число, умножьте на 101. Число повторится: 23 · 101 = 2323.</li>
+    <li>Задумайте число, прибавьте 5 и умножьте на 3. Вычтите утроенное задуманное. Получится 15.</li>
+  </ul>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Забывают скобки: −2² = −4, но (−2)² = 4.</li>
+    <li>Делят на ноль. Из результата вычитают процент не от того числа.</li>
+    <li>Считают синус в радианах, когда угол дан в градусах.</li>
+    <li>Принимают округлённый десятичный ответ за точное число.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка кнопок, порядок действий двух уровней, прикидка и числовые фокусы. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-onlayn-pamyatka"><a href="kalkulyator-onlayn-pamyatka.pdf" download><img src="kalkulyator-onlayn-pamyatka.webp" width="480" height="679" alt="Калькулятор: памятка кнопок: назначение кнопок калькулятора и правила" loading="lazy"><span>Кнопки и основные действия</span></a></li>
+    <li id="kalkulyator-onlayn-poryadok"><a href="kalkulyator-onlayn-poryadok.pdf" download><img src="kalkulyator-onlayn-poryadok.webp" width="480" height="679" alt="Порядок действий: два уровня: два листа выражений и два листа ответов" loading="lazy"><span>Порядок действий с ответами</span></a></li>
+    <li id="kalkulyator-onlayn-prikidka"><a href="kalkulyator-onlayn-prikidka.pdf" download><img src="kalkulyator-onlayn-prikidka.webp" width="480" height="679" alt="Прикидка без калькулятора: округление чисел и приближённая оценка" loading="lazy"><span>Округли и оцени ответ</span></a></li>
+    <li id="kalkulyator-onlayn-fokusy"><a href="kalkulyator-onlayn-fokusy.pdf" download><img src="kalkulyator-onlayn-fokusy.webp" width="480" height="679" alt="Пять числовых фокусов: пять числовых фокусов с объяснениями" loading="lazy"><span>Фокусы с числами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему 0,1 + 0,2 здесь равно 0,3?</h3>
+  <p>Десятичные числа хранятся как точные дроби.</p>
+  <h3>Можно ли вычислить выражение со скобками?</h3>
+  <p>Да. Для неявного умножения можно написать 2(3+4).</p>
+  <h3>Что значит знак ≈?</h3>
+  <p>Ответ округлён. Приближённая запись корней и тригонометрических функций содержит до 14 значащих цифр.</p>
+  <h3>Почему не получается делить на ноль?</h3>
+  <p>Деление на ноль не определено.</p>
+  <h3>Как ввести логарифм по основанию 3?</h3>
+  <p>Напишите log(3;9), чтобы найти логарифм числа 9.</p>
+  <h3>Где сохраняется история?</h3>
+  <p>Только в памяти открытой страницы. Никуда не отправляется и исчезает при перезагрузке.</p>
+
+  <p>Рядом: <a href="../procenty/">проценты</a>, <a href="../drobi/">дроби</a>, <a href="../okruglenie-chisel/">округление чисел</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу для вычислений.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kalk-stranica.js"></script>
+</body>
+</html>

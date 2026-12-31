@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кредитный калькулятор онлайн: платёж и график | Книжкой</title>
+<meta name="description" content="Рассчитайте платёж по кредиту, переплату и график до 360 месяцев. Досрочное погашение, первый взнос, обратный расчёт ставки и сравнение предложений.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kreditnyy-kalkulyator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kreditnyy-kalkulyator/">
+<meta property="og:title" content="Кредитный калькулятор онлайн: платёж и график">
+<meta property="og:description" content="Рассчитайте платёж по кредиту, переплату и график до 360 месяцев. Досрочное погашение, первый взнос, обратный расчёт ставки и сравнение предложений.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kreditnyy-kalkulyator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Кредитный калькулятор онлайн: платёж, переплата, график","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kreditnyy-kalkulyator/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Кредитный калькулятор онлайн: платёж, переплата, график</h1>
+  <p>Введите сумму, срок и ставку. Рассчитайте ежемесячный платёж и переплату, посмотрите график и досрочное погашение. Расчёт примерный, точные условия указаны в договоре. Данные обрабатываются в браузере.</p>
+  <p class="sk-formula">Платёж = погашение основного долга + проценты.</p>
+  <p>Сразу к нужному: <a href="#kredit">калькулятор</a>, <a href="#dosrochno">досрочное погашение</a>, <a href="#obratno">обратный расчёт</a>, <a href="#sravnit">сравнение</a>, <a href="#formula">формулы</a>, <a href="#listy">листы</a>.</p>
+<div id="kredit" class="ym-hide-content ym-disable-keys">
+  <div class="sostav">
+<label>Что известно <select id="kr-sum-mode"><option value="sum" selected>Сумма кредита</option><option value="price">Цена и первый взнос</option></select></label>
+<div id="kr-principal-label"><label>Сумма кредита, руб. <input id="kr-principal" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="120000" inputmode="decimal"></label></div><div id="kr-price-fields" hidden><label>Цена, руб. <input id="kr-price" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="200000" inputmode="decimal"></label><label>Первый взнос <input id="kr-down" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="25" inputmode="decimal"></label><label>Взнос указан в <select id="kr-down-unit"><option value="pct" selected>Процентах</option><option value="rub">Рублях</option></select></label></div>
+<div class="sostav-vybor"><label>Срок <input id="kr-term" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label><label>Единица срока <select id="kr-term-unit"><option value="m" selected>Месяцы</option><option value="y">Годы</option></select></label></div>
+<label>Ставка, % годовых <input id="kr-annual" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label>
+<label>Вид платежа <select id="kr-kind"><option value="ann" selected>Равный (аннуитетный)</option><option value="diff">Уменьшающийся (дифференцированный)</option></select></label>
+<label>Дата первого платежа<input type="date" id="kr-first" value="2027-01-31"></label>
+<h3 id="dosrochno">Досрочное погашение</h3>
+  <p>Внесение учитывается в дату обычного платежа, сразу после него. Укажите месяц начала. Добавьте до десяти внесений.</p>
+<label>После досрочного платежа <select id="kr-strategy"><option value="term" selected>Сократить срок</option><option value="payment">Уменьшить платёж</option></select></label>
+<div id="kr-extra-rows"></div>
+<button type="button" class="btn" id="kr-extra-add">Добавить досрочный платёж</button>
+    <div id="kr-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+  </div>
+  <h2 id="grafik">График платежей</h2>
+  <p>Суммы указаны в рублях. Последний платёж учитывает округление до копеек.</p>
+<div class="sk-shirokaya kredit-graph"><table class="sheets"><thead><tr><th>Дата</th><th>Обычный</th><th>Досрочно</th><th>Всего</th><th>Долг</th><th>Проценты</th><th>Остаток</th></tr></thead><tbody id="kr-graph"></tbody></table></div><p class="sostav-knopki"><button type="button" class="btn" id="kr-show">Показать всё</button><button type="button" class="btn" id="kr-copy">Скопировать график</button><button type="button" class="btn" id="kr-pdf">Скачать PDF</button></p><p id="kr-note" role="status"></p><h3>Основной долг и проценты по годам</h3><div id="kr-bars"></div>
+  <h2 id="obratno">Обратный расчёт кредита</h2>
+  <div class="sostav">
+<label>Что найти <select id="kr-rev-mode"><option value="sum" selected>Сумму по платежу</option><option value="rate">Ставку по платежу</option></select></label>
+  <p>Для равных ежемесячных платежей без дополнительных взносов.</p>
+<label>Платёж, руб. <input id="kr-rev-pay" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10000" inputmode="decimal"></label>
+<label>Срок, мес. <input id="kr-rev-term" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label>
+<div id="kr-rev-rate-label"><label>Годовая ставка, % <input id="kr-rev-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label></div><div id="kr-rev-principal-label" hidden><label>Сумма кредита, руб. <input id="kr-rev-principal" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100000" inputmode="decimal"></label></div>
+    <div id="kr-rev-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+  </div>
+  <h2 id="sravnit">Сравнение двух предложений</h2>
+  <p>Введите свои суммы, сроки, ставки и вид платежей. Сравните итоговые расходы.</p>
+<div class="kredit-offers"><section class="sostav"><h3>Предложение А</h3><label>Сумма, руб. <input id="kr-a-sum" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="120000" inputmode="decimal"></label><label>Срок, мес. <input id="kr-a-term" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label><label>Ставка, % годовых <input id="kr-a-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label><label>Платёж <select id="kr-a-kind"><option value="ann" selected>Равный (аннуитетный)</option><option value="diff">Уменьшающийся (дифференцированный)</option></select></label>    <div id="kr-a-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div></section><section class="sostav"><h3>Предложение Б</h3><label>Сумма, руб. <input id="kr-b-sum" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="120000" inputmode="decimal"></label><label>Срок, мес. <input id="kr-b-term" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label><label>Ставка, % годовых <input id="kr-b-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="15" inputmode="decimal"></label><label>Платёж <select id="kr-b-kind"><option value="ann" selected>Равный (аннуитетный)</option><option value="diff">Уменьшающийся (дифференцированный)</option></select></label>    <div id="kr-b-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div></section></div>
+</div>
+  <h2 id="formula">Формула аннуитетного платежа</h2>
+  <p>Аннуитетный платёж почти одинаков до конца срока. В начале больше процентов, к концу больше основного долга.</p>
+  <p class="sk-formula">A = S · i : (1 − (1 + i)<sup>−n</sup>), где S – сумма кредита, i – годовая ставка в долях : 12, n – число месяцев.</p>
+  <p>Для кредита 120 000 руб. на 12 месяцев под 12 %:</p>
+  <ol>
+    <li>Месячная ставка: 12 % : 12 = 1 % = 0,01.</li>
+    <li>A = 120 000 · 0,01 : (1 − 1,01<sup>−12</sup>) ≈ 10 661,85 руб..</li>
+    <li>Проценты первого месяца: 120 000 · 0,01 = 1 200 руб.</li>
+    <li>Всего по графику: 127 942,26 руб.. Переплата: 7 942,26 руб..</li>
+  </ol>
+  <p>При ставке 0 % месячный платёж равен сумме кредита, делённой на срок.</p>
+  <h2 id="diff">Дифференцированный платёж</h2>
+  <p>Основной долг делится на равные части, проценты начисляются на оставшийся долг. Платёж постепенно уменьшается.</p>
+  <p class="sk-formula">120 000 : 12 = 10 000 руб. основного долга за месяц.</p>
+  <p>Первый платёж: 10 000 + 1 200 = 11 200,00 руб.. Последний: 10 000 + 100 = 10 100,00 руб..</p>
+  <h2 id="vygoda">Что выгоднее по переплате</h2>
+  <p>При одинаковой сумме, сроке и ставке дифференцированный график обычно даёт меньшую переплату, но первые платежи выше.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kredit-tabl">
+    <thead><tr><th>Показатель</th><th>Равный</th><th>Уменьшающийся</th></tr></thead>
+    <tbody>
+      <tr><td>Первый платёж</td><td>10 661,85 руб.</td><td>11 200,00 руб.</td></tr>
+      <tr><td>Переплата</td><td>7 942,26 руб.</td><td>7 800,00 руб.</td></tr>
+      <tr><td>Всего</td><td>127 942,26 руб.</td><td>127 800,00 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="srok-platezh">Досрочное погашение: срок или платёж</h2>
+  <p>Дополнительный взнос уменьшает основной долг. При сокращении срока обычный платёж остаётся близким к прежнему. При уменьшении платежа срок сохраняется. Уточните порядок уведомления и условия в договоре.</p>
+  <h2 id="psk">Что такое полная стоимость кредита</h2>
+  <p>ПСК учитывает не только проценты, но и предусмотренные законом платежи по кредиту, включая необходимые дополнительные услуги. ПСК указывают в процентах годовых и денежном выражении. Здесь рассчитываются только основной долг и проценты.</p>
+  <h2 id="vznos">Первый взнос</h2>
+  <p>Сумма кредита = цена − первый взнос. Если цена 2 000 000 руб., первый взнос 20 %, то кредит равен 1 600 000 руб.</p>
+  <h2 id="ipoteka">Ипотека: чем отличается расчёт</h2>
+  <p>Ипотека – кредит под залог недвижимости. Формулы платежей те же. Реальный график зависит от дат, ставки, страховки и условий договора.</p>
+  <h2 id="excel">Как посчитать в электронной таблице</h2>
+  <p>В Excel аннуитетный платёж можно найти формулой <code>=ПЛТ(12%/12;12;-120000)</code>. Результат положительный, если сумму кредита записать со знаком минус. Округляйте итог до копеек.</p>
+  <h2 id="ege">Задачи о кредите для ЕГЭ</h2>
+  <ol>
+    <li>Кредит 100 000 руб. на два года. В конце каждого года долг увеличивается на 10 %, затем вносят 60 000 руб. в первый год и остаток во второй. После первого года долг 110 000 − 60 000 = 50 000 руб. Второй платёж: 50 000 · 1,1 = 55 000 руб. Переплата 15 000 руб.</li>
+    <li>Кредит 200 000 руб. на два года под 10 % в год. Каждый год основной долг уменьшается на 100 000 руб. Платежи: 120 000 и 110 000 руб. Всего 230 000 руб., переплата 30 000 руб.</li>
+    <li>За один год долг увеличился на 15 %. Выплачено 115 000 руб. Первоначальный долг: 115 000 : 1,15 = 100 000 руб.</li>
+  </ol>
+  <h2 id="podpis">Прежде чем подписать договор</h2>
+  <ul>
+    <li>Какова полная стоимость кредита и общая сумма выплат?</li>
+    <li>Есть ли обязательные дополнительные услуги?</li>
+    <li>Когда и как можно погасить долг досрочно?</li>
+    <li>Что произойдёт при просрочке?</li>
+  </ul>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Делят годовую ставку на 100, но забывают разделить на 12.</li>
+    <li>Вводят цену вместо суммы кредита после первого взноса.</li>
+    <li>Считают только проценты, забывая основной долг.</li>
+    <li>Сравнивают переплату без учёта срока и суммы кредита.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка с формулами, бланки графика и сравнения, задачи с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kreditnyy-kalkulyator-pamyatka"><a href="kreditnyy-kalkulyator-pamyatka.pdf" download><img src="kreditnyy-kalkulyator-pamyatka.webp" width="480" height="679" alt="Памятка по кредитным платежам и формулам: Формулы равного и уменьшающегося платежа" loading="lazy"><span>Памятка А4</span></a></li>
+    <li id="kreditnyy-kalkulyator-grafik"><a href="kreditnyy-kalkulyator-grafik.pdf" download><img src="kreditnyy-kalkulyator-grafik.webp" width="480" height="679" alt="Бланк графика платежей по кредиту: График на двенадцать месяцев для заполнения" loading="lazy"><span>График платежей</span></a></li>
+    <li id="kreditnyy-kalkulyator-sravnenie"><a href="kreditnyy-kalkulyator-sravnenie.pdf" download><img src="kreditnyy-kalkulyator-sravnenie.webp" width="480" height="679" alt="Бланк сравнения двух кредитов: Таблица для двух предложений и восьми показателей" loading="lazy"><span>Сравнение кредитов</span></a></li>
+    <li id="kreditnyy-kalkulyator-zadachi"><a href="kreditnyy-kalkulyator-zadachi.pdf" download><img src="kreditnyy-kalkulyator-zadachi.webp" width="480" height="679" alt="Задачи о кредитах для ЕГЭ с ответами: Шесть задач о начислении процентов раз в год" loading="lazy"><span>Задачи и ответы</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему мой график отличается от банковского?</h3>
+  <p>Калькулятор начисляет проценты за месяц по годовой ставке, делённой на 12. Банк может считать по дням, переносить даты и учитывать другие платежи.</p>
+  <h3>Что входит в переплату здесь?</h3>
+  <p>Только проценты; страховка и комиссии не учтены.</p>
+  <h3>Можно ли считать ипотеку?</h3>
+  <p>Да, выберите сумму кредита или цену и первый взнос.</p>
+  <h3>Что будет при ставке 0 %?</h3>
+  <p>Переплата равна нулю, последний платёж учитывает округление.</p>
+  <h3>Как сравнить разные ставки?</h3>
+  <p>Заполните два предложения и сравните платёж, срок и общую сумму.</p>
+  <h3>Почему ставка в обратном расчёте примерная?</h3>
+  <p>Платёж округлён до копеек, поэтому одной сумме могут соответствовать близкие ставки.</p>
+  <h2 id="istochniki">Источники</h2>
+  <ul>
+    <li><a href="https://fincult.info/calc/dosrochnoe-pogashenie-kredita/">Финансовая культура Банка России: график и досрочное погашение</a></li>
+    <li><a href="https://www.cbr.ru/faq/bank_s/kredity/">Банк России: кредиты и ПСК</a></li>
+    <li><a href="https://fincult.info/upload/iblock/f9b/Metodicheskie_rekomendatsii_10_11.pdf#page=56">Основы финансовой грамотности: формулы платежей</a></li>
+  </ul>
+  <p>Рядом: <a href="../procenty/">Проценты</a>, <a href="../geometricheskaya-progressiya/">Геометрическая прогрессия</a>, <a href="../kalkulyator-nds/">Калькулятор НДС</a>.</p>
+  <div class="cta">
+    <p>Решайте задачи о процентах и проверяйте расчёты.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kredit-stranica.js"></script>
+</body>
+</html>

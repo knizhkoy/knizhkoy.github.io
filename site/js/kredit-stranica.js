@@ -1,0 +1,34 @@
+import {calc,fmt,money,loan,months,sumByPayment,rateByPayment,byYear,tsv} from './engine/kredit.js';
+import {grafikListy} from './engine/kredit-list.js';
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=x=>fmt(x)+' руб.';
+const pct=x=>fmt(x)+' %';
+const item=(s,v)=>'<p class="kredit-result-line"><span>'+s+'</span><b>'+v+'</b></p>';
+export function itog(r){return item('Первый обычный платёж',rub(r.first))+item('Последний обычный платёж',rub(r.last))+item('Всего выплат',rub(r.total))+item('Переплата',rub(r.interest))+item('Доля процентов в выплатах',pct(r.share))+item('Срок',r.months+' мес.')+(r.saved||r.shorter?item('Экономия процентов',rub(r.saved))+item('Срок короче на',r.shorter+' мес.'):'');}
+async function pdf(pages){const {shrift,holst}=await import('./engine/holst.js');try{const {listyPdf}=await import('./engine/list-pdf.js');return await listyPdf(pages,await Promise.all([shrift('Regular'),shrift('Bold')]),'График платежей');}catch{const {PDFDocument}=await import('../vendor/pdf-lib.esm.min.js'),doc=await PDFDocument.create(),k=72/25.4;for(const page of pages){const canvas=await holst(page,{okno:[0,0,210,297],k:200/25.4,vid:q=>({vnutri:q.c||'#222'}),fon:'#fff'});try{const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PDF')),'image/png'));const img=await doc.embedPng(await blob.arrayBuffer());doc.addPage([210*k,297*k]).drawImage(img,{x:0,y:0,width:210*k,height:297*k});}finally{canvas.width=canvas.height=1;}}return doc.save();}}
+export async function zapusk(){
+ const root=document.getElementById('kredit');if(!root||root.dataset.gotovo)return;const {gotovo,schitaem}=await import('./engine/zadachka.js');const f=k=>root.querySelector('#kr-'+k),val=k=>f(k).value;
+ let result=null,all=false;
+ const sel=(arr)=>arr.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('');
+ function extraRows(){return Array.from(f('extra-rows').children,q=>({month:q.querySelector('[data-month]').value,amount:q.querySelector('[data-amount]').value,repeat:q.querySelector('[data-repeat]').value}));}
+ function render(){if(!result)return;const a=all?result.rows:result.rows.slice(0,12);f('graph').innerHTML=a.map(x=>'<tr><td data-label="Дата">'+x.m+'. '+x.date.split('-').reverse().join('.')+'</td><td data-label="Обычный">'+fmt(x.regular)+'</td><td data-label="Досрочно">'+fmt(x.extra)+'</td><td data-label="Всего">'+fmt(x.pay)+'</td><td data-label="Основной долг">'+fmt(x.principal)+'</td><td data-label="Проценты">'+fmt(x.interest)+'</td><td data-label="Остаток">'+fmt(x.balance)+'</td></tr>').join('');f('show').hidden=result.rows.length<=12;f('show').textContent=all?'Первые 12 строк':'Показать всё ('+result.rows.length+')';
+ const y=byYear(result.rows),mx=y.reduce((s,k)=>s>k.principal+k.interest?s:k.principal+k.interest,1n),bar=(x,c)=>'<div class="kredit-track"><span class="'+c+'" style="width:'+Number(x*10000n/mx)/100+'%"></span></div>';f('bars').innerHTML=y.map(k=>'<div class="kredit-year"><b>Год '+k.year+'</b><p>Долг: '+rub(k.principal)+'</p>'+bar(k.principal,'kredit-debt')+'<p>Проценты: '+rub(k.interest)+'</p>'+bar(k.interest,'kredit-percent')+'</div>').join('');
+ }
+ function update(){f('price-fields').hidden=val('sum-mode')!=='price';f('principal-label').hidden=val('sum-mode')!=='sum';
+ try{const principal=val('sum-mode')==='price'?loan(val('price'),val('down'),val('down-unit')).principal:money(val('principal'));result=calc({principal,term:months(val('term'),val('term-unit')),annual:val('annual'),first:val('first'),kind:val('kind'),extras:extraRows(),strategy:val('strategy')});f('result').innerHTML=item('Сумма кредита',rub(result.principal))+itog(result)+(extraRows().length?item('Без досрочных выплат: переплата',rub(result.base.interest)):'');f('copy').disabled=f('pdf').disabled=false;render();}
+ catch(err){result=null;f('result').textContent=err.message;f('graph').innerHTML='';f('bars').innerHTML='';f('show').hidden=true;f('copy').disabled=f('pdf').disabled=true;}
+ f('extra-add').disabled=f('extra-rows').children.length>=10;
+ }
+ function add(){if(f('extra-rows').children.length>=10)return;const q=document.createElement('div');q.className='kredit-extra';q.innerHTML='<label>Месяц №<input data-month inputmode="numeric" value="1"></label><label>Взнос, руб.<input data-amount inputmode="decimal" value="10000"></label><label>Периодичность<select data-repeat>'+sel([['once','Один раз'],['monthly','Каждый месяц']])+'</select></label><button class="btn" type="button" data-remove>Удалить</button>';f('extra-rows').append(q);schitaem('kredit');update();}
+ function reverse(){try{const term=months(val('rev-term'));f('rev-result').textContent=val('rev-mode')==='sum'?'Расчётная сумма: '+rub(sumByPayment(val('rev-pay'),term,val('rev-rate'))):'Ставка ≈ '+String(rateByPayment(val('rev-principal'),val('rev-pay'),term)).replace('.',',')+' % годовых';}catch(err){f('rev-result').textContent=err.message;}f('rev-rate-label').hidden=val('rev-mode')!=='sum';f('rev-principal-label').hidden=val('rev-mode')!=='rate';}
+ function compare(){for(const k of ['a','b'])try{const r=calc({principal:val(k+'-sum'),term:months(val(k+'-term')),annual:val(k+'-rate'),kind:val(k+'-kind'),first:'2027-01-15'});f(k+'-result').innerHTML=itog(r);}catch(err){f(k+'-result').textContent=err.message;}}
+ for(const id of ['sum-mode','principal','price','down','down-unit','term','term-unit','annual','first','kind','strategy'])f(id).addEventListener('input',()=>{schitaem('kredit');update();});
+ f('extra-add').addEventListener('click',add);f('extra-rows').addEventListener('input',()=>{schitaem('kredit');update();});f('extra-rows').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){b.closest('.kredit-extra').remove();update();}});
+ f('show').addEventListener('click',()=>{all=!all;render();});
+ f('copy').addEventListener('click',async()=>{if(!result)return;try{await navigator.clipboard.writeText(tsv(result));f('note').textContent='График скопирован. Вставьте его в таблицу.';}catch{f('note').textContent='Не удалось скопировать автоматически. Выделите строки вручную.';}});
+ f('pdf').addEventListener('click',async()=>{if(!result)return;f('pdf').disabled=true;try{const pages=grafikListy(result),{savePdf}=await import('./save-pdf.js');await savePdf(await pdf(pages),'grafik-kredita.pdf',f('pdf'));f('note').textContent='';}catch{f('note').textContent='Не удалось собрать PDF. Попробуйте ещё раз.';}finally{f('pdf').disabled=!result;}});
+ for(const id of ['rev-mode','rev-term','rev-pay','rev-rate','rev-principal'])f(id).addEventListener('input',()=>{schitaem('kredit');reverse();});
+ for(const k of ['a','b'])for(const v of ['sum','term','rate','kind'])f(k+'-'+v).addEventListener('input',()=>{schitaem('kredit');compare();});
+ update();reverse();compare();gotovo('kredit');
+}
+if(typeof document!=='undefined')zapusk();

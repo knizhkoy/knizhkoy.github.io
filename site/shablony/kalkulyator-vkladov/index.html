@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор вкладов: проценты, капитализация, пополнение | Книжкой</title>
+<meta name="description" content="Рассчитайте доход по вкладу с капитализацией, пополнением и налогом. Сравните простые и сложные проценты, план накоплений, формулы и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vkladov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vkladov/">
+<meta property="og:title" content="Калькулятор вкладов: проценты, капитализация, пополнение">
+<meta property="og:description" content="Рассчитайте доход по вкладу с капитализацией, пополнением и налогом. Сравните простые и сложные проценты, план накоплений, формулы и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-vkladov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор вкладов: проценты, капитализация, пополнение","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vkladov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор вкладов: проценты, капитализация, пополнение</h1>
+
+  <p>Посчитайте доход по вкладу по дням с учётом високосного года, пополнений и капитализации. Все расчёты идут прямо в браузере и никуда не отправляются.</p>
+  <p>Вклады в банках застрахованы государством: стандартный лимит по сайту АСВ – 1 400 000 ₽ на одного человека в одном банке, включая начисленные проценты.</p>
+
+  <p class="sk-formula">I = P · r · d : (100 · D)<br>S = P · (1 + r : (100 · k))<sup>k·t</sup></p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать вклад</a>, <a href="#nakopit">накопить к дате</a>, <a href="#sravnenie">простые и сложные</a>, <a href="#nalog">налог</a>, <a href="#formuly">формулы</a>, <a href="#kapitalizaciya">капитализация</a>, <a href="#ege">задачи ЕГЭ</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="vklad">
+  <h2 id="kalkulyator">Рассчитать доход по вкладу</h2>
+  <div class="sostav">
+    <div class="vk-polya-wrap"><label>Сумма, ₽ <input id="vk-summa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100000"></label><label>Ставка, % годовых <input id="vk-stavka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="14"></label><div id="vk-srok-wrap"><label>Срок <input id="vk-srok" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12"></label></div><label>Единица срока <select id="vk-ed"><option value="mes" selected>месяцев</option><option value="dni">дней</option><option value="gody">лет</option><option value="daty">две даты</option></select></label><label>Дата открытия <input id="vk-data-start" type="date" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2026-01-01"></label><div id="vk-end-wrap" hidden><label>Дата закрытия <input id="vk-data-end" type="date" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2027-01-01"></label></div><label>Начисление <select id="vk-nach"><option value="mes" selected>каждый месяц</option><option value="kvartal">каждый квартал</option><option value="den">каждый день</option><option value="konec">в конце срока</option></select></label><label>Проценты <select id="vk-kap"><option value="da" selected>капитализация</option><option value="net">выплата отдельно</option></select></label><div class="vk-full"><label>Пополнение каждый месяц, ₽ <input id="vk-pop" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0"></label></div></div>
+    <div id="vk-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="nakopit">Накопить к дате</h2>
+  <p>Узнайте, какую сумму откладывать каждый месяц, чтобы накопить нужную сумму к сроку.</p>
+  <div class="sostav">
+    <div class="vk-polya-wrap"><label>Цель, ₽ <input id="vk-cel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="300000"></label><label>Ставка, % годовых <input id="vk-nstavka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="14"></label><label>Срок <input id="vk-nsrok" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12"></label><label>Единица срока <select id="vk-ned"><option value="mes" selected>месяцев</option><option value="gody">лет</option></select></label><div class="vk-full"><label>Проценты <select id="vk-nkap"><option value="da" selected>с капитализацией</option><option value="net">без капитализации</option></select></label></div></div>
+    <div id="vk-n-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="sravnenie">Простые и сложные проценты рядом</h2>
+  <p>Сравните, как растёт одна и та же сумма без капитализации и с ежемесячной капитализацией.</p>
+  <div class="sostav">
+    <div class="vk-polya-wrap"><label>Сумма, ₽ <input id="vk-ssumma" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100000"></label><label>Ставка, % годовых <input id="vk-sstavka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12"></label><div class="vk-full"><label>Срок, лет <input id="vk-sgody" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5"></label></div></div>
+    <div id="vk-s-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="nalog">Налог с процентов по вкладам</h2>
+  <p>Введите годовой доход от процентов по всем вкладам и максимальную ключевую ставку года. Последнее известное значение на 30.12.2026 по сайту Банка России – 14,00 % годовых.</p>
+  <div class="sostav">
+    <div class="vk-polya-wrap"><label>Доход за год, ₽ <input id="vk-ndohod" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="250000"></label><label>Ключевая ставка года, % <input id="vk-nklyuch" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="14,00"></label></div>
+    <div id="vk-t-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="formuly">Формула простых и сложных процентов</h2>
+  <p>По простым процентам доход считают только от начальной суммы P. По сложным процентам начисленный доход прибавляют к сумме вклада, и дальше процент идёт уже на новую сумму.</p>
+  <p class="sk-formula">I = P · r · d : (100 · D)</p>
+  <p>Пусть Коля положил 100 000 ₽ на 365 дней под 14 % годовых без капитализации. Доход: 100 000 · 14 · 365 : (100 · 365) = 14 000,00 ₽.</p>
+  <p class="sk-formula">S = P · (1 + r : (100 · k))<sup>k·t</sup></p>
+  <p>Если Лена положит те же 100 000 ₽ на 12 месяцев под 14 % с ежемесячной капитализацией (k = 12), к концу года на счёте будет 114 934,12 ₽. Доход – 14 934,12 ₽.</p>
+
+  <h2 id="kapitalizaciya">Капитализация – что это</h2>
+  <p>Капитализация – это присоединение начисленных процентов к основной сумме вклада. Следующий процент начисляют уже на увеличенный остаток, поэтому доход растёт быстрее.</p>
+  <p>Разница заметна на длинном сроке. За 3 года под 12 % годовых сумма 100 000 ₽ без капитализации вырастет до 136 000 ₽, а с ежемесячной капитализацией – до 143 076,88 ₽.</p>
+
+  <h2 id="effektivnaya">Эффективная ставка</h2>
+  <p>Эффективная ставка показывает, какой годовой процент вы реально получите с учётом капитализации. Чем чаще проценты прибавляются к вкладу, тем она выше номинальной.</p>
+  <p>При номинальной ставке 14 % и ежемесячной капитализации эффективная ставка за год составит 14,93 %.</p>
+
+  <h2 id="raznica">Вклад и накопительный счёт – разница</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets vkl-sravn">
+    <thead><tr><th>Признак</th><th>Вклад</th><th>Счёт</th></tr></thead>
+    <tbody>
+      <tr><td>Ставка</td><td>Фиксирована на срок</td><td>Может меняться</td></tr>
+      <tr><td>Снятие</td><td>Обычно без потери нет</td><td>В любой день</td></tr>
+      <tr><td>Пополнение</td><td>По условиям договора</td><td>Обычно свободно</td></tr>
+      <tr><td>Срок</td><td>Есть дата закрытия</td><td>Бессрочный</td></tr>
+    </tbody>
+  </table></div>
+  <p>Расчёт на странице ориентировочный. Точные правила начисления, пополнения и снятия всегда указаны в договоре.</p>
+
+  <h2 id="pravilo-72">Правило 72</h2>
+  <p>Чтобы быстро прикинуть, за сколько лет сумма удвоится при сложных процентах, разделите 72 на годовую ставку.</p>
+  <ul>
+    <li>При ставке 12 % удвоение наступит примерно через 72 : 12 = 6 лет.</li>
+    <li>При ставке 18 % – примерно через 72 : 18 = 4 года.</li>
+    <li>При ставке 9 % – примерно через 72 : 9 = 8 лет.</li>
+  </ul>
+
+  <h2 id="nalog-pravila">Как считается налог с процентов</h2>
+  <p>Налогом (НДФЛ) облагается не вся сумма вклада, а только проценты сверх необлагаемого лимита. Лимит считают за каждый год отдельно: 1 000 000 ₽ умножают на максимальную ключевую ставку Банка России из действовавших на 1-е число каждого месяца в этом году.</p>
+  <p>Например, в 2025 году максимум был 21 %, поэтому необлагаемая сумма составила 210 000 ₽. Если доход по вкладам равен 380 000 ₽, облагаемая база – 170 000 ₽, а налог по ставке 13 % составит 22 100,00 ₽.</p>
+  <p>Ставка НДФЛ равна 13 % при общем доходе от процентов и ряда других инвестиций до 2,4 млн ₽ в год и 15 % – с суммы превышения этого порога.</p>
+
+  <h2 id="tablica-excel">Как посчитать в электронной таблице</h2>
+  <p>В электронной таблице удобно использовать готовые функции. Ставку за месяц записывают как годовая ставка, делённая на 12.</p>
+  <ul>
+    <li>Итог с капитализацией: <code>=100000*(1+0,14/12)^12</code>.</li>
+    <li>Функция будущей стоимости: <code>=БС(0,14/12; 12; -5000; -100000)</code> (в англоязычной версии <code>=FV(...)</code>).</li>
+    <li>Простые проценты по дням: <code>=100000*0,14*180/365</code>.</li>
+  </ul>
+
+  <h2 id="shkolnikam">Финансовая грамотность: копилка и вклад</h2>
+  <p>Деньги в обычной копилке не растут: сколько Петя положил, столько через год и достанет. На вкладе банк начисляет проценты за то, что деньги лежат на счёте.</p>
+  <p>Чтобы увидеть силу сложных процентов, не обязательно иметь большую сумму. Даже 1 000 ₽ под 12 % с ежемесячной капитализацией за 10 лет вырастут более чем в три раза.</p>
+
+  <h2 id="ege">Задачи о вкладах из ЕГЭ с решением</h2>
+  <ol>
+    <li>Оля положила 50 000 ₽ на 2 года под 10 % годовых без капитализации. Сколько процентов начислят? Решение: 50 000 · 0,1 · 2 = 10 000 ₽.</li>
+    <li>Миша положил 80 000 ₽ на 2 года под 15 % годовых с ежемесячной капитализацией. Какая сумма будет в конце? Решение: каждый месяц сумма умножается на (1 + 0,15 : 12), за 24 месяца итого 107 788,08 ₽.</li>
+    <li>Света открыла вклад на 100 000 ₽ на весь високосный 2024 год (366 дней) под 12 % простых. Сколько процентов начислят? Решение: 100 000 · 12 · 366 : (100 · 366) = 12 000,00 ₽.</li>
+  </ol>
+
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Делят процент на 365 вместо 366 в високосном году.</li>
+    <li>Считают, что налог берётся со всей суммы вклада, а не только с процентов сверх лимита.</li>
+    <li>Путают номинальную ставку с эффективной и ждут от выплаты на карту такого же дохода, как от капитализации.</li>
+    <li>Забывают, что при досрочном закрытии вклада проценты часто пересчитывают по низкой ставке.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Четыре набора формата А4: памятка с формулами, таблица роста 1 000 ₽, план накоплений и задачи двух уровней с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-vkladov-formuly"><a href="kalkulyator-vkladov-formuly.pdf" download><img src="kalkulyator-vkladov-formuly.webp" width="480" height="679" alt="Вклады: памятка с формулами: простые и сложные проценты, эффективная ставка, правило 72, налог и АСВ" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="kalkulyator-vkladov-rost-1000"><a href="kalkulyator-vkladov-rost-1000.pdf" download><img src="kalkulyator-vkladov-rost-1000.webp" width="480" height="679" alt="Таблица роста 1 000 ₽ по годам и ставкам: простые и сложные проценты на 1, 2, 3, 5 и 10 лет" loading="lazy"><span>Таблица роста 1 000 ₽</span></a></li>
+    <li id="kalkulyator-vkladov-plan"><a href="kalkulyator-vkladov-plan.pdf" download><img src="kalkulyator-vkladov-plan.webp" width="480" height="679" alt="План накоплений: заполни и закрась: бланк для цели, 12 месяцев взносов и шкала прогресса" loading="lazy"><span>План накоплений</span></a></li>
+    <li id="kalkulyator-vkladov-zadachi"><a href="kalkulyator-vkladov-zadachi.pdf" download><img src="kalkulyator-vkladov-zadachi.webp" width="480" height="679" alt="Задачи о вкладах с ответами: десять задач двух уровней: простые, сложные проценты и налог" loading="lazy"><span>Задачи двух уровней с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что выгоднее: выплата процентов или капитализация?</h3>
+  <p>При одинаковой ставке капитализация приносит больше, потому что проценты начисляются на уже накопленные проценты.</p>
+  <h3>Как учитывается високосный год?</h3>
+  <p>За каждый день, который приходится на високосный год, дневная ставка считается делением годовой на 366, а в обычный год – на 365.</p>
+  <h3>Нужно ли самому подавать декларацию на налог по вкладам?</h3>
+  <p>Обычно нет: данные передаются в налоговую автоматически, а сумма налога приходит в уведомлении.</p>
+  <h3>Застрахованы ли проценты по вкладу?</h3>
+  <p>Да, стандартный лимит АСВ (1 400 000 ₽ в одном банке) включает и основную сумму, и начисленные проценты.</p>
+  <h3>Что делать, если ставка равна 0 %?</h3>
+  <p>Доход равен нулю: в конце срока на счёте останется ровно сумма ваших взносов.</p>
+  <h3>Насколько точен расчёт?</h3>
+  <p>Он ориентировочный: конкретные даты начисления, порядок округления и условия пополнения определяет договор.</p>
+
+  <p>Рядом: <a href="../procenty/">проценты</a>, <a href="../geometricheskaya-progressiya/">геометрическая прогрессия</a>, <a href="../kalkulyator-dney/">калькулятор дней</a>.</p>
+
+  <div class="cta">
+    <p>Пригодился расчёт? Отправьте страницу другу или сохраните для печати.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/vklad-stranica.js"></script>
+</body>
+</html>
