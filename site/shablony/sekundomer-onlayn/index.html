@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Секундомер онлайн: на весь экран, с кругами | Книжкой</title>
+<meta name="description" content="Секундомер онлайн с кругами и полноэкранным режимом. Засекайте время нескольких участников, считайте скорость и темп, сохраняйте таблицы в CSV и PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/sekundomer-onlayn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/sekundomer-onlayn/">
+<meta property="og:title" content="Секундомер онлайн: на весь экран, с кругами">
+<meta property="og:description" content="Секундомер онлайн с кругами и полноэкранным режимом. Засекайте время нескольких участников, считайте скорость и темп, сохраняйте таблицы в CSV и PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-sekundomer-onlayn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Секундомер онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/sekundomer-onlayn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Секундомер онлайн</h1>
+
+  <p>Засекайте время до сотых секунды. Отмечайте круги или разверните цифры на весь экран.</p>
+
+<div id="sekun" class="ym-hide-content ym-disable-keys"><div id="sm-app"></div>
+
+<h2 id="proverte-sebya">Проверьте себя</h2><p>Решите задачи на время и скорость. Выберите ответ и проверьте своё решение.</p><div id="sm-trainer"></div></div>
+
+  <h2 id="kak-polzovatsya">Как пользоваться секундомером</h2>
+  <ol>
+    <li>Нажмите «Старт», чтобы начать отсчёт.</li>
+    <li>Нажмите «Стоп», чтобы остановить время.</li>
+    <li>Снова нажмите «Старт», если хотите продолжить с прежнего времени.</li>
+    <li>Кнопка «Круг» отмечает промежуточный результат, не прерывая отсчёт.</li>
+    <li>«Сброс» очищает показания. Перед этим сохраните нужные результаты.</li>
+  </ol>
+
+  <h2 id="klavishi">Клавиши секундомера</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Клавиша</th><th>Действие</th></tr></thead>
+    <tbody>
+      <tr><td>Пробел</td><td>Старт или стоп</td></tr>
+      <tr><td>Enter</td><td>Отметить круг</td></tr>
+      <tr><td>L</td><td>Отметить круг</td></tr>
+    </tbody>
+  </table></div>
+  <p>Enter и L отмечают круг только во время отсчёта. Если выбрано поле или кнопка, клавиши действуют как обычно.</p>
+
+  <h2 id="krugi">Как засечь круги</h2>
+  <p>Общее время показывает, сколько прошло с общего старта. Время круга – сколько прошло с предыдущей отметки. Для первого круга эти числа совпадают.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Круг</th><th>Время круга</th><th>Общее время</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>32,50 с</td><td>32,50 с</td></tr>
+      <tr><td>2</td><td>31,20 с</td><td>63,70 с</td></tr>
+      <tr><td>3</td><td>34,30 с</td><td>98,00 с</td></tr>
+    </tbody>
+  </table></div>
+  <p>Второй круг самый быстрый, третий самый медленный. Среднее время одного круга равно общему времени, делённому на число кругов.</p>
+  <p class="sk-formula">98 : 3 ≈ 32,67 с</p>
+
+  <h2 id="sekundomer-taymer">Чем секундомер отличается от таймера</h2>
+  <p>Секундомер отсчитывает время от нуля вверх. <a href="../taymer-onlayn/">Таймер</a> отсчитывает заданный промежуток до нуля. Секундомер нужен для измерения длительности, таймер – чтобы не пропустить конец заданного времени.</p>
+
+  <h2 id="tochnost">Насколько точны сотые секунды</h2>
+  <p>Показания имеют шаг 0,01 с, но это не гарантирует такую же точность измерения. При ручной отметке влияет скорость реакции человека. Кроме того, результат зависит от точности часов устройства.</p>
+  <p>Допустим, отсчёт начали на 0,20 с позже события, а остановили на 0,35 с позже его окончания. Тогда измеренное время окажется длиннее настоящего на 0,15 с.</p>
+  <p class="sk-formula">0,35 − 0,20 = 0,15 с</p>
+  <p>Если событие длилось 10,00 с, на экране будет 10,15 с. Поэтому для опыта повторяйте измерение несколько раз.</p>
+
+  <h2 id="perevod-vremeni">Перевод секунд, минут и часов</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Единица</th><th>Равна</th></tr></thead>
+    <tbody>
+      <tr><td>1 мин</td><td>60 с</td></tr>
+      <tr><td>1 ч</td><td>60 мин</td></tr>
+      <tr><td>1 ч</td><td>3&nbsp;600 с</td></tr>
+      <tr><td>0,5 мин</td><td>30 с</td></tr>
+      <tr><td>0,25 ч</td><td>15 мин</td></tr>
+      <tr><td>2 мин 30 с</td><td>150 с</td></tr>
+    </tbody>
+  </table></div>
+  <p>Чтобы найти секунды, умножьте минуты на 60. Чтобы перевести секунды в минуты, разделите их на 60. При делении с остатком частное показывает полные минуты, остаток – секунды.</p>
+
+  <h2 id="puls">Как посчитать пульс за 15 секунд</h2>
+  <p>Сядьте спокойно. Положите указательный и средний пальцы на внутреннюю сторону запястья у основания большого пальца. Слегка прижмите и найдите биение. Не используйте большой палец.</p>
+  <p>Сосчитайте удары за 15 секунд. Умножьте количество на четыре: за минуту прошло бы столько ударов при том же ритме.</p>
+  <p class="sk-formula">19 · 4 = 76 ударов в минуту</p>
+  <p>Это приблизительная оценка. Если интервалы между ударами неодинаковы, считайте полную минуту. Такой подсчёт не заменяет медицинскую оценку.</p>
+
+  <h2 id="mayatnik">Опыт с маятником</h2>
+  <p>Попросите учителя закрепить лёгкий груз на нити. Измерьте длину от подвеса до центра груза. Уберите предметы с пути движения. Слегка отклоните груз от вертикали и отпустите без толчка.</p>
+  <p>Одно полное колебание – движение от крайнего положения до противоположного и обратно. Засеките время десяти колебаний. Разделите его на 10.</p>
+  <p class="sk-formula">T = t : N; 18,4 : 10 = 1,84 с</p>
+  <p>Повторите измерение трижды и найдите среднее. Измените длину нити, сохранив небольшой угол отклонения. Сравните периоды. Пустая таблица есть на <a href="#listy">листах для печати</a>.</p>
+
+  <h2 id="fizkultura">Старт и финиш на уроке физкультуры</h2>
+  <p>Участники начинают движение по общему сигналу. Засекающий запускает секундомер в этот момент и отмечает финиш каждого участника, когда его туловище достигает ближнего края финишной линии. Не стойте на беговой дорожке.</p>
+  <p>Для средней скорости разделите пройденное расстояние на время. Если 60 м пробежали за 12 с, скорость равна 5 м/с.</p>
+  <p class="sk-formula">60 : 12 = 5 м/с = 18 км/ч</p>
+  <p>Темп – время на один километр. При темпе 6 мин/км скорость составляет 10 км/ч.</p>
+
+  <h2 id="oshibki">Где ошибаются при измерении</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Ошибка</th><th>Как правильно</th></tr></thead>
+    <tbody>
+      <tr><td>Принять время круга за общее</td><td>Смотрите на название столбца.</td></tr>
+      <tr><td>Считать минуту за 100 секунд</td><td>Минута – 60 секунд.</td></tr>
+      <tr><td>Сбросить до записи результата</td><td>Сначала сохраните таблицу.</td></tr>
+      <tr><td>Считать сотые гарантией точности</td><td>Учитывайте реакцию при нажатии.</td></tr>
+      <tr><td>Засечь лишь половину колебания</td><td>Груз должен вернуться в исходное крайнее положение.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="listy">Секундомер: листы для печати</h2>
+  <p>Протокол для двадцати участников, таблица кругов, лабораторная работа и задачи с ответами. Формат А4.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="sekundomer-onlayn-protokol"><a href="sekundomer-onlayn-protokol.pdf" download><img src="sekundomer-onlayn-protokol.webp" width="480" height="679" alt="Протокол забега на 20 участников: таблица имён, времени, мест и отставания для 20 участников" loading="lazy"><span>Протокол забега для класса</span></a></li>
+    <li id="sekundomer-onlayn-krugi"><a href="sekundomer-onlayn-krugi.pdf" download><img src="sekundomer-onlayn-krugi.webp" width="480" height="679" alt="Таблица времени кругов секундомера: 16 строк для записи длительности круга и общего времени" loading="lazy"><span>Таблица кругов и среднего времени</span></a></li>
+    <li id="sekundomer-onlayn-mayatnik"><a href="sekundomer-onlayn-mayatnik.pdf" download><img src="sekundomer-onlayn-mayatnik.webp" width="480" height="679" alt="Лабораторная работа: период маятника: инструкция по измерению периода, пустая таблица и место для вывода" loading="lazy"><span>Лабораторная работа с маятником</span></a></li>
+    <li id="sekundomer-onlayn-zadachi"><a href="sekundomer-onlayn-zadachi.pdf" download><img src="sekundomer-onlayn-zadachi.webp" width="480" height="679" alt="Задачи на время и скорость с ответами: десять задач на секунды, минуты, скорость, круги и период" loading="lazy"><span>Задачи на время и скорость</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли не сбрасывать время после остановки?</h3>
+  <p>Да. Снова нажмите «Старт», чтобы продолжить отсчёт.</p>
+  <h3>Как начать новый отсчёт?</h3>
+  <p>Остановите секундомер и нажмите «Сброс».</p>
+  <h3>Чем отметка круга отличается от остановки?</h3>
+  <p>При отметке круга секундомер продолжает идти. При остановке отсчёт прекращается.</p>
+  <h3>Как развернуть цифры на весь экран?</h3>
+  <p>Нажмите кнопку полноэкранного режима. Выход из этого режима доступен через кнопку или клавишу Esc.</p>
+  <h3>Почему сотые секунды не всегда точны?</h3>
+  <p>Сказываются время реакции при нажатии и свойства часов устройства.</p>
+  <h3>Что будет, если свернуть вкладку?</h3>
+  <p>После возврата показания обновятся по прошедшему времени. После перезагрузки отсчёт восстанавливается по системным часам и сохраняются круги. Если часы устройства вручную перевели, точность восстановленного времени не гарантируется.</p>
+  <h3>Как считать время нескольких участников?</h3>
+  <p>Используйте общий старт и отдельную отметку финиша для каждого.</p>
+  <h3>Можно ли использовать результаты в официальных соревнованиях?</h3>
+  <p>Ручные измерения подходят для тренировки. На официальных соревнованиях используют утверждённые правила и оборудование.</p>
+
+  <p>Рядом: <a href="../pianino-onlayn/">пианино онлайн</a>, <a href="../taymer-onlayn/">таймер онлайн</a>, <a href="../kalkulyator-vremeni/">калькулятор времени</a>, <a href="../srednyaya-skorost/">средняя скорость</a>, <a href="../konverter-edinic/">конвертер единиц</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу друзьям.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/sekun-stranica.js"></script>
+</body>
+</html>

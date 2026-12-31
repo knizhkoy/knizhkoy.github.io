@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сапёр онлайн: играть бесплатно, без регистрации | Книжкой</title>
+<meta name="description" content="Играйте в Сапёра онлайн: четыре уровня и своё поле, режим без угадывания, подсказки, сохранение партии и 40 задач на логику. Бесплатно, без регистрации.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/saper-onlayn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/saper-onlayn/">
+<meta property="og:title" content="Сапёр онлайн: играть бесплатно, без регистрации">
+<meta property="og:description" content="Играйте в Сапёра онлайн: четыре уровня и своё поле, режим без угадывания, подсказки, сохранение партии и 40 задач на логику. Бесплатно, без регистрации.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-saper-onlayn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Сапёр онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/saper-onlayn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Сапёр онлайн</h1>
+  <p>Откройте все безопасные клетки, не потревожив ёжиков. Игра работает целиком в браузере, без сети, рекламы и регистрации.</p>
+<div id="saper" class="ym-hide-content ym-disable-keys"><section class="saper-game" id="sp-game"><p class="saper-state" id="sp-state" role="status"></p><div class="saper-info"><span id="sp-left"></span><span id="sp-time"></span><span id="sp-number"></span></div><div id="sp-scroll" class="saper-scroll"><div id="sp-board" class="saper-board" role="grid" aria-label="Поле"></div></div><div class="saper-actions"><button type="button" class="btn " id="sp-mode">Открывать</button><button type="button" class="btn " id="sp-hint">Подсказка</button><button type="button" class="btn " id="sp-full">Во весь экран</button></div><p id="sp-message" role="status" class="saper-message"></p><div class="saper-options"><label>Уровень<select id="sp-level"><option value="small">Для младших 8 × 8</option><option selected value="easy">Лёгкий 9 × 9</option><option value="medium">Средний 16 × 16</option><option value="hard">Сложный 30 × 16</option><option value="custom">Своё поле</option></select></label><label class="saper-check"><input id="sp-logical" type="checkbox" checked> Без угадывания</label></div><div id="sp-custom" class="saper-options" hidden><label>Столбцов<input id="sp-w" inputmode="numeric" type="text" maxlength="2"></label><label>Строк<input id="sp-h" inputmode="numeric" type="text" maxlength="2"></label><label>Ёжиков<input id="sp-k" inputmode="numeric" type="text" maxlength="3"></label></div><div class="saper-actions"><button type="button" class="btn primary" id="sp-new">Новая партия</button><button type="button" class="btn " id="sp-restart">Повторить номер</button></div><span id="sp-record" class="saper-record"></span><details><summary>Номер партии</summary><div class="saper-options"><label>Номер<input id="sp-seed" type="text" inputmode="numeric" maxlength="10"></label><button type="button" class="btn " id="sp-by-number">Начать по номеру</button></div>  <p>Для повторения откройте ту же первую клетку.</p></details><p class="hint" id="sp-storage"></p></section><section id="razbor" class="saper-exercise"><h2>Разбор: найди безопасные клетки</h2><p>Отметьте все закрытые клетки, которые безопасны во всех подходящих расположениях ёжиков.</p><p id="sp-task-no"></p><div id="sp-task-board" class="saper-task-board"></div><div class="saper-actions"><button type="button" class="btn " id="sp-task-prev">Назад</button><button type="button" class="btn primary" id="sp-task-check">Проверить</button><button type="button" class="btn " id="sp-task-next">Дальше</button><button type="button" class="btn " id="sp-task-reset">Заново</button></div><p id="sp-task-answer" role="status"></p></section></div>
+  <h2 id="pravila">Сапёр: правила за минуту</h2>
+  <p>В известной игре вместо ёжиков были мины. Здесь нужно найти места, где спрятались ёжики.</p>
+  <ol>
+    <li>Откройте любую клетку. Первый ход безопасен и открывает пустую область.</li>
+    <li>Число показывает, сколько ёжиков в соседних клетках. Соседями считаются и клетки по диагонали.</li>
+    <li>Поставьте флажок там, где точно есть ёжик. Откройте остальные клетки.</li>
+    <li>Чтобы выиграть, откройте все безопасные клетки.</li>
+  </ol>
+<div class="saper-diagram"><svg viewBox="0 0 62 96" role="img" aria-label="Угол"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="21">А</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="47">1</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="43.5" y="47">1</text><rect x="5" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="17.5" y="80">А</text></g></svg></div>
+  <p>На компьютере ставьте флажок правой кнопкой. На телефоне удерживайте клетку или переключите режим. Двойной щелчок по числу открывает соседей, если число отметок совпадает с подсказкой. На клавиатуре используйте стрелки, Enter или пробел; F ставит флажок, C открывает соседей.</p>
+  <h2 id="chisla">Что значат числа</h2>
+  <p>Число 0 означает, что рядом нет ёжиков. Пустая клетка открывает соседей. Число 1 означает одного ёжика среди соседей, число 2 – двух. Максимум 8.</p>
+<div class="saper-diagram"><svg viewBox="0 0 62 96" role="img" aria-label="Единица у стены"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="21">Ф</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="17.5" y="47">А</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="43.5" y="47">1</text><rect x="5" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="17.5" y="80">Ф</text><rect x="31" y="62" width="25" height="25" rx="2" fill="#9fe3af" stroke="#526b70"/><text x="43.5" y="80">А</text></g></svg></div>
+  <p>Флажок – ваша отметка. Игра не проверяет её до конца партии.</p>
+  <h2 id="priemy">Семь логических приёмов</h2>
+<h3>Угол</h3><div class="saper-tip"><svg viewBox="0 0 62 96" role="img" aria-label="Угол"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="21">А</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="47">1</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="43.5" y="47">1</text><rect x="5" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="17.5" y="80">А</text></g></svg>  <p>У числа 1 остался единственный закрытый сосед А. В нём ёжик.</p></div>
+<h3>Единица у стены</h3><div class="saper-tip"><svg viewBox="0 0 62 96" role="img" aria-label="Единица у стены"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="21">Ф</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="17.5" y="47">А</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="43.5" y="47">1</text><rect x="5" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="17.5" y="80">Ф</text><rect x="31" y="62" width="25" height="25" rx="2" fill="#9fe3af" stroke="#526b70"/><text x="43.5" y="80">А</text></g></svg>  <p>Возле единицы уже стоит флажок. Остальные закрытые соседи этой единицы безопасны.</p></div>
+<h3>1-2-1</h3><div class="saper-tip"><svg viewBox="0 0 88 96" role="img" aria-label="1-2-1"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="43.5" y="21">2</text><rect x="57" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="69.5" y="21">1</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="17.5" y="47">А</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="47">Б</text><rect x="57" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="69.5" y="47">В</text><rect x="5" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="17.5" y="80">А</text><rect x="31" y="62" width="25" height="25" rx="2" fill="#9fe3af" stroke="#526b70"/><text x="43.5" y="80">Б</text><rect x="57" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="69.5" y="80">В</text></g></svg>  <p>У края поля открыты три числа. Из 1, 2 и 1 следует: крайние клетки содержат ёжиков, средняя безопасна.</p></div>
+<h3>1-2-2-1</h3><div class="saper-tip"><svg viewBox="0 0 114 96" role="img" aria-label="1-2-2-1"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="43.5" y="21">2</text><rect x="57" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="69.5" y="21">2</text><rect x="83" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="95.5" y="21">1</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="17.5" y="47">А</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="47">Б</text><rect x="57" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="69.5" y="47">В</text><rect x="83" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="95.5" y="47">Г</text><rect x="5" y="62" width="25" height="25" rx="2" fill="#9fe3af" stroke="#526b70"/><text x="17.5" y="80">А</text><rect x="31" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="43.5" y="80">Б</text><rect x="57" y="62" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="69.5" y="80">В</text><rect x="83" y="62" width="25" height="25" rx="2" fill="#9fe3af" stroke="#526b70"/><text x="95.5" y="80">Г</text></g></svg>  <p>Две крайние единицы и две двойки у края поля позволяют найти ёжиков в двух средних клетках.</p></div>
+<h3>Вычитание соседей</h3><div class="saper-tip"><svg viewBox="0 0 114 96" role="img" aria-label="Вычитание соседей"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="21">А</text><rect x="57" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="69.5" y="21">Б</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="47">1</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="47">А</text><rect x="57" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="69.5" y="47">Б</text><rect x="83" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="95.5" y="47">В</text><rect x="5" y="62" width="25" height="25" rx="2" fill="#9fe3af" stroke="#526b70"/><text x="17.5" y="80">В</text></g></svg>  <p>В группе А, Б один ёжик. В большей группе А, Б, В тоже один. Значит, В безопасна.</p></div>
+<h3>Счёт оставшихся</h3><div class="saper-tip"><svg viewBox="0 0 62 70" role="img" aria-label="Счёт оставшихся"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="17.5" y="21">А</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="21">Б</text><rect x="5" y="36" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="17.5" y="54">А</text><rect x="31" y="36" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="43.5" y="54">Б</text></g></svg>  <p>Остались ровно две закрытые клетки, а счётчик показывает 2. Обе клетки содержат ёжиков.</p></div>
+<h3>Граница</h3><div class="saper-tip"><svg viewBox="0 0 88 122" role="img" aria-label="Граница"><g font-size="14" text-anchor="middle" font-family="sans-serif"><rect x="5" y="3" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="21">1</text><rect x="31" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="21">А</text><rect x="57" y="3" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="69.5" y="21">Б</text><rect x="5" y="29" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="47">1</text><rect x="31" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="47">Б</text><rect x="57" y="29" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="69.5" y="47">В</text><rect x="5" y="55" width="25" height="25" rx="2" fill="#fff" stroke="#526b70"/><text x="17.5" y="73">2</text><rect x="31" y="55" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="43.5" y="73">А</text><rect x="57" y="55" width="25" height="25" rx="2" fill="#dbe5ec" stroke="#526b70"/><text x="69.5" y="73">В</text><rect x="5" y="88" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="17.5" y="106">А</text><rect x="31" y="88" width="25" height="25" rx="2" fill="#9fe3af" stroke="#526b70"/><text x="43.5" y="106">Б</text><rect x="57" y="88" width="25" height="25" rx="2" fill="#ffcf97" stroke="#526b70"/><text x="69.5" y="106">В</text></g></svg>  <p>А и В содержат двух ёжиков. Тогда группы А, Б и Б, В с одним ёжиком показывают, что Б безопасна.</p></div>
+  <p>На схемах показаны только нужные закрытые клетки. Остальные соседи уже открыты или известны. Буквы обозначают клетки; зелёный цвет – безопасная, оранжевый – с ёжиком. Повторяющаяся буква означает ту же клетку.</p>
+  <h2 id="veroyatnost">Когда приходится угадывать</h2>
+  <p>Иногда чисел недостаточно. Например, между двумя закрытыми клетками спрятан один ёжик. Если оба места одинаково возможны, вероятность для каждой равна 1 : 2 = 0,5, или 50 %.</p>
+  <p>Если из трёх одинаково возможных закрытых мест только одно занято, вероятность ёжика равна 1 : 3 ≈ 0,333, или ≈ 33,3 %. На реальном поле соседние числа могут изменить эти вероятности.</p>
+  <p>В режиме без угадывания каждое поле проверяется логическим решателем. Когда случайные расклады не подходят, он пробует компактную свободную область и тоже проверяет её.</p>
+  <h2 id="pervyy-hod">Какой первый ход лучше</h2>
+  <p>Сравнили по 200 случайных полей 9 × 9 с 10 ёжиками для каждого места. Среднее число открытых клеток за первый ход: угол = 29,12, середина края = 35,455, центр = 44,49. В этой выборке центр открыл больше клеток.</p>
+  <p>Первый ход в любом месте безопасен. Выбор центра не гарантирует победу.</p>
+  <h2 id="urovni">Уровни сложности</h2>
+<table class="saper-table"><thead><tr><th>Уровень</th><th>Размер и ёжики</th></tr></thead><tbody><tr><td>Для младших</td><td>8 × 8, 6</td></tr><tr><td>Лёгкий</td><td>9 × 9, 10</td></tr><tr><td>Средний</td><td>16 × 16, 40</td></tr><tr><td>Сложный</td><td>30 × 16, 99</td></tr><tr><td>Свой</td><td>6–30 по каждой стороне</td></tr></tbody></table>
+  <p>Крупные поля можно двигать внутри рамки. Для своего поля выберите размеры и число ёжиков. Оставьте не меньше девяти свободных клеток.</p>
+  <h2 id="informatika">Для урока информатики</h2>
+  <p>Поле удобно хранить в двумерном массиве. Соседние клетки определяются по координатам. При открытии нуля поиск в ширину добавляет соседние пустые клетки и числа.</p>
+  <p>Решатель сравнивает группы закрытых клеток, вычитает общие части и перебирает допустимые расположения на границе.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Забывают соседей по диагонали.</li>
+    <li>Считают флажки проверенными, хотя отметка может быть неверной.</li>
+    <li>Открывают фигуру 1-2-1 без проверки других соседей.</li>
+    <li>Принимают число оставшихся ёжиков за число закрытых клеток.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Найдите ёжиков по числам, решите задачи 8 × 8, повторите приёмы или сыграйте вдвоём на бумаге.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="saper-onlayn-malyshi"><a href="saper-onlayn-malyshi.pdf" download><img src="saper-onlayn-malyshi.webp" width="480" height="679" alt="Найди ёжиков: поля 4 × 4: восемь полей 4 на 4 с единственным решением" loading="lazy"><span>Восемь маленьких полей и ответы</span></a></li>
+    <li id="saper-onlayn-zadachi"><a href="saper-onlayn-zadachi.pdf" download><img src="saper-onlayn-zadachi.webp" width="480" height="679" alt="Задачи Сапёра 8 × 8: поля 8 на 8 с восемью ёжиками" loading="lazy"><span>Шесть задач и ответы</span></a></li>
+    <li id="saper-onlayn-pamyatka"><a href="saper-onlayn-pamyatka.pdf" download><img src="saper-onlayn-pamyatka.webp" width="480" height="679" alt="Памятка семи приёмов Сапёра: семь схем логических выводов" loading="lazy"><span>Правила и семь схем</span></a></li>
+    <li id="saper-onlayn-vdvoem"><a href="saper-onlayn-vdvoem.pdf" download><img src="saper-onlayn-vdvoem.webp" width="480" height="679" alt="Сапёр вдвоём: пустые поля: две сетки с местами для записей" loading="lazy"><span>Поля 8 × 8 и 10 × 10</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Вопросы и ответы</h2>
+<h3>Можно ли проиграть первым ходом?</h3>  <p>Нет. Первая клетка и все её соседи свободны.</p>
+<h3>Нужно ли ставить все флажки?</h3>  <p>Нет. Для победы достаточно открыть все безопасные клетки.</p>
+<h3>Как отметить ёжика на телефоне?</h3>  <p>Удерживайте клетку или выберите режим «Флажок».</p>
+<h3>Что делает двойной щелчок?</h3>  <p>Открывает соседей числа, когда нужное количество соседей отмечено.</p>
+<h3>Что значит режим без угадывания?</h3>  <p>Решатель подтвердил последовательность логических выводов до победы.</p>
+<h3>Почему подсказка не открывает клетку?</h3>  <p>Она выделяет вывод и объясняет его, а ход делаете вы.</p>
+<h3>Как повторить партию?</h3>  <p>Введите тот же номер, выберите те же параметры и откройте ту же первую клетку.</p>
+<h3>Сохранится ли рекорд после закрытия вкладки?</h3>  <p>Да, пока браузер хранит данные сайта.</p>
+  <p>Рядом: <a href="../sudoku/">Судоку</a>, <a href="../morskoy-boy/">Морской бой</a>, <a href="../igra-2048/">2048</a>, <a href="../zmeyka/">Змейка</a>.</p>
+  <div class="cta">
+    <p>Сохраните страницу, чтобы продолжить партию позже.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/saper-stranica.js"></script>
+</body>
+</html>

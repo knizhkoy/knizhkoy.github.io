@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор расхода топлива и стоимости поездки | Книжкой</title>
+<meta name="description" content="Рассчитайте расход топлива на 100 км и стоимость поездки, сравните расходы двух машин, ведите журнал заправок и переводите мили на галлон в литры на 100 км.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-rashoda-topliva/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-rashoda-topliva/">
+<meta property="og:title" content="Калькулятор расхода топлива и стоимости поездки">
+<meta property="og:description" content="Рассчитайте расход топлива на 100 км и стоимость поездки, сравните расходы двух машин, ведите журнал заправок и переводите мили на галлон в литры на 100 км.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-rashoda-topliva.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор расхода топлива","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-rashoda-topliva/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор расхода топлива</h1>
+  <p>Рассчитайте расход в литрах на 100 км, стоимость километра и поездки. Введите свою цену топлива. Начальные значения служат примером, а не текущими ценами.</p>
+<p class="sk-formula">Расход = литры : километры · 100</p>
+  <p>Сразу к нужному: <a href="#rashod">расход</a>, <a href="#poezdka">цена поездки</a>, <a href="#zhurnal">журнал заправок</a>, <a href="#sravnenie">сравнение</a>, <a href="#perevod">перевод единиц</a>, <a href="#listy">листы</a>.</p>
+<div id="topl" class="ym-hide-content ym-disable-keys">
+  <h2 id="rashod">Расход топлива на 100 км</h2>
+  <div class="sostav">
+<div class="topl-two"><label>Проехали, км <input id="tp-a-distance" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="400" inputmode="decimal"></label><label>Потратили топлива, л <input id="tp-a-litres" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="32" inputmode="decimal"></label></div>
+<label>Цена литра (пример), руб. <input id="tp-a-price" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label>
+<div id="tp-a-result" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="poezdka">Сколько стоит поездка</h2>
+  <div class="sostav">
+<div class="topl-two"><label>Расстояние в одну сторону, км <input id="tp-t-distance" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="500" inputmode="decimal"></label><label>Расход, л/100 км <input id="tp-t-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8" inputmode="decimal"></label></div>
+<label>Цена литра (пример), руб. <input id="tp-t-price" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label>
+<label class="topl-check"><input type="checkbox" id="tp-t-round"> Туда и обратно</label>
+<div class="topl-two"><label>Платные дороги за всю поездку, руб. <input id="tp-t-toll" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="200" inputmode="decimal"></label><label>Стоянка за всю поездку, руб. <input id="tp-t-parking" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100" inputmode="decimal"></label></div>
+<label>Человек в компании <input id="tp-t-people" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label>
+<details><summary>Бак и запас топлива</summary>
+<div class="topl-two"><label>Ёмкость бака, л <input id="tp-t-tank" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="decimal"></label><label>Топлива перед выездом, л <input id="tp-t-fuel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="45" inputmode="decimal"></label></div>
+<label>Желаемый остаток в баке, л <input id="tp-t-reserve" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="decimal"></label>
+  <p>Заправки считаем до полного бака, с указанным резервом. Если топлива меньше резерва, заправьтесь перед поездкой. Реальные заправки планируйте заранее.</p>
+</details>
+<div id="tp-t-result" class="sostav-otvet" role="status"></div><button id="tp-t-pdf" class="btn" type="button">Скачать расчёт PDF</button><p id="tp-t-status" role="status"></p>
+  </div>
+  <h2 id="zhurnal">Журнал заправок: от полного до полного</h2>
+  <div class="sostav">
+  <p>Запишите заправки по порядку. Цена в начальном журнале – пример. Отметьте полные баки. Расход считается между двумя полными баками, включая промежуточные заправки.</p>
+<details><summary>Заправки (до 40 строк)</summary><div id="tp-j-rows"></div><button id="tp-j-add" class="btn" type="button">Добавить заправку</button> <button id="tp-j-new" class="btn" type="button">Новый пустой журнал</button></details><details><summary>Таблица записей</summary><div id="tp-j-table"></div></details><div id="tp-j-result" class="sostav-otvet" role="status"></div><div id="tp-j-graph" class="topl-graph"></div><details><summary>Расход по интервалам</summary><div id="tp-j-parts"></div></details><p><button id="tp-j-save" class="btn" type="button">Сохранить в браузере</button> <button id="tp-j-clear" class="btn" type="button">Удалить сохранённую копию</button></p><p><button id="tp-j-csv" class="btn" type="button">Скачать CSV</button> <button id="tp-j-pdf" class="btn" type="button">Скачать PDF</button></p><p id="tp-j-status" role="status"></p>
+  <p>Журнал сохраняется только по кнопке в этом браузере. Введённые сведения не отправляются с устройства.</p>
+  </div>
+  <h2 id="sravnenie">Сравнить два топлива или две машины</h2>
+  <div class="sostav">
+<div class="topl-two"><label>А: расход, л/100 км <input id="tp-c-rateA" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label><label>А: цена литра (пример), руб. <input id="tp-c-priceA" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label></div>
+<div class="topl-two"><label>Б: расход, л/100 км <input id="tp-c-rateB" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8" inputmode="decimal"></label><label>Б: цена литра (пример), руб. <input id="tp-c-priceB" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60" inputmode="decimal"></label></div>
+<div class="topl-two"><label>Пробег за год, км <input id="tp-c-km" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10000" inputmode="decimal"></label><label>Доплата за Б, руб. <input id="tp-c-extra" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12000" inputmode="decimal"></label></div>
+<div id="tp-c-result" class="sostav-otvet" role="status"></div>
+  <p>Сравниваем только топливо и доплату. Обслуживание, страховка и другие расходы не учтены.</p>
+  </div>
+  <h2 id="perevod">Перевод MPG и литров на 100 км</h2>
+  <div class="sostav">
+<div class="topl-two"><label>Что переводим <select id="tp-u-direction"><option value="litres" selected>MPG в л/100 км</option><option value="mpg">Л/100 км в MPG</option></select></label><label>Галлон <select id="tp-u-unit"><option value="us" selected>США</option><option value="uk">Британский</option></select></label></div>
+<label>Исходное число <input id="tp-u-value" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label>
+<div id="tp-u-result" class="sostav-otvet" role="status"></div>
+  <p>MPG – мили на галлон. Галлон США меньше британского, поэтому результаты разные.</p>
+  </div>
+  <h2 id="trenazher">Проверьте себя: расход топлива</h2>
+  <div class="sostav">
+<div id="tr-schet"></div><div id="tr-pole"></div><div id="tr-vopros"></div><div id="tr-varianty"></div><p id="tr-otvet" role="status"></p><div id="tr-itog" hidden></div><div id="tr-knopki"></div>
+  </div>
+</div>
+  <h2 id="formula">Формула расхода топлива</h2>
+  <p>Машина проехала 400 км и потратила 32 л. Расход = 32 : 400 · 100 = 8 л/100 км. При цене 60 руб. за литр стоимость одного километра = 4,8 руб.</p>
+  <p>Чтобы найти литры на поездку, умножьте расстояние на расход и разделите на 100. На 500 км при расходе 8 л/100 км нужно = 40 л.</p>
+  <h2 id="metod">Способ от полного до полного</h2>
+  <ol>
+    <li>Заправьте бак до штатного автоматического отключения пистолета. Запишите одометр. Не доливайте топливо сверх отсечки.</li>
+    <li>Записывайте промежуточные заправки, если они были.</li>
+    <li>При следующей полной заправке запишите одометр и литры.</li>
+    <li>Сложите литры всех заправок после первой полной, включая последнюю. Разделите на пройденные километры и умножьте на 100.</li>
+  </ol>
+  <p>Средний расход за несколько интервалов считайте как общий объём топлива, делённый на общий пробег, а не как среднее отдельных значений.</p>
+  <h2 id="pribor">Почему показания прибора отличаются</h2>
+  <p>Бортовой компьютер оценивает расход по данным автомобиля. Метод заправок измеряет количество залитого топлива. Уровень наполнения бака, наклон машины, точность одометра и сброс показаний могут давать различие.</p>
+  <h2 id="rezhimy">Город, трасса и смешанный цикл</h2>
+  <p>Городской расход отражает движение с остановками и разгонами. Загородный – движение по трассе. Смешанный относится к сочетанию режимов по испытательному циклу; это не простое среднее двух чисел.</p>
+  <h2 id="prichiny">От чего расход растёт</h2>
+  <p>Холод, короткие поездки с непрогретым двигателем, недостаточное давление в шинах, частые разгоны, пробки, лишний груз и багажник на крыше могут увеличить расход. На высокой скорости растёт сопротивление воздуха.</p>
+  <h2 id="ekonomiya">10 способов ехать экономнее и безопасно</h2>
+  <ol>
+    <li>Соблюдайте ограничения скорости.</li>
+    <li>Разгоняйтесь и тормозите плавно.</li>
+    <li>Держите безопасную дистанцию.</li>
+    <li>Выбирайте маршрут заранее.</li>
+    <li>Объединяйте короткие поездки.</li>
+    <li>Проверяйте давление в холодных шинах по инструкции автомобиля.</li>
+    <li>Снимайте пустой багажник с крыши.</li>
+    <li>Не возите ненужные тяжёлые вещи.</li>
+    <li>Следите за техническим состоянием машины.</li>
+    <li>Не оставляйте двигатель работать без необходимости на безопасной стоянке. Не выключайте его во время движения.</li>
+  </ol>
+  <h2 id="tablica">Таблица расхода топлива</h2>
+  <p>Литры на путь при расходе 6, 8 и 10 л/100 км.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets topl-table">
+    <thead><tr><th>Км</th><th>6</th><th>8</th><th>10</th></tr></thead>
+    <tbody>
+      <tr><td>50</td><td>3 л</td><td>4 л</td><td>5 л</td></tr>
+      <tr><td>100</td><td>6 л</td><td>8 л</td><td>10 л</td></tr>
+      <tr><td>200</td><td>12 л</td><td>16 л</td><td>20 л</td></tr>
+      <tr><td>300</td><td>18 л</td><td>24 л</td><td>30 л</td></tr>
+      <tr><td>500</td><td>30 л</td><td>40 л</td><td>50 л</td></tr>
+      <tr><td>1000</td><td>60 л</td><td>80 л</td><td>100 л</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="kompaniya">Цена поездки на компанию</h2>
+  <p>500 км, расход 8 л/100 км, цена 60 руб./л, платные дороги 200 руб., стоянка 100 руб. Топливо стоит 2 400 руб. Всего = 2 700 руб. На троих = 900 руб.</p>
+  <h2 id="putevoy">Путевой лист</h2>
+  <p>В путевом листе фиксируют сведения о поездке и транспортном средстве, в том числе показания одометра. Журнал заправок удобен для внутреннего учёта топлива, но не заменяет обязательный путевой лист для перевозок. Уточняйте действующие требования для вашей деятельности.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Считают только расстояние в одну сторону, забывая обратный путь.</li>
+    <li>Делят километры на литры вместо литров на километры.</li>
+    <li>Смешивают американский и британский галлоны.</li>
+    <li>Считают расход по одному неполному баку.</li>
+    <li>Забывают о запасе топлива и расходах на дорогу.</li>
+  </ul>
+  <h2 id="zadachi">Задачи для урока</h2>
+  <ol>
+    <li>Коля проехал 250 км. Расход 8 л/100 км. Сколько литров нужно?</li>
+    <li>Оля потратила 27 л на 300 км. Найди расход на 100 км.</li>
+    <li>Петя заплатил 1 800 руб. за 30 л. Сколько стоит литр?</li>
+  </ol>
+<details><summary>Ответы</summary><p>1. 20 л. 2. 9 л/100 км. 3. 60 руб.</p></details>
+  <h2 id="listy">Листы для печати</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-rashoda-topliva-zhurnal"><a href="kalkulyator-rashoda-topliva-zhurnal.pdf" download><img src="kalkulyator-rashoda-topliva-zhurnal.webp" width="480" height="679" alt="Журнал заправок автомобиля: таблица учёта заправок и одометра" loading="lazy"><span>Журнал заправок</span></a></li>
+    <li id="kalkulyator-rashoda-topliva-tablica"><a href="kalkulyator-rashoda-topliva-tablica.pdf" download><img src="kalkulyator-rashoda-topliva-tablica.webp" width="480" height="679" alt="Таблица литров топлива на расстояние: расход от пяти до десяти литров на сто километров" loading="lazy"><span>Таблица расхода топлива</span></a></li>
+    <li id="kalkulyator-rashoda-topliva-plan"><a href="kalkulyator-rashoda-topliva-plan.pdf" download><img src="kalkulyator-rashoda-topliva-plan.webp" width="480" height="679" alt="Бланк плана поездки и расходов: расчёт маршрута топлива и цены поездки" loading="lazy"><span>План поездки</span></a></li>
+    <li id="kalkulyator-rashoda-topliva-zadachi"><a href="kalkulyator-rashoda-topliva-zadachi.pdf" download><img src="kalkulyator-rashoda-topliva-zadachi.webp" width="480" height="679" alt="Задачи на расход топлива с ответами: шесть заданий на литры и стоимость" loading="lazy"><span>Задачи с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что значит 8 л/100 км?</h3>
+  <p>На каждые 100 км расходуется 8 литров.</p>
+  <h3>Сколько литров нужно на 500 км?</h3>
+  <p>При расходе 8 л/100 км – 40 литров.</p>
+  <h3>Почему нельзя считать по стрелке бака?</h3>
+  <p>Показания уровня топлива недостаточно точны.</p>
+  <h3>Как найти средний расход?</h3>
+  <p>Сложите литры и километры всех завершённых интервалов.</p>
+  <h3>Почему зимой расход больше?</h3>
+  <p>Двигатель дольше прогревается, условия движения меняются.</p>
+  <h3>Что значит MPG?</h3>
+  <p>Мили на галлон, то есть расстояние на единицу топлива.</p>
+  <h3>Можно ли делить расходы на пассажиров?</h3>
+  <p>Да, разделите общие расходы на число людей, между которыми их распределяете.</p>
+  <h3>Как понять, хватит ли топлива?</h3>
+  <p>Сравните требуемые литры с имеющимся запасом. Оставьте резерв и планируйте заправки заранее.</p>
+  <p>Рядом: <a href="../konverter-edinic/">Конвертер единиц</a>, <a href="../kalkulyator-onlayn/">Калькулятор онлайн</a>, <a href="../srednyaya-skorost/">Средняя скорость</a>.</p>
+  <div class="cta">
+    <p>undefined</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/topl-stranica.js"></script>
+</body>
+</html>

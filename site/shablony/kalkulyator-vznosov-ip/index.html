@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор взносов ИП за себя 2026–2027 | Книжкой</title>
+<meta name="description" content="Расчёт фиксированных взносов ИП и 1 % свыше 300 000 руб. на 2026 и 2027 год: неполный месяц, сроки уплаты, уменьшение налога, освобождение и PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vznosov-ip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vznosov-ip/">
+<meta property="og:title" content="Калькулятор взносов ИП за себя 2026–2027">
+<meta property="og:description" content="Расчёт фиксированных взносов ИП и 1 % свыше 300 000 руб. на 2026 и 2027 год: неполный месяц, сроки уплаты, уменьшение налога, освобождение и PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-vznosov-ip.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор взносов ИП за себя 2026–2027","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-vznosov-ip/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<div id="vznos">
+  <h1>Калькулятор взносов ИП за себя 2026–2027</h1>
+  <p>Страховые взносы предпринимателя складываются из постоянной (фиксированной) части и 1 % с дохода свыше 300 000 руб. Расчёт примерный, точную сумму всегда показывает личный кабинет налоговой. Данные сверены с nalog.gov.ru на 30.12.2026.</p>
+  <p class="sk-formula">Итого = фиксированная часть + 1 % · (доход − 300 000)</p>
+  <p>Сразу к нужному: <a href="#raschet">калькулятор</a>, <a href="#umenshit">уменьшить налог</a>, <a href="#summa">суммы 2026–2027</a>, <a href="#sroki">сроки уплаты</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+  <h2 id="raschet">Расчёт взносов ИП за год</h2>
+  <div class="sostav">
+<div class="vz-grid"><label>Расчётный год <select id="vz-god"><option value="2026" selected>2026 год</option><option value="2027">2027 год</option></select></label><label>Режим налога <select id="vz-rezhim"><option value="usn_d">УСН «доходы»</option><option value="usn_dr">УСН «доходы минус расходы»</option><option value="psn">Патент (ПСН)</option><option value="osno">ОСНО</option></select></label></div>
+<p class="vz-hint" id="vz-rezhim-info"></p>
+<label class="vz-gal"><input id="vz-polnyy" type="checkbox" checked> <span>Работал весь календарный год</span></label>
+<div class="vz-grid vz-skryto" id="vz-daty-blok" hidden><label>Дата регистрации <input id="vz-reg" type="text" maxlength="20" autocomplete="off" value="01.01.2026" placeholder="ДД.ММ.ГГГГ"></label><label>Дата закрытия <input id="vz-zak" type="text" maxlength="20" autocomplete="off" value="" placeholder="если закрыт"></label></div>
+<div class="vz-grid"><label>Доход за год, руб. <input id="vz-dohod" type="text" maxlength="24" autocomplete="off" value="1500000"></label><label class="vz-gal"><input id="vz-svoi-stavki" type="checkbox"> <span>Задать свои ставки</span></label></div>
+<div class="vz-grid vz-skryto" id="vz-stavki-polya" hidden><label>Фикс. сумма за год, руб. <input id="vz-fiks-vvod" type="text" maxlength="16" autocomplete="off" value="57390"></label><label>Предел 1 %, руб. <input id="vz-predel-vvod" type="text" maxlength="16" autocomplete="off" value="321818"></label></div>
+<div id="vz-otvet" class="sostav-otvet" role="status"></div>
+<div class="vz-deystviya"><button type="button" class="btn primary" id="vz-pdf">Скачать расчёт в PDF</button><span id="vz-pdf-oshibka" class="vz-hint"></span></div>
+  </div>
+  <h2 id="umenshit">Уменьшить налог на УСН «доходы»</h2>
+  <div class="sostav">
+<div class="vz-grid"><label>Взносы за год, руб. <input id="vz-um-vznosy" type="text" maxlength="20" autocomplete="off" value="69390"></label><label class="vz-gal"><input id="vz-rabotniki" type="checkbox"> <span>Есть работники (предел 50 %)</span></label></div>
+<div class="vz-grid"><label>Налог 1 кв., руб. <input id="vz-q1" type="text" maxlength="18" autocomplete="off" value="18000"></label><label>Налог 2 кв., руб. <input id="vz-q2" type="text" maxlength="18" autocomplete="off" value="22000"></label><label>Налог 3 кв., руб. <input id="vz-q3" type="text" maxlength="18" autocomplete="off" value="19000"></label><label>Налог 4 кв., руб. <input id="vz-q4" type="text" maxlength="18" autocomplete="off" value="25000"></label></div>
+<div id="vz-um-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="chastyami">Отложить по частям</h2>
+  <div class="sostav">
+<div class="vz-grid"><label>Сумма за год, руб. <input id="vz-ch-summa" type="text" maxlength="20" autocomplete="off" value="69390"></label><label>Как делить <select id="vz-ch-period"><option value="kvartal" selected>По кварталам (4)</option><option value="mesyac">По месяцам (12)</option></select></label></div>
+<div id="vz-ch-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="osvobozhdenie">Освобождение от взносов</h2>
+  <div class="sostav">
+<div class="vz-grid"><label>Год <select id="vz-osv-god"><option value="2026" selected>2026 год</option><option value="2027">2027 год</option></select></label><label>Причина <select id="vz-osv-prichina"><option value="armiya">Служба по призыву</option><option value="rebenok">Уход за ребёнком до 1,5 лет (до 6 лет всего)</option><option value="uhod">Уход за инвалидом I группы, ребёнком-инвалидом или человеком старше 80 лет</option><option value="voennyy">Проживание с супругом-военным (до 5 лет всего)</option><option value="diplomat">Проживание за границей с супругом-дипломатом (до 5 лет всего)</option><option value="inoe">Другой период по п. 7 ст. 430 НК РФ</option></select></label><label>Начало периода <input id="vz-osv-nach" type="text" maxlength="20" autocomplete="off" value="01.01.2026"></label><label>Конец периода <input id="vz-osv-kon" type="text" maxlength="20" autocomplete="off" value="30.06.2026"></label></div>
+<div id="vz-osv-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="summa">Сколько платить в 2026 и 2027 году</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets vz-tabl">
+    <thead><tr><th>Показатель</th><th>2026 год</th><th>2027 год</th></tr></thead>
+    <tbody>
+      <tr><td>Фиксированные взносы</td><td>57 390 руб.</td><td>61 154 руб.</td></tr>
+      <tr><td>Порог для 1 %</td><td>300 000 руб.</td><td>300 000 руб.</td></tr>
+      <tr><td>Предел 1 %</td><td>321 818 руб.</td><td>342 923 руб.</td></tr>
+      <tr><td>Максимум всего</td><td>379 208 руб.</td><td>404 077 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Размеры установлены ст. 430 НК РФ. Доходы при совмещении нескольких режимов (например, УСН и патента) складывают.</p>
+  <h2 id="primer-1">Решённый расчёт дополнительного взноса 1 %</h2>
+  <p>Оля работает весь 2026 год на УСН «доходы» и заработала 1 500 000 руб. Сначала вычитаем порог: 1 500 000 − 300 000 = 1 200 000 руб. Берём 1 %: 12 000 руб. Прибавляем постоянную часть: 57 390 руб. + 12 000 руб. = 69 390 руб.</p>
+  <h2 id="nepolnyy">Неполный год работы</h2>
+  <p>Если ИП открыт или закрыт в середине года, постоянную часть считают за полные месяцы (сумма за год : 12) и за дни неполного месяца (месячная сумма : число дней в месяце · дни в статусе ИП). День регистрации и день закрытия включают в расчёт.</p>
+  <p>Например, Миша открыл ИП 15 мая 2026 года и не превысил доход 300 000 руб. В 2026 году у него 7 полных месяцев и 17 дней в мае (с 15 по 31 мая включительно). К уплате за 2026 год ≈ 36 100,16 руб.</p>
+  <h2 id="sroki">Когда и куда платить</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets vz-tabl">
+    <thead><tr><th>Платёж</th><th>Срок</th></tr></thead>
+    <tbody>
+      <tr><td>Фиксированные за 2026</td><td>28.12.2026</td></tr>
+      <tr><td>1 % за 2026</td><td>01.07.2027</td></tr>
+      <tr><td>Фиксированные за 2027</td><td>28.12.2027</td></tr>
+      <tr><td>1 % за 2027</td><td>03.07.2028 (перенос с субботы)</td></tr>
+      <tr><td>При закрытии ИП</td><td>15 календарных дней после ЕГРИП</td></tr>
+    </tbody>
+  </table></div>
+  <p>Деньги перечисляют единым налоговым платежом (ЕНП) на единый налоговый счёт, КБК 182 0 10 61201 01 0000 510. Уведомление об исчисленных суммах и заявление о зачёте по взносам ИП за себя подавать не нужно.</p>
+  <h2 id="oshibki">Частые ситуации и ошибки</h2>
+  <ul>
+    <li>На упрощёнке «доходы» и патенте ИП без работников уменьшает налог на все взносы до нуля, с работниками – не более чем на 50 %. На УСН «доходы минус расходы» взносы включают в расходы.</li>
+    <li>Если дохода не было, фиксированную часть всё равно платят, пока открыт статус ИП (кроме льготных периодов по п. 7 ст. 430 НК РФ).</li>
+    <li>Работа по найму и пенсия не освобождают от взносов ИП за себя.</li>
+    <li>На самозанятости (НПД) фиксированные взносы и 1 % не начисляют.</li>
+    <li>После закрытия ИП действует срок 15 календарных дней с даты записи в ЕГРИП (п. 5 ст. 432 НК РФ).</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-vznosov-ip-kalendar"><a href="kalkulyator-vznosov-ip-kalendar.pdf" download><img src="kalkulyator-vznosov-ip-kalendar.webp" width="480" height="679" alt="Календарь платежей взносов ИП на 2026–2027 год: сроки уплаты фиксированных взносов и 1 % с галочками для отметок" loading="lazy"><span>Календарь платежей с галочками</span></a></li>
+    <li id="kalkulyator-vznosov-ip-blank"><a href="kalkulyator-vznosov-ip-blank.pdf" download><img src="kalkulyator-vznosov-ip-blank.webp" width="480" height="679" alt="Бланк расчёта взносов ИП за себя: пустой бланк для расчёта взносов и заполненный образец" loading="lazy"><span>Бланк расчёта с образцом</span></a></li>
+    <li id="kalkulyator-vznosov-ip-tablica"><a href="kalkulyator-vznosov-ip-tablica.pdf" download><img src="kalkulyator-vznosov-ip-tablica.webp" width="480" height="679" alt="Таблица взносов ИП по месяцам работы: суммы фиксированных взносов за 1–12 полных месяцев в 2026 и 2027 году" loading="lazy"><span>Таблица по месяцам (2026 и 2027)</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Нужно ли платить взносы, если дохода не было?</h3>
+  <p>Да. Фиксированную часть платят за сам статус ИП, даже при нулевом доходе и без движений по счёту. Исключение – периоды освобождения по п. 7 ст. 430 НК РФ (например, уход за ребёнком до 1,5 лет или служба по призыву) при отсутствии деятельности.</p>
+  <h3>Когда платить взносы за 2026 и 2027 год?</h3>
+  <p>Фиксированную часть за 2026 год перечисляют не позднее 28.12.2026, а дополнительный 1 % – не позднее 01.07.2027. За 2027 год фиксированную часть платят до 28.12.2027, а 1 % – до 03.07.2028 (так как 1 июля выпадает на субботу, срок переносится на понедельник по п. 7 ст. 6.1 НК РФ).</p>
+  <h3>Нужно ли подавать уведомление о взносах ИП за себя?</h3>
+  <p>Нет. По фиксированным взносам и 1 % свыше 300 000 руб. уведомление об исчисленных суммах и заявление о зачёте не подают. Налоговая списывает деньги с единого налогового счёта автоматически.</p>
+  <h3>Как считать 1 % при совмещении УСН и патента?</h3>
+  <p>Доходы по всем режимам складывают. К фактическому доходу на УСН прибавляют потенциально возможный годовой доход по всем полученным патентам за этот год, затем вычитают 300 000 руб. и берут 1 %.</p>
+  <h3>Какой срок уплаты при закрытии ИП?</h3>
+  <p>После внесения записи о прекращении деятельности в ЕГРИП нужно заплатить взносы в течение 15 календарных дней (п. 5 ст. 432 НК РФ). Если 15-й день выпадает на выходной, срок переносится на ближайший рабочий день.</p>
+  <h3>Нужно ли платить взносы пенсионеру или работнику по найму?</h3>
+  <p>Да. Работа по трудовому договору и получение пенсии не освобождают от взносов ИП за себя. Работодатель платит взносы с зарплаты, а предприниматель отдельно отвечает за свои взносы.</p>
+  <h3>Освобождает ли самозанятость (НПД) от взносов ИП?</h3>
+  <p>Если ИП полностью перешёл на налог на профессиональный доход (НПД), фиксированные взносы и 1 % за период применения НПД он не платит. Пенсионные взносы в таком случае можно перечислять добровольно.</p>
+  <h3>Можно ли уменьшить налог на УСН «доходы» на взносы?</h3>
+  <p>Да. ИП без работников вправе уменьшить налог на всю сумму взносов за себя вплоть до нуля. ИП с работниками – не более чем на 50 % от суммы налога.</p>
+  <p>Рядом: <a href="../kalkulyator-ndfl/">Калькулятор НДФЛ</a>, <a href="../kalkulyator-nds/">Калькулятор НДС</a>, <a href="../kalkulyator-pensii/">Калькулятор пенсии</a>, <a href="../raschet-peney/">Расчёт пеней</a>.</p>
+  <div class="cta">
+    <p>Отправьте страницу коллеге или сохраните в закладки, чтобы не забыть сроки уплаты взносов.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/vznos-stranica.js"></script>
+</body>
+</html>

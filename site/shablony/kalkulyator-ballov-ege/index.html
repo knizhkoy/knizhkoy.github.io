@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор баллов ЕГЭ: перевод и сумма | Книжкой</title>
+<meta name="description" content="Перевод первичных баллов ЕГЭ в тестовые по шкале 2026 года, сбор баллов по заданиям, сумма для вуза и расчёт нужного балла. Листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ballov-ege/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ballov-ege/">
+<meta property="og:title" content="Калькулятор баллов ЕГЭ: перевод и сумма">
+<meta property="og:description" content="Перевод первичных баллов ЕГЭ в тестовые по шкале 2026 года, сбор баллов по заданиям, сумма для вуза и расчёт нужного балла. Листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-ballov-ege.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор баллов ЕГЭ: перевод первичных в тестовые и сумма","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ballov-ege/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор баллов ЕГЭ: перевод первичных в тестовые и сумма</h1>
+
+  <p>Переведите первичные баллы в тестовые, соберите результат по номерам заданий, посчитайте сумму для поступления и узнайте, сколько нужно на третьем предмете. Показана последняя утверждённая шкала 2026 года (обновлено 30.12.2026); официальная шкала 2027 года выходит весной 2027 года.</p>
+
+  <p class="sk-formula">Сумма = предмет 1 + предмет 2 + предмет 3 (+ предмет 4) + достижения (до 10)</p>
+
+  <p>Сразу к нужному: <a href="#perevod">перевести баллы</a>, <a href="#sbor">собрать первичный</a>, <a href="#summa">сумма для вуза</a>, <a href="#skolko">сколько нужно</a>, <a href="#grafik">почему шкала не прямая</a>, <a href="#tablicy">таблицы по предметам</a>, <a href="#minimumy">минимальные баллы</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="balege">
+  <h2 id="perevod">Перевод первичных баллов в тестовые</h2>
+  <div class="sostav">
+    <div class="balege-polya"><label>Предмет <select id="be-predmet"><option value="russkiy" selected>Русский язык</option><option value="matematika">Математика (профиль)</option><option value="obshchestvo">Обществознание</option><option value="informatika">Информатика</option><option value="fizika">Физика</option><option value="biologiya">Биология</option><option value="himiya">Химия</option><option value="istoriya">История</option><option value="literatura">Литература</option><option value="geografiya">География</option><option value="inostrannyy">Иностранные языки</option><option value="kitayskiy">Китайский язык</option><option value="baza">Математика (базовая) – отметка</option></select></label><label>Первичный балл <input id="be-perv" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="40" inputmode="numeric"></label></div>
+    <p id="be-max-podsk" class="hint" style="margin:6px 0 8px"></p>
+    <div id="be-otvet-1" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="sbor">Собери первичный по заданиям</h2>
+  <p>Отметьте решённые задания с одним баллом и впишите набранные баллы за сложные номера. Сумма пересчитается сразу.</p>
+  <div class="sostav">
+    <div class="balege-polya"><label>Предмет <select id="be-sb-predmet"><option value="russkiy" selected>Русский язык</option><option value="matematika">Математика (профиль)</option><option value="informatika">Информатика</option></select></label><div class="balege-knopki"><button type="button" class="btn" id="be-sb-sbros">Снять все отметки</button></div></div>
+    <div id="be-sb-spisok" class="balege-zad-setka"></div>
+    <div id="be-otvet-2" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="summa">Сумма для поступления</h2>
+  <p>Впишите тестовые баллы по трём или четырём предметам, индивидуальные достижения (от 0 до 10) и проходной балл нужного вуза.</p>
+  <div class="sostav">
+    <div class="balege-polya"><label>Предмет 1 <input id="be-s1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="73" inputmode="numeric"></label><label>Предмет 2 <input id="be-s2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="70" inputmode="numeric"></label><label>Предмет 3 <input id="be-s3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="68" inputmode="numeric"></label><label>Предмет 4 (если нужен) <input id="be-s4" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="numeric"></label><label>Достижения (0–10) <input id="be-sid" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="numeric"></label><label>Проходной вуза <input id="be-sproh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="210" inputmode="numeric"></label></div>
+    <div id="be-otvet-3" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="skolko">Сколько нужно на третьем предмете</h2>
+  <p>Впишите желаемую сумму и два известных предмета, чтобы узнать цель по третьему экзамену.</p>
+  <div class="sostav">
+    <div class="balege-polya"><label>Желаемая сумма <input id="be-nzhel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="240" inputmode="numeric"></label><label>Достижения (0–10) <input id="be-nid" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="numeric"></label><label>Известный предмет 1 <input id="be-nb1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="81" inputmode="numeric"></label><label>Известный предмет 2 <input id="be-nb2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="76" inputmode="numeric"></label></div>
+    <div id="be-otvet-4" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="raznica">Первичный и тестовый балл: в чём разница</h2>
+  <p>Первичный балл – это сумма баллов за все решённые задания варианта. У каждого предмета свой потолок: в информатике 29, в профильной математике 32, в русском языке 50, в обществознании 58.</p>
+  <p>Тестовый балл переводит этот результат в единую 100-балльную шкалу. Так вузы могут складывать и сравнивать результаты разных предметов.</p>
+
+  <h2 id="grafik">Почему шкала не прямая</h2>
+  <p>Перевод устроен ступеньками. В профильной математике первые 12 первичных баллов растут быстро (по 5–6 тестовых за каждый балл) и дают сразу 70. Дальше, с 13 до 24 первичных, шаг падает до 2 тестовых, а с 25 до 30 – до 1 балла.</p>
+  <p>В русском языке, наоборот, ближе к вершине шаг становится больше: от 40 до 50 первичных каждый верный балл прибавляет по 2–3 тестовых.</p>
+<svg class="balege-graf" viewBox="0 0 560 290" role="img" aria-label="Сравнение ступенчатых шкал ЕГЭ по русскому языку и профильной математике"><rect x="0" y="0" width="560" height="290" fill="#fff" rx="4"/><line x1="46" y1="246.0" x2="540" y2="246.0" stroke="#e2dfd5" stroke-width="1"/><text x="39" y="250" text-anchor="end" font-size="11" fill="#444">0</text><line x1="46" y1="201.6" x2="540" y2="201.6" stroke="#e2dfd5" stroke-width="1"/><text x="39" y="205.6" text-anchor="end" font-size="11" fill="#444">20</text><line x1="46" y1="157.2" x2="540" y2="157.2" stroke="#e2dfd5" stroke-width="1"/><text x="39" y="161.2" text-anchor="end" font-size="11" fill="#444">40</text><line x1="46" y1="112.8" x2="540" y2="112.8" stroke="#e2dfd5" stroke-width="1"/><text x="39" y="116.8" text-anchor="end" font-size="11" fill="#444">60</text><line x1="46" y1="68.4" x2="540" y2="68.4" stroke="#e2dfd5" stroke-width="1"/><text x="39" y="72.4" text-anchor="end" font-size="11" fill="#444">80</text><line x1="46" y1="24.0" x2="540" y2="24.0" stroke="#e2dfd5" stroke-width="1"/><text x="39" y="28" text-anchor="end" font-size="11" fill="#444">100</text><line x1="46.0" y1="24" x2="46.0" y2="246" stroke="#eeeae0" stroke-width="1"/><text x="46.0" y="263" text-anchor="middle" font-size="11" fill="#444">0%</text><line x1="169.5" y1="24" x2="169.5" y2="246" stroke="#eeeae0" stroke-width="1"/><text x="169.5" y="263" text-anchor="middle" font-size="11" fill="#444">25%</text><line x1="293.0" y1="24" x2="293.0" y2="246" stroke="#eeeae0" stroke-width="1"/><text x="293.0" y="263" text-anchor="middle" font-size="11" fill="#444">50%</text><line x1="416.5" y1="24" x2="416.5" y2="246" stroke="#eeeae0" stroke-width="1"/><text x="416.5" y="263" text-anchor="middle" font-size="11" fill="#444">75%</text><line x1="540.0" y1="24" x2="540.0" y2="246" stroke="#eeeae0" stroke-width="1"/><text x="540.0" y="263" text-anchor="middle" font-size="11" fill="#444">100%</text><line x1="46" y1="246" x2="540" y2="246" stroke="#222" stroke-width="1.5"/><line x1="46" y1="24" x2="46" y2="246" stroke="#222" stroke-width="1.5"/><line x1="46" y1="246" x2="540" y2="24" stroke="#aaa" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M46.0 246.0L55.9 246.0L55.9 239.3L65.8 239.3L65.8 234.9L75.6 234.9L75.6 228.2L85.5 228.2L85.5 223.8L95.4 223.8L95.4 219.4L105.3 219.4L105.3 212.7L115.2 212.7L115.2 208.3L125.0 208.3L125.0 201.6L134.9 201.6L134.9 197.2L144.8 197.2L144.8 192.7L154.7 192.7L154.7 186.1L164.6 186.1L164.6 181.6L174.4 181.6L174.4 175.0L184.3 175.0L184.3 170.5L194.2 170.5L194.2 166.1L204.1 166.1L204.1 163.9L214.0 163.9L214.0 159.4L223.8 159.4L223.8 157.2L233.7 157.2L233.7 152.8L243.6 152.8L243.6 150.5L253.5 150.5L253.5 146.1L263.4 146.1L263.4 143.9L273.2 143.9L273.2 139.4L283.1 139.4L283.1 137.2L293.0 137.2L293.0 132.8L302.9 132.8L302.9 130.6L312.8 130.6L312.8 126.1L322.6 126.1L322.6 123.9L332.5 123.9L332.5 119.5L342.4 119.5L342.4 117.2L352.3 117.2L352.3 112.8L362.2 112.8L362.2 110.6L372.0 110.6L372.0 106.1L381.9 106.1L381.9 103.9L391.8 103.9L391.8 99.5L401.7 99.5L401.7 97.3L411.6 97.3L411.6 92.8L421.4 92.8L421.4 90.6L431.3 90.6L431.3 86.2L441.2 86.2L441.2 83.9L451.1 83.9L451.1 79.5L461.0 79.5L461.0 72.8L470.8 72.8L470.8 66.2L480.7 66.2L480.7 61.7L490.6 61.7L490.6 55.1L500.5 55.1L500.5 48.4L510.4 48.4L510.4 44.0L520.2 44.0L520.2 37.3L530.1 37.3L530.1 30.7L540.0 30.7L540.0 24.0" fill="none" stroke="#1565c0" stroke-width="2.6"/><path d="M46.0 246.0L61.4 246.0L61.4 232.7L76.9 232.7L76.9 221.6L92.3 221.6L92.3 208.3L107.8 208.3L107.8 197.2L123.2 197.2L123.2 186.1L138.6 186.1L138.6 170.5L154.1 170.5L154.1 157.2L169.5 157.2L169.5 143.9L184.9 143.9L184.9 130.6L200.4 130.6L200.4 117.2L215.8 117.2L215.8 103.9L231.3 103.9L231.3 90.6L246.7 90.6L246.7 86.2L262.1 86.2L262.1 81.7L277.6 81.7L277.6 77.3L293.0 77.3L293.0 72.8L308.4 72.8L308.4 68.4L323.9 68.4L323.9 64.0L339.3 64.0L339.3 59.5L354.8 59.5L354.8 55.1L370.2 55.1L370.2 50.6L385.6 50.6L385.6 46.2L401.1 46.2L401.1 41.8L416.5 41.8L416.5 37.3L431.9 37.3L431.9 35.1L447.4 35.1L447.4 32.9L462.8 32.9L462.8 30.7L478.3 30.7L478.3 28.4L493.7 28.4L493.7 26.2L509.1 26.2L509.1 24.0L524.6 24.0L524.6 24.0L540.0 24.0L540.0 24.0" fill="none" stroke="#b30062" stroke-width="2.6"/><text x="280" y="282" text-anchor="middle" font-size="12" fill="#222">Доля от максимального первичного балла</text><text x="15" y="135" text-anchor="middle" font-size="12" fill="#222" transform="rotate(-90 15 135)">Тестовый балл</text><line x1="56" y1="14" x2="76" y2="14" stroke="#1565c0" stroke-width="3"/><text x="81" y="18" font-size="12" fill="#121212">Русский (0–50)</text><line x1="216" y1="14" x2="236" y2="14" stroke="#b30062" stroke-width="3"/><text x="241" y="18" font-size="12" fill="#121212">Математика (0–32)</text><line x1="396" y1="14" x2="416" y2="14" stroke="#aaa" stroke-width="1.5" stroke-dasharray="4 3"/><text x="421" y="18" font-size="11" fill="#555">прямая линия</text></svg>
+
+  <h2 id="tablicy">Таблицы перевода по предметам (шкала 2026 года)</h2>
+  <p>Откройте нужный предмет. По истории в КИМ 2027 года добавлено новое задание (максимум 43 вместо 42), официальную шкалу 2027 года утвердят весной.</p>
+  <details class="balege-spoyler"><summary>Русский язык (0–50 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>3</td></tr>
+      <tr><td>2</td><td>5</td></tr>
+      <tr><td>3</td><td>8</td></tr>
+      <tr><td>4</td><td>10</td></tr>
+      <tr><td>5</td><td>12</td></tr>
+      <tr><td>6</td><td>15</td></tr>
+      <tr><td>7</td><td>17</td></tr>
+      <tr><td>8</td><td>20</td></tr>
+      <tr><td>9</td><td>22</td></tr>
+      <tr><td>10</td><td>24</td></tr>
+      <tr><td>11</td><td>27</td></tr>
+      <tr><td>12</td><td>29</td></tr>
+      <tr><td>13</td><td>32</td></tr>
+      <tr><td>14</td><td>34</td></tr>
+      <tr><td>15</td><td>36</td></tr>
+      <tr><td>16</td><td>37</td></tr>
+      <tr><td>17</td><td>39</td></tr>
+      <tr><td>18</td><td>40</td></tr>
+      <tr><td>19</td><td>42</td></tr>
+      <tr><td>20</td><td>43</td></tr>
+      <tr><td>21</td><td>45</td></tr>
+      <tr><td>22</td><td>46</td></tr>
+      <tr><td>23</td><td>48</td></tr>
+      <tr><td>24</td><td>49</td></tr>
+      <tr><td>25</td><td>51</td></tr>
+      <tr><td>26</td><td>52</td></tr>
+      <tr><td>27</td><td>54</td></tr>
+      <tr><td>28</td><td>55</td></tr>
+      <tr><td>29</td><td>57</td></tr>
+      <tr><td>30</td><td>58</td></tr>
+      <tr><td>31</td><td>60</td></tr>
+      <tr><td>32</td><td>61</td></tr>
+      <tr><td>33</td><td>63</td></tr>
+      <tr><td>34</td><td>64</td></tr>
+      <tr><td>35</td><td>66</td></tr>
+      <tr><td>36</td><td>67</td></tr>
+      <tr><td>37</td><td>69</td></tr>
+      <tr><td>38</td><td>70</td></tr>
+      <tr><td>39</td><td>72</td></tr>
+      <tr><td>40</td><td>73</td></tr>
+      <tr><td>41</td><td>75</td></tr>
+      <tr><td>42</td><td>78</td></tr>
+      <tr><td>43</td><td>81</td></tr>
+      <tr><td>44</td><td>83</td></tr>
+      <tr><td>45</td><td>86</td></tr>
+      <tr><td>46</td><td>89</td></tr>
+      <tr><td>47</td><td>91</td></tr>
+      <tr><td>48</td><td>94</td></tr>
+      <tr><td>49</td><td>97</td></tr>
+      <tr><td>50</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Математика (профиль) (0–32 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>6</td></tr>
+      <tr><td>2</td><td>11</td></tr>
+      <tr><td>3</td><td>17</td></tr>
+      <tr><td>4</td><td>22</td></tr>
+      <tr><td>5</td><td>27</td></tr>
+      <tr><td>6</td><td>34</td></tr>
+      <tr><td>7</td><td>40</td></tr>
+      <tr><td>8</td><td>46</td></tr>
+      <tr><td>9</td><td>52</td></tr>
+      <tr><td>10</td><td>58</td></tr>
+      <tr><td>11</td><td>64</td></tr>
+      <tr><td>12</td><td>70</td></tr>
+      <tr><td>13</td><td>72</td></tr>
+      <tr><td>14</td><td>74</td></tr>
+      <tr><td>15</td><td>76</td></tr>
+      <tr><td>16</td><td>78</td></tr>
+      <tr><td>17</td><td>80</td></tr>
+      <tr><td>18</td><td>82</td></tr>
+      <tr><td>19</td><td>84</td></tr>
+      <tr><td>20</td><td>86</td></tr>
+      <tr><td>21</td><td>88</td></tr>
+      <tr><td>22</td><td>90</td></tr>
+      <tr><td>23</td><td>92</td></tr>
+      <tr><td>24</td><td>94</td></tr>
+      <tr><td>25</td><td>95</td></tr>
+      <tr><td>26</td><td>96</td></tr>
+      <tr><td>27</td><td>97</td></tr>
+      <tr><td>28</td><td>98</td></tr>
+      <tr><td>29</td><td>99</td></tr>
+      <tr><td>30</td><td>100</td></tr>
+      <tr><td>31</td><td>100</td></tr>
+      <tr><td>32</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Обществознание (0–58 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>2</td><td>4</td></tr>
+      <tr><td>3</td><td>6</td></tr>
+      <tr><td>4</td><td>8</td></tr>
+      <tr><td>5</td><td>10</td></tr>
+      <tr><td>6</td><td>12</td></tr>
+      <tr><td>7</td><td>14</td></tr>
+      <tr><td>8</td><td>16</td></tr>
+      <tr><td>9</td><td>18</td></tr>
+      <tr><td>10</td><td>20</td></tr>
+      <tr><td>11</td><td>22</td></tr>
+      <tr><td>12</td><td>24</td></tr>
+      <tr><td>13</td><td>26</td></tr>
+      <tr><td>14</td><td>28</td></tr>
+      <tr><td>15</td><td>30</td></tr>
+      <tr><td>16</td><td>32</td></tr>
+      <tr><td>17</td><td>34</td></tr>
+      <tr><td>18</td><td>36</td></tr>
+      <tr><td>19</td><td>38</td></tr>
+      <tr><td>20</td><td>40</td></tr>
+      <tr><td>21</td><td>42</td></tr>
+      <tr><td>22</td><td>44</td></tr>
+      <tr><td>23</td><td>45</td></tr>
+      <tr><td>24</td><td>47</td></tr>
+      <tr><td>25</td><td>48</td></tr>
+      <tr><td>26</td><td>49</td></tr>
+      <tr><td>27</td><td>51</td></tr>
+      <tr><td>28</td><td>52</td></tr>
+      <tr><td>29</td><td>53</td></tr>
+      <tr><td>30</td><td>55</td></tr>
+      <tr><td>31</td><td>56</td></tr>
+      <tr><td>32</td><td>57</td></tr>
+      <tr><td>33</td><td>59</td></tr>
+      <tr><td>34</td><td>60</td></tr>
+      <tr><td>35</td><td>62</td></tr>
+      <tr><td>36</td><td>63</td></tr>
+      <tr><td>37</td><td>64</td></tr>
+      <tr><td>38</td><td>66</td></tr>
+      <tr><td>39</td><td>67</td></tr>
+      <tr><td>40</td><td>68</td></tr>
+      <tr><td>41</td><td>70</td></tr>
+      <tr><td>42</td><td>71</td></tr>
+      <tr><td>43</td><td>72</td></tr>
+      <tr><td>44</td><td>73</td></tr>
+      <tr><td>45</td><td>75</td></tr>
+      <tr><td>46</td><td>77</td></tr>
+      <tr><td>47</td><td>79</td></tr>
+      <tr><td>48</td><td>81</td></tr>
+      <tr><td>49</td><td>83</td></tr>
+      <tr><td>50</td><td>85</td></tr>
+      <tr><td>51</td><td>86</td></tr>
+      <tr><td>52</td><td>88</td></tr>
+      <tr><td>53</td><td>90</td></tr>
+      <tr><td>54</td><td>92</td></tr>
+      <tr><td>55</td><td>94</td></tr>
+      <tr><td>56</td><td>96</td></tr>
+      <tr><td>57</td><td>98</td></tr>
+      <tr><td>58</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Информатика (0–29 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>7</td></tr>
+      <tr><td>2</td><td>14</td></tr>
+      <tr><td>3</td><td>20</td></tr>
+      <tr><td>4</td><td>27</td></tr>
+      <tr><td>5</td><td>34</td></tr>
+      <tr><td>6</td><td>40</td></tr>
+      <tr><td>7</td><td>43</td></tr>
+      <tr><td>8</td><td>46</td></tr>
+      <tr><td>9</td><td>48</td></tr>
+      <tr><td>10</td><td>51</td></tr>
+      <tr><td>11</td><td>54</td></tr>
+      <tr><td>12</td><td>56</td></tr>
+      <tr><td>13</td><td>59</td></tr>
+      <tr><td>14</td><td>62</td></tr>
+      <tr><td>15</td><td>64</td></tr>
+      <tr><td>16</td><td>67</td></tr>
+      <tr><td>17</td><td>70</td></tr>
+      <tr><td>18</td><td>72</td></tr>
+      <tr><td>19</td><td>75</td></tr>
+      <tr><td>20</td><td>78</td></tr>
+      <tr><td>21</td><td>80</td></tr>
+      <tr><td>22</td><td>83</td></tr>
+      <tr><td>23</td><td>85</td></tr>
+      <tr><td>24</td><td>88</td></tr>
+      <tr><td>25</td><td>90</td></tr>
+      <tr><td>26</td><td>93</td></tr>
+      <tr><td>27</td><td>95</td></tr>
+      <tr><td>28</td><td>98</td></tr>
+      <tr><td>29</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Физика (0–45 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>5</td></tr>
+      <tr><td>2</td><td>9</td></tr>
+      <tr><td>3</td><td>14</td></tr>
+      <tr><td>4</td><td>18</td></tr>
+      <tr><td>5</td><td>23</td></tr>
+      <tr><td>6</td><td>27</td></tr>
+      <tr><td>7</td><td>32</td></tr>
+      <tr><td>8</td><td>36</td></tr>
+      <tr><td>9</td><td>39</td></tr>
+      <tr><td>10</td><td>41</td></tr>
+      <tr><td>11</td><td>43</td></tr>
+      <tr><td>12</td><td>44</td></tr>
+      <tr><td>13</td><td>46</td></tr>
+      <tr><td>14</td><td>48</td></tr>
+      <tr><td>15</td><td>49</td></tr>
+      <tr><td>16</td><td>51</td></tr>
+      <tr><td>17</td><td>53</td></tr>
+      <tr><td>18</td><td>54</td></tr>
+      <tr><td>19</td><td>56</td></tr>
+      <tr><td>20</td><td>58</td></tr>
+      <tr><td>21</td><td>59</td></tr>
+      <tr><td>22</td><td>61</td></tr>
+      <tr><td>23</td><td>62</td></tr>
+      <tr><td>24</td><td>64</td></tr>
+      <tr><td>25</td><td>65</td></tr>
+      <tr><td>26</td><td>67</td></tr>
+      <tr><td>27</td><td>68</td></tr>
+      <tr><td>28</td><td>70</td></tr>
+      <tr><td>29</td><td>71</td></tr>
+      <tr><td>30</td><td>73</td></tr>
+      <tr><td>31</td><td>74</td></tr>
+      <tr><td>32</td><td>76</td></tr>
+      <tr><td>33</td><td>77</td></tr>
+      <tr><td>34</td><td>79</td></tr>
+      <tr><td>35</td><td>80</td></tr>
+      <tr><td>36</td><td>82</td></tr>
+      <tr><td>37</td><td>84</td></tr>
+      <tr><td>38</td><td>86</td></tr>
+      <tr><td>39</td><td>88</td></tr>
+      <tr><td>40</td><td>90</td></tr>
+      <tr><td>41</td><td>92</td></tr>
+      <tr><td>42</td><td>94</td></tr>
+      <tr><td>43</td><td>96</td></tr>
+      <tr><td>44</td><td>98</td></tr>
+      <tr><td>45</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Биология (0–57 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>3</td></tr>
+      <tr><td>2</td><td>5</td></tr>
+      <tr><td>3</td><td>7</td></tr>
+      <tr><td>4</td><td>10</td></tr>
+      <tr><td>5</td><td>12</td></tr>
+      <tr><td>6</td><td>14</td></tr>
+      <tr><td>7</td><td>17</td></tr>
+      <tr><td>8</td><td>19</td></tr>
+      <tr><td>9</td><td>21</td></tr>
+      <tr><td>10</td><td>24</td></tr>
+      <tr><td>11</td><td>26</td></tr>
+      <tr><td>12</td><td>28</td></tr>
+      <tr><td>13</td><td>31</td></tr>
+      <tr><td>14</td><td>33</td></tr>
+      <tr><td>15</td><td>36</td></tr>
+      <tr><td>16</td><td>38</td></tr>
+      <tr><td>17</td><td>40</td></tr>
+      <tr><td>18</td><td>41</td></tr>
+      <tr><td>19</td><td>43</td></tr>
+      <tr><td>20</td><td>45</td></tr>
+      <tr><td>21</td><td>46</td></tr>
+      <tr><td>22</td><td>48</td></tr>
+      <tr><td>23</td><td>50</td></tr>
+      <tr><td>24</td><td>51</td></tr>
+      <tr><td>25</td><td>53</td></tr>
+      <tr><td>26</td><td>55</td></tr>
+      <tr><td>27</td><td>56</td></tr>
+      <tr><td>28</td><td>58</td></tr>
+      <tr><td>29</td><td>60</td></tr>
+      <tr><td>30</td><td>61</td></tr>
+      <tr><td>31</td><td>63</td></tr>
+      <tr><td>32</td><td>65</td></tr>
+      <tr><td>33</td><td>66</td></tr>
+      <tr><td>34</td><td>68</td></tr>
+      <tr><td>35</td><td>70</td></tr>
+      <tr><td>36</td><td>71</td></tr>
+      <tr><td>37</td><td>72</td></tr>
+      <tr><td>38</td><td>73</td></tr>
+      <tr><td>39</td><td>74</td></tr>
+      <tr><td>40</td><td>75</td></tr>
+      <tr><td>41</td><td>76</td></tr>
+      <tr><td>42</td><td>77</td></tr>
+      <tr><td>43</td><td>78</td></tr>
+      <tr><td>44</td><td>79</td></tr>
+      <tr><td>45</td><td>80</td></tr>
+      <tr><td>46</td><td>81</td></tr>
+      <tr><td>47</td><td>83</td></tr>
+      <tr><td>48</td><td>85</td></tr>
+      <tr><td>49</td><td>86</td></tr>
+      <tr><td>50</td><td>88</td></tr>
+      <tr><td>51</td><td>90</td></tr>
+      <tr><td>52</td><td>91</td></tr>
+      <tr><td>53</td><td>93</td></tr>
+      <tr><td>54</td><td>95</td></tr>
+      <tr><td>55</td><td>96</td></tr>
+      <tr><td>56</td><td>98</td></tr>
+      <tr><td>57</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Химия (0–56 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>4</td></tr>
+      <tr><td>2</td><td>7</td></tr>
+      <tr><td>3</td><td>10</td></tr>
+      <tr><td>4</td><td>14</td></tr>
+      <tr><td>5</td><td>17</td></tr>
+      <tr><td>6</td><td>20</td></tr>
+      <tr><td>7</td><td>23</td></tr>
+      <tr><td>8</td><td>27</td></tr>
+      <tr><td>9</td><td>30</td></tr>
+      <tr><td>10</td><td>33</td></tr>
+      <tr><td>11</td><td>36</td></tr>
+      <tr><td>12</td><td>38</td></tr>
+      <tr><td>13</td><td>39</td></tr>
+      <tr><td>14</td><td>40</td></tr>
+      <tr><td>15</td><td>42</td></tr>
+      <tr><td>16</td><td>43</td></tr>
+      <tr><td>17</td><td>44</td></tr>
+      <tr><td>18</td><td>46</td></tr>
+      <tr><td>19</td><td>47</td></tr>
+      <tr><td>20</td><td>48</td></tr>
+      <tr><td>21</td><td>49</td></tr>
+      <tr><td>22</td><td>51</td></tr>
+      <tr><td>23</td><td>52</td></tr>
+      <tr><td>24</td><td>53</td></tr>
+      <tr><td>25</td><td>55</td></tr>
+      <tr><td>26</td><td>56</td></tr>
+      <tr><td>27</td><td>57</td></tr>
+      <tr><td>28</td><td>58</td></tr>
+      <tr><td>29</td><td>60</td></tr>
+      <tr><td>30</td><td>61</td></tr>
+      <tr><td>31</td><td>62</td></tr>
+      <tr><td>32</td><td>64</td></tr>
+      <tr><td>33</td><td>65</td></tr>
+      <tr><td>34</td><td>66</td></tr>
+      <tr><td>35</td><td>68</td></tr>
+      <tr><td>36</td><td>69</td></tr>
+      <tr><td>37</td><td>70</td></tr>
+      <tr><td>38</td><td>71</td></tr>
+      <tr><td>39</td><td>73</td></tr>
+      <tr><td>40</td><td>74</td></tr>
+      <tr><td>41</td><td>75</td></tr>
+      <tr><td>42</td><td>77</td></tr>
+      <tr><td>43</td><td>78</td></tr>
+      <tr><td>44</td><td>79</td></tr>
+      <tr><td>45</td><td>80</td></tr>
+      <tr><td>46</td><td>82</td></tr>
+      <tr><td>47</td><td>84</td></tr>
+      <tr><td>48</td><td>86</td></tr>
+      <tr><td>49</td><td>88</td></tr>
+      <tr><td>50</td><td>90</td></tr>
+      <tr><td>51</td><td>91</td></tr>
+      <tr><td>52</td><td>93</td></tr>
+      <tr><td>53</td><td>95</td></tr>
+      <tr><td>54</td><td>97</td></tr>
+      <tr><td>55</td><td>99</td></tr>
+      <tr><td>56</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>История (0–42 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>4</td></tr>
+      <tr><td>2</td><td>8</td></tr>
+      <tr><td>3</td><td>12</td></tr>
+      <tr><td>4</td><td>16</td></tr>
+      <tr><td>5</td><td>20</td></tr>
+      <tr><td>6</td><td>24</td></tr>
+      <tr><td>7</td><td>28</td></tr>
+      <tr><td>8</td><td>32</td></tr>
+      <tr><td>9</td><td>34</td></tr>
+      <tr><td>10</td><td>36</td></tr>
+      <tr><td>11</td><td>38</td></tr>
+      <tr><td>12</td><td>40</td></tr>
+      <tr><td>13</td><td>42</td></tr>
+      <tr><td>14</td><td>44</td></tr>
+      <tr><td>15</td><td>45</td></tr>
+      <tr><td>16</td><td>47</td></tr>
+      <tr><td>17</td><td>49</td></tr>
+      <tr><td>18</td><td>51</td></tr>
+      <tr><td>19</td><td>53</td></tr>
+      <tr><td>20</td><td>55</td></tr>
+      <tr><td>21</td><td>57</td></tr>
+      <tr><td>22</td><td>58</td></tr>
+      <tr><td>23</td><td>60</td></tr>
+      <tr><td>24</td><td>62</td></tr>
+      <tr><td>25</td><td>64</td></tr>
+      <tr><td>26</td><td>66</td></tr>
+      <tr><td>27</td><td>68</td></tr>
+      <tr><td>28</td><td>70</td></tr>
+      <tr><td>29</td><td>72</td></tr>
+      <tr><td>30</td><td>74</td></tr>
+      <tr><td>31</td><td>76</td></tr>
+      <tr><td>32</td><td>78</td></tr>
+      <tr><td>33</td><td>80</td></tr>
+      <tr><td>34</td><td>82</td></tr>
+      <tr><td>35</td><td>84</td></tr>
+      <tr><td>36</td><td>87</td></tr>
+      <tr><td>37</td><td>89</td></tr>
+      <tr><td>38</td><td>91</td></tr>
+      <tr><td>39</td><td>93</td></tr>
+      <tr><td>40</td><td>95</td></tr>
+      <tr><td>41</td><td>97</td></tr>
+      <tr><td>42</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Литература (0–48 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>3</td></tr>
+      <tr><td>2</td><td>5</td></tr>
+      <tr><td>3</td><td>8</td></tr>
+      <tr><td>4</td><td>10</td></tr>
+      <tr><td>5</td><td>13</td></tr>
+      <tr><td>6</td><td>15</td></tr>
+      <tr><td>7</td><td>18</td></tr>
+      <tr><td>8</td><td>20</td></tr>
+      <tr><td>9</td><td>23</td></tr>
+      <tr><td>10</td><td>25</td></tr>
+      <tr><td>11</td><td>28</td></tr>
+      <tr><td>12</td><td>30</td></tr>
+      <tr><td>13</td><td>32</td></tr>
+      <tr><td>14</td><td>34</td></tr>
+      <tr><td>15</td><td>35</td></tr>
+      <tr><td>16</td><td>36</td></tr>
+      <tr><td>17</td><td>37</td></tr>
+      <tr><td>18</td><td>38</td></tr>
+      <tr><td>19</td><td>39</td></tr>
+      <tr><td>20</td><td>40</td></tr>
+      <tr><td>21</td><td>41</td></tr>
+      <tr><td>22</td><td>42</td></tr>
+      <tr><td>23</td><td>43</td></tr>
+      <tr><td>24</td><td>44</td></tr>
+      <tr><td>25</td><td>45</td></tr>
+      <tr><td>26</td><td>46</td></tr>
+      <tr><td>27</td><td>47</td></tr>
+      <tr><td>28</td><td>49</td></tr>
+      <tr><td>29</td><td>50</td></tr>
+      <tr><td>30</td><td>51</td></tr>
+      <tr><td>31</td><td>52</td></tr>
+      <tr><td>32</td><td>53</td></tr>
+      <tr><td>33</td><td>54</td></tr>
+      <tr><td>34</td><td>55</td></tr>
+      <tr><td>35</td><td>56</td></tr>
+      <tr><td>36</td><td>57</td></tr>
+      <tr><td>37</td><td>58</td></tr>
+      <tr><td>38</td><td>59</td></tr>
+      <tr><td>39</td><td>60</td></tr>
+      <tr><td>40</td><td>61</td></tr>
+      <tr><td>41</td><td>63</td></tr>
+      <tr><td>42</td><td>68</td></tr>
+      <tr><td>43</td><td>73</td></tr>
+      <tr><td>44</td><td>78</td></tr>
+      <tr><td>45</td><td>84</td></tr>
+      <tr><td>46</td><td>89</td></tr>
+      <tr><td>47</td><td>94</td></tr>
+      <tr><td>48</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>География (0–38 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>5</td></tr>
+      <tr><td>2</td><td>9</td></tr>
+      <tr><td>3</td><td>13</td></tr>
+      <tr><td>4</td><td>17</td></tr>
+      <tr><td>5</td><td>21</td></tr>
+      <tr><td>6</td><td>25</td></tr>
+      <tr><td>7</td><td>29</td></tr>
+      <tr><td>8</td><td>33</td></tr>
+      <tr><td>9</td><td>37</td></tr>
+      <tr><td>10</td><td>39</td></tr>
+      <tr><td>11</td><td>40</td></tr>
+      <tr><td>12</td><td>41</td></tr>
+      <tr><td>13</td><td>43</td></tr>
+      <tr><td>14</td><td>44</td></tr>
+      <tr><td>15</td><td>45</td></tr>
+      <tr><td>16</td><td>47</td></tr>
+      <tr><td>17</td><td>48</td></tr>
+      <tr><td>18</td><td>49</td></tr>
+      <tr><td>19</td><td>51</td></tr>
+      <tr><td>20</td><td>53</td></tr>
+      <tr><td>21</td><td>54</td></tr>
+      <tr><td>22</td><td>55</td></tr>
+      <tr><td>23</td><td>57</td></tr>
+      <tr><td>24</td><td>58</td></tr>
+      <tr><td>25</td><td>59</td></tr>
+      <tr><td>26</td><td>61</td></tr>
+      <tr><td>27</td><td>62</td></tr>
+      <tr><td>28</td><td>63</td></tr>
+      <tr><td>29</td><td>65</td></tr>
+      <tr><td>30</td><td>66</td></tr>
+      <tr><td>31</td><td>68</td></tr>
+      <tr><td>32</td><td>72</td></tr>
+      <tr><td>33</td><td>77</td></tr>
+      <tr><td>34</td><td>81</td></tr>
+      <tr><td>35</td><td>86</td></tr>
+      <tr><td>36</td><td>90</td></tr>
+      <tr><td>37</td><td>95</td></tr>
+      <tr><td>38</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Иностранные языки (0–82 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>2</td><td>3</td></tr>
+      <tr><td>3</td><td>4</td></tr>
+      <tr><td>4</td><td>5</td></tr>
+      <tr><td>5</td><td>7</td></tr>
+      <tr><td>6</td><td>8</td></tr>
+      <tr><td>7</td><td>9</td></tr>
+      <tr><td>8</td><td>10</td></tr>
+      <tr><td>9</td><td>11</td></tr>
+      <tr><td>10</td><td>13</td></tr>
+      <tr><td>11</td><td>14</td></tr>
+      <tr><td>12</td><td>15</td></tr>
+      <tr><td>13</td><td>16</td></tr>
+      <tr><td>14</td><td>18</td></tr>
+      <tr><td>15</td><td>19</td></tr>
+      <tr><td>16</td><td>20</td></tr>
+      <tr><td>17</td><td>21</td></tr>
+      <tr><td>18</td><td>22</td></tr>
+      <tr><td>19</td><td>24</td></tr>
+      <tr><td>20</td><td>25</td></tr>
+      <tr><td>21</td><td>26</td></tr>
+      <tr><td>22</td><td>27</td></tr>
+      <tr><td>23</td><td>28</td></tr>
+      <tr><td>24</td><td>29</td></tr>
+      <tr><td>25</td><td>30</td></tr>
+      <tr><td>26</td><td>31</td></tr>
+      <tr><td>27</td><td>32</td></tr>
+      <tr><td>28</td><td>33</td></tr>
+      <tr><td>29</td><td>34</td></tr>
+      <tr><td>30</td><td>36</td></tr>
+      <tr><td>31</td><td>37</td></tr>
+      <tr><td>32</td><td>38</td></tr>
+      <tr><td>33</td><td>39</td></tr>
+      <tr><td>34</td><td>40</td></tr>
+      <tr><td>35</td><td>41</td></tr>
+      <tr><td>36</td><td>42</td></tr>
+      <tr><td>37</td><td>43</td></tr>
+      <tr><td>38</td><td>44</td></tr>
+      <tr><td>39</td><td>45</td></tr>
+      <tr><td>40</td><td>46</td></tr>
+      <tr><td>41</td><td>48</td></tr>
+      <tr><td>42</td><td>49</td></tr>
+      <tr><td>43</td><td>50</td></tr>
+      <tr><td>44</td><td>51</td></tr>
+      <tr><td>45</td><td>52</td></tr>
+      <tr><td>46</td><td>53</td></tr>
+      <tr><td>47</td><td>54</td></tr>
+      <tr><td>48</td><td>55</td></tr>
+      <tr><td>49</td><td>56</td></tr>
+      <tr><td>50</td><td>57</td></tr>
+      <tr><td>51</td><td>58</td></tr>
+      <tr><td>52</td><td>60</td></tr>
+      <tr><td>53</td><td>61</td></tr>
+      <tr><td>54</td><td>62</td></tr>
+      <tr><td>55</td><td>63</td></tr>
+      <tr><td>56</td><td>64</td></tr>
+      <tr><td>57</td><td>65</td></tr>
+      <tr><td>58</td><td>66</td></tr>
+      <tr><td>59</td><td>67</td></tr>
+      <tr><td>60</td><td>68</td></tr>
+      <tr><td>61</td><td>69</td></tr>
+      <tr><td>62</td><td>70</td></tr>
+      <tr><td>63</td><td>71</td></tr>
+      <tr><td>64</td><td>73</td></tr>
+      <tr><td>65</td><td>74</td></tr>
+      <tr><td>66</td><td>75</td></tr>
+      <tr><td>67</td><td>76</td></tr>
+      <tr><td>68</td><td>77</td></tr>
+      <tr><td>69</td><td>78</td></tr>
+      <tr><td>70</td><td>79</td></tr>
+      <tr><td>71</td><td>80</td></tr>
+      <tr><td>72</td><td>81</td></tr>
+      <tr><td>73</td><td>82</td></tr>
+      <tr><td>74</td><td>84</td></tr>
+      <tr><td>75</td><td>86</td></tr>
+      <tr><td>76</td><td>88</td></tr>
+      <tr><td>77</td><td>90</td></tr>
+      <tr><td>78</td><td>92</td></tr>
+      <tr><td>79</td><td>94</td></tr>
+      <tr><td>80</td><td>96</td></tr>
+      <tr><td>81</td><td>98</td></tr>
+      <tr><td>82</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+  <details class="balege-spoyler"><summary>Китайский язык (0–80 перв.)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичный</th><th>Тестовый</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>2</td><td>3</td></tr>
+      <tr><td>3</td><td>4</td></tr>
+      <tr><td>4</td><td>5</td></tr>
+      <tr><td>5</td><td>7</td></tr>
+      <tr><td>6</td><td>8</td></tr>
+      <tr><td>7</td><td>9</td></tr>
+      <tr><td>8</td><td>10</td></tr>
+      <tr><td>9</td><td>12</td></tr>
+      <tr><td>10</td><td>13</td></tr>
+      <tr><td>11</td><td>14</td></tr>
+      <tr><td>12</td><td>15</td></tr>
+      <tr><td>13</td><td>17</td></tr>
+      <tr><td>14</td><td>18</td></tr>
+      <tr><td>15</td><td>19</td></tr>
+      <tr><td>16</td><td>20</td></tr>
+      <tr><td>17</td><td>22</td></tr>
+      <tr><td>18</td><td>23</td></tr>
+      <tr><td>19</td><td>24</td></tr>
+      <tr><td>20</td><td>25</td></tr>
+      <tr><td>21</td><td>27</td></tr>
+      <tr><td>22</td><td>28</td></tr>
+      <tr><td>23</td><td>29</td></tr>
+      <tr><td>24</td><td>30</td></tr>
+      <tr><td>25</td><td>32</td></tr>
+      <tr><td>26</td><td>33</td></tr>
+      <tr><td>27</td><td>34</td></tr>
+      <tr><td>28</td><td>35</td></tr>
+      <tr><td>29</td><td>37</td></tr>
+      <tr><td>30</td><td>38</td></tr>
+      <tr><td>31</td><td>39</td></tr>
+      <tr><td>32</td><td>40</td></tr>
+      <tr><td>33</td><td>42</td></tr>
+      <tr><td>34</td><td>43</td></tr>
+      <tr><td>35</td><td>44</td></tr>
+      <tr><td>36</td><td>45</td></tr>
+      <tr><td>37</td><td>47</td></tr>
+      <tr><td>38</td><td>48</td></tr>
+      <tr><td>39</td><td>49</td></tr>
+      <tr><td>40</td><td>50</td></tr>
+      <tr><td>41</td><td>52</td></tr>
+      <tr><td>42</td><td>53</td></tr>
+      <tr><td>43</td><td>54</td></tr>
+      <tr><td>44</td><td>55</td></tr>
+      <tr><td>45</td><td>57</td></tr>
+      <tr><td>46</td><td>58</td></tr>
+      <tr><td>47</td><td>59</td></tr>
+      <tr><td>48</td><td>60</td></tr>
+      <tr><td>49</td><td>62</td></tr>
+      <tr><td>50</td><td>63</td></tr>
+      <tr><td>51</td><td>64</td></tr>
+      <tr><td>52</td><td>65</td></tr>
+      <tr><td>53</td><td>67</td></tr>
+      <tr><td>54</td><td>68</td></tr>
+      <tr><td>55</td><td>69</td></tr>
+      <tr><td>56</td><td>70</td></tr>
+      <tr><td>57</td><td>72</td></tr>
+      <tr><td>58</td><td>73</td></tr>
+      <tr><td>59</td><td>74</td></tr>
+      <tr><td>60</td><td>75</td></tr>
+      <tr><td>61</td><td>77</td></tr>
+      <tr><td>62</td><td>78</td></tr>
+      <tr><td>63</td><td>79</td></tr>
+      <tr><td>64</td><td>80</td></tr>
+      <tr><td>65</td><td>82</td></tr>
+      <tr><td>66</td><td>83</td></tr>
+      <tr><td>67</td><td>84</td></tr>
+      <tr><td>68</td><td>85</td></tr>
+      <tr><td>69</td><td>87</td></tr>
+      <tr><td>70</td><td>88</td></tr>
+      <tr><td>71</td><td>89</td></tr>
+      <tr><td>72</td><td>90</td></tr>
+      <tr><td>73</td><td>92</td></tr>
+      <tr><td>74</td><td>93</td></tr>
+      <tr><td>75</td><td>94</td></tr>
+      <tr><td>76</td><td>95</td></tr>
+      <tr><td>77</td><td>97</td></tr>
+      <tr><td>78</td><td>98</td></tr>
+      <tr><td>79</td><td>99</td></tr>
+      <tr><td>80</td><td>100</td></tr>
+    </tbody>
+  </table></div></details>
+
+  <h2 id="baza">Базовая математика: отметка, а не баллы</h2>
+  <p>Базовый уровень математики оценивается по пятибалльной шкале от 2 до 5. В вузы его не принимают – он нужен только для получения аттестата.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Первичные баллы</th><th>Отметка</th></tr></thead>
+    <tbody>
+      <tr><td>0–6</td><td><b>2</b> (ниже порога, аттестат не выдают)</td></tr>
+      <tr><td>7–11</td><td><b>3</b> (порог для аттестата пройден)</td></tr>
+      <tr><td>12–16</td><td><b>4</b> (хорошо)</td></tr>
+      <tr><td>17–21</td><td><b>5</b> (отлично)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="minimumy">Минимальные баллы для аттестата и вузов</h2>
+  <p>Пороги Рособрнадзора одинаковы для всех выпускников. Подведомственные вузы Минобрнауки на 2027/28 учебный год используют повышенные минимумы (приказ Минобрнауки России от 12.11.2026 № 1010). Каждый отдельный вуз вправе установить ещё более высокий порог.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets balege-tab">
+    <thead><tr><th>Предмет</th><th>Аттестат</th><th>Рособрнадзор</th><th>Минобрнауки 2027/28</th></tr></thead>
+    <tbody>
+      <tr><td><b>Русский</b></td><td>24</td><td>36</td><td>40</td></tr>
+      <tr><td><b>Математика</b></td><td>27</td><td>27</td><td>40</td></tr>
+      <tr><td><b>Общество</b></td><td>–</td><td>42</td><td>45</td></tr>
+      <tr><td><b>Информатика</b></td><td>–</td><td>40</td><td>46</td></tr>
+      <tr><td><b>Физика</b></td><td>–</td><td>36</td><td>41</td></tr>
+      <tr><td><b>Биология</b></td><td>–</td><td>36</td><td>40</td></tr>
+      <tr><td><b>Химия</b></td><td>–</td><td>36</td><td>40</td></tr>
+      <tr><td><b>История</b></td><td>–</td><td>32</td><td>40</td></tr>
+      <tr><td><b>Литература</b></td><td>–</td><td>32</td><td>40</td></tr>
+      <tr><td><b>География</b></td><td>–</td><td>37</td><td>40</td></tr>
+      <tr><td><b>Иностранный</b></td><td>–</td><td>22</td><td>40</td></tr>
+      <tr><td><b>Китайский</b></td><td>–</td><td>22</td><td>40</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="dostizheniya">Что дают индивидуальные достижения</h2>
+  <p>Сверх суммы баллов ЕГЭ вуз может начислить не больше 10 баллов за индивидуальные достижения. Точный список и число баллов за каждый пункт вуз публикует в своих правилах приёма.</p>
+  <ul>
+    <li>Аттестат с отличием и медаль «За особые успехи в учении».</li>
+    <li>Знаки отличия комплекса ГТО.</li>
+    <li>Волонтёрская работа, подтверждённая книжкой добровольца.</li>
+    <li>Олимпиады, конкурсы и итоговое сочинение (если вуз его учитывает).</li>
+  </ul>
+
+  <h2 id="peresdacha">Пересдача одного предмета</h2>
+  <p>Выпускник текущего года вправе один раз пересдать любой один предмет ЕГЭ по своему выбору до конца приёмной кампании. В расписании ЕГЭ-2027 для пересдачи назначены 8 и 9 июля 2027 года. Засчитывается только новый результат – прежний аннулируется.</p>
+
+  <h2 id="apellyaciya">Апелляция: официальные сроки</h2>
+  <p>По Порядку проведения ГИА-11 (приказ Минпросвещения и Рособрнадзора № 233/552) действуют два вида апелляций:</p>
+  <ol>
+    <li>О нарушении порядка проведения экзамена – подаётся в день экзамена, не выходя из пункта проведения.</li>
+    <li>О несогласии с выставленными баллами – в течение двух рабочих дней после официального объявления результатов.</li>
+  </ol>
+  <p>На апелляции о несогласии с баллами работу перепроверяют полностью: балл могут повысить, оставить прежним или снизить.</p>
+
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Переводят баллы по линейной пропорции: например, 25 из 50 считают как 50 вместо 51.</li>
+    <li>Складывают первичные баллы вместо тестовых.</li>
+    <li>Прибавляют к сумме базовую математику – вузы её не принимают.</li>
+    <li>Указывают больше 10 баллов за индивидуальные достижения.</li>
+    <li>Путают порог аттестата (24 по русскому) с порогом вуза (36 по Рособрнадзору и 40 в вузах Минобрнауки).</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Три листа формата А4: шкала перевода по русскому и профильной математике, таблица «Мои пробники» с графиком и план суммы баллов на три вуза.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-ballov-ege-tablica-perevoda"><a href="kalkulyator-ballov-ege-tablica-perevoda.pdf" download><img src="kalkulyator-ballov-ege-tablica-perevoda.webp" width="480" height="679" alt="Шкала перевода ЕГЭ: русский и математика: таблица перевода первичных баллов в тестовые по русскому языку и профильной математике" loading="lazy"><span>Таблица перевода на одном листе А4</span></a></li>
+    <li id="kalkulyator-ballov-ege-moi-probniki"><a href="kalkulyator-ballov-ege-moi-probniki.pdf" download><img src="kalkulyator-ballov-ege-moi-probniki.webp" width="480" height="679" alt="Мои пробники ЕГЭ: таблица и график: таблица на десять пробников с графиком для отслеживания роста баллов" loading="lazy"><span>Таблица пробников с графиком</span></a></li>
+    <li id="kalkulyator-ballov-ege-plan-tri-vuza"><a href="kalkulyator-ballov-ege-plan-tri-vuza.pdf" download><img src="kalkulyator-ballov-ege-plan-tri-vuza.webp" width="480" height="679" alt="План суммы баллов на три вуза: бланк для расчёта и сравнения суммы баллов ЕГЭ на три вуза" loading="lazy"><span>План суммы баллов на три вуза</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какого года шкала показана на странице?</h3>
+  <p>Показана последняя утверждённая шкала 2026 года (обновлено 30.12.2026). Шкалу 2027 года утверждают весной 2027 года.</p>
+  <h3>Почему в профильной математике 30, 31 и 32 первичных дают 100?</h3>
+  <p>Такова официальная шкала: за последние два первичных балла 100 сохраняется, чтобы дать запас тем, кто допустил небольшую неточность в самых сложных задачах.</p>
+  <h3>Можно ли поступить в вуз с базовой математикой?</h3>
+  <p>Нет. Базовая математика нужна для аттестата. Если математика входит в список вступительных испытаний, требуется профильный уровень.</p>
+  <h3>Сколько баллов можно получить за индивидуальные достижения?</h3>
+  <p>В сумме не больше 10 баллов, даже если у поступающего несколько медалей, значков и дипломов.</p>
+  <h3>Зачтут ли старый балл, если пересдача вышла хуже?</h3>
+  <p>Нет. При пересдаче одного предмета по собственному желанию предыдущий результат аннулируется.</p>
+  <h3>Когда подают апелляцию о несогласии с баллами?</h3>
+  <p>В течение двух рабочих дней после официального дня объявления результатов.</p>
+  <h3>Повысят ли балл точно после апелляции?</h3>
+  <p>Не обязательно. Эксперты перепроверяют всю работу с развёрнутым ответом, поэтому балл может как вырасти, так и снизиться.</p>
+  <h3>Хватает ли 36 баллов по русскому для любого вуза?</h3>
+  <p>Нет. 36 – это нижняя граница Рособрнадзора. В вузах Минобрнауки на 2027/28 год порог 40, а отдельные вузы ставят ещё более высокий минимум.</p>
+
+  <p>Рядом: <a href="../kalkulyator-ocenok/">калькулятор оценок</a>, <a href="../procenty/">проценты</a>, <a href="../srednee-arifmeticheskoe/">среднее арифметическое</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Сохраните страницу и отправьте однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/balege-stranica.js"></script>
+</body>
+</html>

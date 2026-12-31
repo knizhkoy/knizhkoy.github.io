@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор площади комнаты, участка и фигуры | Книжкой</title>
+<meta name="description" content="Калькулятор площади: посчитайте комнату с нишами и проёмами, участок по координатам, 14 фигур с чертежами, перевод соток и гектаров, запас материала.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ploshchadi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ploshchadi/">
+<meta property="og:title" content="Калькулятор площади комнаты, участка и фигуры">
+<meta property="og:description" content="Калькулятор площади: посчитайте комнату с нишами и проёмами, участок по координатам, 14 фигур с чертежами, перевод соток и гектаров, запас материала.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-ploshchadi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор площади: комнаты, участка, любой фигуры","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ploshchadi/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор площади: комнаты, участка, любой фигуры</h1>
+  <p>Посчитайте площадь пола, стен, потолка, участка по точкам или любой из 14 геометрических фигур. Ответ меняется сразу при вводе, без кнопки «Вычислить», вместе с чертежом и пошаговым расчётом.</p>
+  <p class="sk-formula">S = a · b; 1 сотка = 100 м²; 1 га = 100 соток = 10 000 м²</p>
+  <p>Сразу к нужному: <a href="#plosch">калькулятор</a>, <a href="#trenazher">тренажёр</a>, <a href="#ruletka">как измерить комнату</a>, <a href="#bukvoy-g">комната буквой Г</a>, <a href="#uchastok">участок</a>, <a href="#sotki">сотки и гектары</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+  <div id="plosch" class="sostav">
+    <div class="plosch-tabs" role="tablist" aria-label="Выбор расчёта">
+      <button type="button" class="btn plosch-tab" role="tab" aria-selected="true" data-tab="fig">Фигура</button>
+      <button type="button" class="btn plosch-tab" role="tab" aria-selected="false" data-tab="komn">Комната</button>
+      <button type="button" class="btn plosch-tab" role="tab" aria-selected="false" data-tab="uch">Участок</button>
+      <button type="button" class="btn plosch-tab" role="tab" aria-selected="false" data-tab="per">Перевод единиц</button>
+    </div>
+
+    <div class="plosch-panel" data-panel="fig">
+      <div class="plosch-grid2">
+        <label>Фигура <select id="pl-fig"><option value="pryam">Прямоугольник</option><option value="kvad">Квадрат</option><option value="triah">Треугольник по основанию и высоте</option><option value="tri3">Треугольник по трём сторонам</option><option value="triab">Треугольник по двум сторонам и углу</option><option value="krug">Круг</option><option value="polukrug">Полукруг</option><option value="sektor">Сектор круга</option><option value="kolco">Кольцо</option><option value="trap">Трапеция</option><option value="paral">Параллелограмм</option><option value="romb">Ромб по диагоналям</option><option value="mnog">Правильный многоугольник</option><option value="oval">Овал (эллипс)</option></select></label>
+        <label>Единицы <select id="pl-fig-ed"><option value="mm2">Квадратный миллиметр (мм²)</option><option value="cm2">Квадратный сантиметр (см²)</option><option value="m2" selected>Квадратный метр (м²)</option><option value="sot">Сотка (ар) (соток)</option><option value="ga">Гектар (га)</option><option value="km2">Квадратный километр (км²)</option></select></label>
+      </div>
+      <div id="pl-fig-polya" class="plosch-grid2"></div>
+      <div id="pl-fig-otvet" class="sostav-otvet" role="status"></div>
+    </div>
+
+    <div class="plosch-panel" data-panel="komn" hidden>
+      <div class="plosch-grid2">
+        <label>Высота потолков, м <input id="pl-k-h" type="text" inputmode="decimal" value="2,7"></label>
+        <label>Запас материала, % <input id="pl-k-zapas" type="text" inputmode="decimal" value="10"></label>
+      </div>
+      <div class="plosch-grid2">
+        <label>В одной упаковке, м² <input id="pl-k-upak" type="text" inputmode="decimal" value="2,1"></label>
+        <div class="plosch-actions"><button type="button" class="btn" id="pl-k-pdf">PDF с планом</button></div>
+      </div>
+      <p id="pl-k-pdf-status" class="plosch-status" role="status"></p>
+      <details class="plosch-fold" open>
+        <summary>Части пола (ниши прибавить, колонны вычесть)</summary>
+        <div id="pl-k-chasti"></div>
+        <button type="button" class="btn" id="pl-k-add-ch">Добавить часть</button>
+      </details>
+      <details class="plosch-fold">
+        <summary>Двери и окна (вычесть из стен)</summary>
+        <div id="pl-k-proemy"></div>
+        <button type="button" class="btn" id="pl-k-add-pr">Добавить проём</button>
+      </details>
+      <div id="pl-k-otvet" class="sostav-otvet" role="status"></div>
+    </div>
+
+    <div class="plosch-panel" data-panel="uch" hidden>
+      <div class="plosch-grid2">
+        <label>Единицы участка <select id="pl-u-ed"><option value="mm2">Квадратный миллиметр (мм²)</option><option value="cm2">Квадратный сантиметр (см²)</option><option value="m2" selected>Квадратный метр (м²)</option><option value="sot">Сотка (ар) (соток)</option><option value="ga">Гектар (га)</option><option value="km2">Квадратный километр (км²)</option></select></label>
+        <div class="plosch-actions">
+          <button type="button" class="btn" id="pl-u-add">Добавить точку</button>
+          <button type="button" class="btn" id="pl-u-clear">Сбросить</button>
+        </div>
+      </div>
+      <p class="hint">Щёлкните по сетке (до 12 вершин) или впишите координаты x и y по порядку вдоль забора.</p>
+      <div id="pl-u-grid" class="plosch-grid-box" role="img" aria-label="Сетка для добавления вершин участка"></div>
+      <details class="plosch-fold">
+        <summary>Координаты вершин (x, y)</summary>
+        <div id="pl-u-tochki"></div>
+      </details>
+      <div id="pl-u-otvet" class="sostav-otvet" role="status"></div>
+
+      <details class="plosch-fold">
+        <summary>Четырёхугольник по 4 сторонам и диагонали</summary>
+        <div class="plosch-grid2">
+          <label>Сторона a <input id="pl-ch-a" type="text" inputmode="decimal" value="12"></label>
+          <label>Сторона b <input id="pl-ch-b" type="text" inputmode="decimal" value="16"></label>
+          <label>Сторона c <input id="pl-ch-c" type="text" inputmode="decimal" value="15"></label>
+          <label>Сторона d <input id="pl-ch-d" type="text" inputmode="decimal" value="25"></label>
+          <label>Диагональ e <input id="pl-ch-e" type="text" inputmode="decimal" value="20"></label>
+        </div>
+        <div id="pl-ch-otvet" class="sostav-otvet" role="status"></div>
+      </details>
+    </div>
+
+    <div class="plosch-panel" data-panel="per" hidden>
+      <div class="plosch-grid2">
+        <label>Значение <input id="pl-p-val" type="text" inputmode="decimal" value="6"></label>
+        <label>Из <select id="pl-p-iz"><option value="mm2">Квадратный миллиметр (мм²)</option><option value="cm2">Квадратный сантиметр (см²)</option><option value="m2">Квадратный метр (м²)</option><option value="sot" selected>Сотка (ар) (соток)</option><option value="ga">Гектар (га)</option><option value="km2">Квадратный километр (км²)</option></select></label>
+      </div>
+      <div class="plosch-grid2">
+        <label>В <select id="pl-p-v"><option value="mm2">Квадратный миллиметр (мм²)</option><option value="cm2">Квадратный сантиметр (см²)</option><option value="m2" selected>Квадратный метр (м²)</option><option value="sot">Сотка (ар) (соток)</option><option value="ga">Гектар (га)</option><option value="km2">Квадратный километр (км²)</option></select></label>
+      </div>
+      <div id="pl-p-otvet" class="sostav-otvet" role="status"></div>
+    </div>
+
+    <h2 id="trenazher">Проверьте себя</h2>
+    <p id="tr-schet" class="sk-schet"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros" class="sk-vopros"></p>
+    <div id="tr-varianty"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sk-razbor" hidden></div>
+    <div id="tr-knopki"></div>
+  </div>
+  <h2 id="ruletka">Как измерить комнату рулеткой</h2>
+<svg class="plosch-svg" viewBox="0 0 340 160" role="img" aria-label="Схема замера комнаты рулеткой" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="24" width="210" height="100" fill="#fff3c9" stroke="#121212" stroke-width="2.2"/><rect x="200" y="96" width="62" height="28" fill="#ffffff" stroke="#121212" stroke-width="1.6" stroke-dasharray="4,3"/><line x1="52" y1="140" x2="262" y2="140" stroke="#b30062" stroke-width="1.8"/><text x="157" y="155" text-anchor="middle" font-family="PT Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#b30062">Длина a (по полу)</text><line x1="34" y1="24" x2="34" y2="124" stroke="#1565c0" stroke-width="1.8"/><text x="28" y="78" text-anchor="end" font-family="PT Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#1565c0">b</text><text x="128" y="76" text-anchor="middle" font-family="PT Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#121212">Основная часть</text><text x="231" y="114" text-anchor="middle" font-family="PT Sans, Arial, sans-serif" font-size="10" fill="#444">ниша</text><text x="300" y="74" text-anchor="middle" font-family="PT Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#444">h стен</text></svg>
+  <ol>
+    <li>Измерьте длину и ширину вдоль пола у стен – вверху стены бывают чуть завалены.</li>
+    <li>Проверьте противоположные стены: в старых домах разница доходит до 3–5 см.</li>
+    <li>Высоту потолка замерьте в двух-трёх углах и для материала берите большее значение.</li>
+    <li>Отдельно запишите ниши, выступы, колонны, все окна и двери (ширина и высота).</li>
+  </ol>
+  <h2 id="bukvoy-g">Комната буквой Г: готовый расчёт</h2>
+  <p>Разделите помещение на два прямоугольника. Пусть основная часть у Коли равна 4,5 × 3,6 м, а примыкающая ниша – 1,2 × 0,6 м. В углу есть венткороб 0,4 × 0,4 м.</p>
+  <ul>
+    <li>Основная часть: 4,5 · 3,6 = 16,2 м².</li>
+    <li>Ниша (прибавить): 1,2 · 0,6 = 0,72 м².</li>
+    <li>Венткороб (вычесть): 0,4 · 0,4 = 0,16 м².</li>
+    <li>Итог: 16,2 + 0,72 − 0,16 = 16,76 м².</li>
+  </ul>
+  <h2 id="steny">Стены минус окна и двери</h2>
+  <p>Сначала сложите длины всех стен, чтобы получить периметр P, и умножьте его на высоту h. Из результата вычтите площадь каждого окна и каждой двери. Для плинтуса из периметра вычитают только ширину дверей: под окном плинтус идёт дальше.</p>
+  <h2 id="uchastok">Участок неправильной формы</h2>
+  <p>Если забор не прямоугольный, расставьте угловые точки по порядку обхода и посчитайте площадь по координатам (формула Гаусса). Следите, чтобы стороны не пересекались: при перепутанных точках формула вычтет петлю и даст неверную площадь.</p>
+  <h2 id="chetyre-storony">Почему четырёх сторон мало</h2>
+  <p>Четырёхугольник с одинаковыми длинами сторон можно перекосить, как шарнирную рамку: квадрат превратится в вытянутый ромб, и площадь сильно уменьшится. Поэтому к четырём сторонам всегда добавляйте одну диагональ – она делит участок на два жёстких треугольника.</p>
+  <h2 id="sotki">Сотки и гектары: таблица перевода</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets plosch-tabl">
+    <thead><tr><th>Мера</th><th>В м²</th><th>В сотках / га</th></tr></thead>
+    <tbody>
+      <tr><td>1 сотка (ар)</td><td>100 м²</td><td>0,01 га</td></tr>
+      <tr><td>6 соток</td><td>600 м²</td><td>0,06 га</td></tr>
+      <tr><td>10 соток</td><td>1 000 м²</td><td>0,1 га</td></tr>
+      <tr><td>1 гектар (га)</td><td>10 000 м²</td><td>100 соток</td></tr>
+      <tr><td>1 км²</td><td>1 000 000 м²</td><td>100 га</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="klumba">Площадь круглой клумбы</h2>
+  <p>Измерьте диаметр клумбы и разделите его пополам, чтобы получить радиус r. Затем посчитайте S = π · r² (при π ≈ 3,14). Например, для клумбы диаметром 3 м радиус равен 1,5 м, а площадь ≈ 3,14 · 1,5² ≈ 7,07 м².</p>
+  <h2 id="zapas">Сколько плитки и ламината с запасом</h2>
+  <p>К чистой площади пола добавляют запас на подрезку и бой: 5–7 % для прямой укладки, 10–15 % для диагонали или ёлочки. Полученную площадь делят на метраж одной упаковки и всегда округляют вверх до целой пачки.</p>
+  <h2 id="oshibki">Где ошибаются чаще всего</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets plosch-tabl">
+    <thead><tr><th>Ошибка</th><th>Как правильно</th></tr></thead>
+    <tbody>
+      <tr><td>1 м² считают как 100 см²</td><td>1 м² = 100 · 100 = 10 000 см²</td></tr>
+      <tr><td>Перемножают только 4 стороны участка</td><td>Добавьте диагональ или измерьте углы</td></tr>
+      <tr><td>Путают диаметр и радиус круга</td><td>Радиус равен половине диаметра</td></tr>
+      <tr><td>Не округляют упаковки вверх</td><td>Берите целое число пачек с запасом</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="listy">Листы для печати (А4)</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-ploshchadi-plan-komnaty"><a href="kalkulyator-ploshchadi-plan-komnaty.pdf" download><img src="kalkulyator-ploshchadi-plan-komnaty.webp" width="480" height="679" alt="План комнаты и таблица замеров: Лист в клетку для плана комнаты с таблицами замеров пола, проёмов и итогов ремонта" loading="lazy"><span>План комнаты на клетках и таблица замеров</span></a></li>
+    <li id="kalkulyator-ploshchadi-pamyatka"><a href="kalkulyator-ploshchadi-pamyatka.pdf" download><img src="kalkulyator-ploshchadi-pamyatka.webp" width="480" height="679" alt="Памятка формул для ремонта: Памятка: формулы площади пола, стен, плинтуса, запаса материала и мер площади" loading="lazy"><span>Памятка формул для ремонта</span></a></li>
+    <li id="kalkulyator-ploshchadi-zadachi"><a href="kalkulyator-ploshchadi-zadachi.pdf" download><img src="kalkulyator-ploshchadi-zadachi.webp" width="480" height="679" alt="Задачи на площадь комнаты и участка: Восемь практических задач на площадь комнаты, стен, клумбы и участка с листом ответов" loading="lazy"><span>Задачи с ответами (8 шт.)</span></a></li>
+    <li id="kalkulyator-ploshchadi-tablica-edinic"><a href="kalkulyator-ploshchadi-tablica-edinic.pdf" download><img src="kalkulyator-ploshchadi-tablica-edinic.webp" width="480" height="679" alt="Таблица перевода единиц площади: Справочная таблица перевода квадратных миллиметров, сантиметров, метров, соток, гектаров и квадратных километров" loading="lazy"><span>Таблица перевода единиц площади</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько квадратных метров в 1 сотке?</h3>
+  <p>В одной сотке (аре) ровно 100 м² – это квадрат со стороной 10 м.</p>
+  <h3>Сколько соток в 1 гектаре?</h3>
+  <p>В одном гектаре 100 соток, или 10 000 м² (квадрат 100 × 100 м).</p>
+  <h3>Как посчитать площадь комнаты без углов под 90°?</h3>
+  <p>Разделите её диагональю на два треугольника и сложите их площади по формуле Герона.</p>
+  <h3>Нужно ли вычитать окна и двери при расчёте стен?</h3>
+  <p>Да, для краски и плитки их вычитают. Для обоев с крупным рисунком запас часто перекрывает часть вычета.</p>
+  <h3>Какой запас брать на плитку и ламинат?</h3>
+  <p>Обычно 5–7 % при прямой укладке и 10–15 % при укладке по диагонали.</p>
+  <h3>Что значит знак ≈ перед числом?</h3>
+  <p>Он показывает округлённый ответ (например, при использовании π). Точные значения помечены знаком =.</p>
+  <h3>Почему на участке по точкам появилось предупреждение?</h3>
+  <p>Порядок вершин нарушен и границы пересекаются. Поменяйте соседние точки местами, чтобы обход шёл по периметру.</p>
+  <h3>Как ввести дробь в поле?</h3>
+  <p>Через запятую (4,5), точку (4.5) или обыкновенной дробью (9/2).</p>
+  <p>Рядом: <a href="../formuly-ploshchadey/">Формулы площадей</a>, <a href="../raschet-oboev/">Расчёт обоев</a>, <a href="../perimetr-i-ploshchad/">Периметр и площадь</a>, <a href="../konverter-edinic/">Конвертер единиц</a>.</p>
+  <div class="cta">
+    <p>Сделайте расчёт и распечатайте план комнаты с таблицей замеров.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/plosch-stranica.js"></script>
+</body>
+</html>

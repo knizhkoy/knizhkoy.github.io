@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пианино онлайн: играть на клавиатуре и учить ноты | Книжкой</title>
+<meta name="description" content="Играйте на пианино с телефона или клавиатуры, учите ноты и старинные мелодии. Записывайте звук в WAV, проверяйте слух, стройте аккорды. Листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/pianino-onlayn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/pianino-onlayn/">
+<meta property="og:title" content="Пианино онлайн: играть на клавиатуре и учить ноты">
+<meta property="og:description" content="Играйте на пианино с телефона или клавиатуры, учите ноты и старинные мелодии. Записывайте звук в WAV, проверяйте слух, стройте аккорды. Листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-pianino-onlayn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Пианино онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/pianino-onlayn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Пианино онлайн</h1>
+  <p>Нажимайте клавиши пальцами, мышью или на клавиатуре компьютера. Учите мелодии, ноты и аккорды, записывайте свою игру.</p>
+<div id="piano" class="ym-hide-content ym-disable-keys">
+  <h2 id="igra">Играть на пианино онлайн</h2>
+  <div class="sostav">
+<div id="pn-board">
+<div class="pn-panel"><label>Начало клавиатуры <select id="pn-oct"><option value="36">Большая октава</option><option value="48">Малая октава</option><option value="60" selected>Первая октава</option><option value="72">Вторая октава</option></select></label><label>Подписи <select id="pn-label"><option value="ru" selected>До, ре, ми</option><option value="en">C, D, E</option><option value="none">Без подписей</option></select></label></div>
+<div class="pn-panel"><label>Громкость <input type="range" id="pn-volume" value="55" min="0" max="100"></label><button type="button" class="btn" id="pn-pedal" aria-pressed="false">Педаль: выкл.</button></div>
+<div id="pn-active-staff" class="pn-staff"></div><div id="pn-keys" tabindex="0" class="pn-keys" role="group" aria-label="Клавиатура пианино"></div>
+<p class="pn-status" id="pn-status" role="status">Пианино готово. Нажмите клавишу.</p>
+<div class="pn-panel"><button type="button" class="btn" id="pn-full" >На весь экран</button><button type="button" class="btn" id="pn-record" >Начать запись</button></div>
+<p class="pn-status" id="pn-rec-status" role="status">Записи пока нет.</p>
+<div class="pn-panel"><button type="button" class="btn" id="pn-play-rec" disabled>Прослушать</button><button type="button" class="btn" id="pn-stop" >Остановить звук</button></div>
+<div class="pn-panel"><button type="button" class="btn" id="pn-save" disabled>Сохранить запись</button><button type="button" class="btn" id="pn-load" >Открыть запись</button></div>
+<div class="pn-panel"><button type="button" class="btn" id="pn-wav" disabled>Скачать WAV</button><label>Скорость <select id="pn-speed"><option value="0.5">0,5</option><option value="0.75">0,75</option><option value="1" selected>1</option><option value="1.25">1,25</option><option value="1.5">1,5</option></select></label></div>
+</div>
+  </div>
+  <p>На компьютере нажмите клавиатуру пианино, затем используйте буквы на клавишах. Пробел – педаль. Запись хранится в браузере только после сохранения. WAV можно скачать на устройство.</p>
+  <p>Сразу к нужному: <a href="#igra">играть</a>, <a href="#melodii">мелодии</a>, <a href="#noty">ноты</a>, <a href="#sluh">слух</a>, <a href="#akkordy">аккорды</a>, <a href="#listy">листы</a>.</p>
+  <h2 id="melodii">Сыграйте по подсказке</h2>
+  <div class="sostav">
+<label>Мелодия <select id="pn-melody"><option value="0" selected>Потерянный кошелёк</option><option value="1">Вокруг шелковицы</option><option value="2">За водой</option><option value="3">Звёздочка (старинный напев)</option><option value="4">Песенка о котёнке</option><option value="5">Заблудившиеся овечки</option><option value="6">Шалтай-Болтай</option><option value="7">Девочка и паучок</option><option value="8">Мальчик с рожком</option><option value="9">Пекарь</option><option value="10">Колыбельная</option><option value="11">Песенка о монетке</option></select></label>
+<div class="pn-panel"><button type="button" class="btn" id="pn-learn" >Учить мелодию</button><button type="button" class="btn" id="pn-listen" >Слушать целиком</button></div>
+<p class="pn-status" id="pn-lesson-status" role="status">Выберите мелодию и нажмите «Учить мелодию».</p>
+  </div>
+  <p>Следующая клавиша горит. Нажмите её. После правильного ответа появится новая подсказка.</p>
+  <h2 id="noty">Ноты на стане</h2>
+  <div class="sostav">
+<div class="pn-staff" id="pn-staff"></div>
+<p class="pn-status" id="pn-staff-status" role="status">Проверка из 20 нот.</p>
+<div class="pn-panel"><button type="button" class="btn" id="pn-start-staff" >Начать</button><button type="button" class="btn" id="pn-repeat-staff" disabled>Повторить ошибки</button></div>
+  </div>
+  <p>Найдите на клавиатуре ноту со стана.</p>
+  <h2 id="sluh">Проверка слуха</h2>
+  <div class="sostav">
+<div class="pn-panel"><button type="button" class="btn" id="pn-ear-new" >Новые звуки</button><button type="button" class="btn" id="pn-ear-replay" >Послушать ещё</button></div>
+<div id="pn-ear-buttons" class="pn-panel"><button class="btn" data-higher="1" type="button">Первый выше</button><button class="btn" data-higher="2" type="button">Второй выше</button></div>
+<div class="pn-panel"><label>Интервал <select id="pn-interval"><option value="1" selected>малая секунда</option><option value="2">большая секунда</option><option value="3">малая терция</option><option value="4">большая терция</option><option value="5">чистая кварта</option><option value="6">тритон</option><option value="7">чистая квинта</option><option value="8">малая секста</option><option value="9">большая секста</option><option value="10">малая септима</option><option value="11">большая септима</option><option value="12">чистая октава</option></select></label><button type="button" class="btn" id="pn-interval-check" >Проверить интервал</button></div>
+<p class="pn-status" id="pn-ear-status" role="status">Послушайте два звука.</p>
+  </div>
+  <h2 id="akkordy">Аккорды на пианино</h2>
+  <div class="sostav">
+<div class="pn-panel"><label>Тоника <select id="pn-root"><option value="0" selected>до</option><option value="1">до-диез</option><option value="2">ре</option><option value="3">ре-диез</option><option value="4">ми</option><option value="5">фа</option><option value="6">фа-диез</option><option value="7">соль</option><option value="8">соль-диез</option><option value="9">ля</option><option value="10">ля-диез</option><option value="11">си</option></select></label><label>Вид аккорда <select id="pn-kind"><option value="major" selected>мажорное трезвучие</option><option value="minor">минорное трезвучие</option><option value="seven">доминантсептаккорд</option><option value="dim">уменьшённое трезвучие</option></select></label></div>
+<p class="pn-status" id="pn-chord-result" role="status">мажорное трезвучие: до, ми, соль.</p>
+<div id="pn-chord-diagram" class="pn-diagram"></div>
+<button type="button" class="btn" id="pn-chord-play" >Слушать аккорд</button>
+  </div>
+  <h2 id="metronom">Метроном</h2>
+  <div class="sostav">
+<div class="pn-panel"><label>Темп <input type="range" id="pn-bpm" value="100" min="40" max="208" step="1"></label><label>Долей в такте <select id="pn-beats"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="6">6</option></select></label></div>
+<p class="pn-status" id="pn-bpm-text" role="status">100 ударов в минуту</p>
+<button type="button" class="btn" id="pn-metronome" >Включить метроном</button>
+  </div>
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+<div id="tr-schet"></div><div id="tr-pole"></div><div id="tr-vopros"></div><div id="tr-varianty"></div><div id="tr-otvet"></div><div id="tr-itog"></div><div id="tr-knopki"></div>
+  </div>
+</div>
+  <h2 id="klavishi">Где какая нота</h2>
+<div class="pn-diagram"><svg viewBox="0 0 280 120" role="img" aria-label="Белые и чёрные клавиши одной октавы"><rect x="0" y="1" width="40" height="117" fill="white" stroke="#444"/><text x="20" y="105" font-size="13" text-anchor="middle">до</text><rect x="40" y="1" width="40" height="117" fill="white" stroke="#444"/><text x="60" y="105" font-size="13" text-anchor="middle">ре</text><rect x="80" y="1" width="40" height="117" fill="white" stroke="#444"/><text x="100" y="105" font-size="13" text-anchor="middle">ми</text><rect x="120" y="1" width="40" height="117" fill="white" stroke="#444"/><text x="140" y="105" font-size="13" text-anchor="middle">фа</text><rect x="160" y="1" width="40" height="117" fill="white" stroke="#444"/><text x="180" y="105" font-size="13" text-anchor="middle">соль</text><rect x="200" y="1" width="40" height="117" fill="white" stroke="#444"/><text x="220" y="105" font-size="13" text-anchor="middle">ля</text><rect x="240" y="1" width="40" height="117" fill="white" stroke="#444"/><text x="260" y="105" font-size="13" text-anchor="middle">си</text><rect x="29" y="1" width="22" height="70" fill="#30303a" stroke="#222"/><rect x="69" y="1" width="22" height="70" fill="#30303a" stroke="#222"/><rect x="149" y="1" width="22" height="70" fill="#30303a" stroke="#222"/><rect x="189" y="1" width="22" height="70" fill="#30303a" stroke="#222"/><rect x="229" y="1" width="22" height="70" fill="#30303a" stroke="#222"/></svg></div>
+  <p>Белые клавиши повторяются: до, ре, ми, фа, соль, ля, си. Между до и ре есть чёрная клавиша. Между ми и фа чёрной клавиши нет. Нота до стоит слева от группы из двух чёрных клавиш.</p>
+  <h2 id="stan">Нотный стан</h2>
+  <p>В скрипичном ключе на второй линии снизу записывают соль первой октавы. В басовом ключе на четвёртой линии снизу записывают фа малой октавы.</p>
+<div class="pn-staff"><svg viewBox="0 0 190 100" role="img" aria-label="Нота на стане: скрипичный ключ"><g stroke="currentColor" stroke-width="1" fill="currentColor"><line x1="10" y1="65" x2="180" y2="65"/><line x1="10" y1="55" x2="180" y2="55"/><line x1="10" y1="45" x2="180" y2="45"/><line x1="10" y1="35" x2="180" y2="35"/><line x1="10" y1="25" x2="180" y2="25"/><path d="M35 82 Q58 79 44 45 Q22 5 40 3 Q58 4 42 30 Q13 52 28 66 Q51 81 56 58 Q59 36 38 43 Q25 48 39 60" fill="none" stroke-width="2.5"/><ellipse cx="114" cy="55" rx="8" ry="4.4" transform="rotate(-13 114 55)"/><line x1="121" y1="55" x2="121" y2="30"/></g></svg><svg viewBox="0 0 190 100" role="img" aria-label="Нота на стане: басовый ключ"><g stroke="currentColor" stroke-width="1" fill="currentColor"><line x1="10" y1="65" x2="180" y2="65"/><line x1="10" y1="55" x2="180" y2="55"/><line x1="10" y1="45" x2="180" y2="45"/><line x1="10" y1="35" x2="180" y2="35"/><line x1="10" y1="25" x2="180" y2="25"/><path d="M25 40 Q45 12 52 34 Q57 53 28 65 Q50 50 42 35 Q34 24 25 40Z" fill="currentColor"/><circle cx="59" cy="30" r="2.5"/><circle cx="59" cy="40" r="2.5"/><ellipse cx="114" cy="35" rx="8" ry="4.4" transform="rotate(-13 114 35)"/><line x1="107" y1="35" x2="107" y2="60"/></g></svg></div>
+  <p>Линии считают снизу вверх. Ноты записывают на линиях, между ними и на добавочных линиях.</p>
+  <h2 id="dlitelnosti">Длительности нот</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Нота</th><th>Долей при счёте четвертями</th></tr></thead>
+    <tbody>
+      <tr><td>Целая</td><td>4</td></tr>
+      <tr><td>Половинная</td><td>2</td></tr>
+      <tr><td>Четвертная</td><td>1</td></tr>
+      <tr><td>Восьмая</td><td>1/2</td></tr>
+      <tr><td>Шестнадцатая</td><td>1/4</td></tr>
+    </tbody>
+  </table></div>
+  <p>Пауза означает молчание той же длительности. При размере 6/8 в такте шесть восьмых.</p>
+  <h2 id="ruka">Как поставить руку</h2>
+  <ul>
+    <li>Сядьте ровно. Плечи не поднимайте.</li>
+    <li>Кисть держите свободно, пальцы немного согните.</li>
+    <li>Нажимайте клавиши подушечками пальцев.</li>
+    <li>Большой палец – первый, мизинец – пятый.</li>
+  </ul>
+  <h2 id="tri-melodii">Первые мелодии цифрами и буквами</h2>
+<details><summary>Потерянный кошелёк</summary><p>Номер 1 – до (первая октава). Отсчитывайте все клавиши подряд, в том числе чёрные.</p><p>Цифры: 13 13 15 17 | 13 13 12 8 | 13 13 15 17 | 13 12 8 | 13 13 15 17 | 18 17 15 13 | 12 8 10 12 | 13 13</p><p>Буквы: C5 C5 D5 E5 | C5 C5 B4 G4 | C5 C5 D5 E5 | C5 B4 G4 | C5 C5 D5 E5 | F5 E5 D5 C5 | B4 G4 A4 B4 | C5 C5</p><p>Размер: 2/4. Вертикальные черты отделяют такты. Ритм послушайте в помощнике.</p></details><details><summary>Вокруг шелковицы</summary><p>Номер 1 – до (первая октава). Отсчитывайте все клавиши подряд, в том числе чёрные.</p><p>Цифры: 8 8 8 8 12 | 15 12 8 8 | 10 10 10 8 | 7 5 3 | 8 8 8 8 12 | 15 12 8 8 8 | 10 10 3 5 7 | 8 8 пауза</p><p>Буквы: G4 G4 G4 G4 B4 | D5 B4 G4 G4 | A4 A4 A4 G4 | F♯4 E4 D4 | G4 G4 G4 G4 B4 | D5 B4 G4 G4 G4 | A4 A4 D4 E4 F♯4 | G4 G4 пауза</p><p>Размер: 6/8. Вертикальные черты отделяют такты. Ритм послушайте в помощнике.</p></details><details><summary>За водой</summary><p>Номер 1 – до (первая октава). Отсчитывайте все клавиши подряд, в том числе чёрные.</p><p>Цифры: 8 8 8 8 | 13 13 13 13 | 15 15 15 15 | 17 13 пауза | 8 8 8 8 | 10 10 10 10 | 8 6 5 3 | 1 1 пауза</p><p>Буквы: G4 G4 G4 G4 | C5 C5 C5 C5 | D5 D5 D5 D5 | E5 C5 пауза | G4 G4 G4 G4 | A4 A4 A4 A4 | G4 F4 E4 D4 | C4 C4 пауза</p><p>Размер: 6/8. Вертикальные черты отделяют такты. Ритм послушайте в помощнике.</p></details>
+  <p>Старинные английские песенные напевы из издания 1911 года. Здесь только мелодии без слов.</p>
+  <h2 id="ton">Полутон и тон</h2>
+  <p>Полутон – расстояние до ближайшей клавиши. Тон состоит из двух полутонов. От ми до фа один полутон, от до до ре целый тон.</p>
+  <h2 id="chernye">Почему в октаве пять чёрных клавиш</h2>
+  <p>В октаве 12 полутонов и семь основных нот. Пять оставшихся звуков играют на чёрных клавишах. У соседних клавиш частоты отличаются в корень двенадцатой степени из 2 раза.</p>
+  <p class="sk-formula">440 · 2<sup>1/12</sup> ≈ 466,16 Гц</p>
+  <p>Частота ля первой октавы = 440 Гц. Следующая клавиша выше на полутон, это ля-диез.</p>
+  <h2 id="fizika">Высота звука и частота</h2>
+  <p>Частота показывает число колебаний за секунду. Чем она больше, тем выше звук. Через октаву частота удваивается: 440 · 2 = 880 Гц. Громкость зависит от амплитуды колебаний.</p>
+  <h2 id="nachalo">С чего начать ребёнку</h2>
+  <ol>
+    <li>Найдите все ноты до.</li>
+    <li>Сыграйте до, ре, ми, фа, соль.</li>
+    <li>Повторите короткую мелодию.</li>
+    <li>Потренируйтесь узнавать одну ноту на стане.</li>
+  </ol>
+  <h2 id="oshibki">Частые ошибки</h2>
+  <ul>
+    <li>Не путайте до и си: до слева от двух чёрных клавиш.</li>
+    <li>Не меняйте октаву случайно: одинаковое название есть у нескольких клавиш.</li>
+    <li>Не торопитесь с ритмом: начните с медленного темпа.</li>
+    <li>Не зажимайте кисть. Сделайте перерыв, если рука устала.</li>
+  </ul>
+  <h2 id="listy">Пианино и ноты: листы для печати</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="pianino-onlayn-klaviatura"><a href="pianino-onlayn-klaviatura.pdf" download><img src="pianino-onlayn-klaviatura.webp" width="480" height="679" alt="Бумажное пианино, две октавы: Два листа клавиатуры в натуральную величину" loading="lazy"><span>Клавиатура 23,5 мм</span></a></li>
+    <li id="pianino-onlayn-notny-stan"><a href="pianino-onlayn-notny-stan.pdf" download><img src="pianino-onlayn-notny-stan.webp" width="480" height="679" alt="Пустой нотный стан: Крупные и обычные нотные линейки" loading="lazy"><span>Нотная бумага</span></a></li>
+    <li id="pianino-onlayn-noty"><a href="pianino-onlayn-noty.pdf" download><img src="pianino-onlayn-noty.webp" width="480" height="679" alt="Ноты с подписями и заданиями: Скрипичный и басовый ключ, подписи и ответы" loading="lazy"><span>Подпиши ноты</span></a></li>
+    <li id="pianino-onlayn-kartochki"><a href="pianino-onlayn-kartochki.pdf" download><img src="pianino-onlayn-kartochki.webp" width="480" height="679" alt="Карточки с нотами для вырезания: Два набора карточек с нотными ключами" loading="lazy"><span>Вырежи карточки</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Нужно ли устанавливать программу?</h3>
+  <p>Нет. Нажмите на клавишу на этой странице, чтобы включить звук.</p>
+  <h3>Сколько клавиш у обычного пианино?</h3>
+  <p>88: 52 белые и 36 чёрных.</p>
+  <h3>Сколько полутонов в октаве?</h3>
+  <p>12.</p>
+  <h3>Почему две клавиши без чёрной между ними?</h3>
+  <p>Ми и фа, си и до соседствуют на расстоянии полутона.</p>
+  <h3>Что делает педаль?</h3>
+  <p>Удерживает звук после отпускания клавиш.</p>
+  <h3>Можно ли играть несколькими пальцами?</h3>
+  <p>Да, на экране с поддержкой нескольких касаний.</p>
+  <h3>Что такое аккорд?</h3>
+  <p>Несколько звуков, взятых вместе.</p>
+  <h3>Где хранится запись?</h3>
+  <p>На вашем устройстве после нажатия «Сохранить запись» или «Скачать WAV».</p>
+  <p>Рядом: <a href="../sekundomer-onlayn/">Секундомер</a>, <a href="../alfavit/">Алфавит</a>, <a href="../zagadki/">Загадки</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/piano-stranica.js"></script>
+</body>
+</html>

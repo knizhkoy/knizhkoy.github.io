@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игры на двоих онлайн: на одном экране, без регистрации | Книжкой</title>
+<meta name="description" content="Пять игр на двоих на одном телефоне или компьютере: точки и квадраты, четыре в ряд, ним, угадай слово и кто быстрее. Играйте вместе или с компьютером.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/igry-na-dvoih/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/igry-na-dvoih/">
+<meta property="og:title" content="Игры на двоих онлайн: на одном экране, без регистрации">
+<meta property="og:description" content="Пять игр на двоих на одном телефоне или компьютере: точки и квадраты, четыре в ряд, ним, угадай слово и кто быстрее. Играйте вместе или с компьютером.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-igry-na-dvoih.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Игры на двоих онлайн на одном экране","item":"https://xn--f1adebcpk.xn--p1ai/shablony/igry-na-dvoih/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Игры на двоих онлайн на одном экране</h1>
+  <p>Игра работает целиком в браузере, без сети, рекламы и регистрации.</p>
+<div id="dvoih"><div id="d2-game" class="sostav dvoih-game">
+<div class="dvoih-top"><label>Выберите игру <select id="d2-game-select"><option value="dots">Точки и квадраты</option><option value="four">Четыре в ряд</option><option value="nim">Ним</option><option value="word">Угадай слово</option><option value="race">Кто быстрее</option></select></label><button type="button" class="btn" id="d2-full" aria-pressed="false">Во весь экран</button></div>
+<p id="d2-status" role="status">Игрок 1 – ход.</p>
+<div id="d2-board" class="dvoih-board" aria-label="Игровое поле"></div>
+<div id="d2-nim-actions" class="dvoih-take" hidden><label>Сколько взять <select id="d2-take-count"></select></label><button type="button" class="btn" id="d2-take">Взять</button></div>
+<p id="d2-notice" role="status"></p>
+<p>Счёт: <b id="d2-score">Игрок 1: 0 · Игрок 2: 0 · Ничьи: 0</b>. Партий: <b id="d2-total">0</b>.</p>
+<div class="dvoih-buttons"><button type="button" class="btn" id="d2-again">Ещё раз</button><button type="button" class="btn" id="d2-undo">Отменить ход</button><button type="button" class="btn" id="d2-repeat">Повторить номер</button><button type="button" class="btn" id="d2-reset-score">Обнулить счёт</button></div>
+<p>Номер партии: <b id="d2-number"></b></p>
+<details><summary>Имена и настройки новой партии</summary><div class="dvoih-settings">
+<label>Имя первого игрока <input id="d2-name1" maxlength="20" autocomplete="off"></label><label>Имя второго игрока <input id="d2-name2" maxlength="20" autocomplete="off"></label>
+<label id="d2-n-wrap">Поле точек <select id="d2-n"><option value="3">3 × 3</option><option value="5">5 × 5</option><option value="7">7 × 7</option></select></label>
+<label id="d2-heaps-wrap" hidden>Кучек <select id="d2-heaps"><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+<label id="d2-level-wrap">Второй игрок <select id="d2-level"><option value="human">Человек</option><option value="simple">Простой компьютер</option><option value="normal">Обычный компьютер</option><option value="strong">Сильный компьютер</option></select></label>
+<label>Номер нового расклада <input id="d2-seed" type="text" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+</div><p>Выберите настройки и нажмите «Ещё раз». Счёт останется. В игре на реакцию незаконченный сигнал начинается заново после возвращения во вкладку.</p></details>
+<p id="d2-save-status" role="status"></p><button type="button" class="btn" id="d2-restore" hidden>Восстановить запасную версию</button>
+</div></div>
+  <p>Сразу к нужному: <a href="#igry">выбрать игру</a>, <a href="#pravila">правила</a>, <a href="#nim">хитрость Нима</a>, <a href="#cepochki">точки и цепочки</a>, <a href="#chetire">первый ход</a>, <a href="#listy">листы для печати</a>.</p>
+  <h2 id="igry">Какие игры есть и сколько длятся</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Игра</th><th>Время партии</th></tr></thead>
+    <tbody>
+      <tr><td>Точки и квадраты</td><td>Около 3–10 минут</td></tr>
+      <tr><td>Четыре в ряд</td><td>Около 2–5 минут</td></tr>
+      <tr><td>Ним</td><td>Около 1–3 минут</td></tr>
+      <tr><td>Угадай слово</td><td>Около 2–5 минут</td></tr>
+      <tr><td>Кто быстрее</td><td>Несколько секунд</td></tr>
+    </tbody>
+  </table></div>
+  <p>Время зависит от размеров поля, длины слова и скорости ходов.</p>
+  <h2 id="pravila">Правила пяти игр за полминуты</h2>
+<h3>Точки и квадраты</h3>
+  <p>По очереди соединяйте две соседние точки по горизонтали или вертикали. Замкнули квадрат – поставьте в нём свой знак и ходите ещё раз. Выигрывает тот, кто замкнул больше клеток. Поля 3 × 3, 5 × 5 и 7 × 7 обозначают число клеток, а не точек.</p>
+<figure><svg class="dvoih-rule-svg" viewBox="0 0 260 95" role="img" aria-label="Клетка замкнута четырьмя сторонами"><rect x="93" y="14" width="65" height="65" fill="#def0ff" stroke="#185d9e" stroke-width="4"/><path d="M158 14H223V79H158M93 14H28V79H93" stroke="#aab6c2" stroke-width="2" fill="none"/><circle cx="28" cy="14" r="4" fill="#222"/><circle cx="28" cy="79" r="4" fill="#222"/><circle cx="93" cy="14" r="4" fill="#222"/><circle cx="93" cy="79" r="4" fill="#222"/><circle cx="158" cy="14" r="4" fill="#222"/><circle cx="158" cy="79" r="4" fill="#222"/><circle cx="223" cy="14" r="4" fill="#222"/><circle cx="223" cy="79" r="4" fill="#222"/><text x="125" y="55" text-anchor="middle" fill="#185d9e" font-size="22">1</text></svg><figcaption>Четыре стороны замкнули клетку первого игрока.</figcaption></figure>
+<h3>Четыре в ряд</h3>
+  <p>На поле семь столбцов и шесть рядов. Выберите столбец: фишка упадёт на нижнее свободное место. Соберите четыре свои фишки подряд по горизонтали, вертикали или диагонали.</p>
+<figure><svg class="dvoih-rule-svg" viewBox="0 0 260 95" role="img" aria-label="Четыре фишки в горизонтальном ряду"><rect x="29" y="9" width="202" height="77" rx="6" fill="#315c84"/><circle cx="44" cy="28" r="12" stroke="#222" fill="#eef1f5"/><circle cx="44" cy="63" r="12" stroke="#222" fill="#eef1f5"/><circle cx="72.5" cy="28" r="12" stroke="#222" fill="#eef1f5"/><circle cx="72.5" cy="63" r="12" stroke="#222" fill="#3c78bf"/><circle cx="101" cy="28" r="12" stroke="#222" fill="#eef1f5"/><circle cx="101" cy="63" r="12" stroke="#222" fill="#3c78bf"/><circle cx="129.5" cy="28" r="12" stroke="#222" fill="#eef1f5"/><circle cx="129.5" cy="63" r="12" stroke="#222" fill="#3c78bf"/><circle cx="158" cy="28" r="12" stroke="#222" fill="#eef1f5"/><circle cx="158" cy="63" r="12" stroke="#222" fill="#3c78bf"/><circle cx="186.5" cy="28" r="12" stroke="#222" fill="#eef1f5"/><circle cx="186.5" cy="63" r="12" stroke="#222" fill="#eef1f5"/><circle cx="215" cy="28" r="12" stroke="#222" fill="#eef1f5"/><circle cx="215" cy="63" r="12" stroke="#222" fill="#eef1f5"/></svg><figcaption>Четыре фишки подряд – победа.</figcaption></figure>
+<h3>Ним</h3>
+  <p>Есть несколько кучек камешков. За ход возьмите любое положительное число камешков из одной кучки. Кто взял последний камешек, тот победил.</p>
+<figure><svg class="dvoih-rule-svg" viewBox="0 0 260 95" role="img" aria-label="Две кучки: три и пять камешков"><ellipse cx="45" cy="33" rx="10" ry="8" fill="#6a7686" stroke="#333"/><ellipse cx="68" cy="33" rx="10" ry="8" fill="#6a7686" stroke="#333"/><ellipse cx="91" cy="33" rx="10" ry="8" fill="#6a7686" stroke="#333"/><ellipse cx="170" cy="33" rx="10" ry="8" fill="#6a7686" stroke="#333"/><ellipse cx="193" cy="33" rx="10" ry="8" fill="#6a7686" stroke="#333"/><ellipse cx="216" cy="33" rx="10" ry="8" fill="#6a7686" stroke="#333"/><ellipse cx="170" cy="57" rx="10" ry="8" fill="#6a7686" stroke="#333"/><ellipse cx="193" cy="57" rx="10" ry="8" fill="#6a7686" stroke="#333"/></svg><figcaption>Можно брать из одной кучки, но не из обеих за ход.</figcaption></figure>
+<h3>Угадай слово вдвоём</h3>
+  <p>Первый игрок тайно вводит слово из 2–20 русских букв. Второй открывает буквы по одной. При ошибке дорисовывается часть домика. Угадайте всё слово до шести ошибок. В новом раунде поменяйтесь ролями. Е и ё считаются разными буквами.</p>
+<figure><svg class="dvoih-rule-svg" viewBox="0 0 260 95" role="img" aria-label="Три места для букв и домик"><rect x="20" y="37" width="32" height="35" fill="#fff" stroke="#333"/><rect x="59" y="37" width="32" height="35" fill="#fff" stroke="#333"/><rect x="98" y="37" width="32" height="35" fill="#fff" stroke="#333"/><text x="36" y="62" font-size="22" text-anchor="middle">К</text><rect x="176" y="38" width="61" height="41" fill="#ffe2ad" stroke="#333" stroke-width="2"/><path d="M168 38L206 8L245 38Z" fill="#c56f53" stroke="#333" stroke-width="2"/></svg><figcaption>Буква «К» открылась, другие пока скрыты.</figcaption></figure>
+<h3>Кто быстрее</h3>
+  <p>Каждый держит палец над своей половиной экрана или нажимает клавишу A либо L. Дождитесь надписи «Сигнал!» и нажмите быстрее соперника. Если нажали раньше сигнала, очко получает соперник.</p>
+<figure><svg class="dvoih-rule-svg" viewBox="0 0 260 95" role="img" aria-label="Две половины экрана и клавиши A и L"><rect x="17" y="9" width="111" height="77" rx="7" fill="#bde8bf" stroke="#1d793d" stroke-width="2"/><rect x="132" y="9" width="111" height="77" rx="7" fill="#bde8bf" stroke="#1d793d" stroke-width="2"/><text x="72" y="57" font-size="26" font-weight="bold" text-anchor="middle">A</text><text x="187" y="57" font-size="26" font-weight="bold" text-anchor="middle">L</text></svg><figcaption>После сигнала нажмите свою половину.</figcaption></figure>
+  <h2 id="nim">Хитрость Нима: решённый разбор</h2>
+  <p>Для трёх кучек из 4, 6 и 7 камешков можно записать размеры в двоичной системе: 100, 110, 111. Сложите цифры в каждом столбце по модулю два: если единиц нечётное число, пишите 1, если чётное – 0. Переносить разряды не нужно. Получится 101, то есть 5.</p>
+  <p>Уменьшите последнюю кучку с 7 до 2, взяв 5 камешков. Новая запись: 100, 110, 010. Сумма по модулю два теперь 000. После каждого хода соперника можно снова добиться нуля. При точной игре вы возьмёте последний камешек.</p>
+  <h2 id="cepochki">Как не проиграть в точках и квадратах</h2>
+  <p>Пока можно, проводите сторону, которая не оставляет сопернику клетку с тремя сторонами. Когда безопасных ходов больше нет, начинаются длинные цепочки.</p>
+  <p>Если соперник уже открыл длинную цепочку, а впереди есть ещё цепочки, иногда выгодно забрать все её клетки, кроме двух последних. Отдайте эти две клетки сопернику так, чтобы он должен был открыть следующую цепочку. Если цепочка последняя, лучше забрать её целиком.</p>
+  <h2 id="chetire">С какого столбца начать в игре «Четыре в ряд»</h2>
+  <p>Средний столбец удобен: фишка может участвовать в большем числе горизонтальных и диагональных линий. Следите за двумя концами ряда и закрывайте угрозу из трёх фишек, если соперник сможет поставить четвёртую. Начальный ход в центре не заменяет внимательную игру.</p>
+  <h2 id="doroga">Во что поиграть вдвоём в дороге и на перемене</h2>
+  <p>В поездке подойдут Ним и «Угадай слово»: не нужно большое поле. На перемене удобно сыграть одну короткую партию в «Четыре в ряд». Если рядом нет стола, играйте на одном экране сидя, чтобы не мешать другим.</p>
+  <h2 id="vozrast">Игры для младших и взрослых</h2>
+  <p>Детям 4–6 лет проще начать с трёх кучек и небольшого поля точек. Вместе считайте камешки и клетки. Взрослым можно выбрать поле 7 × 7, компьютер сильнее или устроить турнир из нескольких игр.</p>
+  <h2 id="bumaga">Пять игр с листом и ручкой</h2>
+  <ol>
+    <li>Точки и квадраты: поставьте точки в ряд, по очереди соединяйте соседние.</li>
+    <li>Четыре в ряд: начертите поле 7 × 6 и ставьте знаки в самый нижний свободный квадрат выбранного столбца.</li>
+    <li>Ним: нарисуйте кучки кружков и зачеркивайте любое число из одной кучки.</li>
+    <li>Угадай слово: вместо экрана нарисуйте пустые клетки и домик из шести частей.</li>
+    <li>Крестики-нолики: начертите поле 3 × 3 и собирайте три одинаковых знака в ряд.</li>
+  </ol>
+  <h2 id="zhrebiy">Честный жребий: кто первый?</h2>
+  <p>Подбросьте монету: один заранее выбирает орла, другой – решку. Кто угадал, тот начинает. Можно просто чередовать первый ход между партиями. В этих играх новый раунд меняет начинающего, а повтор номера возвращает исходные условия.</p>
+  <h2 id="listy">Поля и правила для печати</h2>
+  <p>Распечатайте шесть полей для точек и квадратов, поле «Четыре в ряд» с фишками, памятку и таблицу турнира.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="igry-na-dvoih-tochki"><a href="igry-na-dvoih-tochki.pdf" download><img src="igry-na-dvoih-tochki.webp" width="480" height="679" alt="Шесть полей «Точки и квадраты»: поля точек 3 на 3, 5 на 5, 7 на 7" loading="lazy"><span>3 размера по два поля</span></a></li>
+    <li id="igry-na-dvoih-chetire"><a href="igry-na-dvoih-chetire.pdf" download><img src="igry-na-dvoih-chetire.webp" width="480" height="679" alt="Четыре в ряд: поля и фишки: цветное и чёрно-белое поле с кругами и фишки для вырезания" loading="lazy"><span>Два поля и 42 фишки</span></a></li>
+    <li id="igry-na-dvoih-pravila"><a href="igry-na-dvoih-pravila.pdf" download><img src="igry-na-dvoih-pravila.webp" width="480" height="679" alt="Правила пяти игр на одном листе: точки, четыре в ряд, ним, угадай слово, кто быстрее" loading="lazy"><span>Крупная памятка для двоих</span></a></li>
+    <li id="igry-na-dvoih-turnir"><a href="igry-na-dvoih-turnir.pdf" download><img src="igry-na-dvoih-turnir.webp" width="480" height="679" alt="Таблица турнира на двоих: имена двух игроков, тринадцать раундов и итоги" loading="lazy"><span>Запись результатов и счёта</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Нужен ли второй телефон?</h3>
+  <p>Нет. Вы играете вдвоём по очереди на одном устройстве.</p>
+  <h3>Можно ли сыграть одному?</h3>
+  <p>Да. В точках и квадратах, Ниме и «Четыре в ряд» можно выбрать компьютер.</p>
+  <h3>Как поменять размер поля?</h3>
+  <p>Откройте настройки игры «Точки и квадраты», выберите размер и нажмите «Ещё раз».</p>
+  <h3>Можно ли отменить ход?</h3>
+  <p>Да, в точках и квадратах, Ниме и «Четыре в ряд». С компьютером отменится ваш ход и ответные ходы.</p>
+  <h3>Сохраняется ли счёт?</h3>
+  <p>Да. У каждой игры свой счёт, который хранится в браузере.</p>
+  <h3>Как повторить партию?</h3>
+  <p>Введите её номер и начните новый раунд или нажмите «Повторить номер», чтобы также сохранить исходного начинающего.</p>
+  <h3>Что происходит, если нажать до сигнала?</h3>
+  <p>В игре «Кто быстрее» очко получает соперник.</p>
+  <h3>Можно ли играть клавиатурой?</h3>
+  <p>Да. Клавишей Tab выберите кнопку, затем нажмите Enter или пробел. В игре на реакцию используются A и L.</p>
+  <p>Рядом: <a href="../krestiki-noliki/">Крестики-нолики</a>, <a href="../morskoy-boy/">Морской бой</a>, <a href="../shashki/">Шашки</a>.</p>
+  <div class="cta">
+    <p>Игры, листы и задания для печати</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/dvoih-stranica.js"></script>
+</body>
+</html>

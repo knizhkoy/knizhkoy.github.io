@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рост и вес ребёнка по возрасту: калькулятор ВОЗ | Книжкой</title>
+<meta name="description" content="Рассчитайте рост, вес, ИМТ и окружность головы ребёнка по таблицам ВОЗ. Ведите дневник измерений, смотрите центильные линии и примерный взрослый рост.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/rost-i-ves-rebenka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/rost-i-ves-rebenka/">
+<meta property="og:title" content="Рост и вес ребёнка по возрасту: калькулятор ВОЗ">
+<meta property="og:description" content="Рассчитайте рост, вес, ИМТ и окружность головы ребёнка по таблицам ВОЗ. Ведите дневник измерений, смотрите центильные линии и примерный взрослый рост.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-rost-i-ves-rebenka.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Рост и вес ребёнка по возрасту","item":"https://xn--f1adebcpk.xn--p1ai/shablony/rost-i-ves-rebenka/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Рост и вес ребёнка по возрасту</h1>
+  <p>Справочный расчёт по таблицам Всемирной организации здравоохранения (ВОЗ) 2006 и 2007 годов. Он не заменяет врача. Сведения остаются на устройстве. При открытии показан пример.</p>
+<p class="sk-formula">ИМТ = вес (кг) : рост (м)²</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#dnevnik">дневник</a>, <a href="#vzrroslyy">примерный взрослый рост</a>, <a href="#tablicy">таблицы</a>, <a href="#izmerenie">измерение</a>, <a href="#listy">листы</a>.</p>
+<div id="rostves" class="ym-hide-content ym-disable-keys">
+  <h2 id="kalkulyator">Калькулятор роста и веса</h2>
+  <div class="sostav">
+<label>Пол ребёнка <select id="rv-sex"><option value="m" selected>Мальчик</option><option value="f">Девочка</option></select></label>
+<div class="rostves-two"><label>Дата рождения<input id="rv-birth" type="date" value="2025-01-01"></label><label>Дата измерения<input id="rv-when" type="date" value="2026-01-01"></label></div>
+<div class="rostves-two"><label>Длина или рост, см <input id="rv-height" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="76" inputmode="decimal"></label><label>Вес, кг <input id="rv-weight" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="9,6" inputmode="decimal"></label></div>
+<label>Как измеряли <select id="rv-posture"><option value="lie" selected>Лёжа</option><option value="stand">Стоя</option></select></label>
+<label>Окружность головы, см (необязательно) <input id="rv-head" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="46" inputmode="decimal"></label>
+<details><summary>Поправка для недоношенного ребёнка</summary><p>Укажите срок беременности при рождении. До двух лет поправка рассчитывается для родившихся ранее 37 недель. Обсудите её с педиатром.</p>
+<div class="rostves-two"><label>Полных недель при рождении <input id="rv-week" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="40" inputmode="decimal"></label><label>Дополнительных дней (0–6) <input id="rv-extra" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+</details><div id="rv-result" class="sostav-otvet" role="status"></div>
+  <p>Если ребёнок родился раньше предполагаемого срока, в первые два года можно использовать скорректированный возраст. Таблицы ВОЗ не предназначены для оценки до предполагаемого срока рождения.</p>
+  </div>
+  <h2 id="dnevnik">Дневник измерений</h2>
+  <div class="sostav">
+  <p>Дата рождения, пол и срок при рождении берутся из калькулятора. Начальные записи – пример. Добавьте до 40 своих измерений.</p>
+<details><summary>Записи дневника</summary><div id="rv-diary-rows"></div><button id="rv-diary-add" class="btn" type="button">Добавить измерение</button> <button id="rv-diary-new" class="btn" type="button">Новый пустой дневник</button></details>
+<label>Показатель графика <select id="rv-graph-ind"><option value="h" selected>Рост</option><option value="w">Вес</option><option value="b">ИМТ</option><option value="c">Окружность головы</option></select></label>
+<div id="rv-graph" class="rostves-graph"></div><p>Линии снизу вверх: 3, 15, 50, 85 и 97 из 100. Точки – измерения.</p><details><summary>Результаты по датам</summary><div id="rv-diary-result"></div></details><p><button id="rv-diary-save" class="btn" type="button">Сохранить на устройстве</button> <button id="rv-diary-clear" class="btn" type="button">Удалить сохранённую копию</button></p><button id="rv-diary-pdf" class="btn" type="button">Скачать дневник PDF</button><p id="rv-diary-status" role="status"></p>
+  <p>Сохранение работает только по кнопке, в этом браузере. На общем устройстве не сохраняйте личные данные.</p>
+  </div>
+  <h2 id="vzrroslyy">Примерный взрослый рост</h2>
+  <div class="sostav">
+<label>Пол ребёнка <select id="rv-adult-sex"><option value="m" selected>Мальчик</option><option value="f">Девочка</option></select></label>
+<div class="rostves-two"><label>Рост биологической матери, см <input id="rv-mother" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="165" inputmode="decimal"></label><label>Рост биологического отца, см <input id="rv-father" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="180" inputmode="decimal"></label></div>
+<p id="rv-adult-result" class="sostav-otvet" role="status"></p>
+  <p>Ориентир по формуле среднего родительского роста. Он не учитывает индивидуальный темп роста и не предсказывает точный взрослый рост.</p>
+  </div>
+</div>
+  <h2 id="tablicy">Таблицы роста и веса по возрасту</h2>
+  <p>В ячейке сначала средняя линия (медиана), в скобках диапазон от 15-й до 85-й центильной линии. Числа округлены до десятых. Это не границы здоровья. С 24 месяцев в таблицах указан рост стоя. После 120 полных месяцев ВОЗ не оценивает вес отдельно по возрасту.</p>
+<h3>Мальчики</h3>
+<details><summary>От рождения до года</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>0 мес.</td><td>≈ 49,9 (47,9–51,8)</td><td>≈ 3,3 (2,9–3,9)</td></tr>
+      <tr><td>1 мес.</td><td>≈ 54,7 (52,6–56,7)</td><td>≈ 4,5 (3,9–5,1)</td></tr>
+      <tr><td>2 мес.</td><td>≈ 58,4 (56,4–60,5)</td><td>≈ 5,6 (4,9–6,3)</td></tr>
+      <tr><td>3 мес.</td><td>≈ 61,4 (59,3–63,5)</td><td>≈ 6,4 (5,6–7,2)</td></tr>
+      <tr><td>4 мес.</td><td>≈ 63,9 (61,7–66,1)</td><td>≈ 7,0 (6,2–7,9)</td></tr>
+      <tr><td>5 мес.</td><td>≈ 65,9 (63,7–68,1)</td><td>≈ 7,5 (6,7–8,4)</td></tr>
+      <tr><td>6 мес.</td><td>≈ 67,6 (65,4–69,9)</td><td>≈ 7,9 (7,1–8,9)</td></tr>
+      <tr><td>7 мес.</td><td>≈ 69,2 (66,9–71,4)</td><td>≈ 8,3 (7,4–9,3)</td></tr>
+      <tr><td>8 мес.</td><td>≈ 70,6 (68,3–72,9)</td><td>≈ 8,6 (7,7–9,6)</td></tr>
+      <tr><td>9 мес.</td><td>≈ 72,0 (69,6–74,3)</td><td>≈ 8,9 (7,9–10,0)</td></tr>
+      <tr><td>10 мес.</td><td>≈ 73,3 (70,9–75,6)</td><td>≈ 9,2 (8,2–10,3)</td></tr>
+      <tr><td>11 мес.</td><td>≈ 74,5 (72,1–77,0)</td><td>≈ 9,4 (8,4–10,5)</td></tr>
+      <tr><td>12 мес.</td><td>≈ 75,7 (73,3–78,2)</td><td>≈ 9,6 (8,6–10,8)</td></tr>
+    </tbody>
+  </table></div></details><details><summary>От года до пяти лет</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>15 мес.</td><td>≈ 79,2 (76,5–81,8)</td><td>≈ 10,3 (9,2–11,6)</td></tr>
+      <tr><td>18 мес.</td><td>≈ 82,3 (79,5–85,1)</td><td>≈ 10,9 (9,7–12,3)</td></tr>
+      <tr><td>21 мес.</td><td>≈ 85,1 (82,2–88,1)</td><td>≈ 11,5 (10,3–13,0)</td></tr>
+      <tr><td>2 г. </td><td>≈ 87,1 (84,0–90,3)</td><td>≈ 12,2 (10,8–13,7)</td></tr>
+      <tr><td>2 г. 3 мес.</td><td>≈ 89,6 (86,3–93,0)</td><td>≈ 12,7 (11,3–14,4)</td></tr>
+      <tr><td>2 г. 6 мес.</td><td>≈ 91,9 (88,4–95,5)</td><td>≈ 13,3 (11,8–15,0)</td></tr>
+      <tr><td>2 г. 9 мес.</td><td>≈ 94,1 (90,4–97,8)</td><td>≈ 13,8 (12,2–15,7)</td></tr>
+      <tr><td>3 г. </td><td>≈ 96,1 (92,2–99,9)</td><td>≈ 14,3 (12,7–16,3)</td></tr>
+      <tr><td>3 г. 3 мес.</td><td>≈ 98,0 (94,0–102,0)</td><td>≈ 14,8 (13,1–16,9)</td></tr>
+      <tr><td>3 г. 6 мес.</td><td>≈ 99,8 (95,7–104,0)</td><td>≈ 15,3 (13,5–17,5)</td></tr>
+      <tr><td>3 г. 9 мес.</td><td>≈ 101,6 (97,4–105,9)</td><td>≈ 15,9 (13,9–18,1)</td></tr>
+      <tr><td>4 г. </td><td>≈ 103,3 (99,0–107,7)</td><td>≈ 16,3 (14,3–18,7)</td></tr>
+      <tr><td>4 г. 3 мес.</td><td>≈ 105,0 (100,5–109,5)</td><td>≈ 16,8 (14,7–19,3)</td></tr>
+      <tr><td>4 г. 6 мес.</td><td>≈ 106,7 (102,1–111,2)</td><td>≈ 17,3 (15,2–19,9)</td></tr>
+      <tr><td>4 г. 9 мес.</td><td>≈ 108,3 (103,6–113,0)</td><td>≈ 17,8 (15,6–20,5)</td></tr>
+      <tr><td>5 г. </td><td>≈ 110,0 (105,2–114,8)</td><td>≈ 18,3 (16,0–21,1)</td></tr>
+    </tbody>
+  </table></div></details><details><summary>От шести до десяти лет</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>6 г. </td><td>≈ 116,0 (110,9–121,1)</td><td>≈ 20,5 (17,9–23,6)</td></tr>
+      <tr><td>7 г. </td><td>≈ 121,7 (116,3–127,2)</td><td>≈ 22,9 (19,9–26,5)</td></tr>
+      <tr><td>8 г. </td><td>≈ 127,3 (121,4–133,1)</td><td>≈ 25,4 (22,0–29,7)</td></tr>
+      <tr><td>9 г. </td><td>≈ 132,6 (126,3–138,8)</td><td>≈ 28,1 (24,2–33,2)</td></tr>
+      <tr><td>10 г. </td><td>≈ 137,8 (131,2–144,4)</td><td>≈ 31,2 (26,6–37,3)</td></tr>
+    </tbody>
+  </table></div></details><details><summary>От одиннадцати до девятнадцати лет</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>11 г. </td><td>≈ 143,1 (136,1–150,1)</td><td>Нет данных</td></tr>
+      <tr><td>12 г. </td><td>≈ 149,1 (141,7–156,4)</td><td>Нет данных</td></tr>
+      <tr><td>13 г. </td><td>≈ 156,0 (148,3–163,7)</td><td>Нет данных</td></tr>
+      <tr><td>14 г. </td><td>≈ 163,2 (155,2–171,2)</td><td>Нет данных</td></tr>
+      <tr><td>15 г. </td><td>≈ 169,0 (160,9–177,0)</td><td>Нет данных</td></tr>
+      <tr><td>16 г. </td><td>≈ 172,9 (164,8–181,0)</td><td>Нет данных</td></tr>
+      <tr><td>17 г. </td><td>≈ 175,2 (167,2–183,1)</td><td>Нет данных</td></tr>
+      <tr><td>18 г. </td><td>≈ 176,1 (168,4–183,9)</td><td>Нет данных</td></tr>
+      <tr><td>19 г. </td><td>≈ 176,5 (169,0–184,1)</td><td>Нет данных</td></tr>
+    </tbody>
+  </table></div></details>
+<h3>Девочки</h3>
+<details><summary>От рождения до года</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>0 мес.</td><td>≈ 49,1 (47,2–51,1)</td><td>≈ 3,2 (2,8–3,7)</td></tr>
+      <tr><td>1 мес.</td><td>≈ 53,6 (51,6–55,7)</td><td>≈ 4,2 (3,6–4,8)</td></tr>
+      <tr><td>2 мес.</td><td>≈ 57,1 (55,0–59,2)</td><td>≈ 5,1 (4,5–5,9)</td></tr>
+      <tr><td>3 мес.</td><td>≈ 59,8 (57,6–62,0)</td><td>≈ 5,8 (5,1–6,7)</td></tr>
+      <tr><td>4 мес.</td><td>≈ 62,1 (59,9–64,4)</td><td>≈ 6,4 (5,7–7,3)</td></tr>
+      <tr><td>5 мес.</td><td>≈ 64,0 (61,7–66,3)</td><td>≈ 6,9 (6,1–7,8)</td></tr>
+      <tr><td>6 мес.</td><td>≈ 65,8 (63,4–68,1)</td><td>≈ 7,3 (6,4–8,3)</td></tr>
+      <tr><td>7 мес.</td><td>≈ 67,3 (64,9–69,7)</td><td>≈ 7,6 (6,7–8,7)</td></tr>
+      <tr><td>8 мес.</td><td>≈ 68,8 (66,3–71,2)</td><td>≈ 8,0 (7,0–9,0)</td></tr>
+      <tr><td>9 мес.</td><td>≈ 70,1 (67,6–72,7)</td><td>≈ 8,2 (7,3–9,3)</td></tr>
+      <tr><td>10 мес.</td><td>≈ 71,5 (68,9–74,0)</td><td>≈ 8,5 (7,5–9,6)</td></tr>
+      <tr><td>11 мес.</td><td>≈ 72,8 (70,2–75,4)</td><td>≈ 8,7 (7,7–9,9)</td></tr>
+      <tr><td>12 мес.</td><td>≈ 74,0 (71,3–76,7)</td><td>≈ 8,9 (7,9–10,2)</td></tr>
+    </tbody>
+  </table></div></details><details><summary>От года до пяти лет</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>15 мес.</td><td>≈ 77,5 (74,7–80,4)</td><td>≈ 9,6 (8,5–10,9)</td></tr>
+      <tr><td>18 мес.</td><td>≈ 80,7 (77,7–83,7)</td><td>≈ 10,2 (9,0–11,7)</td></tr>
+      <tr><td>21 мес.</td><td>≈ 83,7 (80,5–86,8)</td><td>≈ 10,9 (9,6–12,4)</td></tr>
+      <tr><td>2 г. </td><td>≈ 85,7 (82,4–89,1)</td><td>≈ 11,5 (10,1–13,1)</td></tr>
+      <tr><td>2 г. 3 мес.</td><td>≈ 88,3 (84,8–91,8)</td><td>≈ 12,1 (10,7–13,8)</td></tr>
+      <tr><td>2 г. 6 мес.</td><td>≈ 90,7 (87,0–94,3)</td><td>≈ 12,7 (11,2–14,5)</td></tr>
+      <tr><td>2 г. 9 мес.</td><td>≈ 92,9 (89,1–96,7)</td><td>≈ 13,3 (11,7–15,2)</td></tr>
+      <tr><td>3 г. </td><td>≈ 95,1 (91,1–99,0)</td><td>≈ 13,9 (12,1–15,9)</td></tr>
+      <tr><td>3 г. 3 мес.</td><td>≈ 97,1 (93,0–101,2)</td><td>≈ 14,4 (12,6–16,6)</td></tr>
+      <tr><td>3 г. 6 мес.</td><td>≈ 99,0 (94,8–103,3)</td><td>≈ 15,0 (13,1–17,3)</td></tr>
+      <tr><td>3 г. 9 мес.</td><td>≈ 100,9 (96,6–105,3)</td><td>≈ 15,5 (13,5–17,9)</td></tr>
+      <tr><td>4 г. </td><td>≈ 102,7 (98,3–107,2)</td><td>≈ 16,1 (14,0–18,6)</td></tr>
+      <tr><td>4 г. 3 мес.</td><td>≈ 104,5 (99,9–109,1)</td><td>≈ 16,6 (14,4–19,3)</td></tr>
+      <tr><td>4 г. 6 мес.</td><td>≈ 106,2 (101,5–110,9)</td><td>≈ 17,2 (14,8–20,0)</td></tr>
+      <tr><td>4 г. 9 мес.</td><td>≈ 107,8 (103,0–112,6)</td><td>≈ 17,7 (15,3–20,7)</td></tr>
+      <tr><td>5 г. </td><td>≈ 109,4 (104,5–114,3)</td><td>≈ 18,2 (15,7–21,3)</td></tr>
+    </tbody>
+  </table></div></details><details><summary>От шести до десяти лет</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>6 г. </td><td>≈ 115,1 (109,8–120,4)</td><td>≈ 20,2 (17,4–23,7)</td></tr>
+      <tr><td>7 г. </td><td>≈ 120,8 (115,1–126,5)</td><td>≈ 22,4 (19,2–26,5)</td></tr>
+      <tr><td>8 г. </td><td>≈ 126,6 (120,5–132,6)</td><td>≈ 25,0 (21,3–29,8)</td></tr>
+      <tr><td>9 г. </td><td>≈ 132,5 (126,2–138,8)</td><td>≈ 28,2 (23,9–33,9)</td></tr>
+      <tr><td>10 г. </td><td>≈ 138,6 (132,0–145,3)</td><td>≈ 31,9 (26,9–38,5)</td></tr>
+    </tbody>
+  </table></div></details><details><summary>От одиннадцати до девятнадцати лет</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets rostves-table">
+    <thead><tr><th>Возраст</th><th>Рост, см</th><th>Вес, кг</th></tr></thead>
+    <tbody>
+      <tr><td>11 г. </td><td>≈ 145,0 (138,1–151,9)</td><td>Нет данных</td></tr>
+      <tr><td>12 г. </td><td>≈ 151,2 (144,1–158,3)</td><td>Нет данных</td></tr>
+      <tr><td>13 г. </td><td>≈ 156,4 (149,2–163,6)</td><td>Нет данных</td></tr>
+      <tr><td>14 г. </td><td>≈ 159,8 (152,6–167,0)</td><td>Нет данных</td></tr>
+      <tr><td>15 г. </td><td>≈ 161,7 (154,5–168,8)</td><td>Нет данных</td></tr>
+      <tr><td>16 г. </td><td>≈ 162,5 (155,5–169,5)</td><td>Нет данных</td></tr>
+      <tr><td>17 г. </td><td>≈ 162,9 (155,9–169,8)</td><td>Нет данных</td></tr>
+      <tr><td>18 г. </td><td>≈ 163,1 (156,2–169,9)</td><td>Нет данных</td></tr>
+      <tr><td>19 г. </td><td>≈ 163,2 (156,4–169,9)</td><td>Нет данных</td></tr>
+    </tbody>
+  </table></div></details>
+  <p>Источники: <a href="https://www.who.int/tools/child-growth-standards/">ВОЗ, стандарты до пяти лет</a>; <a href="https://www.who.int/tools/growth-reference-data-for-5to19-years/">ВОЗ, справочные данные 5–19 лет</a>. Проверено 31.12.2026.</p>
+  <h2 id="izmerenie">Как измерить рост и вес дома</h2>
+  <p>До двух лет длину тела измеряют лёжа на ростомере для младенцев. Лучше сделать это вдвоём. Не оставляйте младенца на весах или высокой поверхности без поддержки.</p>
+<svg class="rostves-scheme" viewBox="0 0 340 180" role="img" aria-label="Ребёнок стоит у стены на ровном полу, горизонтальная планка касается макушки"><path d="M60 10V160H310" fill="none" stroke="#444" stroke-width="3"/><circle cx="102" cy="52" r="23" fill="#e6eff6" stroke="#345" stroke-width="2"/><path d="M102 75V117L84 154M102 117L116 154M102 80L79 104M102 80L125 104" fill="none" stroke="#345" stroke-width="5" stroke-linecap="round"/><path d="M60 27H142" stroke="#286e9d" stroke-width="5"/><path d="M53 27h8v133h-8" fill="none" stroke="#286e9d" stroke-width="2"/><text x="150" y="30" font-size="13">Планка на макушке</text><text x="145" y="155" font-size="13">Ровный пол</text><text x="18" y="95" font-size="12" transform="rotate(-90 18 95)">Рост</text></svg>
+  <ul>
+    <li>После двух лет измеряйте стоя, без обуви, у ровной стены на твёрдом полу.</li>
+    <li>Ребёнок стоит прямо, смотрит вперёд. Приложите книгу или планку под прямым углом к стене. Измерьте высоту отметки от пола.</li>
+    <li>Вес измеряйте на устойчивых весах, без обуви и тяжёлой одежды. Для младенца используйте детские весы и помощь взрослого.</li>
+    <li>Окружность головы измеряют мягкой нерастяжимой лентой над бровями и вокруг наиболее выступающей части затылка. Не затягивайте ленту.</li>
+  </ul>
+  <h2 id="percentil">Что значит «место из ста»</h2>
+  <p>Центиль показывает положение измерения в справочном распределении для возраста и пола. Медиана соответствует 50-й линии. Это статистика, а не соревнование и не оценка здоровья. Число z показывает расстояние от средней линии в единицах стандартного отклонения по методике ВОЗ.</p>
+  <h2 id="dinamika">Важна не точка, а линия</h2>
+  <p>Рост и вес меняются со временем. Отдельное измерение зависит и от точности измерения. Записывайте даты и значения. Педиатр оценивает траекторию вместе с другими сведениями.</p>
+  <p>Рост идёт неравномерно. В младенчестве и в период полового созревания темп меняется. Голова младенца занимает большую долю длины тела, с возрастом меняются пропорции.</p>
+  <h2 id="lezha">Рост лёжа и стоя</h2>
+  <p>Длину лёжа и рост стоя нельзя просто сравнивать. Методика ВОЗ для младших детей прибавляет 0,7 см, если ребёнка до двух лет измерили стоя. Для детей от двух до пяти лет вычитает 0,7 см, если измерили лёжа. Граница в дневных таблицах – 731-й день. ВОЗ считает месяц равным 30,4375 дня, поэтому число полных месяцев иногда отличается от календарного возраста.</p>
+  <h2 id="vrach">Когда показать измерения педиатру</h2>
+  <p>Измерение за 3-й или 97-й центильной линией – повод показать измерения педиатру, а не диагноз. Обратитесь также, если ребёнок перестал привычно расти, траектория заметно изменилась или вас беспокоит его самочувствие.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают сантиметры и метры или килограммы и граммы.</li>
+    <li>Вводят неверную дату измерения или рождения.</li>
+    <li>Смешивают измерение лёжа и стоя.</li>
+    <li>Сравнивают детский ИМТ со взрослыми границами.</li>
+    <li>Делают вывод по одному измерению.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="rost-i-ves-rebenka-rostomer"><a href="rost-i-ves-rebenka-rostomer.pdf" download><img src="rost-i-ves-rebenka-rostomer.webp" width="480" height="679" alt="Ростомер 0–200 см из полос А4: восемь полос ростомера с сантиметровыми делениями" loading="lazy"><span>Ростомер 0–200 см</span></a></li>
+    <li id="rost-i-ves-rebenka-dnevnik"><a href="rost-i-ves-rebenka-dnevnik.pdf" download><img src="rost-i-ves-rebenka-dnevnik.webp" width="480" height="679" alt="Дневник роста и веса ребёнка: таблица записи измерений ребёнка" loading="lazy"><span>Дневник измерений</span></a></li>
+    <li id="rost-i-ves-rebenka-malchiki"><a href="rost-i-ves-rebenka-malchiki.pdf" download><img src="rost-i-ves-rebenka-malchiki.webp" width="480" height="679" alt="Рост и вес по возрасту мальчиков: три листа таблиц роста и веса мальчиков" loading="lazy"><span>Таблицы для мальчиков</span></a></li>
+    <li id="rost-i-ves-rebenka-devochki"><a href="rost-i-ves-rebenka-devochki.pdf" download><img src="rost-i-ves-rebenka-devochki.webp" width="480" height="679" alt="Рост и вес по возрасту девочек: три листа таблиц роста и веса девочек" loading="lazy"><span>Таблицы для девочек</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Зачем нужны отдельные таблицы для мальчиков и девочек?</h3>
+  <p>ВОЗ публикует отдельные распределения для каждого пола.</p>
+  <h3>Что такое ИМТ ребёнка?</h3>
+  <p>Это вес в килограммах, делённый на квадрат роста в метрах. Его оценивают с учётом пола и возраста.</p>
+  <h3>Почему нет веса по возрасту после десяти лет?</h3>
+  <p>Во время скачка роста вес зависит от роста и стадии развития. ВОЗ не даёт отдельную таблицу после 120 полных месяцев.</p>
+  <h3>Как учесть недоношенность?</h3>
+  <p>В первые два года уточните скорректированный возраст с педиатром.</p>
+  <h3>Почему рост лёжа отличается?</h3>
+  <p>Положение тела влияет на измерение, поэтому ВОЗ учитывает эту разницу.</p>
+  <h3>Можно ли точно предсказать взрослый рост?</h3>
+  <p>Нет, формула родительского роста даёт лишь приблизительный ориентир.</p>
+  <h3>Как часто измерять?</h3>
+  <p>Следуйте графику профилактических осмотров и рекомендациям вашего педиатра.</p>
+  <h3>Заменяет ли калькулятор врача?</h3>
+  <p>Нет. Он только сопоставляет измерения со справочными таблицами.</p>
+  <p>Рядом: <a href="../kalkulyator-imt/">Индекс массы тела</a>, <a href="../skolko-let/">Возраст</a>, <a href="../kalkulyator-dney/">Калькулятор дней</a>.</p>
+  <div class="cta">
+    <p>undefined</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/rostves-stranica.js"></script>
+</body>
+</html>

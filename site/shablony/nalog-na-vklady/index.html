@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Налог на проценты по вкладам: калькулятор 2026–2027 | Книжкой</title>
+<meta name="description" content="Калькулятор налога на проценты по вкладам за 2023–2027 годы. Необлагаемый лимит, ставки 13% и 15%, сравнение выплат, вклад на ребёнка, бланки А4 и PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/nalog-na-vklady/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/nalog-na-vklady/">
+<meta property="og:title" content="Налог на проценты по вкладам: калькулятор 2026–2027">
+<meta property="og:description" content="Калькулятор налога на проценты по вкладам за 2023–2027 годы. Необлагаемый лимит, ставки 13% и 15%, сравнение выплат, вклад на ребёнка, бланки А4 и PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-nalog-na-vklady.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Налог на проценты по вкладам: калькулятор 2026–2027","item":"https://xn--f1adebcpk.xn--p1ai/shablony/nalog-na-vklady/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Налог на проценты по вкладам: калькулятор 2026–2027</h1>
+
+  <p>Посчитайте налог с процентов по вкладам и накопительным счетам за 2023–2027 годы. Расчёт идёт прямо на странице, данные никуда не отправляются.</p>
+
+  <p class="nv-obnovleno">Дата обновления ставок и лимитов: <b id="nv-data-obnov">30.12.2026</b>.</p>
+
+  <p class="sk-formula">Необлагаемый лимит = 1 000 000 руб. × макс. ключевая ставка ЦБ РФ</p>
+
+  <p>Сразу к нужному: <a href="#pomoshchnik-1">расчёт налога</a>, <a href="#pomoshchnik-2">сколько процентов придёт</a>, <a href="#pomoshchnik-3">сравнить выплаты</a>, <a href="#pomoshchnik-4">вклад на ребёнка</a>, <a href="#tablica-limitov">лимиты по годам</a>, <a href="#kogda-platit">сроки уплаты</a>, <a href="#listy">бланки А4</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="nalvkl">
+  <h2 id="pomoshchnik-1">1. Расчёт налога по всем вкладам и счетам</h2>
+  <div class="sostav">
+    <div class="sk-dva"><label>Год получения процентов <select id="nv-god"><option value="2023">2023 год (лимит 150 000 руб.)</option><option value="2024">2024 год (лимит 210 000 руб.)</option><option value="2025" selected>2025 год (лимит 210 000 руб.)</option><option value="2026">2026 год (лимит 160 000 руб.)</option><option value="2027">2027 год (пока предположение)</option></select></label><div id="nv-cb-blok" class="nv-skryto"><label>Ставка ЦБ, % (пока предположение) <input id="nv-cb-stavka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="16" inputmode="decimal"></label></div></div>
+    <label class="nv-gal"><input id="nv-nerez" type="checkbox"> Я налоговый нерезидент РФ (ставка 15%)</label>
+    <div id="nv-vklady-osn" class="nv-blok"></div>
+    <details id="nv-vklady-detali" class="nv-detali nv-skryto"><summary id="nv-vklady-schet">Ещё вклады и счета</summary><div id="nv-vklady-dop"></div></details>
+    <div class="nv-knopki"><button type="button" class="btn" id="nv-dobavit">Добавить вклад или счёт</button> <button type="button" class="btn primary" id="nv-pdf-btn">Скачать расчёт в PDF</button></div>
+    <p id="nv-pdf-status" class="nv-status" role="status"></p>
+    <div id="nv-otvet-1" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="pomoshchnik-2">2. Сколько процентов придёт по годам</h2>
+  <p>Введите условия вклада. Вы увидите, в каком календарном году налоговая учтёт доход.</p>
+  <div class="sostav">
+    <div class="sk-dva"><label>Сумма вклада, руб. <input id="nv-v-summa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1 500 000" inputmode="decimal"></label><label>Ставка, % годовых <input id="nv-v-stavka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="18" inputmode="decimal"></label></div>
+    <div class="sk-dva nv-blok"><label>Дата открытия <input id="nv-v-start" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="01.07.2025"></label><label>Дата закрытия <input id="nv-v-end" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="01.07.2026"></label></div>
+    <div class="nv-blok"><label>Выплата процентов <select id="nv-v-vyplata"><option value="konec" selected>В конце срока</option><option value="mesyac">Каждый месяц</option></select></label></div>
+    <div id="nv-otvet-2" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="pomoshchnik-3">3. Как распределить проценты по годам</h2>
+  <p>Сравните один и тот же вклад при выплате в конце срока и каждый месяц. Только расчёт, без советов.</p>
+  <div class="sostav">
+    <div class="sk-dva"><label>Сумма вклада, руб. <input id="nv-s-summa" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2 000 000" inputmode="decimal"></label><label>Ставка, % годовых <input id="nv-s-stavka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="18" inputmode="decimal"></label></div>
+    <div class="sk-dva nv-blok"><label>Дата открытия <input id="nv-s-start" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="01.07.2025"></label><label>Дата закрытия <input id="nv-s-end" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="01.07.2026"></label></div>
+    <div id="nv-otvet-3" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="pomoshchnik-4">4. Вклад на ребёнка или на двоих</h2>
+  <p>При отдельных договорах на разных владельцев у каждого свой необлагаемый лимит.</p>
+  <div class="sostav">
+    <div class="sk-dva"><label>Год <select id="nv-d-god"><option value="2025" selected>2025 год</option><option value="2026">2026 год</option><option value="2027">2027 год (предположение)</option></select></label><label>Владельцы <select id="nv-d-vid"><option value="rebenok" selected>Родитель и ребёнок</option><option value="vzroslye">Два взрослых</option></select></label></div>
+    <div class="sk-dva nv-blok"><label>Проценты первого, руб. <input id="nv-d-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="200 000" inputmode="decimal"></label><label>Проценты второго, руб. <input id="nv-d-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="180 000" inputmode="decimal"></label></div>
+    <div id="nv-otvet-4" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="formula">Формула и решённый расчёт</h2>
+  <p>Налог на проценты по вкладам закреплён в статье 214.2 Налогового кодекса РФ. Облагается не сумма вклада, а только полученные за календарный год проценты сверх необлагаемого лимита.</p>
+  <p>Пример за 2025 год: Света получила 270 000 руб. процентов. Необлагаемый лимит = 210 000 руб. (1 000 000 × 21%). Облагаемая сумма = 270 000 − 210 000 = 60 000 руб. Налог по ставке 13% = 60 000 × 0,13 = 7 800 руб.</p>
+
+  <h2 id="tablica-limitov">Необлагаемая сумма по годам</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Год</th><th>Ставка ЦБ</th><th>Лимит</th></tr></thead>
+    <tbody>
+      <tr><td>2023</td><td>15%</td><td>150 000 руб.</td></tr>
+      <tr><td>2024</td><td>21%</td><td>210 000 руб.</td></tr>
+      <tr><td>2025</td><td>21%</td><td>210 000 руб.</td></tr>
+      <tr><td>2026</td><td>16%</td><td>160 000 руб.</td></tr>
+      <tr><td>2027*</td><td>16%*</td><td>160 000 руб.*</td></tr>
+    </tbody>
+  </table></div>
+  <p>*Для 2027 года ставка и итоговый лимит пока предположение: по разъяснениям ФНС от 16.12.2026 с 2027 года порядок меняется, окончательные параметры уточняются.</p>
+  <details class="nv-detali"><summary>Ключевая ставка ЦБ РФ по месяцам (2025–2026)</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Год</th><th>Месяц</th><th>Ставка</th></tr></thead>
+    <tbody>
+      <tr><td>2025</td><td>Январь – май</td><td>21%</td></tr>
+      <tr><td>2025</td><td>Июнь</td><td>21%</td></tr>
+      <tr><td>2025</td><td>Июль</td><td>20%</td></tr>
+      <tr><td>2025</td><td>Август – сентябрь</td><td>18%</td></tr>
+      <tr><td>2025</td><td>Октябрь</td><td>17%</td></tr>
+      <tr><td>2025</td><td>Ноябрь – декабрь</td><td>16,5%</td></tr>
+      <tr><td>2026</td><td>Январь – февраль</td><td>16%</td></tr>
+      <tr><td>2026</td><td>Март</td><td>15,5%</td></tr>
+      <tr><td>2026</td><td>Апрель</td><td>15%</td></tr>
+      <tr><td>2026</td><td>Май – июнь</td><td>14,5%</td></tr>
+      <tr><td>2026</td><td>Июль</td><td>14,25%</td></tr>
+      <tr><td>2026</td><td>Август – декабрь</td><td>14%</td></tr>
+    </tbody>
+  </table></div></details>
+
+  <h2 id="kogda-platit">Когда платить и нужна ли декларация</h2>
+  <p>Подавать декларацию 3-НДФЛ по вкладам в российских банках не нужно. Налоговая сама посчитает налог и пришлёт уведомление.</p>
+  <ul>
+    <li>За 2025 год срок уплаты: не позднее 1 декабря 2026 года.</li>
+    <li>За 2026 год срок уплаты: не позднее 1 декабря 2027 года.</li>
+    <li>По вкладам в зарубежных банках доход декларируется самостоятельно.</li>
+  </ul>
+
+  <h2 id="kak-uznaet">Как налоговая узнаёт о процентах</h2>
+  <p>Банки сами передают в ФНС сведения о выплаченных за год процентах по каждому человеку. Посмотреть эти суммы можно в личном кабинете налогоплательщика в разделе сведений о доходах.</p>
+
+  <h2 id="nakopitelnyy">Накопительный счёт и счета до 1%</h2>
+  <p>Проценты по накопительным счетам входят в общий расчёт наравне со вкладами. Не учитываются только рублёвые счета, по которым ставка в течение всего календарного года не превышала 1% годовых, а также счета эскроу.</p>
+
+  <h2 id="valyuta">Валютный вклад: пересчёт по курсу</h2>
+  <p>Проценты в иностранной валюте пересчитываются в рубли по официальному курсу Банка России на дату фактического получения дохода (день выплаты или капитализации).</p>
+
+  <h2 id="rebenok">Вклад на имя ребёнка</h2>
+  <p>Если договор оформлен на несовершеннолетнего, проценты относятся к доходу ребёнка и уменьшаются на его собственный необлагаемый лимит. Налог по уведомлению за ребёнка платят родители или законные представители.</p>
+
+  <h2 id="pensionery">Пенсионеры и льготы</h2>
+  <p>Отдельных льгот или освобождения от налога на проценты по вкладам для пенсионеров закон не предусматривает. С 2025 года проценты по вкладам не входят в основную налоговую базу, поэтому применить к ним налоговые вычеты нельзя.</p>
+
+  <h2 id="uvedomlenie">Как проверить налоговое уведомление</h2>
+  <ul>
+    <li>Сверьте суммы по каждому банку в личном кабинете ФНС.</li>
+    <li>Проверьте, не попали ли в расчёт счета эскроу или рублёвые счета со ставкой не выше 1%.</li>
+    <li>Убедитесь, что учтён необлагаемый лимит нужного года (210 000 руб. за 2025, 160 000 руб. за 2026).</li>
+  </ul>
+
+  <h2 id="oshibki">Где чаще ошибаются</h2>
+  <ul>
+    <li>Считают налог со всей суммы вклада, а не с процентов сверх лимита.</li>
+    <li>Думают, что лимит даётся отдельно на каждый вклад. На самом деле лимит общий по всем счетам за год.</li>
+    <li>Путают год начисления и год выплаты процентов.</li>
+    <li>Не учитывают снижение порога для ставки 15% с 5 000 000 руб. до 2 400 000 руб. начиная с 2025 года.</li>
+  </ul>
+
+  <h2 id="listy">Бланки и памятка для печати А4</h2>
+  <p>Листы А4: таблица учёта вкладов, бланк расчёта с задачами и ответами, памятка с правилами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="nalog-na-vklady-uchet"><a href="nalog-na-vklady-uchet.pdf" download><img src="nalog-na-vklady-uchet.webp" width="480" height="679" alt="Таблица учёта вкладов и процентов: бланк для записи всех вкладов, ставок и процентов за год" loading="lazy"><span>Таблица учёта вкладов</span></a></li>
+    <li id="nalog-na-vklady-blank"><a href="nalog-na-vklady-blank.pdf" download><img src="nalog-na-vklady-blank.webp" width="480" height="679" alt="Бланк расчёта налога на вклады: шесть задач на расчёт налога за 2025 и 2026 годы с ответами" loading="lazy"><span>Бланк расчёта с ответами</span></a></li>
+    <li id="nalog-na-vklady-pamyatka"><a href="nalog-na-vklady-pamyatka.pdf" download><img src="nalog-na-vklady-pamyatka.webp" width="480" height="679" alt="Памятка: налог на проценты по вкладам: формула, лимиты по годам, ставки 13% и 15%, сроки уплаты" loading="lazy"><span>Памятка по налогу</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Облагается ли сама сумма вклада?</h3>
+  <p>Нет. Налог начисляется только на проценты, которые превысили годовой необлагаемый лимит.</p>
+  <h3>Какой лимит на проценты за 2025 и 2026 год?</h3>
+  <p>За 2025 год лимит = 210 000 руб. За 2026 год лимит = 160 000 руб.</p>
+  <h3>Нужно ли подавать декларацию 3-НДФЛ?</h3>
+  <p>По вкладам в российских банках декларация не нужна. Налог придёт в уведомлении от ФНС.</p>
+  <h3>Когда ставка НДФЛ становится 15%?</h3>
+  <p>Для резидентов РФ с 2025 года ставка 15% применяется к части налоговой базы сверх 2 400 000 руб. Для нерезидентов ставка 15% действует сразу.</p>
+  <h3>Входит ли накопительный счёт в расчёт?</h3>
+  <p>Да, если ставка по нему хотя бы один день в году была выше 1% годовых.</p>
+  <h3>Как учитываются вклады длиннее 15 месяцев?</h3>
+  <p>С 2025 года по вкладам сроком более 15 месяцев с выплатой в конце неиспользованный лимит можно переносить на следующие годы (п. 1 ст. 214.2 НК РФ).</p>
+  <h3>Есть ли льготы у пенсионеров?</h3>
+  <p>Нет. Все вкладчики платят налог по единым правилам.</p>
+  <h3>Как пересчитывают проценты в валюте?</h3>
+  <p>По официальному курсу Банка России на день фактической выплаты или капитализации процентов.</p>
+
+  <p>Рядом: <a href="../kalkulyator-vkladov/">калькулятор вкладов</a>, <a href="../kalkulyator-ndfl/">калькулятор НДФЛ</a>, <a href="../procenty/">проценты</a>, <a href="../raschet-peney/">расчёт пеней</a>.</p>
+
+  <div class="cta">
+    <p>Пригодился расчёт? Отправьте страницу близким.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/nalvkl-stranica.js"></script>
+</body>
+</html>
