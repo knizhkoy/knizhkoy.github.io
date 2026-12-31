@@ -167,5 +167,6 @@ const sitemap =
   urls.map(([u, date]) => `  <url><loc>${u}</loc><lastmod>${date}</lastmod></url>`).join('\n') +
   '\n</urlset>\n';
 writeFileSync(join(SITE, 'sitemap.xml'), sitemap, 'utf8');
-writeFileSync(join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
+// PDF закрыты: робот тратит на них обход, а нужен он новым страницам.
+writeFileSync(join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /pdf/\n\nSitemap: ${SITE_URL}sitemap.xml\n`, 'utf8');
 console.log(`Карта сайта: ${urls.length} страниц`);

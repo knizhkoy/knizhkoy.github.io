@@ -2,15 +2,14 @@ import {TOPICS,SUBJECTS,KINDS,SKILLS,CHECKS,QUIZ} from './indpro-slova.js';
 export {TOPICS,SUBJECTS,KINDS,SKILLS,CHECKS,QUIZ};
 export const topic=id=>TOPICS.find(x=>x.id===id)||TOPICS[0];
 export function findTopics({grade=10,subject='',kind='',weeks=4,skill=''}={}){
- return TOPICS.filter(t=>t.grades.includes(Number(grade))&&(!subject||t.subject===subject)&&(!kind||t.kind===kind)&&t.weeks<=Number(weeks)&&(!skill||t.skill===skill));
+ return TOPICS.filter(t=>t.grades.includes(Number(grade))&&(!subject||t.subject===subject)&&(!kind||t.kind===kind)&&t.weeks<=Number(weeks)&&(!skill||t.gruppa===skill));
 }
 export const clean=x=>String(x??'').trim().replace(/\s+/g,' ').replace(/\s+([,.!?;:])/g,'$1').replace(/\.{2,}/g,'.');
 const plain=x=>clean(x).replace(/[.!?;:]+$/,'');
 const sentence=x=>{const a=plain(x);return a?a+'.':'';};
 export const FIELDS=[['relevance','Актуальность'],['goal','Цель'],['tasks','Задачи'],['object','Объект'],['focus','Предмет'],['hypothesis','Гипотеза или предположение'],['methods','Методы'],['use','Практическая польза']];
 export function defaults(t){
- const methods=t.kind==='Исследование'?'Сравнение, наблюдение или расчёт по плану темы':t.kind==='Опрос'?'Добровольный анонимный опрос и подсчёт ответов':t.kind==='Справочник'?'Поиск, проверка и классификация сведений':t.kind==='Мероприятие'?'Планирование, пробное проведение и анализ': 'Проектирование, изготовление и проверка результата';
- return {relevance:'Вопрос «'+t.question+'» важен для понимания темы «'+t.title+'». Его можно проверить на доступных учебных материалах.',goal:t.goal,tasks:t.tasks.join('\n'),object:t.object,focus:t.focus,hypothesis:t.hypothesis,methods,use:'Результат проекта ('+t.product+') можно использовать для объяснения темы и проверки собственных выводов.'};
+ return {relevance:t.aktualnost,goal:t.goal,tasks:t.tasks.join('\n'),object:t.object,focus:t.focus,hypothesis:t.hypothesis,methods:t.metody.join('; '),use:t.polza};
 }
 export function intro(t,answers={},length='medium'){
  const base=defaults(t),a={};for(const [key] of FIELDS)a[key]=clean(answers[key])?answers[key]:base[key];
@@ -21,7 +20,7 @@ export function intro(t,answers={},length='medium'){
  const body=pairs.map(([k,v])=>k+(k==='Задачи'?':\n':': ')+v).join('\n\n');
  return length==='long'?'Введение\nТема: '+t.title+'\nВопрос проекта: '+t.question+'\n\n'+body+'\n\nПлан проверки: '+sentence(t.check)+'\nИсточники для поиска: '+sentence(t.source):'Введение\nТема: '+t.title+'\n\n'+body;
 }
-export function topicText(t){return ['Тема: '+t.title,'Предмет: '+t.subject,'Класс: '+t.grades.join(' и '),'Вид: '+t.kind,'Вопрос: '+t.question,'Цель: '+sentence(t.goal),'Задачи:\n'+t.tasks.map((s,i)=>(i+1)+'. '+sentence(s)).join('\n'),'Предположение: '+sentence(t.hypothesis),'Результат: '+t.product,'Как проверить: '+sentence(t.check),'Источники: '+t.source,'Трудность: '+t.difficulty].join('\n\n');}
+export function topicText(t){return ['Тема: '+t.title,'Предмет: '+t.subject,'Класс: '+t.grades.join(' и '),'Вид: '+t.kind,'Вопрос: '+t.question,'Цель: '+sentence(t.goal),'Задачи:\n'+t.tasks.map((s,i)=>(i+1)+'. '+sentence(s)).join('\n'),'Предположение: '+sentence(t.hypothesis),'Результат: '+t.product,'Как проверить: '+sentence(t.check),'Способы работы: '+sentence(t.metody.join('; ')),'Источники: '+t.source,'Чему научит: '+t.skill,'Трудность: '+t.difficulty].join('\n\n');}
 const DAY=86400000;
 const parseDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const d=new Date(s+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s?+d:null;};
 const iso=t=>new Date(t).toISOString().slice(0,10);

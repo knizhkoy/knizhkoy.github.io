@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Баллы ОГЭ 2027: перевод в оценку по всем предметам | Книжкой</title>
+<meta name="description" content="Калькулятор баллов ОГЭ 2027 по всем предметам. Сложите баллы за задания, узнайте ориентир на нужную отметку и проверьте условия по математике и русскому.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ballov-oge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ballov-oge/">
+<meta property="og:title" content="Баллы ОГЭ 2027: перевод в оценку по всем предметам">
+<meta property="og:description" content="Калькулятор баллов ОГЭ 2027 по всем предметам. Сложите баллы за задания, узнайте ориентир на нужную отметку и проверьте условия по математике и русскому.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-ballov-oge.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Баллы ОГЭ 2027: калькулятор перевода в оценку","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ballov-oge/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Баллы ОГЭ 2027: калькулятор перевода в оценку</h1>
+
+  <p>Выберите предмет и впишите первичные баллы. Можно сложить баллы по заданиям, узнать ориентир на нужную отметку и сравнить четыре предмета.</p>
+  <p><b>На 31 декабря 2026 года:</b> максимумы за задания взяты из спецификаций ФИПИ 2027. Шкала 2027 ещё не утверждена. Для работ без изменений используется шкала 2026 года; для русского, обществознания и истории отдельно показан наш расчёт по доле максимума. Регион может утвердить другую шкалу.</p>
+
+  <p class="sk-formula">Доля баллов = набранные баллы : максимум · 100%</p>
+
+  <p>Сразу к нужному: <a href="#perevod">баллы в отметку</a>, <a href="#zadaniya">по заданиям</a>, <a href="#cel">сколько нужно на 4</a>, <a href="#moi">мои предметы</a>, <a href="#tablica">таблица</a>, <a href="#listy">листы</a>.</p>
+
+<div id="ogebal" class="ym-hide-content ym-disable-keys">
+  <h2 id="perevod">Баллы в отметку</h2>
+  <div class="sostav">
+<label>Предмет <select id="og-predmet"><option value="ru">Русский язык</option><option value="ma" selected>Математика</option><option value="ob">Обществознание</option><option value="bi">Биология</option><option value="gg">География</option><option value="inf">Информатика</option><option value="fi">Физика</option><option value="hi">Химия</option><option value="is">История</option><option value="li">Литература</option><option value="en">Английский язык</option><option value="de">Немецкий язык</option><option value="fr">Французский язык</option><option value="es">Испанский язык</option><option value="zh">Китайский язык</option></select></label>
+<div class="ogebl-grid"><label>Баллы <span id="og-ball-limit">из 31</span> <input id="og-ball" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="18" inputmode="numeric"></label><div id="og-uslovie-wrap"><label><span id="og-uslovie-label">Из них за геометрию</span> <input id="og-uslovie" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="numeric"></label></div></div>
+    <div id="og-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="zadaniya">Сложить баллы по заданиям</h2>
+  <div class="sostav">
+<label>Предмет <select id="og-zad-predmet"><option value="ru">Русский язык</option><option value="ma" selected>Математика</option><option value="ob">Обществознание</option><option value="bi">Биология</option><option value="gg">География</option><option value="inf">Информатика</option><option value="fi">Физика</option><option value="hi">Химия</option><option value="is">История</option><option value="li">Литература</option><option value="en">Английский язык</option><option value="de">Немецкий язык</option><option value="fr">Французский язык</option><option value="es">Испанский язык</option><option value="zh">Китайский язык</option></select></label>
+<p class="hint">Для начала отмечено по одному баллу в первых строках (не более восьми). Измените баллы под раскрывающейся строкой.</p>
+    <div id="og-zad-otvet" class="sostav-otvet" role="status"></div>
+<details class="ogebl-details"><summary>Ввести баллы каждого задания</summary><div id="og-zad-grid" class="ogebl-grid"></div><p class="sostav-knopki"><button type="button" id="og-zad-zero" class="btn">Сбросить</button> <button type="button" id="og-zad-max" class="btn">Все верно</button></p></details>
+  </div>
+  <h2 id="cel">Сколько баллов нужно на 3, 4 и 5</h2>
+  <div class="sostav">
+<div class="ogebl-grid ogebl-widegrid"><label>Предмет <select id="og-cel-predmet"><option value="ru">Русский язык</option><option value="ma" selected>Математика</option><option value="ob">Обществознание</option><option value="bi">Биология</option><option value="gg">География</option><option value="inf">Информатика</option><option value="fi">Физика</option><option value="hi">Химия</option><option value="is">История</option><option value="li">Литература</option><option value="en">Английский язык</option><option value="de">Немецкий язык</option><option value="fr">Французский язык</option><option value="es">Испанский язык</option><option value="zh">Китайский язык</option></select></label><label>Желаемая отметка <select id="og-cel-ocenka"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label></div>
+    <div id="og-cel-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="moi">Мои предметы</h2>
+  <div class="sostav">
+<details class="ogebl-details"><summary>Ввести баллы четырёх предметов</summary><div class="ogebl-grid ogebl-widegrid"><fieldset class="ogebl-card"><legend>Предмет 1</legend><label>Предмет <select id="og-m-p-0"><option value="ru" selected>Русский язык</option></select></label><label>Баллы <input id="og-m-b-0" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="29" inputmode="numeric"></label><div id="og-m-w-0"><label><span id="og-m-l-0">ГК1–ГК4</span> <input id="og-m-u-0" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7" inputmode="numeric"></label></div></fieldset><fieldset class="ogebl-card"><legend>Предмет 2</legend><label>Предмет <select id="og-m-p-1"><option value="ma" selected>Математика</option></select></label><label>Баллы <input id="og-m-b-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="18" inputmode="numeric"></label><div id="og-m-w-1"><label><span id="og-m-l-1">Геометрия</span> <input id="og-m-u-1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="numeric"></label></div></fieldset><fieldset class="ogebl-card"><legend>Предмет 3</legend><label>Предмет <select id="og-m-p-2"><option value="ob">Обществознание</option><option value="bi">Биология</option><option value="gg" selected>География</option><option value="inf">Информатика</option><option value="fi">Физика</option><option value="hi">Химия</option><option value="is">История</option><option value="li">Литература</option><option value="en">Английский язык</option><option value="de">Немецкий язык</option><option value="fr">Французский язык</option><option value="es">Испанский язык</option></select></label><label>Баллы <input id="og-m-b-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="25" inputmode="numeric"></label><div id="og-m-w-2" hidden><label><span id="og-m-l-2">ГК1–ГК4</span> <input id="og-m-u-2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="numeric"></label></div></fieldset><fieldset class="ogebl-card"><legend>Предмет 4</legend><label>Предмет <select id="og-m-p-3"><option value="ob">Обществознание</option><option value="bi">Биология</option><option value="gg">География</option><option value="inf" selected>Информатика</option><option value="fi">Физика</option><option value="hi">Химия</option><option value="is">История</option><option value="li">Литература</option><option value="en">Английский язык</option><option value="de">Немецкий язык</option><option value="fr">Французский язык</option><option value="es">Испанский язык</option></select></label><label>Баллы <input id="og-m-b-3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="17" inputmode="numeric"></label><div id="og-m-w-3" hidden><label><span id="og-m-l-3">ГК1–ГК4</span> <input id="og-m-u-3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="numeric"></label></div></fieldset></div></details>
+    <div id="og-m-otvet" class="sostav-otvet" role="status"></div>
+<p><button type="button" class="btn primary" id="og-m-pdf">Скачать PDF</button></p><p class="hint" id="og-m-pdf-status" role="status"></p>
+  </div>
+  <h2 id="prover-sebya">Проверьте себя</h2>
+  <div class="sostav">
+<div id="og-praktika"></div>
+  </div>
+</div>
+
+  <h2 id="tablica">Таблица перевода баллов ОГЭ по всем предметам</h2>
+  <p>Диапазоны отметок и профильные ориентиры в таблице взяты из письма Рособрнадзора от 25.02.2026 № 02-20. Максимум 2027 указан отдельно. Для предметов со звёздочкой прежние диапазоны не подходят к новой работе напрямую.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Предмет</th><th>Шкала 2026</th></tr></thead>
+    <tbody>
+      <tr><td>Русский язык <b>*</b></td><td><b>Максимум 2027: 38</b><br>2: 0–14; 3: 15–25<br>4: 26–32; 5: 33–37<br><small>Профиль 2026: 28</small></td></tr>
+      <tr><td>Математика</td><td><b>Максимум 2027: 31</b><br>2: 0–7; 3: 8–14<br>4: 15–21; 5: 22–31<br><small>Профиль 2026: 18–19, с условием</small></td></tr>
+      <tr><td>Обществознание <b>*</b></td><td><b>Максимум 2027: 32</b><br>2: 0–13; 3: 14–23<br>4: 24–31; 5: 32–37<br><small>Профиль 2026: 29</small></td></tr>
+      <tr><td>Биология</td><td><b>Максимум 2027: 47</b><br>2: 0–12; 3: 13–25<br>4: 26–37; 5: 38–47<br><small>Профиль 2026: 33</small></td></tr>
+      <tr><td>География</td><td><b>Максимум 2027: 31</b><br>2: 0–11; 3: 12–18<br>4: 19–25; 5: 26–31<br><small>Профиль 2026: 23</small></td></tr>
+      <tr><td>Информатика</td><td><b>Максимум 2027: 21</b><br>2: 0–4; 3: 5–10<br>4: 11–16; 5: 17–21<br><small>Профиль 2026: 15</small></td></tr>
+      <tr><td>Физика</td><td><b>Максимум 2027: 39</b><br>2: 0–9; 3: 10–19<br>4: 20–29; 5: 30–39<br><small>Профиль 2026: 26</small></td></tr>
+      <tr><td>Химия</td><td><b>Максимум 2027: 38</b><br>2: 0–9; 3: 10–20<br>4: 21–30; 5: 31–38<br><small>Профиль 2026: 27</small></td></tr>
+      <tr><td>История <b>*</b></td><td><b>Максимум 2027: 35</b><br>2: 0–10; 3: 11–20<br>4: 21–29; 5: 30–37<br><small>Профиль 2026: 26</small></td></tr>
+      <tr><td>Литература</td><td><b>Максимум 2027: 40</b><br>2: 0–15; 3: 16–24<br>4: 25–32; 5: 33–40<br><small>Профиль 2026: 27</small></td></tr>
+      <tr><td>Английский язык</td><td><b>Максимум 2027: 68</b><br>2: 0–28; 3: 29–45<br>4: 46–57; 5: 58–68<br><small>Профиль 2026: 55</small></td></tr>
+      <tr><td>Немецкий язык</td><td><b>Максимум 2027: 68</b><br>2: 0–28; 3: 29–45<br>4: 46–57; 5: 58–68<br><small>Профиль 2026: 55</small></td></tr>
+      <tr><td>Французский язык</td><td><b>Максимум 2027: 68</b><br>2: 0–28; 3: 29–45<br>4: 46–57; 5: 58–68<br><small>Профиль 2026: 55</small></td></tr>
+      <tr><td>Испанский язык</td><td><b>Максимум 2027: 68</b><br>2: 0–28; 3: 29–45<br>4: 46–57; 5: 58–68<br><small>Профиль 2026: 55</small></td></tr>
+    </tbody>
+  </table></div>
+  <p>Иностранные языки ОГЭ – английский, немецкий, французский и испанский. Китайского языка в перечне предметов ОГЭ нет.</p>
+
+  <h2 id="orientir">Русский, обществознание и история: что изменилось</h2>
+  <p>Русский язык: максимум 38 вместо 37; сочинение – до 8 баллов, СК2 – до 4. История: 23 задания, максимум 35 вместо 37. Обществознание: 20 заданий, максимум 32 вместо 37. Новая шкала не опубликована.</p>
+  <p>Наш ориентир сохраняет долю каждого порога 2026 года от старого максимума. Умножаем её на максимум 2027 и округляем вверх до целого числа. Это расчёт для подготовки, а не официальная шкала.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Предмет</th><th>Наш ориентир 2027</th></tr></thead>
+    <tbody>
+      <tr><td>Русский язык</td><td><b>Максимум 38</b><br>На 3: 16 (доля ≈ 40,5%)<br>На 4: 27 (доля ≈ 70,3%)<br>На 5: 34 (доля ≈ 89,2%)<br><small>Ориентир, не утверждённая шкала</small></td></tr>
+      <tr><td>Обществознание</td><td><b>Максимум 32</b><br>На 3: 13 (доля ≈ 37,8%)<br>На 4: 21 (доля ≈ 64,9%)<br>На 5: 28 (доля ≈ 86,5%)<br><small>Ориентир, не утверждённая шкала</small></td></tr>
+      <tr><td>История</td><td><b>Максимум 35</b><br>На 3: 11 (доля ≈ 29,7%)<br>На 4: 20 (доля ≈ 56,8%)<br>На 5: 29 (доля ≈ 81,1%)<br><small>Ориентир, не утверждённая шкала</small></td></tr>
+    </tbody>
+  </table></div>
+  <p>По русскому дополнительно показано условие грамотности из шкалы 2026. Итоговые требования 2027 могут отличаться.</p>
+
+  <h2 id="matematika">Баллы ОГЭ по математике: условие по геометрии</h2>
+  <p>В 2026 году для отметки 3 или выше было нужно не менее 8 баллов всего и не менее 2 баллов за задания по геометрии. Геометрия – номера 15–19 и 23–25. Максимум за эти задания – 11 баллов.</p>
+  <p>Например, у Коли 18 баллов, из них 3 за геометрию: отметка 4 по шкале 2026. У Лены тоже 18, но только 1 за геометрию: отметка 2.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Профиль 2026</th><th>Баллы</th></tr></thead>
+    <tbody>
+      <tr><td>Естественнонаучный</td><td>18, из них 6 по геометрии</td></tr>
+      <tr><td>Экономический</td><td>18, из них 5 по геометрии</td></tr>
+      <tr><td>Физико-математический</td><td>19, из них 7 по геометрии</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="russkiy">Баллы ОГЭ по русскому языку: грамотность</h2>
+  <p>В работах 2027 года за ГК1–ГК4 можно получить до 12 баллов, за ФК1 – ещё 1 балл. ФК1 не входит в сумму ГК1–ГК4. По шкале 2026 для 4 нужно было не менее 6 баллов ГК, для 5 – не менее 9.</p>
+  <p>Если сумма слов в изложении и сочинении не больше 139, за ГК1–ГК4 и ФК1 ставят 0. Смотрите критерии демоверсии 2027.</p>
+
+  <h2 id="minimum">Минимальный балл и сколько нужно на отметку</h2>
+  <p>По шкале 2026 для прохождения ОГЭ нужна отметка не ниже 3. Сама сумма баллов и дополнительные условия – разные вещи. Минимальный балл для профильного класса не равен проходному баллу ОГЭ. Его может уточнить школа или регион. В разделе «Сколько баллов нужно» можно проверить любой порог.</p>
+
+  <h2 id="balli-zad">Баллы за каждое задание ОГЭ 2027</h2>
+  <p>Здесь максимумы из спецификаций ФИПИ. Литература: у альтернативных заданий выбирается только один вариант. Русский: ГК и ФК считаются отдельно от баллов за изложение и сочинение. У иностранных языков письменная и устная части суммируются.</p>
+<details class="ogebl-details"><summary>Русский язык – максимум 38</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>6</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>1</td></tr>
+      <tr><td>13</td><td>8</td></tr>
+      <tr><td>ГК1</td><td>3</td></tr>
+      <tr><td>ГК2</td><td>3</td></tr>
+      <tr><td>ГК3</td><td>3</td></tr>
+      <tr><td>ГК4</td><td>3</td></tr>
+      <tr><td>ФК1</td><td>1</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/ru_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Математика – максимум 31</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>1</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>1</td></tr>
+      <tr><td>18</td><td>1</td></tr>
+      <tr><td>19</td><td>1</td></tr>
+      <tr><td>20</td><td>2</td></tr>
+      <tr><td>21</td><td>2</td></tr>
+      <tr><td>22</td><td>2</td></tr>
+      <tr><td>23</td><td>2</td></tr>
+      <tr><td>24</td><td>2</td></tr>
+      <tr><td>25</td><td>2</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/ma_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Обществознание – максимум 32</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>2</td></tr>
+      <tr><td>8</td><td>2</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>4</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>2</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>2</td></tr>
+      <tr><td>18</td><td>2</td></tr>
+      <tr><td>19</td><td>2</td></tr>
+      <tr><td>20</td><td>3</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/ob_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Биология – максимум 47</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>2</td></tr>
+      <tr><td>5</td><td>2</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>2</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>2</td></tr>
+      <tr><td>10</td><td>2</td></tr>
+      <tr><td>11</td><td>2</td></tr>
+      <tr><td>12</td><td>1</td></tr>
+      <tr><td>13</td><td>3</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>2</td></tr>
+      <tr><td>17</td><td>2</td></tr>
+      <tr><td>18</td><td>2</td></tr>
+      <tr><td>19</td><td>2</td></tr>
+      <tr><td>20</td><td>1</td></tr>
+      <tr><td>21</td><td>2</td></tr>
+      <tr><td>22</td><td>2</td></tr>
+      <tr><td>23</td><td>2</td></tr>
+      <tr><td>24</td><td>3</td></tr>
+      <tr><td>25</td><td>3</td></tr>
+      <tr><td>26</td><td>3</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/bi_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>География – максимум 31</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>2</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>1</td></tr>
+      <tr><td>18</td><td>1</td></tr>
+      <tr><td>19</td><td>1</td></tr>
+      <tr><td>20</td><td>1</td></tr>
+      <tr><td>21</td><td>1</td></tr>
+      <tr><td>22</td><td>1</td></tr>
+      <tr><td>23</td><td>1</td></tr>
+      <tr><td>24</td><td>1</td></tr>
+      <tr><td>25</td><td>1</td></tr>
+      <tr><td>26</td><td>1</td></tr>
+      <tr><td>27</td><td>1</td></tr>
+      <tr><td>28</td><td>1</td></tr>
+      <tr><td>29</td><td>1</td></tr>
+      <tr><td>30</td><td>1</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/gg_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Информатика – максимум 21</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>1</td></tr>
+      <tr><td>13</td><td>2</td></tr>
+      <tr><td>14</td><td>3</td></tr>
+      <tr><td>15</td><td>2</td></tr>
+      <tr><td>16</td><td>2</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/inf_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Физика – максимум 39</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>2</td><td>2</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>2</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>2</td></tr>
+      <tr><td>13</td><td>2</td></tr>
+      <tr><td>14</td><td>2</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>2</td></tr>
+      <tr><td>17</td><td>3</td></tr>
+      <tr><td>18</td><td>2</td></tr>
+      <tr><td>19</td><td>2</td></tr>
+      <tr><td>20</td><td>3</td></tr>
+      <tr><td>21</td><td>3</td></tr>
+      <tr><td>22</td><td>3</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/fi_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Химия – максимум 38</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>2</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>2</td></tr>
+      <tr><td>10</td><td>2</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>2</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>2</td></tr>
+      <tr><td>18</td><td>1</td></tr>
+      <tr><td>19</td><td>1</td></tr>
+      <tr><td>20</td><td>3</td></tr>
+      <tr><td>21</td><td>3</td></tr>
+      <tr><td>22</td><td>3</td></tr>
+      <tr><td>23</td><td>5</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/hi_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>История – максимум 35</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>2</td></tr>
+      <tr><td>5</td><td>1</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>2</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>1</td></tr>
+      <tr><td>13</td><td>2</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>1</td></tr>
+      <tr><td>18</td><td>2</td></tr>
+      <tr><td>19</td><td>2</td></tr>
+      <tr><td>20</td><td>2</td></tr>
+      <tr><td>21</td><td>3</td></tr>
+      <tr><td>22</td><td>2</td></tr>
+      <tr><td>23</td><td>3</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/is_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Литература – максимум 40</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>5</td></tr>
+      <tr><td>2</td><td>5</td></tr>
+      <tr><td>3</td><td>5</td></tr>
+      <tr><td>4</td><td>8</td></tr>
+      <tr><td>5</td><td>17</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/li_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Английский язык – максимум 68</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>5</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>6</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>1</td></tr>
+      <tr><td>18</td><td>1</td></tr>
+      <tr><td>19</td><td>1</td></tr>
+      <tr><td>20</td><td>1</td></tr>
+      <tr><td>21</td><td>1</td></tr>
+      <tr><td>22</td><td>1</td></tr>
+      <tr><td>23</td><td>1</td></tr>
+      <tr><td>24</td><td>1</td></tr>
+      <tr><td>25</td><td>1</td></tr>
+      <tr><td>26</td><td>1</td></tr>
+      <tr><td>27</td><td>1</td></tr>
+      <tr><td>28</td><td>1</td></tr>
+      <tr><td>29</td><td>1</td></tr>
+      <tr><td>30</td><td>1</td></tr>
+      <tr><td>31</td><td>1</td></tr>
+      <tr><td>32</td><td>1</td></tr>
+      <tr><td>33</td><td>1</td></tr>
+      <tr><td>34</td><td>1</td></tr>
+      <tr><td>35</td><td>10</td></tr>
+      <tr><td>Устная 1</td><td>2</td></tr>
+      <tr><td>Устная 2</td><td>6</td></tr>
+      <tr><td>Устная 3</td><td>7</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/aya_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Немецкий язык – максимум 68</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>5</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>6</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>1</td></tr>
+      <tr><td>18</td><td>1</td></tr>
+      <tr><td>19</td><td>1</td></tr>
+      <tr><td>20</td><td>1</td></tr>
+      <tr><td>21</td><td>1</td></tr>
+      <tr><td>22</td><td>1</td></tr>
+      <tr><td>23</td><td>1</td></tr>
+      <tr><td>24</td><td>1</td></tr>
+      <tr><td>25</td><td>1</td></tr>
+      <tr><td>26</td><td>1</td></tr>
+      <tr><td>27</td><td>1</td></tr>
+      <tr><td>28</td><td>1</td></tr>
+      <tr><td>29</td><td>1</td></tr>
+      <tr><td>30</td><td>1</td></tr>
+      <tr><td>31</td><td>1</td></tr>
+      <tr><td>32</td><td>1</td></tr>
+      <tr><td>33</td><td>1</td></tr>
+      <tr><td>34</td><td>1</td></tr>
+      <tr><td>35</td><td>10</td></tr>
+      <tr><td>Устная 1</td><td>2</td></tr>
+      <tr><td>Устная 2</td><td>6</td></tr>
+      <tr><td>Устная 3</td><td>7</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/nya_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Французский язык – максимум 68</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>5</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>6</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>1</td></tr>
+      <tr><td>18</td><td>1</td></tr>
+      <tr><td>19</td><td>1</td></tr>
+      <tr><td>20</td><td>1</td></tr>
+      <tr><td>21</td><td>1</td></tr>
+      <tr><td>22</td><td>1</td></tr>
+      <tr><td>23</td><td>1</td></tr>
+      <tr><td>24</td><td>1</td></tr>
+      <tr><td>25</td><td>1</td></tr>
+      <tr><td>26</td><td>1</td></tr>
+      <tr><td>27</td><td>1</td></tr>
+      <tr><td>28</td><td>1</td></tr>
+      <tr><td>29</td><td>1</td></tr>
+      <tr><td>30</td><td>1</td></tr>
+      <tr><td>31</td><td>1</td></tr>
+      <tr><td>32</td><td>1</td></tr>
+      <tr><td>33</td><td>1</td></tr>
+      <tr><td>34</td><td>1</td></tr>
+      <tr><td>35</td><td>10</td></tr>
+      <tr><td>Устная 1</td><td>2</td></tr>
+      <tr><td>Устная 2</td><td>6</td></tr>
+      <tr><td>Устная 3</td><td>7</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/fya_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+<details class="ogebl-details"><summary>Испанский язык – максимум 68</summary>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ogebl-table">
+    <thead><tr><th>Задание</th><th>Максимум</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td></tr>
+      <tr><td>3</td><td>1</td></tr>
+      <tr><td>4</td><td>1</td></tr>
+      <tr><td>5</td><td>5</td></tr>
+      <tr><td>6</td><td>1</td></tr>
+      <tr><td>7</td><td>1</td></tr>
+      <tr><td>8</td><td>1</td></tr>
+      <tr><td>9</td><td>1</td></tr>
+      <tr><td>10</td><td>1</td></tr>
+      <tr><td>11</td><td>1</td></tr>
+      <tr><td>12</td><td>6</td></tr>
+      <tr><td>13</td><td>1</td></tr>
+      <tr><td>14</td><td>1</td></tr>
+      <tr><td>15</td><td>1</td></tr>
+      <tr><td>16</td><td>1</td></tr>
+      <tr><td>17</td><td>1</td></tr>
+      <tr><td>18</td><td>1</td></tr>
+      <tr><td>19</td><td>1</td></tr>
+      <tr><td>20</td><td>1</td></tr>
+      <tr><td>21</td><td>1</td></tr>
+      <tr><td>22</td><td>1</td></tr>
+      <tr><td>23</td><td>1</td></tr>
+      <tr><td>24</td><td>1</td></tr>
+      <tr><td>25</td><td>1</td></tr>
+      <tr><td>26</td><td>1</td></tr>
+      <tr><td>27</td><td>1</td></tr>
+      <tr><td>28</td><td>1</td></tr>
+      <tr><td>29</td><td>1</td></tr>
+      <tr><td>30</td><td>1</td></tr>
+      <tr><td>31</td><td>1</td></tr>
+      <tr><td>32</td><td>1</td></tr>
+      <tr><td>33</td><td>1</td></tr>
+      <tr><td>34</td><td>1</td></tr>
+      <tr><td>35</td><td>10</td></tr>
+      <tr><td>Устная 1</td><td>2</td></tr>
+      <tr><td>Устная 2</td><td>6</td></tr>
+      <tr><td>Устная 3</td><td>7</td></tr>
+    </tbody>
+  </table></div><p class="hint"><a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/iya_9_2027.zip">Спецификация ФИПИ 2027 (архив)</a>.</p></details>
+
+  <h2 id="attestat">Как отметка ОГЭ попадает в аттестат</h2>
+  <p>Для обычной ГИА по четырём предметам итоговую отметку по каждому сдаваемому предмету получают из среднего годовой и экзаменационной отметок с математическим округлением. Например, годовая 4 и экзаменационная 5 дают 4,5, в аттестате – 5.</p>
+  <p>Если математика в учебном плане разделена на алгебру, геометрию и вероятность и статистику, учитывают три годовые отметки и экзаменационную.</p>
+
+  <h2 id="peresdacha">Пересдача ОГЭ</h2>
+  <p>Если сдаёте четыре экзамена и получили неудовлетворительные результаты по одному или двум, предусмотрены резервные сроки. Если не сданы три или четыре предмета либо снова не сданы в резерве, предусмотрен дополнительный период осенью. Точный допуск и даты уточняйте в школе. Для тех, кто сдаёт только обязательные предметы, действуют отдельные правила.</p>
+
+  <h2 id="apellyaciya">Как подать апелляцию на баллы</h2>
+  <p>Если не согласны с выставленными баллами, подайте апелляцию в течение двух рабочих дней после официального объявления результатов. Обратитесь в школу и проверьте региональный порядок подачи. Апелляционная комиссия рассматривает проверку работы и может пересчитать баллы. Это не повторное решение задания.</p>
+
+  <h2 id="oshibki">Частые ошибки при подсчёте</h2>
+  <ul>
+    <li>Сравнивать максимум 2027 со старой шкалой без поправки.</li>
+    <li>Считать баллы за грамотность второй раз при сложении.</li>
+    <li>Забывать условие по геометрии.</li>
+    <li>Принимать ориентир профильного класса за гарантию зачисления.</li>
+    <li>Считать все задания равноценными.</li>
+  </ul>
+
+  <h2 id="listy">Баллы ОГЭ: листы для печати</h2>
+  <p>Таблица 2026 года и отдельные бланки для пробных работ 2027 года.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-ballov-oge-tablica"><a href="kalkulyator-ballov-oge-tablica.pdf" download><img src="kalkulyator-ballov-oge-tablica.webp" width="480" height="679" alt="ОГЭ: таблица баллов и отметок: Шкала ОГЭ 2026 и максимумы предметов 2027" loading="lazy"><span>Таблица перевода баллов</span></a></li>
+    <li id="kalkulyator-ballov-oge-moi"><a href="kalkulyator-ballov-oge-moi.pdf" download><img src="kalkulyator-ballov-oge-moi.webp" width="480" height="679" alt="Мои баллы ОГЭ: бланк четырёх предметов: Бланк для результатов четырёх экзаменов ОГЭ" loading="lazy"><span>Бланк моих баллов</span></a></li>
+    <li id="kalkulyator-ballov-oge-matematika"><a href="kalkulyator-ballov-oge-matematika.pdf" download><img src="kalkulyator-ballov-oge-matematika.webp" width="480" height="679" alt="Математика ОГЭ 2027: баллы по номерам: Баллы 25 заданий и геометрия на отдельном листе" loading="lazy"><span>Математика по номерам</span></a></li>
+    <li id="kalkulyator-ballov-oge-russkiy"><a href="kalkulyator-ballov-oge-russkiy.pdf" download><img src="kalkulyator-ballov-oge-russkiy.webp" width="480" height="679" alt="Русский язык ОГЭ 2027: баллы по номерам: Баллы за изложение, задания, сочинение и критерии грамотности" loading="lazy"><span>Русский по номерам</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Уже есть шкала ОГЭ 2027?</h3>
+  <p>На 31.12.2026 не найдена утверждённая шкала 2027 года.</p>
+  <h3>Сколько максимум по математике?</h3>
+  <p>31 первичный балл.</p>
+  <h3>Сколько максимум по русскому?</h3>
+  <p>38 в работе 2027 года.</p>
+  <h3>Сколько заданий по истории?</h3>
+  <p>23 задания, до 35 баллов.</p>
+  <h3>Сколько заданий по обществознанию?</h3>
+  <p>20 заданий, до 32 баллов.</p>
+  <h3>Почему по математике может быть 2 при 18 баллах?</h3>
+  <p>По шкале 2026 нужно не менее двух баллов за геометрию.</p>
+  <h3>Грамотность и фактическая точность – одно и то же?</h3>
+  <p>Нет. ГК1–ГК4 и ФК1 – разные критерии.</p>
+  <h3>Сколько баллов по информатике на 4?</h3>
+  <p>По шкале 2026 – от 11 до 16.</p>
+  <h3>Что значит максимум 68 по иностранному языку?</h3>
+  <p>Письменная часть до 53, устная – до 15.</p>
+  <h3>Можно ли сдавать китайский на ОГЭ?</h3>
+  <p>В опубликованном перечне ОГЭ нет китайского языка.</p>
+  <h3>Средняя отметка четырёх экзаменов – это средний балл аттестата?</h3>
+  <p>Нет. В аттестате есть и другие предметы.</p>
+  <h3>Сохранится ли введённое после закрытия страницы?</h3>
+  <p>Нет. Введённые числа не сохраняются и не отправляются.</p>
+
+  <p>Источники: <a href="https://doc.fipi.ru/oge/normativno-pravovye-dokumenty/02-20_25.02.2026.pdf">письмо Рособрнадзора № 02-20 от 25.02.2026</a>; <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory">спецификации ФИПИ 2027</a>; <a href="https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/Izmeneniya_KIM_OGE_2027.pdf">изменения ОГЭ 2027</a>; <a href="https://fipi.ru/oge/">перечень предметов ОГЭ</a>; <a href="https://docs.edu.gov.ru/document/c3071fa396430e2554454c07a2179cbe">порядок ГИА, приказ 232/551</a>; <a href="https://docs.edu.gov.ru/document/cb801fa9f228b82d91e6e2455511c046/">порядок выдачи аттестатов, приказ 546</a>. Проверено 31.12.2026.</p>
+
+  <p>Рядом: <a href="../kalkulyator-ballov-ege/">баллы ЕГЭ</a>, <a href="../oge-po-geografii/">ОГЭ по географии</a>, <a href="../oge-po-matematike/">ОГЭ по математике</a>, <a href="../testy-8-klass/">тесты за 8 класс</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу, чтобы сравнить результаты пробных работ.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/ogebal-stranica.js"></script>
+</body>
+</html>

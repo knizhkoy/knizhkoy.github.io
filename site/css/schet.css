@@ -5487,44 +5487,6 @@ body.pazl-lock { overflow:hidden; }
 #vpr27 details{margin:12px 0}
 #vpr27 summary{min-height:44px;padding:12px 0;cursor:pointer}
 @media(max-width:390px){#vpr27 .vprdv-grid{grid-template-columns:1fr}#vpr27 .vprdv-table{font-size:.83rem}#vpr27 .vprdv-table td,#vpr27 .vprdv-table th{padding:5px 3px}#vpr27 .vprdv-actions .btn{flex:1 1 100%}}
-/* Стили страницы «ОГЭ по математике 2027» (только приставка ogemt-) */
-.ogemt-tab { width: 100%; border-collapse: collapse; table-layout: auto; }
-.ogemt-tab th, .ogemt-tab td { padding: 6px 8px; border: 1px solid #d7d7d7; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
-.ogemt-tab th { background: #ffe27a; font-weight: 700; }
-.ogemt-polya { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 10px 0; }
-@media (min-width: 480px) { .ogemt-polya { grid-template-columns: 1fr 1fr; } }
-.ogemt-pole-otv { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-weight: 600; }
-.ogemt-input, .ogemt-select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
-.ogemt-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; font-weight: 400; }
-.ogemt-gal input[type="checkbox"], .ogemt-gal input[type="radio"] { width: 20px; height: 20px; flex: none; margin: 0; }
-.ogemt-vybor { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 12px; }
-.ogemt-zad { padding: 12px; margin: 12px 0; border: 2px solid #d7d7d7; border-radius: 6px; background: #fff; }
-.ogemt-zad.ogemt-ok { border-color: #1d7a37; background: #f4fbf6; }
-.ogemt-zad.ogemt-err { border-color: #c4183c; background: #fff5f7; }
-.ogemt-zad-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; margin-bottom: 8px; align-items: baseline; }
-.ogemt-tema { color: #555; font-size: 0.92rem; }
-.ogemt-ball { font-size: 0.88rem; font-weight: 700; color: #b30062; }
-.ogemt-vop { margin: 0 0 10px; line-height: 1.45; }
-.ogemt-ris { margin: 8px 0 10px; max-width: 100%; overflow-x: auto; }
-.ogemt-svg { max-width: 100%; height: auto; display: block; }
-.ogemt-razb { margin-top: 10px; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; }
-.ogemt-razb[hidden] { display: none; }
-.ogemt-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
-.ogemt-knopki .btn { min-height: 44px; margin: 0; }
-.ogemt-meta { margin: 0 0 10px; color: #333; }
-.ogemt-warn { padding: 8px 12px; border-left: 4px solid #c4183c; background: #fff1f3; font-weight: 600; }
-.ogemt-det { margin: 8px 0 0; }
-.ogemt-det summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
-.ogemt-part2-oc { margin-top: 8px; }
-.ogemt-taymer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 8px 0 12px; padding: 8px 12px; border: 1.5px solid #d7d7d7; border-radius: 6px; background: #fafafa; }
-.ogemt-setka-nom { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 4px 10px; margin-top: 8px; }
-.ogemt-dr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 2px; }
-.ogemt-dr-c { border-bottom: 1.5px solid #121212; padding: 0 3px; }
-.ogemt-dr-z { padding: 0 3px; }
-@media (max-width: 390px) {
-  .ogemt-tab th, .ogemt-tab td { padding: 5px 5px; font-size: 0.88rem; }
-  .ogemt-zad { padding: 10px; }
-}
 /* Стили для страницы «ВПР по математике 8 класс 2027». Только классы с приставкой vprma8-. */
 .vprma8-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin: 12px 0 8px; }
 .vprma8-badge { display: inline-block; padding: 3px 9px; border-radius: 4px; background: #ffe27a; font-size: .92rem; font-weight: 700; }
@@ -5949,3 +5911,846 @@ label.vprma7-gal {
   .ogenf-in { max-width: 100%; }
   .ogenf-tbl td, .ogenf-tbl th { font-size: .82rem; padding: 5px 4px; }
 }
+/* Стили страницы «ЕГЭ по математике 2027 (профиль)» с приставкой egepf- */
+.egepf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.egepf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.egepf-lbl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.egepf-lbl select,
+.egepf-lbl input[type="date"] {
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid #c9cfd6;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+.article label.egepf-gal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.egepf-gal input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.egepf-card {
+  background: #fff;
+  border: 1px solid #d9dfe6;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.egepf-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+
+.egepf-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.egepf-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f5f2e6;
+  border: 1px solid #e2d8b4;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.egepf-part {
+  color: #555;
+  font-size: 0.88rem;
+}
+
+.egepf-prompt {
+  margin: 6px 0 10px;
+  line-height: 1.48;
+}
+
+.egepf-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 8px 0 10px;
+  border: 1px solid #e3e7ec;
+  border-radius: 6px;
+}
+
+.egepf-hint {
+  margin: 6px 0 10px;
+  font-size: 0.92rem;
+}
+
+.egepf-hint summary {
+  cursor: pointer;
+  color: #3a4a5e;
+}
+
+.egepf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+  margin-top: 8px;
+}
+
+.egepf-in,
+.egepf-self {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #c9cfd6;
+  border-radius: 6px;
+  font: inherit;
+  min-width: 120px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.egepf-res {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.egepf-ok {
+  background: #f1f8f3;
+  border: 1px solid #b9dfc2;
+}
+
+.egepf-err {
+  background: #fdf3f4;
+  border: 1px solid #ecc0c6;
+}
+
+.egepf-steps {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.egepf-crit {
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+}
+
+.egepf-crit ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.egepf-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.egepf-topics-wrap {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  background: #f8f9fb;
+  border: 1px solid #dde2e8;
+  border-radius: 8px;
+}
+
+.egepf-topics-wrap summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.egepf-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.egepf-drob {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  margin: 0 2px;
+  font-size: 0.88em;
+}
+
+.egepf-ch {
+  border-bottom: 1px solid currentColor;
+  padding: 0 2px 1px;
+}
+
+.egepf-zn {
+  padding: 1px 2px 0;
+}
+
+.egepf-tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.egepf-tbl th,
+.egepf-tbl td {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+@media (max-width: 390px) {
+  .egepf-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .egepf-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .egepf-tbl th,
+  .egepf-tbl td {
+    font-size: 0.86rem;
+    padding: 5px 6px;
+  }
+}
+/* Стили страницы «ОГЭ по физике 2027»: только приставка ogefz- */
+.ogefz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.article .ogefz-tabs .btn { margin: 0; }
+.ogefz-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0 0 12px; }
+.ogefz-lbl { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.ogefz-controls select, .ogefz-controls input[type="date"] { min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; max-width: 100%; box-sizing: border-box; }
+.article label.ogefz-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.article label.ogefz-gal input { width: 20px; height: 20px; flex: none; margin: 0; }
+.ogefz-card { margin: 12px 0; padding: 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.ogefz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin: 0 0 6px; }
+.ogefz-head h3 { margin: 0; font-size: 1.08rem; }
+.ogefz-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; background: #ffe27a; font-size: .85rem; font-weight: 700; }
+.ogefz-part { font-size: .9rem; color: #555; }
+.ogefz-prompt { margin: 6px 0 10px; overflow-wrap: anywhere; line-height: 1.45; }
+.ogefz-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 8px 0; border: 1px solid #d9dde2; border-radius: 4px; }
+.ogefz-hint { margin: 8px 0; }
+.ogefz-hint summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.ogefz-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 12px; margin-top: 12px; }
+.ogefz-in { min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; width: 100%; max-width: 220px; box-sizing: border-box; }
+.ogefz-row .btn { margin: 0; min-height: 42px; }
+.ogefz-res { margin-top: 12px; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.ogefz-res.ogefz-ok { border-left-color: #1d7a37; background: #eef9f1; }
+.ogefz-res.ogefz-err { border-left-color: #c4183c; background: #fdecef; }
+.ogefz-res.ogefz-part-ok { border-left-color: #b36b00; background: #fff8e6; }
+.article .ogefz-steps { margin: 6px 0 0; padding-left: 1.3em; }
+.article .ogefz-steps li { margin: 0 0 4px; overflow-wrap: anywhere; }
+.ogefz-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.ogefz-btns .btn { margin: 0; }
+.ogefz-topics-wrap { margin: 10px 0 12px; }
+.ogefz-topics-wrap summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.ogefz-topics { display: grid; grid-template-columns: 1fr; gap: 4px 12px; padding-top: 6px; }
+.ogefz-text-box { margin: 8px 0; padding: 10px 12px; background: #f8f6ef; border-left: 3px solid #222; font-size: .95rem; line-height: 1.45; }
+.ogefz-self { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.ogefz-tbl td, .ogefz-tbl th { white-space: normal; word-break: normal; overflow-wrap: break-word; padding: 6px 8px; }
+@media (min-width: 720px) {
+  .ogefz-topics { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .ogefz-card { padding: 10px; }
+  .ogefz-in { max-width: 100%; }
+  .ogefz-controls { flex-direction: column; align-items: stretch; }
+  .ogefz-row { flex-direction: column; align-items: stretch; }
+}
+.ogefz-str { display: block; }
+.ogefz-punkt { padding-left: 1em; margin-top: 2px; }
+td .ogefz-svg { max-width: 300px; display: block; }
+.article .ogefz-obr td:last-child { text-align: left; }
+.article .ogefz-obr td:first-child { white-space: nowrap; }
+/* Стили страницы ВПР по физике 7 класс (приставка vfzsm-) */
+.vfzsm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.article .vfzsm-tabs .btn { margin: 0; min-height: 44px; padding: 6px 14px; }
+.vfzsm-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0 0 12px; }
+.vfzsm-lbl { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.95rem; }
+.vfzsm-controls input[type="date"], .vfzsm-controls select { min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; color: #121212; }
+.article label.vfzsm-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; font-weight: 600; }
+.article label.vfzsm-gal input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 0; }
+.vfzsm-card { margin: 14px 0; padding: 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.vfzsm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin: 0 0 8px; }
+.vfzsm-head h3 { margin: 0; font-size: 1.08rem; }
+.vfzsm-badge { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 3px; background: #ffe27a; font-size: 0.85rem; font-weight: 700; color: #121212; }
+.vfzsm-part { font-size: 0.88rem; color: #555; }
+.vfzsm-prompt { margin: 0 0 8px; line-height: 1.5; overflow-wrap: break-word; }
+.vfzsm-svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 8px 0 12px; border: 1px solid #ddd; border-radius: 4px; background: #fff; }
+.vfzsm-hint { margin: 6px 0 10px; padding: 6px 10px; border-left: 3px solid #ffd200; background: #fffdf3; }
+.vfzsm-hint summary { cursor: pointer; font-weight: 600; font-size: 0.94rem; }
+.vfzsm-hint p { margin: 6px 0 2px; font-size: 0.94rem; }
+.vfzsm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; }
+.vfzsm-col { flex-direction: column; align-items: stretch; }
+.vfzsm-in { min-width: 110px; max-width: 200px; min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; color: #121212; }
+.vfzsm-area { width: 100%; box-sizing: border-box; min-height: 84px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; color: #121212; }
+.vfzsm-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.article .vfzsm-btns .btn { margin: 0; min-height: 44px; }
+.vfzsm-res { margin: 12px 0 0; padding: 10px 12px; border-radius: 4px; border: 1.5px solid #121212; background: #fff; }
+.vfzsm-ok { border-color: #1d7a37; background: #eef9f1; }
+.vfzsm-err { border-color: #c4183c; background: #fff1f4; }
+.vfzsm-sample { border-color: #2a5db0; background: #f3f7ff; }
+.article .vfzsm-steps { margin: 6px 0; padding-left: 1.35em; }
+.article .vfzsm-steps li { margin: 0 0 5px; overflow-wrap: break-word; }
+.vfzsm-topics { display: grid; grid-template-columns: 1fr; gap: 4px 12px; margin: 8px 0 12px; }
+.vfzsm-tbl-wrap { width: 100%; margin: 10px 0; }
+.article table.vfzsm-tbl { width: 100%; border-collapse: collapse; table-layout: auto; }
+.article table.vfzsm-tbl th, .article table.vfzsm-tbl td { padding: 7px 8px; border: 1px solid #d4cfc0; text-align: left; vertical-align: top; white-space: normal; word-break: normal; overflow-wrap: break-word; font-size: 0.92rem; line-height: 1.35; }
+.article table.vfzsm-tbl th { background: #ffe27a; font-weight: 700; }
+.vfzsm-razbor { margin: 10px 0; padding: 10px 12px; border: 1.5px solid #d4cfc0; border-radius: 4px; background: #fffdf8; }
+.vfzsm-razbor summary { cursor: pointer; font-weight: 700; margin-top: 6px; }
+@media (min-width: 640px) {
+  .vfzsm-topics { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 390px) {
+  .vfzsm-card { padding: 10px; }
+  .article table.vfzsm-tbl th, .article table.vfzsm-tbl td { padding: 5px 5px; font-size: 0.84rem; }
+}
+/* ОГЭ по математике. Свои классы только ogemt-. */
+#ogemat .ogemt-polya{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#ogemat .ogemt-pole-otv{display:flex;flex-direction:column;gap:6px;min-width:0;margin:8px 0 12px}
+#ogemat .ogemt-input,#ogemat .ogemt-select{width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
+#ogemat .ogemt-knopki{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#ogemat .ogemt-knopki button{min-height:44px;max-width:100%;white-space:normal}
+.article label.ogemt-gal,#ogemat label.ogemt-gal{display:flex;flex-direction:row;align-items:center;gap:9px;min-height:44px;margin:0;min-width:0}
+.article label.ogemt-gal input,#ogemat label.ogemt-gal input{width:20px;height:20px;min-width:20px;margin:0;flex:0 0 20px}
+#ogemat .ogemt-gal span{min-width:0;overflow-wrap:break-word}
+#ogemat .ogemt-setka-nom,#ogemat .ogemt-vybor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+#ogemat .ogemt-zad{border-top:1px solid #c9d6e2;padding:12px 0;min-width:0}
+#ogemat .ogemt-zad-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.9em}
+#ogemat .ogemt-ball{margin-left:auto;color:#44596d}
+#ogemat .ogemt-vop{line-height:1.55;overflow-wrap:break-word}
+#ogemat .ogemt-story{background:#f1f6fa;padding:10px;border-radius:8px;margin-bottom:12px;overflow-wrap:break-word}
+.article .ogemt-ris{max-width:100%;min-width:0;text-align:center;margin:10px 0}
+.article .ogemt-svg{display:block;width:100%;max-width:480px;height:auto;margin:auto}
+.article .ogemt-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:560px;margin:auto}
+.article .ogemt-dr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 .14em;min-width:.8em}
+.article .ogemt-dr-c,.article .ogemt-dr-z{display:block;padding:0 .15em}
+.article .ogemt-dr-c{border-bottom:1px solid currentColor;padding-bottom:2px}
+.article .ogemt-dr-z{padding-top:2px}
+#ogemat .ogemt-razb{padding:8px 10px;background:#f5f8fb;border-radius:7px;margin-top:8px}
+#ogemat .ogemt-ok{border-left:3px solid #458849;padding-left:8px}
+#ogemat .ogemt-err{border-left:3px solid #b56a2a;padding-left:8px}
+#ogemat .ogemt-warn{background:#fff1d8;padding:7px;color:#8a4b00}
+#ogemat .ogemt-det{margin:9px 0}
+#ogemat .ogemt-det summary{min-height:44px;cursor:pointer;padding:8px 0}
+#ogemat .ogemt-taymer-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.article table.ogemt-tab{width:100%;table-layout:fixed;min-width:0;max-width:100%}
+.article table.ogemt-tab td,.article table.ogemt-tab th{white-space:normal;overflow-wrap:break-word;padding:6px;vertical-align:top}
+.article table.ogemt-tab th:first-child{width:38%}
+#ogemat [hidden]{display:none!important}
+@media(max-width:390px){#ogemat .ogemt-polya{grid-template-columns:1fr}#ogemat .ogemt-vybor{grid-template-columns:1fr}#ogemat .ogemt-setka-nom{grid-template-columns:1fr}#ogemat .ogemt-knopki button{width:100%}.article .ogemt-triple{grid-template-columns:1fr;max-width:200px}.article table.ogemt-tab td,.article table.ogemt-tab th{padding:4px;font-size:.9em}}
+.article > .egepf-svg, .article section > .egepf-svg { max-width: 360px; display: block; }
+/* Стили для страницы «ЕГЭ по информатике 2027» (приставка egenf-) */
+.egenf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.egenf-tabs .btn { margin: 0; min-height: 44px; }
+.egenf-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 0 0 12px; }
+.egenf-lbl { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.95rem; }
+.egenf-lbl select, .egenf-lbl input[type="date"] { min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; max-width: 100%; box-sizing: border-box; }
+.article label.egenf-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.article label.egenf-gal input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 0; }
+.egenf-card { border: 2px solid #121212; border-radius: 6px; padding: 12px 14px; margin: 0 0 14px; background: #fff; }
+.egenf-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; }
+.egenf-head h3 { margin: 0; font-size: 1.08rem; }
+.egenf-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; background: #ffe27a; font-size: 0.85rem; font-weight: 700; vertical-align: middle; }
+.egenf-part { font-size: 0.9rem; color: #555; }
+.egenf-prompt { margin: 0 0 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.egenf-file { margin: 0 0 10px; }
+.egenf-svg { width: 100%; max-width: 340px; height: auto; display: block; margin: 6px 0 10px; border: 1px solid #d9dde2; border-radius: 6px; }
+.egenf-hint { margin: 6px 0 10px; }
+.egenf-hint summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.egenf-row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 8px; }
+.egenf-in { min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; width: 160px; max-width: 100%; box-sizing: border-box; }
+.egenf-res { margin: 10px 0 0; padding: 10px 12px; border-left: 4px solid #121212; border-radius: 4px; background: #f8f9fa; overflow-wrap: anywhere; }
+.egenf-ok { border-color: #1d7a37; background: #eff9f1; }
+.egenf-err { border-color: #c4183c; background: #fff0f3; }
+.egenf-steps { margin: 6px 0 8px; padding-left: 1.3em; }
+.egenf-steps li { margin: 0 0 4px; overflow-wrap: anywhere; }
+.egenf-code-wrap { margin: 6px 0; }
+.egenf-code-wrap summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.egenf-code { margin: 6px 0; padding: 10px 12px; background: #f4f5f7; border: 1px solid #cfd5dc; border-radius: 4px; font: 0.9rem / 1.45 Consolas, "Courier New", monospace; overflow-x: auto; max-width: 100%; box-sizing: border-box; }
+.egenf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.egenf-topics-wrap { margin: 10px 0; border: 1px solid #d9dde2; border-radius: 6px; padding: 6px 12px; background: #fff; }
+.egenf-topics-wrap summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.egenf-topics { display: grid; grid-template-columns: 1fr; gap: 2px 12px; margin-top: 6px; }
+@media (min-width: 640px) { .egenf-topics { grid-template-columns: 1fr 1fr; } }
+.egenf-pole { overflow-x: auto; border: 1px solid #d9dde2; }
+.egenf-pole svg { display: block; max-width: none; }
+.egenf-usl { width: auto; }
+.article .egenf-usl :is(th, td) { min-width: 30px; padding: 5px 7px; text-align: center; overflow-wrap: normal; }
+.egenf-file { display: flex; flex-wrap: wrap; gap: 8px; }
+.egenf-file .btn { margin: 0; }
+.egenf-row .egenf-lbl { margin: 0; }
+.egenf-tbl { font-size: 0.9rem; margin: 6px 0; }
+.egenf-tbl th, .egenf-tbl td { overflow-wrap: break-word; word-break: normal; }
+/* Стили страницы «ВПР по физике 8 класс». Все классы с приставкой vfzvo-. */
+.vfzvo-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.article .vfzvo-tabs .btn { margin: 0; padding: 8px 14px; min-height: 44px; }
+.vfzvo-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; margin: 0 0 12px; }
+.vfzvo-bar label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; flex: 1 1 160px; }
+.vfzvo-bar select { min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.article label.vfzvo-chk-lbl { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; flex: 0 0 auto; cursor: pointer; }
+.article label.vfzvo-chk-lbl input { width: 20px; height: 20px; flex: none; margin: 0; }
+.vfzvo-timer { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; }
+.vfzvo-card { border: 2px solid #121212; border-radius: 6px; padding: 12px 14px; margin: 0 0 12px; background: #fff; }
+.vfzvo-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: .92rem; color: #555; margin: 0 0 6px; }
+.vfzvo-head b { color: #121212; }
+.vfzvo-prompt { margin: 0 0 8px; line-height: 1.5; overflow-wrap: break-word; }
+.vfzvo-sub { margin: 0 0 4px 10px; line-height: 1.45; overflow-wrap: break-word; }
+.vfzvo-svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px 0 8px; border: 1.5px solid #d5d5d5; border-radius: 4px; background: #fff; }
+.vfzvo-ans-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.vfzvo-in { flex: 1 1 140px; max-width: 240px; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; }
+.vfzvo-area { width: 100%; box-sizing: border-box; min-height: 76px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; margin: 4px 0 8px; }
+.vfzvo-self { min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.vfzvo-unit { font-weight: 600; color: #444; }
+.vfzvo-res { margin: 6px 0 0; font-weight: 700; }
+.vfzvo-ok { color: #1d7a37; }
+.vfzvo-bad { color: #b30062; }
+.vfzvo-hint { margin: 6px 0 0; }
+.vfzvo-hint summary { cursor: pointer; font-weight: 600; color: #333; padding: 4px 0; }
+.vfzvo-steps { margin: 6px 0 0; padding-left: 1.3em; }
+.vfzvo-steps li { margin: 0 0 4px; line-height: 1.45; }
+.vfzvo-rubric { margin: 6px 0 0; padding: 8px 10px; border-left: 4px solid #ffd200; background: #fffdf3; font-size: .95rem; }
+.vfzvo-rubric p { margin: 0 0 4px; }
+.vfzvo-summary { margin: 12px 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 6px; background: #fff3c9; }
+.vfzvo-topics { display: grid; grid-template-columns: 1fr; gap: 2px 12px; margin: 8px 0 12px; }
+@media (min-width: 560px) { .vfzvo-topics { grid-template-columns: 1fr 1fr; } }
+.vfzvo-plan-item { padding: 8px 10px; border: 1.5px solid #121212; border-radius: 4px; background: #fff; margin: 0 0 6px; }
+.vfzvo-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; table-layout: auto; font-size: .94rem; }
+.vfzvo-tbl th, .vfzvo-tbl td { border: 1.5px solid #121212; padding: 6px 8px; text-align: left; vertical-align: top; white-space: normal; word-break: normal; overflow-wrap: break-word; }
+.vfzvo-tbl th { background: #ffe27a; font-weight: 700; }
+.vfzvo-tbl tr:nth-child(even) td { background: #faf8f0; }
+.vfzvo-note { padding: 10px 12px; border-left: 4px solid #b30062; background: #fdf5f9; margin: 10px 0; }
+.vfzvo-razbor { border: 1.5px solid #121212; border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; background: #fff; }
+.vfzvo-razbor summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+@media (max-width: 400px) {
+  .vfzvo-tbl { font-size: .88rem; }
+  .vfzvo-tbl th, .vfzvo-tbl td { padding: 5px 6px; }
+  .vfzvo-card { padding: 10px; }
+}
+/* Стили страницы «ОГЭ по биологии 2027». Только классы с приставкой ogbiv-. */
+.ogbiv-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.ogbiv-tab { min-height: 40px; padding: 8px 12px; font-weight: 700; }
+.ogbiv-tab.active { background: #1f4f2f; color: #fff; border-color: #1f4f2f; }
+
+.ogbiv-panel { margin-top: 8px; }
+.ogbiv-hidden { display: none; }
+
+.ogbiv-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 14px; }
+.ogbiv-row label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.article label.ogbiv-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin: 0;
+  font-size: 14px;
+}
+.article label.ogbiv-check input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; }
+
+.ogbiv-timer {
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f5f1e0;
+  color: #222;
+  font-size: 14px;
+}
+
+.ogbiv-card {
+  background: #fff;
+  border: 1px solid #dfd8be;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.ogbiv-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ogbiv-pts { font-size: 13px; color: #4a5a44; }
+.ogbiv-prompt { white-space: pre-line; margin: 6px 0 10px; line-height: 1.45; }
+.ogbiv-opts { margin: 6px 0 10px; padding-left: 18px; }
+.ogbiv-opts li { margin: 3px 0; }
+.ogbiv-svg { width: 100%; max-width: 280px; height: auto; display: block; margin: 8px auto; border: 1px solid #e5dec5; border-radius: 6px; }
+
+.ogbiv-input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.ogbiv-input-row input[type="text"] {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 16px;
+  border: 1px solid #b9b193;
+  border-radius: 8px;
+}
+.ogbiv-input-row select {
+  min-height: 40px;
+  padding: 6px 10px;
+  font-size: 15px;
+  border: 1px solid #b9b193;
+  border-radius: 8px;
+}
+
+.ogbiv-res { margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-size: 14px; line-height: 1.45; }
+.ogbiv-ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+.ogbiv-err { background: #ffebee; color: #8e1c1c; border: 1px solid #ef9a9a; }
+.ogbiv-info { background: #fff9e6; color: #5c4800; border: 1px solid #f0dc8c; }
+
+.ogbiv-det { margin-top: 8px; }
+.ogbiv-det summary { cursor: pointer; font-weight: 700; color: #1f4f2f; }
+
+.ogbiv-summary {
+  background: #fffdf3;
+  border: 2px solid #1f4f2f;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.ogbiv-score { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+
+.ogbiv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.ogbiv-grid-item {
+  border: 1px solid #dfd8be;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: #fff;
+}
+
+.ogbiv-stat { font-weight: 700; margin: 8px 0; }
+.ogbiv-field-gap { margin-top: 12px; }
+
+/* Таблицы на узких экранах 320–360 px без обрезания и переносов по буквам */
+.ogbiv-wrap .sk-shirokaya { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 420px) {
+  .ogbiv-wrap .sheets { font-size: 13px; width: 100%; table-layout: auto; }
+  .ogbiv-wrap .sheets th,
+  .ogbiv-wrap .sheets td {
+    padding: 6px 5px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.25;
+  }
+  .ogbiv-row > label { flex: 1 1 140px; }
+  .ogbiv-tab { flex: 1 1 140px; text-align: center; }
+}
+/* Стили страницы «ОГЭ по обществознанию 2027»: только приставка ogobv- */
+.ogobv-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.article .ogobv-tabs .btn { margin: 0; min-height: 44px; padding: 6px 14px; }
+.ogobv-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0 0 12px; }
+.ogobv-lbl { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; margin: 0 0 12px; }
+.ogobv-controls .ogobv-lbl, .ogobv-row .ogobv-lbl { margin: 0; }
+.article label.ogobv-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; margin: 0; cursor: pointer; font-weight: 600; }
+.article label.ogobv-gal input { width: 20px; height: 20px; flex: none; margin: 0; }
+.ogobv-card { margin: 12px 0; padding: 14px; border: 2px solid #121212; border-radius: 6px; background: #fff; }
+.ogobv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin: 0 0 8px; }
+.ogobv-head h3 { margin: 0; font-size: 1.08rem; }
+.ogobv-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #ffe27a; font-size: .85rem; font-weight: 700; margin-left: 6px; }
+.ogobv-part { font-size: .85rem; color: #595959; }
+.ogobv-prompt { margin: 0 0 8px; line-height: 1.48; overflow-wrap: anywhere; }
+.ogobv-text-box { margin: 14px 0 10px; padding: 14px; border-left: 4px solid #b30062; background: #fffdf3; border-radius: 4px; }
+.ogobv-text-box h4 { margin: 0 0 8px; font-size: 1.02rem; }
+.ogobv-text-box p { margin: 0 0 8px; line-height: 1.5; }
+.ogobv-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 8px 0; border: 1px solid #ddd; border-radius: 4px; background: #fff; }
+.article .ogobv-opts { margin: 6px 0 10px; padding-left: 1.5em; }
+.article .ogobv-opts li { margin: 0 0 4px; overflow-wrap: anywhere; }
+.ogobv-hint { margin: 8px 0 10px; }
+.ogobv-hint summary { cursor: pointer; font-weight: 600; color: #444; }
+.ogobv-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 8px; }
+.ogobv-col { flex-direction: column; align-items: stretch; }
+.ogobv-in { min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; width: 100%; max-width: 240px; box-sizing: border-box; }
+.ogobv-area { width: 100%; box-sizing: border-box; min-height: 84px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; }
+.ogobv-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ogobv-res { margin: 10px 0 0; padding: 10px 12px; border-radius: 4px; border-left: 4px solid #121212; background: #f8f8f8; }
+.ogobv-ok { border-color: #1d7a37; background: #dff3e4; }
+.ogobv-err { border-color: #c4183c; background: #fde4e9; }
+.ogobv-sample { border-color: #ffd200; background: #fffdf3; }
+.article .ogobv-steps { margin: 6px 0; padding-left: 1.4em; }
+.article .ogobv-steps li { margin: 0 0 5px; overflow-wrap: anywhere; }
+.ogobv-topics { display: grid; grid-template-columns: 1fr; gap: 4px 12px; margin: 10px 0 12px; }
+@media (min-width: 560px) { .ogobv-topics { grid-template-columns: 1fr 1fr; } }
+
+/* Таблицы на узких экранах 320–360 px: без горизонтальной прокрутки и разрывов слов по буквам */
+.article .ogobv-tbl { width: 100%; table-layout: auto; border-collapse: collapse; font-size: .88rem; }
+.article .ogobv-tbl th, .article .ogobv-tbl td { padding: 6px 6px; white-space: normal; word-break: normal; overflow-wrap: break-word; vertical-align: top; }
+.article .ogobv-tbl th { font-size: .82rem; line-height: 1.25; }
+@media (max-width: 390px) {
+  .article .ogobv-tbl { font-size: .82rem; }
+  .article .ogobv-tbl th, .article .ogobv-tbl td { padding: 5px 4px; }
+}
+/* Стили страницы «ОГЭ по географии 2027». Только приставка .oggev- */
+.oggev-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.oggev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 14px;
+}
+.oggev-bar select {
+  max-width: 100%;
+  padding: 6px 8px;
+  font-size: 15px;
+}
+.oggev-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #b30062;
+  padding: 4px 8px;
+  border: 1px solid #e2cdd8;
+  border-radius: 6px;
+  background: #fff8fc;
+}
+.oggev-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  background: #fff;
+}
+.oggev-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.oggev-head h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.oggev-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  background: #ffe27a;
+  color: #222;
+  padding: 2px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.oggev-part {
+  font-size: 13px;
+  color: #555;
+}
+.oggev-prompt {
+  margin: 6px 0 8px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.oggev-svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 8px 0;
+}
+.oggev-opts {
+  margin: 6px 0 10px 20px;
+  padding: 0;
+}
+.oggev-opts li {
+  margin: 3px 0;
+}
+.oggev-hint {
+  margin: 8px 0;
+  font-size: 14px;
+}
+.oggev-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+.oggev-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+.oggev-lbl {
+  font-size: 14px;
+  font-weight: 600;
+}
+.oggev-in {
+  flex: 1 1 150px;
+  min-width: 120px;
+  padding: 7px 10px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+.oggev-area {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+.oggev-res {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.oggev-ok {
+  background: #edf9ee;
+  border: 1px solid #72b378;
+}
+.oggev-err {
+  background: #fff0f4;
+  border: 1px solid #d46a8e;
+}
+.oggev-sample {
+  background: #fffdf3;
+  border: 1px solid #d9b84f;
+}
+.oggev-steps {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+.oggev-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+.article label.oggev-topic {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+.oggev-topic input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 0;
+}
+.oggev-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.oggev-tbl th,
+.oggev-tbl td {
+  padding: 6px 7px;
+  word-break: normal;
+  overflow-wrap: normal;
+  vertical-align: top;
+}
+.oggev-calc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0;
+}
+.oggev-calc-grid label {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+.oggev-calc-grid input,
+.oggev-calc-grid select {
+  padding: 6px 8px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+.oggev-err-txt {
+  color: #b3003c;
+  font-weight: 600;
+}
+@media (max-width: 400px) {
+  .oggev-card {
+    padding: 10px;
+  }
+  .oggev-tbl {
+    font-size: 12px;
+  }
+  .oggev-tbl th,
+  .oggev-tbl td {
+    padding: 4px 5px;
+  }
+}
+/* Баллы ОГЭ – собственные классы */
+.ogebl-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0; }
+.ogebl-grid > *, .ogebl-card { min-width:0; max-width:100%; box-sizing:border-box; }
+.ogebl-grid label, .ogebl-card label { display:flex; flex-direction:column; min-width:0; gap:5px; }
+.ogebl-grid input, .ogebl-grid select, #ogebal select { width:100%; min-width:0; max-width:100%; box-sizing:border-box; min-height:44px; }
+.ogebl-card { padding:8px; border:1px solid #ccc; border-radius:6px; margin:0; }
+.ogebl-card label { margin-bottom:12px; }
+.ogebl-card legend { font-size:1rem; font-weight:700; }
+.ogebl-details { margin:12px 0; padding:8px 0; max-width:100%; }
+.ogebl-details summary { cursor:pointer; font-weight:700; line-height:1.5; }
+.ogebl-bar { display:flex; position:relative; width:100%; margin:16px 0 3px; min-height:30px; border-radius:6px; overflow:visible; }
+.ogebl-bar span { display:flex; align-items:center; justify-content:center; min-width:0; font-weight:700; color:#121212; }
+.ogebl-color0 { background:#ffd9e6; } .ogebl-color1 { background:#fff3c9; } .ogebl-color2 { background:#cfe3ff; } .ogebl-color3 { background:#d9f2dd; }
+.ogebl-bar i { position:absolute; z-index:1; top:-6px; width:3px; height:42px; transform:translateX(-50%); background:#121212; border:1px solid white; border-radius:2px; }
+.article .ogebl-table { table-layout:fixed; width:100%; min-width:0; max-width:100%; }
+.article .ogebl-table td,.article .ogebl-table th { white-space:normal; overflow-wrap:normal; word-break:normal; padding:6px 7px; }
+.article .ogebl-table th:first-child,.article .ogebl-table td:first-child { width:40%; }
+@media(max-width:390px) { .ogebl-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }.ogebl-card { padding:6px; }.ogebl-card select { font-size:0.92rem; }.article .ogebl-table td,.article .ogebl-table th { padding:5px 4px; font-size:.9rem; } }
+
+@media(max-width:390px) { .ogebl-widegrid { grid-template-columns:minmax(0,1fr); } }
+textarea[id^="ip-f-"] { field-sizing: content; min-height: 4.4em; max-height: 20em; }

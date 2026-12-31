@@ -8,7 +8,8 @@ test('360 тем, 24 на каждый из 15 предметов, заполн�
  assert.equal(TOPICS.length,360);assert.equal(SUBJECTS.length,15);
  for(const s of SUBJECTS)assert.equal(TOPICS.filter(x=>x.subject===s).length,24);
  assert.equal(new Set(TOPICS.map(t=>t.id)).size,360);assert.equal(new Set(TOPICS.map(t=>t.title.toLowerCase())).size,360);
- for(const t of TOPICS){for(const k of ['title','subject','grades','kind','question','goal','tasks','hypothesis','product','check','source','difficulty','object','focus','skill'])assert(t[k],t.title+' '+k);assert(t.tasks.length>=3&&t.tasks.length<=4);assert(t.question.endsWith('?'));assert(t.grades.every(g=>[9,10].includes(g)));assert(KINDS.includes(t.kind));assert(SKILLS.includes(t.skill));}
+ for(const t of TOPICS){for(const k of ['title','subject','grades','kind','question','goal','tasks','hypothesis','product','check','source','difficulty','object','focus','skill'])assert(t[k],t.title+' '+k);assert(t.tasks.length>=3&&t.tasks.length<=4);assert(t.question.endsWith('?'));assert(t.grades.every(g=>[9,10].includes(g)));assert(KINDS.includes(t.kind));assert(SKILLS.includes(t.gruppa));assert(t.aktualnost&&t.polza&&t.metody.length>=2,t.id);}
+ const p=TOPICS.map(t=>t.aktualnost);assert.equal(new Set(p).size,360);
  const tasks=TOPICS.flatMap(t=>t.tasks);assert.equal(new Set(tasks).size,tasks.length);
 });
 test('подбор учитывает все фильтры и сроки',()=>{
