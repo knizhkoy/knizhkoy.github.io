@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проект «Международная Красная книга», 4 класс | Книжкой</title>
+<meta name="description" content="Соберите проект для 4 класса: 40 животных и 12 растений мира по категориям МСОП, карта материков, рассказ на минуту, викторина и готовый PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/krasnaya-kniga-mira/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/krasnaya-kniga-mira/">
+<meta property="og:title" content="Проект «Международная Красная книга», 4 класс">
+<meta property="og:description" content="Соберите проект для 4 класса: 40 животных и 12 растений мира по категориям МСОП, карта материков, рассказ на минуту, викторина и готовый PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-krasnaya-kniga-mira.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Проект «Международная Красная книга», 4 класс","item":"https://xn--f1adebcpk.xn--p1ai/shablony/krasnaya-kniga-mira/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<div id="kkmira">
+  <h1>Проект «Международная Красная книга», 4 класс</h1>
+  <p>Соберите проект по окружающему миру прямо на странице. Выберите редких животных и растения с разных материков, впишите имя и класс, добавьте снимки и скачайте PDF.</p>
+  <p>Сразу к нужному: <a href="#sobrat">собрать проект</a>, <a href="#igra">кто где живёт</a>, <a href="#rasskaz">рассказ на минуту</a>, <a href="#cveta">цвета и буквы</a>, <a href="#materiki">животные по материкам</a>, <a href="#listy">листы для печати</a>.</p>
+
+  <h2 id="sobrat">Собрать проект</h2>
+  <div class="sostav">
+    <div class="km-polya">
+      <label>Имя и фамилия <input id="km-imya" type="text" maxlength="60" value="Коля Смирнов" autocomplete="off"></label>
+      <label>Класс <input id="km-klass" type="text" maxlength="20" value="4 «А»" autocomplete="off"></label>
+      <label>Школа <input id="km-shkola" type="text" maxlength="80" value="Школа № 5" autocomplete="off"></label>
+      <label>Город <input id="km-gorod" type="text" maxlength="40" value="Воронеж" autocomplete="off"></label>
+      <label>Год <input id="km-god" type="text" maxlength="10" value="2027" inputmode="numeric" autocomplete="off"></label>
+      <label>Цвет обложки <select id="km-cvet"><option value="krasnyy">Алый</option><option value="zelenyy">Лесной зелёный</option><option value="siniy">Морской синий</option><option value="yantar">Янтарный</option></select></label>
+    </div>
+
+    <div class="km-knopki">
+      <button type="button" class="btn" id="km-po-materiku">По одному с каждого материка</button>
+    </div>
+
+    <details class="km-detali">
+      <summary>Выбрать виды (от 1 до 8)</summary>
+      <div class="km-detali-vnutri">
+        <div class="km-vidy-spisok" id="km-vidy-box"></div>
+      </div>
+    </details>
+
+    <details class="km-detali">
+      <summary>Поправить тексты и добавить снимки</summary>
+      <div class="km-detali-vnutri">
+        <div id="km-pravki-spisok"></div>
+        <div class="km-polya" style="margin-top:12px">
+          <label>Готовый вывод <select id="km-vyvod-shablon"><option value="0">Образец вывода 1</option><option value="1">Образец вывода 2</option><option value="2">Образец вывода 3</option><option value="3">Образец вывода 4</option><option value="4">Образец вывода 5</option></select></label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:600">Текст вывода
+          <textarea id="km-vyvod" rows="3"></textarea>
+        </label>
+      </div>
+    </details>
+
+    <div class="km-predprosmotr">
+      <div class="km-list-ramka" id="km-view"></div>
+      <div class="km-strelki">
+        <button type="button" class="btn" id="km-prev" aria-label="Предыдущий лист">‹</button>
+        <span id="km-schyot">Лист 1 из 10</span>
+        <button type="button" class="btn" id="km-next" aria-label="Следующий лист">›</button>
+      </div>
+    </div>
+
+    <div class="km-knopki">
+      <button type="button" class="btn primary" id="km-pdf">Скачать PDF</button>
+      <button type="button" class="btn" id="km-txt">Скачать рассказ текстом</button>
+      <button type="button" class="btn" id="km-save">Запомнить на этом устройстве</button>
+      <button type="button" class="btn" id="km-clear">Стереть</button>
+    </div>
+    <p id="km-note" class="km-note" role="status"></p>
+  </div>
+
+  <h2 id="igra">Кто где живёт: викторина</h2>
+  <div class="sostav">
+    <p id="tr-schet"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" hidden></div>
+    <div id="tr-knopki" class="km-knopki"></div>
+  </div>
+
+  <h2 id="rasskaz">Рассказ на минуту</h2>
+  <div class="sostav">
+    <div class="km-polya">
+      <label>Длина рассказа <select id="km-rasskaz-len">
+        <option value="5">5 предложений</option>
+        <option value="8" selected>8 предложений</option>
+        <option value="12">12 предложений</option>
+      </select></label>
+    </div>
+    <p>Любое предложение можно исправить своими словами:</p>
+    <ol id="km-rasskaz-list" class="km-rasskaz-spisok"></ol>
+    <div class="km-knopki">
+      <button type="button" class="btn" id="km-copy">Скопировать рассказ</button>
+    </div>
+  </div>
+
+  <h2 id="chto">Что такое Международная Красная книга</h2>
+  <p>Международная Красная книга – это список редких и исчезающих видов животных, растений и грибов со всей Земли. Его ведёт Международный союз охраны природы (МСОП).</p>
+  <p>У каждого вида в списке указаны научное название, страна обитания, главные угрозы и категория опасности. Так учёные разных стран понимают, кому помощь нужна в первую очередь.</p>
+
+  <h2 id="cveta">Что значат цвета и буквы</h2>
+<ul class="km-cveta">
+    <li style="border-left-color:#222222;background:#e4e4e4"><b>Чёрные.</b> Виды, которые уже исчезли с лица Земли.</li>
+    <li style="border-left-color:#b31217;background:#fde2e2"><b>Красные.</b> Самые редкие виды на грани исчезновения (CR, EN).</li>
+    <li style="border-left-color:#9e6b00;background:#fff4cc"><b>Жёлтые.</b> Уязвимые виды, число которых быстро падает (VU).</li>
+    <li style="border-left-color:#444444;background:#f7f7f7"><b>Белые.</b> Редкие виды, которых всегда было немного.</li>
+    <li style="border-left-color:#666666;background:#ededed"><b>Серые.</b> Малоизученные виды, о которых не хватает данных (DD).</li>
+    <li style="border-left-color:#1d7a37;background:#dff3e4"><b>Зелёные.</b> Виды, которые удалось спасти и восстановить (NT, LC).</li>
+  </ul>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-kody">
+    <thead><tr><th>Код</th><th>Что означает</th></tr></thead>
+    <tbody>
+      <tr><td><b>EX</b></td><td><b>Исчезнувший.</b> На Земле не осталось ни одной живой особи этого вида.</td></tr>
+      <tr><td><b>EW</b></td><td><b>Исчезнувший в дикой природе.</b> В природе вид не встречается, он живёт только в зоопарках и питомниках.</td></tr>
+      <tr><td><b>CR</b></td><td><b>На грани исчезновения.</b> Численность крайне мала, вид может исчезнуть в ближайшее время.</td></tr>
+      <tr><td><b>EN</b></td><td><b>Вымирающий.</b> Очень высокий риск исчезновения в дикой природе.</td></tr>
+      <tr><td><b>VU</b></td><td><b>Уязвимый.</b> Высокий риск исчезновения, численность сокращается.</td></tr>
+      <tr><td><b>NT</b></td><td><b>Близкий к уязвимому.</b> Пока не под угрозой, но может стать уязвимым без охраны.</td></tr>
+      <tr><td><b>LC</b></td><td><b>Вызывающий наименьшие опасения.</b> Сейчас виду почти не грозит исчезновение.</td></tr>
+      <tr><td><b>DD</b></td><td><b>Недостаточно данных.</b> Учёным пока не хватает наблюдений для точной оценки.</td></tr>
+      <tr><td><b>NE</b></td><td><b>Не оценён.</b> Специалисты МСОП ещё не проводили оценку этого вида.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="shagi">Как сделать проект: 6 шагов</h2>
+  <ol>
+    <li>Выберите 4–8 видов с разных материков (или нажмите кнопку «По одному с каждого материка»).</li>
+    <li>Впишите имя, класс, школу и город.</li>
+    <li>Проверьте карту-схему: на ней каждый вид отмечен своей цифрой.</li>
+    <li>Добавьте свои снимки или оставьте рамку «Нарисуй или наклей фото».</li>
+    <li>Выберите готовый вывод или напишите свой.</li>
+    <li>Скачайте PDF, распечатайте листы и соберите их в папку.</li>
+  </ol>
+
+  <h2 id="materiki">Животные по материкам</h2>
+  <p>В каталоге 40 животных со всех шести материков. На каждом материке представлено не меньше четырёх видов.</p>
+  <h3>Евразия (9)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-spisok">
+    <thead><tr><th>Вид и страна</th><th>Статус МСОП</th></tr></thead>
+    <tbody>
+      <tr><td><b>Большая панда</b><br>Китай</td><td>VU (2016 г.)</td></tr>
+      <tr><td><b>Борнейский орангутан</b><br>Индонезия</td><td>CR (2016 г.)</td></tr>
+      <tr><td><b>Красная (малая) панда</b><br>Непал, Индия, Китай</td><td>EN (2015 г.)</td></tr>
+      <tr><td><b>Индийский (азиатский) слон</b><br>Индия, Китай, Индонезия</td><td>EN (2019 г.)</td></tr>
+      <tr><td><b>Яванский носорог</b><br>Индонезия</td><td>CR (2020 г.)</td></tr>
+      <tr><td><b>Пиренейская рысь</b><br>Испания, Португалия</td><td>VU (2024 г.)</td></tr>
+      <tr><td><b>Лошадь Пржевальского</b><br>Монголия, Китай, Казахстан</td><td>EN (2011 г.)</td></tr>
+      <tr><td><b>Гавиал</b><br>Индия, Непал</td><td>CR (2017 г.)</td></tr>
+      <tr><td><b>Комодский варан</b><br>Индонезия</td><td>EN (2021 г.)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Африка (8)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-spisok">
+    <thead><tr><th>Вид и страна</th><th>Статус МСОП</th></tr></thead>
+    <tbody>
+      <tr><td><b>Чёрный носорог</b><br>Намибия, Кения, ЮАР</td><td>CR (2020 г.)</td></tr>
+      <tr><td><b>Горная горилла</b><br>Уганда, Руанда, ДР Конго</td><td>EN (2018 г.)</td></tr>
+      <tr><td><b>Африканский саванный слон</b><br>Ботсвана, Танзания, Кения, Зимбабве</td><td>EN (2021 г.)</td></tr>
+      <tr><td><b>Африканский пингвин</b><br>ЮАР, Намибия</td><td>CR (2024 г.)</td></tr>
+      <tr><td><b>Гепард</b><br>Намибия, Ботсвана, Кения, Танзания</td><td>VU (2021 г.)</td></tr>
+      <tr><td><b>Жираф</b><br>Кения, Танзания, Намибия, ЮАР</td><td>VU (2016 г.)</td></tr>
+      <tr><td><b>Окапи</b><br>ДР Конго</td><td>EN (2015 г.)</td></tr>
+      <tr><td><b>Гиеновидная собака</b><br>Ботсвана, Зимбабве, Танзания, ЮАР</td><td>EN (2012 г.)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Северная Америка (7)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-spisok">
+    <thead><tr><th>Вид и страна</th><th>Статус МСОП</th></tr></thead>
+    <tbody>
+      <tr><td><b>Калифорнийский кондор</b><br>США, Мексика</td><td>CR (2020 г.)</td></tr>
+      <tr><td><b>Вакита</b><br>Мексика</td><td>CR (2022 г.)</td></tr>
+      <tr><td><b>Американский журавль</b><br>США, Канада</td><td>EN (2020 г.)</td></tr>
+      <tr><td><b>Черноногий хорёк</b><br>США, Мексика</td><td>EN (2015 г.)</td></tr>
+      <tr><td><b>Аксолотль</b><br>Мексика</td><td>CR (2019 г.)</td></tr>
+      <tr><td><b>Белоголовый орлан</b><br>США, Канада</td><td>LC (2016 г.)</td></tr>
+      <tr><td><b>Американский ламантин</b><br>США, Мексика</td><td>VU (2024 г.)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Южная Америка (6)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-spisok">
+    <thead><tr><th>Вид и страна</th><th>Статус МСОП</th></tr></thead>
+    <tbody>
+      <tr><td><b>Гиацинтовый ара</b><br>Бразилия, Боливия</td><td>VU (2016 г.)</td></tr>
+      <tr><td><b>Золотистый львиный тамарин</b><br>Бразилия</td><td>EN (2021 г.)</td></tr>
+      <tr><td><b>Очковый медведь</b><br>Перу, Боливия, Эквадор, Колумбия</td><td>VU (2016 г.)</td></tr>
+      <tr><td><b>Амазонский речной дельфин</b><br>Бразилия, Перу, Колумбия, Венесуэла</td><td>EN (2018 г.)</td></tr>
+      <tr><td><b>Гигантский броненосец</b><br>Бразилия, Перу, Боливия, Аргентина</td><td>VU (2014 г.)</td></tr>
+      <tr><td><b>Морская игуана</b><br>Эквадор</td><td>VU (2020 г.)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Австралия и Океания (6)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-spisok">
+    <thead><tr><th>Вид и страна</th><th>Статус МСОП</th></tr></thead>
+    <tbody>
+      <tr><td><b>Коала</b><br>Австралия</td><td>VU (2016 г.)</td></tr>
+      <tr><td><b>Тасманийский дьявол</b><br>Австралия</td><td>EN (2008 г.)</td></tr>
+      <tr><td><b>Утконос</b><br>Австралия</td><td>NT (2016 г.)</td></tr>
+      <tr><td><b>Какапо (совиный попугай)</b><br>Новая Зеландия</td><td>CR (2018 г.)</td></tr>
+      <tr><td><b>Северный бурый киви</b><br>Новая Зеландия</td><td>VU (2017 г.)</td></tr>
+      <tr><td><b>Квокка</b><br>Австралия</td><td>VU (2016 г.)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Антарктида (4)</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-spisok">
+    <thead><tr><th>Вид и страна</th><th>Статус МСОП</th></tr></thead>
+    <tbody>
+      <tr><td><b>Императорский пингвин</b><br>Антарктида</td><td>EN (2026 г.)</td></tr>
+      <tr><td><b>Синий кит</b><br>Южный океан</td><td>EN (2018 г.)</td></tr>
+      <tr><td><b>Горбатый кит</b><br>Южный океан</td><td>LC (2018 г.)</td></tr>
+      <tr><td><b>Странствующий альбатрос</b><br>Южный океан</td><td>VU (2018 г.)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="rasteniya">Редкие растения мира</h2>
+  <p>В каталоге 12 растений из Красного списка МСОП. В Антарктиде цветковых растений с охранным статусом МСОП нет, поэтому в таблице представлены пять материков.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica km-spisok">
+    <thead><tr><th>Растение и страна</th><th>Статус МСОП</th></tr></thead>
+    <tbody>
+      <tr><td><b>Баобаб Грандидье</b> (Африка)<br>Мадагаскар</td><td>EN (2016 г.)</td></tr>
+      <tr><td><b>Драконово дерево</b> (Африка)<br>Марокко, Канарские острова</td><td>EN (2021 г.)</td></tr>
+      <tr><td><b>Драцена киноварно-красная</b> (Евразия)<br>Йемен</td><td>VU (2004 г.)</td></tr>
+      <tr><td><b>Кедр ливанский</b> (Евразия)<br>Ливан, Турция, Сирия</td><td>VU (2013 г.)</td></tr>
+      <tr><td><b>Гинкго двулопастный</b> (Евразия)<br>Китай</td><td>EN (1998 г.)</td></tr>
+      <tr><td><b>Метасеквойя</b> (Евразия)<br>Китай</td><td>EN (2013 г.)</td></tr>
+      <tr><td><b>Секвойя вечнозелёная</b> (Сев. Америка)<br>США</td><td>EN (2013 г.)</td></tr>
+      <tr><td><b>Секвойядендрон гигантский</b> (Сев. Америка)<br>США</td><td>EN (2013 г.)</td></tr>
+      <tr><td><b>Венерина мухоловка</b> (Сев. Америка)<br>США</td><td>VU (2000 г.)</td></tr>
+      <tr><td><b>Араукария чилийская</b> (Юж. Америка)<br>Чили, Аргентина</td><td>EN (2013 г.)</td></tr>
+      <tr><td><b>Бертолетия (бразильский орех)</b> (Юж. Америка)<br>Бразилия, Боливия, Перу</td><td>VU (1998 г.)</td></tr>
+      <tr><td><b>Воллемия благородная</b> (Австралия)<br>Австралия</td><td>CR (2011 г.)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="luchshe">Кому стало лучше</h2>
+  <p>Охрана природы работает: есть виды, численность которых удалось увеличить благодаря заповедникам, запрету охоты и питомникам.</p>
+  <ul>
+    <li><b>Горная горилла</b> (EN, 2018 г.) – Созданы охраняемые парки и работают ветеринары. Горилл стало больше тысячи, и в 2018 году их перевели из CR в EN.</li>
+    <li><b>Большая панда</b> (VU, 2016 г.) – Китай создал десятки заповедников и посадил новые леса. Теперь две трети диких панд живут в заповедниках, и вид уже не вымирающий.</li>
+    <li><b>Пиренейская рысь</b> (VU, 2024 г.) – Рысей выращивали в питомниках и выпускали на волю. В 2024 году статус улучшили с EN до VU.</li>
+    <li><b>Лошадь Пржевальского</b> (EN, 2011 г.) – Вид спасли в зоопарках и вернули в степи Монголии и Казахстана. Статус сменили с EW на CR, а потом на EN.</li>
+    <li><b>Белоголовый орлан</b> (LC, 2016 г.) – После запрета ядохимиката ДДТ и строгой охраны гнёзд численность орланов выросла в десятки раз.</li>
+    <li><b>Горбатый кит</b> (LC, 2018 г.) – Охрана и запрет промысла позволили численности уверенно вырасти до безопасного уровня LC.</li>
+  </ul>
+
+  <h2 id="otlichie">Чем отличается от Красной книги России</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets km-tablica">
+    <thead><tr><th>Признак</th><th>Сравнение</th></tr></thead>
+    <tbody>
+      <tr><td>Территория</td><td>Международная охватывает всю планету, а российская – только Россию.</td></tr>
+      <tr><td>Кто ведёт</td><td>Международную ведёт МСОП, российскую – государственные органы охраны природы.</td></tr>
+      <tr><td>Коды статуса</td><td>В международной используют латинские коды EX, EW, CR, EN, VU, NT, LC.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="vyvody">Что написать в выводе: 5 образцов</h2>
+  <ol>
+    <li>Работая над проектом, я понял, что редкие животные и растения есть на каждом материке. Их нужно беречь всем странам вместе. Даже небольшая помощь природе важна.</li>
+    <li>Мне особенно запомнилась история большой панды и пиренейской рыси. Когда люди создают заповедники и не мешают животным, их число снова растёт. Значит, природу можно спасти.</li>
+    <li>Я узнал, что в Международной Красной книге у каждого вида есть свой статус и год оценки. Многие виды исчезают из-за вырубки лесов и загрязнения воды. Мы можем не мусорить и беречь деревья.</li>
+    <li>Оказывается, редкими бывают не только огромные киты и слоны, но и маленькая венерина мухоловка или крошечная вакита. Каждый вид нужен природе. Если исчезнет один, станет труднее другим.</li>
+    <li>В этом проекте я изучил животных и растения разных материков. Больше всего меня удивил аксолотль, который умеет отращивать лапки. Я хочу больше узнавать о природе и рассказывать о ней друзьям.</li>
+  </ol>
+
+  <h2 id="kak-rasskazat">Как рассказать проект классу</h2>
+  <ul>
+    <li>Начните с названия и скажите, зачем люди придумали Красную книгу.</li>
+    <li>Покажите карту и назовите материки, о которых пойдёт речь.</li>
+    <li>Расскажите подробно о 1–2 видах, которые вас больше всего удивили.</li>
+    <li>Упомяните один хороший пример, когда численность вида удалось спасти.</li>
+    <li>Закончите коротким выводом о том, как школьники могут помогать природе.</li>
+  </ul>
+
+  <h2 id="oshibki">Частые ошибки</h2>
+  <ul>
+    <li>Пишут про животных только одного материка, хотя проект посвящён всему миру.</li>
+    <li>Смешивают Красную книгу России и Международный красный список МСОП.</li>
+    <li>Ставят старый охранный статус, не проверяя год оценки.</li>
+    <li>Читают длинный текст с листа вместо живого рассказа на одну минуту.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Скачайте готовый проект, пустые страницы со строчками, карточки животных, карту материков, титульный лист или викторину с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="krasnaya-kniga-mira-gotovyy-proekt"><a href="krasnaya-kniga-mira-gotovyy-proekt.pdf" download><img src="krasnaya-kniga-mira-gotovyy-proekt.webp" width="480" height="679" alt="Готовый проект «Международная Красная книга», 8 листов: обложка, карта материков, четыре редких вида, вывод и источники" loading="lazy"><span>Готовый проект, 8 страниц</span></a></li>
+    <li id="krasnaya-kniga-mira-pustye-stranicy"><a href="krasnaya-kniga-mira-pustye-stranicy.pdf" download><img src="krasnaya-kniga-mira-pustye-stranicy.webp" width="480" height="679" alt="Пустые страницы видов со строчками: бланки животного и растения с рамкой для рисунка и строчками" loading="lazy"><span>Пустые страницы со строчками</span></a></li>
+    <li id="krasnaya-kniga-mira-kartochki-12"><a href="krasnaya-kniga-mira-kartochki-12.pdf" download><img src="krasnaya-kniga-mira-kartochki-12.webp" width="480" height="679" alt="Карточки 12 редких животных мира: двенадцать карточек для вырезания с кратким рассказом и статусом МСОП" loading="lazy"><span>Карточки 12 животных</span></a></li>
+    <li id="krasnaya-kniga-mira-karta-materikov"><a href="krasnaya-kniga-mira-karta-materikov.pdf" download><img src="krasnaya-kniga-mira-karta-materikov.webp" width="480" height="679" alt="Карта материков для меток и таблица видов: схема шести материков и таблица для заполнения" loading="lazy"><span>Карта материков для меток</span></a></li>
+    <li id="krasnaya-kniga-mira-titulnyy-list"><a href="krasnaya-kniga-mira-titulnyy-list.pdf" download><img src="krasnaya-kniga-mira-titulnyy-list.webp" width="480" height="679" alt="Титульный лист проекта «Международная Красная книга»: обложка для проекта с местом под рисунок и полями для имени и класса" loading="lazy"><span>Титульный лист проекта</span></a></li>
+    <li id="krasnaya-kniga-mira-viktorina"><a href="krasnaya-kniga-mira-viktorina.pdf" download><img src="krasnaya-kniga-mira-viktorina.webp" width="480" height="679" alt="Викторина «Кто где живёт» с ответами: десять вопросов с вариантами А–Г и отдельный лист с ответами" loading="lazy"><span>Викторина с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Зачем вообще придумали Международную Красную книгу?</h3>
+  <p>Чтобы все страны знали, кому нужна срочная защита, и объединяли усилия.</p>
+  <h3>Кто составляет этот список?</h3>
+  <p>Международный союз охраны природы (МСОП) вместе с учёными из разных стран.</p>
+  <h3>Почему книга называется красной?</h3>
+  <p>Красный цвет предупреждает об опасности, как сигнал светофора.</p>
+  <h3>Какие животные тебе больше всего запомнились?</h3>
+  <p>Назови 1–2 вида из своего проекта и скажи, чем они тебя удивили.</p>
+  <h3>Почему животные и растения становятся редкими?</h3>
+  <p>Чаще всего из-за вырубки лесов, загрязнения воды, пожаров и браконьерства.</p>
+  <h3>Что значит статус CR?</h3>
+  <p>«На грани исчезновения» – таких животных или растений осталось крайне мало.</p>
+  <h3>Есть ли виды, которым уже стало лучше?</h3>
+  <p>Да! Например, большая панда, пиренейская рысь, горная горилла, лошадь Пржевальского, белоголовый орлан и горбатый кит.</p>
+  <h3>Чем Международная Красная книга отличается от Красной книги России?</h3>
+  <p>Международная собирает виды со всей Земли, а российская – те, что живут в нашей стране.</p>
+  <h3>Откуда ты брал данные для проекта?</h3>
+  <p>Из Красного списка МСОП, энциклопедий о природе и научно-популярных книг.</p>
+  <h3>Как школьник может помочь природе?</h3>
+  <p>Не мусорить, беречь воду и бумагу, не рвать редкие цветы и не пугать птиц.</p>
+
+  <p>Рядом: <a href="../proekt-krasnaya-kniga/">Проект «Красная книга», 2 класс</a>, <a href="../krasnaya-kniga/">Красная книга</a>, <a href="../strany-mira-proekt/">Страны мира: проект</a>.</p>
+  <div class="cta">
+    <p>Поделитесь страницей с родителями и одноклассниками, которым нужен готовый проект к уроку окружающего мира.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kkmira-stranica.js"></script>
+</body>
+</html>

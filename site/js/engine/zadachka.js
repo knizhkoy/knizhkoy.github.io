@@ -4,6 +4,8 @@ import { goal } from '../stats.js';
 export const sluch = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 export const vybor = (a) => a[Math.floor(Math.random() * a.length)];
 let igral = false; export const schitaem = (igra) => { if (!igral) { igral = true; goal('play', { igra }); } };
+/** Списки с годами сразу ставят текущий год, если он в списке есть. */
+export const godSeychas = (...ids) => { const god = String(new Date().getFullYear()); for (const id of ids) { const el = document.getElementById(id); if ([...(el?.options ?? [])].some((o) => o.value === god)) el.value = god; } return god; };
 export function zadachka(el, igra, novaya, podskazka = '') {
   el.innerHTML = `<p class="sk-schet"></p><div class="sk-vopros"></div><form class="sostav-poisk"><label>Ваш ответ${podskazka ? ` <span class="hint">${podskazka}</span>` : ''} <input type="text" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><button class="btn primary">Проверить</button></form><p class="sk-itog" role="status"></p><div class="sk-razbor" hidden></div><p class="sostav-knopki"><button type="button" class="btn" data-k="razbor">Показать решение</button> <button type="button" class="btn" data-k="dalshe">Другая задача</button></p>`;
   const q = (s) => el.querySelector(s); const pole = q('input'); const itog = q('.sk-itog'); const razbor = q('.sk-razbor'); let z; let verno = 0; let vsego = 0; let schitana = false;

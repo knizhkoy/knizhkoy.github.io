@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор УСН 2026–2027: доходы 6 % и 15 % | Книжкой</title>
+<meta name="description" content="Онлайн-расчёт налога УСН за 2026 и 2027 годы по кварталам: ставки 6 % и 15 %, минимальный налог 1 %, вычет взносов, порог НДС 20 млн руб. и календарь сроков.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-usn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-usn/">
+<meta property="og:title" content="Калькулятор УСН 2026–2027: доходы 6 % и 15 %">
+<meta property="og:description" content="Онлайн-расчёт налога УСН за 2026 и 2027 годы по кварталам: ставки 6 % и 15 %, минимальный налог 1 %, вычет взносов, порог НДС 20 млн руб. и календарь сроков.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-usn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор УСН 2026–2027: доходы 6 % и доходы минус расходы 15 %","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-usn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор УСН 2026–2027: доходы 6 % и доходы минус расходы 15 %</h1>
+  <p>Посчитайте авансы и годовой налог на упрощённой системе налогообложения для ИП и ООО, сравните режимы 6 % и 15 % и проверьте, появляется ли НДС. Все суммы считаются в браузере и никуда не отправляются.</p>
+  <p>Сразу к нужному: <a href="#raschet">расчёт за год</a>, <a href="#sravnenie">6 % или 15 %</a>, <a href="#usn-nds">появится ли НДС</a>, <a href="#kalendar">календарь</a>, <a href="#trenazher">проверьте себя</a>, <a href="#limity">лимиты 2026–2027</a>, <a href="#listy">листы для печати</a>.</p>
+  <div id="usn">
+  <h2 id="raschet">1. Налог за год по кварталам</h2>
+  <div class="sostav">
+    <div class="us-polya us-polya-2">
+      <label>Год <select id="us-god"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
+      <label>Кто платит <select id="us-vid"><option value="ip" selected>ИП</option><option value="ooo">ООО</option></select></label>
+      <label>Объект <select id="us-obyekt"><option value="dohody" selected>Доходы (6 %)</option><option value="dr">Доходы минус расходы (15 %)</option></select></label>
+      <label id="us-st-wrap">Ставка, % <input id="us-stavka" type="text" inputmode="decimal" maxlength="10" value="6"></label>
+    </div>
+    <label class="us-gal"><input id="us-rab" type="checkbox"> Есть наёмные работники</label>
+    <div class="us-polya us-polya-2">
+      <label>Доход за год, руб. <input id="us-d-god" type="text" inputmode="decimal" maxlength="20" value="2400000"></label>
+      <label id="us-r-god-wrap" class="us-hidden">Расходы за год, руб. <input id="us-r-god" type="text" inputmode="decimal" maxlength="20" value="1200000"></label>
+      <label>Взносы за год, руб. <input id="us-v-god" type="text" inputmode="decimal" maxlength="20" value="57390"></label>
+    </div>
+    <details class="us-kvartaly" id="us-kv-details">
+      <summary>Указать суммы отдельно по кварталам</summary>
+      <div class="us-kv-grid">
+        <div class="us-kv-blok"><h4>I квартал</h4>
+          <label>Доход <input id="us-d1" type="text" inputmode="decimal" maxlength="20" value="600000"></label>
+          <label id="us-r1-wrap" class="us-hidden">Расходы <input id="us-r1" type="text" inputmode="decimal" maxlength="20" value="300000"></label>
+          <label>Взносы <input id="us-v1" type="text" inputmode="decimal" maxlength="20" value="14348"></label>
+        </div>
+        <div class="us-kv-blok"><h4>II квартал</h4>
+          <label>Доход <input id="us-d2" type="text" inputmode="decimal" maxlength="20" value="600000"></label>
+          <label id="us-r2-wrap" class="us-hidden">Расходы <input id="us-r2" type="text" inputmode="decimal" maxlength="20" value="300000"></label>
+          <label>Взносы <input id="us-v2" type="text" inputmode="decimal" maxlength="20" value="14348"></label>
+        </div>
+        <div class="us-kv-blok"><h4>III квартал</h4>
+          <label>Доход <input id="us-d3" type="text" inputmode="decimal" maxlength="20" value="600000"></label>
+          <label id="us-r3-wrap" class="us-hidden">Расходы <input id="us-r3" type="text" inputmode="decimal" maxlength="20" value="300000"></label>
+          <label>Взносы <input id="us-v3" type="text" inputmode="decimal" maxlength="20" value="14347"></label>
+        </div>
+        <div class="us-kv-blok"><h4>IV квартал</h4>
+          <label>Доход <input id="us-d4" type="text" inputmode="decimal" maxlength="20" value="600000"></label>
+          <label id="us-r4-wrap" class="us-hidden">Расходы <input id="us-r4" type="text" inputmode="decimal" maxlength="20" value="300000"></label>
+          <label>Взносы <input id="us-v4" type="text" inputmode="decimal" maxlength="20" value="14347"></label>
+        </div>
+      </div>
+    </details>
+    <div id="us-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="sravnenie">2. Сравнение: 6 % или 15 %</h2>
+  <div class="sostav">
+    <div class="us-polya us-polya-2">
+      <label>Год <select id="us-sr-god"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
+      <label>Доход за год, руб. <input id="us-sr-d" type="text" inputmode="decimal" maxlength="20" value="3000000"></label>
+      <label>Расходы за год, руб. <input id="us-sr-r" type="text" inputmode="decimal" maxlength="20" value="2100000"></label>
+      <label>Взносы за год, руб. <input id="us-sr-v" type="text" inputmode="decimal" maxlength="20" value="57390"></label>
+    </div>
+    <label class="us-gal"><input id="us-sr-rab" type="checkbox"> Есть наёмные работники</label>
+    <div id="us-sr-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="usn-nds">3. Появится ли НДС на УСН</h2>
+  <div class="sostav">
+    <div class="us-polya us-polya-2">
+      <label>Год расчёта <select id="us-nds-god"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
+      <label>Доход прошлого года, руб. <input id="us-nds-p" type="text" inputmode="decimal" maxlength="20" value="18000000"></label>
+      <label>Доход этого года, руб. <input id="us-nds-t" type="text" inputmode="decimal" maxlength="20" value="22000000"></label>
+    </div>
+    <div id="us-nds-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="kalendar">4. Календарь платежей</h2>
+  <div class="sostav">
+    <div class="us-polya us-polya-2">
+      <label>Год <select id="us-kal-god"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
+      <label>Кто платит <select id="us-kal-vid"><option value="ip" selected>ИП</option><option value="ooo">ООО</option></select></label>
+    </div>
+    <div id="us-kal-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="trenazher">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="us-tren"></div>
+  </div>
+  </div>
+  <h2 id="formuly">Формулы и два расчёта</h2>
+  <p>На объекте «Доходы» налог считают так: доход · 6 % − страховые взносы. ИП без работников вычитает взносы полностью (до 100 %), а ИП с работниками и ООО – не больше половины налога (п. 3.1 ст. 346.21 НК РФ).</p>
+  <p>На объекте «Доходы минус расходы» налог равен (доход − расход − взносы) · 15 %. В конце года сравнивают эту сумму с минимальным налогом 1 % от доходов и платят большую (п. 6 ст. 346.18 НК РФ).</p>
+  <ol>
+    <li>Коля работает как ИП без работников на УСН 6 %. За 2026 год он получил 2 400 000 руб. и учёл фиксированные взносы 57 390 руб. Налог до вычета = 144 000 руб. К уплате за год = 144 000 − 57 390 = 86 610 руб.</li>
+    <li>У Лены УСН 15 %, доход 2 000 000 руб., подтверждённые расходы 1 920 000 руб. Налог 15 % от разницы = 80 000 · 0,15 = 12 000 руб. Минимальный налог 1 % = 20 000 руб. К уплате = 20 000 руб.</li>
+  </ol>
+  <h2 id="limity">Пределы, дефляторы и ставки по годам</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets us-tabl">
+    <thead><tr><th>Показатель</th><th>2026 год</th><th>2027 год</th></tr></thead>
+    <tbody>
+      <tr><td>Коэффициент-дефлятор</td><td>1,090</td><td>1,153</td></tr>
+      <tr><td>Лимит доходов УСН</td><td>490,5 млн руб.</td><td>518,85 млн руб.</td></tr>
+      <tr><td>Лимит стоимости ОС</td><td>218 млн руб.</td><td>230,6 млн руб.</td></tr>
+      <tr><td>Средняя численность</td><td>130 человек</td><td>130 человек</td></tr>
+      <tr><td>Порог освобождения от НДС</td><td>20 млн руб.</td><td>20 млн руб.</td></tr>
+      <tr><td>Предел ставки НДС 5 %</td><td>272,5 млн руб.</td><td>288,25 млн руб.</td></tr>
+      <tr><td>Предел ставки НДС 7 %</td><td>490,5 млн руб.</td><td>518,85 млн руб.</td></tr>
+      <tr><td>Фикс. взносы ИП</td><td>57 390 руб.</td><td>61 154 руб.</td></tr>
+      <tr><td>Максимум взноса 1 % ИП</td><td>321 818 руб.</td><td>342 923 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Порог освобождения от НДС 20 млн руб. сохранён на 2027–2029 годы Федеральным законом от 04.07.2026 № 228-ФЗ. Ставку 5 % с начала 2027 года можно брать, если доход за 2026 год не выше 272,5&nbsp;млн&nbsp;руб.; за сам 2027 год предел 288,25&nbsp;млн&nbsp;руб. С 2026 года перечень расходов на УСН «Доходы минус расходы» стал открытым (подп. 45 п. 1 ст. 346.16 НК РФ).</p>
+  <h2 id="sroki-tab">Сроки уплаты и уведомлений</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets us-tabl">
+    <thead><tr><th>Событие</th><th>За 2026 год</th><th>За 2027 год</th></tr></thead>
+    <tbody>
+      <tr><td>Аванс за I квартал</td><td>28.04.2026</td><td>28.04.2027</td></tr>
+      <tr><td>Аванс за полугодие</td><td>28.07.2026</td><td>28.07.2027</td></tr>
+      <tr><td>Аванс за 9 месяцев</td><td>28.10.2026</td><td>28.10.2027</td></tr>
+      <tr><td>Фикс. взносы ИП</td><td>28.12.2026</td><td>28.12.2027</td></tr>
+      <tr><td>Год для ООО</td><td>29.03.2027</td><td>28.03.2028</td></tr>
+      <tr><td>Год для ИП</td><td>28.04.2027</td><td>28.04.2028</td></tr>
+      <tr><td>Взнос 1 % ИП</td><td>01.07.2027</td><td>03.07.2028</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="vznosy">Как уменьшить налог на взносы</h2>
+  <p>ИП без работников на объекте «Доходы» может уменьшить авансы и годовой налог на всю сумму взносов за себя (фиксированных и 1 % свыше 300 000 руб.). ООО и ИП с работниками уменьшают налог не больше чем на 50 %. На объекте «Доходы минус расходы» взносы включаются в расходы.</p>
+  <h2 id="nds-prosto">НДС на УСН простыми словами</h2>
+  <p>Если доход прошлого и текущего года не превышает 20 млн руб., платить НДС не нужно. При превышении можно выбрать специальную ставку 5 % или 7 % без вычета входного НДС либо общую ставку 22 % с правом на вычет.</p>
+  <h2 id="min-nalog">Минимальный налог и убыток</h2>
+  <p>Минимальный налог 1 % действует только на объекте «Доходы минус расходы» и только по итогам года. Если получился убыток, платят 1 % от доходов, а убыток можно переносить на будущие годы до 10 лет (п. 7 ст. 346.18 НК РФ).</p>
+  <h2 id="poterya">Когда право на УСН теряется</h2>
+  <p>Право на УСН утрачивается с 1-го числа месяца, в котором доход превысил 490,5 млн руб. в 2026 году (518,85 млн руб. в 2027 году), остаточная стоимость основных средств превысила лимит или средняя численность работников стала больше 130 человек (п. 4 ст. 346.13 НК РФ).</p>
+  <h2 id="oshibki">Частые ошибки</h2>
+  <ul>
+    <li><b>Считать каждый квартал отдельно.</b> Авансы на УСН считают нарастающим итогом: за I квартал, полугодие, 9 месяцев и год, а затем вычитают уже исчисленные ранее авансы.</li>
+    <li><b>Уменьшать налог ООО или ИП с работниками больше чем на 50 %.</b> На объекте «Доходы» вычет взносов ограничен половиной налога. Полный вычет до 100 % доступен только ИП без работников.</li>
+    <li><b>Забывать о минимальном налоге 1 % при убытке.</b> На объекте «Доходы минус расходы» даже при убыточном годе платят 1 % от всех полученных доходов.</li>
+    <li><b>Брать порог НДС 15 млн руб. для 2027 года.</b> Законом от 04.07.2026 № 228-ФЗ порог освобождения от НДС оставлен на уровне 20 млн руб. до 2029 года.</li>
+    <li><b>Путать срок уплаты годового налога ИП и ООО.</b> Организации платят годовой налог до 28 марта, а ИП до 28 апреля (с переносом, если дата выпала на выходной).</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-usn-uchet-dohodov"><a href="kalkulyator-usn-uchet-dohodov.pdf" download><img src="kalkulyator-usn-uchet-dohodov.webp" width="480" height="679" alt="Учёт доходов по месяцам (УСН 6 %): таблица доходов и взносов по месяцам с итогом за год" loading="lazy"><span>Таблица учёта доходов по месяцам</span></a></li>
+    <li id="kalkulyator-usn-kudir-prostaya"><a href="kalkulyator-usn-kudir-prostaya.pdf" download><img src="kalkulyator-usn-kudir-prostaya.webp" width="480" height="679" alt="Учёт доходов и расходов (УСН 15 %): квартальная таблица доходов, расходов, взносов и налога" loading="lazy"><span>Учёт доходов и расходов по кварталам</span></a></li>
+    <li id="kalkulyator-usn-kalendar-platezhey"><a href="kalkulyator-usn-kalendar-platezhey.pdf" download><img src="kalkulyator-usn-kalendar-platezhey.webp" width="480" height="679" alt="Календарь платежей УСН 2026–2027: сроки уведомлений, авансов, декларации и взносов ИП и ООО" loading="lazy"><span>Календарь платежей с уведомлениями</span></a></li>
+    <li id="kalkulyator-usn-pamyatka-porogi"><a href="kalkulyator-usn-pamyatka-porogi.pdf" download><img src="kalkulyator-usn-pamyatka-porogi.webp" width="480" height="679" alt="Памятка по порогам и ставкам УСН 2026–2027: дефляторы, лимиты доходов, порог НДС 20 млн и взносы ИП" loading="lazy"><span>Памятка: пороги, ставки и взносы</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли уменьшить налог УСН 6 % до нуля?</h3>
+  <p>Да, если вы ИП без работников и страховые взносы не меньше исчисленного налога.</p>
+  <h3>Нужно ли платить НДС при доходе 18 млн руб. в 2027 году?</h3>
+  <p>Нет, порог освобождения от НДС на 2027 год сохранён на уровне 20 млн руб.</p>
+  <h3>Когда подают уведомление об авансе?</h3>
+  <p>До 25-го числа месяца после окончания квартала, с переносом на понедельник при попадании на выходной.</p>
+  <h3>Чем отличается минимальный налог от обычного?</h3>
+  <p>Он равен 1 % от всех доходов и платится по итогам года на УСН 15 %, если обычный налог получился меньше.</p>
+  <h3>Отменяли ли повышенные ставки УСН 8 % и 20 %?</h3>
+  <p>Да, с 2025 года действуют базовые ставки 6 % и 15 % вплоть до предельного лимита доходов.</p>
+  <h3>Можно ли сменить объект с 6 % на 15 % в середине года?</h3>
+  <p>Нет, объект налогообложения меняют только с начала нового календарного года по уведомлению до 31 декабря.</p>
+  <h3>Какие расходы можно учесть на УСН 15 % с 2026 года?</h3>
+  <p>Перечень расходов открыт: учитываются экономически оправданные и документально подтверждённые затраты по правилам главы 25 НК РФ.</p>
+  <h3>Обязан ли ИП платить фиксированные взносы без дохода?</h3>
+  <p>Да, фиксированная сумма начисляется за весь период регистрации ИП, кроме отдельных льготных периодов.</p>
+  <h3>Как проверить, не пора ли переходить на ОСНО?</h3>
+  <p>Сверяйте доход нарастающим итогом, стоимость основных средств и численность сотрудников с лимитами года.</p>
+  <h3>Куда отправляются числа из полей?</h3>
+  <p>Никуда. Расчёт идёт только в вашем браузере; точную сумму налога проверяйте в личном кабинете налоговой.</p>
+  <p>Рядом: <a href="../kalkulyator-patenta/">калькулятор патента ИП 2027</a>, <a href="../kalkulyator-nalogov/">калькулятор налогов 2026–2027</a>, <a href="../kalkulyator-vznosov-ip/">Калькулятор взносов ИП</a>, <a href="../peni-po-nalogam/">Пени по налогам</a>, <a href="../kalkulyator-nds/">Калькулятор НДС</a>, <a href="../kalkulyator-ndfl/">Калькулятор НДФЛ</a>.</p>
+  <div class="cta">
+    <p>Отправьте страницу коллеге или предпринимателю, которому нужен расчёт УСН на 2026–2027 годы.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/usn-stranica.js"></script>
+</body>
+</html>

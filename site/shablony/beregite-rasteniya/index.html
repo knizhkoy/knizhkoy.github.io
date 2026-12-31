@@ -6,6 +6,12 @@
 <title>Книжка-малышка «Берегите растения», 3 класс: распечатать | Книжкой</title>
 <meta name="description" content="Шаблон книжки-малышки «Берегите растения» на одном листе А4: скачать PDF бесплатно. Что писать и рисовать на каждой странице, пример заполнения, как сложить.">
 <link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <!-- head-extras -->
 <link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/beregite-rasteniya/">
@@ -51,13 +57,66 @@
   <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
   <h1>Книжка-малышка «Берегите растения», 3 класс</h1>
   <p>Шаблон на одном листе А4 для урока окружающего мира. Получается книжка на 8 маленьких страниц: они уже подписаны, ребёнок рисует и пишет сам. Нужны только принтер, ножницы и карандаши.</p>
-  <p><a class="btn primary" href="../knizhka-malyshka-beregite-rasteniya.pdf" download>Скачать PDF</a> <a class="btn" href="../../knizhka-iz-lista/?tema=rasteniya#shablon">Вписать имя и название</a></p>
+  <p><a class="btn primary" href="../knizhka-malyshka-beregite-rasteniya.pdf" download>Скачать пустой шаблон</a> <a class="btn primary" href="#mk-sobrat">Собрать с текстом и рисунками</a> <a class="btn" href="../../knizhka-iz-lista/?tema=rasteniya#shablon">Вписать имя и название</a></p>
 
   <h2>Пример: так можно заполнить</h2>
   <figure>
     <div class="wide-pic"><a href="primer.webp"><img src="primer.webp" width="1300" height="908" alt="Пример заполненной книжки-малышки «Берегите растения»: восемь страниц с рисунками и короткими подписями"></a></div>
     <figcaption>Страницы по порядку, от обложки до последней. Нажмите на картинку, чтобы рассмотреть. Это образец, чтобы понять объём. Переписывать его не нужно: у каждого свои рисунки и слова.</figcaption>
   </figure>
+
+  <div id="malysh" class="sostav ym-hide-content ym-disable-keys" data-tema="rasteniya">
+  <h2 id="mk-sobrat">Собрать книжку с готовым текстом и рисунками</h2>
+  <p>Выберите тему, измените текст и картинки. Получится один лист А4.</p>
+  <div class="malysh-grid">
+    <label>Тема <select id="mk-tema"></select></label>
+    <label>Длина текста <select id="mk-variant"><option value="0">Короткий (1–2 класс)</option><option value="1" selected>Обычный (3 класс)</option><option value="2">Подробный (4 класс)</option></select></label>
+    <label id="mk-hero-label">Редкий герой <select id="mk-hero"></select></label>
+    <label>Обложка <select id="mk-cover"><option value="green">Зелёная</option><option value="blue">Голубая</option><option value="peach">Персиковая</option><option value="pink">Розовая</option><option value="white">Белая</option></select></label>
+    <label>Имя <input id="mk-imya" maxlength="30" type="text" value="Коля" autocomplete="off"></label>
+    <label>Класс <select id="mk-klass"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+    <label>Место <input id="mk-mesto" maxlength="35" type="text" value="Мой родной край" autocomplete="off"></label>
+    <label>Размер шрифта <select id="mk-font"><option value="normal">Печатный</option><option value="big">Крупный</option></select></label>
+  </div>
+  <div class="malysh-row"><button class="btn" id="mk-kolya" type="button">Коля</button><button class="btn" id="mk-lena" type="button">Лена</button></div>
+  <label class="malysh-check"><input id="mk-lines" type="checkbox"> Со строчками для письма рукой</label>
+  <label class="malysh-check"><input id="mk-color" type="checkbox" checked> Цветные рисунки</label>
+  <p class="hint">Смена темы, героя или длины заменяет готовый текст. Сначала скачайте свой вариант, если хотите его сохранить.</p>
+  <details id="mk-pravka"><summary>Изменить текст, рисунок или вставить своё фото</summary>
+  <label>Номер страницы <select id="mk-page"></select></label>
+  <label>Заголовок <input id="mk-title" maxlength="65" type="text"></label>
+  <label>Текст <textarea id="mk-text" rows="4" maxlength="350"></textarea></label>
+  <label>Рисунок <select id="mk-icon"></select></label>
+  <div class="malysh-row"><button class="btn" id="mk-revert" type="button">Вернуть готовый текст</button><button class="btn" id="mk-no-photo" type="button">Убрать фото</button></div>
+  <label>Своё фото (необязательно) <input id="mk-photo" type="file" accept="image/jpeg,image/png,image/webp,image/*"></label>
+  <p class="hint">Снимок обрезается под рамку и остаётся на вашем устройстве. Снимки не сохраняются при запоминании проекта.</p>
+  </details>
+  <h3>Предпросмотр книжки</h3>
+  <p id="mk-result" role="status" aria-live="polite">8 страниц · 1 лист А4</p>
+  <div class="malysh-row"><button class="btn" id="mk-prev" type="button">Назад</button><span id="mk-spread">Обложка</span><button class="btn" id="mk-next" type="button">Вперёд</button></div>
+  <div id="mk-book" class="malysh-book"></div>
+  <h3>Весь лист А4</h3>
+  <div id="mk-sheet" class="malysh-sheet"></div>
+  <div class="malysh-row"><button class="btn primary" id="mk-pdf" type="button">Скачать PDF</button><button class="btn" id="mk-txt" type="button">Скачать рассказ текстом</button></div>
+  <p id="mk-error" role="status" aria-live="polite"></p>
+  <div class="malysh-row"><button class="btn" id="mk-save" type="button">Запомнить на этом устройстве</button><button class="btn" id="mk-clear" type="button">Стереть</button></div>
+  <p class="hint" id="mk-saved">Имя и текст не сохраняются без вашего согласия.</p>
+  <details id="mk-eshchyo"><summary>Сложить по шагам, проверить себя и подготовить рассказ</summary>
+  <h2 id="mk-fold">Складываем по шагам</h2>
+  <div id="mk-step" class="malysh-step" aria-live="polite"></div>
+  <div class="malysh-row"><button class="btn" type="button" id="mk-step-prev">Назад</button><button class="btn primary" type="button" id="mk-step-next">Дальше</button></div>
+  <h2 id="mk-check">Проверьте себя</h2>
+  <div id="mk-quiz"></div><p id="mk-quiz-answer" role="status"></p><button type="button" class="btn" id="mk-quiz-next">Следующий вопрос</button>
+  <h2 id="mk-talk">Рассказ для класса</h2>
+  <label>Длина рассказа <select id="mk-length"><option value="5">5 предложений</option><option value="8" selected>8 предложений</option><option value="12">12 предложений</option></select></label>
+  <div id="mk-story"></div>
+  <button class="btn" type="button" id="mk-story-txt">Скачать рассказ</button>
+  <h2 id="mk-questions">Вопросы после рассказа</h2>
+  <div id="mk-qa"></div>
+  </details>
+</div>
+  <p>Другие темы, схема складывания и готовые тексты – на странице <a href="../kak-sdelat-knizhku-malyshku/">«Как сделать книжку-малышку»</a>.</p>
+  <script type="module" src="../../js/malysh-stranica.js"></script>
 
   <h2>Что писать и рисовать на каждой странице</h2>
   <p>Хватит рисунка и двух-трёх коротких предложений. Вопросы помогут начать.</p>

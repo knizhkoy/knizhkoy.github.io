@@ -1,11 +1,12 @@
 import {calc,period,property,propertyQuestions,rub,EXAMPLE} from './engine/epos.js';
 import {PM,RULES} from './engine/epos-dannye.js';
-import {gotovo} from './engine/zadachka.js';
+import {godSeychas,gotovo} from './engine/zadachka.js';
 const $=id=>document.getElementById('ep-'+id),v=id=>$(id).value;
 const main=['year','month','kind','adults','kids','students','recipients','pm','workPm','childPm','citizenship','pregnancy','residence','special','multiple','extra'];
 const M=n=>rub(n)+' руб.';
 const choices=['Нет причины','Уход за ребёнком до 3 лет','Один родитель многодетной семьи','Единственный родитель','Очное обучение до 23 лет','Подтверждённая безработица (до 6 месяцев)','Лечение от 3 месяцев','Беременность по условиям СФР','Уход за человеком с инвалидностью или пожилым','Служба по призыву или период после неё','Лишение свободы или период после него','Другая подтверждённая причина'];
 let previous=[];
+godSeychas('ep-year2');if(PM[new Date().getFullYear()]?.[v('region')])godSeychas('ep-year');
 function people(){
  const count=Number(v('adults'))+Number(v('students'));if(!Number.isInteger(count)||count<1||count>50)return;
  const existing=$('people').querySelectorAll('fieldset');
@@ -18,7 +19,7 @@ function people(){
   $('people').append(d);$('personal-'+i).value=old.income;$('months-'+i).value=old.months;$('reason-'+i).value=old.reason||'0';
  }
 }
-function updatePM(){const a=PM[v('year')]?.[v('region')];['pm','workPm','childPm'].forEach((k,i)=>{$(k).value=a?String(a[i]):'';});$('pmnote').textContent=a?'Значения из справочника СФР. Можно исправить, если у вас другой район.':'Для этого региона и года числа не подтверждены. Введите три значения из официального справочника СФР для вашего района.';}
+function updatePM(){const a=PM[v('year')]?.[v('region')];['pm','workPm','childPm'].forEach((k,i)=>{$(k).value=a?String(a[i]):'';});$('pmnote').textContent=a?'Это величина в целом по региону. Если в вашем районе действует своя, исправьте число.':'Для этого региона и года числа не подтверждены. Введите три значения из официального справочника СФР для вашего района.';}
 function render(){
  try{
   people();

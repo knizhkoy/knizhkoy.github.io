@@ -4120,3 +4120,1099 @@ body.pazl-lock { overflow:hidden; }
 .testinf-shagi { margin: 8px 0 0; padding-left: 1.4em; }
 .testinf-shagi li { margin: 0 0 6px; overflow-wrap: anywhere; }
 .testinf-pole-zad { margin-top: 12px; }
+#erud .erud-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#erud .erud-choice {width:100%;min-height:48px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:12px;font-size:1rem}
+#erud .erud-right {background:#d9f2dd;color:#173c20;border-color:#197b38}
+#erud .erud-wrong {background:#ffe3e3;color:#732020;border-color:#ab3434}
+#erud .erud-question {line-height:1.35;margin:.7em 0;overflow-wrap:anywhere}
+#erud .erud-progress {font-size:.9rem;color:#555}
+#erud .erud-bars {list-style:none;padding:0;display:grid;gap:10px}
+#erud .erud-bars li {display:flex;flex-direction:column;gap:5px}
+#erud .erud-bars progress {display:block;width:100%;height:18px;accent-color:#3475aa}
+#erud .erud-actions {display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+#erud .erud-actions button {min-height:44px;white-space:normal}
+#erud .erud-settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#erud .erud-settings label {min-width:0;display:block}
+#erud .erud-settings select {width:100%;max-width:100%;min-height:44px}
+#erud .erud-game {min-width:0;overflow-wrap:anywhere}
+@media(max-width:390px){#erud .erud-choices {grid-template-columns:minmax(0,1fr)}#erud .erud-settings {grid-template-columns:minmax(0,1fr)}#erud .erud-actions button {width:100%}}
+/* Найди отличия онлайн */
+#otlonl .otlonl-game{box-sizing:border-box;margin:8px 0 20px;padding:8px;max-width:100%;min-width:0;background:#fff;border:2px solid #202c3e;border-radius:12px;box-shadow:3px 4px 0 #ffd200}
+#otlonl .otlonl-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;max-width:100%;min-width:0}
+#otlonl .otlonl-picture{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:700/440;border:1px solid #43516a;border-radius:7px;box-sizing:border-box;touch-action:pan-y;cursor:crosshair}
+#otlonl .otlonl-picture:focus-visible{outline:3px solid #3f6fd1;outline-offset:2px}
+#otlonl .otlonl-cursor{display:none}
+#otlonl .otlonl-picture:focus .otlonl-cursor{display:block}
+#otlonl .otlonl-status{font-weight:700;margin:0 0 6px;min-height:1.5em;overflow-wrap:anywhere}
+#otlonl .otlonl-feedback{min-height:1.6em;margin:4px 0;font-weight:600;color:#203d68}
+#otlonl .otlonl-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#otlonl .otlonl-controls>*{min-width:0}
+#otlonl .otlonl-controls input,#otlonl .otlonl-controls select{width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:inherit}
+#otlonl .otlonl-buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#otlonl .otlonl-buttons .btn{min-height:44px;margin:0;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#otlonl .otlonl-time-label{display:flex;flex-direction:row;gap:8px;align-items:center;min-height:44px}
+#otlonl .otlonl-time-label input{width:22px;height:22px;min-height:0}
+#otlonl .otlonl-full{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;max-width:none;z-index:9999;margin:0;border:0;border-radius:0;box-shadow:none;padding:12px;background:#fff}
+#otlonl .otlonl-full .otlonl-stage{max-width:1400px;margin:auto}
+#otlonl .otlonl-print-preview{display:block;width:100%;height:auto;max-width:520px;margin:12px auto;border:1px solid #43516a;border-radius:6px}
+#otlonl .otlonl-number{font-size:.9rem;overflow-wrap:anywhere}
+@media(max-width:650px){#otlonl .otlonl-game{padding:4px;margin-inline:0}#otlonl .otlonl-stage{grid-template-columns:minmax(0,1fr);gap:6px}#otlonl .otlonl-status{font-size:.95rem}#otlonl .otlonl-buttons .btn{padding:7px 9px}}
+@media(max-width:340px){#otlonl .otlonl-controls{grid-template-columns:minmax(0,1fr)}}
+#otlonl .otlonl-heading{margin:0 0 5px;font-size:1.05rem}
+#otlonl .otlonl-controls label{display:grid;gap:4px;font-weight:600;min-width:0}
+/* Стили для страницы «Проект «Мой класс и моя школа»» (приставка moshk-) */
+.moshk-polya { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 12px; }
+@media (min-width: 520px) { .moshk-polya { grid-template-columns: 1fr 1fr; } }
+.moshk-polya label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.96rem; margin-bottom: 0; }
+.moshk-polya input[type="text"],
+.moshk-polya input[type="number"],
+.moshk-polya select { width: 100%; box-sizing: border-box; min-height: 42px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; color: #121212; }
+.moshk-detali { margin: 12px 0; padding: 8px 12px; border: 1.5px solid #d4cfc0; border-radius: 6px; background: #fffdf5; }
+.moshk-detali summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.moshk-detali[open] summary { margin-bottom: 10px; }
+.moshk-chipy { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.moshk-chipy button { min-height: 38px; padding: 6px 11px; border: 1.5px solid #121212; border-radius: 999px; background: #fff; font: inherit; font-size: 0.92rem; cursor: pointer; color: #121212; }
+.moshk-chipy button.moshk-akt { background: #ffe27a; font-weight: 700; }
+.moshk-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 40px; font-weight: 600; cursor: pointer; }
+.moshk-gal input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 0; }
+.moshk-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.moshk-knopki .btn { margin: 0; min-height: 42px; }
+.moshk-pred { margin: 12px 0 0; border: 2px solid #121212; border-radius: 6px; background: #eef1f5; padding: 10px; }
+.moshk-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.moshk-nav span { font-weight: 700; }
+.moshk-list-wrap { max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #999; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.moshk-list-wrap svg { display: block; width: 100%; height: auto; }
+.moshk-foto-setka { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 8px 0; }
+@media (min-width: 520px) { .moshk-foto-setka { grid-template-columns: 1fr 1fr; } }
+.moshk-foto-karta { border: 1.5px solid #c9c3b2; border-radius: 6px; padding: 10px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.moshk-foto-karta strong { font-size: 0.94rem; }
+.moshk-foto-karta select,
+.moshk-foto-karta input[type="file"] { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.9rem; }
+.moshk-foto-stat { font-size: 0.85rem; color: #555; }
+.moshk-predlozh { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.moshk-predlozh li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1.5px solid #ddd6c4; border-radius: 6px; background: #fff; }
+.moshk-predlozh span { flex: 1 1 210px; overflow-wrap: anywhere; }
+.moshk-predlozh .btn { margin: 0; min-height: 36px; padding: 4px 10px; font-size: 0.88rem; }
+.moshk-voprosy-sp { display: grid; gap: 8px; margin: 8px 0; }
+.moshk-voprosy-sp details { border: 1.5px solid #ddd6c4; border-radius: 6px; padding: 8px 12px; background: #fff; }
+.moshk-voprosy-sp summary { cursor: pointer; font-weight: 700; }
+.moshk-voprosy-sp p { margin: 6px 0 2px; }
+.moshk-risunki { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 10px 0; }
+@media (min-width: 560px) { .moshk-risunki { grid-template-columns: 1fr 1fr; } }
+.moshk-risunki figure { margin: 0; border: 1.5px solid #d4cfc0; border-radius: 6px; padding: 8px; background: #fff; }
+.moshk-risunki figcaption { margin-top: 6px; font-size: 0.9rem; color: #555; text-align: center; }
+.moshk-quiz-vars { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+@media (min-width: 520px) { .moshk-quiz-vars { grid-template-columns: 1fr 1fr; } }
+.moshk-quiz-vars .btn { margin: 0; text-align: left; white-space: normal; min-height: 44px; padding: 8px 12px; }
+.moshk-quiz-vars .moshk-da { background: #dff3e4; border-color: #1d7a37; }
+.moshk-quiz-vars .moshk-net { background: #fde4e9; border-color: #c4183c; }
+.moshk-status { font-size: 0.92rem; color: #444; min-height: 1.4em; margin: 4px 0 0; }
+.moshk-tablica td, .moshk-tablica th { white-space: normal; overflow-wrap: anywhere; }
+/* Стили страницы «Как помочь птицам зимой» (приставка pz-) */
+.pz-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 520px) { .pz-grid { grid-template-columns: 1fr 1fr; } }
+.pz-pole { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.pz-pole input, .pz-pole select, .pz-pole textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.pz-pole textarea { min-height: 76px; resize: vertical; }
+.pz-pticy { display: grid; grid-template-columns: 1fr; gap: 6px 12px; margin: 8px 0 12px; }
+@media (min-width: 480px) { .pz-pticy { grid-template-columns: 1fr 1fr; } }
+.pz-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; font-weight: 400; }
+.pz-gal input[type="checkbox"] { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; }
+.pz-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.pz-knopki .btn { margin: 0; min-height: 44px; }
+.pz-detali { margin: 10px 0 12px; border: 1.5px solid #c5d8cc; border-radius: 6px; padding: 6px 10px; background: #f8fbf9; }
+.pz-detali summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.pz-preview-wrap { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+@media (min-width: 640px) { .pz-preview-wrap { grid-template-columns: 1fr 1fr; } }
+.pz-stranica { border: 1.5px solid #999; border-radius: 4px; background: #fff; padding: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+.pz-stranica svg { display: block; width: 100%; height: auto; }
+.pz-stranica-nom { margin: 0 0 4px; font-size: .85rem; font-weight: 700; color: #1f5e3b; text-align: center; }
+.pz-rasskaz { list-style: none; padding: 0; margin: 10px 0; }
+.pz-rasskaz li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px; margin-bottom: 6px; background: #f8fbf9; border-left: 3px solid #1f5e3b; border-radius: 4px; }
+.pz-rasskaz li span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.pz-rasskaz li button { flex: 0 0 auto; margin: 0; padding: 4px 10px; min-height: 36px; font-size: .88rem; }
+.pz-eda-spisok { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+@media (min-width: 560px) { .pz-eda-spisok { grid-template-columns: 1fr 1fr; } }
+.pz-eda-card { padding: 10px 12px; border: 1.5px solid #d0d0d0; border-radius: 6px; background: #fff; overflow-wrap: anywhere; }
+.pz-eda-card.pz-mozhno { border-color: #1d7a37; background: #f2faf4; }
+.pz-eda-card.pz-ponemnogu { border-color: #c78d00; background: #fffaf0; }
+.pz-eda-card.pz-nelzya { border-color: #c4183c; background: #fdf2f2; }
+.pz-eda-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: .8rem; font-weight: 700; margin-bottom: 4px; }
+.pz-mozhno .pz-eda-badge { background: #1d7a37; color: #fff; }
+.pz-ponemnogu .pz-eda-badge { background: #c78d00; color: #fff; }
+.pz-nelzya .pz-eda-badge { background: #c4183c; color: #fff; }
+.pz-eda-card p { margin: 4px 0 0; font-size: .92rem; }
+.pz-korm-opasno { padding: 8px 12px; border-left: 4px solid #c4183c; background: #fdf2f2; color: #8c102a; font-weight: 700; margin: 10px 0; }
+.pz-korm-svg { width: 100%; max-width: 380px; height: auto; display: block; margin: 10px auto; border: 1px solid #d8d8d8; border-radius: 4px; background: #fffdf8; }
+.pz-tablica td, .pz-tablica th { white-space: normal; word-break: break-word; overflow-wrap: anywhere; padding: 6px 8px; }
+.pz-status { font-size: .9rem; color: #1f5e3b; margin: 6px 0 0; min-height: 1.3em; }
+.pz-obyav { padding: 10px 12px; border: 1.5px dashed #1f5e3b; border-radius: 6px; background: #f8fbf9; margin-bottom: 10px; }
+.pz-foto-info { font-size: .88rem; color: #444; margin: 4px 0 0; }
+/* Проект «Моя малая родина» */
+#maloro{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#maloro .mr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#maloro .mr-label,#maloro label{display:flex;flex-flow:column;gap:6px;min-width:0}
+#maloro input,#maloro select,#maloro textarea{width:100%;max-width:100%;box-sizing:border-box;min-width:0;min-height:44px;font:inherit}
+#maloro .mr-field{display:grid;gap:12px;min-width:0}
+#maloro .mr-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#maloro .btn{min-height:44px;white-space:normal;max-width:100%}
+#maloro .mr-more,#maloro .mr-edit,#maloro .mr-question{margin:12px 0;padding:8px;border:1px solid #cdceca;border-radius:8px;min-width:0}
+#maloro summary{cursor:pointer;min-height:44px;display:list-item;padding:8px;box-sizing:border-box}
+#maloro .mr-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#maloro .mr-sheet{min-width:0}
+#maloro .mr-sheet h3{font-size:1rem;margin:8px 0}
+#maloro .mr-paper{width:100%;background:white;box-shadow:0 2px 6px #0002;border:1px solid #ddd;box-sizing:border-box}
+#maloro .mr-paper svg{width:100%;height:auto;display:block}
+#maloro .mr-paper text{font-family:'PT Sans',Arial,sans-serif}
+#maloro .mr-edit{display:grid;gap:12px;margin-bottom:16px}
+#maloro .mr-edit[open] label{margin-bottom:12px}
+#maloro .mr-edit .btn{margin:4px}
+#maloro .mr-sentence{display:grid;gap:8px;padding:10px 0;border-top:1px solid #e0e1df}
+#maloro .mr-question p{margin:0 8px 12px}
+#maloro .mr-input{resize:vertical}
+@media(max-width:640px){#maloro .mr-preview,#maloro .mr-fields{grid-template-columns:minmax(0,1fr)}}
+/* Проект о природе: локальные стили. */
+.raznop-wrap{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.raznop-wrap label{min-width:0}
+.raznop-wrap input,.raznop-wrap select,.raznop-wrap textarea{box-sizing:border-box;max-width:100%;min-width:0;width:100%;font:inherit;padding:9px;border:1px solid #abb9ad;border-radius:7px;background:#fff;color:#222}
+.raznop-wrap textarea{line-height:1.45;resize:vertical;min-height:105px}
+.raznop-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.raznop-form label{display:flex;flex-direction:column;gap:6px}
+.raznop-wide{grid-column:1/-1}
+.raznop-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.raznop-actions .btn{white-space:normal;min-height:44px;max-width:100%}
+.raznop-wrap .raznop-check{display:flex;flex-direction:row;align-items:center;gap:9px;min-height:40px;font-weight:400}
+.raznop-wrap .raznop-check input{width:22px;height:22px;flex:0 0 22px}
+.raznop-observations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.raznop-observations fieldset{min-width:0;padding:8px;border:1px solid #ccd4cc;border-radius:7px;margin:0}
+.raznop-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:100%;min-width:0}
+.raznop-preview figure{min-width:0;margin:0;background:#fff;border:1px solid #ddd;padding:4px;box-sizing:border-box}
+.raznop-preview svg{display:block;width:100%;height:auto;background:#fff;font-family:'PT Sans',Arial,sans-serif}
+.raznop-preview figcaption{text-align:center;font-size:13px;padding:6px}
+.raznop-wrap details{margin:12px 0;padding:10px;border:1px solid #c8d6c8;border-radius:9px}
+.raznop-wrap summary{cursor:pointer;font-weight:600;min-height:28px}
+.raznop-wrap .raznop-status{color:#245e36;min-height:1.4em}
+.raznop-speech{display:grid;gap:12px}.raznop-speech label{display:flex;flex-direction:column;gap:6px}
+.raznop-speech .btn{justify-self:start;min-height:44px}
+.raznop-answer{padding:12px;background:#edf6e7;border-radius:8px;line-height:1.55}
+@media(max-width:500px){.raznop-form,.raznop-observations,.raznop-preview{grid-template-columns:minmax(0,1fr)}.raznop-actions .btn{max-width:100%;flex:1 1 140px}}
+/* Стили страницы «Темы проектов» (приставка tp-) */
+.tp-setka { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 12px 0; }
+@media (min-width: 520px) { .tp-setka { grid-template-columns: repeat(2, 1fr); } }
+.tp-setka label { display: flex; flex-direction: column; gap: 4px; margin: 0; font-weight: 600; }
+.tp-setka select, .tp-setka input[type="text"], .tp-setka input[type="date"] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; color: #121212; }
+.sostav .tp-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 0; font-weight: 600; cursor: pointer; }
+.sostav .tp-gal input { flex: none; width: 22px; height: 22px; min-height: 22px; margin: 0; }
+.tp-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article .tp-knopki .btn { margin: 0; min-height: 44px; }
+.tp-schet { margin: 10px 0 8px; font-weight: 600; color: #333; }
+.tp-karta { margin: 10px 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; overflow-wrap: anywhere; }
+.tp-karta h3 { margin: 0 0 6px; font-size: 1.08rem; line-height: 1.3; }
+.tp-meta { margin: 0 0 8px; font-size: 0.92rem; color: #444; }
+.tp-podrobno { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #999; }
+.tp-podrobno p { margin: 0 0 8px; }
+.tp-podrobno ul, .tp-podrobno ol { margin: 4px 0 10px; padding-left: 1.3em; }
+.tp-podrobno li { margin: 0 0 4px; }
+.tp-spisok-kart { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 10px 0 0; }
+.tp-vved-pole { width: 100%; box-sizing: border-box; min-height: 150px; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; line-height: 1.5; color: #121212; resize: vertical; }
+.tp-tabl-wrap { overflow-x: auto; margin: 10px 0 0; }
+.tp-tabl { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.95rem; }
+.tp-tabl th, .tp-tabl td { padding: 7px 8px; border: 1px solid #c9c3b2; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.tp-tabl th { background: #ffe27a; font-weight: 700; }
+.tp-tabl tr:nth-child(even) td { background: #f8f5ec; }
+.tp-status { min-height: 1.4em; margin: 6px 0 0; font-weight: 600; color: #1d7a37; }
+.tp-status.tp-err { color: #c4183c; }
+.tp-detali { margin: 10px 0; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; padding: 0 12px; }
+.tp-detali summary { padding: 10px 0; font-weight: 700; cursor: pointer; }
+.tp-detali[open] { padding-bottom: 10px; }
+.tp-detali ol, .tp-detali ul { margin: 4px 0 6px; padding-left: 1.4em; }
+.tp-detali li { margin: 0 0 4px; overflow-wrap: anywhere; }
+/* Рассказ о слове */
+.rasslo-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.rasslo-layout label,.rasslo-edit label{display:block;min-width:0}
+.rasslo-layout input,.rasslo-layout select,.rasslo-edit textarea,.rasslo-sentence select,.rasslo-sentence textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;min-width:0;min-height:44px;margin-top:4px;font:inherit}
+.rasslo-edit{border:1px solid #d5e3ea;border-radius:10px;padding:10px;margin:9px 0}
+.rasslo-edit label.rasslo-check{display:flex;flex-direction:row;gap:8px;align-items:center}
+.rasslo-edit .rasslo-check input{width:auto;min-height:22px;margin:0;flex:none}
+.rasslo-edit summary,.rasslo-question summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;font-weight:bold}
+.rasslo-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.rasslo-actions .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.rasslo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rasslo-paper{min-width:0;border:1px solid #b9c7cf;border-radius:5px;background:white;overflow:hidden}
+.rasslo-paper svg{display:block;width:100%;height:auto}
+.rasslo-sentence{margin:12px 0;display:grid;gap:8px;min-width:0}
+.rasslo-question{border-bottom:1px solid #ddd}
+.rasslo-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.rasslo-card{background:#f5f9fc;border:1px solid #b9d0dd;border-radius:10px;padding:12px}
+.rasslo-layout [hidden]{display:none!important}
+@media(min-width:700px){.rasslo-layout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#kkros {overflow-wrap:anywhere}
+#kkros #kr-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+#kkros .kkros-sheet{padding:6px;border:1px solid #d9c3bb;border-radius:4px;background:#fff;min-width:0}
+#kkros .kkros-sheet:has(details[open]){grid-column:1/-1}
+#kkros .kkros-sheet details{margin:6px 0 0}
+#kkros .kkros-sheet svg{display:block;width:100%;height:auto;max-width:650px;margin:auto;background:white}
+#kkros input:not([type=checkbox]),#kkros select,#kkros textarea{width:100%;max-width:100%;box-sizing:border-box;min-height:44px}
+#kkros label{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+#kkros #kr-species label{display:flex;flex-direction:row;align-items:center}
+#kkros #kr-species input{flex:0 0 auto;min-width:22px;min-height:22px}
+#kkros .btn{min-height:44px;white-space:normal;max-width:100%;margin:4px}
+#kkros #kr-story textarea{display:block;margin:8px 0}
+#kkros #kr-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(max-width:390px){#kkros #kr-options{grid-template-columns:1fr}}
+/* Стили для страницы «Калькулятор материнского капитала» */
+.mk-forma { display: grid; gap: 12px; }
+.mk-dva { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 390px) { .mk-dva { grid-template-columns: 1fr 1fr; } }
+.mk-pole { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.mk-pole input, .mk-pole select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+.mk-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; margin: 0; }
+.mk-gal input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; }
+.mk-tab-wrap { width: 100%; overflow-x: auto; margin: 8px 0; }
+.mk-tab { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+.article .mk-tab th, .article .mk-tab td { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
+.article .mk-tab td:nth-child(2) { white-space: normal; }
+.sostav label.mk-gal { display: flex; flex-direction: row; align-items: center; }
+@media (max-width: 480px) { .article .mk-tab { font-size: .7rem; } .article .mk-tab th, .article .mk-tab td { padding: 5px 2px; } }
+.mk-tab th, .mk-tab td { padding: 6px 8px; border: 1px solid #c9c9c9; text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: normal; }
+.mk-tab th { background: #ffe27a; font-weight: 700; }
+.mk-tab tr:nth-child(even) td { background: #f8f6ef; }
+.mk-status { display: inline-block; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: .84rem; }
+.mk-status-da { background: #dff3e4; color: #155c29; }
+.mk-status-usl { background: #fff3c9; color: #6e5200; }
+.mk-status-net { background: #fde4e9; color: #9c1230; }
+.mk-spisok-sluchaev { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.mk-sluchay { padding: 10px 12px; border: 1.5px solid #d4d4d4; border-radius: 4px; background: #fff; }
+.mk-sluchay-zag { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-weight: 700; margin-bottom: 4px; }
+.mk-sluchay-meta { font-size: .85rem; color: #555; margin: 0 0 4px; }
+.mk-sluchay p { margin: 0; }
+.mk-trata-ryad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #ccc; align-items: end; }
+.mk-trata-ryad .mk-trata-sum { grid-column: 1 / -1; display: flex; gap: 8px; align-items: end; }
+.mk-trata-ryad .mk-trata-sum .mk-pole { flex: 1; }
+@media (min-width: 560px) {
+  .mk-trata-ryad { grid-template-columns: 90px 120px 1fr; }
+  .mk-trata-ryad .mk-trata-sum { grid-column: auto; }
+}
+.mk-ostorozhno { padding: 12px 14px; border: 2px solid #c4183c; border-left-width: 6px; border-radius: 4px; background: #fff4f6; margin: 12px 0; }
+.mk-ostorozhno h3 { margin: 0 0 6px; color: #9c1230; }
+.mk-ostorozhno p:last-child, .mk-ostorozhno ul:last-child { margin-bottom: 0; }
+.mk-details { margin: 10px 0; border: 1.5px solid #d4d4d4; border-radius: 4px; padding: 0 12px; background: #fffdf6; }
+.mk-details summary { padding: 10px 0; font-weight: 700; cursor: pointer; }
+.mk-details[open] { padding-bottom: 10px; }
+.mk-karta-otv { margin: 6px 0 0; }
+.mk-quiz-v { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+@media (min-width: 560px) { .mk-quiz-v { grid-template-columns: 1fr 1fr; } }
+.mk-quiz-v .btn { margin: 0; min-height: 44px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.mr-fraza { font-size: 1.08rem; font-weight: 600; margin: 6px 0; }
+.mk-hint { font-size: .88rem; color: #555; margin: 4px 0 0; }
+.mk-btn-udalit { min-height: 44px; padding: 6px 10px; border: 1.5px solid #c4183c; border-radius: 4px; background: #fff; color: #9c1230; font: inherit; cursor: pointer; }
+/* Стили страницы «Темы проектов для 5–9 класса» (приставка tk-) */
+.tk-setka { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 12px 0; }
+@media (min-width: 520px) { .tk-setka { grid-template-columns: repeat(2, 1fr); } }
+.tk-setka label { display: flex; flex-direction: column; gap: 4px; margin: 0; font-weight: 600; }
+.tk-setka select, .tk-setka input[type="text"], .tk-setka input[type="date"] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; color: #121212; }
+.sostav .tk-gal, .sostav label.tk-chek { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 0; font-weight: 600; cursor: pointer; }
+.sostav .tk-gal input, .sostav label.tk-chek input { flex: none; width: 22px; height: 22px; min-height: 22px; margin: 0; }
+.tk-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article .tk-knopki .btn { margin: 0; min-height: 44px; }
+.tk-schet { margin: 10px 0 8px; font-weight: 600; color: #333; }
+.tk-karta { margin: 10px 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; overflow-wrap: anywhere; }
+.tk-karta h3 { margin: 0 0 6px; font-size: 1.06rem; line-height: 1.3; }
+.tk-meta { margin: 0 0 8px; font-size: 0.92rem; color: #444; }
+.tk-podrobno { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #999; }
+.tk-podrobno p { margin: 0 0 8px; }
+.tk-podrobno ul, .tk-podrobno ol { margin: 4px 0 10px; padding-left: 1.3em; }
+.tk-podrobno li { margin: 0 0 4px; overflow-wrap: anywhere; }
+.tk-spisok-kart { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 10px 0 0; }
+.tk-vved-pole { width: 100%; box-sizing: border-box; min-height: 150px; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; line-height: 1.5; color: #121212; resize: vertical; }
+.tk-podpis-pole { display: block; margin: 12px 0 4px; }
+.tk-tabl-wrap { overflow-x: auto; margin: 10px 0 0; max-width: 100%; }
+.tk-tabl { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; }
+.tk-tabl th, .tk-tabl td { padding: 6px 6px; border: 1px solid #c9c3b2; text-align: left; vertical-align: top; overflow-wrap: anywhere; white-space: normal; }
+.article .tk-tabl td:nth-child(2) { white-space: nowrap; overflow-wrap: normal; }
+.tk-tabl th { background: #ffe27a; font-weight: 700; }
+.tk-tabl tr:nth-child(even) td { background: #f8f5ec; }
+.tk-status { min-height: 1.4em; margin: 6px 0 0; font-weight: 600; color: #1d7a37; }
+.tk-status.tk-err { color: #c4183c; }
+.tk-detali { margin: 10px 0; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; padding: 0 12px; }
+.tk-detali summary { padding: 10px 0; font-weight: 700; cursor: pointer; }
+.tk-detali[open] { padding-bottom: 10px; }
+.tk-detali ol, .tk-detali ul { margin: 4px 0 6px; padding-left: 1.4em; }
+.tk-detali li { margin: 0 0 4px; overflow-wrap: anywhere; }
+.tk-note { margin: 8px 0 0; font-size: 0.92rem; color: #444; }
+.sheets td, .sheets th { white-space: normal; overflow-wrap: anywhere; }
+/* Стили страницы «Защита проекта» (приставка zd-) */
+.zpr-setka { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 12px 0; }
+@media (min-width: 520px) { .zpr-setka { grid-template-columns: repeat(2, 1fr); } }
+.zpr-setka label { display: flex; flex-direction: column; gap: 5px; margin: 0 0 2px; font-weight: 600; }
+.zpr-setka .zpr-polnyy { grid-column: 1 / -1; }
+.zpr-setka select,
+.zpr-setka input[type="text"],
+.zpr-setka input[type="number"],
+.zpr-setka textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; color: #121212; }
+.zpr-setka textarea { min-height: 68px; resize: vertical; }
+.zpr-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; align-items: center; }
+.article .zpr-knopki .btn { margin: 0; min-height: 44px; }
+.zpr-meta { margin: 10px 0 8px; padding: 8px 12px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; font-weight: 600; overflow-wrap: anywhere; }
+.zpr-sovet p { margin: 0 0 4px; }
+.zpr-sovet ul { margin: 0 0 10px; padding-left: 1.2em; }
+.zpr-sovet li { margin: 0 0 4px; }
+.zpr-chasti { display: grid; gap: 10px; margin: 10px 0; }
+.zpr-chast { padding: 10px 12px; border: 1.5px solid #c9c3b2; border-radius: 4px; background: #fff; }
+.zpr-chast-shapka { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin: 0 0 6px; font-weight: 700; color: #b30062; }
+.zpr-chast textarea { width: 100%; box-sizing: border-box; min-height: 76px; padding: 8px 10px; border: 1.5px solid #121212; border-radius: 4px; background: #fff; font: inherit; line-height: 1.5; color: #121212; resize: vertical; }
+.zpr-status { min-height: 1.4em; margin: 8px 0 0; font-weight: 600; color: #1d7a37; }
+.zpr-status.zpr-err { color: #c4183c; }
+
+/* Репетиция и таймер */
+.zpr-taymer-bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.zpr-vremya { font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.zpr-progress { width: 100%; height: 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; overflow: hidden; margin: 0 0 10px; }
+.zpr-progress-zap { height: 100%; width: 0%; background: #ffd200; transition: width 0.2s linear; }
+.zpr-progress-zap.zpr-kon { background: #c4183c; }
+.zpr-sufler { max-height: 280px; overflow-y: auto; padding: 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; font-size: 1.25rem; line-height: 1.55; overflow-wrap: anywhere; }
+.zpr-sufler p { margin: 0 0 14px; padding: 6px 8px; border-radius: 4px; }
+.zpr-sufler p.zpr-tek { background: #fff3c9; outline: 2px solid #121212; }
+
+/* Таблицы (целиком видны на 320–360 px) */
+.zpr-tabl-wrap { overflow-x: auto; margin: 10px 0 0; max-width: 100%; }
+.zpr-tabl { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.92rem; table-layout: auto; }
+.article .zpr-tabl th, .article .zpr-tabl td { padding: 6px 7px; border: 1px solid #c9c3b2; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.zpr-tabl th { background: #ffe27a; font-weight: 700; }
+.zpr-tabl tr:nth-child(even) td { background: #f8f5ec; }
+
+/* Карточки вопросов комиссии и образцов */
+.zpr-vopros-spisok { display: grid; gap: 8px; margin: 10px 0 0; }
+.zpr-detali { margin: 0; border: 1.5px solid #121212; border-radius: 4px; background: #fffdf3; padding: 0 10px; }
+.zpr-detali summary { padding: 9px 0; font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
+.zpr-detali[open] { padding-bottom: 10px; }
+.zpr-detali p { margin: 4px 0 6px; overflow-wrap: anywhere; }
+.zpr-obrazec { margin: 10px 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; overflow-wrap: anywhere; }
+.zpr-obrazec h3 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.3; }
+.zpr-obrazec-meta { margin: 0 0 8px; font-size: 0.9rem; color: #444; font-weight: 600; }
+
+/* Флажок в одну строку с подписью */
+.sostav .zpr-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 0; font-weight: 600; cursor: pointer; }
+.sostav .zpr-gal input { flex: none; width: 22px; height: 22px; min-height: 22px; margin: 0; }
+
+/* Мини-тренажёр */
+.zpr-tr-fraza { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; font-size: 1.08rem; overflow-wrap: anywhere; }
+.zpr-tr-var { display: grid; gap: 8px; grid-template-columns: 1fr; margin: 10px 0; }
+@media (min-width: 520px) { .zpr-tr-var { grid-template-columns: 1fr 1fr; } }
+.article .zpr-tr-var .btn { margin: 0; text-align: left; justify-content: flex-start; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+.zpr-tr-var .btn.zpr-verno { background: #dff3e4; border-color: #1d7a37; }
+.zpr-tr-var .btn.zpr-oshibka { background: #fde4e9; border-color: #c4183c; }
+#malysh{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#malysh *,#malysh *::before,#malysh *::after{box-sizing:border-box;min-width:0}
+#malysh label{display:block;margin:0 0 12px}
+#malysh label[hidden]{display:none}
+#malysh input:not([type=checkbox]),#malysh select,#malysh textarea{display:block;width:100%;max-width:100%;min-height:44px;font:inherit;margin-top:5px;padding:8px;border:1px solid #aaa;border-radius:6px;background:#fff;color:#222}
+#malysh input[type=file]{padding:6px;font-size:.92em}
+#malysh textarea{resize:vertical}
+#malysh .malysh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+#malysh .malysh-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#malysh .malysh-row .btn{min-height:44px;white-space:normal;text-align:center;flex:0 1 auto}
+#malysh .malysh-check{display:flex;flex-direction:row;align-items:center;gap:9px;min-height:44px}
+#malysh .malysh-check input{width:22px;height:22px;flex:none}
+#malysh .malysh-book{display:flex;justify-content:center;gap:5px;background:#f4f1e8;padding:8px;min-width:0;max-width:100%;border-radius:8px}
+#malysh .malysh-book>div{flex:0 1 330px;min-width:0;box-shadow:0 2px 5px #0002;background:#fff;border:1px solid #bdb8a4}
+#malysh .malysh-book svg,#malysh .malysh-sheet svg{display:block;width:100%;height:auto}
+#malysh .malysh-sheet{border:1px solid #bbb;background:#fff;max-width:100%;margin:8px 0}
+#malysh .malysh-step{border:1px solid #ddd;border-radius:6px;padding:10px}
+#malysh .malysh-step svg{display:block;width:min(100%,320px);height:auto;margin:8px auto;background:#f8f6ef}
+#malysh #mk-result{font-weight:bold;margin:8px 0}
+#malysh #mk-error{color:#8b1f1f;min-height:1.2em}
+#malysh #mk-qa details{margin:12px 0}
+#malysh #mk-qa summary{min-height:44px;cursor:pointer}
+#malysh #mk-story label{margin-bottom:12px}
+@media(max-width:390px){#malysh .malysh-grid{grid-template-columns:1fr;gap:0}#malysh .malysh-book{padding:4px;gap:3px}#malysh .malysh-row .btn{max-width:100%}}
+#pmin { min-width:0; overflow-wrap:anywhere; }
+#pmin [hidden] { display:none !important; }
+#pmin .pmin-grid, #pmin .pmin-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+#pmin label { min-width:0; margin-bottom:12px; }
+#pmin input:not([type=checkbox]), #pmin select { box-sizing:border-box; width:100%; min-width:0; max-width:100%; min-height:44px; }
+#pmin .pmin-check { display:flex; flex-direction:row; align-items:center; gap:10px; }
+#pmin .pmin-check input { width:22px;height:22px;min-height:22px;padding:0;flex:none; }
+#pmin .pmin-cards > div { padding:10px; border:1px solid #d6d9de; border-radius:10px; min-width:0; }
+#pmin .pmin-cards span, #pmin .pmin-cards strong, #pmin .pmin-cards small { display:block; }
+#pmin .pmin-cards strong { font-size:clamp(15px,4.4vw,24px); margin:5px 0; }
+#pmin .pmin-table, .pmin-history { width:100%; table-layout:fixed; border-collapse:collapse; margin:10px 0; font-variant-numeric:tabular-nums; }
+#pmin .pmin-table th, #pmin .pmin-table td, .pmin-history th,.pmin-history td { border:1px solid #d5d7db; padding:5px 3px; text-align:right; overflow-wrap:anywhere; font-weight:normal; }
+#pmin .pmin-table th:first-child,.pmin-history th:first-child { text-align:left; width:36%; }
+#pmin .pmin-table thead th,.pmin-history thead th { background:#fff0bc; font-weight:600; }
+#pmin .pmin-table tbody tr:nth-child(even),.pmin-history tbody tr:nth-child(even) { background:#f8f8f5; }
+#pmin details { margin:12px 0; }
+#pmin summary { padding:10px 0; cursor:pointer; }
+@media(max-width:390px){
+ #pmin .pmin-table th,#pmin .pmin-table td,.pmin-history th,.pmin-history td { padding:4px 1px;font-size:11px;line-height:1.4; }
+ #pmin .pmin-table th:first-child { width:34%; }
+ #pmin .pmin-cards > div {padding:6px;}
+ #pmin .pmin-grid,#pmin .pmin-cards { gap:8px; }
+}
+@media(max-width:390px){
+ #pmin .sostav-poisk {grid-template-columns:minmax(0,1fr);}
+ #pmin .sostav-otvet {padding:8px 5px;}
+ #pmin .pmin-history th:first-child {width:31%;}
+ #pmin .pmin-check input {min-height:22px;padding:0;}
+}
+/* Дополнительные стили для страницы «Калькулятор пеней по налогам 2026–2027» */
+.penal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+@media (min-width: 540px) {
+  .penal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.penal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.penal-field:last-child {
+  margin-bottom: 0;
+}
+.penal-field input,
+.penal-field select {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.penal-gal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 4px 0 12px;
+  cursor: pointer;
+}
+.penal-gal input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+}
+.penal-plat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+@media (max-width: 420px) {
+  .penal-plat-row {
+    grid-template-columns: 1fr;
+  }
+}
+.penal-plat-row input {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.penal-tbl-wrap {
+  overflow-x: auto;
+  margin: 8px 0 12px;
+  max-width: 100%;
+}
+.penal-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: #fff;
+}
+.penal-tbl th,
+.penal-tbl td {
+  padding: 6px 8px;
+  border: 1px solid #d5d0c3;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+.article .penal-tbl :is(th, td) { overflow-wrap: normal; word-break: normal; }
+.article .penal-tbl :is(th, td):last-child { white-space: nowrap; }
+@media (max-width: 480px) { .article .penal-tbl { font-size: .8rem; } .article .penal-tbl :is(th, td) { padding: 5px 4px; } }
+.sostav label.penal-gal { display: flex; flex-direction: row; }
+.penal-tbl th {
+  background: #ffe27a;
+  font-weight: 700;
+}
+.penal-note {
+  margin: 8px 0;
+  font-size: 0.92rem;
+  color: #444;
+}
+.penal-quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+.penal-quiz-opt {
+  text-align: left;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 2px solid #121212;
+  border-radius: 4px;
+  background: #fff;
+  color: #121212;
+  font: inherit;
+  cursor: pointer;
+}
+.penal-quiz-opt.penal-ok {
+  border-color: #1d7a37;
+  background: #dff3e4;
+}
+.penal-quiz-opt.penal-bad {
+  border-color: #c4183c;
+  background: #fde4e9;
+}
+.penal-quiz-meta {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.penal-det {
+  margin: 10px 0;
+}
+.penal-det summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+.penal-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+/* Стили страницы «Калькулятор УСН» (добавить в schet.css) */
+#usn .us-polya { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+#usn .us-polya label { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+#usn .us-polya input[type="text"], #usn .us-polya select { width: 100%; box-sizing: border-box; }
+#usn .us-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; }
+#usn .us-gal input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; }
+#usn .us-kvartaly { margin-top: 12px; border: 1.5px solid #d4d4d4; border-radius: 6px; padding: 8px 10px; background: #fffdf3; }
+#usn .us-kvartaly summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+#usn .us-kv-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+#usn .us-kv-blok { padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px; background: #fff; }
+#usn .us-kv-blok h4 { margin: 0 0 6px; font-size: 0.98rem; }
+#usn .us-kv-blok label { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; font-size: 0.92rem; }
+#usn .us-kv-blok label:last-child { margin-bottom: 0; }
+.article table.us-tabl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.article .us-tabl th { text-transform: none; font-family: inherit; font-size: inherit; letter-spacing: 0; }
+.article .us-tabl :is(th, td) { overflow-wrap: normal; word-break: normal; text-align: left; }
+.article .us-tabl :is(th, td):not(:first-child) { white-space: nowrap; }
+@media (max-width: 480px) { .article table.us-tabl { font-size: .76rem; } .article .us-tabl :is(th, td) { padding: 5px 4px; } }
+#usn .us-tabl th, #usn .us-tabl td { vertical-align: top; }
+.sostav label.us-gal { display: flex; flex-direction: row; }
+#usn .us-grafik { margin: 10px 0; max-width: 340px; }
+#usn .us-grafik svg { width: 100%; height: auto; display: block; }
+#usn .us-prim { margin: 8px 0 0; font-size: 0.9rem; color: #444; }
+#usn .us-var-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+#usn .us-var-grid .btn { width: 100%; text-align: left; margin: 0; padding: 10px 12px; min-height: 44px; white-space: normal; }
+#usn .mr-fraza { font-size: 1.08rem; font-weight: 700; margin: 8px 0; line-height: 1.45; }
+#usn .us-srok-list { list-style: none; padding: 0; margin: 8px 0 0; }
+#usn .us-srok-list li { padding: 8px 10px; border-bottom: 1px solid #e0e0e0; overflow-wrap: anywhere; }
+#usn .us-polya .us-hidden, #usn .us-hidden { display: none; }
+#usn .us-kv-blok label.us-hidden, #usn .us-polya label.us-hidden { display: none; }
+.us-tabl .hint { font-size: inherit; line-height: 1.35; }
+@media (min-width: 390px) {
+  #usn .us-polya-2 { grid-template-columns: 1fr 1fr; }
+  #usn .us-var-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 640px) {
+  #usn .us-kv-grid { grid-template-columns: 1fr 1fr; }
+}
+/* Стили страницы «МРОТ 2027» (только приставка mr27- и обязательный класс mr-fraza) */
+.mr27-glavnoe {
+  margin: 10px 0 14px;
+  padding: 14px 16px;
+  border: 2px solid #121212;
+  border-radius: 6px;
+  background: #fff3c9;
+}
+.mr27-summa {
+  margin: 0 0 6px;
+  font-size: clamp(1.45rem, 6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.mr27-podpis {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.mr27-polya {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+@media (min-width: 390px) {
+  .mr27-polya {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.mr27-polya label,
+.mr27-pole-odinoe {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+.mr27-polya input,
+.mr27-polya select,
+.mr27-pole-odinoe select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid #121212;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+.mr27-polya .mr27-shirik {
+  grid-column: 1 / -1;
+}
+.mr27-galochka {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 4px 0 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mr27-galochka input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+}
+.mr27-ok {
+  margin: 6px 0;
+  color: #1d7a37;
+  font-weight: 700;
+}
+.mr27-net {
+  margin: 6px 0;
+  color: #c4183c;
+  font-weight: 700;
+}
+.mr27-oshibka {
+  margin: 6px 0;
+  color: #c4183c;
+  font-weight: 600;
+}
+.mr27-tabl {
+  width: 100%;
+  border-collapse: collapse;
+}
+.article .mr27-tabl :is(th, td) { padding: 6px; font-size: .92rem; text-align: left; overflow-wrap: normal; word-break: normal; }
+.article .mr27-tabl th { text-transform: none; font-family: inherit; letter-spacing: 0; }
+.article .mr27-tabl td:nth-child(2), .article .mr27-gody td:first-child { white-space: nowrap; }
+@media (max-width: 480px) { .article .mr27-tabl :is(th, td) { font-size: .8rem; padding: 6px 4px; } }
+.sostav label.mr27-galochka { display: flex; flex-direction: row; }
+.mr27-tabl tr.mr27-aktiv td {
+  background: #fff3c9;
+  font-weight: 700;
+}
+.mr27-raskr {
+  margin: 12px 0;
+}
+.mr27-raskr summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.mr27-schet {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: #595959;
+}
+.mr27-vopros {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.mr-fraza {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 4px solid #ffd200;
+  background: #fffdf3;
+  font-style: normal;
+}
+.mr27-varianty {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (min-width: 480px) {
+  .mr27-varianty {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.article .mr27-var {
+  margin: 0;
+  min-height: 44px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.article .mr27-var.mr27-verno {
+  border-color: #1d7a37;
+  background: #dff3e4;
+}
+.article .mr27-var.mr27-mimo {
+  border-color: #c4183c;
+  background: #fde4e9;
+}
+/* Страница «Расписание звонков»: все классы с приставкой zk- */
+.zk-zagotovki { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.article .zk-zagotovki .btn { margin: 0; padding: 6px 10px; min-height: 40px; font-size: .92rem; }
+.zk-zagotovki .btn.zk-akt { background: #ffe27a; border-color: #121212; }
+.zk-polya { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 0; }
+.sostav .zk-polya label { display: flex; flex-direction: column; justify-content: end; margin: 0; }
+.sostav .zk-polya input, .sostav .zk-polya select { width: 100%; box-sizing: border-box; margin-top: 4px; }
+.sostav .zk-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 40px; margin: 12px 0 0; cursor: pointer; }
+.sostav .zk-gal input { width: 20px; height: 20px; flex: none; margin: 0; }
+.zk-det { margin: 12px 0 0; padding: 8px 12px; border: 1.5px solid #d7d2c4; border-radius: 6px; background: #fffdf3; }
+.zk-det summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.zk-svoi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.sostav .zk-svoi label { display: flex; flex-direction: column; margin: 0; font-size: .92rem; }
+.sostav .zk-svoi input { width: 100%; box-sizing: border-box; margin-top: 3px; }
+.zk-tabl-wrap { overflow-x: auto; margin: 10px 0; }
+.article .zk-tabl { width: 100%; border-collapse: collapse; margin: 0; background: #fff; }
+.article .zk-tabl th, .article .zk-tabl td { padding: 6px 8px; border: 1px solid #d7d2c4; text-align: left; font-size: .94rem; overflow-wrap: anywhere; }
+.article .zk-tabl th { background: #ffe27a; }
+.article .zk-tabl tr.zk-bolshaya td { background: #fff3c9; font-weight: 600; }
+.zk-itog-stroka { margin: 10px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.zk-chasy { margin: 14px 0 0; padding: 14px; border: 2px solid #121212; border-radius: 8px; background: #fffdf3; text-align: center; }
+.zk-chasy:fullscreen { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; background: #fffdf3; }
+.zk-chasy-status { margin: 0; font-size: clamp(1.1rem, 4.5vw, 1.5rem); font-weight: 700; }
+.zk-chasy-vremya { margin: 6px 0; font-size: clamp(2.4rem, 12vw, 4.2rem); font-weight: 700; line-height: 1.05; color: #b30062; font-variant-numeric: tabular-nums; }
+.zk-chasy:fullscreen .zk-chasy-vremya { font-size: clamp(4rem, 18vw, 9rem); }
+.zk-chasy-pod { margin: 0; font-size: .96rem; color: #444; }
+.zk-polosa { width: 100%; max-width: 420px; height: 10px; margin: 10px auto 0; border-radius: 999px; background: #ece8dc; overflow: hidden; }
+.zk-polosa-z { height: 100%; background: #b30062; width: 0%; }
+.zk-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; justify-content: flex-start; }
+.zk-chasy .zk-knopki { justify-content: center; }
+.article .zk-knopki .btn { margin: 0; min-height: 44px; padding: 6px 12px; }
+.zk-normy { margin: 12px 0 0; padding: 0; list-style: none; }
+.zk-normy li { margin: 0 0 8px; padding: 8px 10px; border-left: 4px solid #2f7d45; background: #f2fbf4; border-radius: 4px; font-size: .94rem; overflow-wrap: anywhere; }
+.zk-normy li.zk-oshibka { border-left-color: #c4183c; background: #fde4e9; }
+.zk-normy li.zk-sovet { border-left-color: #c98a00; background: #fff8db; }
+.zk-normy-punkt { display: block; font-size: .84rem; color: #555; margin-top: 2px; }
+.zk-pechat { margin: 12px 0 0; padding: 12px; border: 1.5px solid #d7d2c4; border-radius: 6px; background: #fff; }
+.zk-pechat-st { margin: 8px 0 0; font-size: .92rem; color: #444; }
+.zk-smena-zag { margin: 14px 0 4px; font-weight: 700; }
+.mr-fraza { font-size: 1.12rem; font-weight: 600; line-height: 1.45; margin: 8px 0; }
+.zk-var-k { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.article .zk-var-k .btn { margin: 0; min-height: 44px; padding: 8px 10px; text-align: center; }
+@media (max-width: 420px) {
+  .zk-var-k { grid-template-columns: 1fr; }
+  .article .zk-tabl th, .article .zk-tabl td { padding: 5px 5px; font-size: .86rem; }
+}
+@media (min-width: 720px) {
+  .zk-polya-3 { grid-template-columns: repeat(3, 1fr); }
+}
+#indpen { min-width:0; overflow-wrap:anywhere; font-size:1.08rem; line-height:1.55; }
+#indpen [hidden] { display:none !important; }
+#indpen .indpen-top { background:#ffefb5; border:2px solid #272727; padding:12px; border-radius:8px; }
+#indpen .indpen-top p { margin:5px 0; }
+#indpen .indpen-top strong { font-size:1.55rem; }
+#indpen .indpen-warning { margin:16px 0; background:#fff1ed; padding:12px; border:2px solid #a32b16; border-radius:6px; }
+#indpen label { min-width:0; margin-bottom:12px; }
+#indpen input:not([type=checkbox]),#indpen select { width:100%; max-width:100%; min-width:0; box-sizing:border-box; min-height:48px; font-size:1.12rem; }
+#indpen .indpen-check {display:flex;flex-direction:row;align-items:center;gap:10px;min-height:44px;}
+#indpen .indpen-check input {flex:none;width:25px;height:25px;min-height:25px;padding:0;}
+#indpen .indpen-step {border:1px solid #d7d7d7;border-radius:7px;padding:9px;margin:10px 0;background:white;}
+#indpen .indpen-step strong {font-size:1.4rem;display:block;}
+#indpen .indpen-step span {display:block;}
+#indpen details {margin:12px 0;}
+#indpen summary {font-weight:600;padding:12px 0;cursor:pointer;}
+.indpen-table {width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0;}
+.indpen-table th,.indpen-table td {border:1px solid #c7c8ca;padding:8px 4px;overflow-wrap:anywhere;text-align:right;font-weight:400;}
+.indpen-table thead th {background:#fff0bc;font-weight:600;}
+.indpen-table th:first-child {text-align:left;width:39%;}
+.indpen-table tbody tr:nth-child(even){background:#f7f7f4;}
+.indpen-table.indpen-numeric th:first-child{width:29%;text-align:right;}
+@media(max-width:390px){
+ #indpen .sostav-otvet {padding:9px 5px;}
+ #indpen .sostav-poisk{grid-template-columns:minmax(0,1fr);}
+ .indpen-table th,.indpen-table td{padding:5px 2px;font-size:13px;line-height:1.4;}
+ #indpen .indpen-step strong{font-size:1.25rem;}
+}
+/* Калькулятор налогов 2026–2027 (приставка классов na-) */
+.na-polya { display: grid; gap: 12px; margin-top: 12px; grid-template-columns: 1fr; }
+@media (min-width: 480px) { .na-polya-dva { grid-template-columns: 1fr 1fr; } }
+.sostav .na-polya label { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.sostav .na-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.sostav .na-gal input[type="checkbox"] { width: 22px; height: 22px; min-height: 22px; flex: none; margin: 0; }
+.na-tablica { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.na-tablica th, .na-tablica td { padding: 6px 5px; border: 1px solid #d8d3c4; text-align: left; vertical-align: top; }
+.article .na-tablica :is(th, td) { text-align: left; overflow-wrap: normal; word-break: normal; }
+.article .na-tablica th { text-transform: none; font-family: inherit; letter-spacing: 0; }
+.sostav .na-tablica td:not(:first-child), .article .na-sroki td:not(:first-child) { white-space: nowrap; }
+@media (max-width: 480px) { .article .na-tablica :is(th, td) { font-size: .8rem; padding: 6px 4px; } }
+.na-tablica th { background: #ffe27a; font-weight: 700; }
+.na-tablica tr:nth-child(even) td { background: #f9f7f0; }
+.na-summa { font-size: clamp(1.35rem, 6vw, 2rem); font-weight: 700; line-height: 1.2; margin: 0 0 8px; overflow-wrap: anywhere; }
+.na-shagi { margin: 8px 0 6px; padding-left: 1.3em; }
+.na-shagi li { margin: 0 0 5px; overflow-wrap: anywhere; }
+.na-prim { margin: 8px 0 0; font-size: 0.88rem; color: #595959; }
+.na-blok { margin-top: 12px; }
+.na-blok[hidden] { display: none; }
+.na-det { margin: 12px 0 0; }
+.na-det summary { padding: 8px 0; cursor: pointer; font-weight: 600; }
+.na-var { display: grid; gap: 8px; grid-template-columns: 1fr; margin: 10px 0; }
+@media (min-width: 480px) { .na-var { grid-template-columns: 1fr 1fr; } }
+.article .na-var .btn { margin: 0; min-height: 44px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.na-otvet-q { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; }
+.na-otvet-q.da { color: #1d7a37; }
+.na-otvet-q.net { color: #c4183c; }
+.na-q-tekst { margin: 10px 0 6px; font-size: 1.05rem; font-weight: 600; }
+/* Стили страницы «Проект „Международная Красная книга“, 4 класс». Все классы с приставкой km-. */
+.km-polya { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+@media (min-width: 520px) { .km-polya { grid-template-columns: 1fr 1fr; } }
+.km-polya label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.km-polya input, .km-polya select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; }
+
+.km-vidy-spisok { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 14px; }
+@media (min-width: 560px) { .km-vidy-spisok { grid-template-columns: 1fr 1fr; } }
+.km-galka { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 6px 8px; border: 1.5px solid #d8d3c4; border-radius: 4px; background: #fff; font-weight: 400; cursor: pointer; }
+.km-galka input[type="checkbox"] { flex: none; width: 20px; height: 20px; min-height: 20px; margin: 0; }
+.km-galka-telo { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.km-galka-telo small { color: #555; font-size: .82em; overflow-wrap: anywhere; }
+
+.km-detali { margin: 12px 0; border: 1.5px solid #d8d3c4; border-radius: 4px; background: #fafafa; }
+.km-detali summary { padding: 10px 12px; font-weight: 600; cursor: pointer; }
+.km-detali-vnutri { padding: 0 12px 12px; }
+
+.km-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.article .km-knopki .btn { margin: 0; min-height: 44px; }
+
+.km-predprosmotr { margin: 14px 0; padding: 10px; border: 2px solid #121212; border-radius: 4px; background: #f3f1ea; }
+.km-list-ramka { max-width: 520px; margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+.km-list-ramka svg { display: block; width: 100%; height: auto; font-family: "PT Sans", Arial, sans-serif; }
+.km-strelki { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 0; }
+.article .km-strelki .btn { margin: 0; min-height: 40px; padding: 6px 14px; }
+
+.km-pravka-karta { margin: 10px 0; padding: 10px; border: 1.5px solid #d8d3c4; border-radius: 4px; background: #fff; }
+.km-pravka-karta label { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 0; font-weight: 600; }
+.km-pravka-karta textarea { width: 100%; box-sizing: border-box; min-height: 70px; padding: 8px; border: 1.5px solid #121212; border-radius: 4px; font: inherit; font-weight: 400; resize: vertical; }
+.km-foto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.km-foto-status { font-size: .88em; color: #1d6f42; }
+
+.km-rasskaz-spisok { margin: 10px 0; padding-left: 1.3em; }
+.km-rasskaz-spisok li { margin: 0 0 8px; overflow-wrap: anywhere; }
+.km-rasskaz-spisok textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 6px 8px; border: 1.5px solid #ccc; border-radius: 4px; font: inherit; resize: vertical; vertical-align: top; field-sizing: content; }
+
+.km-tablica { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: .92em; }
+.km-tablica th, .km-tablica td { padding: 6px 8px; border: 1px solid #d8d3c4; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.article .km-tablica :is(th, td) { text-align: left; overflow-wrap: normal; word-break: normal; }
+.article .km-tablica th { background: #fff3c9; font-weight: 700; text-transform: none; font-family: inherit; letter-spacing: 0; }
+.article .km-kody td:first-child, .article .km-spisok td:last-child { white-space: nowrap; }
+.km-status { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: .84em; font-weight: 700; }
+
+.km-cveta { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 16px; padding: 0; list-style: none; }
+@media (min-width: 520px) { .km-cveta { grid-template-columns: 1fr 1fr; } }
+.km-cveta li { padding: 10px 12px; border: 1.5px solid #d8d3c4; border-left-width: 6px; border-radius: 4px; background: #fff; }
+.km-note { margin: 8px 0 0; font-size: .92em; color: #444; min-height: 1.3em; }
+.km-note.ok { color: #1d7a37; font-weight: 600; }
+.km-note.err { color: #b31217; font-weight: 600; }
+/* Свои стили страницы калькулятора патента (приставка patn-) */
+.patn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.patn-grid label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+.patn-grid input,
+.patn-grid select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.sostav label.patn-gal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 4px 0 12px;
+  cursor: pointer;
+}
+.patn-gal input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+}
+.patn-podskazka {
+  margin: 4px 0 12px;
+  color: #595959;
+  font-size: 0.95rem;
+}
+.patn-deystviya {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.patn-tabl { width: 100%; }
+.article .patn-tabl :is(th, td) { padding: 6px 8px; text-align: left; overflow-wrap: normal; word-break: normal; }
+.article .patn-tabl th { text-transform: none; font-family: inherit; letter-spacing: 0; }
+.article .patn-tabl td:nth-child(2), .article .patn-tabl b { white-space: nowrap; }
+@media (max-width: 480px) { .article .patn-tabl :is(th, td) { padding: 5px 4px; font-size: .82rem; } }
+.patn-warn {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 4px solid #c4183c;
+  background: #fde4e9;
+  color: #121212;
+}
+.patn-ok {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 4px solid #1d7a37;
+  background: #dff3e4;
+  color: #121212;
+}
+.patn-ne-perenos {
+  white-space: normal;
+}
+.patn-kviz-knopki {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.article .patn-kviz-knopki .btn {
+  margin: 0;
+  min-height: 44px;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+}
+.patn-kviz-knopki .patn-verno {
+  border-color: #1d7a37;
+  background: #dff3e4;
+}
+.patn-kviz-knopki .patn-neverno {
+  border-color: #c4183c;
+  background: #fde4e9;
+}
+.patn-skryto[hidden] {
+  display: none;
+}
+@media (max-width: 390px) {
+  .patn-grid {
+    grid-template-columns: 1fr;
+  }
+  .patn-kviz-knopki {
+    grid-template-columns: 1fr;
+  }
+}
+/* Проекты для 1 класса (приставка prk1-) */
+.prk1-polya { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 10px 0 12px; }
+@media (min-width: 520px) { .prk1-polya { grid-template-columns: 1fr 1fr; } }
+.sostav .prk1-polya label { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.sostav .prk1-polya input, .sostav .prk1-polya select { width: 100%; box-sizing: border-box; min-height: 44px; }
+.prk1-pole-poln { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
+.prk1-pole-poln input, .prk1-pole-poln select { width: 100%; box-sizing: border-box; min-height: 44px; }
+.prk1-chipy { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.prk1-chipy .btn { margin: 0; padding: 6px 10px; min-height: 40px; font-size: .95rem; }
+.prk1-kartochki { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0; }
+@media (min-width: 680px) { .prk1-kartochki { grid-template-columns: repeat(3, 1fr); } }
+.prk1-karta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; border: 2px solid #121212; border-radius: 6px; background: #fff; color: #121212; text-align: left; cursor: pointer; font: inherit; }
+.prk1-karta:hover { background: #fffdf3; }
+.prk1-karta.prk1-akt { border-color: #b30062; background: #fff3f8; }
+.prk1-k-nazv { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.prk1-k-vop { font-size: .95rem; line-height: 1.3; color: #333; }
+.prk1-k-niz { font-size: .85rem; color: #555; margin-top: auto; }
+.prk1-detal-box { margin: 12px 0 0; padding: 14px; border: 2px solid #121212; border-radius: 6px; background: #fff; }
+.prk1-detal-box h3 { margin: 0 0 8px; }
+.prk1-vopros-rebenku { font-size: 1.08rem; background: #fff8dc; padding: 8px 10px; border-left: 4px solid #e6a800; margin: 0 0 10px; }
+.prk1-meta { font-size: .92rem; color: #555; margin: 6px 0 10px; }
+.prk1-podzag { font-weight: 700; margin: 10px 0 4px; }
+.prk1-vzrosl { padding: 8px 10px; border-left: 4px solid #2a5db0; background: #f2f7ff; color: #1e3b6e; margin: 10px 0; }
+.prk1-rasskaz-prim { background: #f6f3e8; padding: 10px 12px; border-radius: 4px; line-height: 1.5; }
+.prk1-itog-rasskaz { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.prk1-preview-wrap { margin: 12px 0; text-align: center; }
+.prk1-svg-list { width: 100%; max-width: 440px; height: auto; border: 1px solid #bbb; border-radius: 4px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.prk1-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.prk1-status { margin: 4px 0 0; font-size: .92rem; color: #444; }
+.prk1-trener-box { padding: 14px; border: 2px solid #121212; border-radius: 6px; background: #fffdf3; text-align: center; }
+.prk1-trener-box .mr-fraza { font-size: clamp(1.35rem, 6vw, 2rem); font-weight: 700; line-height: 1.3; margin: 10px 0; color: #121212; }
+.prk1-timer { font-size: 2rem; font-weight: 700; color: #b30062; margin: 8px 0; }
+.prk1-q-num { font-weight: 700; margin: 0 0 6px; }
+.prk1-q-txt { font-size: 1.05rem; margin: 0 0 10px; }
+.prk1-q-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.prk1-q-res { min-height: 1.4em; font-weight: 600; margin: 6px 0; }
+.prk1-da { color: #1d7a37; }
+.prk1-net { color: #b30062; }
+.prk1-tab { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.article .prk1-tab :is(th, td) { padding: 7px 6px; vertical-align: top; text-align: left; overflow-wrap: normal; word-break: normal; white-space: normal; }
+.article .prk1-tab th { text-transform: none; font-family: inherit; letter-spacing: 0; }
+.prk1-pole-poln textarea { width: 100%; box-sizing: border-box; min-height: 13.5em; font: inherit; line-height: 1.45; padding: 8px 10px; resize: vertical; field-sizing: content; }
+.prk1-tab th:first-child, .prk1-tab td:first-child { width: 58%; }
+.prk1-tab th:last-child, .prk1-tab td:last-child { width: 42%; }
+.prk1-spisok-detali { margin: 10px 0; border: 1.5px solid #ddd; border-radius: 6px; padding: 8px 12px; background: #fff; }
+.prk1-spisok-detali summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.prk1-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.prk1-gal input { width: 20px; height: 20px; flex: none; }
+#kanik{min-width:0;overflow-wrap:anywhere}
+#kanik [hidden]{display:none!important}
+#kanik .kanik-notice{background:#fff0bc;border:2px solid #a78022;padding:12px;border-radius:8px}
+#kanik .kanik-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#kanik label{min-width:0;margin-bottom:12px}
+#kanik input:not([type=checkbox]),#kanik select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px}
+#kanik .kanik-edit-row{border:1px solid #ddd;padding:8px;margin:12px 0;border-radius:6px}
+#kanik .kanik-edit-row h4{margin:0 0 7px}
+#kanik details{margin:12px 0}
+#kanik summary{padding:10px 0;cursor:pointer;font-weight:600}
+.kanik-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
+.kanik-table th,.kanik-table td{border:1px solid #cfd1d3;padding:6px 3px;overflow-wrap:anywhere;text-align:center;font-weight:400}
+.kanik-table th:first-child{width:28%;text-align:left}
+.kanik-table th:nth-child(2){width:32%}
+.kanik-table th:nth-child(3){width:14%}
+.kanik-table thead th{background:#fff0bc;font-weight:600}
+.kanik-table tbody tr:nth-child(even){background:#f7f7f4}
+#kanik .kanik-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#kanik .kanik-month{min-width:0;border:1px solid #bbb;padding:6px;border-radius:6px}
+#kanik .kanik-month h3{margin:4px 0;text-align:center;font-size:1rem}
+#kanik .kanik-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+#kanik .kanik-days span,#kanik .kanik-days b{display:grid;place-items:center;min-width:0;min-height:27px;font-size:14px}
+#kanik .kanik-legend span{display:inline-block;padding:4px 6px;margin:2px;border:1px solid #aaa;border-radius:4px}
+#kanik .kanik-school{background:#fff}
+#kanik .kanik-rest{background:#e5e5e5}
+#kanik .kanik-holiday{background:#ffd9d5}
+#kanik .kanik-vacation{background:#d8edc6}
+#kanik .kanik-both{outline:2px solid #648a40;outline-offset:-2px}
+@media(max-width:390px){
+ #kanik .kanik-grid{grid-template-columns:minmax(0,1fr)}
+ #kanik .kanik-months{grid-template-columns:minmax(0,1fr)}
+ .kanik-table th,.kanik-table td{font-size:11px;padding:4px 1px;line-height:1.4}
+ #kanik .sostav-otvet{padding:8px 5px}
+ #kanik .sostav-poisk{grid-template-columns:minmax(0,1fr)}
+}

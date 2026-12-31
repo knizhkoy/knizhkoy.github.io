@@ -14,7 +14,7 @@ import {
   sklonenie,
   STAVKI_PO_GODAM,
 } from './engine/vznos.js';
-import { gotovo, schitaem } from './engine/zadachka.js';
+import { godSeychas, gotovo, schitaem } from './engine/zadachka.js';
 import { savePdf } from './save-pdf.js';
 
 const $ = (id) => document.getElementById(id);
@@ -285,4 +285,5 @@ function svyazat() {
   gotovo('vznos');
 }
 
+godSeychas('vz-god');
 svyazat();

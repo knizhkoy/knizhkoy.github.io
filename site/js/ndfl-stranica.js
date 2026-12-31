@@ -1,5 +1,5 @@
 import {GODY,MESYACY,dengi,fmt,zarplata,deti,vozvrat,prodazha,arenda} from './engine/ndfl.js';
-import {gotovo,schitaem} from './engine/zadachka.js';
+import {godSeychas,gotovo,schitaem} from './engine/zadachka.js';
 import {shirina} from './engine/shirina.js';
 const $=id=>document.getElementById(id),root=$('ndfl');
 const get=id=>dengi($(id).value),year=()=>Number($('nl-year').value);
@@ -68,4 +68,4 @@ $('nl-pdf').addEventListener('click',async()=>{
   await savePdf(bytes,'Расчёт-НДФЛ.pdf',button);$('nl-pdf-status').textContent='Лист готов.';
  }catch{$('nl-pdf-status').textContent='Не получилось скачать PDF. Попробуйте снова.';}finally{button.disabled=false;}
 });
-update();gotovo('ndfl');
+godSeychas('nl-year');update();gotovo('ndfl');

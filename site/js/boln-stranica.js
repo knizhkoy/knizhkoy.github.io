@@ -1,5 +1,5 @@
 import {calculate,EXAMPLE,experience,childRules,rub,yearRules,STAZH,date} from './engine/boln.js';
-import {gotovo,schitaem} from './engine/zadachka.js';
+import {godSeychas,gotovo,schitaem} from './engine/zadachka.js';
 import {esc} from './engine/schet.js';
 const $=id=>document.getElementById(id), v=id=>$(id).value;
 const fields=['year','start','end','earn1','earn2','region','part','stazh','type','age','kind','special','usedDays','listLimit','taxEmployerPrior','taxSfrPrior'];
@@ -34,9 +34,11 @@ function render(){
  $('bl-result').innerHTML=s;
 }
 for(const child of fields.filter(k=>k!=='year'))$('bl-'+child).addEventListener('input',()=>{schitaem('boln');render();});
-$('bl-year').addEventListener('change',()=>{
+const smenitGod=()=>{
  const y=v('bl-year');for(const k of ['start','end']){const el=$('bl-'+k);if(/^\d\d\.\d\d\.\d{4}$/.test(el.value))el.value=el.value.replace(/\d{4}$/,y);}
- schitaem('boln');render();
+};
+$('bl-year').addEventListener('change',()=>{
+ smenitGod();schitaem('boln');render();
 });
 const periods=$('bl-periods');let periodIndex=0;
 function addPeriod(a='',b=''){
@@ -88,4 +90,4 @@ $('bl-pdf').addEventListener('click',async()=>{
  }catch(e){$('bl-pdf-status').textContent='Не удалось собрать PDF. Попробуйте позже или распечатайте страницу.';}
  finally{btn.disabled=!!last.error;}
 });
-render();childHelper();gotovo('boln');
+godSeychas('bl-year','bl-c-year');smenitGod();render();childHelper();gotovo('boln');

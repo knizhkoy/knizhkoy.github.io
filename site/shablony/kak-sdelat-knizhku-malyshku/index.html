@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как сделать книжку-малышку своими руками: шаблоны | Книжкой</title>
+<meta name="description" content="Как сделать книжку-малышку из одного листа А4: 12 тем, редкие животные и растения, готовые тексты, рисунки, PDF для печати и семь шагов складывания.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kak-sdelat-knizhku-malyshku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kak-sdelat-knizhku-malyshku/">
+<meta property="og:title" content="Как сделать книжку-малышку своими руками: шаблоны">
+<meta property="og:description" content="Как сделать книжку-малышку из одного листа А4: 12 тем, редкие животные и растения, готовые тексты, рисунки, PDF для печати и семь шагов складывания.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kak-sdelat-knizhku-malyshku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Как сделать книжку-малышку своими руками","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kak-sdelat-knizhku-malyshku/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Как сделать книжку-малышку своими руками</h1>
+  <p>Из одного листа А4 получается небольшая книжка на восемь страниц. Выберите тему, впишите свои слова, распечатайте и сложите.</p>
+  <p>Сразу к нужному: <a href="#mk-sobrat">собрать книжку</a>, <a href="#mk-fold">сгибы и разрез</a>, <a href="#plan">что писать</a>, <a href="#listy">листы</a>, <a href="#voprosy">вопросы</a>.</p>
+<!-- Для «Берегите растения» замените data-tema="zhivotnye" на data-tema="rasteniya".
+  На странице должен быть один #malysh. В head подключите sostav.css, chasti.css, schet.css
+  и importmap pdf-lib, pako, @pdf-lib/fontkit. Если их ещё нет, добавьте перед модульными скриптами:
+  <link rel="stylesheet" href="../../css/sostav.css">
+  <link rel="stylesheet" href="../../css/chasti.css">
+  <link rel="stylesheet" href="../../css/schet.css">
+  <script type="importmap">{"imports":{"pdf-lib":"../../vendor/pdf-lib.esm.min.js","pako":"../../vendor/pako-shim.js","@pdf-lib/fontkit":"../../vendor/fontkit.es.min.js"}}</script>
+  Не дублируйте существующую карту импортов и стили. Внизу подключён malysh-stranica.js. -->
+<div id="malysh" class="sostav ym-hide-content ym-disable-keys" data-tema="zhivotnye">
+  <h2 id="mk-sobrat">Собрать книжку</h2>
+  <p>Выберите тему, измените текст и картинки. Получится один лист А4.</p>
+  <div class="malysh-grid">
+    <label>Тема <select id="mk-tema"></select></label>
+    <label>Длина текста <select id="mk-variant"><option value="0">Короткий (1–2 класс)</option><option value="1" selected>Обычный (3 класс)</option><option value="2">Подробный (4 класс)</option></select></label>
+    <label id="mk-hero-label">Редкий герой <select id="mk-hero"></select></label>
+    <label>Обложка <select id="mk-cover"><option value="green">Зелёная</option><option value="blue">Голубая</option><option value="peach">Персиковая</option><option value="pink">Розовая</option><option value="white">Белая</option></select></label>
+    <label>Имя <input id="mk-imya" maxlength="30" type="text" value="Коля" autocomplete="off"></label>
+    <label>Класс <select id="mk-klass"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+    <label>Место <input id="mk-mesto" maxlength="35" type="text" value="Мой родной край" autocomplete="off"></label>
+    <label>Размер шрифта <select id="mk-font"><option value="normal">Печатный</option><option value="big">Крупный</option></select></label>
+  </div>
+  <div class="malysh-row"><button class="btn" id="mk-kolya" type="button">Коля</button><button class="btn" id="mk-lena" type="button">Лена</button></div>
+  <label class="malysh-check"><input id="mk-lines" type="checkbox"> Со строчками для письма рукой</label>
+  <label class="malysh-check"><input id="mk-color" type="checkbox" checked> Цветные рисунки</label>
+  <p class="hint">Смена темы, героя или длины заменяет готовый текст. Сначала скачайте свой вариант, если хотите его сохранить.</p>
+  <details id="mk-pravka"><summary>Изменить текст, рисунок или вставить своё фото</summary>
+  <label>Номер страницы <select id="mk-page"></select></label>
+  <label>Заголовок <input id="mk-title" maxlength="65" type="text"></label>
+  <label>Текст <textarea id="mk-text" rows="4" maxlength="350"></textarea></label>
+  <label>Рисунок <select id="mk-icon"></select></label>
+  <div class="malysh-row"><button class="btn" id="mk-revert" type="button">Вернуть готовый текст</button><button class="btn" id="mk-no-photo" type="button">Убрать фото</button></div>
+  <label>Своё фото (необязательно) <input id="mk-photo" type="file" accept="image/jpeg,image/png,image/webp,image/*"></label>
+  <p class="hint">Снимок обрезается под рамку и остаётся на вашем устройстве. Снимки не сохраняются при запоминании проекта.</p>
+  </details>
+  <h3>Предпросмотр книжки</h3>
+  <p id="mk-result" role="status" aria-live="polite">8 страниц · 1 лист А4</p>
+  <div class="malysh-row"><button class="btn" id="mk-prev" type="button">Назад</button><span id="mk-spread">Обложка</span><button class="btn" id="mk-next" type="button">Вперёд</button></div>
+  <div id="mk-book" class="malysh-book"></div>
+  <h3>Весь лист А4</h3>
+  <div id="mk-sheet" class="malysh-sheet"></div>
+  <div class="malysh-row"><button class="btn primary" id="mk-pdf" type="button">Скачать PDF</button><button class="btn" id="mk-txt" type="button">Скачать рассказ текстом</button></div>
+  <p id="mk-error" role="status" aria-live="polite"></p>
+  <div class="malysh-row"><button class="btn" id="mk-save" type="button">Запомнить на этом устройстве</button><button class="btn" id="mk-clear" type="button">Стереть</button></div>
+  <p class="hint" id="mk-saved">Имя и текст не сохраняются без вашего согласия.</p>
+  <h2 id="mk-fold">Складываем по шагам</h2>
+  <div id="mk-step" class="malysh-step" aria-live="polite"></div>
+  <div class="malysh-row"><button class="btn" type="button" id="mk-step-prev">Назад</button><button class="btn primary" type="button" id="mk-step-next">Дальше</button></div>
+  <h2 id="mk-check">Проверьте себя</h2>
+  <div id="mk-quiz"></div><p id="mk-quiz-answer" role="status"></p><button type="button" class="btn" id="mk-quiz-next">Следующий вопрос</button>
+  <h2 id="mk-talk">Рассказ для класса</h2>
+  <label>Длина рассказа <select id="mk-length"><option value="5">5 предложений</option><option value="8" selected>8 предложений</option><option value="12">12 предложений</option></select></label>
+  <div id="mk-story"></div>
+  <button class="btn" type="button" id="mk-story-txt">Скачать рассказ</button>
+  <h2 id="mk-questions">Вопросы после рассказа</h2>
+  <div id="mk-qa"></div>
+</div>
+
+
+  <h2 id="shagi">Как сложить книжку из листа А4</h2>
+  <ol>
+    <li><strong>Разверни лист.</strong> Положи лист А4 рисунками вверх, длинной стороной к себе.</li>
+    <li><strong>Сделай продольный сгиб.</strong> Сложи лист вдоль длинной стороны пополам и разверни.</li>
+    <li><strong>Сделай поперечные сгибы.</strong> Сложи пополам поперёк, затем каждую половину пополам. Разверни.</li>
+    <li><strong>Подготовь разрез.</strong> Сложи поперёк по средней складке. Взрослый поможет разрезать по сплошной линии от сгиба до следующей складки. Разверни.</li>
+    <li><strong>Сложи длинную полоску.</strong> Сложи вдоль длинной стороны, чтобы рисунки были снаружи. Разрез окажется сверху посередине.</li>
+    <li><strong>Сдвинь края.</strong> Возьми концы полоски и осторожно сдвинь к центру. Получится крест из четырёх двойных листов.</li>
+    <li><strong>Собери книжку.</strong> Сложи крылья креста друг к другу. Обложка с номером 1 должна быть спереди, номер 8 сзади. Проверь номера.</li>
+  </ol>
+  <p>Для первых сгибов не нужны ножницы. Когда понадобится разрез, попросите взрослого помочь. После сборки перелистайте книжку: страницы должны идти по порядку.</p>
+  <h2 id="plan">Что писать на каждой странице</h2>
+  <p>Для 1–2 класса достаточно одного короткого предложения и рисунка. Для 3–4 класса добавьте ещё одну мысль или правило.</p>
+<h3>Книжка «Берегите животных»</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Страница</th><th>Что написать</th></tr></thead>
+    <tbody>
+      <tr><td>1. Берегите животных</td><td>Напишите название, имя и класс.</td></tr>
+      <tr><td>2. Зачем нужны звери</td><td>Объясните, зачем нужны животные.</td></tr>
+      <tr><td>3. Родной край</td><td>Выберите знакомых зверей или птиц.</td></tr>
+      <tr><td>4. Амурский тигр</td><td>Расскажите об одном редком звере.</td></tr>
+      <tr><td>5. Что мешает жить</td><td>Назовите опасности для животных.</td></tr>
+      <tr><td>6. Как беречь</td><td>Запишите правила охраны.</td></tr>
+      <tr><td>7. Мой вклад</td><td>Выберите доброе дело, которое можете сделать.</td></tr>
+      <tr><td>8. Мой вывод</td><td>Один короткий вывод.</td></tr>
+    </tbody>
+  </table></div>
+<h3>Книжка «Берегите растения»</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Страница</th><th>Что написать</th></tr></thead>
+    <tbody>
+      <tr><td>1. Берегите растения</td><td>Название, имя, класс.</td></tr>
+      <tr><td>2. Зачем растения</td><td>Расскажите, чем растения полезны.</td></tr>
+      <tr><td>3. Родной край</td><td>Назовите растения родного края.</td></tr>
+      <tr><td>4. Женьшень настоящий</td><td>Выберите редкое растение.</td></tr>
+      <tr><td>5. Что мешает расти</td><td>Напишите, что мешает растениям.</td></tr>
+      <tr><td>6. Как беречь</td><td>Сформулируйте правила охраны.</td></tr>
+      <tr><td>7. Мой вклад</td><td>Придумайте посильное доброе дело.</td></tr>
+      <tr><td>8. Мой вывод</td><td>Подведите итог.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="zhiv">Готовые тексты «Берегите животных»</h2>
+  <p>Три варианта с разными героями Красной книги. Выберите подходящую длину и перепишите своими словами, если нужно.</p>
+<details><summary>Амурский тигр: короткая книжка</summary>  <ol>
+    <li><strong>Берегите животных.</strong> Коля. 2 класс. Мой край.</li>
+    <li><strong>Зачем нужны звери.</strong> Животные нужны природе.</li>
+    <li><strong>Родной край.</strong> Птицы и звери живут рядом.</li>
+    <li><strong>Амурский тигр.</strong> Большой полосатый хищник живёт в лесах.</li>
+    <li><strong>Что мешает жить.</strong> Мусор опасен для зверей.</li>
+    <li><strong>Как беречь.</strong> Не пугай диких животных.</li>
+    <li><strong>Мой вклад.</strong> Убирай за собой после прогулки.</li>
+    <li><strong>Мой вывод.</strong> Береги природу каждый день.</li>
+  </ol></details>
+<details><summary>Дальневосточный леопард: обычная книжка</summary>  <ol>
+    <li><strong>Берегите животных.</strong> Лена. 3 класс. Мой край.</li>
+    <li><strong>Зачем нужны звери.</strong> Животные нужны природе. Они участвуют в пищевых цепях.</li>
+    <li><strong>Родной край.</strong> Птицы и звери живут рядом. За ними можно наблюдать издалека.</li>
+    <li><strong>Дальневосточный леопард.</strong> У него пятнистая шерсть и длинный хвост. Его места обитания сокращаются.</li>
+    <li><strong>Что мешает жить.</strong> Мусор опасен для зверей. Вырубка лишает их укрытий.</li>
+    <li><strong>Как беречь.</strong> Не пугай диких животных. Не уноси детёнышей домой.</li>
+    <li><strong>Мой вклад.</strong> Убирай за собой после прогулки. Расскажи друзьям о правилах.</li>
+    <li><strong>Мой вывод.</strong> Я запомню эти правила. Расскажу о них друзьям.</li>
+  </ol></details>
+<details><summary>Стерх: подробная книжка</summary>  <ol>
+    <li><strong>Берегите животных.</strong> Коля. 4 класс. Мой край.</li>
+    <li><strong>Зачем нужны звери.</strong> Животные нужны природе. Они участвуют в пищевых цепях. В лесу каждое животное находит свой корм.</li>
+    <li><strong>Родной край.</strong> Птицы и звери живут рядом. За ними можно наблюдать издалека. Зарисуй животное, которое видел.</li>
+    <li><strong>Стерх.</strong> Стерх – белый журавль с чёрными концами крыльев. Исчезают болота, где он зимует и отдыхает. Важно охранять болота и места отдыха птиц.</li>
+    <li><strong>Что мешает жить.</strong> Мусор опасен для зверей. Вырубка лишает их укрытий. Гнёзда нельзя разорять.</li>
+    <li><strong>Как беречь.</strong> Не пугай диких животных. Не уноси детёнышей домой. Не оставляй мусор на тропе.</li>
+    <li><strong>Мой вклад.</strong> Убирай за собой после прогулки. Расскажи друзьям о правилах. Наблюдай за зверями тихо.</li>
+    <li><strong>Мой вывод.</strong> Небольшое доброе дело важно. Я буду соблюдать эти правила и помогать другим их запомнить.</li>
+  </ol></details>
+  <h2 id="rast">Готовые тексты «Берегите растения»</h2>
+  <p>Для каждой книжки можно выбрать другое редкое растение. Не срывайте дикие цветы для оформления.</p>
+<details><summary>Женьшень настоящий: короткая книжка</summary>  <ol>
+    <li><strong>Берегите растения.</strong> Коля. 2 класс. Мой край.</li>
+    <li><strong>Зачем растения.</strong> Растения дают пищу животным.</li>
+    <li><strong>Родной край.</strong> В парке растут деревья и травы.</li>
+    <li><strong>Женьшень настоящий.</strong> Женьшень имеет пальчатые листья и красные плоды.</li>
+    <li><strong>Что мешает расти.</strong> Ломаные ветки вредят деревьям.</li>
+    <li><strong>Как беречь.</strong> Ходи по тропинкам.</li>
+    <li><strong>Мой вклад.</strong> Можно вырастить цветок дома.</li>
+    <li><strong>Мой вывод.</strong> Береги природу каждый день.</li>
+  </ol></details>
+<details><summary>Лотос орехоносный: обычная книжка</summary>  <ol>
+    <li><strong>Берегите растения.</strong> Лена. 3 класс. Мой край.</li>
+    <li><strong>Зачем растения.</strong> Растения дают пищу животным. Они выделяют кислород на свету.</li>
+    <li><strong>Родной край.</strong> В парке растут деревья и травы. Рассмотри их листья.</li>
+    <li><strong>Лотос орехоносный.</strong> Розовые цветки лотоса растут над водой. Ему вредят изменения водоёмов и сбор цветков.</li>
+    <li><strong>Что мешает расти.</strong> Ломаные ветки вредят деревьям. Растения страдают от пожаров.</li>
+    <li><strong>Как беречь.</strong> Ходи по тропинкам. Не топчи молодые растения.</li>
+    <li><strong>Мой вклад.</strong> Можно вырастить цветок дома. Поливай его по мере необходимости.</li>
+    <li><strong>Мой вывод.</strong> Я запомню эти правила. Расскажу о них друзьям.</li>
+  </ol></details>
+<details><summary>Венерин башмачок настоящий: подробная книжка</summary>  <ol>
+    <li><strong>Берегите растения.</strong> Коля. 4 класс. Мой край.</li>
+    <li><strong>Зачем растения.</strong> Растения дают пищу животным. Они выделяют кислород на свету. Деревья укрывают многих птиц.</li>
+    <li><strong>Родной край.</strong> В парке растут деревья и травы. Рассмотри их листья. Выбери растение, которое знаешь.</li>
+    <li><strong>Венерин башмачок настоящий.</strong> Цветок напоминает жёлтый башмачок. Ему вредят сбор цветов и вырубка лесов. Оставляй редкие цветы в природе.</li>
+    <li><strong>Что мешает расти.</strong> Ломаные ветки вредят деревьям. Растения страдают от пожаров. Редкие цветы нельзя срывать.</li>
+    <li><strong>Как беречь.</strong> Ходи по тропинкам. Не топчи молодые растения. За садовыми цветами ухаживай.</li>
+    <li><strong>Мой вклад.</strong> Можно вырастить цветок дома. Поливай его по мере необходимости. Расскажи, почему дикорастущие цветы оставляют на месте.</li>
+    <li><strong>Мой вывод.</strong> Небольшое доброе дело важно. Я буду соблюдать эти правила и помогать другим их запомнить.</li>
+  </ol></details>
+  <h2 id="garmoshka">Как сделать книжку-гармошку</h2>
+  <ol>
+    <li>Возьмите длинную полоску бумаги или сложите лист А4 в четыре равные части.</li>
+    <li>Сделайте сгибы в разные стороны, как у гармошки.</li>
+    <li>На каждой грани оставьте место для одного рисунка и короткой подписи.</li>
+    <li>Сложите гармошку, нарисуйте обложку на первой и последней частях.</li>
+  </ol>
+  <h2 id="sshit">Как сшить книжку из нескольких листов</h2>
+  <ol>
+    <li>Сложите два или три листа А4 пополам. Вложите один в другой.</li>
+    <li>Подготовьте более плотный лист для обложки.</li>
+    <li>Попросите взрослого сделать отверстия по сгибу и соединить листы ниткой.</li>
+    <li>Пронумеруйте страницы, затем заполните их.</li>
+  </ol>
+  <p>Иглу и ножницы ребёнок использует только с помощью взрослого.</p>
+  <h2 id="oblozhka">Как украсить обложку</h2>
+  <ul>
+    <li>Напишите название крупно и по центру.</li>
+    <li>Добавьте своё имя и класс.</li>
+    <li>Выберите один крупный рисунок и два цвета.</li>
+    <li>Не закрывайте рисунком номера и линии сгиба.</li>
+  </ul>
+  <h2 id="risunok">Что нарисовать, если трудно</h2>
+  <p>Рисунок может быть совсем простым: дерево, капля, след лапы, кормушка или цветок. Сначала нарисуйте карандашом, потом обведите контур. Можно вставить своё фото или оставить рамку для рисунка.</p>
+  <h2 id="rasskaz">Как рассказать о книжке в классе</h2>
+  <ol>
+    <li>Покажите обложку и назовите тему.</li>
+    <li>Поясните, почему тема важна.</li>
+    <li>Выберите две понравившиеся страницы.</li>
+    <li>Расскажите о своём рисунке или наблюдении.</li>
+    <li>Подведите итог одним предложением.</li>
+  </ol>
+  <h2 id="oshibki">Частые ошибки при складывании</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Ошибка</th><th>Как исправить</th></tr></thead>
+    <tbody>
+      <tr><td>Разрез по всей длине</td><td>Нужен только участок сплошной линии.</td></tr>
+      <tr><td>Перепутаны верх и низ</td><td>Сверьте раскладку 5, 4, 3, 2 и 6, 7, 8, 1.</td></tr>
+      <tr><td>Страницы обрезаны</td><td>Печатайте на А4 в фактическом размере.</td></tr>
+      <tr><td>Длинный рассказ</td><td>Оставьте несколько коротких предложений.</td></tr>
+      <tr><td>Рисунок у самого края</td><td>Оставьте пустые поля вокруг.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="listy">Шаблоны книжек-малышек для печати</h2>
+  <p>Выберите готовый цветной лист, раскраску со строчками, бланк или схему сгибов.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kak-sdelat-knizhku-malyshku-zhivotnye-cvet"><a href="kak-sdelat-knizhku-malyshku-zhivotnye-cvet.pdf" download><img src="kak-sdelat-knizhku-malyshku-zhivotnye-cvet.webp" width="480" height="679" alt="Книжка «Берегите животных» цветная: Готовая книжка на одном листе с тигром и правилами" loading="lazy"><span>Берегите животных: цветной лист</span></a></li>
+    <li id="kak-sdelat-knizhku-malyshku-zhivotnye-stroki"><a href="kak-sdelat-knizhku-malyshku-zhivotnye-stroki.pdf" download><img src="kak-sdelat-knizhku-malyshku-zhivotnye-stroki.webp" width="480" height="679" alt="Книжка о животных с линейками: Раскраска со строчками для собственных ответов" loading="lazy"><span>Берегите животных: раскрась и напиши</span></a></li>
+    <li id="kak-sdelat-knizhku-malyshku-rasteniya-cvet"><a href="kak-sdelat-knizhku-malyshku-rasteniya-cvet.pdf" download><img src="kak-sdelat-knizhku-malyshku-rasteniya-cvet.webp" width="480" height="679" alt="Книжка «Берегите растения» цветная: Восемь страниц о растениях и женьшене" loading="lazy"><span>Берегите растения: готовый текст</span></a></li>
+    <li id="kak-sdelat-knizhku-malyshku-rasteniya-stroki"><a href="kak-sdelat-knizhku-malyshku-rasteniya-stroki.pdf" download><img src="kak-sdelat-knizhku-malyshku-rasteniya-stroki.webp" width="480" height="679" alt="Книжка о растениях для заполнения: Контурные рисунки и линии для письма" loading="lazy"><span>Берегите растения: раскраска</span></a></li>
+    <li id="kak-sdelat-knizhku-malyshku-pustaya"><a href="kak-sdelat-knizhku-malyshku-pustaya.pdf" download><img src="kak-sdelat-knizhku-malyshku-pustaya.webp" width="480" height="679" alt="Пустая раскладка книжки на восемь страниц: Номера, места для текста и рисунков" loading="lazy"><span>Пустая книжка: восемь страниц</span></a></li>
+    <li id="kak-sdelat-knizhku-malyshku-skladyvanie"><a href="kak-sdelat-knizhku-malyshku-skladyvanie.pdf" download><img src="kak-sdelat-knizhku-malyshku-skladyvanie.webp" width="480" height="679" alt="Схема складывания книжки из листа А4: Семь шагов сгибов и одного разреза" loading="lazy"><span>Как сложить книжку: семь шагов</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько страниц получается из одного листа?</h3>
+  <p>Восемь, включая две обложки. Каждая страница имеет размер 74,25 × 105 мм.</p>
+  <h3>Почему в PDF половина текста перевёрнута?</h3>
+  <p>После складывания верхний ряд повернётся. Это правильная раскладка.</p>
+  <h3>Какая бумага нужна?</h3>
+  <p>Обычная бумага А4. Плотная бумага выглядит красиво, но складывается труднее.</p>
+  <h3>Нужно ли печатать с двух сторон?</h3>
+  <p>Нет, печатайте только на одной стороне листа.</p>
+  <h3>Какой масштаб выставить?</h3>
+  <p>Выберите размер А4 и фактический масштаб 100 %. Отключите подгонку, если принтер позволяет.</p>
+  <h3>Где делать разрез?</h3>
+  <p>По сплошной линии в середине листа между двумя крайними поперечными сгибами. Попросите взрослого помочь.</p>
+  <h3>Можно ли оставить пустые страницы?</h3>
+  <p>Да. Включите строчки для письма рукой или скачайте пустую раскладку.</p>
+  <h3>Как вставить фотографию?</h3>
+  <p>Выберите страницу и фото. Оно будет обрезано под рамку, на сервер не отправляется.</p>
+  <h3>Обязательно ли указывать полное имя?</h3>
+  <p>Нет. Можно оставить только имя или придумать подпись к обложке.</p>
+  <h3>Можно ли изменить тему на свою?</h3>
+  <p>Можно изменить заголовки и текст каждой страницы, выбрать картинки или оставить место для своего рисунка.</p>
+  <p>Рядом: <a href="../beregite-zhivotnyh/">Берегите животных</a>, <a href="../beregite-rasteniya/">Берегите растения</a>, <a href="../knizhki-malyshki/">Книжки-малышки</a>, <a href="../krasnaya-kniga/">Красная книга</a>.</p>
+  <div class="cta">
+    <p>Поделитесь шаблоном с одноклассниками.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/malysh-stranica.js"></script>
+</body>
+</html>

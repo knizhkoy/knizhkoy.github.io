@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание звонков: сделать онлайн и распечатать | Книжкой</title>
+<meta name="description" content="Составьте расписание звонков онлайн: по 40 или 45 минут, с 8:00 и 8:30, 1 класс и две смены. Проверка по СанПиН, живой таймер до звонка и печать PDF А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/raspisanie-zvonkov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/raspisanie-zvonkov/">
+<meta property="og:title" content="Расписание звонков: сделать онлайн и распечатать">
+<meta property="og:description" content="Составьте расписание звонков онлайн: по 40 или 45 минут, с 8:00 и 8:30, 1 класс и две смены. Проверка по СанПиН, живой таймер до звонка и печать PDF А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-raspisanie-zvonkov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Расписание звонков: сделать онлайн и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/raspisanie-zvonkov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<div id="zvonki">
+  <h1>Расписание звонков: сделать онлайн и распечатать</h1>
+  <p>Выберите заготовку или укажите начало уроков, длительность и перемены – таблица пересчитается сразу. Готовое расписание можно скачать в PDF для стены, парты, дневника или закладки, а также проверить по СП 2.4.3648-20 и СанПиН 1.2.3685-21.</p>
+  <p>Сразу к нужному: <a href="#pomoshchnik">Составить и распечатать</a>, <a href="#gotovye">8 готовых таблиц</a>, <a href="#normy">Нормы СанПиН</a>, <a href="#pervyy-klass">1 класс</a>, <a href="#listy">Листы А4</a>, <a href="#voprosy">Вопросы</a>.</p>
+  <h2 id="pomoshchnik">Составить расписание звонков</h2>
+  <div class="sostav">
+    <div class="zk-zagotovki" id="zk-zagotovki" aria-label="Готовые заготовки"><button type="button" class="btn" data-zg="u40-800">40 минут с 8:00</button><button type="button" class="btn zk-akt" data-zg="u40-830">40 минут с 8:30</button><button type="button" class="btn" data-zg="u40-900">40 минут с 9:00</button><button type="button" class="btn" data-zg="u45-800">45 минут с 8:00</button><button type="button" class="btn" data-zg="u45-830">45 минут с 8:30</button><button type="button" class="btn" data-zg="sok30">Сокращённые по 30 мин</button><button type="button" class="btn" data-zg="kl1-35">1 класс по 35 минут</button><button type="button" class="btn" data-zg="dve">Две смены</button><button type="button" class="btn" data-zg="subbota">Суббота</button></div>
+    <div id="zk-forma">
+      <div class="zk-polya zk-polya-3">
+        <label>Начало уроков <input id="zk-nachalo" type="text" maxlength="5" inputmode="numeric" value="8:30" autocomplete="off"></label>
+        <label>Длина урока <select id="zk-dlina-sel"><option value="30">30 минут</option><option value="35">35 минут</option><option value="40" selected>40 минут</option><option value="45">45 минут</option><option value="svoya">Своя длина</option></select></label>
+        <label id="zk-dlina-svoya-wrap" hidden>Своя длина (мин) <input id="zk-dlina-svoya" type="number" min="10" max="120" value="40"></label>
+        <label>Число уроков <select id="zk-chislo"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+        <label>Класс (для проверки) <select id="zk-klass"><option value="2-11" selected>2–11 классы</option><option value="1-sen">1 класс (сен–дек)</option><option value="1-yan">1 класс (янв–май)</option></select></label>
+        <label>Обычная перемена (мин) <input id="zk-peremena" type="number" min="0" max="90" value="10"></label>
+        <label>Большая перемена <select id="zk-bp"><option value="0">Без большой</option><option value="1">После 1-го</option><option value="2" selected>После 2-го</option><option value="3">После 3-го</option><option value="4">После 4-го</option><option value="5">После 5-го</option></select></label>
+        <label>Длина большой (мин) <input id="zk-bd" type="number" min="0" max="120" value="20"></label>
+      </div>
+      <label class="zk-gal"><input id="zk-b2" type="checkbox" checked> Две большие перемены (после 2-го и 3-го урока)</label>
+      <label class="zk-gal"><input id="zk-svoi-gal" type="checkbox"> Настроить каждую перемену отдельно</label>
+      <div class="zk-svoi" id="zk-svoi-box" hidden></div>
+      <details class="zk-det"><summary>Вторая смена и подпись для печати</summary>
+        <label class="zk-gal"><input id="zk-s2" type="checkbox"> Добавить вторую смену</label>
+        <div class="zk-polya" id="zk-s2-polya" hidden>
+          <label>Начало 2-й смены <input id="zk-s2-nach" type="text" maxlength="5" inputmode="numeric" value="13:30"></label>
+          <label>Длина урока (мин) <input id="zk-s2-dlina" type="number" min="10" max="120" value="40"></label>
+          <label>Число уроков <select id="zk-s2-chislo"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+          <label>Обычная перемена (мин) <input id="zk-s2-per" type="number" min="0" max="90" value="10"></label>
+          <label>Большая перемена <select id="zk-s2-bp"><option value="0">Без большой</option><option value="2">После 2-го</option><option value="3" selected>После 3-го</option></select></label>
+          <label>Длина большой (мин) <input id="zk-s2-bd" type="number" min="0" max="120" value="20"></label>
+        </div>
+        <div class="zk-polya">
+          <label>Название школы (необязательно) <input id="zk-shkola" type="text" maxlength="40" placeholder="Например, Школа № 5"></label>
+          <label>Класс (необязательно) <input id="zk-klass-txt" type="text" maxlength="20" placeholder="Например, 5 «А»"></label>
+        </div>
+      </details>
+    </div>
+    <div id="zk-otvet" class="sostav-otvet" role="status"></div>
+    <div class="zk-pechat">
+      <div class="zk-polya">
+        <label>Вид листа PDF <select id="zk-pdf-vid"><option value="stena">Крупно на стену (1 на листе)</option><option value="parta">На парту (4 на листе)</option><option value="dnevnik">В дневник (8 на листе)</option><option value="zakladka">Карточка-закладка</option><option value="dve">Две смены рядом</option><option value="predmety">С пустыми строками для предметов</option></select></label>
+        <label>Цвет оформления <select id="zk-pdf-cvet"><option value="zheltyy">Жёлтый</option><option value="siniy">Синий</option><option value="zelenyy">Зелёный</option><option value="rozovyy">Розовый</option><option value="seryy">Серый</option><option value="chb">Чёрно-белый</option></select></label>
+      </div>
+      <div class="zk-knopki">
+        <button type="button" class="btn primary" id="zk-pdf-btn">Скачать PDF</button>
+        <button type="button" class="btn" id="zk-kop">Копировать таблицу</button>
+        <button type="button" class="btn" id="zk-ssylka">Ссылка с настройками</button>
+      </div>
+      <p class="zk-pechat-st" id="zk-pechat-st">В ссылке сохраняются только числа времени, без названия школы и класса.</p>
+    </div>
+    <div class="zk-chasy" id="zk-chasy">
+      <p class="zk-chasy-status" id="zk-chasy-status">Сейчас урок или перемена</p>
+      <p class="zk-chasy-vremya" id="zk-chasy-vremya">0:00</p>
+      <p class="zk-chasy-pod" id="zk-chasy-pod">Время считается по часам вашего устройства</p>
+      <div class="zk-polosa"><div class="zk-polosa-z" id="zk-polosa-z"></div></div>
+      <div class="zk-knopki">
+        <button type="button" class="btn" id="zk-polnyy">На весь экран</button>
+        <button type="button" class="btn" id="zk-zvuk">Включить звук звонка</button>
+      </div>
+      <p class="zk-pechat-st">Звук по умолчанию выключен и срабатывает только пока эта страница открыта.</p>
+    </div>
+    <h3 style="margin-top:16px">Проверка перемен и норм СанПиН</h3>
+    <ul class="zk-normy" id="zk-normy"></ul>
+  </div>
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav" id="zk-tren"></div>
+  <h2 id="gotovye">Готовые расписания звонков</h2>
+  <h3>1. По 40 минут с 8:00</h3>
+  <p>Начало в 8:00, конец в 14:00 (всего в школе 6 часов).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>8:00–8:40</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>8:50–9:30</td><td>20 мин (бол.)</td></tr>
+      <tr><td>3</td><td>9:50–10:30</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>10:50–11:30</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>11:40–12:20</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>12:30–13:10</td><td>10 мин</td></tr>
+      <tr><td>7</td><td>13:20–14:00</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h3>2. По 40 минут с 8:30</h3>
+  <p>Начало в 8:30, конец в 14:30 (всего в школе 6 часов).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>8:30–9:10</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>9:20–10:00</td><td>20 мин (бол.)</td></tr>
+      <tr><td>3</td><td>10:20–11:00</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>11:20–12:00</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>12:10–12:50</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>13:00–13:40</td><td>10 мин</td></tr>
+      <tr><td>7</td><td>13:50–14:30</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h3>3. По 40 минут с 9:00</h3>
+  <p>Начало в 9:00, конец в 14:10 (всего в школе 5 ч 10 мин).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>9:00–9:40</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>9:50–10:30</td><td>20 мин (бол.)</td></tr>
+      <tr><td>3</td><td>10:50–11:30</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>11:50–12:30</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>12:40–13:20</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>13:30–14:10</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h3>4. По 45 минут с 8:00</h3>
+  <p>Начало в 8:00, конец в 14:35 (всего в школе 6 ч 35 мин).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>8:00–8:45</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>8:55–9:40</td><td>20 мин (бол.)</td></tr>
+      <tr><td>3</td><td>10:00–10:45</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>11:05–11:50</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>12:00–12:45</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>12:55–13:40</td><td>10 мин</td></tr>
+      <tr><td>7</td><td>13:50–14:35</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h3>5. По 45 минут с 8:30</h3>
+  <p>Начало в 8:30, конец в 15:05 (всего в школе 6 ч 35 мин).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>8:30–9:15</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>9:25–10:10</td><td>20 мин (бол.)</td></tr>
+      <tr><td>3</td><td>10:30–11:15</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>11:35–12:20</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>12:30–13:15</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>13:25–14:10</td><td>10 мин</td></tr>
+      <tr><td>7</td><td>14:20–15:05</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h3>6. Для 1 класса по 35 минут</h3>
+  <p>Начало в 8:30, конец в 11:50 (всего в школе 3 ч 20 мин).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>8:30–9:05</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>9:15–9:50</td><td>40 мин (бол.)</td></tr>
+      <tr><td>3</td><td>10:30–11:05</td><td>10 мин</td></tr>
+      <tr><td>4</td><td>11:15–11:50</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h3>7. Сокращённый день по 30 минут</h3>
+  <p>Начало в 8:00, конец в 12:00 (всего в школе 4 часа).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>8:00–8:30</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>8:40–9:10</td><td>10 мин</td></tr>
+      <tr><td>3</td><td>9:20–9:50</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>10:10–10:40</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>10:50–11:20</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>11:30–12:00</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h3>8. Две смены</h3>
+  <p>1-я смена: 8:00–13:00 (5 часов).</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>8:00–8:40</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>8:50–9:30</td><td>10 мин</td></tr>
+      <tr><td>3</td><td>9:40–10:20</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>10:40–11:20</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>11:30–12:10</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>12:20–13:00</td><td>–</td></tr>
+    </tbody>
+  </table></div>  <p>2-я смена: 13:30–18:30 (5 часов). Перерыв между сменами: 30 мин.</p>  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Урок</th><th>Время</th><th>Перем.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>13:30–14:10</td><td>10 мин</td></tr>
+      <tr><td>2</td><td>14:20–15:00</td><td>10 мин</td></tr>
+      <tr><td>3</td><td>15:10–15:50</td><td>20 мин (бол.)</td></tr>
+      <tr><td>4</td><td>16:10–16:50</td><td>10 мин</td></tr>
+      <tr><td>5</td><td>17:00–17:40</td><td>10 мин</td></tr>
+      <tr><td>6</td><td>17:50–18:30</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="normy">Сколько длится урок и перемена по правилам</h2>
+  <p>Основные требования закреплены в СП 2.4.3648-20 (пункты 3.4.15 и 3.4.16) и СанПиН 1.2.3685-21 (таблица 6.6).</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Показатель</th><th>Требование</th></tr></thead>
+    <tbody>
+      <tr><td>Начало уроков</td><td>Не ранее 8:00; нулевые уроки запрещены</td></tr>
+      <tr><td>Урок в 1 классе (сен–дек)</td><td>Не более 35 минут</td></tr>
+      <tr><td>Урок в 1 классе (янв–май)</td><td>Не более 40 минут</td></tr>
+      <tr><td>Урок в 2–11 классах</td><td>Не более 45 минут</td></tr>
+      <tr><td>Обычная перемена</td><td>Не менее 10 минут</td></tr>
+      <tr><td>Большая перемена</td><td>20–30 мин после 2-го или 3-го урока, либо две по 20 мин</td></tr>
+      <tr><td>Пауза в 1 классе</td><td>Динамическая пауза не менее 40 минут в середине дня</td></tr>
+      <tr><td>Конец 2-й смены</td><td>Не позднее 19:00</td></tr>
+      <tr><td>Перед факультативами</td><td>Перерыв не менее 20 минут после последнего урока</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="pervyy-klass">Расписание для 1 класса</h2>
+  <p>По пункту 3.4.16 СП 2.4.3648-20 для первоклассников действует ступенчатый режим: нагрузка растёт постепенно.</p>
+  <ul>
+    <li>Сентябрь и октябрь – по 3 урока в день по 35 минут.</li>
+    <li>Ноябрь и декабрь – по 4 урока в день по 35 минут.</li>
+    <li>Январь–май – по 4 урока в день по 40 минут.</li>
+    <li>В середине учебного дня проводят динамическую паузу не менее 40 минут.</li>
+  </ul>
+  <h2 id="vtoraya-smena">Вторая смена</h2>
+  <p>В школах, где учатся в две смены, 1, 5, 9–11 классы и классы для детей с ОВЗ занимаются только в первую смену (п. 3.4.15 СП 2.4.3648-20). Занятия второй смены должны заканчиваться не позднее 19:00, а обучение в три смены запрещено.</p>
+  <p>В федеральном тексте СП 2.4.3648-20 точная длительность перерыва между первой и второй сменами не указана. На практике школы обычно закладывают не менее 30 минут на влажную уборку и проветривание.</p>
+  <h2 id="sokrashchennyy">Сокращённый день</h2>
+  <p>Санитарные правила ограничивают только максимальную длину урока (45 минут для 2–11 классов). В праздничные дни или перед каникулами школа может утвердить сокращённые уроки по 30 минут, сохраняя перемены не короче 10 минут.</p>
+  <h2 id="kak-poschitat">Как посчитать расписание самому</h2>
+  <p>Переведите начало в минуты от полуночи, по очереди прибавляйте длительность урока и перемены, затем переведите сумму обратно в часы и минуты.</p>
+  <p>Возьмём простой случай: 5 уроков по 40 минут с 8:30, обычные перемены по 10 минут, большая 20 минут после 2-го урока.</p>
+  <ol>
+    <li>Урок 1: 8:30–9:10, далее перемена 10 мин.</li>
+    <li>Урок 2: 9:20–10:00, далее перемена 20 мин (большая).</li>
+    <li>Урок 3: 10:20–11:00, далее перемена 10 мин.</li>
+    <li>Урок 4: 11:10–11:50, далее перемена 10 мин.</li>
+    <li>Урок 5: 12:00–12:40 (конец дня).</li>
+  </ol>
+  <p>Итого 5 уроков занимают 5 · 40 = 200 мин, четыре перемены занимают 10 + 20 + 10 + 10 = 50 мин. Всего в школе 250 мин (4 ч 10 мин), последний звонок – в 12:40.</p>
+  <h2 id="dnevnik">Расписание в дневник</h2>
+  <p>Чтобы не переписывать время вручную, выберите вид листа PDF «В дневник (8 на листе)» или «Карточка-закладка», скачайте файл и распечатайте на обычной бумаге А4. Карточки удобно вырезать и вклеить на первую страницу дневника.</p>
+  <h2 id="oshibki">Частые ошибки</h2>
+  <ul>
+    <li>Добавляют перемену после последнего урока и получают лишние 10 минут в сумме дня.</li>
+    <li>Ставят две перемены по 15 минут вместо большой: по СП 2.4.3648-20 нужны две по 20 минут либо одна 20–30 минут.</li>
+    <li>Забывают про динамическую паузу 40 минут в середине дня у первоклассников.</li>
+    <li>Ставят начало второго полугодия 1 класса с уроками по 45 минут вместо разрешённых 40 минут.</li>
+    <li>Заканчивают вторую смену позже 19:00.</li>
+  </ul>
+  <h2 id="listy">Готовые листы для печати</h2>
+  <p>В каждом листе А4 – крупная таблица для стены и четыре маленькие карточки для вырезания.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="raspisanie-zvonkov-40-800"><a href="raspisanie-zvonkov-40-800.pdf" download><img src="raspisanie-zvonkov-40-800.webp" width="480" height="679" alt="Расписание звонков: 40 минут с 8:00: семь уроков по 40 минут с 8:00, крупная таблица и четыре карточки" loading="lazy"><span>40 мин с 8:00 (крупно + 4 карточки)</span></a></li>
+    <li id="raspisanie-zvonkov-40-830"><a href="raspisanie-zvonkov-40-830.pdf" download><img src="raspisanie-zvonkov-40-830.webp" width="480" height="679" alt="Расписание звонков: 40 минут с 8:30: семь уроков по 40 минут с 8:30, крупная таблица и четыре карточки" loading="lazy"><span>40 мин с 8:30 (крупно + 4 карточки)</span></a></li>
+    <li id="raspisanie-zvonkov-40-900"><a href="raspisanie-zvonkov-40-900.pdf" download><img src="raspisanie-zvonkov-40-900.webp" width="480" height="679" alt="Расписание звонков: 40 минут с 9:00: шесть уроков по 40 минут с 9:00, крупная таблица и четыре карточки" loading="lazy"><span>40 мин с 9:00 (крупно + 4 карточки)</span></a></li>
+    <li id="raspisanie-zvonkov-45-800"><a href="raspisanie-zvonkov-45-800.pdf" download><img src="raspisanie-zvonkov-45-800.webp" width="480" height="679" alt="Расписание звонков: 45 минут с 8:00: семь уроков по 45 минут с 8:00, крупная таблица и четыре карточки" loading="lazy"><span>45 мин с 8:00 (крупно + 4 карточки)</span></a></li>
+    <li id="raspisanie-zvonkov-45-830"><a href="raspisanie-zvonkov-45-830.pdf" download><img src="raspisanie-zvonkov-45-830.webp" width="480" height="679" alt="Расписание звонков: 45 минут с 8:30: семь уроков по 45 минут с 8:30, крупная таблица и четыре карточки" loading="lazy"><span>45 мин с 8:30 (крупно + 4 карточки)</span></a></li>
+    <li id="raspisanie-zvonkov-1-klass-35"><a href="raspisanie-zvonkov-1-klass-35.pdf" download><img src="raspisanie-zvonkov-1-klass-35.webp" width="480" height="679" alt="Расписание звонков: 1 класс по 35 минут: четыре урока по 35 минут с 8:30 и динамическая пауза 40 минут" loading="lazy"><span>1 класс, 35 мин (крупно + 4 карточки)</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Во сколько самое раннее начинаются уроки в школе?</h3>
+  <p>По пункту 3.4.15 СП 2.4.3648-20 учебные занятия начинаются не ранее 8:00. Проведение нулевых уроков и обучение в три смены запрещены.</p>
+  <h3>Сколько длится обычный урок в 2–11 классах?</h3>
+  <p>По таблице 6.6 СанПиН 1.2.3685-21 урок в 2–11 классах не должен превышать 45 минут. Многие школы работают по 40 минут – это не нарушает правил.</p>
+  <h3>Можно ли ставить две перемены по 15 минут вместо большой перемены?</h3>
+  <p>Нет. По пункту 3.4.16 СП 2.4.3648-20 нужна одна большая перемена 20–30 минут после 2-го или 3-го урока либо две перемены по 20 минут каждая.</p>
+  <h3>Как устроено расписание в 1 классе?</h3>
+  <p>Действует ступенчатый режим: в сентябре–октябре по 3 урока по 35 минут, в ноябре–декабре по 4 урока по 35 минут, в январе–мае по 4 урока по 40 минут. В середине дня – динамическая пауза не менее 40 минут.</p>
+  <h3>До какого времени длится вторая смена?</h3>
+  <p>По пункту 3.4.15 СП 2.4.3648-20 занятия второй смены должны заканчиваться не позднее 19:00.</p>
+  <h3>Есть ли в СанПиН жёсткий перерыв между сменами?</h3>
+  <p>В федеральном тексте СП 2.4.3648-20 конкретное число минут между первой и второй сменами не указано. На практике школы обычно закладывают не менее 30 минут на влажную уборку и проветривание.</p>
+  <h3>Можно ли проводить сокращённые уроки по 30 минут?</h3>
+  <p>Санитарные правила задают верхнюю границу длительности урока (45 минут для 2–11 классов). Сокращать уроки до 30 минут школа вправе по своему решению, например перед праздниками.</p>
+  <h3>Нужна ли пауза перед факультативами и кружками?</h3>
+  <p>Да. По пункту 3.4.16 СП 2.4.3648-20 между последним уроком и началом факультативных или дополнительных занятий делают перерыв не менее 20 минут.</p>
+  <h3>Звучит ли звонок в режиме «Сейчас урок или перемена», если свернуть браузер?</h3>
+  <p>Нет. Звук звонка включается кнопкой и срабатывает только пока эта страница открыта и активна на экране.</p>
+  <h3>Передаётся ли название школы или класса, если поделиться ссылкой?</h3>
+  <p>Нет. В ссылке сохраняются только числовые настройки времени, длительности уроков и перемен. Название школы и класс остаются только на вашем устройстве.</p>
+  <p>Рядом: <a href="../kanikuly-2027/">школьные каникулы 2027</a>, <a href="../raspisanie-urokov/">Расписание уроков</a>, <a href="../proizvodstvennyy-kalendar-2027/">Производственный календарь 2027</a>, <a href="../taymer-onlayn/">Таймер онлайн</a>, <a href="../sekundomer-onlayn/">Секундомер онлайн</a>.</p>
+  <div class="cta">
+    <p>Отправьте страницу родительскому чату или коллегам – удобно сверить звонки и распечатать карточки.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/zvonki-stranica.js"></script>
+</body>
+</html>

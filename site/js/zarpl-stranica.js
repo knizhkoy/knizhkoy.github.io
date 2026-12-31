@@ -1,7 +1,7 @@
 import {money,fmt,deduction,payroll,inverse,partial,extras,delay,MONTHS,dateFmt} from './engine/zarpl.js';
 import {UPDATED} from './engine/zarpl-dannye.js';
 import {annualPdfParts} from './engine/zarpl-pdf.js';
-import {gotovo,schitaem} from './engine/zadachka.js';
+import {godSeychas,gotovo,schitaem} from './engine/zadachka.js';
 const $=id=>document.getElementById(id), root=typeof document==='undefined'?null:$('zarpl');
 const val=id=>$(id).value, get=id=>money(val(id));
 const P=t=>'<p>'+t+'</p>', rub=n=>fmt(n)+' руб.', big=t=>'<p class="sk-itogo"><b>'+t+'</b></p>';
@@ -68,6 +68,7 @@ async function download(){
  }catch{s.textContent='Не получилось собрать PDF. Попробуйте снова.';}finally{b.disabled=!latest;}
 }
 if(root){
+ godSeychas('zp-year');
  const map={'zp-payroll':updateSalary,'zp-part':updatePartial,'zp-extra':updateExtra,'zp-delay':updateDelay};
  for(const [id,fn] of Object.entries(map)){ $(id).addEventListener('input',()=>{schitaem('zarpl');fn();});$(id).addEventListener('change',()=>{schitaem('zarpl');fn();});fn();}
  $('zp-pdf').addEventListener('click',download);
