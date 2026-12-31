@@ -85,7 +85,7 @@ function vybrat(id) {
   vybran = id;
   otmetit();
   const p = nebo(id);
-  kartochka.innerHTML = `<svg viewBox="-52 -52 104 104" aria-hidden="true">${planeta(id, { u: 'k', lw: 0.7 })}</svg><div><h3>${p.n}: ${p.chto}</h3><dl>${stroki(p).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${p.fakt}</p><p class="nebo-knopki"><a class="btn" href="planeta-${id}.pdf" download>Карточка А4</a> <a class="btn" href="raskraska-${id}.pdf" download>Раскраска</a></p></div>`;
+  kartochka.innerHTML = `<svg viewBox="-52 -52 104 104" aria-hidden="true">${planeta(id, { u: 'k', lw: 0.7 })}</svg><div><h3>${p.n}: ${p.chto}</h3><dl>${stroki(p).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${p.fakt}</p><p class="nebo-knopki"><a class="btn" href="../../pdf/solnechnaya-sistema/planeta-${id}.pdf" download>Карточка А4</a> <a class="btn" href="../../pdf/solnechnaya-sistema/raskraska-${id}.pdf" download>Раскраска</a></p></div>`;
 }
 
 chips.innerHTML = NEBO.map((p) => `<button type="button" data-planeta="${p.id}">${p.n}</button>`).join('');

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор алиментов 2026–2027 на ребёнка | Книжкой</title>
+<meta name="description" content="Калькулятор алиментов 2026–2027 на ребёнка: расчёт с зарплаты, твёрдая сумма по прожиточному минимуму, долг и неустойка, сравнение за год и PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-alimentov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-alimentov/">
+<meta property="og:title" content="Калькулятор алиментов 2026–2027 на ребёнка">
+<meta property="og:description" content="Калькулятор алиментов 2026–2027 на ребёнка: расчёт с зарплаты, твёрдая сумма по прожиточному минимуму, долг и неустойка, сравнение за год и PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-alimentov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор алиментов 2026–2027 на ребёнка","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-alimentov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор алиментов 2026–2027 на ребёнка</h1>
+
+  <p>Посчитайте справочную сумму алиментов с зарплаты, в твёрдой денежной сумме или задолженность с неустойкой. Все расчёты идут прямо в браузере и никуда не отправляются. Итоговый размер всегда назначает суд или нотариальное соглашение между родителями.</p>
+
+  <p class="al-data">Числа и ставки обновлены: <b>31.12.2026</b>. Прожиточный минимум ребёнка по РФ: 2026 год – 18 371 руб., 2027 год – 19 620 руб.</p>
+
+  <p class="sk-formula">алименты = (доход − НДФЛ) · доля</p>
+
+  <p>Сразу к нужному: <a href="#zp">с зарплаты</a>, <a href="#tverdaya">твёрдая сумма</a>, <a href="#dolg">долг и неустойка</a>, <a href="#sravnenie">доля или твёрдая за год</a>, <a href="#procenty">сколько процентов</a>, <a href="#dohody">с каких доходов</a>, <a href="#soglashenie">соглашение и суд</a>, <a href="#indeksaciya">индексация</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="alim">
+  <h2 id="zp">С зарплаты: доля от дохода</h2>
+  <div class="sostav">
+    <div id="al-zp-blok">
+      <div class="al-polya">
+        <label>Доход до вычета, руб. <input id="al-dohod" type="text" inputmode="decimal" maxlength="20" value="80000" autocomplete="off"></label>
+        <label>Вычет НДФЛ <select id="al-ndfl">
+          <option value="auto" selected>шкала 13–22 %</option>
+          <option value="13">13 %</option>
+          <option value="15">15 %</option>
+          <option value="18">18 %</option>
+          <option value="20">20 %</option>
+          <option value="22">22 %</option>
+          <option value="net">без НДФЛ</option>
+        </select></label>
+        <label>Детей в расчёте <select id="al-detey">
+          <option value="1" selected>1 ребёнок (1/4)</option>
+          <option value="2">2 детей (1/3)</option>
+          <option value="3">3 детей (1/2)</option>
+          <option value="4">4 детей (1/2)</option>
+        </select></label>
+        <label id="al-vsego-blok" hidden>Всего детей у плательщика <select id="al-vsego-detey">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select></label>
+      </div>
+      <label class="al-galochka"><input id="al-raznye" type="checkbox"> Есть дети от других семей</label>
+    </div>
+    <div id="al-otvet-zp" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="tverdaya">Твёрдая сумма и индексация</h2>
+  <p>По умолчанию подставлен федеральный прожиточный минимум (ПМ) ребёнка на 2026 и 2027 год. При необходимости замените числа на сумму вашего региона.</p>
+  <div class="sostav">
+    <div id="al-tv-blok">
+      <div class="al-polya">
+        <label>Доля ПМ ребёнка <select id="al-tv-dolya">
+          <option value="0,5">0,5 ПМ</option>
+          <option value="1" selected>1 ПМ</option>
+          <option value="1,5">1,5 ПМ</option>
+          <option value="2">2 ПМ</option>
+          <option value="svoya">Своя доля</option>
+        </select></label>
+        <label id="al-tv-svoya-blok" hidden>Своя доля ПМ <input id="al-tv-svoya" type="text" inputmode="decimal" maxlength="12" value="0,75" autocomplete="off"></label>
+        <label>Прошлый ПМ, руб. <input id="al-tv-pm-old" type="text" inputmode="decimal" maxlength="20" value="18371" autocomplete="off"></label>
+        <label>Новый ПМ, руб. <input id="al-tv-pm-new" type="text" inputmode="decimal" maxlength="20" value="19620" autocomplete="off"></label>
+      </div>
+    </div>
+    <div id="al-otvet-tv" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="dolg">Задолженность и неустойка</h2>
+  <p>По п. 2 ст. 115 СК РФ неустойка по решению суда составляет 0,1 % от неоплаченной суммы за каждый день просрочки.</p>
+  <div class="sostav">
+    <div id="al-dolg-blok">
+      <details class="al-detali" open>
+        <summary>Начислено и уплачено по месяцам</summary>
+        <div id="al-dolg-stroki"></div>
+        <p class="al-knopki"><button type="button" class="btn" id="al-dolg-add">Добавить месяц</button></p>
+      </details>
+    </div>
+    <div id="al-otvet-dolg" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="sravnenie">Сравнить: доля или твёрдая сумма за год</h2>
+  <p>Полезно, когда заработок меняется от месяца к месяцу. Откройте список месяцев ниже и впишите свои суммы дохода.</p>
+  <div class="sostav">
+    <div id="al-sr-blok">
+      <div class="al-polya">
+        <label>Детей <select id="al-sr-detey">
+          <option value="1" selected>1 ребёнок (1/4)</option>
+          <option value="2">2 детей (1/3)</option>
+          <option value="3">3 и больше (1/2)</option>
+        </select></label>
+        <label>Вычет НДФЛ <select id="al-sr-ndfl">
+          <option value="auto" selected>шкала 13–22 %</option>
+          <option value="13">13 %</option>
+          <option value="net">без НДФЛ</option>
+        </select></label>
+        <label>Доля ПМ (твёрдая) <input id="al-sr-krat" type="text" inputmode="decimal" maxlength="12" value="1" autocomplete="off"></label>
+        <label>ПМ ребёнка, руб. <input id="al-sr-pm" type="text" inputmode="decimal" maxlength="20" value="19620" autocomplete="off"></label>
+      </div>
+      <details class="al-detali">
+        <summary>Доход по месяцам до вычета НДФЛ</summary>
+        <div id="al-sr-mesyacy" class="al-sr-setka"></div>
+      </details>
+    </div>
+    <div id="al-otvet-sr" class="sostav-otvet" role="status"></div>
+  </div>
+
+    <p class="al-knopki"><button type="button" class="btn primary" id="al-pdf-btn">Скачать PDF расчёта</button></p>
+    <p id="al-pdf-msg" class="hint" role="status"></p>
+  </div>
+
+  <h2 id="procenty">Сколько процентов от дохода по закону</h2>
+  <p>По ст. 81 СК РФ размер доли зависит от числа несовершеннолетних детей. Сумму считают после удержания НДФЛ.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets al-tabl">
+    <thead><tr><th>Число детей</th><th>Доля</th><th>В процентах</th></tr></thead>
+    <tbody>
+      <tr><td>1 ребёнок</td><td>1/4</td><td>25 %</td></tr>
+      <tr><td>2 детей</td><td>1/3</td><td>≈ 33,33 %</td></tr>
+      <tr><td>3 и больше</td><td>1/2</td><td>50 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Суд может уменьшить или увеличить долю с учётом материального и семейного положения обеих сторон. Например, если у Игоря есть ребёнок в первом браке и ещё один ребёнок во второй семье, общая доля 1/3 делится поровну: по 1/6 на каждого.</p>
+
+  <h2 id="primer">Решённый расчёт за месяц</h2>
+  <p>У Коли зарплата до вычета НДФЛ 80 000 руб. Алименты на одного ребёнка – 1/4 от суммы после налога.</p>
+  <ol>
+    <li>Считаем НДФЛ (13 %): 80 000 руб. · 13 % = 10 400 руб.</li>
+    <li>Вычитаем налог: 80 000 руб. − 10 400 руб. = 69 600 руб.</li>
+    <li>Находим долю 1/4: 69 600 руб. : 4 = 17 400 руб.</li>
+    <li>Остаётся на руках: 69 600 руб. − 17 400 руб. = 52 200 руб.</li>
+  </ol>
+  <p>Если бы Лена и Коля оформили твёрдую сумму ровно 1 ПМ ребёнка, при переходе с 18 371 руб. (2026 год) на 19 620 руб. (2027 год) платёж вырос бы на 1 249 руб.</p>
+
+  <h2 id="dohody">С каких доходов удерживают, а с каких нет</h2>
+  <p>Перечень утверждён постановлением Правительства РФ от 02.11.2021 № 1908, а защищённые выплаты указаны в ст. 101 ФЗ № 229-ФЗ.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets al-tabl">
+    <thead><tr><th>Удерживают</th><th>Не удерживают</th></tr></thead>
+    <tbody>
+      <tr><td>Оклад, совместительство, премии по системе оплаты труда</td><td>Детские пособия из бюджета</td></tr>
+      <tr><td>Отпускные и больничные</td><td>Материнский капитал</td></tr>
+      <tr><td>Доход от сдачи жилья в аренду</td><td>Командировочные компенсации</td></tr>
+      <tr><td>Доход самозанятых и проценты по вкладам</td><td>Пенсия по потере кормильца</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="soglashenie">Соглашение у нотариуса и суд: чем отличаются</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets al-tabl">
+    <thead><tr><th>Признак</th><th>Нотариальное соглашение</th><th>Решение суда</th></tr></thead>
+    <tbody>
+      <tr><td>Как оформляют</td><td>Оба родителя добровольно у нотариуса (ст. 99–100 СК РФ)</td><td>Судебный приказ или иск</td></tr>
+      <tr><td>Размер выплаты</td><td>Любой, но не ниже доли по ст. 81 СК РФ</td><td>Доля от дохода или твёрдая сумма</td></tr>
+      <tr><td>Неустойка</td><td>По тексту соглашения или ст. 395 ГК РФ</td><td>0,1 % в день (ст. 115 СК РФ)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="net-dohoda">Если дохода нет</h2>
+  <p>Если у плательщика нет официального заработка или не поданы подтверждающие документы, пристав считает задолженность по средней заработной плате в России по данным Росстата на момент взыскания (п. 4 ст. 113 СК РФ).</p>
+  <p>При нерегулярном или нулевом доходе суд часто назначает алименты в твёрдой денежной сумме, кратной ПМ ребёнка. Для ориентира МРОТ по РФ: в 2026 году – 27 093 руб., в 2027 году – 28 935 руб.</p>
+
+  <h2 id="indeksaciya">Индексация простыми словами</h2>
+  <p>Алименты в твёрдой сумме пересчитывают пропорционально росту прожиточного минимума на ребёнка (ст. 117 СК РФ). Для долей от зарплаты индексация не нужна: если растёт зарплата, автоматически растёт и удержание.</p>
+  <p>Если региональный ПМ в новом периоде оказался ниже прошлого, размер алиментов не снижается.</p>
+
+  <h2 id="vozrast">До какого возраста платят и влияет ли учёба</h2>
+  <p>По общему правилу алименты на ребёнка платят до 18 лет. После совершеннолетия обязанность прекращается, даже если Петя или Катя учатся очно в колледже или вузе.</p>
+  <p>Исключение – совершеннолетний ребёнок, который одновременно является нетрудоспособным и нуждается в помощи (ст. 85 СК РФ).</p>
+
+  <h2 id="dolg-pravila">Долг, неустойка и предел удержаний</h2>
+  <p>При накоплении долга по вине плательщика по судебному акту начисляется неустойка 0,1 % от суммы долга за каждый день просрочки (п. 2 ст. 115 СК РФ).</p>
+  <p>По ч. 3 ст. 99 ФЗ № 229-ФЗ общий предел удержаний из зарплаты составляет 50 %, но при взыскании алиментов на несовершеннолетних детей (и долга по ним) допускается удерживать до 70 % дохода после налогов.</p>
+
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Считают долю с грязного оклада, не вычитая НДФЛ.</li>
+    <li>Умножают на 0,33 вместо точной дроби 1/3 на двоих детей.</li>
+    <li>Не делят общую долю между детьми от разных семей.</li>
+    <li>Применяют старую ставку неустойки 0,5 % вместо действующей 0,1 % в день.</li>
+    <li>Забывают, что при снижении ПМ твёрдая сумма алиментов не уменьшается.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати: учёт, расходы и документы</h2>
+  <p>Три листа формата А4: таблица учёта выплат за год, расчёт ежемесячных расходов на ребёнка и памятка со списком документов.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-alimentov-uchet"><a href="kalkulyator-alimentov-uchet.pdf" download><img src="kalkulyator-alimentov-uchet.webp" width="480" height="679" alt="Учёт алиментов за год: таблица платежей по месяцам на весь год с графами для квитанций" loading="lazy"><span>Таблица учёта платежей за год</span></a></li>
+    <li id="kalkulyator-alimentov-rashody"><a href="kalkulyator-alimentov-rashody.pdf" download><img src="kalkulyator-alimentov-rashody.webp" width="480" height="679" alt="Расходы на ребёнка за месяц: список статей трат на ребёнка и расчёт равной доли родителей" loading="lazy"><span>Расчёт расходов на ребёнка за месяц</span></a></li>
+    <li id="kalkulyator-alimentov-dokumenty"><a href="kalkulyator-alimentov-dokumenty.pdf" download><img src="kalkulyator-alimentov-dokumenty.webp" width="480" height="679" alt="Памятка: какие документы собрать: список документов для нотариуса, суда и приставов" loading="lazy"><span>Памятка «Какие документы собрать»</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как считать алименты, если у меня двое детей от разных семей?</h3>
+  <p>Общая доля на двоих детей по ст. 81 СК РФ – 1/3 дохода после налога. Поровну это по 1/6 на каждого ребёнка.</p>
+  <h3>Какой НДФЛ вычитать в 2026–2027 годах?</h3>
+  <p>При доходе до 2,4 млн руб. в год – 13 %. Свыше 2,4 млн включаются ступени 15 %, 18 %, 20 % и 22 % только с суммы превышения.</p>
+  <h3>Можно ли договориться о сумме без суда?</h3>
+  <p>Да, родители вправе заключить соглашение у нотариуса. Главное – сумма не должна быть меньше того, что ребёнок получил бы по суду.</p>
+  <h3>Какой прожиточный минимум ребёнка брать для расчёта?</h3>
+  <p>Берут региональный ПМ ребёнка по месту жительства получателя. Если его нет, используют федеральный: 18 371 руб. на 2026 год и 19 620 руб. на 2027 год.</p>
+  <h3>Что делать, если ПМ в регионе снизился?</h3>
+  <p>По ст. 117 СК РФ индексация проводится только при росте ПМ. Уменьшать выплату нельзя.</p>
+  <h3>Начисляют ли неустойку автоматически?</h3>
+  <p>Нет, неустойку 0,1 % в день считают по задолженности, а взыскивают отдельным обращением в суд.</p>
+  <h3>Удерживают ли алименты с отпускных и больничных?</h3>
+  <p>Да, обе выплаты входят в перечень Постановления Правительства РФ № 1908.</p>
+  <h3>Сохраняются ли данные, которые я ввёл на странице?</h3>
+  <p>Нет. Все вычисления проходят локально на вашем устройстве.</p>
+
+  <p>Рядом: <a href="../kalkulyator-ndfl/">калькулятор НДФЛ</a>, <a href="../kalkulyator-edinogo-posobiya/">единое пособие</a>, <a href="../raschet-peney/">расчёт пеней</a>, <a href="../kalkulyator-gosposhliny/">госпошлина</a>.</p>
+
+  <div class="cta">
+    <p>Пригодился расчёт? Отправьте страницу близким.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/alim-stranica.js"></script>
+</body>
+</html>

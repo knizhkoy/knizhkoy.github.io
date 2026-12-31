@@ -1,7 +1,8 @@
 // Рамки А4: файлы на месте, текст не заходит на рисунки, Word с рамкой собирается.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 import { FOTO, RAMKI as NARISOVANO } from '../scripts/lib/ramki.mjs';
 import { docxRamka } from '../site/js/engine/docx-ramka.js';
 import { fayl, gotovyy, krupnost, pole, RAMKI, razlozhit, razmery, TEKSTY } from '../site/js/engine/ramki.js';
@@ -13,7 +14,7 @@ test('у каждой рамки четыре вида, PNG прозрачный
   assert.deepEqual(Object.entries(RAMKI).map(([id, r]) => [id, r.n, r.r, r.p, r.c, r.f]), Object.entries(NARISOVANO).map(([id, r]) => [id, r.name, r.razdel, r.polya, r.cvet, FOTO[id]]), 'список свежий: node scripts/make-ramki.mjs karty');
   for (const id of Object.keys(RAMKI)) for (const v of VIDY) {
     const f = fayl(id, v);
-    for (const tip of ['pdf', 'webp']) assert.ok(existsSync(new URL(`${f}.${tip}`, D)), `${f}.${tip}`);
+    for (const tip of ['pdf', 'webp']) assert.ok(est(new URL(tip === 'pdf' ? `../../pdf/ramki-a4/${f}.pdf` : `${f}.webp`, D)), `${f}.${tip}`);
     const b = readFileSync(new URL(`${f}.png`, D));
     assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], v.lezha ? [2339, 1654] : [1654, 2339], f);
     assert.ok(b.includes('tRNS'), `${f}: середина прозрачная`);

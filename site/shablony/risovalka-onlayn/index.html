@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рисовать онлайн бесплатно – рисовалка для детей | Книжкой</title>
+<meta name="description" content="Рисуйте онлайн бесплатно пальцем, мышью или стилусом. Кисти, слои, симметрия, рисунки по шагам и листы А4. Скачайте готовый рисунок в PNG или PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/risovalka-onlayn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/risovalka-onlayn/">
+<meta property="og:title" content="Рисовать онлайн бесплатно – рисовалка для детей">
+<meta property="og:description" content="Рисуйте онлайн бесплатно пальцем, мышью или стилусом. Кисти, слои, симметрия, рисунки по шагам и листы А4. Скачайте готовый рисунок в PNG или PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-risovalka-onlayn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Рисовать онлайн бесплатно: рисовалка для детей и взрослых","item":"https://xn--f1adebcpk.xn--p1ai/shablony/risovalka-onlayn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Рисовать онлайн бесплатно: рисовалка для детей и взрослых</h1>
+  <p>Рисуйте мышью, пальцем или стилусом. Выберите кисть, цвет и толщину. Сохраняйте рисунки на своём устройстве.</p>
+<div id="risov" class="sostav ym-hide-content ym-disable-keys">
+ <div class="risov-editor" id="ri-editor">
+ <div class="risov-top"><button type="button" id="ri-full" class="btn" aria-pressed="false">На весь экран</button><button type="button" id="ri-kid" class="btn" aria-pressed="false">Малыш</button><button type="button" id="ri-free" class="btn" >Свободно</button><button type="button" id="ri-zoom-reset" class="btn" >Обычный масштаб</button></div>
+ <p id="ri-mode" class="risov-mode" role="status">Свободный рисунок</p>
+ <div class="risov-view" id="ri-view"><canvas id="ri-canvas" width="768" height="576" aria-label="Холст для рисования">Ваш браузер не поддерживает холст.</canvas></div>
+ <div class="risov-guide-controls"><button type="button" id="ri-prev" class="btn" hidden>Предыдущий шаг</button><button type="button" id="ri-next" class="btn" hidden>Следующий шаг</button></div>
+ <div class="risov-kidbar"><button type="button" class="risov-swatch" data-ricolor="#e53935" style="background:#e53935" title="Красный" aria-label="Красный" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#ffcc00" style="background:#ffcc00" title="Жёлтый" aria-label="Жёлтый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#299b51" style="background:#299b51" title="Зелёный" aria-label="Зелёный" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#1674e8" style="background:#1674e8" title="Синий" aria-label="Синий" aria-pressed="false"></button><button type="button" id="ri-small-erase" class="btn" >Ластик</button><button type="button" id="ri-small-undo" class="btn" >Отмена</button></div>
+ <div class="risov-panel">
+ <div class="risov-fields"><label>Кисть <select id="ri-tool"><option value="pencil">Карандаш</option><option value="marker">Маркер</option><option value="water">Акварель</option><option value="chalk">Мел</option><option value="spray">Распылитель</option><option value="pen">Перо</option><option value="erase">Ластик</option><option value="fill">Заливка</option><option value="line">Прямая</option><option value="rect">Прямоугольник</option><option value="oval">Овал</option><option value="star">Звезда</option><option value="text">Надпись</option><option value="pipette">Пипетка</option></select></label><label>Свой цвет <input type="color" id="ri-color" value="#151515"></label><label>Толщина: <span id="ri-size-num">8</span><input type="range" min="1" max="80" value="8" id="ri-size"></label><label id="ri-text-wrap" hidden>Надпись <input id="ri-text" maxlength="60" type="text" autocomplete="off" placeholder="Ваш текст"></label></div>
+ <div class="risov-palette" aria-label="Палитра из 24 цветов"><button type="button" class="risov-swatch" data-ricolor="#151515" style="background:#151515" title="Чёрный" aria-label="Чёрный" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#ffffff" style="background:#ffffff" title="Белый" aria-label="Белый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#7d8490" style="background:#7d8490" title="Серый" aria-label="Серый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#a66b43" style="background:#a66b43" title="Светло-коричневый" aria-label="Светло-коричневый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#e53935" style="background:#e53935" title="Красный" aria-label="Красный" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#fa8072" style="background:#fa8072" title="Коралловый" aria-label="Коралловый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#f28c28" style="background:#f28c28" title="Оранжевый" aria-label="Оранжевый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#ffcc00" style="background:#ffcc00" title="Жёлтый" aria-label="Жёлтый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#f9e78b" style="background:#f9e78b" title="Светло-жёлтый" aria-label="Светло-жёлтый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#99ce42" style="background:#99ce42" title="Салатовый" aria-label="Салатовый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#299b51" style="background:#299b51" title="Зелёный" aria-label="Зелёный" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#125c39" style="background:#125c39" title="Тёмно-зелёный" aria-label="Тёмно-зелёный" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#3fd4c6" style="background:#3fd4c6" title="Бирюзовый" aria-label="Бирюзовый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#16a0cd" style="background:#16a0cd" title="Голубой" aria-label="Голубой" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#1674e8" style="background:#1674e8" title="Синий" aria-label="Синий" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#173c9e" style="background:#173c9e" title="Тёмно-синий" aria-label="Тёмно-синий" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#7454c4" style="background:#7454c4" title="Сиреневый" aria-label="Сиреневый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#ad45b0" style="background:#ad45b0" title="Фиолетовый" aria-label="Фиолетовый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#e92e8d" style="background:#e92e8d" title="Малиновый" aria-label="Малиновый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#f9a5cb" style="background:#f9a5cb" title="Розовый" aria-label="Розовый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#efc4a4" style="background:#efc4a4" title="Персиковый" aria-label="Персиковый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#794a2f" style="background:#794a2f" title="Коричневый" aria-label="Коричневый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#525d70" style="background:#525d70" title="Графитовый" aria-label="Графитовый" aria-pressed="false"></button><button type="button" class="risov-swatch" data-ricolor="#e1eef3" style="background:#e1eef3" title="Светло-голубой" aria-label="Светло-голубой" aria-pressed="false"></button></div>
+ <div class="risov-actions"><button type="button" id="ri-undo" class="btn" >Отмена</button><button type="button" id="ri-redo" class="btn" >Повтор</button><button type="button" id="ri-clear" class="btn" >Очистить слой</button><button type="button" id="ri-png" class="btn" >Скачать PNG</button><button type="button" id="ri-print" class="btn" >Распечатать А4</button><button type="button" id="ri-pdf" class="btn" >Скачать PDF</button></div>
+ <details class="risov-extra"><summary>Фон, слои и своё фото</summary>
+ <div class="risov-fields"><label>Фон <select id="ri-background"><option value="white">Белый</option><option value="grid">Клетка</option><option value="lines">Линейка</option><option value="color">Цветной</option></select></label><label id="ri-paper-wrap" hidden>Цвет фона <input type="color" value="#fff7d6" id="ri-paper"></label><label>Слой <select id="ri-layer"><option value="1">Рисунок</option><option value="0">Фон</option><option value="2">Контур</option></select></label><label>Фото для обводки<input type="file" id="ri-photo" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"></label></div>
+ <div class="risov-layer-checks"><label><input type="checkbox" id="ri-layer0" checked> Фон</label><label><input type="checkbox" id="ri-layer1" checked> Рисунок</label><label><input type="checkbox" id="ri-layer2" checked> Контур</label></div>
+ <p class="hint">Выберите слой, на котором хотите рисовать. Фон и контур можно скрыть перед печатью.</p></details>
+ </div><p id="ri-status" class="risov-status" role="status">Выберите кисть и рисуйте.</p></div>
+ <div class="risov-helpers">
+ <div class="risov-helper"><h2 id="simmetriya">Рисование с симметрией</h2><p>Один штрих повторяется вокруг центра. Сделайте снежинку или цветок.</p><label>Число лучей <select id="ri-sym"><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="12">12</option></select></label><button type="button" id="ri-sym-go" class="btn" >Рисовать узор</button></div>
+ <div class="risov-helper"><h2 id="dorisuy">Дорисуй линию</h2><p>Придумайте, частью чего станет линия. Выберите одну из 24 заготовок.</p><label>Линия <select id="ri-starter"><option value="0">Линия 1</option><option value="1">Линия 2</option><option value="2">Линия 3</option><option value="3">Линия 4</option><option value="4">Линия 5</option><option value="5">Линия 6</option><option value="6">Линия 7</option><option value="7">Линия 8</option><option value="8">Линия 9</option><option value="9">Линия 10</option><option value="10">Линия 11</option><option value="11">Линия 12</option><option value="12">Линия 13</option><option value="13">Линия 14</option><option value="14">Линия 15</option><option value="15">Линия 16</option><option value="16">Линия 17</option><option value="17">Линия 18</option><option value="18">Линия 19</option><option value="19">Линия 20</option><option value="20">Линия 21</option><option value="21">Линия 22</option><option value="22">Линия 23</option><option value="23">Линия 24</option></select></label><button type="button" id="ri-starter-go" class="btn" >Дорисовать</button></div>
+ <div class="risov-helper"><h2 id="po-shagam">Нарисуй по шагам</h2><p>Обведите бледную подсказку сами. Затем откройте следующий шаг.</p><label>Рисунок <select id="ri-lesson"><option value="0">Кот</option><option value="1">Рыбка</option><option value="2">Дом</option><option value="3">Цветок</option><option value="4">Машинка</option><option value="5">Птица</option><option value="6">Дерево</option><option value="7">Ракета</option></select></label><button type="button" id="ri-step-go" class="btn" >Начать рисунок</button></div>
+ </div><img class="risov-print-image" id="ri-print-image" alt="Ваш рисунок для печати">
+ </div>
+  <p>Сразу к нужному: <a href="#simmetriya">симметрия</a>, <a href="#dorisuy">дорисуй</a>, <a href="#po-shagam">по шагам</a>, <a href="#idei">идеи рисунков</a>, <a href="#listy">листы</a>.</p>
+  <h2 id="palcem">Как рисовать пальцем ровно</h2>
+  <ol>
+    <li>Положите телефон на стол или удобно держите планшет.</li>
+    <li>Увеличьте рисунок двумя пальцами для мелких деталей.</li>
+    <li>Ведите палец медленно. Для короткой черты коснитесь холста и не спешите.</li>
+    <li>Если линия получилась не такой, отмените штрих.</li>
+  </ol>
+  <h2 id="ruka">Пять упражнений для руки</h2>
+  <ul>
+    <li>Проведите пять широких дуг слева направо.</li>
+    <li>Нарисуйте ряд кругов, от большого к маленькому.</li>
+    <li>Проведите волнистую линию без отрыва пальца.</li>
+    <li>Заштрихуйте квадрат параллельными линиями.</li>
+    <li>Обведите овал и добавьте внутри спираль.</li>
+  </ul>
+  <h2 id="cveta">Как смешать цвета</h2>
+  <p>В рисунке красками три привычных основных цвета – красный, жёлтый и синий. Оттенок смеси зависит от красок. На экране цвета смешиваются иначе.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Краски</th><th>Что получится</th></tr></thead>
+    <tbody>
+      <tr><td>Красная + жёлтая</td><td>Оранжевая <span class="risov-mix"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#e53935" stroke="#444"/></svg> + <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#ffcc00" stroke="#444"/></svg> = <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#f28c28" stroke="#444"/></svg></span></td></tr>
+      <tr><td>Жёлтая + синяя</td><td>Зелёная <span class="risov-mix"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#ffcc00" stroke="#444"/></svg> + <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#1674e8" stroke="#444"/></svg> = <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#299b51" stroke="#444"/></svg></span></td></tr>
+      <tr><td>Синяя + красная</td><td>Фиолетовая <span class="risov-mix"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#1674e8" stroke="#444"/></svg> + <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#e53935" stroke="#444"/></svg> = <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#7454c4" stroke="#444"/></svg></span></td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="bumaga">Как перенести рисунок на бумагу</h2>
+  <ol>
+    <li>Проверьте, все ли нужные слои видны.</li>
+    <li>Нажмите «Распечатать А4» или сохраните PDF.</li>
+    <li>Положите тонкую бумагу на распечатку и обведите нужные линии.</li>
+    <li>Раскрасьте рисунок карандашами или красками.</li>
+  </ol>
+  <h2 id="idei">Что нарисовать: 40 идей</h2>
+<ul class="risov-ideas"><li>Кот в шапке</li><li>Рыба с полосками</li><li>Домик в лесу</li><li>Космический сад</li><li>Зонтик под дождём</li><li>Луна над рекой</li><li>Город из кубиков</li><li>Чайник с цветами</li><li>Смешная улитка</li><li>Остров с пальмой</li><li>Снежинка</li><li>Птица на ветке</li><li>Мышка с сыром</li><li>Воздушный шар</li><li>Яблоко в разрезе</li><li>Кораблик</li><li>Горный ручей</li><li>Пчела у цветка</li><li>Радужный мост</li><li>Летний луг</li><li>Гриб под ёлкой</li><li>Паровоз</li><li>Чашка с паром</li><li>Звёздное небо</li><li>Пингвин на льду</li><li>Лисёнок</li><li>Садовая лейка</li><li>Лимон и апельсин</li><li>Книжная полка</li><li>Гусеница на листе</li><li>Песочный замок</li><li>Велосипед</li><li>Маяк у моря</li><li>Робот из фигур</li><li>Ключ от сказочной двери</li><li>Осьминог</li><li>Корзина ягод</li><li>Щенок на коврике</li><li>Перо на ветру</li><li>Клумба из кругов</li></ul>
+  <h2 id="vmeste">Рисуем вместе</h2>
+  <p>Договоритесь, что каждый рисует по одному штриху, затем передаёт ход. Первый рисует круг, второй добавляет детали. Не стирайте чужой штрих без согласия. Попробуйте вместе придумать название рисунка.</p>
+  <h2 id="vremya">Сколько рисовать ребёнку на экране</h2>
+  <p>Детям младше двух лет лучше рисовать на бумаге. ВОЗ рекомендует детям двух–четырёх лет не больше часа экранного времени в день сидя, а меньше – лучше. Это время включает не только рисование.</p>
+  <p>Делайте перерывы для движения. Уберите экран перед сном и чередуйте рисование пальцем с обычными карандашами.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Водят пальцем за границей листа. Уменьшите масштаб и вернитесь к рисунку.</li>
+    <li>Рисуют на скрытом слое. Покажите нужный слой.</li>
+    <li>Заливают незамкнутую фигуру. Сначала соедините концы линии на выбранном слое.</li>
+    <li>Стирают фон вместо рисунка. Проверьте номер слоя.</li>
+    <li>Закрывают вкладку сразу после штриха. Дождитесь сообщения о сохранении или скачайте PNG.</li>
+  </ul>
+  <h2 id="listy">Листы для рисования на бумаге</h2>
+  <p>Распечатайте заготовки, упражнения для руки, круг цветов и рисунки по клеткам.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="risovalka-onlayn-dorisuy"><a href="risovalka-onlayn-dorisuy.pdf" download><img src="risovalka-onlayn-dorisuy.webp" width="480" height="679" alt="Дорисуй картинку: восемь листов: двадцать четыре незаконченные линии для свободного рисунка" loading="lazy"><span>Дорисуй: 24 линии на восьми листах</span></a></li>
+    <li id="risovalka-onlayn-ruka"><a href="risovalka-onlayn-ruka.pdf" download><img src="risovalka-onlayn-ruka.webp" width="480" height="679" alt="Упражнения для руки: линии и фигуры: пять образцов плавных линий и место для повторения" loading="lazy"><span>Пять упражнений для руки</span></a></li>
+    <li id="risovalka-onlayn-cveta"><a href="risovalka-onlayn-cveta.pdf" download><img src="risovalka-onlayn-cveta.webp" width="480" height="679" alt="Цветовой круг для раскрашивания: шесть пустых секторов круга с номерами и названиями цветов" loading="lazy"><span>Раскрась цветовой круг</span></a></li>
+    <li id="risovalka-onlayn-simmetriya"><a href="risovalka-onlayn-simmetriya.pdf" download><img src="risovalka-onlayn-simmetriya.webp" width="480" height="679" alt="Симметричные рисунки по клеткам и ответы: две половины геометрических узоров и отдельный лист ответов" loading="lazy"><span>Дорисуй по клеткам, с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Нужно ли устанавливать программу?</h3>
+  <p>Нет. Откройте страницу в браузере. После загрузки холст работает без сети.</p>
+  <h3>Как рисовать стилусом?</h3>
+  <p>Коснитесь холста пером. Если стилус передаёт силу нажима, она меняет толщину штриха.</p>
+  <h3>Можно ли отменить ошибку?</h3>
+  <p>Да, доступно 40 последних действий. Кнопка «Повтор» возвращает отменённое.</p>
+  <h3>Как стереть часть рисунка?</h3>
+  <p>Выберите ластик и проведите по нужному месту на выбранном слое.</p>
+  <h3>Можно ли нарисовать на своём фото?</h3>
+  <p>Откройте раздел «Фон, слои и своё фото». Фото станет подложкой, которую можно скрыть.</p>
+  <h3>Куда попадает незаконченное?</h3>
+  <p>Черновик хранится на устройстве в памяти браузера. Если очистить данные сайта, он исчезнет. Скачайте важные рисунки.</p>
+  <h3>Как получить чистую белую бумагу?</h3>
+  <p>Выберите белый фон и скройте ненужный контур.</p>
+  <h3>Что делать, если нет места для сохранения?</h3>
+  <p>Скачайте рисунок как PNG или PDF. Освободите немного памяти браузера.</p>
+  <p>Рядом: <a href="../raskraski-onlayn/">Раскраски онлайн</a>, <a href="../chto-narisovat/">Что нарисовать</a>, <a href="../naydi-otlichiya/">Найди отличия</a>.</p>
+  <div class="cta">
+    <p>Поделитесь страницей с теми, кто любит рисовать.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/risov-stranica.js"></script>
+</body>
+</html>

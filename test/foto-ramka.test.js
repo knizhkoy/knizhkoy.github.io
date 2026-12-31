@@ -1,6 +1,7 @@
 // Фото в рамку: снимок закрывает всё окно, окно заходит под рамку, рамки в PDF прозрачные, листы нарезаются ровно.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { naDiske } from '../scripts/lib/pdf-otdelno.mjs';
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { PDFDocument, PDFRawStream } from 'pdf-lib';
@@ -58,7 +59,8 @@ const PODLOZHKA = /(?:^|\s)1 1 1 rg\s+(?:\/G\d+ gs\s+)?0 0 (?:794 1123|1123 794)
 test('рамка в PDF без белой подложки: иначе она закроет снимок', async () => {
   assert.match('1 1 1 RG 1 1 1 rg\n/G3 gs\n0 0 794 1123 re\nf\n', PODLOZHKA);
   for (const id of Object.keys(RAMKI)) for (const lezha of [false, true]) {
-    const doc = await PDFDocument.load(readFileSync(new URL(`../site/shablony/ramki-a4/${fayl(id, { lezha })}.pdf`, import.meta.url)), { updateMetadata: false });
+    const ramka = naDiske(`ramki-a4/${fayl(id, { lezha })}.pdf`); if (!ramka) continue; // на GitHub второго репозитория рядом нет
+    const doc = await PDFDocument.load(readFileSync(ramka), { updateMetadata: false });
     const list = doc.context.enumerateIndirectObjects().filter(([, x]) => x instanceof PDFRawStream).map(([, x]) => { try { return inflateSync(x.contents).toString('latin1'); } catch { return ''; } }).find((t) => /^\.2[34]\d* 0 0 -\.2[34]\d* 0 /.test(t));
     assert.ok(list, `${id}: рисунок прочитан`);
     assert.doesNotMatch(list, PODLOZHKA, `${id}: ${lezha ? 'лёжа' : 'стоя'}`);

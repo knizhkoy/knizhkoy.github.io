@@ -13,7 +13,7 @@ azbuka(ABC, (q, kartinka, sosedi) => {
     <p>${sosedi}</p></div>
     <div><ul class="kart-slova">${q.slova.map((s) => `<li>${kartinka(s.ru)}<b lang="en">${s.en}</b><small>[${s.tr}]</small><small>${s.ru}</small></li>`).join('')}</ul></div>
     <p class="stih">${skor ? `<span lang="en">${skor}</span><br>${perevod}` : ''}</p>
-    <p class="stih">Распечатать: <a href="scene-${q.m}.pdf" download>картинка со словами на ${q.b}</a></p>`;
+    <p class="stih">Распечатать: <a href="../../pdf/angliyskiy-alfavit/scene-${q.m}.pdf" download>картинка со словами на ${q.b}</a></p>`;
 }, { yazyk: 'en-GB', skazat: (q) => `${q.b}. ${q.slova.map((s) => s.en).join('. ')}.`, klyuch: 'azbuka-en' });
 
 zapisAlfavita(VIDY_ZAPISI);

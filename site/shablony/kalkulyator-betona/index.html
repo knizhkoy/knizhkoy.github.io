@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор бетона: объём, состав и арматура | Книжкой</title>
+<meta name="description" content="Рассчитайте объём бетона для ленты, плиты, столбов и лестницы. Примерный расход цемента, песка, щебня и арматуры, опалубки, смета и список материалов.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-betona/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-betona/">
+<meta property="og:title" content="Калькулятор бетона: объём, состав и арматура">
+<meta property="og:description" content="Рассчитайте объём бетона для ленты, плиты, столбов и лестницы. Примерный расход цемента, песка, щебня и арматуры, опалубки, смета и список материалов.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-betona.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор бетона","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-betona/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор бетона</h1>
+
+  <p>Введите размеры конструкции. Вы получите объём в кубометрах, количество материалов и смету. Глубину, сечение и армирование фундамента определяет проектировщик.</p>
+
+  <p class="sk-formula">Объём = площадь сечения · длина</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">объём</a>, <a href="#sostav">состав бетона</a>, <a href="#armatura">арматура</a>, <a href="#opalubka">опалубка и цена</a>, <a href="#listy">листы для печати</a>.</p>
+
+<div id="beton">
+  <h2 id="kalkulyator">Сколько кубов бетона нужно</h2>
+  <div class="sostav">
+<div class="beton-fields"><label>Форма <select id="bn-shape"><option value="plita" selected>Плита</option><option value="lenta">Лента</option><option value="krug">Круглые столбы и сваи</option><option value="kvadrat">Квадратные столбы и сваи</option><option value="stena">Стена без проёмов</option><option value="lestnica">Сплошная лестница</option><option value="dorozhka">Дорожка</option><option value="kolco">Кольцо</option></select></label><label>Единицы размеров <select id="bn-unit"><option value="м" selected>метры</option><option value="см">сантиметры</option><option value="мм">миллиметры</option></select></label></div>
+<div id="bn-dims" class="beton-fields"></div>
+<div class="beton-fields"><label>Запас, % (0–15) <input id="bn-reserve" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="decimal" ></label><label>Миксер, м³ за рейс <input id="bn-mixer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7" inputmode="decimal" ></label><label>Тачка, л за рейс <input id="bn-wheel" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="80" inputmode="decimal" ></label></div>
+    <div id="bn-volume" class="sostav-otvet" role="status"></div>
+<p class="hint">Объём частей складывается. Добавьте текущую часть в список, затем измените размеры следующей. Не включайте один участок дважды.</p>
+<div class="beton-buttons"><button type="button" id="bn-add" class="btn">Добавить часть</button><button type="button" id="bn-clear" class="btn">Очистить список</button></div><p id="bn-parts-status" role="status"></p><ul id="bn-parts" class="beton-part-list"></ul>
+  </div>
+  <h2 id="sostav">Состав бетона: цемент, песок, щебень и вода</h2>
+  <div class="sostav">
+<label class="beton-checkbox"><input type="checkbox" id="bn-comp-own"> Ввести свой объём</label>
+<div id="bn-comp-own-input" hidden><label>Объём, м³ <input id="bn-comp-v" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal" ></label></div>
+<div class="beton-fields"><label>Класс бетона <select id="bn-class"><option value="7.5">В7,5 (М100)</option><option value="10">В10 (М150)</option><option value="12.5">В12,5 (М150)</option><option value="15">В15 (М200)</option><option value="20" selected>В20 (М250)</option><option value="22.5">В22,5 (М300)</option><option value="25">В25 (М350)</option></select></label><label>Марка цемента <select id="bn-cement"><option value="400" selected>М400</option><option value="500">М500</option></select></label><label>Мешок цемента <select id="bn-bag"><option value="25">25 кг</option><option value="40">40 кг</option><option value="50" selected>50 кг</option></select></label><label>Ведро, л <input id="bn-bucket" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal" ></label><label>Выход одного замеса, л <input id="bn-batch" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="80" inputmode="decimal" ></label></div>
+    <div id="bn-composition" class="sostav-otvet" role="status"></div>
+<p class="hint">Насыпная плотность для оценки: цемент 1 300, песок 1 500, щебень 1 400 кг/м³. Влажность и уплотнение меняют объём вёдер.</p>
+  </div>
+  <h2 id="armatura">Арматура для ленты и плиты</h2>
+  <div class="sostav">
+<label>Что считать <select id="bn-arm-type"><option value="lenta" selected>Прямой участок ленты</option><option value="plita">Плоская сетка плиты</option></select></label>
+<div class="beton-fields"><label><span id="bn-arm-a-label">Длина участка, м</span> <input id="bn-arm-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal" ></label><label><span id="bn-arm-b-label">Ширина хомута по оси, м</span> <input id="bn-arm-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,3" inputmode="decimal" ></label><div id="bn-field-h"><label>Высота хомута по оси, м <input id="bn-arm-h" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,6" inputmode="decimal" ></label></div><label>Шаг, м (не более) <input id="bn-arm-step" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,5" inputmode="decimal" ></label><label><span id="bn-arm-rows-label">Продольных стержней</span> <input id="bn-arm-rows" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="decimal" ></label><label>Одинаковых участков <input id="bn-arm-n" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal" ></label></div>
+<details open><summary>Прутки, нахлёст и проволока</summary><div class="beton-fields"><label>Диаметр вдоль <select id="bn-arm-d"><option value="6">6 мм</option><option value="8">8 мм</option><option value="10">10 мм</option><option value="12" selected>12 мм</option><option value="14">14 мм</option><option value="16">16 мм</option><option value="18">18 мм</option><option value="20">20 мм</option><option value="22">22 мм</option><option value="25">25 мм</option><option value="28">28 мм</option><option value="32">32 мм</option></select></label><label>Диаметр поперёк <select id="bn-arm-d2"><option value="6">6 мм</option><option value="8" selected>8 мм</option><option value="10">10 мм</option><option value="12">12 мм</option><option value="14">14 мм</option><option value="16">16 мм</option><option value="18">18 мм</option><option value="20">20 мм</option><option value="22">22 мм</option><option value="25">25 мм</option><option value="28">28 мм</option><option value="32">32 мм</option></select></label><label>Длина прутка, м <input id="bn-arm-stock" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6" inputmode="decimal" ></label><label>Нахлёст, м <input id="bn-arm-lap" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,4" inputmode="decimal" ></label><div id="bn-field-hook"><label>Прибавка на загибы хомута, м <input id="bn-arm-hook" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,2" inputmode="decimal" ></label></div><label>Проволоки на узел, м <input id="bn-arm-wire" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,25" inputmode="decimal" ></label><label>Диаметр проволоки, мм <input id="bn-arm-wireD" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,2" inputmode="decimal" ></label></div></details>
+    <div id="bn-armature" class="sostav-otvet" role="status"></div>
+<p class="hint">Введите длины и шаг по проекту. Размеры сетки указаны по осям крайних стержней. Для ленты считайте участки отдельно. Углы, соединения и выпуски учитывайте по ведомости.</p>
+  </div>
+  <h2 id="opalubka">Опалубка и цена материалов</h2>
+  <div class="sostav">
+<label class="beton-checkbox"><input type="checkbox" id="bn-form-own"> Ввести площадь опалубки</label>
+<div id="bn-form-own-input" hidden><label>Площадь обшивки, м² <input id="bn-area" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="decimal" ></label></div>
+<div class="beton-fields"><label>Длина доски, м <input id="bn-board-l" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6" inputmode="decimal" ></label><label>Ширина доски, м <input id="bn-board-w" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,15" inputmode="decimal" ></label><label>Толщина доски, м <input id="bn-board-t" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,025" inputmode="decimal" ></label><label>Запас досок, % <input id="bn-board-r" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal" ></label></div>
+    <div id="bn-formwork" class="sostav-otvet" role="status"></div>
+<label class="beton-checkbox"><input type="checkbox" id="bn-ready" checked> Покупаю готовый бетон</label>
+<details open><summary>Цены, рубли</summary><div id="bn-ready-price"><label>Бетон за м³ <input id="bn-p-ready" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5500" inputmode="decimal" ></label></div><div id="bn-own-mix-prices" hidden><div class="beton-fields"><label>Цемент за мешок <input id="bn-p-c" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="450" inputmode="decimal" ></label><label>Песок за тонну <input id="bn-p-p" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1200" inputmode="decimal" ></label><label>Щебень за тонну <input id="bn-p-s" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1800" inputmode="decimal" ></label><label>Вода за м³ <input id="bn-p-w" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="decimal" ></label></div></div><div class="beton-fields"><label>Арматура за кг <input id="bn-p-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="65" inputmode="decimal" ></label><label>Проволока за кг <input id="bn-p-wire" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="110" inputmode="decimal" ></label><label>Доска за штуку <input id="bn-p-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="350" inputmode="decimal" ></label><label>Доставка и прочее <input id="bn-p-delivery" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal" ></label></div></details>
+    <div id="bn-price" class="sostav-otvet" role="status"></div>
+<p class="hint">Цены для примера, замените своими. Работа, техника и другие расходы входят в смету только после ввода.</p>
+<button id="bn-pdf" class="btn primary" type="button">Скачать PDF: список материалов</button><span id="bn-pdf-status" role="status"></span>
+  </div>
+  <h2 id="proverka">Проверьте себя: задачи на объём</h2>
+  <div class="sostav">
+<p id="bn-q-score"></p><p id="bn-q"></p><form id="bn-q-form"><label>Ответ, м³ <input id="bn-q-answer" maxlength="20" type="text" inputmode="decimal" autocomplete="off"></label><button class="btn primary" type="submit">Проверить</button></form><p id="bn-feedback" role="status"></p><button id="bn-q-next" class="btn" type="button">Другая задача</button>
+  </div>
+</div>
+
+  <h2 id="formuly">Формулы объёма с рисунками</h2>
+  <p>Сначала переведите все размеры в метры. Результат будет в м³. У лестницы считаем сплошной массив ступеней, а не тонкую наклонную плиту.</p>
+<h3>Плита, стена, дорожка</h3><svg class="beton-formula-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 95" role="img" aria-label="Прямоугольный параллелепипед"><g fill="#fee7a6" stroke="#333" stroke-width="1.2"><path d="M32 35 L142 35 L168 17 L58 17 Z M32 35 V75 H142 V35 M142 35 V75 L168 56 V17 Z"/></g></svg>  <p class="sk-formula">Длина · ширина · высота</p>
+<h3>Лента</h3><svg class="beton-formula-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 95" role="img" aria-label="Лента с перемычкой"><g fill="#fee7a6" stroke="#333" stroke-width="1.2"><path fill-rule="evenodd" d="M25 12 H175 V83 H25 Z M37 24 H163 V71 H37 Z"/><rect x="37" y="41" width="126" height="12"/></g></svg>  <p class="sk-formula">(Внешняя площадь − пустоты) · высота</p>
+<h3>Круглые сваи</h3><svg class="beton-formula-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 95" role="img" aria-label="Цилиндр"><g fill="#fee7a6" stroke="#333" stroke-width="1.2"><ellipse cx="100" cy="23" rx="45" ry="13"/><path d="M55 23 V73 Q100 96 145 73 V23 Q100 46 55 23 Z"/></g></svg>  <p class="sk-formula">π · диаметр² : 4 · высота · число</p>
+<h3>Квадратные столбы</h3><svg class="beton-formula-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 95" role="img" aria-label="Квадратный столб"><g fill="#fee7a6" stroke="#333" stroke-width="1.2"><path d="M75 24 H123 L146 10 H98 Z M75 24 V78 H123 V24 M123 24 V78 L146 64 V10 Z"/></g></svg>  <p class="sk-formula">Сторона² · высота · число</p>
+<h3>Лестница</h3><svg class="beton-formula-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 95" role="img" aria-label="Сплошная лестница"><g fill="#fee7a6" stroke="#333" stroke-width="1.2"><path d="M25 82 V65 H54 V48 H83 V31 H112 V14 H175 V82 Z"/></g></svg>  <p class="sk-formula">Ширина · глубина · высота ступени · n · (n + 1) : 2</p>
+<h3>Кольцо</h3><svg class="beton-formula-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 95" role="img" aria-label="Кольцо, вид сверху"><g fill="#fee7a6" stroke="#333" stroke-width="1.2"><path fill-rule="evenodd" d="M100 5 A42 42 0 1 1 99.99 5 Z M100 18 A29 29 0 1 1 99.99 18 Z"/></g></svg>  <p class="sk-formula">π · (внешний диаметр² − внутренний диаметр²) : 4 · высота</p>
+  <p>У ленты по периметру вычитается площадь всех внутренних пустот. Перемычки проходят от внутреннего края до внутреннего края. На пересечениях материал считается один раз.</p>
+
+  <h2 id="primer-lenty">Лента 6 × 8 м: полный расчёт</h2>
+  <p>Внешние размеры 6 × 8 м, ширина 0,4 м, высота 0,8 м. Одна перемычка длиной 7,2 м вдоль длинной стороны. Запас 5 %. Класс В20, цемент М400.</p>
+  <ol>
+    <li>Внутренние размеры без перемычки: 7,2 × 5,2 м.</li>
+    <li>Площадь пустот: 7,2 · (5,2 − 0,4) = 34,56 м².</li>
+    <li>Объём: (48 − 34,56) · 0,8 = 10,752 м³.</li>
+    <li>С запасом: 10,752 · 1,05 = 11,2896 м³.</li>
+    <li>Вес смеси ≈ 27 095 кг, рейсов миксера по 7 м³ = 2.</li>
+    <li>Цемент ≈ 3 612,7 кг, купить от 73 мешков по 50 кг. Песок ≈ 7 507,6 кг, щебень ≈ 13 942,7 кг. Вода в смеси ≈ 2 032,1 л.</li>
+  </ol>
+  <p>Так можно заказать материал заранее. Фактический состав уточните на заводе или в лаборатории.</p>
+
+  <h2 id="klass">Класс и марка бетона</h2>
+  <p>Класс В означает гарантированную прочность на сжатие в МПа. Марка М – прежнее обозначение средней прочности. Соответствие приблизительное.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Класс и марка</th><th>Примеры назначения</th></tr></thead>
+    <tbody>
+      <tr><td>В7,5 ≈ М100</td><td>Подготовка основания</td></tr>
+      <tr><td>В10 ≈ М150</td><td>Подготовительные работы</td></tr>
+      <tr><td>В12,5 ≈ М150</td><td>Ненагруженные площадки</td></tr>
+      <tr><td>В15 ≈ М200</td><td>Полы, дорожки</td></tr>
+      <tr><td>В20 ≈ М250</td><td>Монолитные конструкции по проекту</td></tr>
+      <tr><td>В22,5 ≈ М300</td><td>Монолитные конструкции по проекту</td></tr>
+      <tr><td>В25 ≈ М350</td><td>Монолитные конструкции по проекту</td></tr>
+    </tbody>
+  </table></div>
+  <p>Класс, морозостойкость, водонепроницаемость и подвижность смеси назначаются в проекте.</p>
+
+  <h2 id="rashod">Расход цемента на 1 куб бетона</h2>
+  <p>Таблица справочная, в килограммах на 1 м³. М400 и М500 означают марку цемента, а не бетона.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Класс</th><th>Цемент М400 / М500, кг</th></tr></thead>
+    <tbody>
+      <tr><td>В7,5</td><td>≈ 180 / 158,4</td></tr>
+      <tr><td>В10</td><td>≈ 200 / 176</td></tr>
+      <tr><td>В12,5</td><td>≈ 225 / 198</td></tr>
+      <tr><td>В15</td><td>≈ 260 / 228,8</td></tr>
+      <tr><td>В20</td><td>≈ 320 / 281,6</td></tr>
+      <tr><td>В22,5</td><td>≈ 350 / 308</td></tr>
+      <tr><td>В25</td><td>≈ 380 / 334,4</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ориентир для закупки: базовые значения взяты из СНиП 82-02-95 для монолитного бетона. Песок и щебень оценены по справочным соотношениям и массе смеси 2 400 кг/м³. Это не универсальная рецептура по ГОСТ. По ГОСТ 27006-2019 состав подбирают и проверяют испытаниями.</p>
+
+  <h2 id="vedra">Вёдра на замес бетономешалки</h2>
+  <p>Если выход одного замеса 80 л, на кубометр нужно 12,5 таких порций. Для В20 и цемента М400 ориентир в десятилитровых вёдрах:</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Материал</th><th>Вёдер на 80 л</th></tr></thead>
+    <tbody>
+      <tr><td>Цемент</td><td>≈ 1,97</td></tr>
+      <tr><td>Песок</td><td>≈ 3,55</td></tr>
+      <tr><td>Щебень</td><td>≈ 7,06</td></tr>
+      <tr><td>Вода, включая влагу</td><td>≈ 1,44</td></tr>
+    </tbody>
+  </table></div>
+  <p>Надпись на барабане не равна выходу смеси. Проверьте допустимую загрузку по паспорту. Влажный песок и щебень уже содержат воду: доливать всю расчётную воду нельзя. Если нужны точные пропорции, взвешивайте материалы по рабочему составу.</p>
+
+  <h2 id="gotovyy">Готовый бетон или свой</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Готовый</th><th>Замес на месте</th></tr></thead>
+    <tbody>
+      <tr><td>Поставляется с документами о качестве</td><td>Не нужно заказывать машину для малой работы</td></tr>
+      <tr><td>Удобен для одновременной крупной заливки</td><td>Нужны время, весы, подходящие материалы и оборудование</td></tr>
+      <tr><td>Нужны подъезд и согласованный график</td><td>Труднее сохранить одинаковый состав от замеса к замесу</td></tr>
+    </tbody>
+  </table></div>
+  <p>Сравнивайте не только цену куба, но и доставку, время, аренду оборудования, потери материала и требования к качеству.</p>
+
+  <h2 id="uhod">Уход за бетоном в первую неделю</h2>
+  <p>Сразу после укладки защитите поверхность от высыхания и дождя. После схватывания поддерживайте влажность покрытием по технологической карте. Не допускайте раннего замерзания, ударов и нагрузки. Срок ухода, распалубки и нагружения зависит от температуры, смеси и достигнутой прочности.</p>
+  <p>Не считайте неделю универсальным сроком: проектная прочность часто контролируется в возрасте 28 суток, а проект может назначить другой возраст.</p>
+
+  <h2 id="pogoda">Бетонирование в мороз и жару</h2>
+  <p>При прогнозе заморозков нужна предусмотренная проектом технология зимнего бетонирования: сохранение тепла, контроль температуры и прочности. Не добавляйте соль и случайные противоморозные вещества. В жару и ветер защищайте поверхность от быстрого испарения, обеспечьте уход сразу после укладки. Лишняя вода снижает качество смеси.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Сантиметры не перевели в метры, поэтому объём получился слишком большим.</li>
+    <li>Посчитали периметр ленты от внешних граней и дважды включили углы.</li>
+    <li>Сложили объёмы цемента, песка и щебня, ожидая такой же объём смеси.</li>
+    <li>Взяли массу цемента за число мешков, не учли массу одного мешка.</li>
+    <li>Прибавили нахлёст ко всей длине, хотя число соединений зависит от числа прутков.</li>
+    <li>Смету из текущих цен приняли за окончательную цену и забыли доставку.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Список материалов, таблица расхода на куб, журнал заливки и задачи с ответами. Формат А4.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-betona-materialy"><a href="kalkulyator-betona-materialy.pdf" download><img src="kalkulyator-betona-materialy.webp" width="480" height="679" alt="Список материалов для бетона: Пустая таблица закупки стройматериалов и итоговая сумма" loading="lazy"><span>Список материалов</span></a></li>
+    <li id="kalkulyator-betona-rashod"><a href="kalkulyator-betona-rashod.pdf" download><img src="kalkulyator-betona-rashod.webp" width="480" height="679" alt="Таблица расхода цемента: Расход цемента М400 и М500 для семи классов бетона" loading="lazy"><span>Расход на куб</span></a></li>
+    <li id="kalkulyator-betona-zhurnal"><a href="kalkulyator-betona-zhurnal.pdf" download><img src="kalkulyator-betona-zhurnal.webp" width="480" height="679" alt="Журнал заливки бетона: Поля даты времени объёма класса и документа поставки" loading="lazy"><span>Журнал заливки</span></a></li>
+    <li id="kalkulyator-betona-zadachi"><a href="kalkulyator-betona-zadachi.pdf" download><img src="kalkulyator-betona-zadachi.webp" width="480" height="679" alt="Задачи на объём бетона с ответами: Восемь геометрических задач и отдельный лист решений" loading="lazy"><span>Задачи на объём</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как посчитать кубы бетона на плиту?</h3>
+  <p>Перемножьте её длину, ширину и толщину в метрах.</p>
+  <h3>Как учесть ленту с перемычками?</h3>
+  <p>Вычтите площадь всех пустот из внешней площади, умножьте результат на высоту.</p>
+  <h3>Сколько весит куб бетона?</h3>
+  <p>Для грубой оценки тяжёлой смеси берём 2 400 кг/м³. Фактическая плотность указана у поставщика.</p>
+  <h3>Что такое запас?</h3>
+  <p>Это дополнительный объём на потери и неровности. Выберите его с учётом условий заказа.</p>
+  <h3>Сколько цемента в кубе?</h3>
+  <p>Зависит от класса бетона, цемента, заполнителей и свойств смеси. Таблица даёт ориентир.</p>
+  <h3>Как считать арматуру?</h3>
+  <p>Введите размеры, шаг, число стержней, длину прутка и нахлёст по чертежу.</p>
+  <h3>Сколько досок нужно?</h3>
+  <p>Разделите площадь обшивки с запасом на площадь одной доски и округлите вверх. Раскрой проверьте отдельно.</p>
+  <h3>Можно ли по этому расчёту назначить фундамент?</h3>
+  <p>Нет. Здесь оценивается расход материалов по готовым размерам.</p>
+
+  <p>Рядом: <a href="../kalkulyator-ploshchadi/">калькулятор площади</a>, <a href="../raschet-oboev/">расчёт обоев</a>, <a href="../konverter-edinic/">конвертер единиц</a>, <a href="../kalkulyator-onlayn/">калькулятор онлайн</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу, чтобы возвращаться к расчётам.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/beton-stranica.js"></script>
+</body>
+</html>

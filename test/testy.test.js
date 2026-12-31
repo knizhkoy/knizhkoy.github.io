@@ -119,7 +119,7 @@ function rows(svg){
 {
  const [m,r]=subjects.map(id=>getTest(id).questions);
  assert.deepEqual([m[88].prompt,m[89].prompt,m[183].answer,r[86].answer,r[196].answer],
-  ['Вычисли: 28 + (20 − 8).','Вычисли: 84 − (22 + 18).','1000 мм','Сахарница','К степи́']);
+  ['Вычисли: 28 + (20 − 8).','Вычисли: 84 − (22 + 18).','1000 мм','Сахарница','В степи́']);
  assert.match(r[51].prompt,/выпечк/);
  assert.match(r[98].explanation,/розы/);
  for(const id of subjects){

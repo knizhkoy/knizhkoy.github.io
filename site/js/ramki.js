@@ -7,13 +7,14 @@ const form = document.getElementById('ramki');
 const view = document.getElementById('ramki-view');
 const note = document.getElementById('ramki-note');
 const papka = form.dataset.papka; // где лежат сами рамки
+const PDF = '../../pdf/ramki-a4/'; // листы PDF – во втором репозитории
 const field = (n) => form.elements.namedItem(n);
 const POLYA = ['zag', 'tekst', 'podpis'];
 let svoy = false; // человек поправил слова сам — при смене рамки их не трогаем
 
 const vid = () => ({ lezha: field('list').value === 'lezha', chb: field('cvet').value === 'chb' });
 const slova = () => ({ ...Object.fromEntries(POLYA.map((k) => [k, field(k).value])), levo: field('levo').value === 'levo', razmer: Number(field('razmer').value) });
-const adres = (id, v, tip) => `${papka}${fayl(id, v)}.${tip}`;
+const adres = (id, v, tip) => `${tip === 'pdf' ? PDF : papka}${fayl(id, v)}.${tip}`;
 
 function zapolnit() {
   const g = gotovyy(field('obrazec').value, field('ramka').value);
@@ -129,7 +130,7 @@ function pokazat() {
     li.toggleAttribute('data-lezha', v.lezha);
     li.toggleAttribute('data-chb', v.chb);
     const [pdf, png] = li.querySelectorAll('a[download]');
-    pdf.href = `${papka}${imya}.pdf`;
+    pdf.href = `${PDF}${imya}.pdf`;
     png.href = `${papka}${imya}.png`;
     const img = li.querySelector('img');
     [img.width, img.height] = v.lezha ? [594, 420] : [420, 594];

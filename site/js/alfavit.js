@@ -14,7 +14,7 @@ azbuka(ALFAVIT, (q, kartinka, sosedi) => {
     <p>${sosedi}</p></div>
     <div><p>${naBukvu(q) ? 'Слова на эту букву:' : 'Буква внутри слов:'}</p><ul class="kart-slova">${q.slova.map((s) => `<li>${kartinka(s)}${s}</li>`).join('')}</ul></div>
     <p class="stih">${stih ? `${stih}<br><span>${skor}</span>` : ''}</p>
-    <p class="stih">Распечатать: <a href="scena-${f}.pdf" download>картинка «Найди»</a>, <a href="../raskraski-bukvy/bukva-${f}.pdf" download>раскраска</a>, <a href="../propisi-bukvy/propis-bukva-${f}.pdf" download>пропись</a></p>`;
+    <p class="stih">Распечатать: <a href="../../pdf/alfavit/scena-${f}.pdf" download>картинка «Найди»</a>, <a href="../../pdf/raskraski-bukvy/bukva-${f}.pdf" download>раскраска</a>, <a href="../../pdf/propisi-bukvy/propis-bukva-${f}.pdf" download>пропись</a></p>`;
 }, { yazyk: 'ru-RU', skazat: (q) => `${q.imya}. ${q.slova.join(', ')}.`, klyuch: 'azbuka' });
 
 zapisAlfavita(VIDY_ZAPISI);

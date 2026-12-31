@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор процентов онлайн: процент от числа | Книжкой</title>
+<meta name="description" content="Калькулятор процентов от числа: прибавить, вычесть, найти изменение и целое. Расчёт скидки, наценки, сложного процента и долей с объяснением по шагам.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-procentov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-procentov/">
+<meta property="og:title" content="Калькулятор процентов онлайн: процент от числа">
+<meta property="og:description" content="Калькулятор процентов от числа: прибавить, вычесть, найти изменение и целое. Расчёт скидки, наценки, сложного процента и долей с объяснением по шагам.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-procentov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор процентов онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-procentov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор процентов онлайн</h1>
+
+  <p>Введите число и процент: ответ появится сразу. Посчитайте скидку, наценку, изменение цены или часть от целого.</p>
+
+<script>if(location.hash.startsWith("#kproc=")){window.__kprocNumbers=location.hash;try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}}</script><div id="kproc" class="ym-hide-content ym-disable-keys"><div id="kp5-app"></div>
+
+<h2 id="proverte-sebya">Проверьте себя</h2><p>Решите задачу и выберите ответ. После этого можно разобрать вычисления.</p><div id="kp5-trainer"></div></div>
+
+  <h2 id="kak-nayti">Как найти процент от числа: три способа</h2>
+  <p>Найдём 15 % от 400. Один процент – одна сотая часть целого.</p>
+<h3>1. Разделить на 100, затем умножить</h3>
+<figure><svg viewBox="0 0 140 120" width="245" style="max-width:100%;height:auto" role="img" aria-label="Из ста клеток выделено пятнадцать"><rect x="20" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="5" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="15" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="15" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="15" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="15" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="15" width="10" height="10" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="15" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="15" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="15" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="15" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="15" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="25" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="35" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="45" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="55" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="65" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="75" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="85" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="20" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="30" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="40" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="50" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="60" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="70" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="80" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="90" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="110" y="95" width="10" height="10" fill="#fff" stroke="#40546a" stroke-width="0.5"/></svg><figcaption>15 из 100 одинаковых частей – это 15 %.</figcaption></figure>
+  <p class="sk-formula">400 : 100 · 15 = 60</p>
+<h3>2. Умножить на десятичную дробь</h3>
+<figure><svg viewBox="0 0 200 44" width="360" style="max-width:100%;height:auto" role="img" aria-label="15 процентов полоски выделены жёлтым"><rect x="10" y="8" width="9" height="18" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="19" y="8" width="9" height="18" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="28" y="8" width="9" height="18" fill="#ffe27a" stroke="#40546a" stroke-width="0.5"/><rect x="37" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="46" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="55" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="64" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="73" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="82" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="91" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="100" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="109" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="118" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="127" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="136" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="145" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="154" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="163" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="172" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><rect x="181" y="8" width="9" height="18" fill="#fff" stroke="#40546a" stroke-width="0.5"/><text x="10" y="38" font-size="10">0</text><text x="37" y="38" font-size="10">60</text><text x="190" y="38" text-anchor="end" font-size="10">400</text></svg><figcaption>Три части по 5 % дают 15 %.</figcaption></figure>
+  <p>15 % = 15/100 = 0,15.</p>
+  <p class="sk-formula">400 · 0,15 = 60</p>
+<h3>3. Составить пропорцию</h3>
+<figure><svg viewBox="0 0 200 64" width="360" style="max-width:100%;height:auto" role="img" aria-label="Две соответствующие шкалы: 15 процентов соответствуют 60, 100 процентов соответствуют 400"><path d="M12 20H188M12 46H188M12 16v8M38.4 16v8M188 16v8M12 42v8M38.4 42v8M188 42v8" stroke="#40546a" fill="none"/><path d="M38.4 20v26" stroke="#b30062" stroke-dasharray="2 2"/><g font-size="10" fill="#222"><text x="12" y="12">0</text><text x="38.4" y="12">15 %</text><text x="188" y="12" text-anchor="end">100 %</text><text x="12" y="60">0</text><text x="38.4" y="60">60</text><text x="188" y="60" text-anchor="end">400</text></g></svg><figcaption>Соответствие числа и процентов.</figcaption></figure>
+  <p>400 соответствует 100 %, а неизвестное число x соответствует 15 %.</p>
+  <p class="sk-formula">x : 400 = 15 : 100; x = 400 · 15 : 100 = 60</p>
+
+  <h2 id="v-ume">Как быстро считать проценты в уме</h2>
+  <ul>
+    <li>10 % – разделите число на 10. От 360 это 36.</li>
+    <li>5 % – половина от 10 %. От 360 это 18.</li>
+    <li>15 % – сложите 10 % и 5 %. От 360 это 36 + 18 = 54.</li>
+    <li>25 % – четверть числа. От 360 это 90.</li>
+    <li>50 % – половина числа. От 360 это 180.</li>
+  </ul>
+
+  <h2 id="procentnyy-punkt">Процент и процентный пункт</h2>
+  <p>Доля верных ответов выросла с 40 % до 50 %. Разница равна 10 процентным пунктам. Относительный рост считается от начальной доли:</p>
+  <p class="sk-formula">(50 − 40) : 40 · 100 % = 25 %</p>
+  <p>Доля выросла на 25 %, или на 10 процентных пунктов.</p>
+
+  <h2 id="plus-minus">Почему +50 % и −50 % не возвращают исходное число</h2>
+  <p>Прибавим 50 % к 800. Получится 1&nbsp;200. Теперь вычтем 50 % от нового числа:</p>
+  <p class="sk-formula">800 · 1,5 · 0,5 = 600</p>
+  <p>В итоге осталось 75 % исходного числа, то есть на 25 % меньше. Проценты на каждом шаге берутся от новой суммы.</p>
+
+  <h2 id="slozhnyy-procent">Как работает сложный процент</h2>
+  <p>Когда доход прибавляется к сумме, при следующем начислении процент берётся уже от новой суммы. Например, при неизменной годовой ставке 5 % и ежегодном начислении 2 000 руб. через два года превратятся в следующую сумму.</p>
+  <p class="sk-formula">2&nbsp;000 · 1,05 · 1,05 = 2&nbsp;205 руб.</p>
+  <p>Доход за первый год 100 руб., за второй – 105 руб. Пополнения и другая частота начислений изменят итог. Расчёт иллюстрирует математику, а реальные условия и суммы определяются договором.</p>
+
+  <h2 id="na-kalkulyatore">Как посчитать процент на обычном калькуляторе</h2>
+  <p>Кнопка % на разных калькуляторах может работать по-разному. Надёжнее вводить обычные действия. Чтобы найти 18 % от 750, введите по очереди:</p>
+  <p class="sk-formula">750 × 18 ÷ 100 = 135</p>
+  <p>Чтобы вычесть 18 %, введите 750 × 82 ÷ 100 = 615. Это работает и на калькуляторе телефона.</p>
+
+  <h2 id="v-tablice">Формулы процентов для электронных таблиц</h2>
+  <p>Пусть в ячейке A1 число 750, а в B1 – именно 18 %. Вводите формулу в свободную ячейку.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Задача</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Процент от числа</td><td><code>=A1*B1</code></td></tr>
+      <tr><td>Прибавить процент</td><td><code>=A1*(1+B1)</code></td></tr>
+      <tr><td>Вычесть процент</td><td><code>=A1*(1-B1)</code></td></tr>
+      <tr><td>Какую долю B2 составляет от A1</td><td><code>=B2/A1</code></td></tr>
+      <tr><td>Изменение A1 до B2</td><td><code>=(B2-A1)/A1</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>В последних двух случаях задайте ячейке процентный формат. Если вместо 18 % записали число 18, делите его на 100 перед расчётом.</p>
+
+  <h2 id="nds">НДС сверху и в сумме</h2>
+  <p>Для цены без НДС налог считается как процент от этой цены. Чтобы узнать цену с НДС, прибавьте налог. Если цена уже включает НДС, налог составляет долю от всей суммы. При ставке p % эта доля равна p : (100 + p).</p>
+  <p>Точную сумму с действующей ставкой можно посчитать в <a href="../kalkulyator-nds/">калькуляторе НДС</a>.</p>
+
+  <h2 id="iz-zhizni">Четыре примера из жизни</h2>
+<h3>Чаевые</h3>
+  <p>Счёт 1&nbsp;600 руб. Вы решили оставить 8 % чаевых.</p>
+  <p class="sk-formula">1&nbsp;600 · 0,08 = 128 руб.</p>
+<h3>Распродажа</h3>
+  <p>Цена 1&nbsp;800 руб. Скидка 30 %. Останется 70 % цены.</p>
+  <p class="sk-formula">1&nbsp;800 · 0,7 = 1&nbsp;260 руб.</p>
+<h3>Оценка за тест</h3>
+  <p>Петя правильно ответил на 17 вопросов из 20. Доля верных ответов:</p>
+  <p class="sk-formula">17 : 20 · 100 % = 85 %</p>
+  <p>Школьная отметка зависит от правил оценивания.</p>
+<h3>Надбавка</h3>
+  <p>К сумме 48&nbsp;000 руб. начисляют надбавку 7,5 %. Новая сумма до вычетов:</p>
+  <p class="sk-formula">48&nbsp;000 · 1,075 = 51&nbsp;600 руб.</p>
+
+  <h2 id="drobi-procenty">Таблица: дробь и процент</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Доля</th><th>Процент</th></tr></thead>
+    <tbody>
+      <tr><td>1/2</td><td>50 %</td></tr>
+      <tr><td>1/3</td><td>33,(3) %</td></tr>
+      <tr><td>2/3</td><td>66,(6) %</td></tr>
+      <tr><td>1/4</td><td>25 %</td></tr>
+      <tr><td>3/4</td><td>75 %</td></tr>
+      <tr><td>1/5</td><td>20 %</td></tr>
+      <tr><td>1/8</td><td>12,5 %</td></tr>
+      <tr><td>1/10</td><td>10 %</td></tr>
+      <tr><td>1/20</td><td>5 %</td></tr>
+      <tr><td>1/100</td><td>1 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Цифры в скобках повторяются без конца.</p>
+
+  <h2 id="oshibki">Где ошибаются при расчёте процентов</h2>
+  <ul>
+    <li>Делят разницу на новое число. Процент изменения считают от исходного числа.</li>
+    <li>Складывают две последовательные скидки. После скидки 20 % и ещё 10 % остаётся 0,8 · 0,9 = 0,72, значит скидка 28 %.</li>
+    <li>Для возврата исходной цены прибавляют к новой тот же процент. Если скидка 20 %, новую цену делят на 0,8.</li>
+    <li>Путают долю с процентом. Доля 0,2 равна 20 %.</li>
+    <li>Забывают, что на ноль делить нельзя. Процент изменения от нулевого начального значения определить нельзя.</li>
+  </ul>
+
+  <h2 id="listy">Проценты: таблица и листы для печати</h2>
+  <p>Листы А4: памятка, таблица от 100 до 1&nbsp;000, два варианта задач и лист для расчёта скидок. К задачам есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-procentov-pamyatka"><a href="kalkulyator-procentov-pamyatka.pdf" download><img src="kalkulyator-procentov-pamyatka.webp" width="480" height="679" alt="Проценты: шесть задач и формулы: шесть ситуаций с вычислениями процентов и примерами" loading="lazy"><span>Памятка: шесть задач на проценты</span></a></li>
+    <li id="kalkulyator-procentov-tablica"><a href="kalkulyator-procentov-tablica.pdf" download><img src="kalkulyator-procentov-tablica.webp" width="480" height="679" alt="Таблица процентов от 100 до 1000: значения одного, пяти, десяти, пятнадцати, двадцати пяти и пятидесяти процентов" loading="lazy"><span>Таблица процентов от 100 до 1000</span></a></li>
+    <li id="kalkulyator-procentov-zadachi"><a href="kalkulyator-procentov-zadachi.pdf" download><img src="kalkulyator-procentov-zadachi.webp" width="480" height="679" alt="Задачи на проценты в двух вариантах: два варианта по восемь заданий на проценты и листы с ответами" loading="lazy"><span>Два варианта задач с ответами</span></a></li>
+    <li id="kalkulyator-procentov-skidka"><a href="kalkulyator-procentov-skidka.pdf" download><img src="kalkulyator-procentov-skidka.webp" width="480" height="679" alt="Посчитай скидку: задачи и ответы: восемь задач на цену, экономию, обратный расчёт и последовательные скидки" loading="lazy"><span>Посчитай скидку с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как найти процент от числа?</h3>
+  <p>Умножьте число на процент и разделите на 100.</p>
+  <h3>Как узнать, сколько процентов одно число составляет от другого?</h3>
+  <p>Разделите первое число на второе и умножьте на 100.</p>
+  <h3>Как восстановить цену до скидки 20 %?</h3>
+  <p>Разделите цену со скидкой на 0,8.</p>
+  <h3>Могут ли проценты быть больше 100?</h3>
+  <p>Да. Например, 150 % от числа равно полутора таким числам.</p>
+  <h3>Можно ли считать отрицательные проценты?</h3>
+  <p>Да. Отрицательный процент изменения указывает на уменьшение при положительной исходной величине.</p>
+  <h3>Что такое сложный процент?</h3>
+  <p>Это начисление на сумму с учётом ранее начисленного дохода. Расчёт не является обещанием банковского дохода.</p>
+  <h3>Почему сумма долей после округления иногда не 100 %?</h3>
+  <p>При независимом округлении возникает разница. В таблице долей целые проценты распределяются по наибольшим дробным остаткам, чтобы сумма была ровно 100 %.</p>
+  <h3>Почему результат показан со знаком ≈?</h3>
+  <p>Точное число не всегда имеет конечную десятичную запись. Знак ≈ означает, что результат округлён.</p>
+
+  <p>Рядом: <a href="../procenty/">проценты: школьные правила</a>, <a href="../kalkulyator-nds/">калькулятор НДС</a>, <a href="../kalkulyator-vkladov/">калькулятор вкладов</a>, <a href="../kalkulyator-onlayn/">обычный калькулятор</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу друзьям.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kproc-stranica.js"></script>
+</body>
+</html>

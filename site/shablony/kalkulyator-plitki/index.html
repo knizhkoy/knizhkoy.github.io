@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор плитки: пол, стены и ванная | Книжкой</title>
+<meta name="description" content="Калькулятор плитки на пол, стены и ванную: расчёт штук, коробок и запаса, схема раскладки в масштабе, расход клея и затирки, листы А4 и PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-plitki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-plitki/">
+<meta property="og:title" content="Калькулятор плитки: пол, стены и ванная">
+<meta property="og:description" content="Калькулятор плитки на пол, стены и ванную: расчёт штук, коробок и запаса, схема раскладки в масштабе, расход клея и затирки, листы А4 и PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-plitki.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор плитки: сколько нужно на пол, стены и в ванную","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-plitki/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор плитки: сколько нужно на пол, стены и в ванную</h1>
+  <p>Посчитайте плитку в штуках, квадратных метрах и коробках с учётом швов, вырезов и запаса на подрезку. Введите размеры комнаты – ответ и схема раскладки обновятся сразу.</p>
+  <p class="sk-formula">Штук с запасом = плитки по раскладке · (1 + запас : 100). Дробное число округляем вверх</p>
+  <p>Сразу к нужному: <a href="#raschet">расчёт плитки</a>, <a href="#kley">клей и затирка</a>, <a href="#nachalo">как начать ряд</a>, <a href="#stoimost">стоимость</a>, <a href="#vannaya">ванная под ключ</a>, <a href="#test">проверь себя</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+  <div id="plitka">
+  <h2 id="raschet">Сколько нужно плитки на пол или стены</h2>
+  <div class="sostav">
+    <p><b>Поверхности (пол или стены)</b></p>
+    <div id="pk-pov-spisok" class="pk-ryady-spisok"></div>
+    <p class="pk-knopki"><button type="button" class="btn" id="pk-add-pov">Добавить стену</button></p>
+    <details class="pk-det"><summary>Вычесть двери, окна, ванну или короб</summary>
+      <div id="pk-vyr-spisok" class="pk-ryady-spisok"></div>
+      <p class="pk-knopki"><button type="button" class="btn" id="pk-add-vyr">Добавить вырез</button></p>
+    </details>
+    <div class="pk-setka">
+      <label>Длина плитки, см <input id="pk-pd" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label>
+      <label>Ширина плитки, см <input id="pk-psh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label>
+      <label>Ширина шва, мм <input id="pk-shov" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label>
+      <label>Запас, % <input id="pk-zapas" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label>
+      <label>Способ укладки <select id="pk-sposob"><option value="pryamaya" selected>Прямая</option><option value="sdvig">Со сдвигом</option><option value="diagonal">По диагонали</option></select></label>
+      <label>Начать ряд <select id="pk-nachalo"><option value="ugol" selected>От угла</option><option value="centr">От середины</option></select></label>
+      <label>Плиток в коробке <input id="pk-upak" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="numeric"></label>
+    </div>
+    <div id="pk-otvet1" class="sostav-otvet" role="status"></div>
+    <p class="pk-pdf-row"><button type="button" class="btn primary" id="pk-pdf">Скачать PDF (раскладка и покупки)</button></p>
+  </div>
+  <h2 id="kley">Клей и затирка</h2>
+  <div class="sostav">
+    <div class="pk-setka">
+      <label>Площадь облицовки, м² <input id="pk-kz-s" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,89" inputmode="decimal"></label>
+      <label>Толщина слоя клея, мм <input id="pk-kz-sloy" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="decimal"></label>
+      <label>Расход на 1 мм, кг/м² <input id="pk-kz-r" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,4" inputmode="decimal"></label>
+      <label>Вес мешка клея, кг <input id="pk-kz-meshok" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="25" inputmode="decimal"></label>
+      <label>Длина плитки, см <input id="pk-kz-pd" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label>
+      <label>Ширина плитки, см <input id="pk-kz-psh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label>
+      <label>Толщина плитки, мм <input id="pk-kz-tolsh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8" inputmode="decimal"></label>
+      <label>Ширина шва, мм <input id="pk-kz-shov" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label>
+      <label>Плотность затирки, кг/дм³ <input id="pk-kz-plot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,75" inputmode="decimal"></label>
+      <label>Запас затирки, % <input id="pk-kz-zapas" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label>
+      <label>Вес банки, кг <input id="pk-kz-banka" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label>
+    </div>
+    <div id="pk-otvet2" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="nachalo">Как начать ряд: от угла или от середины</h2>
+  <div class="sostav">
+    <div class="pk-setka">
+      <label>Длина стены или пола, м <input id="pk-nr-d" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,7" inputmode="decimal"></label>
+      <label>Ширина плитки, см <input id="pk-nr-p" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30" inputmode="decimal"></label>
+      <label>Ширина шва, мм <input id="pk-nr-s" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2" inputmode="decimal"></label>
+    </div>
+    <div id="pk-otvet3" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="stoimost">Стоимость материалов и работы</h2>
+  <div class="sostav">
+  <p>Впишите ваши цены – готовых цен здесь нет. Количество плитки, клея и затирки подставляется из расчётов выше.</p>
+    <div class="pk-setka">
+      <label>Цена плитки, руб./м² <input id="pk-st-pl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal" placeholder="например, 1500"></label>
+      <label>Цена мешка клея, руб. <input id="pk-st-kl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal" placeholder="например, 600"></label>
+      <label>Цена банки затирки, руб. <input id="pk-st-zt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal" placeholder="например, 450"></label>
+      <label>Цена работы, руб./м² <input id="pk-st-rab" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal" placeholder="например, 1800"></label>
+    </div>
+    <div id="pk-otvet4" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="vannaya">Плитка в ванной под ключ (пол и 4 стены)</h2>
+  <div class="sostav">
+    <div class="pk-setka">
+      <label>Длина ванной, м <input id="pk-vn-d" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,7" inputmode="decimal"></label>
+      <label>Ширина ванной, м <input id="pk-vn-sh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,7" inputmode="decimal"></label>
+      <label>Высота потолка, м <input id="pk-vn-v" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,5" inputmode="decimal"></label>
+      <label>Ширина двери, м <input id="pk-vn-dver-sh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,7" inputmode="decimal"></label>
+      <label>Высота двери, м <input id="pk-vn-dver-v" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2,0" inputmode="decimal"></label>
+      <label>Длина ванны, м <input id="pk-vn-vanna-d" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1,7" inputmode="decimal"></label>
+      <label>Ширина ванны, м <input id="pk-vn-vanna-sh" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0,7" inputmode="decimal"></label>
+    </div>
+    <div id="pk-otvet5" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="test">Проверьте себя</h2>
+  <div class="sostav">
+    <div id="pk-test"></div>
+  </div>
+  </div>
+  <h2 id="primer">Формула и решённый расчёт для ванной 1,7 × 1,7 м</h2>
+  <p>Для пола ванной длиной 1,7 м и шириной 1,7 м берём плитку 30 × 30 см и шов 2 мм. Шаг раскладки равен 30,2 см.</p>
+  <ol>
+    <li>По длине укладывается 5 целых плиток (5 · 30,2 = 151 см) и подрезка 19 см.</li>
+    <li>По ширине тоже 5 целых плиток и подрезка 19 см.</li>
+    <li>Всего на сетке 6 × 6 = 36 плиток: из них 25 целых и 11 резаных.</li>
+    <li>Добавляем 10 % запаса: 36 · 1,1 = 39,6, округляем вверх до 40 плиток.</li>
+    <li>При фасовке 10 штук в коробке нужно 40 : 10 = 4 коробки.</li>
+  </ol>
+  <h2 id="razmery">Размер плитки – штук в квадратном метре</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Размер плитки</th><th>Штук в 1 м² (без шва)</th></tr></thead>
+    <tbody>
+      <tr><td>10 × 10 см</td><td>100 шт.</td></tr>
+      <tr><td>20 × 20 см</td><td>25 шт.</td></tr>
+      <tr><td>20 × 30 см</td><td>16,7 шт.</td></tr>
+      <tr><td>25 × 40 см</td><td>10 шт.</td></tr>
+      <tr><td>30 × 30 см</td><td>11,1 шт.</td></tr>
+      <tr><td>30 × 60 см</td><td>5,6 шт.</td></tr>
+      <tr><td>40 × 40 см</td><td>6,3 шт.</td></tr>
+      <tr><td>60 × 60 см</td><td>2,8 шт.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="zapas">Какой запас плитки брать</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Раскладка и условия</th><th>Запас</th></tr></thead>
+    <tbody>
+      <tr><td>Прямая в большой комнате</td><td>5–8 %</td></tr>
+      <tr><td>Прямая в ванной или кухне</td><td>10 %</td></tr>
+      <tr><td>Со сдвигом (вразбежку)</td><td>10 %</td></tr>
+      <tr><td>По диагонали (под 45°)</td><td>15 %</td></tr>
+      <tr><td>Ёлочка, ниши и короба</td><td>20 %</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="zatirka-tab">Расход затирки на 1 м² (толщина 8 мм, цементная)</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Размер плитки</th><th>Шов 2 мм</th><th>Шов 3 мм</th></tr></thead>
+    <tbody>
+      <tr><td>10 × 10 см</td><td>0,56 кг/м²</td><td>0,84 кг/м²</td></tr>
+      <tr><td>20 × 20 см</td><td>0,28 кг/м²</td><td>0,42 кг/м²</td></tr>
+      <tr><td>30 × 30 см</td><td>0,19 кг/м²</td><td>0,28 кг/м²</td></tr>
+      <tr><td>30 × 60 см</td><td>0,14 кг/м²</td><td>0,21 кг/м²</td></tr>
+      <tr><td>60 × 60 см</td><td>0,09 кг/м²</td><td>0,14 кг/м²</td></tr>
+    </tbody>
+  </table></div>
+  <p>Формула: (A + B) : (A · B) · h · w · k, где k ≈ 1,75 кг/дм³ для цементной затирки и 1,55–1,6 кг/дм³ для эпоксидной. К итогу добавляют 10 % на потери.</p>
+  <h2 id="zamer">Как правильно измерить комнату</h2>
+  <ol>
+    <li>Измерьте каждую стену рулеткой внизу и вверху. Если размеры отличаются, для расчёта берите большее значение.</li>
+    <li>Запишите высоту потолка в двух углах.</li>
+    <li>Отдельно измерьте дверной проём, окно, нишу и короб труб.</li>
+    <li>Нарисуйте план комнаты сверху и отметьте, где находятся ванна и трубы.</li>
+  </ol>
+  <h2 id="sposoby">Пять способов раскладки плитки</h2>
+  <div class="pk-sposoby">
+    <div class="pk-sposob"><svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><defs><clipPath id="pk-c-pryamaya"><rect width="120" height="80"/></clipPath></defs><g clip-path="url(#pk-c-pryamaya)"><rect x="1" y="1" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="31" y="1" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="61" y="1" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="91" y="1" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="1" y="21" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="31" y="21" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="61" y="21" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="91" y="21" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="1" y="41" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="31" y="41" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="61" y="41" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="91" y="41" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="1" y="61" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="31" y="61" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="61" y="61" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/><rect x="91" y="61" width="28" height="18" fill="#fff3c9" stroke="#222" stroke-width="1"/></g><rect x="0.5" y="0.5" width="119" height="79" fill="none" stroke="#121212" stroke-width="1.2"/></svg><b>Прямая</b><p>Шов в шов параллельно стенам. Запас 5–10 %.</p></div>
+    <div class="pk-sposob"><svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><defs><clipPath id="pk-c-sdvig"><rect width="120" height="80"/></clipPath></defs><g clip-path="url(#pk-c-sdvig)"><rect x="-29" y="1" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="1" y="1" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="31" y="1" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="61" y="1" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="91" y="1" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="121" y="1" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="-44" y="21" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="-14" y="21" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="16" y="21" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="46" y="21" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="76" y="21" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="106" y="21" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="-29" y="41" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="1" y="41" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="31" y="41" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="61" y="41" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="91" y="41" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="121" y="41" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="-44" y="61" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="-14" y="61" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="16" y="61" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="46" y="61" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="76" y="61" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/><rect x="106" y="61" width="28" height="18" fill="#cfe3ff" stroke="#222" stroke-width="1"/></g><rect x="0.5" y="0.5" width="119" height="79" fill="none" stroke="#121212" stroke-width="1.2"/></svg><b>Со сдвигом</b><p>Вразбежку на половину плитки. Запас 10 %.</p></div>
+    <div class="pk-sposob"><svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><defs><clipPath id="pk-c-diagonal"><rect width="120" height="80"/></clipPath></defs><g clip-path="url(#pk-c-diagonal)"><polygon points="-132,-14 -118,0 -132,14 -146,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-110,-36 -96,-22 -110,-8 -124,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-88,-58 -74,-44 -88,-30 -102,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-66,-80 -52,-66 -66,-52 -80,-66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-44,-102 -30,-88 -44,-74 -58,-88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-22,-124 -8,-110 -22,-96 -36,-110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="0,-146 14,-132 0,-118 -14,-132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,-168 36,-154 22,-140 8,-154" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,-190 58,-176 44,-162 30,-176" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,-212 80,-198 66,-184 52,-198" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-110,8 -96,22 -110,36 -124,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-88,-14 -74,0 -88,14 -102,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-66,-36 -52,-22 -66,-8 -80,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-44,-58 -30,-44 -44,-30 -58,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-22,-80 -8,-66 -22,-52 -36,-66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="0,-102 14,-88 0,-74 -14,-88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,-124 36,-110 22,-96 8,-110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,-146 58,-132 44,-118 30,-132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,-168 80,-154 66,-140 52,-154" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,-190 102,-176 88,-162 74,-176" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-88,30 -74,44 -88,58 -102,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-66,8 -52,22 -66,36 -80,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-44,-14 -30,0 -44,14 -58,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-22,-36 -8,-22 -22,-8 -36,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="0,-58 14,-44 0,-30 -14,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,-80 36,-66 22,-52 8,-66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,-102 58,-88 44,-74 30,-88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,-124 80,-110 66,-96 52,-110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,-146 102,-132 88,-118 74,-132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,-168 124,-154 110,-140 96,-154" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-66,52 -52,66 -66,80 -80,66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-44,30 -30,44 -44,58 -58,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-22,8 -8,22 -22,36 -36,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="0,-14 14,0 0,14 -14,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,-36 36,-22 22,-8 8,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,-58 58,-44 44,-30 30,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,-80 80,-66 66,-52 52,-66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,-102 102,-88 88,-74 74,-88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,-124 124,-110 110,-96 96,-110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="132,-146 146,-132 132,-118 118,-132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-44,74 -30,88 -44,102 -58,88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-22,52 -8,66 -22,80 -36,66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="0,30 14,44 0,58 -14,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,8 36,22 22,36 8,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,-14 58,0 44,14 30,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,-36 80,-22 66,-8 52,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,-58 102,-44 88,-30 74,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,-80 124,-66 110,-52 96,-66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="132,-102 146,-88 132,-74 118,-88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="154,-124 168,-110 154,-96 140,-110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="-22,96 -8,110 -22,124 -36,110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="0,74 14,88 0,102 -14,88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,52 36,66 22,80 8,66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,30 58,44 44,58 30,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,8 80,22 66,36 52,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,-14 102,0 88,14 74,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,-36 124,-22 110,-8 96,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="132,-58 146,-44 132,-30 118,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="154,-80 168,-66 154,-52 140,-66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="176,-102 190,-88 176,-74 162,-88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="0,118 14,132 0,146 -14,132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,96 36,110 22,124 8,110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,74 58,88 44,102 30,88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,52 80,66 66,80 52,66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,30 102,44 88,58 74,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,8 124,22 110,36 96,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="132,-14 146,0 132,14 118,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="154,-36 168,-22 154,-8 140,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="176,-58 190,-44 176,-30 162,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="198,-80 212,-66 198,-52 184,-66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="22,140 36,154 22,168 8,154" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,118 58,132 44,146 30,132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,96 80,110 66,124 52,110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,74 102,88 88,102 74,88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,52 124,66 110,80 96,66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="132,30 146,44 132,58 118,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="154,8 168,22 154,36 140,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="176,-14 190,0 176,14 162,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="198,-36 212,-22 198,-8 184,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="220,-58 234,-44 220,-30 206,-44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="44,162 58,176 44,190 30,176" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,140 80,154 66,168 52,154" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,118 102,132 88,146 74,132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,96 124,110 110,124 96,110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="132,74 146,88 132,102 118,88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="154,52 168,66 154,80 140,66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="176,30 190,44 176,58 162,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="198,8 212,22 198,36 184,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="220,-14 234,0 220,14 206,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="242,-36 256,-22 242,-8 228,-22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="66,184 80,198 66,212 52,198" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="88,162 102,176 88,190 74,176" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="110,140 124,154 110,168 96,154" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="132,118 146,132 132,146 118,132" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="154,96 168,110 154,124 140,110" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="176,74 190,88 176,102 162,88" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="198,52 212,66 198,80 184,66" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="220,30 234,44 220,58 206,44" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="242,8 256,22 242,36 228,22" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/><polygon points="264,-14 278,0 264,14 250,0" fill="#ffd9e6" stroke="#222" stroke-width="0.9"/></g><rect x="0.5" y="0.5" width="119" height="79" fill="none" stroke="#121212" stroke-width="1.2"/></svg><b>По диагонали</b><p>Под углом 45° к стенам. Запас 15 %.</p></div>
+    <div class="pk-sposob"><svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><defs><clipPath id="pk-c-elochka"><rect width="120" height="80"/></clipPath></defs><g clip-path="url(#pk-c-elochka)"><rect x="-54" y="-18" width="26" height="10" transform="rotate(-45 -54 -18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="-36" y="-18" width="10" height="26" transform="rotate(-45 -36 -18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="-18" y="-18" width="26" height="10" transform="rotate(-45 -18 -18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="0" y="-18" width="10" height="26" transform="rotate(-45 0 -18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="18" y="-18" width="26" height="10" transform="rotate(-45 18 -18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="36" y="-18" width="10" height="26" transform="rotate(-45 36 -18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="54" y="-18" width="26" height="10" transform="rotate(-45 54 -18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="72" y="-18" width="10" height="26" transform="rotate(-45 72 -18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="90" y="-18" width="26" height="10" transform="rotate(-45 90 -18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="108" y="-18" width="10" height="26" transform="rotate(-45 108 -18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="-36" y="0" width="26" height="10" transform="rotate(-45 -36 0)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="-18" y="0" width="10" height="26" transform="rotate(-45 -18 0)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="0" y="0" width="26" height="10" transform="rotate(-45 0 0)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="18" y="0" width="10" height="26" transform="rotate(-45 18 0)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="36" y="0" width="26" height="10" transform="rotate(-45 36 0)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="54" y="0" width="10" height="26" transform="rotate(-45 54 0)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="72" y="0" width="26" height="10" transform="rotate(-45 72 0)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="90" y="0" width="10" height="26" transform="rotate(-45 90 0)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="108" y="0" width="26" height="10" transform="rotate(-45 108 0)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="126" y="0" width="10" height="26" transform="rotate(-45 126 0)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="-18" y="18" width="26" height="10" transform="rotate(-45 -18 18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="0" y="18" width="10" height="26" transform="rotate(-45 0 18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="18" y="18" width="26" height="10" transform="rotate(-45 18 18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="36" y="18" width="10" height="26" transform="rotate(-45 36 18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="54" y="18" width="26" height="10" transform="rotate(-45 54 18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="72" y="18" width="10" height="26" transform="rotate(-45 72 18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="90" y="18" width="26" height="10" transform="rotate(-45 90 18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="108" y="18" width="10" height="26" transform="rotate(-45 108 18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="126" y="18" width="26" height="10" transform="rotate(-45 126 18)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="144" y="18" width="10" height="26" transform="rotate(-45 144 18)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="-36" y="36" width="26" height="10" transform="rotate(-45 -36 36)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="-18" y="36" width="10" height="26" transform="rotate(-45 -18 36)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="0" y="36" width="26" height="10" transform="rotate(-45 0 36)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="18" y="36" width="10" height="26" transform="rotate(-45 18 36)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="36" y="36" width="26" height="10" transform="rotate(-45 36 36)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="54" y="36" width="10" height="26" transform="rotate(-45 54 36)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="72" y="36" width="26" height="10" transform="rotate(-45 72 36)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="90" y="36" width="10" height="26" transform="rotate(-45 90 36)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="108" y="36" width="26" height="10" transform="rotate(-45 108 36)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="126" y="36" width="10" height="26" transform="rotate(-45 126 36)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="-18" y="54" width="26" height="10" transform="rotate(-45 -18 54)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="0" y="54" width="10" height="26" transform="rotate(-45 0 54)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="18" y="54" width="26" height="10" transform="rotate(-45 18 54)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="36" y="54" width="10" height="26" transform="rotate(-45 36 54)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="54" y="54" width="26" height="10" transform="rotate(-45 54 54)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="72" y="54" width="10" height="26" transform="rotate(-45 72 54)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="90" y="54" width="26" height="10" transform="rotate(-45 90 54)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="108" y="54" width="10" height="26" transform="rotate(-45 108 54)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="126" y="54" width="26" height="10" transform="rotate(-45 126 54)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="144" y="54" width="10" height="26" transform="rotate(-45 144 54)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="-36" y="72" width="26" height="10" transform="rotate(-45 -36 72)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="-18" y="72" width="10" height="26" transform="rotate(-45 -18 72)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="0" y="72" width="26" height="10" transform="rotate(-45 0 72)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="18" y="72" width="10" height="26" transform="rotate(-45 18 72)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="36" y="72" width="26" height="10" transform="rotate(-45 36 72)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="54" y="72" width="10" height="26" transform="rotate(-45 54 72)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="72" y="72" width="26" height="10" transform="rotate(-45 72 72)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="90" y="72" width="10" height="26" transform="rotate(-45 90 72)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/><rect x="108" y="72" width="26" height="10" transform="rotate(-45 108 72)" fill="#d9f2dd" stroke="#222" stroke-width="0.9"/><rect x="126" y="72" width="10" height="26" transform="rotate(-45 126 72)" fill="#fff3c9" stroke="#222" stroke-width="0.9"/></g><rect x="0.5" y="0.5" width="119" height="79" fill="none" stroke="#121212" stroke-width="1.2"/></svg><b>Ёлочкой</b><p>Прямоугольная плитка под углом. Запас 20 %.</p></div>
+    <div class="pk-sposob"><svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><defs><clipPath id="pk-c-shahmaty"><rect width="120" height="80"/></clipPath></defs><g clip-path="url(#pk-c-shahmaty)"><rect x="1" y="1" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/><rect x="31" y="1" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="61" y="1" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/><rect x="91" y="1" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="1" y="21" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="31" y="21" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/><rect x="61" y="21" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="91" y="21" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/><rect x="1" y="41" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/><rect x="31" y="41" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="61" y="41" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/><rect x="91" y="41" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="1" y="61" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="31" y="61" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/><rect x="61" y="61" width="28" height="18" fill="#f0f0f0" stroke="#222" stroke-width="1"/><rect x="91" y="61" width="28" height="18" fill="#ffe27a" stroke="#222" stroke-width="1"/></g><rect x="0.5" y="0.5" width="119" height="79" fill="none" stroke="#121212" stroke-width="1.2"/></svg><b>Шахматная</b><p>Чередование двух цветов. Запас 10 %.</p></div>
+  </div>
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Считают только площадь пола и забывают про запас на подрезку и бой – в итоге не хватает одного ряда.</li>
+    <li>Покупают плитку по округлённым вниз коробкам вместо округления вверх.</li>
+    <li>Суммируют ширину швов с толщиной зуба шпателя и берут лишний клей.</li>
+    <li>Берут расход затирки «на глаз» для крупной плитки, а потом используют ту же норму для мозаики.</li>
+    <li>Начинают укладку с целой плитки в одном углу, не проверив, какой узкой выйдет полоска у противоположной стены.</li>
+    <li>Докупка позже приводит к разнице оттенков и размера между разными партиями плитки.</li>
+  </ul>
+  <h2 id="listy">Листы для печати А4</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-plitki-zamer"><a href="kalkulyator-plitki-zamer.pdf" download><img src="kalkulyator-plitki-zamer.webp" width="480" height="679" alt="Лист замера ванной комнаты: схема ванной сверху, таблица пола и стен, вырезы двери и ванны" loading="lazy"><span>Замер пола, стен и вырезов</span></a></li>
+    <li id="kalkulyator-plitki-setka"><a href="kalkulyator-plitki-setka.pdf" download><img src="kalkulyator-plitki-setka.webp" width="480" height="679" alt="Сетка для раскладки плитки: масштабная клетчатая сетка для рисования схемы раскладки и крайних рядов" loading="lazy"><span>Сетка для своей схемы раскладки</span></a></li>
+    <li id="kalkulyator-plitki-pokupki"><a href="kalkulyator-plitki-pokupki.pdf" download><img src="kalkulyator-plitki-pokupki.webp" width="480" height="679" alt="Список покупок для плитки: таблица плитки, клея, затирки, крестиков и проверки партии" loading="lazy"><span>Список покупок с проверкой партии</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какой запас плитки брать в ванную?</h3>
+  <p>При прямой укладке и раскладке со сдвигом обычно закладывают 10 % запаса. При укладке по диагонали – 15 %, при сложной схеме с коробами и нишами – до 20 %. Оставьте 2–3 целые плитки после ремонта на случай замены.</p>
+  <h3>Как перевести квадратные метры в коробки?</h3>
+  <p>Разделите нужное число плиток с запасом на количество штук в одной коробке и округлите вверх до целого числа. Если в описании указана площадь коробки, разделите площадь с запасом на неё и тоже округлите вверх.</p>
+  <h3>Нужно ли вычитать дверь и ванну из площади?</h3>
+  <p>Площадь дверного проёма вычитают всегда. Место под ванной можно вычесть, если она закрыта экраном, но при покупке всё равно закладывают запас на подрезку вокруг труб и короба.</p>
+  <h3>Какая ширина шва считается удобной?</h3>
+  <p>Для обычной настенной плитки чаще всего берут шов 2 мм, для напольной и керамогранита – 2–3 мм. Точную минимальную ширину производитель указывает на упаковке.</p>
+  <h3>Как считается расход затирки?</h3>
+  <p>По формуле (A + B) : (A · B) · h · w · k, где A и B – длина и ширина плитки в мм, h – толщина плитки, w – ширина шва, k – плотность раствора (для цементной около 1,75 кг/дм³). К итогу добавляют 10 % на потери.</p>
+  <h3>Можно ли брать толщину слоя клея равной высоте зуба шпателя?</h3>
+  <p>Нет. Когда плитку прижимают, гребни клея сплющиваются. Обычный рабочий слой примерно в два раза тоньше высоты зуба шпателя, но точный расход лучше смотреть на мешке выбранного клея.</p>
+  <h3>Зачем начинать ряд от середины стены?</h3>
+  <p>При раскладке от середины крайние подрезки справа и слева выходят одинаковыми. Так у угла не окажется узкая некрасивая полоска, которая хуже держится и бросается в глаза.</p>
+  <h3>Хватит ли одной партии плитки, если докупить позже?</h3>
+  <p>У плитки разных партий могут слегка отличаться оттенок и фактический размер (калибр). Поэтому выгоднее сразу посчитать запас и взять всё количество из одной партии.</p>
+  <p>Рядом: <a href="../raschet-oboev/">Расчёт обоев</a>, <a href="../kalkulyator-ploshchadi/">Калькулятор площади</a>, <a href="../konverter-edinic/">Конвертер единиц</a>, <a href="../kalkulyator-procentov/">Калькулятор процентов</a>.</p>
+  <div class="cta">
+    <p>Сохраните расчёт в PDF или отправьте ссылку тем, кто помогает с ремонтом.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/plitka-stranica.js"></script>
+</body>
+</html>

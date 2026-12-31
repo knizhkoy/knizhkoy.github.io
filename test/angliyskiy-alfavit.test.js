@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 import { ABC, VIDY_ZAPISI, poBukvam } from '../site/js/engine/angliyskiy.js';
 import { labirint } from '../site/js/engine/alfavit.js';
 import { SCENY } from '../scripts/lib/angliyskiy-sceny.mjs';
@@ -58,7 +59,8 @@ test('фразы короткие, слова сцен начинаются на
 
 test('все листы английского алфавита лежат на месте и показаны на странице', () => {
   for (const q of LISTY) for (const f of [`${q.id}.pdf`, `${q.id}.webp`, ...(q.raskraska ? [`${q.id}-chb.pdf`] : [])]) {
-    assert.ok(existsSync(new URL(f, PAPKA)), f);
-    assert.ok(str.includes(`"${f}"`), f);
+    const u = f.endsWith('.pdf') ? `../../pdf/angliyskiy-alfavit/${f}` : f; // PDF во втором репозитории
+    assert.ok(est(new URL(u, PAPKA)), f);
+    assert.ok(str.includes(`"${u}"`), f);
   }
 });

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор СКФ по креатинину: CKD-EPI 2021 | Книжкой</title>
+<meta name="description" content="Рассчитайте скорость клубочковой фильтрации по креатинину и цистатину С, клиренс по Кокрофту–Голту, СКФ ребёнка и динамику анализов. Расчёт не заменяет врача.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-skf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-skf/">
+<meta property="og:title" content="Калькулятор СКФ по креатинину: CKD-EPI 2021">
+<meta property="og:description" content="Рассчитайте скорость клубочковой фильтрации по креатинину и цистатину С, клиренс по Кокрофту–Голту, СКФ ребёнка и динамику анализов. Расчёт не заменяет врача.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-skf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор СКФ по креатинину","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-skf/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор СКФ по креатинину</h1>
+  <p>Скорость клубочковой фильтрации (СКФ) – показатель работы почек. Расчёт справочный, одно измерение не ставит диагноз. Не меняйте лечение по данным калькулятора. Ввод остаётся на устройстве.</p>
+<p class="sk-formula">1 мг/дл креатинина = 88,4 мкмоль/л</p>
+  <p>Сразу к нужному: <a href="#skf-calc">СКФ взрослого</a>, <a href="#klirens">клиренс</a>, <a href="#rebenok">расчёт для ребёнка</a>, <a href="#dinamika">динамика</a>, <a href="#kategorii">категории</a>, <a href="#listy">листы</a>.</p>
+<div id="skf" class="ym-hide-content ym-disable-keys">
+  <h2 id="skf-calc">СКФ по формуле CKD-EPI 2021</h2>
+  <div class="sostav">
+<div class="skf-two"><label>Пол <select id="sf-sex"><option value="m" selected>Мужской</option><option value="f">Женский</option></select></label><label>Возраст, полных лет <input id="sf-age" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50" inputmode="decimal"></label></div>
+<div class="skf-two"><label>Креатинин крови <input id="sf-cr" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="88,4" inputmode="decimal"></label><label>Единицы <select id="sf-unit"><option value="umol" selected>мкмоль/л</option><option value="mg">мг/дл</option></select></label></div>
+<label>Когда получен анализ? <select id="sf-condition"><option value="stable" selected>Стабильное состояние</option><option value="pregnancy">Беременность</option><option value="acute">Острая болезнь или резкое изменение креатинина</option><option value="dialysis">Диализ</option><option value="unknown">Не знаю</option></select></label>
+<label>Цистатин С крови, мг/л (если есть) <input id="sf-cys" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label>
+<details><summary>Альбумин в моче (необязательно)</summary>
+  <p>Введите отношение альбумин/креатинин мочи (АКС) в указанных единицах или суточную экскрецию альбумина. Один показатель альбумина в мг/л не подходит.</p>
+<div class="skf-two"><label>Результат альбумина <input id="sf-acr" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><label>Вид анализа и единицы <select id="sf-acrUnit"><option value="mg-g" selected>АКС, мг/г</option><option value="mg-mmol">АКС, мг/ммоль</option><option value="mg-day">Альбумин за сутки, мг/сут</option></select></label></div>
+</details><div id="sf-result" class="sostav-otvet" role="status"></div>
+  <p>Формулы используют стандартизованные лабораторные измерения креатинина (IDMS) и цистатина С (IFCC). При открытии показан учебный пример. Укажите свой возраст, пол, креатинин, единицы и состояние. Формула 2021 года не использует расовый коэффициент. Категория по результату не равна диагнозу.</p>
+  </div>
+  <h2 id="klirens">Клиренс по Кокрофту – Голту</h2>
+  <div class="sostav">
+  <p>Возраст, пол и креатинин берутся из первого расчёта. Введите вес.</p>
+<label>Вес, кг <input id="sf-weight" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="75" inputmode="decimal"></label>
+<div id="sf-cg-result" class="sostav-otvet" role="status"></div>
+  <p>Клиренс креатинина и СКФ – разные оценочные показатели. Формула историческая, чувствительна к выбору веса. Никаких доз на странице не рассчитываем: результат можно показать врачу.</p>
+  </div>
+  <h2 id="rebenok">СКФ для ребёнка: Шварц 2009</h2>
+  <div class="sostav">
+<div class="skf-two"><label>Возраст, полных лет (1–16) <input id="sf-ch-age" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label><label>Рост, см <input id="sf-ch-height" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="140" inputmode="decimal"></label></div>
+<div class="skf-two"><label>Креатинин крови <input id="sf-ch-cr" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="53,04" inputmode="decimal"></label><label>Единицы <select id="sf-ch-unit"><option value="umol" selected>мкмоль/л</option><option value="mg">мг/дл</option></select></label></div>
+<label>Когда получен анализ? <select id="sf-child-condition"><option value="stable" selected>Стабильное состояние</option><option value="pregnancy">Беременность</option><option value="acute">Острая болезнь или резкое изменение креатинина</option><option value="dialysis">Диализ</option><option value="unknown">Не знаю</option></select></label>
+<div id="sf-child-result" role="status" class="sostav-otvet"></div>
+  <p>Упрощённая формула: 0,413 · рост (см) : креатинин (мг/дл). Применяем только в указанном возрастном диапазоне; разработана на детях с ХБП. Для младенцев и подростков вне диапазона нужна другая методика.</p>
+  </div>
+  <h2 id="dinamika">Было и стало: дневник анализов</h2>
+  <div class="sostav">
+  <p>Начальные записи – учебный пример. До 10 анализов одного взрослого, пол берётся из первого расчёта, возраст указывается для каждой даты. Сравниваем одну формулу 2021 года.</p>
+<details><summary>Анализы и даты</summary><div id="sf-rows"></div><button id="sf-add" class="btn" type="button">Добавить анализ</button> <button id="sf-new" class="btn" type="button">Новый пустой дневник</button></details><div id="sf-graph" class="skf-graph"></div><div id="sf-history-result" role="status" class="sostav-otvet"></div><p><button id="sf-save" class="btn" type="button">Сохранить в браузере</button> <button id="sf-clear" class="btn" type="button">Удалить сохранённую копию</button></p><button id="sf-pdf" class="btn" type="button">Скачать PDF для врача</button><p id="sf-status" role="status"></p>
+  <p>Сохранение только по кнопке на этом устройстве. Не сохраняйте личные сведения на общем компьютере. Годовой темп – арифметический пересчёт, не прогноз функции почек.</p>
+  </div>
+</div>
+  <h2 id="chto-takoe">Что такое СКФ</h2>
+  <p>Почки фильтруют кровь. Внутри почки находятся небольшие сосудистые клубочки. Через них часть жидкости и растворённых веществ попадает в канальцы, а клетки крови остаются в сосудах. СКФ показывает объём фильтрации за минуту. При расчёте по креатинину получают оценку, а не прямое измерение.</p>
+<svg class="skf-scheme" viewBox="0 0 340 180" role="img" aria-label="Упрощённая схема клубочка: кровь в сосуде, фильтрат поступает в канальцы"><path d="M15 42H90C140 42 151 97 100 97C48 97 49 55 96 55C147 55 155 116 105 116C72 116 75 78 112 78H325" fill="none" stroke="#b54747" stroke-width="8" stroke-linecap="round"/><path d="M58 48C20 80 40 132 90 146H140C163 146 176 158 192 164H325" fill="none" stroke="#316e99" stroke-width="4"/><path d="M94 118v18m24-15v15" stroke="#316e99" stroke-width="2" stroke-dasharray="3 3"/><text x="15" y="26" font-size="13">Кровь</text><text x="126" y="126" font-size="13">Клубочек</text><text x="194" y="157" font-size="13">Фильтрат</text></svg>
+  <h2 id="kategorii">Таблица категорий СКФ</h2>
+  <p>Взрослые: СКФ в мл/мин/1,73 м². Категории С1 и С2 без признаков повреждения почек не означают ХБП.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skf-table">
+    <thead><tr><th>Категория и СКФ</th><th>Что означает</th></tr></thead>
+    <tbody>
+      <tr><td>С1: 90 и выше</td><td>Высокая или сохранённая фильтрация</td></tr>
+      <tr><td>С2: 60 – менее 90</td><td>Небольшое снижение</td></tr>
+      <tr><td>С3а: 45 – менее 60</td><td>Умеренное снижение</td></tr>
+      <tr><td>С3б: 30 – менее 45</td><td>Умеренно выраженное снижение</td></tr>
+      <tr><td>С4: 15 – менее 30</td><td>Выраженное снижение</td></tr>
+      <tr><td>С5: Менее 15</td><td>Очень низкая фильтрация</td></tr>
+    </tbody>
+  </table></div>
+  <p>Стойкое снижение СКФ менее 60 или признаки повреждения почек, сохраняющиеся не менее трёх месяцев, могут служить критериями хронической болезни почек. Диагноз устанавливает врач. Если результат новый или состояние остро ухудшается, не ждите три месяца.</p>
+  <h2 id="albumin">Категории альбуминурии</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skf-table">
+    <thead><tr><th>Категория</th><th>АКС, мг/г</th><th>АКС, мг/ммоль</th></tr></thead>
+    <tbody>
+      <tr><td>А1</td><td>Менее 30</td><td>Менее 3</td></tr>
+      <tr><td>А2</td><td>30–300</td><td>3–30</td></tr>
+      <tr><td>А3</td><td>Более 300</td><td>Более 30</td></tr>
+    </tbody>
+  </table></div>
+  <p>Для суточной экскреции альбумина используют те же границы чисел, что для мг/г, но в мг/сут. Границы приведены по номенклатуре KDIGO 2024; А2 включает 300 мг/г и 30 мг/ммоль. В отдельных таблицах мониторинга граничные значения округлены иначе. Не пытайтесь поставить диагноз по пограничному числу.</p>
+  <h2 id="riski">Клетка таблицы СКФ и альбуминурии</h2>
+  <p>Риск прогрессирования при подтверждённой ХБП по KDIGO 2024. Таблица не определяет индивидуальный прогноз и не предназначена для детей.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skf-table">
+    <thead><tr><th>СКФ</th><th>А1</th><th>А2</th><th>А3</th></tr></thead>
+    <tbody>
+      <tr><td>С1</td><td>Низкий</td><td>Умеренный</td><td>Высокий</td></tr>
+      <tr><td>С2</td><td>Низкий</td><td>Умеренный</td><td>Высокий</td></tr>
+      <tr><td>С3а</td><td>Умеренный</td><td>Высокий</td><td>Очень высокий</td></tr>
+      <tr><td>С3б</td><td>Высокий</td><td>Очень высокий</td><td>Очень высокий</td></tr>
+      <tr><td>С4</td><td>Очень высокий</td><td>Очень высокий</td><td>Очень высокий</td></tr>
+      <tr><td>С5</td><td>Очень высокий</td><td>Очень высокий</td><td>Очень высокий</td></tr>
+    </tbody>
+  </table></div>
+  <p>При С1–С2 и А1 без других маркеров повреждения почек ХБП не подтверждена.</p>
+  <h2 id="primer">Как рассчитать СКФ по шагам</h2>
+  <ol>
+    <li>Мужчина, 50 лет, креатинин 88,4 мкмоль/л. Переводим: 88,4 : 88,4 = 1 мг/дл.</li>
+    <li>Делим креатинин на 0,9. Получаем отношение ≈ 1,111.</li>
+    <li>Отношение выше 1, поэтому используем степень −1,200. Возрастной множитель 0,9938 в степени 50.</li>
+    <li>Умножаем 142 на оба множителя. СКФ ≈ 91,7 мл/мин/1,73 м².</li>
+  </ol>
+  <p>Округляем только итог; категория в калькуляторе определяется по исходному расчёту.</p>
+  <h2 id="formula">Почему формула 2021 года отличается</h2>
+  <p>CKD-EPI 2009 учитывала расовый коэффициент, а формула 2021 построена без него. Здесь старый расчёт показан с множителем 1, только для сравнения с прежними результатами. Сравнивайте динамику по одной методике. Расчёт по креатинину и цистатину С может быть точнее, но также имеет ограничения.</p>
+  <h2 id="ogranicheniya">Когда расчёт неточен</h2>
+  <ul>
+    <li>Беременность: формулы не валидны, врач оценивает результаты по другой методике.</li>
+    <li>Острое повреждение почек, быстро меняющийся креатинин, диализ: расчёт не предназначен для таких состояний.</li>
+    <li>Большая или очень небольшая мышечная масса, ампутация, особенности питания, включая вегетарианское, могут менять креатинин независимо от фильтрации.</li>
+    <li>Воспаление и другие состояния могут влиять на цистатин С. Если нужна большая точность, врач выбирает метод оценки.</li>
+  </ul>
+  <h2 id="srochno">Когда нужен врач срочно</h2>
+  <p>Если мочи внезапно стало намного меньше, появились выраженная одышка, спутанность сознания или резкое ухудшение самочувствия, необходима срочная медицинская оценка. При тяжёлой одышке или нарушении сознания вызовите экстренную помощь. Не полагайтесь на расчёт СКФ в остром состоянии.</p>
+  <h2 id="analiz">Креатинин и подготовка к анализу</h2>
+  <p>Референсный диапазон креатинина зависит от лаборатории и метода измерения. Выполняйте инструкции лаборатории: уточните, нужен ли анализ натощак и ограничения перед сдачей. Недавняя интенсивная нагрузка и мясная пища могут изменить результат. Сообщите врачу о препаратах и добавках, не отменяйте их самостоятельно.</p>
+  <h2 id="vrach">Что спросить у врача</h2>
+  <ul>
+    <li>Подходит ли мне формула и что означает результат с учётом моего возраста и состояния?</li>
+    <li>Нужен ли повторный анализ креатинина, анализ мочи или цистатин С?</li>
+    <li>Как сопоставить прежние анализы и текущий результат?</li>
+    <li>Как оценивать СКФ при моём весе и мышечной массе?</li>
+  </ul>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают мг/дл и мкмоль/л.</li>
+    <li>Для ребёнка используют взрослую формулу.</li>
+    <li>Считают клиренс в мл/мин равным СКФ в мл/мин/1,73 м².</li>
+    <li>По одному результату ставят диагноз или самостоятельно меняют лечение.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-skf-dnevnik"><a href="kalkulyator-skf-dnevnik.pdf" download><img src="kalkulyator-skf-dnevnik.webp" width="480" height="679" alt="Дневник анализов креатинина и СКФ: таблица десяти анализов с датами и единицами" loading="lazy"><span>Дневник анализов</span></a></li>
+    <li id="kalkulyator-skf-voprosy"><a href="kalkulyator-skf-voprosy.pdf" download><img src="kalkulyator-skf-voprosy.webp" width="480" height="679" alt="Памятка с вопросами для врача: шесть вопросов о результатах и динамике" loading="lazy"><span>К врачу с вопросами</span></a></li>
+    <li id="kalkulyator-skf-kategorii"><a href="kalkulyator-skf-kategorii.pdf" download><img src="kalkulyator-skf-kategorii.webp" width="480" height="679" alt="Категории СКФ и альбуминурии: таблица категорий для взрослых" loading="lazy"><span>Таблица категорий</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое креатинин?</h3>
+  <p>Продукт обмена, который выводится почками. Его уровень зависит не только от функции почек.</p>
+  <h3>СКФ и креатинин одно и то же?</h3>
+  <p>Нет, креатинин – измеряемое вещество, СКФ – показатель фильтрации.</p>
+  <h3>Почему расчёты 2009 и 2021 различаются?</h3>
+  <p>У них разные коэффициенты и способ построения.</p>
+  <h3>Можно ли использовать при беременности?</h3>
+  <p>Нет, эти расчётные формулы для беременности не валидны.</p>
+  <h3>Что входит в отношение альбумин/креатинин?</h3>
+  <p>Два измеренных показателя мочи; одного альбумина в мг/л недостаточно.</p>
+  <h3>Когда нужны повторные измерения?</h3>
+  <p>Срок определяет врач, с учётом причины и срочности. Для подтверждения хронических изменений важен период не менее трёх месяцев.</p>
+  <h3>Можно ли использовать взрослую таблицу для ребёнка?</h3>
+  <p>Нет, детские результаты оценивает педиатр или детский нефролог.</p>
+  <h3>Можно ли менять дозу лекарства по расчёту?</h3>
+  <p>Нет. Покажите результат врачу.</p>
+  <p>Источники: <a href="https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults">NIDDK, формулы для взрослых</a>; <a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf">KDIGO 2024</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/19158356/">Шварц 2009</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/1244564/">Кокрофт – Голт 1976</a>. Проверено 31.12.2026.</p>
+  <p>Рядом: <a href="../kalkulyator-imt/">Индекс массы тела</a>, <a href="../konverter-edinic/">Конвертер единиц</a>, <a href="../skolko-let/">Возраст</a>.</p>
+  <div class="cta">
+    <p>undefined</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/skf-stranica.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@ let mesto = { mash: 1, x: 0, y: 0 };
 let ramka = null; // { id, l, img } — та, что уже загрузилась
 
 const lezha = () => (el.list.value ? el.list.value === 'l' : !!foto && foto.w > foto.h);
-const adres = (l, tip) => `${papka}${fayl(id, { lezha: l })}.${tip}`;
+const adres = (l, tip) => `${tip === 'pdf' ? '../../pdf/ramki-a4/' : papka}${fayl(id, { lezha: l })}.${tip}`; // листы PDF – во втором репозитории
 const holstik = (width, height) => { const c = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(width)), height: Math.max(1, Math.round(height)) }); return [c, c.getContext('2d')]; };
 
 /* ---------- Рисуем лист ---------- */

@@ -1,7 +1,8 @@
 // Солнечная система: числа о планетах, места на орбитах, вес и возраст, рисунки.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { est } from '../scripts/lib/pdf-otdelno.mjs';
 import { chislo, dney, dolgota, letNa, naMeste, nebo, NEBO, okon, planeta, PLANETY, sleduyushchiy, stroki, vesNa } from '../site/js/engine/planety.js';
 
 const PAPKA = 'site/shablony/solnechnaya-sistema/';
@@ -49,6 +50,6 @@ test('рисунки: своя метка у каждого, раскраска 
 
 test('у каждой планеты есть карточка и раскраска', () => {
   const html = readFileSync(`${PAPKA}index.html`, 'utf8');
-  for (const p of NEBO) for (const f of [`planeta-${p.id}.pdf`, `raskraska-${p.id}.pdf`]) { assert.ok(existsSync(PAPKA + f), f); assert.ok(html.includes(`href="${f}"`), f); }
-  assert.ok(html.includes(`${[...new Set([...html.matchAll(/href="([\w-]+\.pdf)"/g)].map((m) => m[1]))].length} файлов для печати`), 'число файлов в первом абзаце');
+  for (const p of NEBO) for (const f of [`planeta-${p.id}.pdf`, `raskraska-${p.id}.pdf`]) { const u = `../../pdf/solnechnaya-sistema/${f}`; assert.ok(est(new URL(`../${PAPKA}${u}`, import.meta.url)), f); assert.ok(html.includes(`href="${u}"`), f); }
+  assert.ok(html.includes(`${[...new Set([...html.matchAll(/href="\.\.\/\.\.\/pdf\/solnechnaya-sistema\/([\w-]+\.pdf)"/g)].map((m) => m[1]))].length} файлов для печати`), 'число файлов в первом абзаце');
 });

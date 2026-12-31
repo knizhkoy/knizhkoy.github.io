@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор зарплаты 2026–2027: на руки и до вычета | Книжкой</title>
+<meta name="description" content="Рассчитайте зарплату до вычета НДФЛ и на руки, доплаты за ночные часы и переработку, аванс, неполный месяц и компенсацию за задержку в 2026–2027 годах.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-zarplaty/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-zarplaty/">
+<meta property="og:title" content="Калькулятор зарплаты 2026–2027: на руки и до вычета">
+<meta property="og:description" content="Рассчитайте зарплату до вычета НДФЛ и на руки, доплаты за ночные часы и переработку, аванс, неполный месяц и компенсацию за задержку в 2026–2027 годах.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-zarplaty.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор зарплаты 2026–2027: на руки и до вычета","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-zarplaty/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор зарплаты 2026–2027: на руки и до вычета</h1>
+  <p>Рассчитайте оклад до вычета НДФЛ или сумму на руки. Посмотрите зарплату по месяцам, оплату неполного месяца, доплаты и компенсацию за задержку.</p>
+  <p class="sk-formula">На руки = начисленная зарплата − НДФЛ − другие удержания.</p>
+  <p>Сразу к нужному: <a href="#zarplata">зарплата</a>, <a href="#nepolnyy">неполный месяц</a>, <a href="#doplaty">доплаты</a>, <a href="#zaderzhka">задержка</a>, <a href="#stavki">ставки НДФЛ</a>, <a href="#listy">листы</a>.</p>
+<div id="zarpl" class="ym-hide-content ym-disable-keys">
+  <h2 id="zarplata">Зарплата до вычета и на руки</h2>
+
+<section class="sostav" id="zp-payroll"><div class="zarpl-form"><label>Год <select id="zp-year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label><label>Вид расчёта <select id="zp-mode"><option value="gross" selected>Оклад – на руки</option><option value="net">На руки – оклад</option></select></label></div>
+<label><span id="zp-sum-label">Оклад без районного коэффициента, руб.</span><input id="zp-sum" type="text" inputmode="decimal" value="100000" maxlength="16" autocomplete="off"></label>
+  <p>Оклад постоянный, выплата относится к тому же месяцу. Расчёт для налогового резидента РФ у одного работодателя, без прочих доходов, премий и удержаний. При обратном расчёте укажите сумму на руки за первый полный месяц работы.</p>
+<details><summary>Месяц начала работы, коэффициент и вычеты</summary>
+<div class="zarpl-form"><label>С какого месяца работаете <select id="zp-start"><option value="1" selected>Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select></label><label>Районный коэффициент <input id="zp-coef" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label></div>
+  <p>Например, 1,2 означает надбавку 20 %. Если она уже входит в оклад, не начисляйте её повторно.</p>
+<label class="zarpl-checkbox"><input type="checkbox" id="zp-child1"> Есть право на вычет за первого ребёнка</label>
+<label class="zarpl-checkbox"><input type="checkbox" id="zp-child2"> Есть право на вычет за второго ребёнка</label>
+<div class="zarpl-form"><label>Детей с третьего, имеющих право на вычет <input id="zp-child3" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label><label>Детей с правом на вычет по инвалидности <input id="zp-disabled" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+<label class="zarpl-checkbox"><input type="checkbox" id="zp-double"> Есть подтверждённое право на двойной вычет на всех указанных детей</label>
+  <p>Считайте порядковые номера всех детей, включая старших, на которых вычет уже не положен. Учитывается право на вычет с месяца начала работы. До него доходов не было.</p>
+</details>
+<div id="zp-result" class="sostav-otvet" role="status" aria-live="polite"></div>
+<button id="zp-pdf" class="btn primary zarpl-pdf" type="button">Скачать PDF: расчёт за год</button><p id="zp-pdf-status" class="hint" role="status"></p>
+<p class="hint" id="zp-data">Данные проверены 31.12.2026.</p></section>
+  <h2 id="nepolnyy">Зарплата за неполный месяц</h2>
+
+<section class="sostav" id="zp-part"><label>Оклад за полный месяц, руб. <input id="zp-part-salary" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60000" inputmode="decimal"></label>
+<div class="zarpl-form"><label>Первый день работы <input type="date" id="zp-from" value="2026-01-12"></label><label>Последний день работы <input type="date" id="zp-to" value="2026-01-23"></label></div>
+  <p>Выберите непрерывный период работы в одном месяце. Используется федеральная пятидневка, 40 часов в неделю. Праздники и выходные исключаются. Без премий и других выплат.</p>
+    <div id="zp-part-result" class="sostav-otvet" role="status"></div></section>
+  <h2 id="doplaty">Сверхурочная работа, ночь и праздник</h2>
+
+<section class="sostav" id="zp-extra"><div class="zarpl-form"><label>Дата смены <input type="date" id="zp-extra-date" value="2026-12-10"></label><label>Часовая оплата с надбавками и премиями, руб. <input id="zp-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="400" inputmode="decimal"></label></div>
+<div class="zarpl-form"><label>Сверхурочные часы этой смены <input id="zp-ot" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3" inputmode="decimal"></label><label>Сверхурочные часы с начала года до смены <input id="zp-prior" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+<details><summary>Ночные часы, выходной или праздник</summary>
+<div class="zarpl-form"><label>Часовая тарифная ставка для ночных, руб. <input id="zp-night-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="400" inputmode="decimal"></label><label>Ночные часы <input id="zp-night" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+<div class="zarpl-form"><label>Праздничные часы в пределах нормы <input id="zp-week-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label><label>Праздничные часы сверх нормы <input id="zp-week-out" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+</details>
+  <p>Расчёт минимальной оплаты для работника с окладом, без отгула. Не включайте в сверхурочные часы, уже оплачиваемые как работа в выходной или праздник. Ночные часы могут совпадать с ними.</p>
+    <div id="zp-extra-result" class="sostav-otvet" role="status"></div></section>
+  <h2 id="zaderzhka">Компенсация за задержку зарплаты</h2>
+
+<section class="sostav" id="zp-delay"><label>Невыплаченная сумма на руки, руб. <input id="zp-debt" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60000" inputmode="decimal"></label>
+<div class="zarpl-form"><label>Когда должны были выплатить <input type="date" id="zp-due" value="2026-07-25"></label><label>Когда выплатили или дата расчёта <input type="date" id="zp-paid" value="2026-07-28"></label></div>
+<div id="zp-future-box" hidden><label>Ставки после 31.12.2026: дата и процент, по одной строке<textarea id="zp-future" rows="3" placeholder="ДД.ММ.ГГГГ 14"></textarea></label><p class="hint">Введите действующие ставки для всего неизвестного периода. <a href="https://www.cbr.ru/hd_base/keyrate/">История ставки Банка России</a>.</p></div>
+  <p>Сумма не меняется в течение просрочки. При частичных выплатах считайте каждую часть отдельно. Ставки за 2027 год заранее не подставляются.</p>
+    <div id="zp-delay-result" class="sostav-otvet" role="status"></div></section>
+</div>
+  <h2 id="formula">Как рассчитывают зарплату</h2>
+  <p>Начислено – это сумма до вычета налога. На руки работник получает начисленное за минусом удержаний. НДФЛ удерживает работодатель. Страховые взносы он платит за свой счёт.</p>
+  <p>При окладе 100 000 руб. без вычетов в первый месяц: НДФЛ = 13 000 руб. На руки = 87 000 руб.</p>
+  <p>За год при таком окладе начислено 1 200 000 руб. НДФЛ = 156 000 руб. На руки = 1 044 000 руб.</p>
+  <p>При окладе 250 000 руб. за год начислено 3 000 000 руб. НДФЛ = 402 000 руб. На руки = 2 598 000 руб.</p>
+  <h2 id="stavki">Ставки НДФЛ 2026 и 2027</h2>
+  <p>НДФЛ считают с начала календарного года. Повышенная ставка действует только на часть налоговой базы сверх порога, а не на весь заработок. Налог округляют до целого рубля.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets zarpl-table">
+    <thead><tr><th>База за год, руб.</th><th>Ставка</th></tr></thead>
+    <tbody>
+      <tr><td>До 2 400 000</td><td>13 %</td></tr>
+      <tr><td>Свыше 2 400 000 до 5 000 000</td><td>15 %</td></tr>
+      <tr><td>Свыше 5 000 000 до 20 000 000</td><td>18 %</td></tr>
+      <tr><td>Свыше 20 000 000 до 50 000 000</td><td>20 %</td></tr>
+      <tr><td>Свыше 50 000 000</td><td>22 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Например, при окладе 250 000 руб. верхняя ставка повышается в октябре. В следующем январе расчёт снова начинается с нуля. Районные коэффициенты и северные надбавки облагаются отдельно: 13 % до 5 000 000 руб., 15 % с превышения.</p>
+  <p>С 2027 года изменён порядок учёта ряда других доходов. Если у вас несколько работодателей, вклады, дивиденды или другие доходы, итоговый налог может отличаться от расчёта.</p>
+  <h2 id="vychety">Стандартный вычет на детей</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets zarpl-table">
+    <thead><tr><th>За ребёнка</th><th>Вычет в месяц</th></tr></thead>
+    <tbody>
+      <tr><td>Первого</td><td>1 400 руб.</td></tr>
+      <tr><td>Второго</td><td>2 800 руб.</td></tr>
+      <tr><td>Третьего и следующих</td><td>6 000 руб.</td></tr>
+      <tr><td>Дополнительно при инвалидности</td><td>12 000 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Вычет уменьшает налоговую базу, а не налог напрямую. С месяца, когда основная сумма дохода с начала года превышает 450 000 руб., детский вычет не предоставляется. Право и размер подтвердите у работодателя.</p>
+  <h2 id="avans">Аванс, вторая часть и сроки выплаты</h2>
+  <p class="sk-formula">За неполный месяц = оклад · отработанные дни : рабочие дни месяца.</p>
+  <p>Оклад 60 000 руб. В январе 2026 года 15 рабочих дней. За период 12–23 января отработано 10. Начислено 40 000 руб. За первую половину месяца 16 000 руб. За вторую 24 000 руб.</p>
+  <p>По статье 136 ТК РФ зарплату выплачивают не реже чем каждые полмесяца. Точная дата закреплена у работодателя, не позднее 15 календарных дней после окончания оплачиваемого периода. Если день выплаты выходной или праздник, деньги должны выдать накануне. НДФЛ удерживают при выплате обеих частей.</p>
+  <h2 id="norma">Норма рабочих дней и часов 2026–2027</h2>
+  <p>Федеральная пятидневная рабочая неделя, 40 часов. Учтены сокращённые предпраздничные дни и переносы выходных.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets zarpl-table">
+    <thead><tr><th>Месяц</th><th>2026</th><th>2027</th></tr></thead>
+    <tbody>
+      <tr><td>Январь</td><td>15 дн., 120 ч.</td><td>15 дн., 120 ч.</td></tr>
+      <tr><td>Февраль</td><td>19 дн., 152 ч.</td><td>19 дн., 151 ч.</td></tr>
+      <tr><td>Март</td><td>21 дн., 168 ч.</td><td>22 дн., 176 ч.</td></tr>
+      <tr><td>Апрель</td><td>22 дн., 175 ч.</td><td>22 дн., 175 ч.</td></tr>
+      <tr><td>Май</td><td>19 дн., 151 ч.</td><td>19 дн., 152 ч.</td></tr>
+      <tr><td>Июнь</td><td>21 дн., 167 ч.</td><td>21 дн., 167 ч.</td></tr>
+      <tr><td>Июль</td><td>23 дн., 184 ч.</td><td>22 дн., 176 ч.</td></tr>
+      <tr><td>Август</td><td>21 дн., 168 ч.</td><td>22 дн., 176 ч.</td></tr>
+      <tr><td>Сентябрь</td><td>22 дн., 176 ч.</td><td>22 дн., 176 ч.</td></tr>
+      <tr><td>Октябрь</td><td>22 дн., 176 ч.</td><td>21 дн., 168 ч.</td></tr>
+      <tr><td>Ноябрь</td><td>20 дн., 159 ч.</td><td>20 дн., 159 ч.</td></tr>
+      <tr><td>Декабрь</td><td>22 дн., 176 ч.</td><td>22 дн., 176 ч.</td></tr>
+      <tr><td>Всего</td><td>247 дн., 1972 ч.</td><td>247 дн., 1972 ч.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="mrot">МРОТ и районный коэффициент</h2>
+  <p>Федеральный МРОТ: с 01.01.2026 – 27 093 руб. С 01.01.2027 – 28 935 руб. Зарплата за полностью отработанную норму не может быть ниже установленного минимума. Региональный минимум может быть выше.</p>
+  <p>МРОТ сравнивают с начисленной зарплатой, а не с суммой на руки. Районный коэффициент и надбавки за работу в особых климатических условиях начисляются сверх минимума.</p>
+  <h2 id="noch">Как оплачивают дополнительные часы</h2>
+  <ul>
+    <li>По статье 152 ТК РФ первые два сверхурочных часа оплачивают как минимум в 1,5 раза, последующие – в 2 раза. С 1 сентября 2026 года начиная со 121-го сверхурочного часа за год – двойная оплата каждого часа.</li>
+    <li>Работа в праздник или выходной при окладе по статье 153 ТК РФ: сверх оклада не менее одинарной ставки в пределах месячной нормы и двойной ставки сверх нормы.</li>
+    <li>За работу с 22:00 до 6:00 по статье 154 ТК РФ доплата составляет не менее 20 % часовой тарифной ставки за каждый час.</li>
+  </ul>
+  <p>При часовой оплате 400 руб. за три сверхурочных часа начислят 2 000 руб. За пять ночных часов доплата 400 руб. За два праздничных часа сверх нормы – 1 600 руб.</p>
+  <h2 id="kompensaciya">Что делать при задержке</h2>
+  <p class="sk-formula">Компенсация = долг · ключевая ставка : 150 · число дней (ставка в долях единицы).</p>
+  <p>Задержка с 26 по 28 июля 2026 года на сумму 60 000 руб. при изменении ставки 27 июля даёт компенсацию 169 руб. Счёт идёт со следующего дня после срока выплаты до дня фактического расчёта включительно.</p>
+  <p>Сохраняйте договор, расчётные листки и выписки. Запросите у работодателя письменный расчёт. Если вопрос не решён, обратитесь в инспекцию труда, прокуратуру или суд. Компенсация по статье 236 ТК РФ полагается независимо от вины работодателя.</p>
+  <h2 id="listok">Что проверить в расчётном листке</h2>
+  <ol>
+    <li>Оклад, отработанные дни и часы.</li>
+    <li>Премии, доплаты и районный коэффициент.</li>
+    <li>Налоговая база, вычеты и НДФЛ.</li>
+    <li>Другие удержания и суммы выплат.</li>
+  </ol>
+  <p>Частые ошибки: сравнивать сумму на руки с МРОТ, считать весь доход по повышенной ставке, забывать о переносе выходного, повторно прибавлять районный коэффициент.</p>
+  <h2 id="listy">Листы для учёта зарплаты и рабочего времени</h2>
+  <p>Распечатайте таблицу доходов за год, табель часов на месяц и памятку для проверки расчётного листка.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-zarplaty-uchet"><a href="kalkulyator-zarplaty-uchet.pdf" download><img src="kalkulyator-zarplaty-uchet.webp" width="480" height="679" alt="Учёт зарплаты за год: Двенадцать месяцев для начислений, НДФЛ и выплат" loading="lazy"><span>Годовая таблица зарплаты</span></a></li>
+    <li id="kalkulyator-zarplaty-tabel"><a href="kalkulyator-zarplaty-tabel.pdf" download><img src="kalkulyator-zarplaty-tabel.webp" width="480" height="679" alt="Табель рабочего времени на месяц: Отметки обычных, ночных и сверхурочных часов по дням" loading="lazy"><span>Таблица часов и смен</span></a></li>
+    <li id="kalkulyator-zarplaty-pamyatka"><a href="kalkulyator-zarplaty-pamyatka.pdf" download><img src="kalkulyator-zarplaty-pamyatka.webp" width="480" height="679" alt="Памятка для проверки расчётного листка: Перечень начислений, налога, вычетов и удержаний" loading="lazy"><span>Восемь пунктов проверки</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что значит «до вычета»?</h3>
+  <p>Начисленная сумма до НДФЛ и других удержаний.</p>
+  <h3>Почему на руки меньше к концу года?</h3>
+  <p>Может закончиться право на детский вычет или повыситься ставка на часть дохода.</p>
+  <h3>Как узнать оклад по сумме на руки?</h3>
+  <p>Выберите обратный расчёт. Учтите, что из-за округления налога одному доходу могут соответствовать разные оклады.</p>
+  <h3>Взносы вычитают из зарплаты?</h3>
+  <p>Нет. Работодатель платит их за свой счёт.</p>
+  <h3>Можно ли удерживать НДФЛ с аванса?</h3>
+  <p>Да, НДФЛ удерживают при фактической выплате зарплаты, включая первую часть.</p>
+  <h3>Почему моя сумма отличается от расчёта?</h3>
+  <p>Премии, отпускные, больничные, алименты, другие доходы и удержания здесь не моделируются.</p>
+  <h3>Что делать, если в расчётном листке ошибка?</h3>
+  <p>Сверьте договор и отработанные часы, запросите объяснение у бухгалтерии.</p>
+  <h3>Сколько нужно платить за сверхурочную работу?</h3>
+  <p>Не меньше установленных законом коэффициентов. Ваш договор может устанавливать большую оплату.</p>
+  <p>Источники: <a href="https://www.nalog.gov.ru/rn64/news/activities_fts/16639359/">ФНС: НДФЛ</a>, <a href="https://www.nalog.gov.ru/rn25/news/activities_fts/16685039/">изменения 2027 года</a>, <a href="https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/standart_nv/">вычеты</a>, <a href="https://www.nalog.gov.ru/html/sites/www.rn24.nalog.ru/nvkk/04-2026.pdf#page=3">МРОТ 2027</a>, <a href="https://publication.pravo.gov.ru/document/0001202509240023">календарь 2026</a>, <a href="https://publication.pravo.gov.ru/document/0001202609180037">календарь 2027</a>, <a href="https://www.cbr.ru/hd_base/keyrate/">Банк России</a>. Расчёт справочный. Дата проверки 31.12.2026.</p>
+  <p>Рядом: <a href="../kalkulyator-ndfl/">Калькулятор НДФЛ</a>, <a href="../kalkulyator-otpusknyh/">Калькулятор отпускных</a>, <a href="../kalkulyator-bolnichnogo/">Калькулятор больничного</a>, <a href="../raschet-pri-uvolnenii/">Расчёт при увольнении</a>.</p>
+  <div class="cta">
+    <p>Сохраните страницу, чтобы сверить зарплату после выплаты.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/zarpl-stranica.js"></script>
+</body>
+</html>
