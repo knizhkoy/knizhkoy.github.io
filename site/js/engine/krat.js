@@ -127,7 +127,8 @@ export function proveritKnigu(K) {
   skolko('chasti', 2, 40);
   skolko('geroi', 5, 12);
   skolko('plan', 9, 14);
-  skolko('citaty', 5, 8);
+  // Пустой список – если цитировать нельзя (автор ещё под охраной): раздел и строка «Цитата» не выводятся
+  if (!Array.isArray(K.citaty) || K.citaty.length) skolko('citaty', 5, 8);
   skolko('slova', 8, 14);
   skolko('test', 14, 14);
   skolko('voprosy', 6, 6);

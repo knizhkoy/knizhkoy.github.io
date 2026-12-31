@@ -1,0 +1,13 @@
+import {QUESTIONS as Q0} from "./testfiz-q0.js";
+import {QUESTIONS as Q1} from "./testfiz-q1.js";
+import {QUESTIONS as Q2} from "./testfiz-q2.js";
+import {QUESTIONS as Q3} from "./testfiz-q3.js";
+import {QUESTIONS as Q4} from "./testfiz-q4.js";
+import {QUESTIONS as Q5} from "./testfiz-q5.js";
+import {QUESTIONS as Q6} from "./testfiz-q6.js";
+import {QUESTIONS as Q7} from "./testfiz-q7.js";
+import {QUESTIONS as Q8} from "./testfiz-q8.js";
+import {QUESTIONS as Q9} from "./testfiz-q9.js";
+import {QUESTIONS as Q10} from "./testfiz-q10.js";
+import {QUESTIONS as Q11} from "./testfiz-q11.js";
+export const ALL = [...Q0,...Q1,...Q2,...Q3,...Q4,...Q5,...Q6,...Q7,...Q8,...Q9,...Q10,...Q11];

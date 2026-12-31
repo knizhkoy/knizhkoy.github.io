@@ -8,6 +8,8 @@ import { levo, liniya, listy, OTV, pole } from './chasti-lista.mjs';
 import { dva, nabor } from './shkola-listy.mjs';
 
 const knigi = await Promise.all(KNIGI.map(async (id) => (await import(`../../site/js/engine/krat-${id}.js`)).K));
+const nomera = knigi.map((K) => Number.parseInt(K.klass, 10));
+const KLASSY = `${Math.min(...nomera)}–${Math.max(...nomera)} класс`;
 
 const X0 = 14;
 const W = 182;
@@ -235,7 +237,7 @@ function naborKnigi(K) {
   const N = K.nazvanie;
   const [kr, pd, gr, ts] = [kratko(K), podrobno(K), geroi(K), testListy(K)];
   return nabor(K.papka, [
-    { id: 'glavnoe', n: `${N}: главное на одном листе`, alt: `«${N}» на одном листе: сюжет, тема, главная мысль, смысл названия и цитаты`, t: 'Главное на одном листе', listy: gotovye(glavnoe(K)) },
+    { id: 'glavnoe', n: `${N}: главное на одном листе`, alt: `«${N}» на одном листе: сюжет, тема, ${K.citaty.length ? 'главная мысль, смысл названия и цитаты' : 'главная мысль и смысл названия'}`, t: 'Главное на одном листе', listy: gotovye(glavnoe(K)) },
     { id: 'kratko', n: `${N}: краткое содержание`, alt: `краткое содержание «${N}» для печати, ${slovoLista(kr.length)}`, t: `Краткое содержание (${slovoLista(kr.length)})`, listy: gotovye(kr) },
     { id: 'podrobno', n: `${N}: подробный пересказ ${poChastyam(K)}`, alt: `подробный пересказ «${N}» ${poChastyam(K)}, ${slovoLista(pd.length)}`, t: `Подробно ${poChastyam(K)} (${slovoLista(pd.length)})`, listy: gotovye(pd) },
     { id: 'geroi', n: `${N}: таблица героев`, alt: `герои «${N}»: кто они, характер и поступки`, t: 'Таблица героев', listy: gotovye(gr) },
@@ -308,9 +310,9 @@ const blankGeroev = () => {
 const obshchiy = nabor('kratkoe-soderzhanie', [
   { id: 'pamyatka', n: 'Памятка: как написать краткое содержание', alt: 'памятка для ученика: пять шагов краткого содержания и проверка', t: 'Памятка: пять шагов', listy: gotovye(nado(podobrat(PAMYATKA, { nazv: 'Как написать краткое содержание', pod: 'Памятка для любого произведения', max: 6.2, listov: 1 }), 'памятка')) },
   { id: 'blank', n: 'Бланк краткого содержания для любой книги', alt: 'пустой бланк краткого содержания с вопросами: завязка, события, финал, главная мысль', t: 'Бланк краткого содержания', listy: gotovye([blankPereskaza()]) },
-  { id: 'dnevnik', n: 'Бланк читательского дневника, 5–10 класс', alt: 'пустой лист читательского дневника: автор, герои, сюжет, главная мысль, мнение, цитата', t: 'Лист читательского дневника', listy: gotovye([dnevnikList(null, { pustoy: true })]) },
+  { id: 'dnevnik', n: `Бланк читательского дневника, ${KLASSY}`, alt: 'пустой лист читательского дневника: автор, герои, сюжет, главная мысль, мнение, цитата', t: 'Лист читательского дневника', listy: gotovye([dnevnikList(null, { pustoy: true })]) },
   { id: 'geroi', n: 'Таблица героев для любой книги', alt: 'пустая таблица героев: кто он, характер, поступок', t: 'Таблица героев', listy: gotovye([blankGeroev()]) },
-], [0, 1, 3, '#2a5db0'], ['Краткое содержание', 'памятка и бланки', znak('Литература', '5–10 класс')]);
+], [0, 1, 3, '#2a5db0'], ['Краткое содержание', 'памятка и бланки', znak('Литература', KLASSY)]);
 
 /** Ключи без дефисов: posle-bala → kratposlebala; общая страница – kratob. */
 export const NABORY = {

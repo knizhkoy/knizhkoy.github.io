@@ -117,6 +117,21 @@ test('наборы: общий и по одному на книгу, назва�
   }
 });
 
+test('книга без цитат: проверка, дневник и листы без пустых мест', () => {
+  const K = VSE.find((x) => !x.citaty.length) ?? { ...VSE[0], citaty: [] };
+  assert.deepEqual(proveritKnigu(K), []);
+  assert.ok(proveritKnigu({ ...VSE[0], citaty: VSE[0].citaty.slice(0, 2) }).some((x) => x.includes('citaty')));
+  assert.ok(proveritKnigu({ ...VSE[0], citaty: undefined }).some((x) => x.includes('citaty')));
+  const est = (o) => dnevnikList(K, o).some((x) => x.t === 'Цитата');
+  assert.equal(est({}), false);
+  assert.equal(est({ pustoy: true }), true);
+  assert.ok(dnevnikList(VSE[0]).some((x) => x.t === 'Цитата'));
+  for (const B of VSE.filter((x) => !x.citaty.length)) {
+    const list = NABORY[kluch(B)].LISTY.find((l) => l.id.endsWith('-glavnoe'));
+    assert.ok(!/цитат/i.test(list.alt) && !list.listy().some((svg) => /Цитаты для ответа/.test(svg)));
+  }
+});
+
 test('движок: склонения, слова, фразы, деление на части', () => {
   assert.deepEqual([1, 3, 12, 24, 111].map((n) => skl(n, 'вопрос', 'вопроса', 'вопросов')), ['вопрос', 'вопроса', 'вопросов', 'вопроса', 'вопросов']);
   assert.equal(kolvoSlov('Ляпкин-Тяпкин – судья, и точка.'), 4);

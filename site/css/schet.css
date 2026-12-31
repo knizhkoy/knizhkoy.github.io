@@ -12828,3 +12828,216 @@ label.zdpv-gal {
 @media(max-width:390px){.promat-table{font-size:14px}.promat-table td,.promat-table th{padding:5px}}
 details.promat-folk{margin:0 0 6px;border:0;border-bottom:1px solid #e0e7ee;border-radius:0;padding:0 0 6px;background:none}
 .promat-folk summary{cursor:pointer;min-height:44px;padding:7px 0;overflow-wrap:anywhere}
+/* Свои стили для страницы «Логические задачи» (приставка lgzd-) */
+.lgzd-panel { margin: 12px 0; }
+.lgzd-uslovie { margin: 10px 0 8px; font-size: 1.08rem; line-height: 1.5; }
+.lgzd-vopros { margin: 0 0 10px; font-weight: 700; }
+.lgzd-meta { margin: 0 0 8px; font-size: .92rem; color: #555; }
+.lgzd-svg { margin: 8px 0 12px; overflow-x: auto; }
+.lgzd-svg svg { max-width: 100%; height: auto; display: block; }
+.lgzd-varianty { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+@media (min-width: 520px) { .lgzd-varianty { grid-template-columns: 1fr 1fr; } }
+.article .lgzd-varianty .btn { margin: 0; text-align: left; white-space: normal; min-height: 44px; padding: 8px 12px; }
+.lgzd-varianty .btn.lgzd-da { border-color: #1d7a37; background: #dff3e4; color: #121212; }
+.lgzd-varianty .btn.lgzd-net { border-color: #c4183c; background: #fde4e9; color: #121212; }
+.lgzd-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.article .lgzd-knopki .btn { margin: 0; min-height: 44px; }
+.lgzd-podskazka { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #2a5db0; background: #f2f6fc; }
+.lgzd-podskazka[hidden], .lgzd-razbor[hidden] { display: none; }
+.lgzd-razbor { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.lgzd-schet { margin: 0 0 6px; font-weight: 700; }
+.lgzd-itog { margin: 8px 0; font-weight: 700; min-height: 1.4em; }
+.lgzd-itog.lgzd-da { color: #1d7a37; }
+.lgzd-itog.lgzd-net { color: #c4183c; }
+.lgzd-pole { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
+.lgzd-pole label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 180px; }
+.lgzd-pole input { width: 100%; box-sizing: border-box; min-height: 44px; }
+.lgzd-tabl-wrap { margin: 10px 0; max-width: 100%; }
+.article .lgzd-grid { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; }
+.lgzd-grid th, .lgzd-grid td { border: 1.5px solid #121212; padding: 4px 2px; text-align: center; font-size: .82rem; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+.lgzd-grid th { background: #ffe27a; font-weight: 700; }
+.lgzd-cell { width: 100%; min-height: 36px; border: 0; background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: #121212; padding: 2px; }
+.lgzd-cell.lgzd-cell-da { background: #dff3e4; color: #1d7a37; }
+.lgzd-cell.lgzd-cell-net { background: #fde4e9; color: #c4183c; }
+.article .lgzd-info { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; }
+.lgzd-info th, .lgzd-info td { border: 1.5px solid #121212; padding: 6px 8px; text-align: left; font-size: .92rem; line-height: 1.3; overflow-wrap: break-word; }
+.lgzd-info th { background: #ffe27a; font-weight: 700; }
+.lgzd-pdf-box { margin: 12px 0; padding: 12px; border: 2px solid #121212; border-radius: 6px; background: #fffdf3; }
+.lgzd-pdf-status { margin: 8px 0 0; font-size: .92rem; min-height: 1.2em; }
+.lgzd-details { margin: 8px 0; border: 1.5px solid #d5d0be; border-radius: 6px; padding: 8px 12px; background: #fff; }
+.lgzd-details summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+.lgzd-sposob { margin: 10px 0; padding: 10px 12px; border: 1.5px solid #121212; border-radius: 6px; background: #fff; }
+.lgzd-sposob h3 { margin: 0 0 6px; }
+.lgzd-check { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 8px 0; }
+.article label.lgzd-check { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.lgzd-check input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
+.lgzd-row2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 420px) { .lgzd-row2 { grid-template-columns: 1fr 1fr; } }
+/* Стили страниц самостоятельных работ 7–8 классов (приставка smso-) */
+.smso-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article .smso-knopki .btn { margin: 0; padding: 8px 14px; min-height: 44px; }
+.smso-variant { margin: 16px 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 6px; background: #fff; }
+.smso-variant h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.smso-meta { margin: 0 0 12px; color: #555; font-size: .95rem; }
+.smso-zadanie { margin: 0 0 12px; padding: 10px 12px; border: 1.5px solid #d5d5d5; border-radius: 5px; background: #fffdf9; }
+.smso-zadanie.smso-da { border-color: #1d7a37; background: #f1fbf3; }
+.smso-zadanie.smso-net { border-color: #c4183c; background: #fff4f6; }
+.smso-zad-shapka { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.smso-nomer { font-weight: 700; }
+.smso-ball { font-size: .9rem; color: #555; white-space: nowrap; }
+.smso-vopros { margin: 0 0 8px; line-height: 1.5; overflow-wrap: break-word; }
+.smso-ris { display: block; width: 100%; height: auto; margin: 8px 0; }
+.smso-vvod { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 8px; }
+.smso-vvod label { font-weight: 600; margin: 0; }
+.smso-input { width: min(100%, 220px); min-height: 40px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; box-sizing: border-box; }
+.article details.smso-podskazka { margin: 4px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.smso-podskazka summary { cursor: pointer; font-weight: 600; color: #2a5db0; padding: 4px 0; }
+.smso-podskazka p { margin: 4px 0 0; }
+.smso-razbor { margin: 8px 0 0; padding: 8px 10px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.smso-razbor[hidden] { display: none; }
+.smso-itog-stroka { margin: 0 0 4px; }
+.smso-shagi { margin: 0; color: #333; line-height: 1.45; }
+.smso-var-itog { margin-top: 8px; padding: 10px 12px; border: 2px solid #121212; border-radius: 5px; background: #fff3c9; font-weight: 600; }
+.smso-var-itog[hidden] { display: none; }
+.smso-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 2px; font-size: .92em; }
+.smso-fr span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.smso-fr span:last-child { padding: 0 3px; }
+.smso-sl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.smso-tema-blok { margin: 8px 0; padding: 8px 12px; border: 1.5px solid #d5d5d5; border-radius: 5px; background: #fff; }
+.smso-tema-blok summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.article .smso-static-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.article .smso-static-list li { margin: 0 0 10px; }
+.article .smso-static-list p { margin: 0 0 4px; }
+.smso-tab { width: 100%; table-layout: auto; border-collapse: collapse; }
+.article table.smso-tab th, .article table.smso-tab td { text-align: left; }
+.smso-tab th, .smso-tab td { padding: 6px 8px; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; hyphens: none; white-space: normal; }
+@media (max-width: 390px) {
+  .smso-tab th, .smso-tab td { padding: 5px 6px; font-size: .9rem; }
+  .smso-zadanie { padding: 8px 10px; }
+  .smso-variant { padding: 10px; }
+}
+/* Стили страниц задач по физике 7 и 8 классов (приставка zfsk-) */
+.zfsk-meta { margin: 0 0 6px; font-size: .9rem; font-weight: 700; color: #595959; }
+.zfsk-usl { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.48; overflow-wrap: anywhere; }
+.zfsk-rys { margin: 10px 0; text-align: center; }
+.zfsk-svg { width: 100%; max-width: 310px; height: auto; }
+.zfsk-polya { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 12px; }
+@media (min-width: 390px) { .zfsk-polya { grid-template-columns: 1fr 1fr; } }
+.zfsk-polya label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.zfsk-polya select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+.zfsk-otvet-ryad { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 12px 0; align-items: end; }
+@media (min-width: 390px) { .zfsk-otvet-ryad { grid-template-columns: 1fr 130px; } }
+.zfsk-otvet-ryad label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.zfsk-otvet-ryad input, .zfsk-otvet-ryad select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+.zfsk-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.article .zfsk-knopki .btn { margin: 0; min-height: 44px; }
+.zfsk-podskazka { margin: 10px 0; padding: 10px 12px; border-left: 4px solid #1b4d8a; background: #f2f7fd; }
+.zfsk-podskazka[hidden], .zfsk-reshenie[hidden] { display: none; }
+.zfsk-reshenie { margin: 10px 0; }
+.zfsk-razbor-blok { padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.zfsk-dano-tab { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 8px; }
+.article .zfsk-dano-tab td { text-align: left; }
+.article .zfsk-dano-tab th { width: 88px; text-align: left; vertical-align: top; padding: 5px 6px; font-weight: 700; }
+.zfsk-dano-tab td { padding: 5px 6px; overflow-wrap: break-word; }
+.zfsk-otvet-itog { margin: 6px 0 0; font-size: 1.08rem; }
+.article details.zfsk-pdf-blok { margin: 14px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.zfsk-pdf-blok summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.zfsk-temy-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 10px 0 12px; }
+@media (min-width: 520px) { .zfsk-temy-grid { grid-template-columns: 1fr 1fr; } }
+.article label.zfsk-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 36px; font-weight: 400; cursor: pointer; }
+.article label.zfsk-gal input { width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; }
+.zfsk-tab { width: 100%; border-collapse: collapse; }
+.article .zfsk-tab th, .article .zfsk-tab td { padding: 6px 8px; font-size: .92rem; line-height: 1.3; vertical-align: top; text-align: left; }
+.article details.zfsk-obrazec { margin: 10px 0; padding: 0; border: 1px solid #d4cfc0; border-radius: 4px; background: #fff; }
+.zfsk-obrazec summary { cursor: pointer; padding: 10px 12px; font-weight: 700; }
+.zfsk-obrazec-telo { padding: 0 12px 12px; }
+@media (max-width: 380px) {
+  .zfsk-tab th, .zfsk-tab td { padding: 5px 5px; font-size: .85rem; }
+  .zfsk-dano-tab th { width: 72px; }
+}
+.article .zfsk-tab th { text-transform: none; } /* иначе ρ, c и кг становятся заглавными */
+/* Стили для страниц «Задачи по геометрии 7, 8 и 9 класс» (приставка zgsk-) */
+.zgsk-vybor-klassa { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+.zgsk-kartochka { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 2px solid #121212; border-radius: 6px; background: #fffdf3; text-decoration: none; color: #121212; }
+.zgsk-kartochka:hover { background: #fff3c9; }
+.zgsk-kartochka b { font-size: 1.15rem; color: #b30062; }
+.zgsk-pole { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.zgsk-pole select, .zgsk-pole input { width: 100%; max-width: 420px; box-sizing: border-box; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.zgsk-schet { margin: 0 0 8px; font-weight: 700; text-align: center; }
+.zgsk-zadacha { display: grid; gap: 14px; margin: 10px 0 12px; align-items: start; }
+@media (min-width: 720px) { .zgsk-zadacha { grid-template-columns: 1fr 330px; } }
+.zgsk-uslovie { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.48; overflow-wrap: break-word; }
+.zgsk-svg { border: 1.5px solid #d5d5d5; border-radius: 6px; background: #fff; padding: 6px; text-align: center; }
+.zgsk-svg svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+.zgsk-otvet-ryad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.zgsk-otvet-ryad input { width: 130px; max-width: 100%; box-sizing: border-box; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; font-weight: 700; }
+.zgsk-vybor { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+.article label.zgsk-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border: 1.5px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer; }
+.article label.zgsk-gal input { width: 20px; height: 20px; flex: none; margin: 0; }
+.zgsk-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.zgsk-knopki .btn { margin: 0; min-height: 44px; }
+.zgsk-itog { min-height: 1.4em; margin: 8px 0; font-weight: 700; overflow-wrap: break-word; }
+.zgsk-itog.da { color: #1d7a37; }
+.zgsk-itog.net { color: #c4183c; }
+.zgsk-hint { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #0077b6; background: #eef7fb; overflow-wrap: break-word; }
+.zgsk-sol { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; overflow-wrap: break-word; }
+.zgsk-sol ol { margin: 6px 0 0; padding-left: 1.3em; }
+.zgsk-sol[hidden], .zgsk-hint[hidden], .zgsk-otvet-ryad[hidden], .zgsk-vybor[hidden] { display: none; }
+.zgsk-pdf-msg { margin: 4px 0 0; font-size: 0.95rem; color: #444; }
+.zgsk-tab { width: 100%; border-collapse: collapse; margin: 10px 0; table-layout: auto; }
+.zgsk-tab th, .zgsk-tab td { padding: 7px 6px; border: 1px solid #d5d5d5; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: break-word; word-break: normal; font-size: 0.92rem; line-height: 1.35; }
+.zgsk-tab th { background: #ffe27a; font-weight: 700; }
+.zgsk-dok { margin: 10px 0; padding: 10px 12px; border: 1.5px solid #d5d5d5; border-radius: 5px; background: #fff; }
+.zgsk-dok summary { font-weight: 700; cursor: pointer; }
+.zgsk-primer { margin: 10px 0; padding: 10px 12px; border: 1.5px solid #e0e0e0; border-radius: 5px; background: #fff; }
+.article .zgsk-primer details { margin: 6px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+@media (max-width: 420px) { .zgsk-tab th, .zgsk-tab td { padding: 6px 4px; font-size: 0.85rem; } }
+.zgsk-primer summary { font-weight: 600; cursor: pointer; color: #b30062; }
+/* Тесты по физике */
+.testfiz-panel {min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.testfiz-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:8px;margin:8px 0}
+.testfiz-fields label,.testfiz-fields select,.testfiz-fields button {min-width:0;width:100%;box-sizing:border-box;white-space:normal}
+.testfiz-fields select,.testfiz-fields button,.testfiz-choice,.testfiz-buttons button,#tz-time-start {min-height:44px}
+.testfiz-answers {display:grid;gap:8px}
+.testfiz-choice {width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;line-height:1.35;padding:10px 12px}
+.testfiz-question {font-size:1.15rem;font-weight:700;line-height:1.4}
+.testfiz-right {background:#d4ead5!important;color:#164b29!important;border-color:#287637!important;opacity:1!important}
+.testfiz-wrong {background:#f9dcdc!important;color:#7c1111!important;border-color:#ae3939!important;opacity:1!important}
+.testfiz-status {margin:10px 0}
+.testfiz-buttons {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.testfiz-buttons button {white-space:normal;flex:1 1 140px}
+.testfiz-timer {font-weight:700;font-variant-numeric:tabular-nums}
+#testfiz [hidden] {display:none!important}
+@media(max-width:360px){.testfiz-fields{grid-template-columns:minmax(0,1fr)}.testfiz-buttons button{flex-basis:100%}}
+.testfiz-fields input{min-width:0;width:100%;box-sizing:border-box;min-height:44px}
+#testfiz .testfiz-panel,#testfiz .testfiz-choice{max-width:100%}
+#testfiz .testfiz-fields label{white-space:normal}
+.testfiz-formulas{table-layout:fixed;width:100%;overflow-wrap:anywhere}
+.testfiz-formulas td,.testfiz-formulas th{white-space:normal;overflow-wrap:anywhere;padding:6px}
+.testfiz-formulas td:first-child,.testfiz-formulas th:first-child{width:32%}
+table.testfiz-formulas td{text-align:left;vertical-align:top;overflow-wrap:break-word}
+.testfiz-motion{display:block;width:100%;height:auto;max-width:460px;margin:12px auto}
+/* Тесты по химии */
+.testhim-panel {min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.testhim-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:8px;margin:8px 0}
+.testhim-fields label,.testhim-fields select,.testhim-fields button {min-width:0;width:100%;box-sizing:border-box;white-space:normal}
+.testhim-fields select,.testhim-fields button,.testhim-choice,.testhim-buttons button,#th-time-start {min-height:44px}
+.testhim-answers {display:grid;gap:8px}
+.testhim-choice {width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;line-height:1.35;padding:10px 12px}
+.testhim-question {font-size:1.15rem;font-weight:700;line-height:1.4}
+.testhim-right {background:#d4ead5!important;color:#164b29!important;border-color:#287637!important;opacity:1!important}
+.testhim-wrong {background:#f9dcdc!important;color:#7c1111!important;border-color:#ae3939!important;opacity:1!important}
+.testhim-status {margin:10px 0}
+.testhim-buttons {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.testhim-buttons button {white-space:normal;flex:1 1 140px}
+.testhim-timer {font-weight:700;font-variant-numeric:tabular-nums}
+.testhim-equation {display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-start;margin:10px 0}
+.testhim-species {display:inline-flex!important;align-items:center;flex-direction:row!important;gap:4px;max-width:100%;min-width:0}
+.testhim-species input {width:3.5em;min-width:0;box-sizing:border-box;min-height:44px;text-align:center}
+.testhim-sign {font-size:1.2rem;font-weight:bold}
+.testhim-table {table-layout:fixed;width:100%;max-width:100%;overflow-wrap:anywhere;border-collapse:collapse}
+.testhim-table td,.testhim-table th {white-space:normal;overflow-wrap:anywhere;padding:6px}
+.testhim-table td:first-child,.testhim-table th:first-child{width:38%}
+table.testhim-table td{text-align:left;vertical-align:top;overflow-wrap:break-word}
+#testhim [hidden] {display:none!important}
+@media(max-width:360px){.testhim-fields{grid-template-columns:minmax(0,1fr)}.testhim-buttons button{flex-basis:100%}}

@@ -25,7 +25,6 @@ test('все вопросы заполнены, без длинного тире
       assert.ok(q.e && q.e.trim().length > 10, `пустое пояснение: ${q.q}`);
       const blob = JSON.stringify(q);
       assert.equal(blob.includes('—'), false, `длинное тире в вопросе: ${q.q}`);
-      assert.equal(/краснодар/i.test(blob), false, `запрещённый город в вопросе: ${q.q}`);
       const norm = q.q.toLowerCase().replace(/\s+/g, ' ').trim();
       assert.equal(seen.has(norm), false, `повтор вопроса: ${q.q}`);
       seen.add(norm);

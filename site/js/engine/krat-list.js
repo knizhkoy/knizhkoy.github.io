@@ -37,15 +37,16 @@ const STROK = [1, 1, 3, 7, 3, 5, 2]; // строк в пустом бланке
 
 /** K – книга (для пустого бланка без книги – null), pustoy – только линейки, mnenie – своё мнение ученика. */
 export function dnevnikList(K, { pustoy = false, mnenie = '' } = {}) {
-  const polya = [
+  const vse = [
     ['Автор', K && `${K.avtorPolno} (${K.avtorGody})`],
     ['Название, жанр, год', K && `«${K.nazvanie}», ${K.rod}, ${godStroka(K)}`],
     ['Главные герои', K && geroiStroka(K)],
     ['О чём произведение', K && K.dnevnik.sut],
     ['Главная мысль', K && K.mysl],
     ['Что запомнилось и почему', K && (String(mnenie).trim() || K.dnevnik.mnenie)],
-    ['Цитата', K && `«${K.citaty[0].t}»`],
+    ['Цитата', K?.citaty.length ? `«${K.citaty[0].t}»` : ''],
   ];
+  const polya = pustoy ? vse : vse.filter(([, t]) => t); // без цитат строки «Цитата» в готовой записи нет
   const nazv = K ? K.nazvanie : 'Читательский дневник';
   const verh = 36;
   const niz = 280;
@@ -61,13 +62,13 @@ export function dnevnikList(K, { pustoy = false, mnenie = '' } = {}) {
     return out;
   }
   const out = zag(`${nazv}: читательский дневник`, 'Готовая запись. Перепиши своими словами и добавь своё мнение');
-  for (const skolko of [polya.length, polya.length - 1]) {
+  for (const skolko of [polya.length, 6]) {
     for (let k = 5.8; k >= MIN - 0.001; k -= 0.05) {
       const shag = k * 1.34;
       const bloki = polya.slice(0, skolko).map(([imya, t]) => [imya, razbit(t, W - 8, k)]);
       const nuzhno = bloki.reduce((s, [, st]) => s + st.length * shag + 13, 0);
       if (verh - 4 + nuzhno > niz + 5) continue;
-      const zapas = Math.min(7, (niz + 5 - (verh - 4 + nuzhno)) / bloki.length);
+      const zapas = Math.min(polya.length < 7 ? 15 : 7, (niz + 5 - (verh - 4 + nuzhno)) / bloki.length);
       let y = verh;
       for (const [imya, st] of bloki) {
         const h = st.length * shag + 3.6 + zapas * 0.5;
