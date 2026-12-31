@@ -1,0 +1,122 @@
+[
+  {
+    "vopros": "Где родился Дмитрий Менделеев?",
+    "otvet": "Тобольск",
+    "vtoroy": "Тобольск",
+    "istochnik": "https://virtmus.arran.ru/?id=24D48C1F-89AC-4C09-9472-C51B5304F11E&q=ru/page"
+  },
+  {
+    "vopros": "В каком году родился Менделеев?",
+    "otvet": "1834",
+    "vtoroy": "1834",
+    "istochnik": "https://www.vniim.ru/about/history/head_of_vniim/mendeleev-dmitriy-ivanovich/"
+  },
+  {
+    "vopros": "Какое учебное заведение окончил Менделеев в 1855 году?",
+    "otvet": "Главный педагогический институт",
+    "vtoroy": "Главный педагогический институт",
+    "istochnik": "https://www.vniim.ru/about/history/head_of_vniim/mendeleev-dmitriy-ivanovich/"
+  },
+  {
+    "vopros": "Чем Менделеев занимался после окончания института?",
+    "otvet": "Преподаванием в гимназии",
+    "vtoroy": "Преподаванием в гимназии",
+    "istochnik": "https://virtmus.arran.ru/?id=24D48C1F-89AC-4C09-9472-C51B5304F11E&q=ru/page"
+  },
+  {
+    "vopros": "В каком городе Германии Менделеев работал в научной командировке?",
+    "otvet": "Гейдельберг",
+    "vtoroy": "Гейдельберг",
+    "istochnik": "https://www.ras.ru/news/shownews.aspx?id=36dcdad1-55fa-4bfa-9904-007c99129ea1"
+  },
+  {
+    "vopros": "Какой международный съезд посетил Менделеев в 1860 году?",
+    "otvet": "Съезд химиков",
+    "vtoroy": "Съезд химиков",
+    "istochnik": "https://www.vniim.ru/about/history/head_of_vniim/mendeleev-dmitriy-ivanovich/"
+  },
+  {
+    "vopros": "Какой учебник Менделеева был издан в 1861 году?",
+    "otvet": "«Органическая химия»",
+    "vtoroy": "«Органическая химия»",
+    "istochnik": "https://www.ras.ru/news/shownews.aspx?id=36dcdad1-55fa-4bfa-9904-007c99129ea1"
+  },
+  {
+    "vopros": "В каком году Менделеев открыл периодический закон?",
+    "otvet": "1869",
+    "vtoroy": "1869",
+    "istochnik": "https://virtmus.arran.ru/?id=24D48C1F-89AC-4C09-9472-C51B5304F11E&q=ru/page"
+  },
+  {
+    "vopros": "Над какой книгой работал Менделеев при создании периодической системы?",
+    "otvet": "«Основы химии»",
+    "vtoroy": "«Основы химии»",
+    "istochnik": "https://www.ras.ru/news/shownews.aspx?id=36dcdad1-55fa-4bfa-9904-007c99129ea1"
+  },
+  {
+    "vopros": "Что Менделеев учитывал при создании своей таблицы?",
+    "otvet": "Атомные веса и химические свойства",
+    "vtoroy": "Атомные веса и химические свойства",
+    "istochnik": "https://periodic-table.rsc.org/history/about"
+  },
+  {
+    "vopros": "Почему Менделеев оставил в таблице свободные места?",
+    "otvet": "Для пока неизвестных элементов",
+    "vtoroy": "Для пока неизвестных элементов",
+    "istochnik": "https://periodic-table.rsc.org/history/about"
+  },
+  {
+    "vopros": "Какой элемент, предсказанный Менделеевым, открыли в 1875 году?",
+    "otvet": "Галлий",
+    "vtoroy": "Галлий",
+    "istochnik": "https://periodic-table.rsc.org/element/31/gallium"
+  },
+  {
+    "vopros": "Какой из предсказанных элементов открыли в 1886 году?",
+    "otvet": "Германий",
+    "vtoroy": "Германий",
+    "istochnik": "https://periodic-table.rsc.org/element/32/Germanium"
+  },
+  {
+    "vopros": "С какой целью Менделеев поднялся на воздушном шаре в 1887 году?",
+    "otvet": "Наблюдать солнечное затмение",
+    "vtoroy": "Наблюдать солнечное затмение",
+    "istochnik": "https://www.ras.ru/news/shownews.aspx?id=36dcdad1-55fa-4bfa-9904-007c99129ea1"
+  },
+  {
+    "vopros": "Какое учреждение Менделеев возглавил в 1893 году?",
+    "otvet": "Главную палату мер и весов",
+    "vtoroy": "Главную палату мер и весов",
+    "istochnik": "https://www.vniim.ru/about/history/head_of_vniim/mendeleev-dmitriy-ivanovich/"
+  },
+  {
+    "vopros": "Что изучали в Главной палате мер и весов?",
+    "otvet": "Точность измерений",
+    "vtoroy": "Точность измерений",
+    "istochnik": "https://www.vniim.ru/about/history/head_of_vniim/mendeleev-dmitriy-ivanovich/"
+  },
+  {
+    "vopros": "Что определяет порядок элементов в современной таблице?",
+    "otvet": "Число протонов в ядре",
+    "vtoroy": "Число протонов в ядре",
+    "istochnik": "https://periodic-table.rsc.org/history/about"
+  },
+  {
+    "vopros": "Как называется элемент № 101?",
+    "otvet": "Менделевий",
+    "vtoroy": "Менделевий",
+    "istochnik": "https://periodic-table.rsc.org/element/101/"
+  },
+  {
+    "vopros": "Как обозначают менделевий?",
+    "otvet": "Md",
+    "vtoroy": "Md",
+    "istochnik": "https://periodic-table.rsc.org/element/101/"
+  },
+  {
+    "vopros": "В каком городе Менделеев умер?",
+    "otvet": "Петербург",
+    "vtoroy": "Петербург",
+    "istochnik": "https://www.vniim.ru/about/history/head_of_vniim/mendeleev-dmitriy-ivanovich/"
+  }
+]

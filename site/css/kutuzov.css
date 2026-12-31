@@ -1,0 +1,37 @@
+
+#kutuzov .kutuzov-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#kutuzov .kutuzov-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#kutuzov button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#kutuzov .kutuzov-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#kutuzov .kutuzov-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#kutuzov .kutuzov-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#kutuzov .kutuzov-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#kutuzov .kutuzov-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#kutuzov .kutuzov-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#kutuzov .kutuzov-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#kutuzov textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#kutuzov [hidden] {display:none !important;}
+#kutuzov .kutuzov-question p[data-vopros] {font-weight:700;}
+#kutuzov .kutuzov-question details {margin-top:10px;}
+.article details.kutuzov-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#kutuzov .kutuzov-answer:not([open]) > :not(summary) {display:none;}
+#kutuzov #kutuzov-reset, #kutuzov #kutuzov-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#kutuzov .kutuzov-reading .btn {min-height:44px;}
+#kutuzov .sk-shirokaya {overflow:auto;max-width:100%;}
+#kutuzov .sk-shirokaya table {min-width:520px;word-break:normal;}
+#kutuzov ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#kutuzov ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#kutuzov ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#kutuzov ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#kutuzov .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#kutuzov .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#kutuzov .sk-shirokaya table td {overflow-wrap:break-word;}
+#kutuzov .kutuzov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#kutuzov ul.pics.tituly li a span, #kutuzov ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#kutuzov .sk-shirokaya table {min-width:0;table-layout:fixed;}
+
+#kutuzov .sk-shirokaya table th:first-child {width:26%;}
+#kutuzov .sk-shirokaya table th:nth-child(2) {width:74%;}
