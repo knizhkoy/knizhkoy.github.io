@@ -89,7 +89,7 @@ function otvetySobrat(vse, { nazv, pod, itog, klyuch, chist = (s) => String(s ??
   const noviy = () => { listy.push(out); out = zagolovok(`${nazv} · лист ${listy.length + 1}`, 'Продолжение'); y = 34; };
   if (dl.length) { out.push(levo('Развёрнутые ответы: сверяй по смыслу, слова могут быть другими', 12, y, 4, { zhirno: true })); y += 7; }
   for (const t of dl) {
-    const tekst = `№ ${t.type} (${t.points} ${t.points === 1 ? 'балл' : 'балла'}). ${chist(t.displayAnswer).replace(/\s+/g, ' ').trim()}`;
+    const tekst = `№ ${t.type} (${t.points} ${t.points === 1 ? 'балл' : t.points < 5 ? 'балла' : 'баллов'}). ${chist(t.displayAnswer).replace(/\s+/g, ' ').trim()}`;
     let a = abzac(tekst, 12, y, 186, kegl, { shag });
     if (a.niz > 262) { noviy(); a = abzac(tekst, 12, y, 186, kegl, { shag }); }
     out.push(...a.chasti); y = a.niz + mezh;

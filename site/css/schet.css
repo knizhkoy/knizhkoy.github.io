@@ -7896,3 +7896,542 @@ textarea[id^="ip-f-"] { field-sizing: content; min-height: 4.4em; max-height: 20
   .vishe-plan-grid { grid-template-columns: 1fr; }
   .vishe-tbl th, .vishe-tbl td { padding: 5px 6px; font-size: 0.86rem; }
 }
+/* Стили страницы ВПР по русскому языку 5 класс (2027). Только приставка vpru5-. */
+.vpru5-note { margin: 10px 0 14px; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; font-size: .96rem; }
+.vpru5-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.vpru5-tab { min-height: 44px; margin: 0; padding: 8px 14px; border: 2px solid #121212; border-radius: 6px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: #121212; }
+.vpru5-tab[aria-selected="true"] { background: #ffe27a; }
+.vpru5-panel[hidden] { display: none; }
+.vpru5-controls { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 14px; padding: 12px; border: 2px solid #121212; border-radius: 6px; background: #fffdf3; }
+@media (min-width: 520px) { .vpru5-controls { grid-template-columns: 1fr 1fr; align-items: end; } }
+.vpru5-controls label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin: 0; }
+.vpru5-controls select, .vpru5-controls input[type="date"] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.vpru5-checkline { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; margin: 0; font-weight: 600; }
+.vpru5-checkline input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 0; }
+.vpru5-timer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.vpru5-clock { font-weight: 700; font-size: 1.05rem; padding: 4px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.vpru5-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.vpru5-actions .btn { margin: 0; min-height: 44px; }
+.vpru5-card { margin: 12px 0; padding: 14px; border: 2px solid #121212; border-radius: 6px; background: #fff; }
+.vpru5-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.vpru5-meta { margin: 0 0 10px; font-size: .92rem; color: #444; }
+.vpru5-text { margin: 10px 0 14px; padding: 10px 12px; border: 1.5px solid #cfcab8; border-radius: 4px; background: #faf8f2; white-space: pre-line; line-height: 1.55; overflow-wrap: anywhere; }
+.vpru5-prompt { margin: 8px 0 10px; font-weight: 600; line-height: 1.45; }
+.vpru5-field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; font-weight: 600; }
+.vpru5-field input[type="text"], .vpru5-field textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.vpru5-field textarea { min-height: 82px; resize: vertical; }
+.vpru5-field textarea.vpru5-big { min-height: 180px; }
+.vpru5-stress-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 14px; }
+@media (min-width: 560px) { .vpru5-stress-grid { grid-template-columns: 1fr 1fr; } }
+.vpru5-word { padding: 10px; border: 1.5px solid #cfcab8; border-radius: 6px; background: #faf8f2; }
+.vpru5-letters { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.vpru5-ch { min-width: 30px; min-height: 36px; padding: 2px 5px; border: 1.5px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; color: #121212; }
+.vpru5-ch.vpru5-vowel { background: #fff3c9; }
+.vpru5-ch.vpru5-picked { background: #ffd200; border-width: 2px; box-shadow: inset 0 -3px 0 #b30062; }
+.vpru5-ch.vpru5-ok { background: #dff3e4; border-color: #1d7a37; }
+.vpru5-ch.vpru5-bad { background: #fde4e9; border-color: #c4183c; }
+.vpru5-ch.vpru5-cons { opacity: .6; cursor: default; border-color: #ccc; }
+.vpru5-word-note { margin: 6px 0 0; font-size: .88rem; }
+.vpru5-word-note.vpru5-ok-text { color: #1d7a37; font-weight: 600; }
+.vpru5-word-note.vpru5-bad-text { color: #c4183c; font-weight: 600; }
+.vpru5-details { margin: 10px 0; border: 1.5px solid #cfcab8; border-radius: 4px; padding: 6px 10px; background: #fffdf3; }
+.vpru5-details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.vpru5-res { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid #1d7a37; background: #f2fbf4; }
+.vpru5-res.vpru5-warn { border-left-color: #c4183c; background: #fff4f6; }
+.vpru5-sample { margin: 8px 0; padding: 8px 10px; border: 1px solid #d7d2c2; border-radius: 4px; background: #fff; white-space: pre-line; line-height: 1.5; overflow-wrap: anywhere; }
+.vpru5-crit { margin: 10px 0; display: grid; gap: 8px; }
+.vpru5-crit label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .95rem; }
+.vpru5-crit select { width: auto; max-width: 140px; min-height: 40px; padding: 4px 8px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.vpru5-summary { margin: 12px 0 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 6px; background: #fff3c9; }
+.vpru5-summary p { margin: 4px 0; }
+.vpru5-weak { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 10px 0 12px; }
+@media (min-width: 560px) { .vpru5-weak { grid-template-columns: 1fr 1fr; } }
+.vpru5-weak label { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; font-weight: 500; min-height: 36px; }
+.vpru5-weak input[type="checkbox"] { width: 18px; height: 18px; flex: none; margin: 0; }
+.vpru5-table-wrap { width: 100%; overflow-x: auto; margin: 10px 0; }
+.vpru5-table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.35; table-layout: auto; }
+.vpru5-table th, .vpru5-table td { padding: 6px 7px; border: 1px solid #c9c3b2; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: break-word; word-break: normal; }
+.vpru5-table th { background: #ffe27a; font-weight: 700; }
+.vpru5-table tr:nth-child(even) td { background: #faf8f2; }
+@media (max-width: 390px) {
+  .vpru5-table { font-size: .82rem; }
+  .vpru5-table th, .vpru5-table td { padding: 5px 5px; }
+}
+/* Итоговое собеседование */
+.itsob-wrap,.itsob-wrap *{box-sizing:border-box}
+.itsob-wrap{min-width:0;overflow-wrap:anywhere}
+.itsob-wrap label:not(.itsob-check){display:flex;flex-direction:column;gap:6px;margin:12px 0;min-width:0}
+.itsob-wrap textarea,.itsob-wrap select,.itsob-wrap input[type=number]{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:9px;border:1px solid #a4b4c5;border-radius:8px;background:white;color:#24334b;font:inherit}
+.itsob-wrap textarea{resize:vertical;line-height:1.5}
+.itsob-check{display:flex;flex-direction:row;align-items:flex-start;gap:8px;min-height:44px;padding:10px 0;margin:0}
+.itsob-check input{flex:0 0 20px;width:20px;height:20px;margin:2px 0 0}
+.itsob-check span{flex:1;min-width:0}
+.itsob-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.itsob-buttons .btn{min-height:44px;max-width:100%;white-space:normal;flex:0 1 auto}
+.itsob-clock{font-variant-numeric:tabular-nums;font-size:1.9rem;font-weight:700;margin:6px 0;color:#244b75}
+.itsob-stage{min-width:0}
+.itsob-read{font-size:1.09rem;line-height:1.7}
+.itsob-read p{margin:12px 0}
+.itsob-scene{margin:12px 0}
+.itsob-scene svg{display:block;width:100%;max-width:520px;height:auto;margin:auto}
+.itsob-scene figcaption{font-size:.93rem;line-height:1.5}
+.itsob-block{border:1px solid #d5dce6;border-radius:10px;padding:12px;margin:12px 0;background:#fafbfd}
+.itsob-block h3{margin-top:0}
+.itsob-notes{white-space:pre-wrap}
+.itsob-wrap audio{display:block;max-width:100%;width:100%}
+.itsob-wrap [hidden]{display:none!important}
+.itsob-wrap details{margin:12px 0;max-width:100%}
+.itsob-wrap summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600}
+@media (max-width:390px){.itsob-wrap .sostav{padding:12px}.itsob-block{padding:9px}.itsob-buttons .btn{flex:1 1 125px}.itsob-wrap select{font-size:16px}}
+/* Стили страницы ВПР по русскому языку 6 класс (только с приставкой vpru6-) */
+.vpru6-controls { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0 0 12px; padding: 12px; border: 2px solid #121212; border-radius: 6px; background: #fffdf3; }
+@media (min-width: 560px) { .vpru6-controls { grid-template-columns: 1fr 1fr; align-items: end; } }
+.vpru6-controls label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.vpru6-controls .vpru6-check { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; cursor: pointer; }
+.vpru6-controls .vpru6-check input { width: 20px; height: 20px; margin: 0; flex: none; }
+.vpru6-timer { font-weight: 700; font-size: 1.05rem; min-height: 24px; color: #b30062; }
+.vpru6-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.vpru6-tabs .btn { margin: 0; min-height: 44px; }
+.vpru6-panel[hidden] { display: none; }
+.vpru6-card { padding: 14px; border: 2px solid #121212; border-radius: 6px; background: #fff; margin: 12px 0; }
+.vpru6-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 0 0 8px; font-weight: 700; }
+.vpru6-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #ffe27a; color: #121212; font-size: .9rem; font-weight: 700; }
+.vpru6-reading { white-space: pre-line; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; line-height: 1.55; margin: 8px 0 12px; }
+.vpru6-details { margin: 10px 0; border: 1.5px solid #d7d2c4; border-radius: 4px; padding: 6px 10px; background: #faf8f2; }
+.vpru6-details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.vpru6-field { margin: 12px 0; }
+.vpru6-field label { display: block; font-weight: 600; margin-bottom: 6px; }
+.vpru6-field input[type="text"], .vpru6-field textarea, .vpru6-field select { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.vpru6-field textarea { min-height: 92px; resize: vertical; }
+.vpru6-field .vpru6-copy-area { min-height: 150px; }
+.vpru6-stress-list { display: grid; gap: 10px; margin: 10px 0; }
+.vpru6-stress-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; border: 1.5px solid #d7d2c4; border-radius: 6px; background: #faf8f2; }
+.vpru6-word { display: inline-flex; align-items: center; gap: 1px; font-size: 1.2rem; font-weight: 700; }
+.vpru6-vowel { min-width: 28px; min-height: 36px; padding: 2px 4px; border: 1.5px solid #121212; border-radius: 4px; background: #fff; color: #121212; font: inherit; font-weight: 700; cursor: pointer; }
+.vpru6-vowel.vpru6-active { background: #ffe27a; border-color: #b30062; color: #b30062; }
+.vpru6-cons { padding: 0 1px; }
+.vpru6-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.vpru6-nav .btn { margin: 0; min-height: 44px; }
+.vpru6-result { margin: 12px 0 0; padding: 10px 12px; border: 2px solid #121212; border-radius: 6px; background: #faf8f2; }
+.vpru6-result.vpru6-ok { border-color: #1d7a37; background: #dff3e4; }
+.vpru6-result.vpru6-bad { border-color: #c4183c; background: #fde4e9; }
+.vpru6-crit { display: grid; gap: 8px; margin: 10px 0; }
+.vpru6-crit-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #d7d2c4; }
+.vpru6-crit-row label { flex: 1 1 200px; font-weight: 500; }
+.vpru6-crit-row select { width: auto; min-width: 82px; padding: 6px 8px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+.vpru6-summary { padding: 12px; border: 2px solid #121212; border-radius: 6px; background: #fff3c9; margin: 12px 0 0; }
+.vpru6-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95rem; }
+.vpru6-table th, .vpru6-table td { border: 1.5px solid #121212; padding: 6px 8px; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+.vpru6-table th { background: #ffe27a; }
+.vpru6-table tr:nth-child(even) td { background: #faf8f2; }
+.vpru6-plan { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.vpru6-plan li { padding: 8px 10px; border-left: 4px solid #b30062; background: #faf8f2; }
+.vpru6-sample { white-space: pre-line; padding: 8px 10px; background: #fff; border: 1px dashed #888; border-radius: 4px; margin: 6px 0; }
+@media (max-width: 380px) {
+  .vpru6-table { font-size: .86rem; }
+  .vpru6-table th, .vpru6-table td { padding: 5px 5px; }
+  .vpru6-card { padding: 10px; }
+}
+/* Стили страницы «ВПР по истории 8 класс 2027». Все классы имеют приставку vivos-. */
+#vprist8 { margin: 1rem 0 1.4rem; }
+
+.vivos-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.vivos-bar { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center; margin-bottom: 0.9rem; }
+.vivos-bar label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.96rem; }
+.article label.vivos-check, label.vivos-check { display: flex; flex-direction: row; align-items: center; gap: 0.45rem; cursor: pointer; font-size: 0.95rem; }
+.vivos-check input[type="checkbox"] { width: auto; flex: 0 0 auto; margin: 0; }
+.vivos-timer { font-variant-numeric: tabular-nums; font-weight: 700; color: #333; padding: 0.25rem 0.6rem; background: #fff3c9; border-radius: 6px; border: 1px solid #e0cf90; }
+
+.vivos-card { background: #fff; border: 1px solid #dfd8c8; border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 0.95rem; }
+.vivos-card-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.45rem; }
+.vivos-num { font-weight: 700; font-size: 1.02rem; }
+.vivos-meta { font-size: 0.85rem; color: #555; background: #f6f3e8; padding: 0.12rem 0.5rem; border-radius: 4px; }
+.vivos-prompt { margin: 0.35rem 0 0.6rem; line-height: 1.48; }
+.vivos-excerpt { background: #faf7ef; border-left: 3px solid #b30062; padding: 0.55rem 0.75rem; margin: 0.45rem 0 0.65rem; font-style: italic; line-height: 1.46; }
+
+.vivos-svg-box { margin: 0.55rem 0 0.7rem; max-width: 440px; }
+.vivos-svg-box svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+.vivos-map-interactive svg { cursor: crosshair; touch-action: manipulation; border: 1px solid #c9c0ae; }
+.vivos-map-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.35rem 0 0.6rem; font-size: 0.9rem; color: #444; }
+
+.vivos-mon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.55rem 0 0.7rem; }
+.vivos-mon-item { background: #faf8f3; border: 1px solid #d9d1c0; border-radius: 6px; padding: 0.3rem; text-align: center; }
+.vivos-mon-item svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+.vivos-mon-num { font-weight: 700; font-size: 0.92rem; margin-top: 0.2rem; color: #222; }
+
+.vivos-input-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin: 0.5rem 0; }
+.vivos-input-row label { flex: 1 1 180px; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.94rem; }
+.vivos-input-row input[type="text"] { width: 100%; max-width: 240px; padding: 0.45rem 0.6rem; font-size: 1rem; border: 1px solid #b8b0a0; border-radius: 6px; }
+.vivos-textarea { width: 100%; min-height: 76px; padding: 0.5rem 0.65rem; font-size: 0.96rem; border: 1px solid #b8b0a0; border-radius: 6px; box-sizing: border-box; font-family: inherit; margin: 0.4rem 0 0.55rem; }
+
+.vivos-hint { margin: 0.45rem 0; }
+.vivos-hint summary { cursor: pointer; font-weight: 600; color: #2a5db0; display: inline-block; padding: 0.15rem 0; }
+.vivos-hint p { margin: 0.35rem 0 0; font-size: 0.93rem; color: #333; background: #f3f7fd; padding: 0.45rem 0.65rem; border-radius: 6px; }
+
+.vivos-res { margin-top: 0.6rem; padding: 0.6rem 0.75rem; border-radius: 6px; font-size: 0.94rem; line-height: 1.45; }
+.vivos-res-ok { background: #edf7ed; border: 1px solid #b8dbb8; }
+.vivos-res-part { background: #fff8e1; border: 1px solid #e6d18a; }
+.vivos-res-bad { background: #fdeeee; border: 1px solid #e6b8b8; }
+.vivos-steps { margin: 0.4rem 0 0.25rem 1.2rem; padding: 0; }
+.vivos-steps li { margin-bottom: 0.2rem; }
+.vivos-self-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.5rem; }
+
+.vivos-summary { background: #fffdf3; border: 1px solid #e0cf90; border-radius: 10px; padding: 0.85rem 1rem; margin: 0.9rem 0; }
+.vivos-mark { font-size: 1.18rem; font-weight: 700; color: #b30062; }
+.vivos-plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.8rem; margin: 0.6rem 0; }
+
+.vivos-tabl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.7rem 0 1rem; }
+.vivos-tabl { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.35; }
+.vivos-tabl th, .vivos-tabl td { border: 1px solid #d9d1c0; padding: 0.4rem 0.45rem; text-align: left; vertical-align: top; white-space: normal; word-break: normal; overflow-wrap: break-word; }
+.vivos-tabl th { background: #fff3c9; font-weight: 700; }
+.vivos-tabl tr:nth-child(even) td { background: #faf8f2; }
+
+@media (max-width: 420px) {
+  .vivos-plan-grid { grid-template-columns: 1fr; }
+  .vivos-tabl { font-size: 0.82rem; }
+  .vivos-tabl th, .vivos-tabl td { padding: 0.3rem 0.32rem; }
+  .vivos-mon-grid { gap: 0.4rem; }
+}
+/* Свои стили страницы ВПР по русскому языку 8 класс (приставка vpru8-). */
+#vpru8 .vpru8-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 2px solid #121212;
+  border-radius: 6px;
+  background: #fffdf3;
+}
+#vpru8 .vpru8-controls label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin: 0;
+}
+#vpru8 .vpru8-controls select {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 2px solid #121212;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+}
+#vpru8 .vpru8-chk {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+}
+#vpru8 .vpru8-chk input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+}
+#vpru8 .vpru8-time {
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #ffe27a;
+}
+#vpru8 .vpru8-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+#vpru8 .vpru8-tabs .btn {
+  margin: 0;
+  min-height: 42px;
+}
+#vpru8 .vpru8-tabs .vpru8-tab-act {
+  background: #121212;
+  color: #fff;
+}
+#vpru8 .vpru8-card {
+  border: 2px solid #121212;
+  border-radius: 6px;
+  background: #fff;
+  padding: 14px;
+  margin: 12px 0;
+}
+#vpru8 .vpru8-meta {
+  color: #555;
+  font-size: 0.92rem;
+  margin: 0 0 8px;
+}
+#vpru8 .vpru8-text-box {
+  background: #f6f3e8;
+  border-left: 4px solid #ffd200;
+  padding: 10px 12px;
+  margin: 10px 0 14px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+#vpru8 .vpru8-opts {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 12px;
+}
+#vpru8 .vpru8-opts li {
+  margin: 0 0 6px;
+  padding: 6px 8px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+#vpru8 .vpru8-svg {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+#vpru8 .vpru8-svg svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+#vpru8 .vpru8-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+#vpru8 .vpru8-field label {
+  font-weight: 600;
+  margin: 0;
+}
+#vpru8 .vpru8-field input[type="text"],
+#vpru8 .vpru8-field input[type="date"],
+#vpru8 .vpru8-field select,
+#vpru8 .vpru8-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 2px solid #121212;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+#vpru8 .vpru8-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+#vpru8 .vpru8-grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 12px;
+  margin: 0 0 12px;
+}
+@media (min-width: 391px) {
+  #vpru8 .vpru8-grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#vpru8 .vpru8-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+#vpru8 .vpru8-nav .btn {
+  margin: 0;
+  min-height: 42px;
+}
+#vpru8 .vpru8-res {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-left: 4px solid #ffd200;
+  background: #fffdf3;
+}
+#vpru8 .vpru8-res-ok {
+  border-left-color: #1d7a37;
+  background: #eef8f1;
+}
+#vpru8 .vpru8-res-bad {
+  border-left-color: #c4183c;
+  background: #fdf0f3;
+}
+#vpru8 .vpru8-crit {
+  margin: 8px 0;
+  padding-left: 1.2em;
+}
+#vpru8 .vpru8-crit li {
+  margin: 0 0 4px;
+}
+#vpru8 .vpru8-live {
+  font-weight: 700;
+  margin: 10px 0;
+}
+#vpru8 .vpru8-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+#vpru8 .vpru8-tbl th,
+#vpru8 .vpru8-tbl td {
+  border: 1px solid #999;
+  padding: 6px 6px;
+  text-align: left;
+  vertical-align: top;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+#vpru8 .vpru8-tbl th {
+  background: #ffe27a;
+  font-weight: 700;
+}
+#vpru8 .vpru8-tbl-num {
+  width: 34px;
+  text-align: center;
+}
+#vpru8 .vpru8-tbl-bal {
+  width: 44px;
+  text-align: center;
+}
+#vpru8 .vpru8-plan-list {
+  padding-left: 1.3em;
+  margin: 8px 0;
+}
+#vpru8 .vpru8-plan-list li {
+  margin: 0 0 6px;
+}
+#vpru8 .vpru8-hidden {
+  display: none;
+}
+/* Собственные стили для страницы «ВПР по русскому языку 7 класс 2027». Приставка: vpru7-. */
+
+.vpru7-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.vpru7-tab { min-height: 44px; padding: 8px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; color: #121212; font: inherit; font-weight: 600; cursor: pointer; }
+.vpru7-tab[aria-selected="true"] { background: #ffd200; }
+
+.vpru7-panel[hidden] { display: none; }
+
+.vpru7-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; margin: 0 0 14px; }
+.vpru7-controls-wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vpru7-checkline { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.vpru7-checkline input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; flex: none; margin: 0; }
+.vpru7-timer { font-weight: 700; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; }
+
+.vpru7-card { padding: 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; margin: 12px 0; }
+.vpru7-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin: 0 0 8px; }
+.vpru7-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #fff3c9; border: 1px solid #121212; font-size: .88rem; font-weight: 600; }
+
+.vpru7-text-box { margin: 10px 0 12px; padding: 12px 14px; border-left: 4px solid #2a5db0; background: #f6f9fe; line-height: 1.55; }
+.vpru7-text-box p { margin: 0 0 8px; }
+.vpru7-text-box p:last-child { margin-bottom: 0; }
+.vpru7-sent { display: block; margin: 0 0 6px; }
+.vpru7-sent-num { display: inline-block; min-width: 1.8em; font-weight: 700; color: #2a5db0; }
+
+.vpru7-items { margin: 8px 0 12px; padding-left: 0; list-style: none; }
+.vpru7-items li { margin: 0 0 6px; padding: 6px 10px; background: #fffdf3; border-left: 3px solid #ffd200; }
+
+.vpru7-fields { display: grid; gap: 12px; margin: 12px 0; }
+.vpru7-field { display: grid; gap: 4px; font-weight: 600; }
+.vpru7-textarea { width: 100%; box-sizing: border-box; min-height: 84px; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; line-height: 1.45; resize: vertical; }
+.vpru7-textarea-tall { min-height: 180px; }
+
+.vpru7-stress-list { display: grid; gap: 12px; margin: 12px 0; }
+.vpru7-stress-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 10px 12px; border: 1px solid #d8d3c4; border-radius: 4px; background: #fffdf3; }
+.vpru7-stress-num { font-weight: 700; margin-right: 6px; min-width: 1.6em; }
+.vpru7-letter { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 38px; padding: 0 2px; font-size: 1.15rem; font-weight: 700; color: #121212; }
+.vpru7-vowel { min-width: 32px; height: 38px; padding: 0 4px; border: 2px solid #121212; border-radius: 4px; background: #fff; color: #121212; font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+.vpru7-vowel:hover, .vpru7-vowel:focus-visible { background: #ffe9a6; }
+.vpru7-vowel[aria-pressed="true"] { background: #b30062; color: #fff; border-color: #b30062; }
+
+.vpru7-hint-box { margin: 10px 0; }
+.vpru7-hint-box summary { cursor: pointer; font-weight: 600; color: #2a5db0; padding: 4px 0; }
+.vpru7-hint-body { margin: 6px 0 0; padding: 8px 12px; background: #f6f9fe; border-left: 3px solid #2a5db0; }
+
+.vpru7-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.vpru7-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 14px 0 0; }
+
+.vpru7-feedback { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.vpru7-feedback-ok { border-left-color: #1d7a37; background: #edf8f0; }
+.vpru7-feedback-part { border-left-color: #b36b00; background: #fff7e6; }
+.vpru7-feedback-bad { border-left-color: #c4183c; background: #fdecef; }
+.vpru7-crit { margin: 8px 0; padding-left: 18px; }
+.vpru7-crit li { margin: 0 0 4px; }
+
+.vpru7-summary { margin: 14px 0 0; padding: 14px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; }
+.vpru7-score-big { font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; }
+.vpru7-err-list { margin: 8px 0 0; padding-left: 18px; }
+
+.vpru7-topics-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 14px; }
+.vpru7-plan-list { margin: 10px 0 0; padding-left: 20px; }
+.vpru7-plan-list li { margin: 0 0 6px; }
+
+/* Таблицы, читаемые на 320–360 px без горизонтальной прокрутки и побуквенного переноса */
+.vpru7-tbl { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: .94rem; line-height: 1.35; }
+.vpru7-tbl th, .vpru7-tbl td { border: 1px solid #d8d3c4; padding: 7px 8px; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; hyphens: auto; }
+.vpru7-tbl th { background: #fff3c9; font-weight: 700; }
+.vpru7-tbl-num { width: 2.6em; text-align: center; white-space: nowrap; }
+.vpru7-tbl-pts { width: 3.4em; text-align: center; white-space: nowrap; }
+
+.vpru7-scale-tbl { width: 100%; border-collapse: collapse; margin: 12px 0 18px; }
+.vpru7-scale-tbl th, .vpru7-scale-tbl td { border: 1px solid #d8d3c4; padding: 8px 10px; text-align: center; }
+.vpru7-scale-tbl th { background: #fff3c9; font-weight: 700; }
+
+.vpru7-sample-details { margin: 0 0 8px; border: 1px solid #d8d3c4; border-radius: 4px; padding: 8px 12px; background: #fff; }
+.vpru7-sample-details summary { cursor: pointer; font-weight: 600; }
+
+@media (max-width: 480px) {
+  .vpru7-controls { grid-template-columns: 1fr; }
+  .vpru7-tbl { font-size: .88rem; }
+  .vpru7-tbl th, .vpru7-tbl td { padding: 6px 6px; }
+  .vpru7-scale-tbl th, .vpru7-scale-tbl td { padding: 6px 6px; font-size: .92rem; }
+  .vpru7-vowel { min-width: 28px; height: 36px; font-size: 1rem; }
+  .vpru7-letter { min-width: 20px; height: 36px; font-size: 1.05rem; }
+}
+.article .vrus-tab{width:100%;table-layout:auto}.article .vrus-tab :is(th,td){text-align:left;vertical-align:top;white-space:normal;overflow-wrap:normal;word-break:normal;padding:7px 6px}
+.article label.vpru5-checkline,.article label.itsob-check{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;margin:0}
+.article label.itsob-check{align-items:flex-start}.article label.itsob-check input[type="checkbox"],.article label.vpru5-checkline input[type="checkbox"]{width:20px;height:20px;min-height:0;flex:0 0 20px;margin:0}
+/* Стили страницы ОГЭ по химии 2027 (только приставка oghim-) */
+.oghim-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.oghim-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0 0 12px; }
+.oghim-lbl { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .95rem; }
+.oghim-lbl select, .oghim-lbl input { min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; max-width: 100%; box-sizing: border-box; }
+.article label.oghim-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 42px; cursor: pointer; font-weight: 600; }
+.article label.oghim-gal input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 0; }
+.oghim-card { margin: 14px 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 6px; background: #fff; }
+.oghim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+.oghim-head h3 { margin: 0; font-size: 1.08rem; }
+.oghim-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #ffe27a; font-size: .85rem; font-weight: 700; margin-left: 4px; }
+.oghim-part { color: #555; font-size: .88rem; }
+.oghim-prompt { margin: 0 0 10px; line-height: 1.45; overflow-wrap: break-word; }
+.oghim-str { display: block; margin: 0 0 4px; }
+.oghim-punkt { padding-left: 12px; }
+.oghim-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 8px 0 10px; border: 1px solid #d9dde2; border-radius: 6px; }
+.oghim-hint { margin: 8px 0 12px; }
+.oghim-hint summary { cursor: pointer; font-weight: 600; color: #333; padding: 4px 0; }
+.oghim-hint p { margin: 6px 0 0; padding: 8px 10px; background: #fffdf3; border-left: 3px solid #ffd200; }
+.oghim-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 10px 0 0; }
+.oghim-in { min-height: 42px; width: 100%; max-width: 220px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; box-sizing: border-box; }
+.oghim-subs { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 8px 0 12px; }
+.oghim-sub-lbl { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .92rem; }
+.oghim-sub-sel { min-height: 42px; padding: 6px 8px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; width: 100%; box-sizing: border-box; }
+.oghim-self { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 10px 0 0; }
+.oghim-self-sel { min-height: 42px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+.oghim-res { margin: 12px 0 0; padding: 10px 12px; border-radius: 4px; border-left: 4px solid #121212; background: #f7f7f7; }
+.oghim-ok { border-left-color: #1d7a37; background: #dff3e4; }
+.oghim-part-ok { border-left-color: #c98a00; background: #fff6dc; }
+.oghim-err { border-left-color: #c4183c; background: #fde4e9; }
+.oghim-steps { margin: 6px 0 4px; padding-left: 1.3em; }
+.oghim-steps li { margin: 0 0 4px; overflow-wrap: break-word; }
+.oghim-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+.oghim-topics-wrap { margin: 10px 0 12px; }
+.oghim-topics-wrap summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.oghim-topics { display: grid; grid-template-columns: 1fr; gap: 4px 12px; margin: 8px 0; }
+@media (min-width: 560px) {
+  .oghim-subs { grid-template-columns: 1fr 1fr; }
+  .oghim-topics { grid-template-columns: 1fr 1fr; }
+}
+.oghim-tabl th, .oghim-tabl td { overflow-wrap: break-word; word-break: normal; padding: 6px 8px; }
+.oghim-tabl th { white-space: normal; }
