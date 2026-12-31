@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лото: карточки для печати, правила, ведущий онлайн | Книжкой</title>
+<meta name="description" content="Русское лото на 90 бочонков: печать карточек 3 × 9, ведущий с прозвищами чисел и доской, конструктор лото 3 × 3 и 4 × 4. Правила и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/loto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/loto/">
+<meta property="og:title" content="Лото: карточки для печати, правила, ведущий онлайн">
+<meta property="og:description" content="Русское лото на 90 бочонков: печать карточек 3 × 9, ведущий с прозвищами чисел и доской, конструктор лото 3 × 3 и 4 × 4. Правила и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-loto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Лото: карточки для печати, правила, ведущий онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/loto/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Лото: карточки для печати, правила, ведущий онлайн</h1>
+
+  <p>Русское лото – простая настольная игра для семьи, друзей и школьного урока. Выберите готовые карточки для печати, откройте ведущего на 90 бочонков или соберите своё лото со словами и примерами.</p>
+
+  <p>Сразу к нужному: <a href="#kartochki">карточки 3 × 9</a>, <a href="#vedushchiy">ведущий онлайн</a>, <a href="#svoe">своё лото</a>, <a href="#pravila">правила</a>, <a href="#vidy">три вида игры</a>, <a href="#prozvishcha">прозвища чисел</a>, <a href="#detyam">для детей</a>, <a href="#listy">листы А4</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="loto">
+  <h2 id="kartochki">Карточки русского лото для печати</h2>
+  <div class="sostav">
+    <div class="lo-setka-2"><label>Сколько карточек <select id="lo-k-kolvo"><option value="6">6 (1 набор)</option><option value="12">12 (2 набора)</option><option value="18">18 (3 набора)</option><option value="24" selected>24 (4 набора)</option><option value="36">36 (6 наборов)</option><option value="48">48 (8 наборов)</option></select></label><label>Номер комплекта <input id="lo-k-seed" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="101" inputmode="numeric"></label></div>
+    <div class="lo-setka-2" style="margin-top:10px"><label>На листе А4 <select id="lo-k-na-liste"><option value="3" selected>по 3 карточки</option><option value="4">по 4 карточки</option></select></label><label class="lo-galochka"><input id="lo-k-krupno" type="checkbox" checked> Крупные цифры</label></div>
+    <div class="lo-knopki"><button type="button" class="btn primary" id="lo-k-pdf">Скачать карточки PDF</button><button type="button" class="btn" id="lo-k-boch-pdf">Бочонки 1–90 PDF</button><button type="button" class="btn" id="lo-k-novyy">Новый номер</button></div>
+    <p id="lo-k-status" class="hint" role="status"></p>
+    <p id="lo-k-itog" role="status"></p>
+    <div id="lo-k-predprosmotr" class="lo-kartochki"></div>
+  </div>
+
+  <h2 id="vedushchiy">Ведущий онлайн: 90 бочонков</h2>
+  <div class="sostav">
+    <div class="lo-bochonok-blok"><div id="lo-v-bochonok" class="lo-bochonok" aria-live="polite">–</div><div class="lo-bochonok-info"><p id="lo-v-prozv" class="lo-prozvishche"></p><p id="lo-v-schet" class="lo-schetchik"></p><p id="lo-v-poslednie" class="lo-poslednie"></p></div></div>
+    <div class="lo-setka-2"><label>Пауза автоподачи <select id="lo-v-pauza"><option value="2">2 секунды</option><option value="4" selected>4 секунды</option><option value="6">6 секунд</option><option value="8">8 секунд</option><option value="12">12 секунд</option></select></label><label class="lo-galochka"><input id="lo-v-golos" type="checkbox"> Озвучивать голосом</label></div>
+    <div class="lo-knopki"><button type="button" class="btn primary" id="lo-v-sled">Следующий бочонок</button><button type="button" class="btn" id="lo-v-avto">Автоподача</button><button type="button" class="btn" id="lo-v-sbros">Сначала</button></div>
+    <div id="lo-v-doska" class="lo-doska" aria-label="Доска вышедших чисел от 1 до 90"></div>
+    <div style="margin-top:14px"><label>Проверить карточку по номеру (из комплекта выше) <input id="lo-v-nomer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="numeric"></label></div>
+    <div id="lo-v-proverka"></div>
+  </div>
+
+  <h2 id="svoe">Своё лото для урока и игры</h2>
+  <p>Впишите до 24 слов, чисел или примеров – по одному в строке. Получатся карточки 3 × 3 или 4 × 4 в PDF.</p>
+  <div class="sostav">
+    <div class="lo-setka-2"><label>Готовый список <select id="lo-s-shablon"><option value="umnozhenie" selected>Таблица умножения</option><option value="bukvy">Русские буквы</option><option value="angliyskiy">Английские слова</option><option value="slozhenie">Сложение до 20</option></select></label><label>Размер карточки <select id="lo-s-razmer"><option value="3" selected>3 × 3 (9 клеток)</option><option value="4">4 × 4 (16 клеток)</option></select></label></div>
+    <label style="margin-top:10px">Слова, числа или примеры (до 24) <textarea id="lo-s-spisok" autocomplete="off" spellcheck="false"></textarea></label>
+    <p id="lo-s-vsego" class="hint" style="margin:4px 0 10px"></p>
+    <div class="lo-setka-2"><label>Сколько карточек <select id="lo-s-kolvo"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="12">12</option><option value="16">16</option><option value="24">24</option></select></label><label>Номер раскладки <input id="lo-s-seed" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="101" inputmode="numeric"></label></div>
+    <div class="lo-knopki"><button type="button" class="btn primary" id="lo-s-pdf">Скачать своё лото PDF</button></div>
+    <p id="lo-s-status" class="hint" role="status"></p>
+    <div id="lo-s-predprosmotr" class="lo-svoe-setka"></div>
+  </div>
+  </div>
+
+  <h2 id="nabor">Что входит в набор русского лото</h2>
+  <ul>
+    <li><b>90 бочонков</b> с числами от 1 до 90. Вместо деревянных подойдут плотные бумажные кружки.</li>
+    <li><b>Непрозрачный мешочек</b>, из которого ведущий достаёт бочонки вслепую.</li>
+    <li><b>Карточки 3 × 9.</b> В каждой строке ровно 5 чисел и 4 пустые клетки, всего 15 чисел на карточке.</li>
+    <li><b>Столбцы по десяткам:</b> в первом 1–9, во втором 10–19, …, в девятом 80–90. Числа внутри карточки не повторяются.</li>
+    <li><b>Фишки для закрытия</b> – пуговицы, фасоль, картонные кружочки или кусочки бумаги.</li>
+  </ul>
+  <p>Один полный комплект из 6 карточек содержит все 90 чисел ровно по одному разу. В этой игре всё строится на интерес, без денег и билетов.</p>
+
+  <h2 id="pravila">Правила простого лото</h2>
+  <ol>
+    <li>Выберите ведущего. Он перемешивает бочонки в мешочке и может сам взять карточку, если игроков мало.</li>
+    <li>Раздайте каждому участнику по 1, 2 или 3 карточки и по 15 фишек на карточку.</li>
+    <li>Ведущий по очереди достаёт бочонки и громко называет число. Участники ищут его у себя и закрывают фишкой.</li>
+    <li>Когда до победы остаётся одно число, игрок предупреждает всех словами «одно число».</li>
+    <li>Первый, кто закроет нужное условие, говорит «Лото!». Ведущий сверяет закрытые числа по доске.</li>
+  </ol>
+
+  <h2 id="vidy">Три вида игры: «короткая», «длинная», «до яруса»</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets lo-uzkaya">
+    <thead><tr><th>Вид</th><th>Как победить</th></tr></thead>
+    <tbody>
+      <tr><td><b>Короткая</b></td><td>Первым закрыть любую одну строку (5 чисел). Партия идёт быстро.</td></tr>
+      <tr><td><b>Длинная</b></td><td>Первым закрыть все 15 чисел на одной карточке.</td></tr>
+      <tr><td><b>До яруса</b></td><td>Сначала закрывают первую строку, потом вторую, а в конце всю карточку.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Для большой компании удобно играть «короткую»: раунды сменяются каждые 5–7 минут, и никто не скучает.</p>
+
+  <h2 id="skolko-kart">Игра на одну и на три карточки</h2>
+  <p>Новичкам и детям проще начинать с одной карточки: так легче следить за числами и не пропускать выпавшие бочонки.</p>
+  <p>Когда все привыкли к темпу, берут по две или три карточки. Удобно класть их друг под другом – тогда столбцы с одинаковыми десятками идут ровной линией, и взгляд сразу находит нужный столбец.</p>
+
+  <h2 id="prozvishcha">Народные прозвища бочонков</h2>
+  <p>Традиция называть числа короткими прозвищами помогает ведущему не сбиваться, а игрокам – лучше слышать номер в шумной комнате.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets lo-uzkaya">
+    <thead><tr><th>Число</th><th>Прозвище</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>кол, копейка</td></tr>
+      <tr><td>4</td><td>стульчик</td></tr>
+      <tr><td>5</td><td>отличник</td></tr>
+      <tr><td>7</td><td>топорик</td></tr>
+      <tr><td>8</td><td>матрёшка, снеговик</td></tr>
+      <tr><td>10</td><td>часовой</td></tr>
+      <tr><td>11</td><td>барабанные палочки</td></tr>
+      <tr><td>12</td><td>дюжина</td></tr>
+      <tr><td>13</td><td>чёртова дюжина</td></tr>
+      <tr><td>22</td><td>утята, гуси-лебеди</td></tr>
+      <tr><td>25</td><td>опять двадцать пять</td></tr>
+      <tr><td>33</td><td>кудри, тридцать три богатыря</td></tr>
+      <tr><td>36</td><td>нормальная температура</td></tr>
+      <tr><td>38</td><td>тридцать восемь попугаев</td></tr>
+      <tr><td>44</td><td>стульчики</td></tr>
+      <tr><td>50</td><td>полста</td></tr>
+      <tr><td>55</td><td>перчатки</td></tr>
+      <tr><td>61</td><td>Гагарин</td></tr>
+      <tr><td>64</td><td>клеток на шахматной доске</td></tr>
+      <tr><td>66</td><td>валенки</td></tr>
+      <tr><td>77</td><td>топорики</td></tr>
+      <tr><td>80</td><td>бабушка</td></tr>
+      <tr><td>88</td><td>бублики, крендельки</td></tr>
+      <tr><td>89</td><td>дедушкин сосед</td></tr>
+      <tr><td>90</td><td>дед, дедушка</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="detyam">Лото для детей: в 3, 5 и 7 лет</h2>
+  <ul>
+    <li><b>С 3 лет.</b> Подойдут карточки с фигурами, цветами или точками до 6. Взрослый показывает фишку, малыш ищет такую же пару.</li>
+    <li><b>С 5 лет.</b> Можно вводить цифры 1–10 и буквы. Полезно просить ребёнка называть вслух цвет, цифру или слово на эту букву.</li>
+    <li><b>С 7 лет.</b> Отлично работают лото на сложение до 20, таблицу умножения и настоящее русское лото с крупными цифрами.</li>
+  </ul>
+
+  <h2 id="urok">Лото на уроке математики и русского</h2>
+  <p>На уроке игра помогает повторить материал без скучной карточки у доски. Учитель готовит список из 16–24 вопросов, а ученики закрывают ответы на карточках 3 × 3 или 4 × 4.</p>
+  <p>На математике берут таблицу умножения, сложение и вычитание в пределах 20 или единицы измерения. На русском – буквы, словарные слова, синонимы и части речи. Победитель получает право назвать следующее слово или зачитать ряд ответов.</p>
+
+  <h2 id="prazdnik">Лото на день рождения и на Новый год</h2>
+  <p>Для семейного вечера лучше распечатать крупные карточки и раздать всем цветные пуговицы или маленькие конфеты-мармеладки. Чтобы в игре участвовали и младшие дети, назначьте одного из них помощником ведущего: пусть достаёт бочонки и выкладывает их на доску.</p>
+  <p>Хорошо работает правило «один раунд – одна строка»: за вечер успевают сыграть несколько партий, и ведущего можно менять каждый круг.</p>
+
+  <h2 id="bochonki">Как сделать бочонки своими руками</h2>
+  <ol>
+    <li>Распечатайте лист «Бочонки 1–90» из раздела ниже или скачайте его из генератора.</li>
+    <li>Наклейте лист на тонкий картон от коробки или обложку старой тетради.</li>
+    <li>Вырежьте кружки по контуру и сложите в тканевый мешочек или непрозрачную банку.</li>
+    <li>Если хотите более плотные фишки, приклейте номера на деревянные кругляши или пластиковые крышки одинакового размера.</li>
+  </ol>
+
+  <h2 id="veroyatnost">Вероятность: кто чаще выигрывает</h2>
+  <p>Пусть за столом 10 игроков, и у каждого по одной карточке. Все карточки равноценны, значит шанс выиграть у Коли равен 1 : 10 = 0,1 = 10%.</p>
+  <p>Теперь за тем же столом Коля взял 3 карточки, а у остальных 9 игроков осталось по одной. Всего на столе 12 карточек. Шанс Коли закрыть ряд первым равен 3 : 12 = 1 : 4 = 25%. Он вырос в 2,5 раза по сравнению с одной карточкой среди десяти.</p>
+
+  <h2 id="spory">Где обычно спорят за столом</h2>
+  <ul>
+    <li><b>Не успел закрыть число.</b> Если ведущий уже достал следующий бочонок, игрок всё равно может закрыть пропущенное число – оно ведь на доске.</li>
+    <li><b>Крикнули «Лото!» двое сразу.</b> Проверьте обе карточки. Если условия закрыты честно у обоих, объявляют ничью.</li>
+    <li><b>Пустые клетки.</b> Закрывают только числа. Пустая клетка в строке не считается закрытой.</li>
+    <li><b>Ошибка ведущего.</b> Всегда выкладывайте вышедшие бочонки на доску от 1 до 90, чтобы спор решился за секунду.</li>
+  </ul>
+
+  <h2 id="listy">Листы А4 для печати</h2>
+  <p>Семь готовых наборов: 24 карточки русского лото, числа для вырезания 1–90, лото-цифры для малышей, таблица умножения, сложение до 20, буквы, фигуры и цвета.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="loto-kartochki-24"><a href="loto-kartochki-24.pdf" download><img src="loto-kartochki-24.webp" width="480" height="679" alt="24 карточки русского лото 3 × 9: восемь листов А4, по три крупные карточки на каждом листе" loading="lazy"><span>24 карточки русского лото</span></a></li>
+    <li id="loto-bochonki-90"><a href="loto-bochonki-90.pdf" download><img src="loto-bochonki-90.webp" width="480" height="679" alt="Бочонки лото 1–90 для вырезания: два листа А4 с круглыми фишками от 1 до 90" loading="lazy"><span>Числа 1–90 для вырезания</span></a></li>
+    <li id="loto-cifry-1-10"><a href="loto-cifry-1-10.pdf" download><img src="loto-cifry-1-10.webp" width="480" height="679" alt="Лото-цифры для малышей 1–10: карточки с точками и цифрами от 1 до 10 и жетоны для вырезания" loading="lazy"><span>Лото для малышей 1–10</span></a></li>
+    <li id="loto-tablica-umnozheniya"><a href="loto-tablica-umnozheniya.pdf" download><img src="loto-tablica-umnozheniya.webp" width="480" height="679" alt="Лото «Таблица умножения»: четыре карточки с ответами и карточки ведущего с примерами умножения" loading="lazy"><span>Лото по таблице умножения</span></a></li>
+    <li id="loto-slozhenie-20"><a href="loto-slozhenie-20.pdf" download><img src="loto-slozhenie-20.webp" width="480" height="679" alt="Лото «Сложение до 20»: четыре карточки с суммами и карточки ведущего с примерами до 20" loading="lazy"><span>Лото на сложение до 20</span></a></li>
+    <li id="loto-bukvy"><a href="loto-bukvy.pdf" download><img src="loto-bukvy.webp" width="480" height="679" alt="Лото «Буквы»: карточки с русскими буквами и 24 круглые фишки для вырезания" loading="lazy"><span>Лото с буквами для чтения</span></a></li>
+    <li id="loto-figury-cveta"><a href="loto-figury-cveta.pdf" download><img src="loto-figury-cveta.webp" width="480" height="679" alt="Лото «Фигуры и цвета»: карточки с цветными геометрическими фигурами и фишки ведущего" loading="lazy"><span>Лото с фигурами и цветами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько чисел в одной карточке русского лото?</h3>
+  <p>Ровно 15: по 5 чисел в каждой из трёх строк. Остальные 12 клеток пустые.</p>
+  <h3>Сколько бочонков в классическом наборе?</h3>
+  <p>90 бочонков с числами от 1 до 90.</p>
+  <h3>Почему в первом столбце 9 чисел, а в последнем 11?</h3>
+  <p>В первом стоят 1–9 (9 чисел), со второго по восьмой – по 10 чисел (10–19, …, 70–79), а в девятом – от 80 до 90 включительно (11 чисел).</p>
+  <h3>Зачем нужен номер комплекта?</h3>
+  <p>Один и тот же номер всегда собирает одинаковые карточки. Если потерялась одна карточка, её легко перепечатать.</p>
+  <h3>Можно ли играть без интернета?</h3>
+  <p>Да, если распечатать листы А4 заранее. Для ведущего в браузере интернет после открытия страницы не нужен.</p>
+  <h3>Озвучивание голосом работает везде?</h3>
+  <p>Оно использует встроенный голос браузера (speechSynthesis). Если на устройстве нет русского голоса, бочонки просто показываются на экране.</p>
+
+  <p>Рядом: <a href="../domino/">домино</a>, <a href="../tablica-umnozheniya/">таблица умножения</a>, <a href="../sostav-chisla/">состав числа</a>, <a href="../generator-sluchaynyh-chisel/">генератор случайных чисел</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу друзьям или родителям класса.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/loto-stranica.js"></script>
+</body>
+</html>

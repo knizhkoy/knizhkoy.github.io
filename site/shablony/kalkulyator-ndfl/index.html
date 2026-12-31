@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор НДФЛ 2026–2027: зарплата и вычеты | Книжкой</title>
+<meta name="description" content="Рассчитайте НДФЛ с зарплаты по месяцам, начисление по сумме на руки, вычеты на детей, возврат налога за лечение, обучение и жильё, налог с продажи и аренды.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ndfl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ndfl/">
+<meta property="og:title" content="Калькулятор НДФЛ 2026–2027: зарплата и вычеты">
+<meta property="og:description" content="Рассчитайте НДФЛ с зарплаты по месяцам, начисление по сумме на руки, вычеты на детей, возврат налога за лечение, обучение и жильё, налог с продажи и аренды.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-ndfl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор НДФЛ 2026–2027: налог с зарплаты и вычеты","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-ndfl/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор НДФЛ 2026–2027: налог с зарплаты и вычеты</h1>
+  <p>НДФЛ – налог на доходы физических лиц. Рассчитайте, сколько получите на руки, какую сумму налога сбережёт вычет или сколько можно вернуть. Расчёт примерный, точный делает бухгалтерия или ФНС.</p>
+  <p class="sk-formula">На руки = начислено − НДФЛ</p>
+  <p>Сразу к нужному: <a href="#zarplata">зарплата</a>, <a href="#deti">детские вычеты</a>, <a href="#vozvrat">вернуть налог</a>, <a href="#drugie">другие доходы</a>, <a href="#stavki">ставки</a>, <a href="#listy">листы для печати</a>.</p>
+<div id="ndfl">
+<div class="sostav"><label>Год получения дохода<select id="nl-year"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+<p id="nl-year-note" role="status"></p>
+  <p>Расчёт для налоговых резидентов РФ. Особые налоговые базы, например северные надбавки, не входят в этот расчёт. Суммы не отправляются и не сохраняются.</p></div>
+  <h2 id="zarplata">НДФЛ с зарплаты по месяцам</h2>
+<div class="sostav"><div class="ndfl-fields"><label>Что известно<select id="nl-mode"><option value="gross">Начислено</option><option value="net">На руки</option></select></label><label>Сумма за месяц, руб.<input type="text" id="nl-salary" value="100000" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>
+  <p>Одинаковая зарплата каждый месяц, один работодатель, без вычетов. В обратном расчёте сумма на руки одинакова весь год, а начисление может меняться.</p>
+<div class="sostav-otvet" id="nl-salary-result" role="status">На руки за первый месяц: 87 000 руб.</div></div>
+  <h2 id="deti">Вычеты на детей</h2>
+<div class="sostav"><div class="ndfl-fields"><label>Начислено за месяц, руб.<input type="text" id="nl-child-income" value="50000" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Всего детей, включая взрослых<input type="text" id="nl-child-count" value="2" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Номера детей с правом на вычет<input type="text" id="nl-child-orders" value="1 2" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Номера детей с правом на вычет по инвалидности<input type="text" id="nl-child-disabled" value="" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>
+<label class="ndfl-check"><input type="checkbox" id="nl-child-double">Есть подтверждённое право на двойной вычет для всех указанных детей</label>
+  <p>Номер – по очередности рождения, от старшего к младшему. Например, если старший уже взрослый, а вычет положен только на второго, укажите 2. Расчёт для постоянной зарплаты, права на вычет весь год и отсутствия других доходов.</p>
+<div class="sostav-otvet" id="nl-child-result" role="status">Экономия НДФЛ за год: 4 914 руб.</div></div>
+  <h2 id="vozvrat">Сколько НДФЛ можно вернуть</h2>
+<div class="sostav">  <p>Укажите облагаемую основную базу за год после уже применённых вычетов и уплаченный по ней налог. Расходы должны давать право на вычет. Это расчёт по основной базе, без распределения вычетов между другими видами доходов. Для жилья и кредитов с 01.01.2014. При более ранней покупке уточните правила отдельно.</p>
+<div class="ndfl-fields"><label>Годовая база до новых вычетов, руб.<input type="text" id="nl-base" value="1200000" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Фактически уплачено НДФЛ с этой базы, руб.<input type="text" id="nl-paid" value="156000" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>
+<h3>Покупка жилья и ипотека</h3>
+<div class="ndfl-fields"><label>Неиспользованные расходы на жильё, руб.<input type="text" id="nl-buy" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Ранее использованная сумма вычета на жильё, руб.<input type="text" id="nl-buy-used" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Неиспользованные уплаченные проценты, руб.<input type="text" id="nl-interest" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Ранее использованная сумма вычета по процентам, руб.<input type="text" id="nl-interest-used" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>
+<h3>Лечение, обучение, спорт</h3>
+<div class="ndfl-fields"><label>Обычное лечение, руб.<input type="text" id="nl-med" value="30000" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Своё обучение, руб.<input type="text" id="nl-study" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Спортивные услуги, руб.<input type="text" id="nl-sport" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Другие уже использованные социальные вычеты за год, руб.<input type="text" id="nl-other-social" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Дорогостоящее лечение по перечню, руб.<input type="text" id="nl-expensive" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Очное обучение одного ребёнка, руб.<input type="text" id="nl-study-child" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Вычет на этого ребёнка, уже использованный обоими родителями, руб.<input type="text" id="nl-study-child-used" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>
+<div class="sostav-otvet" id="nl-refund-result" role="status"></div></div>
+  <h2 id="drugie">Налог с продажи имущества и сдачи жилья</h2>
+<div class="sostav"><label>Вид дохода<select id="nl-other-type"><option value="flat">Продажа квартиры</option><option value="car">Продажа машины</option><option value="rent">Сдача жилья</option></select></label>
+<div id="nl-sale-fields"><div class="ndfl-fields"><label>Цена продажи, руб.<input type="text" id="nl-sale-price" value="3500000" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Полных лет владения<input type="text" id="nl-term" value="2" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Подтверждённые расходы на покупку, руб.<input type="text" id="nl-expenses" value="2500000" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Уже использованный фиксированный вычет за год, руб.<input type="text" id="nl-sale-used" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label></div><div id="nl-flat-fields"><div class="ndfl-fields"><label>Минимальный срок<select id="nl-flat-term"><option value="5">5 лет – общее правило</option><option value="3">3 года – есть законное основание</option></select></label><label>Кадастровая стоимость на 1 января года продажи, руб.<input type="text" id="nl-kadastr" value="4000000" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Кадастровый коэффициент вашего региона<input type="text" id="nl-coef" value="0,7" inputmode="decimal" maxlength="18" autocomplete="off"></label></div><label class="ndfl-check"><input type="checkbox" id="nl-exempt">Право на иное освобождение от НДФЛ подтверждено</label>  <p>Коэффициент 0,7 – федеральное значение; регион может установить от 0 до 1. Уточните его на сайте ФНС по месту учёта. Если кадастровая стоимость на 1 января не определена, укажите 0.</p></div></div><div id="nl-rent-fields" hidden><div class="ndfl-fields"><label>Доход от аренды за месяц, руб.<input type="text" id="nl-rent-income" value="40000" inputmode="decimal" maxlength="18" autocomplete="off"></label><label>Число месяцев сдачи<input type="text" id="nl-rent-months" value="12" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>  <p>Расчёт НДФЛ, не налога самозанятого.</p></div>
+<label>Прочая облагаемая база для этой шкалы за год, руб.<input type="text" id="nl-add-base" value="0" inputmode="decimal" maxlength="18" autocomplete="off"></label>
+<p id="nl-add-note" class="hint"></p>
+<div class="sostav-otvet" id="nl-other-result" role="status"></div>
+  <p>При продаже используется более выгодный из двух допустимых вариантов: подтверждённые расходы или остаток фиксированного вычета. Минимальный срок для автомобиля – 3 года. Для жилья – 5 лет, в отдельных случаях 3 года (наследство, дар от близкого родственника, приватизация, рента, единственное жильё при выполнении условий). Срок и льготы проверьте по документам.</p></div>
+<div class="sostav"><p><button type="button" class="btn primary" id="nl-pdf">Скачать лист с расчётом</button></p><p id="nl-pdf-status" role="status"></p>
+  <p>PDF включает все заполненные помощники.</p></div>
+</div>
+  <h2 id="procent">Как посчитать 13 % от суммы</h2>
+  <p>Начислено 50 000 руб. Налог = 50 000 · 0,13 = 6 500 руб. На руки = 50 000 − 6 500 = 43 500 руб.</p>
+  <p>Если на руки 87 000 руб. при ставке 13 % и без вычетов, начислено = 87 000 : 0,87 = 100 000 руб. При округлении налога возможны два соседних начисления.</p>
+  <h2 id="stavki">Ступени НДФЛ в 2026 и 2027 годах</h2>
+  <p>Ставка применяется только к части базы выше предыдущего порога. Пять ступеней основной шкалы действуют с 01.01.2025.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Годовая база, руб.</th><th>Ставка</th></tr></thead>
+    <tbody>
+      <tr><td>до 2 400 000 включительно</td><td>13 %</td></tr>
+      <tr><td>свыше 2 400 000 до 5 000 000</td><td>15 %</td></tr>
+      <tr><td>свыше 5 000 000 до 20 000 000</td><td>18 %</td></tr>
+      <tr><td>свыше 20 000 000 до 50 000 000</td><td>20 %</td></tr>
+      <tr><td>свыше 50 000 000</td><td>22 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Например, с 3 млн руб. налог: 2,4 млн · 13 % + 600 000 · 15 % = 402 000 руб. НДФЛ округляют до полных рублей: менее 50 копеек отбрасывают, от 50 копеек округляют вверх.</p>
+  <p>В 2026 году продажа имущества, проценты по вкладам и ряд других доходов образуют отдельную совокупность баз со ставками 13 % до 2,4 млн и 15 % выше. С 01.01.2027 эти доходы включаются в общую пятиступенчатую шкалу (Федеральный закон от 30.11.2026 № 363-ФЗ). Налоговый агент может считать только свои выплаты, а ФНС пересчитает общий налог.</p>
+  <h2 id="detskie">Стандартные вычеты на детей</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Ребёнок</th><th>Вычет за месяц</th></tr></thead>
+    <tbody>
+      <tr><td>Первый</td><td>1 400 руб.</td></tr>
+      <tr><td>Второй</td><td>2 800 руб.</td></tr>
+      <tr><td>Третий и следующие</td><td>6 000 руб.</td></tr>
+      <tr><td>Дополнительно при праве на вычет по инвалидности</td><td>12 000 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Предел дохода – 450 000 руб. с начала года. В месяце превышения вычет прекращается. Вычет полагается на детей до 18 лет, при очном обучении – до 24 лет; есть отдельные условия для недееспособных детей. Очерёдность учитывает и взрослых детей. Двойной размер предоставляется при выполнении требований закона.</p>
+  <h2 id="social">Лечение, обучение и спорт</h2>
+  <p>Общий предел социальных вычетов – 150 000 руб. расходов в год. В него входят обычное лечение, обучение взрослых, спорт и некоторые другие расходы. Обучение ребёнка – отдельно не более 110 000 руб. в год на ребёнка на обоих родителей. Дорогостоящее лечение по официальному перечню не ограничено этим пределом.</p>
+  <p>При ставке 13 % возврат с вычета 150 000 руб. составит 19 500 руб., если хватает налога. Для расходов с 01.01.2024 действуют увеличенные лимиты.</p>
+  <h2 id="zhilyo">Покупка жилья и ипотека</h2>
+  <p>Предел расходов для вычета на покупку жилья – 2 млн руб., по фактически уплаченным ипотечным процентам – 3 млн руб. для кредитов с 01.01.2014. При ставке 13 % это 260 000 и 390 000 руб. соответственно. При более высокой ставке расчёт возврата может отличаться. Остаток имущественного вычета можно перенести на другие годы.</p>
+  <h2 id="sroki">Когда подавать 3-НДФЛ</h2>
+  <p>При обязанности отчитаться о доходах за 2026 год декларация подаётся не позднее 30.04.2027, налог уплачивается не позднее 15.07.2027. За 2027 год общий срок по НК РФ – 30.04.2028, срок уплаты – 15.07.2028. Если последний день нерабочий, срок сдвигается на следующий рабочий день. Точный календарь 2028 года уточните на сайте ФНС. Если декларация нужна только для вычета, срок 30 апреля не действует.</p>
+  <h2 id="nerezidenty">Нерезиденты</h2>
+  <p>Для налоговых нерезидентов обычно действует ставка 30 %, но для отдельных доходов и категорий лиц предусмотрены другие ставки; этот расчёт только для резидентов.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Применяют повышенную ставку ко всей зарплате, а не к превышению порога.</li>
+    <li>Путают сумму вычета и сумму возврата.</li>
+    <li>Считают, что можно вернуть больше уплаченного налога.</li>
+    <li>Вычитают из цены продажи сразу и расходы, и фиксированный вычет.</li>
+    <li>Не учитывают кадастровую стоимость и региональный коэффициент при продаже квартиры.</li>
+  </ul>
+  <h2 id="zadachi">Задачи по финансовой грамотности для 8–11 классов</h2>
+<h3>Задача 1</h3>  <p>Коля получил начисление 40 000 руб. Сколько получится на руки при ставке 13 %?</p>  <p>Решение: 40 000 · 13 : 100 = 5 200 руб. налога. На руки: 40 000 − 5 200 = 34 800 руб.</p>
+<h3>Задача 2</h3>  <p>Лена получила за год 3 млн руб. Какой НДФЛ без вычетов?</p>  <p>Решение: 2 400 000 · 13 : 100 = 312 000 руб.; 600 000 · 15 : 100 = 90 000 руб. Всего: 402 000 руб.</p>
+<h3>Задача 3</h3>  <p>Петя потратил на обычное лечение и спорт 200 000 руб. Какой возврат при ставке 13 %, если налог уплачен полностью?</p>  <p>Решение: Предел вычета – 150 000 руб. 150 000 · 13 : 100 = 19 500 руб.</p>
+<h3>Задача 4</h3>  <p>Оля продала машину за 620 000 руб. раньше трёх лет владения в 2026 году. Расходов нет, доходов этой группы больше нет. Какой налог после вычета?</p>  <p>Решение: 620 000 − 250 000 = 370 000 руб. 370 000 · 13 : 100 = 48 100 руб.</p>
+  <h2 id="listy">Листы А4: памятки и задачи по НДФЛ</h2>
+  <p>Памятка о ставках, таблица зарплат, список документов для вычета и четыре задачи с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-ndfl-pamyatka"><a href="kalkulyator-ndfl-pamyatka.pdf" download><img src="kalkulyator-ndfl-pamyatka.webp" width="480" height="679" alt="НДФЛ: ставки и вычеты 2026–2027: Пять ступеней налога и пределы вычетов" loading="lazy"><span>Памятка по НДФЛ</span></a></li>
+    <li id="kalkulyator-ndfl-tablica"><a href="kalkulyator-ndfl-tablica.pdf" download><img src="kalkulyator-ndfl-tablica.webp" width="480" height="679" alt="Начислено и на руки: таблица: Суммы при ставке 13 процентов" loading="lazy"><span>Таблица зарплат от 20 до 300 тысяч</span></a></li>
+    <li id="kalkulyator-ndfl-dokumenty"><a href="kalkulyator-ndfl-dokumenty.pdf" download><img src="kalkulyator-ndfl-dokumenty.webp" width="480" height="679" alt="Документы для налогового вычета: Девять пунктов с полями для отметки" loading="lazy"><span>Бланк со списком документов</span></a></li>
+    <li id="kalkulyator-ndfl-zadachi"><a href="kalkulyator-ndfl-zadachi.pdf" download><img src="kalkulyator-ndfl-zadachi.webp" width="480" height="679" alt="НДФЛ: задачи с решениями: Зарплата, прогрессия, вычет и продажа" loading="lazy"><span>Четыре задачи с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>НДФЛ всегда равен 13 %?</h3>
+  <p>Нет. Основная шкала содержит пять ступеней.</p>
+  <h3>С какого месяца повышается ставка?</h3>
+  <p>С месяца, в котором накопленная налоговая база превысит порог.</p>
+  <h3>Вычет – это деньги на руки?</h3>
+  <p>Нет. Он уменьшает базу налога.</p>
+  <h3>Вернут ли весь вычет за квартиру сразу?</h3>
+  <p>Только в пределах налога и подходящей базы за год; остаток можно перенести.</p>
+  <h3>Всегда ли платят налог при продаже машины?</h3>
+  <p>Нет, например при владении не менее трёх лет.</p>
+  <h3>Где сверить расчёт?</h3>
+  <p>На сайте ФНС России: nalog.gov.ru или у бухгалтера.</p>
+  <p>Рядом: <a href="../procenty/">Проценты</a>, <a href="../kalkulyator-nds/">Калькулятор НДС</a>, <a href="../kreditnyy-kalkulyator/">Кредитный калькулятор</a>.</p>
+  <div class="cta">
+    <p>Поделитесь страницей с тем, кто хочет посчитать налог.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/ndfl-stranica.js"></script>
+</body>
+</html>

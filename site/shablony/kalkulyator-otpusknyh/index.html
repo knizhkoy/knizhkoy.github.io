@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор отпускных 2026–2027: расчёт онлайн | Книжкой</title>
+<meta name="description" content="Рассчитайте отпускные в 2026 и 2027 году: средний дневной заработок, НДФЛ, даты выплаты и выхода. Накопленные дни отпуска, сравнение месяцев, PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-otpusknyh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-otpusknyh/">
+<meta property="og:title" content="Калькулятор отпускных 2026–2027: расчёт онлайн">
+<meta property="og:description" content="Рассчитайте отпускные в 2026 и 2027 году: средний дневной заработок, НДФЛ, даты выплаты и выхода. Накопленные дни отпуска, сравнение месяцев, PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-otpusknyh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор отпускных 2026–2027: сколько заплатят за отпуск","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-otpusknyh/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор отпускных 2026–2027: сколько заплатят за отпуск</h1>
+  <p>Посчитайте средний заработок, отпускные, НДФЛ и остаток дней отпуска. Расчёт примерный, точный делает бухгалтерия. Введённые суммы никуда не отправляются.</p>
+  <p class="sk-formula">Отпускные = средний дневной заработок · оплачиваемые дни отпуска.</p>
+  <p>Сразу к нужному: <a href="#otpusk">калькулятор</a>, <a href="#stazh">накопленные дни</a>, <a href="#mesyacy">сравнение месяцев</a>, <a href="#formula">формулы</a>, <a href="#listy">листы</a>.</p>
+<div id="otpusk" class="ym-hide-content ym-disable-keys">
+  <div class="sostav">
+<div class="sostav-vybor"><label>Начало отпуска<input type="date" id="ot-start" value="2027-07-01"></label><label>Дней отпуска <input id="ot-days" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="14" inputmode="decimal"></label></div><label>Дата приёма (если работаете менее года)<input type="date" id="ot-hire" value=""></label>
+  <p>Расчётный период – 12 календарных месяцев перед месяцем отпуска или период после приёма.</p>
+<label>Заработок <select id="ot-mode"><option value="same" selected>Одна сумма за каждый месяц</option><option value="monthly">По месяцам</option></select></label>
+<div id="ot-salary-label"><label>Учитываемый заработок в месяц, руб. <input id="ot-salary" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60000" inputmode="decimal"></label></div>
+  <p>Вводите начисленные суммы до НДФЛ, без больничных, прошлых отпускных и других исключаемых выплат. При неполном месяце укажите фактическую сумму отдельно. Премию за фактически отработанное время не вводите дважды.</p>
+<details id="ot-details"><summary>По месяцам: заработок, премии, исключаемые дни</summary><table class="sheets otpusk-months"><tbody id="ot-rows"></tbody></table></details>
+<label>Годовая премия за предыдущий год, учтённая сумма <input id="ot-annual" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label>
+  <p>Если период отработан не полностью, укажите часть премии, которую учитывает бухгалтерия.</p>
+<label class="otpusk-check"><input type="checkbox" id="ot-raise"> <span>Оклады повышены всем работникам организации или подразделения</span></label>
+<div id="ot-raise-fields" hidden><label>Месяц повышения<input type="month" id="ot-raise-month" value="2027-01"></label><div class="sostav-vybor"><label>Прежний оклад, руб. <input id="ot-old" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60000" inputmode="decimal"></label><label>Новый оклад, руб. <input id="ot-new" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="66000" inputmode="decimal"></label></div><p>При одном общем повышении пересчитываем оклад до месяца повышения. Месячные и годовые премии в фиксированной сумме не индексируем. Если повышение было в середине месяца или во время отпуска, расчёт уточняет бухгалтерия.</p></div>
+<label class="otpusk-check"><input type="checkbox" id="ot-minimum"> <span>Полностью выполнена норма труда и рабочего времени: проверить минимум по МРОТ</span></label>
+  <p>Федеральный МРОТ: с 01.01.2026 – 27 093 руб., с 01.01.2027 – 28 935 руб.</p>
+<label>Год получения отпускных <select id="ot-tax-year"><option value="auto" selected>По расчётному сроку выплаты</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option></select></label>
+<label>Налоговая база с начала года до выплаты, руб. <input id="ot-base" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label>
+  <p>НДФЛ для налогового резидента по обычной шкале трудовых доходов. Укажите базу после вычетов у работодателя, который платит отпускные. Если деньги получены раньше срока, выберите фактический год получения.</p>
+    <div id="ot-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+<button type="button" class="btn primary" id="ot-pdf">Скачать лист с расчётом</button><p id="ot-note" role="status"></p>
+  </div>
+  <h2 id="stazh">Сколько дней отпуска накопилось</h2>
+  <p>Обычный основной отпуск – 28 календарных дней за рабочий год. Полный месяц даёт 28 : 12 ≈ 2,33 дня; остаток в 15 дней и больше считаем полным месяцем.</p>
+  <div class="sostav">
+<div class="sostav-vybor"><label>Дата приёма<input type="date" id="ot-hire2" value="2026-01-01"></label><label>Стаж по дату включительно<input type="date" id="ot-asof" value="2026-12-31"></label></div>
+<label>Дней отпуска за рабочий год <input id="ot-annual-days" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="28" inputmode="decimal"></label>
+<label>Использовано дней <input id="ot-used" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="14" inputmode="decimal"></label>
+<label>Дни, не входящие в отпускной стаж <input id="ot-ex-staj" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label>
+<label>Средний дневной заработок для компенсации, руб. <input id="ot-avg" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="2000" inputmode="decimal"></label>
+    <div id="ot-saldo" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+  <p>Расчёт компенсации показан для обычного случая увольнения; полный отпуск за 11 месяцев. Особые основания и исключения проверяет бухгалтерия.</p>
+  </div>
+  <h2 id="mesyacy">Сколько денег даёт отпуск в каждом месяце</h2>
+  <p>Пятидневная рабочая неделя, одинаковый оклад, отпуск с первого рабочего дня месяца. Сравниваем начисления до НДФЛ, без премий.</p>
+  <div class="sostav">
+<label>Год <select id="ot-year"><option value="2026">2026</option><option value="2027" selected>2027</option></select></label>
+<label>Оклад, руб. <input id="ot-oklad" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="60000" inputmode="decimal"></label>
+<label>Дней отпуска (1–14) <input id="ot-compare-days" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="7" inputmode="decimal"></label>
+    <div id="ot-compare-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+  </div>
+</div>
+  <h2 id="formula">Формула отпускных</h2>
+  <p>Пусть оклад 60 000 руб. в месяц, все 12 месяцев отработаны, отпуск на 14 дней.</p>
+  <p class="sk-formula">60 000 · 12 : (12 · 29,3) ≈ 2 047,78 руб.<br>60 000 · 12 : (12 · 29,3) · 14 ≈ 28 668,94 руб.</p>
+  <p>Промежуточный результат не округляем. НДФЛ при базе с начала года 0 равен 3 727,00 руб., на руки – 24 941,94 руб.</p>
+  <h2 id="nepolnyy">Неполный месяц</h2>
+  <p>Расчётные дни = 29,3 : календарные дни месяца · календарные дни, приходящиеся на отработанное время. Например, в июне 15 учитываемых дней: 29,3 : 30 · 15 = 14,65.</p>
+  <h2 id="zarabotok">Что входит в заработок</h2>
+  <ul>
+    <li>Оклад за отработанное время и выплаты по системе оплаты труда.</li>
+    <li>Учитываемые месячные премии и премии за предыдущий календарный год.</li>
+    <li>Не включают больничные, отпускные и выплаты за исключаемое время, материальную помощь и другие социальные выплаты.</li>
+  </ul>
+  <h2 id="prazdniki">Праздники в отпуске</h2>
+  <p>Нерабочие праздничные дни по статье 112 ТК РФ не входят в оплачиваемые дни ежегодного отпуска. Обычные выходные и перенесённые выходные входят. Поэтому дата окончания отпуска может сдвинуться.</p>
+  <h2 id="vyplata">Когда выплачивают отпускные</h2>
+  <p>По общему правилу не позднее чем за три календарных дня до начала отпуска. Считаем три полных дня между выплатой и началом; если срок приходится на выходной, берём предшествующий рабочий день по пятидневке.</p>
+  <h2 id="zarplata">Отпуск и зарплата в том же месяце</h2>
+  <p>При окладе зарплата за отработанную часть месяца = оклад : рабочие дни месяца · отработанные рабочие дни. К ней прибавляются отпускные за оплачиваемые календарные дни.</p>
+  <h2 id="stazh-pravila">Стаж для отпуска</h2>
+  <p>Рабочий год начинается со дня приёма. В стаж входят фактическая работа и ежегодный оплачиваемый отпуск. У отпуска без сохранения зарплаты в стаж входит не более 14 календарных дней за рабочий год; отпуск по уходу за ребёнком не входит.</p>
+  <h2 id="kompensaciya">Компенсация</h2>
+  <p>При увольнении компенсируются неиспользованные дни ежегодного отпуска. Расчёт: средний дневной заработок · дни компенсации. Для стажа от 11 месяцев в случаях по Правилам № 169 рассчитывается полная компенсация.</p>
+  <h2 id="menshe">Отпуск меньше 14 дней</h2>
+  <p>По соглашению с работодателем отпуск можно делить на части. Одна часть должна быть не меньше 14 календарных дней. Другие части могут быть короче.</p>
+  <h2 id="nalog">НДФЛ с отпускных</h2>
+  <p>В 2026 и 2027 годах для обычных трудовых доходов резидентов применяется прогрессивная шкала. Повышенная ставка действует только на часть базы сверх порога.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets otpusk-nalog">
+    <thead><tr><th>Годовая база, руб.</th><th>Ставка</th></tr></thead>
+    <tbody>
+      <tr><td>До 2,4 млн включительно</td><td>13 %</td></tr>
+      <tr><td>Свыше 2,4 до 5 млн</td><td>15 %</td></tr>
+      <tr><td>Свыше 5 до 20 млн</td><td>18 %</td></tr>
+      <tr><td>Свыше 20 до 50 млн</td><td>20 %</td></tr>
+      <tr><td>Свыше 50 млн</td><td>22 %</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Делят на число рабочих дней вместо 29,3 для полного месяца.</li>
+    <li>Включают больничные и отпускные прошлых месяцев.</li>
+    <li>Считают перенесённый выходной нерабочим праздничным днём.</li>
+    <li>Округляют средний заработок до расчёта всей суммы.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, бланк расчёта, график отпусков и календарь на 2027 год.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-otpusknyh-pamyatka"><a href="kalkulyator-otpusknyh-pamyatka.pdf" download><img src="kalkulyator-otpusknyh-pamyatka.webp" width="480" height="679" alt="Памятка расчёта отпускных: Формулы полных и неполных месяцев, отпуск и праздники" loading="lazy"><span>Памятка по отпускным</span></a></li>
+    <li id="kalkulyator-otpusknyh-blank"><a href="kalkulyator-otpusknyh-blank.pdf" download><img src="kalkulyator-otpusknyh-blank.webp" width="480" height="679" alt="Бланк расчёта отпускных по месяцам: Двенадцать строк заработка и поля для итога" loading="lazy"><span>Бланк расчёта</span></a></li>
+    <li id="kalkulyator-otpusknyh-grafik"><a href="kalkulyator-otpusknyh-grafik.pdf" download><img src="kalkulyator-otpusknyh-grafik.webp" width="480" height="679" alt="График отпусков на год для семьи и отдела: Пустая таблица из двенадцати строк дат" loading="lazy"><span>График отпусков</span></a></li>
+    <li id="kalkulyator-otpusknyh-kalendar"><a href="kalkulyator-otpusknyh-kalendar.pdf" download><img src="kalkulyator-otpusknyh-kalendar.webp" width="480" height="679" alt="Календарь отпусков 2027 с праздничными днями: Два листа с календарными сетками 2027 и строками отпуска" loading="lazy"><span>Календарь 2027, 2 листа</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему отпускные отличаются от оклада?</h3>
+  <p>Отпускные считаются по среднему заработку, а оклад – по рабочим дням.</p>
+  <h3>Оплачиваются ли суббота и воскресенье?</h3>
+  <p>Да, если это дни ежегодного отпуска и они не являются нерабочими праздничными днями.</p>
+  <h3>Учитывается ли больничный?</h3>
+  <p>Нет, больничные выплаты и соответствующее время исключаются.</p>
+  <h3>Как посчитать при приёме в этом месяце?</h3>
+  <p>Введите дату приёма и фактический учитываемый заработок.</p>
+  <h3>Почему НДФЛ отличается от расчёта?</h3>
+  <p>У работодателя могут быть другие данные о налоговой базе и вычетах.</p>
+  <h3>Когда выйду на работу после отпуска?</h3>
+  <p>Проверьте дату по своему графику; расчёт использует федеральную пятидневку.</p>
+  <h2 id="istochniki">Источники</h2>
+  <ul>
+    <li><a href="https://sfr.gov.ru/order/temporary_disability/government_resolutions/~12292">Постановление Правительства РФ от 24.04.2025 № 540</a></li>
+    <li><a href="https://epp.genproc.gov.ru/ru/proc_77/activity/legal-education/about-law/e8773309/">Производственный календарь 2027, прокуратура Москвы</a></li>
+    <li><a href="https://www.nalog.gov.ru/rn64/news/activities_fts/16639359/">ФНС: НДФЛ в 2026 году</a></li>
+    <li><a href="https://www.nalog.gov.ru/html/sites/www.rn24.nalog.ru/nvkk/04-2026.pdf#page=3">ФНС: НДФЛ и МРОТ в 2027 году</a></li>
+  </ul>
+  <p>Рядом: <a href="../kalkulyator-stazha/">Калькулятор стажа</a>, <a href="../kalkulyator-dney/">Калькулятор дней</a>, <a href="../kalkulyator-nds/">Калькулятор НДС</a>.</p>
+  <div class="cta">
+    <p>Распечатайте лист расчёта и календарь.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/otpusk-stranica.js"></script>
+</body>
+</html>

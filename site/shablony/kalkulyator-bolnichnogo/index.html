@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор больничного 2026–2027 онлайн | Книжкой</title>
+<meta name="description" content="Рассчитайте пособие по больничному в 2026 и 2027 годах: средний заработок, страховой стаж, МРОТ, уход за ребёнком, налог и кто заплатит. PDF с расчётом.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-bolnichnogo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-bolnichnogo/">
+<meta property="og:title" content="Калькулятор больничного 2026–2027 онлайн">
+<meta property="og:description" content="Рассчитайте пособие по больничному в 2026 и 2027 годах: средний заработок, страховой стаж, МРОТ, уход за ребёнком, налог и кто заплатит. PDF с расчётом.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-bolnichnogo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор больничного 2026–2027","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-bolnichnogo/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор больничного 2026–2027</h1>
+
+  <p>Укажите даты больничного, заработок за два предыдущих года и страховой стаж. Получите примерную сумму до и после НДФЛ. Точный расчёт делают бухгалтерия и Социальный фонд (СФР).</p>
+
+<p class="sk-formula">Средний заработок за день · процент по правилам · число оплачиваемых дней</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать больничный</a>, <a href="#stazh">страховой стаж</a>, <a href="#uhod">уход за ребёнком</a>, <a href="#mrot">минимум</a>, <a href="#limity">лимиты</a>, <a href="#listy">листы</a>.</p>
+
+<div id="boln" class="ym-hide-content ym-disable-keys">
+
+  <h2 id="kalkulyator">Сколько заплатят по больничному</h2>
+  <div class="sostav">
+<div class="sk-dva"><label>Год начала болезни <select id="bl-year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label><label>Причина <select id="bl-type"><option value="self" selected>Своя болезнь или бытовая травма</option><option value="child">Уход за ребёнком</option></select></label></div>
+<div class="sk-dva"><label>Начало (ДД.ММ.ГГГГ) <input id="bl-start" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10.03.2026"></label><label>Окончание (ДД.ММ.ГГГГ) <input id="bl-end" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="16.03.2026"></label></div>
+<div class="sk-dva"><label><span id="bl-label1">Заработок за 2024 год, руб.</span> <input id="bl-earn1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="730000" inputmode="decimal"></label><label><span id="bl-label2">Заработок за 2025 год, руб.</span> <input id="bl-earn2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="730000" inputmode="decimal"></label></div>
+<label>Страховой стаж <select id="bl-stazh"><option value="short">Менее 6 месяцев</option><option value="low">От 6 месяцев до 5 лет</option><option value="mid" selected>От 5 до 8 лет</option><option value="high">8 лет и более</option></select></label>
+<div class="sk-dva"><label>Районный коэффициент <input id="bl-region" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label><label>Доля рабочего времени (1 – полная ставка, 0,5 – половина) <input id="bl-part" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="decimal"></label></div>
+<div id="bl-child-fields" hidden><h3>Уход за ребёнком</h3><div class="sk-dva"><label>Возраст в полных годах <input id="bl-age" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6" inputmode="decimal"></label><label>Вид лечения <select id="bl-kind"><option value="out" selected>Амбулаторно</option><option value="in">Стационар, совместное пребывание</option></select></label></div><label>Категория ЭЛН <select id="bl-special"><option value="usual" selected>Обычный случай</option><option value="list">Особый перечень, ребёнок до 7 лет</option><option value="disabled">Ребёнок с инвалидностью</option><option value="hiv">ВИЧ, совместное пребывание в стационаре</option><option value="unlimited">Поствакцинальное осложнение или онкология</option></select></label><label>Уже оплаченные дни ухода за этим ребёнком в году начала <input id="bl-usedDays" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label><div id="bl-list-field" hidden><label>Лимит по особому перечню с 2027 года (дней) <input id="bl-listLimit" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><p class="hint">Сверьте его со статьёй 6 закона № 255-ФЗ в редакции закона от 28.12.2026 № 427-ФЗ: <a href="https://publication.pravo.gov.ru/document/0001202612280061">официальный текст</a>. Точное значение по этому перечню на официальной странице СФР отдельно не подтверждено.</p></div></div>
+<details><summary>Налог: дополнительные данные</summary><p>Если знаете, укажите налогооблагаемый доход с начала года выплаты отдельно у каждого налогового агента. По умолчанию – 0, то есть начальная ставка 13%.</p><div class="sk-dva"><label>Доход у работодателя, руб. <input id="bl-taxEmployerPrior" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label><label>Доход у СФР, руб. <input id="bl-taxSfrPrior" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div></details>
+<div id="bl-result" role="status" class="sostav-otvet"></div><button type="button" class="btn primary" id="bl-pdf">Скачать лист с расчётом (PDF)</button><p id="bl-pdf-status" role="status"></p>
+  </div>
+  <p>Для работника по трудовому договору, без вычетов, специальных ограничений по инвалидности, простоя и других особых случаев. Введённые суммы не отправляются и не сохраняются. Если выплата происходит в другом налоговом году, проверьте доходы этого года.</p>
+
+  <h2 id="stazh">Страховой стаж</h2>
+  <div class="sostav">
+  <p>Укажите подтверждённые периоды работы и других засчитываемых периодов. Совпадающие даты считаются один раз. Дата расчёта – начало болезни, день болезни не включается.</p>
+<label>Считать на дату (ДД.ММ.ГГГГ) <input id="bl-asof" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10.03.2026"></label>
+<div id="bl-periods"></div><button type="button" class="btn" id="bl-period-add">Добавить период</button><p id="bl-stage-result" role="status"></p><button type="button" class="btn" id="bl-stage-use">Подставить стаж в расчёт</button>
+  </div>
+
+  <h2 id="uhod">Уход за ребёнком: дни и проценты</h2>
+  <div class="sostav">
+<div class="sk-dva"><label>Год <select id="bl-c-year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label><label>Возраст ребёнка <input id="bl-c-age" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6" inputmode="decimal"></label></div>
+<label>Условия лечения <select id="bl-c-kind"><option value="out" selected>Амбулаторно</option><option value="in">Стационар, совместное пребывание</option></select></label>
+<label>Категория ЭЛН <select id="bl-c-special"><option value="usual" selected>Обычный случай</option><option value="list">Особый перечень, ребёнок до 7 лет</option><option value="disabled">Ребёнок с инвалидностью</option><option value="hiv">ВИЧ, совместное пребывание в стационаре</option><option value="unlimited">Поствакцинальное осложнение или онкология</option></select></label>
+<label>Страховой стаж <select id="bl-c-stazh"><option value="short">Менее 6 месяцев</option><option value="low">От 6 месяцев до 5 лет</option><option value="mid" selected>От 5 до 8 лет</option><option value="high">8 лет и более</option></select></label>
+<label>Уже оплаченные дни ухода в году <input id="bl-c-used" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label>
+<div id="bl-c-limit-field" hidden><label>Лимит по особому перечню с 2027 года <input id="bl-c-limit" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="" inputmode="decimal"></label><p class="hint">Введите значение из <a href="https://publication.pravo.gov.ru/document/0001202612280061">закона № 427-ФЗ</a>.</p></div><div id="bl-c-result" role="status" class="sostav-otvet"></div>
+  </div>
+
+</div>
+
+  <h2 id="formula">Как рассчитывают больничный</h2>
+  <p>Для болезни в 2026 году берут заработок за 2024 и 2025 годы, в 2027 – за 2025 и 2026. Учитывают только выплаты, на которые начисляли нужные страховые взносы, в пределах базы каждого года. В обычном случае делят сумму на 730.</p>
+  <p>Например, заработок 730 000 руб. за каждый из двух лет. Средний день = 2 000,00 руб., стаж 6 лет даёт 80%, 7 оплачиваемых дней. Начислено = 11 200,00 руб. Работодатель = 4 800,00 руб., СФР = 6 400,00 руб. При ставке НДФЛ 13% налог = 1 456,00 руб., на руки ≈ 9 744,00 руб.</p>
+
+  <h2 id="procent">Процент по страховому стажу</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Страховой стаж</th><th>Размер пособия</th></tr></thead>
+    <tbody>
+      <tr><td>До 5 лет</td><td>60%</td></tr>
+      <tr><td>От 5 до 8 лет</td><td>80%</td></tr>
+      <tr><td>8 лет и более</td><td>100%</td></tr>
+    </tbody>
+  </table></div>
+  <p>При стаже меньше полугода есть верхняя граница по МРОТ за месяц. Исключение – уход за ребёнком младше 8 лет.</p>
+
+  <h2 id="limity">Предельная база по годам</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Год</th><th>Предельная база, руб.</th></tr></thead>
+    <tbody>
+      <tr><td>2023</td><td>1 917 000 руб.</td></tr>
+      <tr><td>2024</td><td>2 225 000 руб.</td></tr>
+      <tr><td>2025</td><td>2 759 000 руб.</td></tr>
+      <tr><td>2026</td><td>2 979 000 руб.</td></tr>
+      <tr><td>2027</td><td>3 311 000 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Суммы свыше предельной базы за соответствующий год не берут. Источник: <a href="https://www.nalog.gov.ru/RN77/TAXATION/insprem/">ФНС России, страховые взносы</a>.</p>
+
+  <h2 id="mrot">Минимум из МРОТ и максимум в день</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Показатель</th><th>Сумма</th></tr></thead>
+    <tbody>
+      <tr><td>2026: МРОТ за месяц</td><td>27 093,00 руб.</td></tr>
+      <tr><td>2026: минимальная база среднего дня</td><td>890,73 руб.</td></tr>
+      <tr><td>2026: максимальная база среднего дня</td><td>6 827,40 руб.</td></tr>
+      <tr><td>2027: МРОТ за месяц</td><td>28 935,00 руб.</td></tr>
+      <tr><td>2027: минимальная база среднего дня</td><td>951,29 руб.</td></tr>
+      <tr><td>2027: максимальная база среднего дня</td><td>7 860,27 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <p>МРОТ на дату начала болезни умножают на районный коэффициент и долю рабочего времени. Если заработка нет или он меньше этой базы, средний день рассчитывают из МРОТ × 24 : 730.</p>
+  <p>Кроме того, пособие не должно быть ниже МРОТ за полный месяц с учётом коэффициента и ставки. Поэтому дневной минимум зависит от числа календарных дней месяца: в феврале и марте он разный.</p>
+
+  <h2 id="kto">Кто и когда платит</h2>
+  <p>При собственной болезни или бытовой травме работодатель платит за первые 3 календарных дня, СФР – за остальные. При уходе за ребёнком СФР платит с первого дня.</p>
+  <p>СФР назначает и выплачивает пособие в течение 10 рабочих дней после получения всех необходимых сведений. Работодатель выплачивает свою часть в порядке выплаты зарплаты.</p>
+  <p>НДФЛ удерживается каждым плательщиком отдельно. Для основной налоговой базы резидента действуют ставки от 13% до 22%; повышенная ставка относится к части дохода сверх порога.</p>
+
+  <h2 id="deti">Сколько дней ухода за ребёнком оплачивают</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Возраст или категория</th><th>2026 / 2027, дней в год</th></tr></thead>
+    <tbody>
+      <tr><td>Младше 7 лет</td><td>60 / 90</td></tr>
+      <tr><td>Младше 7 лет: особый перечень</td><td>90 / Уточнить по закону</td></tr>
+      <tr><td>7–14 лет, до 15 дней за случай</td><td>45 / 75</td></tr>
+      <tr><td>15–17 лет, амбулаторно, до 7 дней за случай</td><td>30 / 30</td></tr>
+      <tr><td>Инвалидность до 18 лет</td><td>120 / 150</td></tr>
+    </tbody>
+  </table></div>
+  <p>При отдельных основаниях – ВИЧ при совместном пребывании в стационаре, поствакцинальное осложнение, злокачественные новообразования у ребёнка до 18 лет – закон не устанавливает годовой предел. При совпадении оснований не складывайте лимиты; сведения о категории берите из ЭЛН.</p>
+  <p>До 8 лет выплата составляет 100% среднего заработка независимо от стажа. С 8 лет при лечении амбулаторно первые 10 дней оплачивают по стажу, остальные – 50% среднего заработка. При совместном пребывании в стационаре весь период оплачивают по стажу. Ограничение числа оплачиваемых дней и процент – разные правила.</p>
+  <p>С 01.01.2027 три годовых лимита увеличены на 30 дней, см. <a href="https://sfr.gov.ru/press_center/news~2026/12/30/288078">сообщение СФР</a>. Для особого перечня введите величину из <a href="https://publication.pravo.gov.ru/document/0001202612280061">закона № 427-ФЗ</a>.</p>
+
+  <h2 id="eln">Электронный больничный</h2>
+  <p>Медицинская организация формирует электронный листок нетрудоспособности (ЭЛН). Сведения поступают работодателю и в СФР. Статус можно посмотреть в личном кабинете Госуслуг.</p>
+
+  <h2 id="zamena">Замена лет после декрета</h2>
+  <p>Если в расчётных годах был отпуск по беременности и родам или уходу за ребёнком, по заявлению можно заменить год или оба года предшествующими календарными годами, если это увеличит пособие. Для таких случаев нужен отдельный расчёт.</p>
+
+  <h2 id="rabota">Если работали у двух работодателей</h2>
+  <p>Выплата может быть по каждому текущему работодателю или через одного по выбору. Это зависит от того, у кого вы работали в двух предыдущих годах. Не складывайте две выплаты без проверки условий. Калькулятор считает одну выплату.</p>
+
+  <h2 id="otpusk">Больничный в отпуске и после увольнения</h2>
+  <p>При собственной болезни в ежегодном оплачиваемом отпуске дни болезни оплачивают, а отпуск продлевают или переносят. Уход за ребёнком во время такого отпуска сам по себе отпуск не продлевает.</p>
+  <p>Если собственная болезнь или травма наступила в течение 30 календарных дней после прекращения работы, при выполнении условий пособие составляет 60% среднего заработка независимо от стажа. Калькулятор предназначен для действующего трудового договора.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Указывают заработок на руки вместо начисленного заработка, облагаемого страховыми взносами.</li>
+    <li>Берут только рабочие дни вместо календарных.</li>
+    <li>Путают лимит заработка за год и максимальную выплату за день.</li>
+    <li>Умножают зарплату на районный коэффициент ещё раз, хотя он уже входит в начисления.</li>
+    <li>Принимают расчёт НДФЛ без вычетов за окончательный.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, бланк ручного расчёта и таблица периодов работы для подсчёта страхового стажа.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-bolnichnogo-pamyatka"><a href="kalkulyator-bolnichnogo-pamyatka.pdf" download><img src="kalkulyator-bolnichnogo-pamyatka.webp" width="480" height="679" alt="Больничный: формула и проценты: пять правил расчёта пособия" loading="lazy"><span>Памятка для работника</span></a></li>
+    <li id="kalkulyator-bolnichnogo-blank"><a href="kalkulyator-bolnichnogo-blank.pdf" download><img src="kalkulyator-bolnichnogo-blank.webp" width="480" height="679" alt="Бланк расчёта больничного: поля для сумм и периода болезни" loading="lazy"><span>Бланк ручного расчёта</span></a></li>
+    <li id="kalkulyator-bolnichnogo-stazh"><a href="kalkulyator-bolnichnogo-stazh.pdf" download><img src="kalkulyator-bolnichnogo-stazh.webp" width="480" height="679" alt="Таблица страхового стажа: периоды работы с датами" loading="lazy"><span>Периоды для подсчёта стажа</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему больничный меньше зарплаты?</h3>
+  <p>Пособие зависит от среднего заработка за два года, страхового стажа и предельной базы.</p>
+  <h3>Оплачивают ли выходные?</h3>
+  <p>Да, если они входят в оплачиваемый период нетрудоспособности.</p>
+  <h3>Нужно ли подавать бумажный лист?</h3>
+  <p>Обычно нет: ЭЛН передаётся в электронном виде.</p>
+  <h3>Когда действует районный коэффициент?</h3>
+  <p>Он учитывается при расчётах из МРОТ. Фактический заработок уже содержит начисленные районные выплаты.</p>
+  <h3>Можно ли получить пособие за все дни ухода?</h3>
+  <p>Не всегда. Для многих категорий действует предел за год и за каждый случай.</p>
+  <h3>Почему два перевода?</h3>
+  <p>При болезни самого работника первые три дня платит работодатель, остальные СФР.</p>
+
+  <p>Рядом: <a href="../kalkulyator-stazha/">калькулятор стажа</a>, <a href="../kalkulyator-dney/">калькулятор дней</a>, <a href="../procenty/">проценты</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу для расчётов.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/boln-stranica.js"></script>
+</body>
+</html>

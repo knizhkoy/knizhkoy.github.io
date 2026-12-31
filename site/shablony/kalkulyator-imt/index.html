@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор ИМТ: индекс массы тела для взрослых и детей | Книжкой</title>
+<meta name="description" content="Калькулятор ИМТ для взрослых и детей 5–19 лет по таблицам ВОЗ 2007: расчёт с шагами, график, дневник в памяти и печатные листы А4 с ростомером.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-imt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-imt/">
+<meta property="og:title" content="Калькулятор ИМТ: индекс массы тела для взрослых и детей">
+<meta property="og:description" content="Калькулятор ИМТ для взрослых и детей 5–19 лет по таблицам ВОЗ 2007: расчёт с шагами, график, дневник в памяти и печатные листы А4 с ростомером.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-imt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор ИМТ","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-imt/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор ИМТ</h1>
+
+  <p>Индекс массы тела связывает вес с квадратом роста. Впишите свои числа – расчёт и отметка на шкале появятся сразу, без кнопки «Вычислить».</p>
+
+  <p class="sk-formula">ИМТ = вес (кг) : (рост (м))²</p>
+
+  <p>Сразу к нужному: <a href="#vzroslye">взрослые</a>, <a href="#deti">дети 5–19 лет</a>, <a href="#dnevnik">дневник</a>, <a href="#formula">формула</a>, <a href="#prom">таблица ВОЗ</a>, <a href="#tablica">по росту и весу</a>, <a href="#ogranicheniya">почему не всё</a>, <a href="#izmerenie">как измерить</a>, <a href="#taliya">талия</a>, <a href="#urok">задача для урока</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="imt">
+  <h2 id="vzroslye">Взрослые от 19 лет</h2>
+  <div class="sostav">
+    <div class="im-polya"><label>Рост, см <input id="im-rost" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="170" inputmode="decimal"></label><label>Вес, кг <input id="im-ves" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="68" inputmode="decimal"></label></div>
+    <div id="im-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="deti">Дети и подростки 5–19 лет</h2>
+  <p>Считаем по таблицам LMS Всемирной организации здравоохранения 2007 года с учётом пола и точного возраста.</p>
+  <div class="sostav">
+    <div class="im-polya"><label>Пол <select id="im-pol"><option value="m" selected>мальчик</option><option value="f">девочка</option></select></label><label>Рост, см <input id="im-drost" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="140" inputmode="decimal"></label></div>
+    <div class="im-polya-dva"><label>Дата рождения <input id="im-drog" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="15.04.2016" placeholder="ДД.ММ.ГГГГ"></label><label>Дата измерения <input id="im-dizm" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30.12.2026" placeholder="ДД.ММ.ГГГГ"></label></div>
+    <div class="im-polya-dva"><label>Вес, кг <input id="im-dves" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="35" inputmode="decimal"></label><span></span></div>
+    <div id="im-dotvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="dnevnik">Дневник измерений</h2>
+  <p>До 24 записей. Они хранятся только в памяти открытой страницы и в скачанном PDF – без сети и без сохранения в браузере.</p>
+  <div class="sostav">
+    <div class="im-polya"><label>Дата <input id="im-j-data" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30.12.2026" placeholder="ДД.ММ.ГГГГ"></label><label>Рост, см <input id="im-j-rost" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="170" inputmode="decimal"></label></div>
+    <div class="im-polya-dva"><label>Вес, кг <input id="im-j-ves" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="68" inputmode="decimal"></label><span></span></div>
+    <div class="im-knopki"><button type="button" class="btn primary" id="im-j-add">Добавить</button><button type="button" class="btn" id="im-j-pdf">Скачать PDF</button><button type="button" class="btn" id="im-j-clear">Очистить</button></div>
+    <p id="im-j-msg" class="im-msg" role="status"></p>
+    <p id="im-j-info" class="hint"></p>
+    <div id="im-j-list"></div>
+    <div id="im-j-grafik"></div>
+  </div>
+
+  <h2 id="tablica">Таблица ИМТ по росту и весу</h2>
+  <p>На телефоне удобно выбрать свой рост из списка – таблица покажет две узкие колонки без прокрутки вбок.</p>
+  <div class="sostav">
+    <label>Рост <select id="im-tab-rost"><option value="150">150 см</option><option value="155">155 см</option><option value="160">160 см</option><option value="165">165 см</option><option value="170" selected>170 см</option><option value="175">175 см</option><option value="180">180 см</option><option value="185">185 см</option><option value="190">190 см</option><option value="195">195 см</option></select></label>
+    <div class="im-tabl-ob"><table class="sheets im-tabl"><thead><tr><th>Вес</th><th>ИМТ, кг/м²</th></tr></thead><tbody id="im-tab-telo"></tbody></table></div>
+  </div>
+  </div>
+
+  <h2 id="formula">Формула и решённый расчёт</h2>
+  <p class="sk-formula">ИМТ = вес : рост²</p>
+  <p>Рост подставляют в метрах, а вес – в килограммах. Разберём на примере взрослого Коли: рост 170 см, вес 68 кг.</p>
+  <ol>
+    <li>Переведём рост в метры: 170 см : 100 = 1,7 м.</li>
+    <li>Возведём рост в квадрат: 1,7² = 1,7 · 1,7 = 2,89 м².</li>
+    <li>Разделим вес на квадрат роста: 68 : 2,89 ≈ 23,53 ≈ 23,5 кг/м².</li>
+  </ol>
+  <p>Точное значение дроби 68 : 2,89 ≈ 23,53; округляем до десятых: <b>23,5 кг/м²</b>. Это попадает в обычный диапазон 18,5–24,9.</p>
+
+  <h2 id="prom">Таблица промежутков ВОЗ для взрослых</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets im-tabl">
+    <thead><tr><th>ИМТ, кг/м²</th><th>Промежуток ВОЗ</th></tr></thead>
+    <tbody>
+      <tr><td><b>< 16,0</b></td><td>Выраженный дефицит массы тела</td></tr>
+      <tr><td><b>16,0–16,9</b></td><td>Умеренный дефицит массы тела</td></tr>
+      <tr><td><b>17,0–18,4</b></td><td>Незначительный дефицит массы тела</td></tr>
+      <tr><td><b>18,5–24,9</b></td><td>Обычный диапазон (нормальная масса тела)</td></tr>
+      <tr><td><b>25,0–29,9</b></td><td>Избыточная масса тела (предожирение)</td></tr>
+      <tr><td><b>30,0–34,9</b></td><td>Ожирение I степени</td></tr>
+      <tr><td><b>35,0–39,9</b></td><td>Ожирение II степени</td></tr>
+      <tr><td><b>≥ 40,0</b></td><td>Ожирение III степени</td></tr>
+    </tbody>
+  </table></div>
+  <p>Индекс не ставит диагноз. Если число далеко от обычного диапазона – поговорите с врачом.</p>
+
+  <h2 id="ogranicheniya">Почему индекс не говорит всего</h2>
+  <p>Формула видит только два числа: рост и вес. Она не различает, сколько в теле мышц, костей, воды и жировой ткани.</p>
+  <ul>
+    <li><b>Спортсмены.</b> Развитая мускулатура тяжелее жира при том же объёме, поэтому индекс бывает выше 25 без лишнего жира.</li>
+    <li><b>Беременность.</b> Вес меняется по естественным причинам, обычные таблицы не применяют.</li>
+    <li><b>Пожилой возраст.</b> С годами соотношение мышц и костей меняется, поэтому врач оценивает показатели вместе с общим состоянием.</li>
+    <li><b>Разный рост и телосложение.</b> При очень высоком или невысоком росте число тоже оценивают осторожно.</li>
+  </ul>
+
+  <h2 id="deti-pravilo">Дети и перцентили простыми словами</h2>
+  <p>Ребёнок растёт неравномерно, поэтому взрослые пороги 18,5 и 25 до 19 лет не подходят. Врачи сравнивают ИМТ со сверстниками того же пола и возраста в месяцах по кривым ВОЗ 2007 года.</p>
+  <p><b>Перцентиль</b> показывает, какую долю сверстников ниже или равно этому значению. <b>Оценка z</b> (SD) показывает, насколько далеко число от середины кривой (0).</p>
+  <p>Это число смотрит педиатр вместе с ростом и развитием.</p>
+
+  <h2 id="izmerenie">Как правильно измерить рост и вес</h2>
+  <ol>
+    <li><b>Рост.</b> Снимите обувь, встаньте к ровной стене без плинтуса. Пятки, ягодицы, лопатки и затылок касаются стены, взгляд прямо. Опустите угольник на макушку и поставьте отметку.</li>
+    <li><b>Вес.</b> Поставьте весы на твёрдый ровный пол. Лучше взвешиваться утром, в лёгкой одежде, без обуви.</li>
+    <li><b>Один и тот же порядок.</b> Для дневника записывайте замеры в схожих условиях и указывайте дату в формате ДД.ММ.ГГГГ.</li>
+  </ol>
+
+  <h2 id="taliya">Окружность талии – что меряют врачи</h2>
+  <p>Врачи часто смотрят не только на ИМТ, но и на окружность талии: она помогает оценить, как распределяется масса в теле.</p>
+  <p>По методике ВОЗ ленту держат горизонтально посередине между нижним краем последнего ребра и верхом подвздошной кости, в конце спокойного выдоха.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets im-tabl">
+    <thead><tr><th>Группа</th><th>Пороги ВОЗ, см</th></tr></thead>
+    <tbody>
+      <tr><td>Женщины</td><td>80 (выше); 88 (заметно выше)</td></tr>
+      <tr><td>Мужчины</td><td>94 (выше); 102 (заметно выше)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="urok">Задача для урока математики</h2>
+  <p>Рост взрослой Лены 160 см, а вес 56 кг. Найдите её ИМТ: переведите сантиметры в метры, возведите число в квадрат и выполните деление.</p>
+  <ol>
+    <li>Переведём рост в метры: 160 см : 100 = 1,6 м.</li>
+    <li>Возведём рост в квадрат: 1,6² = 1,6 · 1,6 = 2,56 м².</li>
+    <li>Разделим вес на квадрат роста: 56 : 2,56 ≈ 21,87 ≈ 21,9 кг/м².</li>
+  </ol>
+  <p>Ответ: <b>21,9 кг/м²</b>. Округление до десятых делают после деления.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Забывают перевести рост в метры: делят 68 на 170² и получают 0,002 вместо 23,5.</li>
+    <li>Умножают рост на 2 вместо возведения в квадрат: 1,7 · 2 = 3,4 вместо 1,7² = 2,89.</li>
+    <li>Применяют взрослую таблицу 18,5–24,9 к школьникам 5–19 лет.</li>
+    <li>Считают ИМТ точным медицинским диагнозом, а не ориентиром для разговора с врачом.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати А4</h2>
+  <p>Четыре набора: таблица ИМТ, ростомер на стену 60–180 см в точном масштабе, дневник роста ребёнка на год и задачи с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-imt-tablica"><a href="kalkulyator-imt-tablica.pdf" download><img src="kalkulyator-imt-tablica.webp" width="480" height="679" alt="Таблица ИМТ по росту и весу: таблица значений индекса массы тела для взрослых" loading="lazy"><span>Таблица ИМТ (рост 150–195 см)</span></a></li>
+    <li id="kalkulyator-imt-rostomer"><a href="kalkulyator-imt-rostomer.pdf" download><img src="kalkulyator-imt-rostomer.webp" width="480" height="679" alt="Ростомер на стену 60–180 см: пять листов А4 в точном масштабе с инструкцией склейки" loading="lazy"><span>Ростомер на стену (5 листов А4)</span></a></li>
+    <li id="kalkulyator-imt-dnevnik"><a href="kalkulyator-imt-dnevnik.pdf" download><img src="kalkulyator-imt-dnevnik.webp" width="480" height="679" alt="Дневник роста ребёнка на год: таблица на 12 месяцев для записи роста, веса и ИМТ" loading="lazy"><span>Дневник роста ребёнка на год</span></a></li>
+    <li id="kalkulyator-imt-zadachi"><a href="kalkulyator-imt-zadachi.pdf" download><img src="kalkulyator-imt-zadachi.webp" width="480" height="679" alt="Задачи на формулу ИМТ с ответами: восемь задач на перевод сантиметров в метры, степень и деление" loading="lazy"><span>Задачи с формулой и ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какая формула у ИМТ?</h3>
+  <p>Вес в килограммах делят на квадрат роста в метрах: ИМТ = вес : рост².</p>
+  <h3>Какие единицы измерения у индекса?</h3>
+  <p>Килограммы на квадратный метр (кг/м²). Обычно число записывают с одним знаком после запятой.</p>
+  <h3>Почему для детей нужна дата рождения?</h3>
+  <p>У детей и подростков 5–19 лет нормы меняются каждый месяц. Дата рождения и дата измерения дают точный возраст в месяцах для кривой ВОЗ 2007.</p>
+  <h3>Подходит ли формула беременным и спортсменам?</h3>
+  <p>Нет. При беременности вес растёт естественно, а у спортсменов большая доля мышечной массы сдвигает число вверх.</p>
+  <h3>Сохраняет ли дневник мои данные?</h3>
+  <p>Нет. Все записи дневника живут только в памяти открытой страницы и исчезают при закрытии или обновлении. Вы можете сохранить их в PDF на своё устройство.</p>
+  <h3>Что делать, если ИМТ далеко от обычного диапазона?</h3>
+  <p>Спокойно обсудить результат с врачом. Одно число без осмотра и анализов не даёт полной картины.</p>
+
+  <p>Рядом: <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../razmery-detskoy-odezhdy/">размеры детской одежды</a>, <a href="../skolko-let/">сколько лет по дате рождения</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу близким или распечатайте ростомер.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/imt-stranica.js"></script>
+</body>
+</html>

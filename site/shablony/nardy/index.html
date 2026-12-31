@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нарды: правила для начинающих, игра и доска для печати | Книжкой</title>
+<meta name="description" content="Играйте в длинные и короткие нарды с компьютером или вдвоём. Освойте правила, решите 30 игровых положений и скачайте доску, шашки и памятки для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/nardy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/nardy/">
+<meta property="og:title" content="Нарды: правила для начинающих, игра и доска для печати">
+<meta property="og:description" content="Играйте в длинные и короткие нарды с компьютером или вдвоём. Освойте правила, решите 30 игровых положений и скачайте доску, шашки и памятки для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-nardy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Нарды: правила для начинающих, игра и доска для печати","item":"https://xn--f1adebcpk.xn--p1ai/shablony/nardy/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Нарды: правила для начинающих, игра и доска для печати</h1>
+  <p>Играйте в длинные или короткие нарды с компьютером и вдвоём. Узнайте правила, потренируйте ходы и распечатайте доску.</p>
+  <p class="sk-formula">Проведите свои 15 шашек в свой дом и первым снимите их с доски.</p>
+  <p>Сразу к нужному: <a href="#igra">играть</a>, <a href="#kosti">бросить кости</a>, <a href="#hod">как сходить</a>, <a href="#dlinnye">длинные нарды</a>, <a href="#korotkie">короткие нарды</a>, <a href="#listy">листы для печати</a>.</p>
+<div id="nardy">
+  <h2 id="igra">Играть в нарды онлайн</h2>
+  <p>Выберите вид игры, соперника и цвет. Сначала нажмите на шашку, затем на подсвеченный пункт. Номера показаны со стороны игрока, который ходит.</p>
+<div class="sostav nardy-game-box"><div class="nardy-controls">
+<label>Вид нард <select id="nr-type"><option value="long" selected>Длинные</option><option value="short">Короткие</option></select></label>
+<label>Соперник <select id="nr-mode"><option value="computer" selected>Компьютер</option><option value="local">Вдвоём</option></select></label>
+<label>Ваш цвет <select id="nr-color"><option value="0" selected>Белые</option><option value="1">Чёрные</option></select></label>
+<label>Уровень <select id="nr-level"><option value="1" selected>Лёгкий – случайный ход</option><option value="2">Средний – осторожный</option><option value="3">Сложный – оценка позиции</option></select></label>
+</div><p class="sk-itogo" id="nr-turn" role="status"></p><p id="nr-counts"></p><p id="nr-off-info"></p><p id="nr-bar-info"></p>
+<div class="nardy-dice" id="nr-roll-display" aria-label="Кости текущего броска"></div><p id="nr-remaining"></p><p id="nr-head"></p>
+<div class="nardy-board" id="nr-board" role="group" aria-label="Доска для нард"></div>
+<div class="nardy-buttons"><button class="btn" id="nr-bar" type="button">Выбрать шашку с бара</button><button class="btn" id="nr-off" type="button">Выбросить шашку</button></div>
+<div class="nardy-buttons" id="nr-choice" hidden></div><p role="status" id="nr-note"></p><p id="nr-last"></p>
+<div class="nardy-buttons"><button class="btn primary" id="nr-roll" type="button">Бросить кости</button><button class="btn primary" id="nr-pass" type="button">Передать ход</button><button class="btn" id="nr-undo" type="button">Отменить ход</button><button class="btn" id="nr-new" type="button">Новая партия</button></div></div>
+  <p>Зелёная рамка отмечает шашки, которыми разрешено ходить. После выбора шашки оранжевая рамка отмечает пункты назначения. Если шашек больше пяти, на последней видимой шашке указан их общий счёт. Отмена возвращает один шаг до передачи хода.</p>
+  <h2 id="kosti">Бросить кости</h2>
+  <p>Используйте два случайных числа от 1 до 6 для игры на настоящей доске. Бросок производится независимо для каждой кости.</p>
+<div class="sostav"><div id="nr-cast-pics" class="nardy-dice" aria-label="Две кости"></div><p id="nr-cast-result" class="sk-itogo" role="status"></p><button class="btn primary" id="nr-cast" type="button">Бросить две кости</button></div>
+  <h2 id="hod">Как сходить? 30 положений</h2>
+  <p>Посмотрите на доску, оставшиеся кости и выберите один разрешённый шаг из трёх вариантов.</p>
+<div class="sostav nardy-game-box">
+<label>Положение <select id="nr-puzzle"><option value="1" selected>№ 1 – длинные</option><option value="2">№ 2 – длинные</option><option value="3">№ 3 – длинные</option><option value="4">№ 4 – длинные</option><option value="5">№ 5 – длинные</option><option value="6">№ 6 – длинные</option><option value="7">№ 7 – длинные</option><option value="8">№ 8 – длинные</option><option value="9">№ 9 – длинные</option><option value="10">№ 10 – длинные</option><option value="11">№ 11 – длинные</option><option value="12">№ 12 – длинные</option><option value="13">№ 13 – длинные</option><option value="14">№ 14 – длинные</option><option value="15">№ 15 – длинные</option><option value="16">№ 16 – короткие</option><option value="17">№ 17 – короткие</option><option value="18">№ 18 – короткие</option><option value="19">№ 19 – короткие</option><option value="20">№ 20 – короткие</option><option value="21">№ 21 – короткие</option><option value="22">№ 22 – короткие</option><option value="23">№ 23 – короткие</option><option value="24">№ 24 – короткие</option><option value="25">№ 25 – короткие</option><option value="26">№ 26 – короткие</option><option value="27">№ 27 – короткие</option><option value="28">№ 28 – короткие</option><option value="29">№ 29 – короткие</option><option value="30">№ 30 – короткие</option></select></label>
+<p id="nr-pinfo" class="mr-fraza"></p><div id="nr-pboard" class="nardy-board" role="group" aria-label="Игровое положение"></div><div id="nr-poptions" class="nardy-buttons" role="group" aria-label="Варианты ходов"></div><p id="nr-pfeedback" role="status"></p><p id="nr-panswer" hidden></p><button class="btn primary" type="button" id="nr-pnext">Другое положение</button></div>
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>70 вопросов о правилах и вероятности бросков. Выберите число вопросов.</p>
+<div class="sostav nardy-game-box"><div class="nardy-controls">
+<label>Сколько вопросов <select id="nr-quiz-count"><option value="10" selected>10</option><option value="20">20</option><option value="70">Все 70</option></select></label>
+</div><p id="tr-schet" role="status"></p><div id="tr-pole"></div><p id="tr-vopros"></p><div id="tr-varianty" role="group" aria-label="Варианты ответа"></div><p id="tr-otvet" role="status"></p><div id="tr-itog" class="sostav-otvet" hidden></div><p class="sostav-knopki" id="tr-knopki"></p></div>
+</div>
+  <h2 id="doska">Доска и начальная расстановка</h2>
+  <p>На доске 24 пункта – узких треугольника. Они образуют четыре группы по шесть. Последняя группа на пути каждого игрока называется домом (пункты 1–6). Середина доски – бар. У каждого игрока по 15 шашек.</p>
+<figure class="nardy-rasstanovka"><svg viewBox="0 0 328 177" role="img" aria-label="Начальная расстановка длинных нард"><rect width="328" height="177" fill="#fbf0db"/><rect x="159" width="10" height="177" fill="#67482e"/><path d="M3 15h26l-13 65Z" fill="#99633f"/><text x="16" y="11" font-size="9" text-anchor="middle">13</text><path d="M29 15h26l-13 65Z" fill="#d5b88f"/><text x="42" y="11" font-size="9" text-anchor="middle">14</text><path d="M55 15h26l-13 65Z" fill="#99633f"/><text x="68" y="11" font-size="9" text-anchor="middle">15</text><path d="M81 15h26l-13 65Z" fill="#d5b88f"/><text x="94" y="11" font-size="9" text-anchor="middle">16</text><path d="M107 15h26l-13 65Z" fill="#99633f"/><text x="120" y="11" font-size="9" text-anchor="middle">17</text><path d="M133 15h26l-13 65Z" fill="#d5b88f"/><text x="146" y="11" font-size="9" text-anchor="middle">18</text><path d="M169 15h26l-13 65Z" fill="#99633f"/><text x="182" y="11" font-size="9" text-anchor="middle">19</text><path d="M195 15h26l-13 65Z" fill="#d5b88f"/><text x="208" y="11" font-size="9" text-anchor="middle">20</text><path d="M221 15h26l-13 65Z" fill="#99633f"/><text x="234" y="11" font-size="9" text-anchor="middle">21</text><path d="M247 15h26l-13 65Z" fill="#d5b88f"/><text x="260" y="11" font-size="9" text-anchor="middle">22</text><path d="M273 15h26l-13 65Z" fill="#99633f"/><text x="286" y="11" font-size="9" text-anchor="middle">23</text><path d="M299 15h26l-13 65Z" fill="#d5b88f"/><text x="312" y="11" font-size="9" text-anchor="middle">24</text><circle cx="312" cy="24" r="9" fill="#fff9ed" stroke="#222"/><circle cx="312" cy="36" r="9" fill="#fff9ed" stroke="#222"/><circle cx="312" cy="48" r="9" fill="#fff9ed" stroke="#222"/><circle cx="312" cy="60" r="9" fill="#fff9ed" stroke="#222"/><circle cx="312" cy="72" r="9" fill="#fff9ed" stroke="#222"/><text x="312" y="75" fill="#222" font-size="9" text-anchor="middle" font-weight="bold">15</text><path d="M3 160h26l-13 -65Z" fill="#99633f"/><text x="16" y="173" font-size="9" text-anchor="middle">12</text><circle cx="16" cy="151" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="139" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="127" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="115" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="103" r="9" fill="#312b27" stroke="#222"/><text x="16" y="106" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">15</text><path d="M29 160h26l-13 -65Z" fill="#d5b88f"/><text x="42" y="173" font-size="9" text-anchor="middle">11</text><path d="M55 160h26l-13 -65Z" fill="#99633f"/><text x="68" y="173" font-size="9" text-anchor="middle">10</text><path d="M81 160h26l-13 -65Z" fill="#d5b88f"/><text x="94" y="173" font-size="9" text-anchor="middle">9</text><path d="M107 160h26l-13 -65Z" fill="#99633f"/><text x="120" y="173" font-size="9" text-anchor="middle">8</text><path d="M133 160h26l-13 -65Z" fill="#d5b88f"/><text x="146" y="173" font-size="9" text-anchor="middle">7</text><path d="M169 160h26l-13 -65Z" fill="#99633f"/><text x="182" y="173" font-size="9" text-anchor="middle">6</text><path d="M195 160h26l-13 -65Z" fill="#d5b88f"/><text x="208" y="173" font-size="9" text-anchor="middle">5</text><path d="M221 160h26l-13 -65Z" fill="#99633f"/><text x="234" y="173" font-size="9" text-anchor="middle">4</text><path d="M247 160h26l-13 -65Z" fill="#d5b88f"/><text x="260" y="173" font-size="9" text-anchor="middle">3</text><path d="M273 160h26l-13 -65Z" fill="#99633f"/><text x="286" y="173" font-size="9" text-anchor="middle">2</text><path d="M299 160h26l-13 -65Z" fill="#d5b88f"/><text x="312" y="173" font-size="9" text-anchor="middle">1</text></svg><figcaption>Длинные нарды: по 15 шашек на головах в противоположных углах. Номера со стороны белых.</figcaption></figure>
+<figure class="nardy-rasstanovka"><svg viewBox="0 0 328 177" role="img" aria-label="Начальная расстановка коротких нард"><rect width="328" height="177" fill="#fbf0db"/><rect x="159" width="10" height="177" fill="#67482e"/><path d="M3 15h26l-13 65Z" fill="#99633f"/><text x="16" y="11" font-size="9" text-anchor="middle">13</text><circle cx="16" cy="24" r="9" fill="#fff9ed" stroke="#222"/><circle cx="16" cy="36" r="9" fill="#fff9ed" stroke="#222"/><circle cx="16" cy="48" r="9" fill="#fff9ed" stroke="#222"/><circle cx="16" cy="60" r="9" fill="#fff9ed" stroke="#222"/><circle cx="16" cy="72" r="9" fill="#fff9ed" stroke="#222"/><path d="M29 15h26l-13 65Z" fill="#d5b88f"/><text x="42" y="11" font-size="9" text-anchor="middle">14</text><path d="M55 15h26l-13 65Z" fill="#99633f"/><text x="68" y="11" font-size="9" text-anchor="middle">15</text><path d="M81 15h26l-13 65Z" fill="#d5b88f"/><text x="94" y="11" font-size="9" text-anchor="middle">16</text><path d="M107 15h26l-13 65Z" fill="#99633f"/><text x="120" y="11" font-size="9" text-anchor="middle">17</text><circle cx="120" cy="24" r="9" fill="#312b27" stroke="#222"/><circle cx="120" cy="36" r="9" fill="#312b27" stroke="#222"/><circle cx="120" cy="48" r="9" fill="#312b27" stroke="#222"/><path d="M133 15h26l-13 65Z" fill="#d5b88f"/><text x="146" y="11" font-size="9" text-anchor="middle">18</text><path d="M169 15h26l-13 65Z" fill="#99633f"/><text x="182" y="11" font-size="9" text-anchor="middle">19</text><circle cx="182" cy="24" r="9" fill="#312b27" stroke="#222"/><circle cx="182" cy="36" r="9" fill="#312b27" stroke="#222"/><circle cx="182" cy="48" r="9" fill="#312b27" stroke="#222"/><circle cx="182" cy="60" r="9" fill="#312b27" stroke="#222"/><circle cx="182" cy="72" r="9" fill="#312b27" stroke="#222"/><path d="M195 15h26l-13 65Z" fill="#d5b88f"/><text x="208" y="11" font-size="9" text-anchor="middle">20</text><path d="M221 15h26l-13 65Z" fill="#99633f"/><text x="234" y="11" font-size="9" text-anchor="middle">21</text><path d="M247 15h26l-13 65Z" fill="#d5b88f"/><text x="260" y="11" font-size="9" text-anchor="middle">22</text><path d="M273 15h26l-13 65Z" fill="#99633f"/><text x="286" y="11" font-size="9" text-anchor="middle">23</text><path d="M299 15h26l-13 65Z" fill="#d5b88f"/><text x="312" y="11" font-size="9" text-anchor="middle">24</text><circle cx="312" cy="24" r="9" fill="#fff9ed" stroke="#222"/><circle cx="312" cy="36" r="9" fill="#fff9ed" stroke="#222"/><path d="M3 160h26l-13 -65Z" fill="#99633f"/><text x="16" y="173" font-size="9" text-anchor="middle">12</text><circle cx="16" cy="151" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="139" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="127" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="115" r="9" fill="#312b27" stroke="#222"/><circle cx="16" cy="103" r="9" fill="#312b27" stroke="#222"/><path d="M29 160h26l-13 -65Z" fill="#d5b88f"/><text x="42" y="173" font-size="9" text-anchor="middle">11</text><path d="M55 160h26l-13 -65Z" fill="#99633f"/><text x="68" y="173" font-size="9" text-anchor="middle">10</text><path d="M81 160h26l-13 -65Z" fill="#d5b88f"/><text x="94" y="173" font-size="9" text-anchor="middle">9</text><path d="M107 160h26l-13 -65Z" fill="#99633f"/><text x="120" y="173" font-size="9" text-anchor="middle">8</text><circle cx="120" cy="151" r="9" fill="#fff9ed" stroke="#222"/><circle cx="120" cy="139" r="9" fill="#fff9ed" stroke="#222"/><circle cx="120" cy="127" r="9" fill="#fff9ed" stroke="#222"/><path d="M133 160h26l-13 -65Z" fill="#d5b88f"/><text x="146" y="173" font-size="9" text-anchor="middle">7</text><path d="M169 160h26l-13 -65Z" fill="#99633f"/><text x="182" y="173" font-size="9" text-anchor="middle">6</text><circle cx="182" cy="151" r="9" fill="#fff9ed" stroke="#222"/><circle cx="182" cy="139" r="9" fill="#fff9ed" stroke="#222"/><circle cx="182" cy="127" r="9" fill="#fff9ed" stroke="#222"/><circle cx="182" cy="115" r="9" fill="#fff9ed" stroke="#222"/><circle cx="182" cy="103" r="9" fill="#fff9ed" stroke="#222"/><path d="M195 160h26l-13 -65Z" fill="#d5b88f"/><text x="208" y="173" font-size="9" text-anchor="middle">5</text><path d="M221 160h26l-13 -65Z" fill="#99633f"/><text x="234" y="173" font-size="9" text-anchor="middle">4</text><path d="M247 160h26l-13 -65Z" fill="#d5b88f"/><text x="260" y="173" font-size="9" text-anchor="middle">3</text><path d="M273 160h26l-13 -65Z" fill="#99633f"/><text x="286" y="173" font-size="9" text-anchor="middle">2</text><path d="M299 160h26l-13 -65Z" fill="#d5b88f"/><text x="312" y="173" font-size="9" text-anchor="middle">1</text><circle cx="312" cy="151" r="9" fill="#312b27" stroke="#222"/><circle cx="312" cy="139" r="9" fill="#312b27" stroke="#222"/></svg><figcaption>Короткие нарды: у каждого 2 шашки на своём пункте 24, 5 – на 13, 3 – на 8 и 5 – на 6.</figcaption></figure>
+  <p class="sk-formula">2 + 5 + 3 + 5 = 15 шашек у каждого.</p>
+  <h2 id="pravila">Как ходить в нардах</h2>
+  <p>Для первого хода бросьте по одной кости. У кого число больше, тот начинает и использует оба выпавших числа. При равенстве бросьте снова. Дальше бросают по две кости по очереди.</p>
+  <p>Каждое число обозначает отдельный шаг. Выпало 3 и 5 – сделайте шаг на 3 и на 5 одной или двумя шашками. Если идёт одна шашка, оба пункта её остановки должны быть разрешены. Сумма 3 + 5 = 8, но перепрыгивать через промежуточную остановку нельзя.</p>
+  <p>Шашки двигаются только от больших номеров к меньшим. Нужно сыграть максимально возможное число значений. Если можно сыграть одну любую из двух костей, но не обе вместе, выбирают большую. Если ни одна не подходит, передают ход.</p>
+  <h2 id="dubl">Что такое дубль</h2>
+  <p>Дубль – две одинаковые кости. Тогда выпавшее число играют четыре раза. Например, при 4–4 можно сделать четыре шага по 4 пункта, всего 16 пунктов. Если все четыре шага сделать нельзя, выполняют как можно больше.</p>
+  <h2 id="dlinnye">Правила длинных нард по шагам</h2>
+  <ol>
+    <li>Поставьте по 15 шашек на свои головы. Стороны движутся по кругу в одном направлении – против часовой стрелки.</li>
+    <li>Разрешён шаг на пустой пункт или на пункт со своими шашками. Даже одна шашка соперника закрывает пункт.</li>
+    <li>С головы за бросок обычно разрешено снять не более одной шашки.</li>
+    <li>Соберите все оставшиеся шашки в своём доме, затем выбрасывайте их.</li>
+    <li>Первый игрок, снявший все 15 шашек, выигрывает.</li>
+  </ol>
+  <p>В длинных нардах шашки не бьют и не отправляют на бар.</p>
+  <h2 id="golova">Ход с головы</h2>
+  <p>Голова – начальный пункт с пятнадцатью шашками. В спортивных правилах первый игрок начинает двумя разными числами розыгрыша. На первом броске второго игрока при дубле 3–3, 4–4 или 6–6 разрешено снять с головы до двух шашек. При других бросках, в том числе следующих дублях, – только одну.</p>
+  <h2 id="blok">Как закрыть шесть пунктов</h2>
+  <p>Если шесть соседних пунктов заняты вашими шашками, соперник не может пройти их одним шагом. Такой блок разрешён, только когда хотя бы одна шашка соперника уже находится впереди него. Нельзя запереть все пятнадцать шашек соперника, даже на промежуточном шаге, который вы затем измените следующей костью.</p>
+  <h2 id="korotkie">Короткие нарды: взятие, бар и вход</h2>
+  <p>В коротких нардах игроки движутся навстречу. Пункт закрыт, если на нём две или больше чужих шашек. На одиночную чужую шашку можно встать и сбить её на бар.</p>
+  <p>Если у вас есть сбитые шашки на баре, сначала введите их в дом соперника. Выпало 2 – введите шашку на свой 23-й пункт (25 − 2 = 23), если он открыт. Если оба пункта входа закрыты, пропустите ход. После ввода всех своих шашек используйте оставшиеся кости как обычно.</p>
+  <h2 id="vybros">Когда и как выбрасывать шашки</h2>
+  <p>Когда все оставшиеся шашки в вашем доме (пункты 1–6), можно снимать их с доски. Если выпало 4, снимите шашку с пункта 4 или сделайте другой разрешённый шаг. Если на пункте 4 и выше шашек нет, можно снять шашку с самого дальнего занятого пункта ниже 4.</p>
+  <p>Если в коротких нардах при выбросе вашу шашку сбили, сначала введите её и верните в дом. Только после этого снова можно выбрасывать.</p>
+  <h2 id="schet">Оин, марс и кокс: как считают очки</h2>
+  <p>Ничьей в отдельной партии нард нет. Побеждает тот, кто первым снял все шашки. Очки зависят от положения проигравшего.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Итог</th><th>Очки победителя</th></tr></thead>
+    <tbody>
+      <tr><td>Оин: проигравший выбросил хотя бы одну шашку</td><td>1</td></tr>
+      <tr><td>Марс: проигравший ничего не выбросил</td><td>2</td></tr>
+      <tr><td>Кокс: в коротких нардах проигравший ничего не выбросил и остался на баре или в доме соперника</td><td>3</td></tr>
+    </tbody>
+  </table></div>
+  <p>В длинных нардах кокса нет. На странице разыгрываются отдельные партии с обычным подсчётом очков.</p>
+  <h2 id="otlichiya">Чем отличаются длинные и короткие нарды</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Длинные</th><th>Короткие</th></tr></thead>
+    <tbody>
+      <tr><td>По 15 на голове</td><td>2, 5, 3 и 5 на четырёх пунктах</td></tr>
+      <tr><td>Обе стороны в одном направлении</td><td>Стороны навстречу</td></tr>
+      <tr><td>Чужую шашку бить нельзя</td><td>Одиночную чужую шашку можно сбить</td></tr>
+      <tr><td>Одна чужая шашка закрывает пункт</td><td>Две чужие шашки закрывают пункт</td></tr>
+      <tr><td>Ограничение хода с головы</td><td>Сначала вход с бара</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="sovety">Первые советы начинающим</h2>
+  <ul>
+    <li>Планируйте использование обеих костей, прежде чем двигать шашку.</li>
+    <li>В длинных нардах следите, чтобы не запереть все шашки соперника.</li>
+    <li>В коротких старайтесь оставлять меньше одиночных шашек, которые можно сбить.</li>
+    <li>Перед выбросом проверьте, находятся ли все оставшиеся шашки в доме.</li>
+    <li>С детьми сначала разыграйте несколько простых положений. Мелкие кости и шашки держите подальше от детей младше трёх лет.</li>
+  </ul>
+  <h2 id="veroyatnost">Вероятность бросков двух костей</h2>
+  <p>Для каждой кости есть шесть исходов, поэтому для двух костей 6 · 6 = 36 равновероятных упорядоченных исходов. Пары 2–5 и 5–2 имеют одинаковую сумму, но это два разных исхода.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets nardy-prob">
+    <thead><tr><th>+</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+      <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+      <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+      <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+      <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+    </tbody>
+  </table></div>
+  <p>Таблица показывает сумму чисел на двух костях. Для суммы 7 есть 6 исходов из 36, вероятность 6/36 = 1/6. Для дубля тоже шесть исходов из 36, вероятность 1/6.</p>
+  <p>Хотя бы одна шестёрка выпадает в 11 исходах из 36: 6 + 6 − 1 = 11. Пару 6–6 нельзя считать дважды. Для ровно двух шестёрок только один исход из 36.</p>
+  <h2 id="spory">Где чаще спорят</h2>
+  <ul>
+    <li>Если на костях 3 и 5, нельзя просто переместить шашку на восемь через запрещённый пункт остановки.</li>
+    <li>В длинных нардах нельзя снять две шашки с головы при любом дубле. Исключение относится к первому броску второго игрока.</li>
+    <li>В домашних длинных нардах иногда после розыгрыша снова бросают две кости и допускают исключение для первого броска обоих игроков. Здесь используется спортивный порядок первого хода.</li>
+    <li>В коротких нардах обязателен вход с бара. Нельзя выбрасывать шашки, пока своя шашка ещё там.</li>
+    <li>Если выбросить шашку по большему числу нельзя, проверьте, есть ли более дальняя шашка, которую можно сдвинуть.</li>
+  </ul>
+  <h2 id="listy">Доска для нард и листы А4</h2>
+  <p>Есть доска на одном листе и на двух листах для склейки, шашки, развёртка двух костей, памятки и задачи о вероятности с ответами. Печатайте в масштабе 100 %. Попросите взрослого помочь вырезать детали.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="nardy-doska"><a href="nardy-doska.pdf" download><img src="nardy-doska.webp" width="480" height="679" alt="Доска для нард на одном листе и двух для склейки: 24 пункта, номера и бар, масштабная доска и две большие половины" loading="lazy"><span>Три листа с досками</span></a></li>
+    <li id="nardy-shashki-kosti"><a href="nardy-shashki-kosti.pdf" download><img src="nardy-shashki-kosti.webp" width="480" height="679" alt="Шашки и две развёртки костей для нард: 15 белых и 15 чёрных шашек двух размеров и два бумажных кубика" loading="lazy"><span>Шашки и кости для вырезания</span></a></li>
+    <li id="nardy-dlinnye"><a href="nardy-dlinnye.pdf" download><img src="nardy-dlinnye.webp" width="480" height="679" alt="Длинные нарды: правила и памятка: расстановка, обязательность, голова, блок и выброс" loading="lazy"><span>Памятка для длинных нард</span></a></li>
+    <li id="nardy-korotkie"><a href="nardy-korotkie.pdf" download><img src="nardy-korotkie.webp" width="480" height="679" alt="Короткие нарды: правила и памятка: расстановка, вход с бара, взятие и выбрасывание" loading="lazy"><span>Памятка для коротких нард</span></a></li>
+    <li id="nardy-veroyatnost"><a href="nardy-veroyatnost.pdf" download><img src="nardy-veroyatnost.webp" width="480" height="679" alt="Задачи о вероятности бросков двух костей: восемь задач о кубиках и отдельный лист с ответами" loading="lazy"><span>8 задач с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько шашек в нардах?</h3>
+  <p>По 15 у каждого игрока, всего 30.</p>
+  <h3>Чем длинные отличаются от коротких?</h3>
+  <p>В длинных шашки идут в одном направлении, в коротких – навстречу друг другу. В коротких одиночные чужие шашки можно сбивать.</p>
+  <h3>Сколько раз играют дубль?</h3>
+  <p>Четыре, если все четыре шага разрешены.</p>
+  <h3>Сколько шашек можно снять с головы за бросок?</h3>
+  <p>Не больше одной. При первом броске второго игрока с 3–3, 4–4 или 6–6 – до двух.</p>
+  <h3>Можно ли выбрасывать шашки, если не все в доме?</h3>
+  <p>Нет. Сначала соберите в доме все оставшиеся шашки.</p>
+  <h3>Как пользоваться листами для игры?</h3>
+  <p>Распечатайте доску и шашки подходящего размера. Большую доску склейте из двух половин.</p>
+  <p>Рядом: <a href="../domino/">Домино</a>, <a href="../teoriya-veroyatnosti/">Теория вероятностей</a>, <a href="../generator-sluchaynyh-chisel/">Генератор случайных чисел</a>.</p>
+  <div class="cta">
+    <p>Поделитесь страницей и сыграйте вместе.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/nardy-stranica.js"></script>
+</body>
+</html>
