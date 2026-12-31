@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разряды и классы чисел: таблица и примеры | Книжкой</title>
+<meta name="description" content="Введите число до 12 цифр и узнайте, сколько в нём десятков и сотен. Таблица разрядов, запись словами, счёты, тренажёр для 1–5 классов и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/razryady.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/razryady-chisel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/razryady-chisel/">
+<meta property="og:title" content="Разряды и классы чисел: таблица и примеры">
+<meta property="og:description" content="Введите число до 12 цифр и узнайте, сколько в нём десятков и сотен. Таблица разрядов, запись словами, счёты, тренажёр для 1–5 классов и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-razryady-chisel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Разряды и классы чисел: таблица и примеры","item":"https://xn--f1adebcpk.xn--p1ai/shablony/razryady-chisel/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+
+<h1>Разряды и классы чисел: таблица и примеры</h1>
+<p>Введите число, чтобы увидеть, что означает каждая цифра и сколько в числе полных десятков и сотен.</p>
+<p>Сразу к нужному – <a href="#trenazher">тренажёр</a>, <a href="#listy">листы А4</a>, <a href="#tablica">таблица</a>, <a href="#vsego">сколько всего десятков</a>.</p>
+<div id="razryady"><p class="hint">Загружаем…</p></div>
+
+<h2 id="trenazher">Тренажёр для 1–5 классов</h2>
+<div class="sostav" id="rz-tr">
+  <div class="sostav-vybor">
+    <label>Класс<select id="rz-klass"><option value="1">1 класс</option><option value="2">2 класс</option><option value="3" selected>3 класс</option><option value="4">4 класс</option><option value="5">5 класс</option></select></label>
+    <label>Задание<select id="rz-tip"></select></label>
+  </div>
+  <p id="tr-schet"></p>
+  <div id="tr-pole"></div>
+  <p id="tr-vopros"></p>
+  <div id="tr-varianty"></div>
+  <div aria-live="polite"><p id="tr-otvet"></p><div class="sostav-otvet" id="tr-itog" hidden></div></div>
+  <div class="sostav-knopki" id="tr-knopki"></div>
+</div>
+
+<h2 id="listy">Таблицы и задания для печати</h2>
+<p>Выберите лист А4 в PDF. Для игры распечатайте карточки на плотной бумаге. Положите 60 на 400, а сверху 8. Совместите правые края и прочитайте число. Уберите 60 и посмотрите, что изменилось.</p>
+  <!-- kletki:raspechatat -->
+  <ul class="pics tituly">
+    <li id="razryady-tablica"><a href="razryady-tablica.pdf" download><img src="razryady-tablica.webp" width="480" height="679" alt="Таблица разрядов и классов: Читайте классы сверху вниз, разряды считайте с единиц." loading="lazy"><span>Цветная таблица</span></a></li>
+    <li id="razryady-tablica-chb"><a href="razryady-tablica-chb.pdf" download><img src="razryady-tablica-chb.webp" width="480" height="679" alt="Таблица разрядов и классов (чёрно-белая): Обведите цифры одного класса. Начните с класса единиц." loading="lazy"><span>Чёрно-белая таблица</span></a></li>
+    <li id="razryady-pustaya"><a href="razryady-pustaya.pdf" download><img src="razryady-pustaya.webp" width="480" height="679" alt="Заполни таблицу разрядов: Впиши цифры справа налево. Лишние клетки оставь пустыми." loading="lazy"><span>Таблица для заполнения</span></a></li>
+    <li id="razryady-kartochki"><a href="razryady-kartochki.pdf" download><img src="razryady-kartochki.webp" width="480" height="679" alt="Собери число из карточек: Вырежи карточки. Накладывай короткие на длинные по правому краю." loading="lazy"><span>Карточки для вырезания</span></a></li>
+    <li id="razryady-slagaemye"><a href="razryady-slagaemye.pdf" download><img src="razryady-slagaemye.webp" width="480" height="679" alt="Разложи на слагаемые: Запиши сумму разрядных слагаемых. Нулевые слагаемые пропусти." loading="lazy"><span>Разложи на слагаемые</span></a></li>
+    <li id="razryady-sravni"><a href="razryady-sravni.pdf" download><img src="razryady-sravni.webp" width="480" height="679" alt="Сравни числа: Двенадцать пар чисел для сравнения" loading="lazy"><span>Сравни числа</span></a></li>
+    <li id="razryady-ciframi"><a href="razryady-ciframi.pdf" download><img src="razryady-ciframi.webp" width="480" height="679" alt="Запиши цифрами: Прочитай число и запиши его. Отделяй классы пробелами." loading="lazy"><span>Запиши цифрами</span></a></li>
+    <li id="razryady-schety"><a href="razryady-schety.pdf" download><img src="razryady-schety.webp" width="480" height="679" alt="Прочитай число на счётах: Сосчитай косточки на каждой спице. Запиши число под счётами." loading="lazy"><span>Счёты</span></a></li>
+    <li id="razryady-otvety"><a href="razryady-otvety.pdf" download><img src="razryady-otvety.webp" width="480" height="679" alt="Ответы к заданиям: Сверь свои записи по номерам. Исправь ошибки другим цветом." loading="lazy"><span>Ответы</span></a></li>
+  </ul>
+  <!-- /kletki:raspechatat -->
+
+<h2 id="pravilo">Цифра, разряд и класс – в чём разница?</h2>
+<p>На трёх карточках написано по семёрке. Положите их рядом. Получится число 777. <b>Цифра</b> – знак, которым записывают число. Здесь один и тот же знак встречается три раза.</p>
+<p><b>Разряд</b> – место цифры в записи числа. Справа семёрка обозначает 7 единиц, в середине – 7 десятков, а слева – 7 сотен. С каждым шагом влево значение одной и той же ненулевой цифры растёт в 10 раз.</p>
+<p><b>Класс</b> объединяет три соседних разряда. Отделите справа три цифры в числе 25777. Получится 25 777. В классе единиц стоят 777, в классе тысяч – 25. В старшем классе может быть всего одна или две цифры.</p>
+<p>В таблице над разбором прочерк означает, что запись ещё не дошла до этого разряда. Сравните 52 и 502. У первого числа нет цифры сотен, а у второго есть все три разряда, и на месте десятков стоит ноль.</p>
+
+<h2 id="tablica">Таблица разрядов и классов чисел</h2>
+<p>Чтобы найти шестой разряд, начните с нижней строки и поднимитесь на пять строк. Это сотни тысяч. Одна такая единица равна 100 000.</p>
+<div class="rz-scroll" tabindex="0"><table class="sheets kto-chto">
+<thead><tr><th>Класс</th><th>№</th><th>Разряд</th><th>Значение цифры 1</th></tr></thead>
+<tbody><tr><th rowspan="3" scope="rowgroup">4-й, миллиардов</th><td>12</td><td>сотен миллиардов</td><td>100 000 000 000</td></tr>
+<tr><td>11</td><td>десятков миллиардов</td><td>10 000 000 000</td></tr>
+<tr><td>10</td><td>единиц миллиардов</td><td>1 000 000 000</td></tr>
+<tr><th rowspan="3" scope="rowgroup">3-й, миллионов</th><td>9</td><td>сотен миллионов</td><td>100 000 000</td></tr>
+<tr><td>8</td><td>десятков миллионов</td><td>10 000 000</td></tr>
+<tr><td>7</td><td>единиц миллионов</td><td>1 000 000</td></tr>
+<tr><th rowspan="3" scope="rowgroup">2-й, тысяч</th><td>6</td><td>сотен тысяч</td><td>100 000</td></tr>
+<tr><td>5</td><td>десятков тысяч</td><td>10 000</td></tr>
+<tr><td>4</td><td>единиц тысяч</td><td>1 000</td></tr>
+<tr><th rowspan="3" scope="rowgroup">1-й, единиц</th><td>3</td><td>сотен</td><td>100</td></tr>
+<tr><td>2</td><td>десятков</td><td>10</td></tr>
+<tr><td>1</td><td>единиц</td><td>1</td></tr></tbody></table></div>
+
+<h2 id="slagaemye">Сумма разрядных слагаемых</h2>
+<p>Возьмите число 40 306. Оставьте четвёрку на месте, а все остальные цифры замените нулями. Получится первое слагаемое – 40 000. Проделайте то же с тройкой и шестёркой.</p>
+<p><b>40 306 = 40 000 + 300 + 6.</b> Проверить себя можно по числу слагаемых. В записи три ненулевые цифры, значит, и слагаемых три.</p>
+
+<h2 id="vsego">Сколько всего десятков и сколько в разряде десятков?</h2>
+<p>Представьте 348 палочек. Три пачки по 100, четыре связки по 10 и ещё 8 отдельных палочек. В разряде десятков стоит <b>4</b>.</p>
+<p>Теперь раскройте пачки. В каждой по 10 связок. Вместе с четырьмя готовыми связками получится 30 + 4 = <b>34 полных десятка</b>. Восемь палочек останутся без связки.</p>
+<p>Чтобы узнать, сколько всего десятков, прикройте одну цифру справа. Для сотен прикройте две, для тысяч – три. Если закрыли всё число, полных групп такого размера нет.</p>
+
+<h2 id="chtenie">Как читать большие числа</h2>
+<ol>
+  <li>Разбейте запись на тройки справа налево. Из 200004017 получится 200 004 017.</li>
+  <li>Читайте слева направо. У каждой группы назовите класс, кроме последнего. Получится «двести миллионов четыре тысячи семнадцать».</li>
+  <li>Пропустите группу из трёх нулей. Так, 200 000 017 читают «двести миллионов семнадцать».</li>
+</ol>
+<p>Частая ошибка при записи на слух – потерять нули в середине. Чтобы записать «четыре тысячи семь», приготовьте три места после четвёрки. Семёрка займёт крайнее справа, два других заполните нулями. Получится 4 007.</p>
+
+<h2 id="drobi">Разряды после запятой</h2>
+<p>Сразу после запятой идут десятые, за ними сотые, затем тысячные. В числе 6,042 цифра 4 означает четыре сотых, а 2 – две тысячных. Ноль перед четвёркой важен. Без него получилось бы 6,42.</p>
+
+<h2 id="voprosy">Частые вопросы</h2>
+<dl class="faq"><dt>Сколько разрядов в числе 50 006?</dt><dd>Пять. Каждый ноль тоже занимает место. Проведите пальцем от шестёрки до пятёрки и считайте все цифры подряд.</dd>
+<dt>Как называется второй класс чисел?</dt><dd>Это класс тысяч. В нём есть единицы тысяч, десятки тысяч и сотни тысяч. В числе 318 000 на эти места попали цифры 8, 1 и 3 соответственно.</dd>
+<dt>Какая цифра стоит в разряде десятков тысяч в числе 704 912?</dt><dd>Пятая справа – 0. Слева от неё стоит 7 сотен тысяч, справа – 4 единицы тысяч.</dd>
+<dt>Сколько всего сотен в числе 12 034?</dt><dd>120 полных сотен. Проверьте умножением. 120 · 100 = 12 000, в остатке 34. На ещё одну сотню не хватает 66 единиц.</dd>
+<dt>Как записать «шесть миллионов сорок»?</dt><dd>6 000 040. Сначала запишите 6, затем три нуля на месте тысяч. В последней группе нужны три цифры – 040.</dd>
+<dt>Нужно ли писать нули в сумме разрядных слагаемых?</dt><dd>В числе 902 нет десятков, поэтому пишем 902 = 900 + 2. Нули в записи 900 оставляем, иначе девятка превратится из девяти сотен в девять единиц.</dd>
+<dt>Как сравнить 89 999 и 90 001?</dt><dd>У них поровну цифр. В старшем разряде у первого числа 8, у второго 9. Этого достаточно, чтобы поставить знак &lt;. Остальные цифры сравнивать уже не нужно.</dd>
+<dt>Что идёт после 999 999 999 999?</dt><dd>Прибавьте единицу. Во всех двенадцати разрядах девятки сменятся нулями, а слева появится единица. Получится 1 000 000 000 000 – один триллион.</dd></dl>
+
+<h2 id="istochniki">Источники и материалы для проверки</h2>
+<ul>
+  <li><a href="../chislo-propisyu/">Число прописью</a> – чтение классов и формы слов «тысяча», «миллион», «миллиард».</li>
+  <li><a href="../rimskie-cifry/">Римские цифры</a> – разложение числа на тысячи, сотни, десятки и единицы перед переводом.</li>
+  <li><a href="../desyatichnye-drobi/">Десятичные дроби</a> – запись дробной части по разрядам.</li>
+</ul>
+<p>Рядом – <a href="../sostav-chisla/">состав числа</a>, <a href="../stolbik/">вычисления в столбик</a>, <a href="../priznaki-delimosti/">признаки делимости</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/razryady-stranica.js"></script>
+</body>
+</html>

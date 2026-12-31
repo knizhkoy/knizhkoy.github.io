@@ -9,6 +9,13 @@ import { KNIGI } from '../site/js/engine/dnevnik-knigi.js';
 const ROOT = new URL('../site/shablony/', import.meta.url);
 // Слова, по которым лист должен находиться, хотя на карточке их нет
 const LISTY_TEMY = {
+  'glavnye-chleny-predlozheniya/': 'главные члены предложения основа',
+  'pravopisanie-pristavok/': 'приставки буквы правила упражнения',
+  'kolichestvo-simvolov/': 'текст слова знаки сочинение бланк',
+  'delenie-s-ostatkom/': 'деление остаток частное делитель',
+  'kartochki-dlya-detey/': 'карточки для детей распечатать',
+  'taymer-onlayn/': 'время минуты секунды отсчёт',
+  'razryady-chisel/': 'разряды чисел классы математика',
   'ugly-treugolnika/': 'углы треугольника геометрия 7 класс',
   'gidroliz-soley/': 'гидролиз солей химия 11 класс',
   'sila-toka/': 'сила тока электрический ток физика 8 класс',
@@ -895,6 +902,13 @@ const TAGS = {
   'tire-mezhdu-podlezhashchim-i-skazuemym/': 'тире между подлежащим и сказуемым когда ставится тире не ставится правило упражнения с ответами диктант русский язык 8 класс 5 класс составное именное сказуемое',
   'ugly-treugolnika/': 'углы треугольника сумма углов треугольника внешний угол треугольника найти угол треугольника виды треугольников остроугольный тупоугольный прямоугольный калькулятор углов доказательство теоремы геометрия 7 класс',
   'gidroliz-soley/': 'гидролиз гидролиз солей среда раствора соли гидролиз по катиону гидролиз по аниону уравнения гидролиза ступени гидролиза ph раствора индикаторы лакмус фенолфталеин необратимый гидролиз химия 11 класс',
+  'glavnye-chleny-predlozheniya/': 'главные члены предложения подлежащее и сказуемое основа грамматическая найти подчеркнуть вопросы тренажёр разбор второстепенные однородные',
+  'pravopisanie-pristavok/': 'приставки правописание пре при з с раз роз ы и твёрдый знак вставить букву исключения тренажёр',
+  'kolichestvo-simvolov/': 'счётчик символов текст слова знаки пробелы строки абзацы предложения объём сочинение изложение доклад лимит смс',
+  'delenie-s-ostatkom/': 'деление остаток частное делимое делитель столбиком проверка тренажёр задачи карточки правило формула математика',
+  'kartochki-dlya-detey/': 'карточки детям домана распечатать животные овощи фрукты картинки слова слоги малыши развитие речи печать',
+  'taymer-onlayn/': 'таймер онлайн секундомер звук минуты секунды обратный отсчёт круги интервалы помодоро урок чтение гимнастика перерыв экран',
+  'razryady-chisel/': 'разряды классы чисел таблица единицы десятки сотни тысячи миллионы миллиарды слагаемые цифры счёты палочки тренажёр',
   'razbor-slova-po-sostavu/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык начальная школа распечатать а4 онлайн словарь знаки обозначения',
   'razbor-slova-2-klass/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык 2 класс 2-й второй второго однокоренные родственные карточки карточка задания распечатать а4 с ответами',
   'razbor-slova-3-klass/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык 3 класс 3-й третий третьего карточки карточка задания распечатать а4 с ответами',
@@ -2019,6 +2033,34 @@ const TOOLS = [
   ['gidroliz-soley/#anion', 'Гидролиз по аниону', 'щелочная среда, уравнения', 'gidroliz-soley/karta-gidroliz-soley.webp', 'гидролиз по аниону'],
   ['gidroliz-soley/#neobratimyy', 'Необратимый гидролиз', 'осадок и газ', 'gidroliz-soley/karta-gidroliz-soley.webp', 'необратимый полный гидролиз'],
   ['gidroliz-soley/#indikatory', 'Цвет индикаторов', 'лакмус, фенолфталеин, метилоранж', 'gidroliz-soley/karta-gidroliz-soley.webp', 'индикаторы лакмус фенолфталеин метиловый оранжевый'],
+  ['glavnye-chleny-predlozheniya/#trenazher', 'Тренажёр по главным членам', 'найти основу и лишнее слово', 'glavnye-chleny-predlozheniya/karta-glavnye-chleny-predlozheniya.webp', 'подлежащее сказуемое тест тренировка'],
+  ['glavnye-chleny-predlozheniya/#listy', 'Главные члены на листах А4', 'памятки и задания с ответами', 'glavnye-chleny-predlozheniya/karta-glavnye-chleny-predlozheniya.webp', 'скачать распечатать подчеркнуть листы'],
+  ['glavnye-chleny-predlozheniya/#shagi', 'Разбор по шагам', 'вопросы от слова к слову', 'glavnye-chleny-predlozheniya/karta-glavnye-chleny-predlozheniya.webp', 'основа предложения вопросы порядок слов'],
+  ['glavnye-chleny-predlozheniya/#tablica', 'Чем выражены главные члены', 'части речи в таблице', 'glavnye-chleny-predlozheniya/karta-glavnye-chleny-predlozheniya.webp', 'сказуемое глагол существительное прилагательное'],
+  ['pravopisanie-pristavok/#pre-pri', 'Пре- и при-', 'значения приставок', 'pravopisanie-pristavok/karta-pravopisanie-pristavok.webp', 'приближение присоединение неполное действие'],
+  ['pravopisanie-pristavok/#pary', 'Пары-ловушки', 'как различать по смыслу', 'pravopisanie-pristavok/karta-pravopisanie-pristavok.webp', 'преступить приступить предать придать'],
+  ['pravopisanie-pristavok/#z-s', 'З и с в приставках', 'глухие и звонкие согласные', 'pravopisanie-pristavok/karta-pravopisanie-pristavok.webp', 'без бес из ис раз рас'],
+  ['pravopisanie-pristavok/#posle', 'Ы, и, ъ после приставок', 'гласные и твёрдый знак', 'pravopisanie-pristavok/karta-pravopisanie-pristavok.webp', 'разделительный знак согласная сверх меж'],
+  ['kolichestvo-simvolov/#chistka', 'Чистка текста', 'пробелы, кавычки и тире', 'kolichestvo-simvolov/karta-kolichestvo-simvolov.webp', 'регистр ёлочки пробелы тире'],
+  ['kolichestvo-simvolov/#obem', 'Сколько знаков на странице А4', 'объём доклада и сочинения', 'kolichestvo-simvolov/karta-kolichestvo-simvolov.webp', 'страница авторский лист кегль доклад'],
+  ['kolichestvo-simvolov/#ekzamen', 'Сколько слов нужно на ОГЭ и ЕГЭ', 'минимум для каждой работы', 'kolichestvo-simvolov/karta-kolichestvo-simvolov.webp', 'сочинение изложение огэ егэ минимум'],
+  ['kolichestvo-simvolov/#redaktory', 'Подсчёт слов в редакторах', 'Word и Google Документы', 'kolichestvo-simvolov/karta-kolichestvo-simvolov.webp', 'ворд гугл документы статистика'],
+  ['delenie-s-ostatkom/#trenazher', 'Тренажёр деления с остатком', 'восемь вопросов для 3–5 классов', 'delenie-s-ostatkom/karta-delenie-s-ostatkom.webp', 'тренажёр математика деление остаток'],
+  ['delenie-s-ostatkom/#listy', 'Деление с остатком на А4', 'памятки задания и ответы', 'delenie-s-ostatkom/karta-delenie-s-ostatkom.webp', 'распечатать карточки задания листы'],
+  ['delenie-s-ostatkom/#stolbik', 'Деление с остатком столбиком', 'ноль в разряде десятков', 'delenie-s-ostatkom/karta-delenie-s-ostatkom.webp', 'как делить столбиком'],
+  ['delenie-s-ostatkom/#zadachi', 'Задачи на деление с остатком', 'сколько коробок понадобится', 'delenie-s-ostatkom/karta-delenie-s-ostatkom.webp', 'задачи полные группы коробки'],
+  ['kartochki-dlya-detey/#raspechatat', 'Карточки по темам', '26 наборов по 6 на листе', 'kartochki-dlya-detey/karta-kartochki-dlya-detey.webp', 'распечатать картинки животные птицы еда транспорт'],
+  ['kartochki-dlya-detey/#igry', 'Игры с карточками', '12 игр для дома', 'kartochki-dlya-detey/karta-kartochki-dlya-detey.webp', 'играть память речь внимание'],
+  ['kartochki-dlya-detey/#doman', 'Карточки Домана', 'Что известно о раннем чтении', 'kartochki-dlya-detey/karta-kartochki-dlya-detey.webp', 'методика домана чтение младенцы'],
+  ['kartochki-dlya-detey/#vozrast', 'Игры по возрасту', 'От 1 года до 7 лет', 'kartochki-dlya-detey/karta-kartochki-dlya-detey.webp', 'год малыши дошкольники речь'],
+  ['taymer-onlayn/#ta-watch', 'Секундомер', 'круги и общее время', 'taymer-onlayn/karta-taymer-onlayn.webp', 'секундомер круги эстафета'],
+  ['taymer-onlayn/#otrezki', 'Интервалы работы и отдыха', 'чтение и гимнастика', 'taymer-onlayn/karta-taymer-onlayn.webp', 'таймер интервалы помодоро'],
+  ['taymer-onlayn/#normy', 'Сколько длится урок', 'время по классам и перемены', 'taymer-onlayn/karta-taymer-onlayn.webp', 'санпин школа урок перемена'],
+  ['taymer-onlayn/#listy', 'Бумажный таймер', 'круг со стрелкой для вырезания', 'taymer-onlayn/karta-taymer-onlayn.webp', 'часы шаблон круг минуты'],
+  ['razryady-chisel/#trenazher', 'Тренажёр по разрядам', 'пять видов заданий для 1–5 классов', 'razryady-chisel/karta-razryady-chisel.webp', 'разряды тренажёр сравнить записать цифрами'],
+  ['razryady-chisel/#tablica', 'Таблица разрядов и классов', 'от единиц до сотен миллиардов', 'razryady-chisel/karta-razryady-chisel.webp', 'разряды классы таблица тысяч миллионов миллиардов'],
+  ['razryady-chisel/#slagaemye', 'Разрядные слагаемые', 'как разложить число на сумму', 'razryady-chisel/karta-razryady-chisel.webp', 'разложение числа сумма разрядных слагаемых'],
+  ['razryady-chisel/#vsego', 'Сколько всего десятков', 'чем отличается цифра в разряде', 'razryady-chisel/karta-razryady-chisel.webp', 'сколько всего десятков сотен единиц'],
   ['krossvordy/#onlayn', 'Кроссворды онлайн', 'решать на экране, с подсказками', 'krossvordy/karta-krossvordy.webp', 'кроссворд кроссворды кроссвордов онлайн решать решить разгадать разгадывать отгадать играть игра с ответами для детей бесплатно'],
   ['krossvordy/#1-2-klass', 'Кроссворды 1–2 класс', 'сказки, семья, времена года', 'krossvordy/krossvord-skazki.webp', 'кроссворд кроссворды кроссвордов 1 класс 2 класс для детей школьнику 7 лет 8 лет простые лёгкие с ответами распечатать'],
   ['krossvordy/#3-4-klass', 'Кроссворды 3–4 класс', 'русский, окружающий мир, английский', 'krossvordy/krossvord-kosmos.webp', 'кроссворд кроссворды кроссвордов 3 класс 4 класс для детей школьнику 9 лет 10 лет с ответами распечатать'],
@@ -2247,7 +2289,7 @@ export function buildCatalog() {
   for (const dir of dirs) {
     const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
     const [, i, w] = library.match(new RegExp(`<a href="${dir}"><img src="([^"]+)"[^>]*><b>[^<]*</b><span>([^<]*)</span>`)) ?? [];
-    if (i) out.push({ u: dir, t: { 'chto-sdelat-iz-bumagi/': 'Поделки: что можно сделать из бумаги', 'razvertki-figur/': 'Развёртки фигур' }[dir] ?? (dir.startsWith('proekt-') ? nameOf(html).split(',')[0] : nameOf(html)), w, i, g: TAGS[dir], p: 2, ...(['vpr-4-klass/', 'razvertki-figur/', 'primery-1-klass/', 'uravneniya/'].includes(dir) && { o: 1 }) }); // класс у проекта есть в подписи
+    if (i) out.push({ u: dir, t: { 'chto-sdelat-iz-bumagi/': 'Поделки: что можно сделать из бумаги', 'razvertki-figur/': 'Развёртки фигур', 'glavnye-chleny-predlozheniya/': 'Подлежащее и сказуемое: главные члены предложения' }[dir] ?? (dir.startsWith('proekt-') ? nameOf(html).split(',')[0] : nameOf(html)), w, i, g: TAGS[dir], p: 2, ...(['vpr-4-klass/', 'razvertki-figur/', 'primery-1-klass/', 'uravneniya/'].includes(dir) && { o: 1 }) }); // класс у проекта есть в подписи
     if (dir !== 'raskraski/') continue;
     for (const d of readdirSync(new URL(dir, ROOT), { withFileTypes: true }).filter((x) => x.isDirectory())) {
       const page = readFileSync(new URL(`${dir}${d.name}/index.html`, ROOT), 'utf8');

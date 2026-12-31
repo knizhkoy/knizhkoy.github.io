@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточки для детей: распечатать по темам с картинками | Книжкой</title>
+<meta name="description" content="Выберите картинки из 26 тем, смешайте их и скачайте PDF на А4. От 1 до 9 карточек на листе, слова по слогам или без подписи, показ с экрана и 12 игр.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/kartoch.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../js/engine/kartoch-inflate.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kartochki-dlya-detey/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kartochki-dlya-detey/">
+<meta property="og:title" content="Карточки для детей: распечатать по темам с картинками">
+<meta property="og:description" content="Выберите картинки из 26 тем, смешайте их и скачайте PDF на А4. От 1 до 9 карточек на листе, слова по слогам или без подписи, показ с экрана и 12 игр.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kartochki-dlya-detey.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Карточки для детей: распечатать по темам с картинками","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kartochki-dlya-detey/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+
+  <h1>Карточки для детей: распечатать по темам с картинками</h1>
+  <p>Выберите картинки для печати на А4 или листайте их вместе с ребёнком на экране.</p>
+  <p>Сразу к нужному: <a href="#pokaz">показ</a>, <a href="#raspechatat">26 PDF</a>, <a href="#vozrast">по возрасту</a>, <a href="#igry">12 игр</a>, <a href="#doman">карточки Домана</a>.</p>
+  <div id="kartochki"><p class="hint">Загружаем…</p><div id="pokaz"></div></div>
+
+  <h2 id="raspechatat">Распечатать карточки по темам</h2>
+  <p>Здесь 26 наборов. В каждом PDF по шесть мест на листе, цветные рамки и подписи большими буквами. Нажмите на обложку, чтобы скачать всю тему.</p>
+  <!-- kletki:raspechatat -->
+  <ul class="pics tituly">
+    <li id="kartochki-domashnie"><a href="kartochki-domashnie.pdf" download><img src="kartochki-domashnie.webp" width="480" height="679" alt="Домашние животные: кошка, собака, корова" loading="lazy"><span>Домашние животные</span></a></li>
+    <li id="kartochki-lesnye"><a href="kartochki-lesnye.pdf" download><img src="kartochki-lesnye.webp" width="480" height="679" alt="Лесные животные: медведь, волк, лиса" loading="lazy"><span>Лесные животные</span></a></li>
+    <li id="kartochki-zharkie"><a href="kartochki-zharkie.pdf" download><img src="kartochki-zharkie.webp" width="480" height="679" alt="Животные жарких стран: слон, жираф, лев" loading="lazy"><span>Животные жарких стран</span></a></li>
+    <li id="kartochki-pticy"><a href="kartochki-pticy.pdf" download><img src="kartochki-pticy.webp" width="480" height="679" alt="Птицы: воробей, большая синица, снегирь" loading="lazy"><span>Птицы</span></a></li>
+    <li id="kartochki-nasekomye"><a href="kartochki-nasekomye.pdf" download><img src="kartochki-nasekomye.webp" width="480" height="679" alt="Насекомые: бабочка, божья коровка, пчела" loading="lazy"><span>Насекомые</span></a></li>
+    <li id="kartochki-morskie"><a href="kartochki-morskie.pdf" download><img src="kartochki-morskie.webp" width="480" height="679" alt="Морские животные: дельфин, кит, акула" loading="lazy"><span>Морские животные</span></a></li>
+    <li id="kartochki-ovoshchi"><a href="kartochki-ovoshchi.pdf" download><img src="kartochki-ovoshchi.webp" width="480" height="679" alt="Овощи: морковь, картофель, капуста" loading="lazy"><span>Овощи</span></a></li>
+    <li id="kartochki-frukty"><a href="kartochki-frukty.pdf" download><img src="kartochki-frukty.webp" width="480" height="679" alt="Фрукты: яблоко, груша, банан" loading="lazy"><span>Фрукты</span></a></li>
+    <li id="kartochki-yagody"><a href="kartochki-yagody.pdf" download><img src="kartochki-yagody.webp" width="480" height="679" alt="Ягоды: вишня, клубника, малина" loading="lazy"><span>Ягоды</span></a></li>
+    <li id="kartochki-eda"><a href="kartochki-eda.pdf" download><img src="kartochki-eda.webp" width="480" height="679" alt="Еда: хлеб, молоко, сыр" loading="lazy"><span>Еда</span></a></li>
+    <li id="kartochki-odezhda"><a href="kartochki-odezhda.pdf" download><img src="kartochki-odezhda.webp" width="480" height="679" alt="Одежда: платье, рубашка, джинсы" loading="lazy"><span>Одежда</span></a></li>
+    <li id="kartochki-obuv"><a href="kartochki-obuv.pdf" download><img src="kartochki-obuv.webp" width="480" height="679" alt="Обувь: ботинки, резиновые сапоги, кроссовки" loading="lazy"><span>Обувь</span></a></li>
+    <li id="kartochki-posuda"><a href="kartochki-posuda.pdf" download><img src="kartochki-posuda.webp" width="480" height="679" alt="Посуда: заварочный чайник, чашка, сахарница" loading="lazy"><span>Посуда</span></a></li>
+    <li id="kartochki-mebel"><a href="kartochki-mebel.pdf" download><img src="kartochki-mebel.webp" width="480" height="679" alt="Мебель: стол, стул, диван" loading="lazy"><span>Мебель</span></a></li>
+    <li id="kartochki-transport"><a href="kartochki-transport.pdf" download><img src="kartochki-transport.webp" width="480" height="679" alt="Транспорт: автобус, троллейбус, трамвай" loading="lazy"><span>Транспорт</span></a></li>
+    <li id="kartochki-instrumenty"><a href="kartochki-instrumenty.pdf" download><img src="kartochki-instrumenty.webp" width="480" height="679" alt="Инструменты: молоток, пила, отвёртка" loading="lazy"><span>Инструменты</span></a></li>
+    <li id="kartochki-muzyka"><a href="kartochki-muzyka.pdf" download><img src="kartochki-muzyka.webp" width="480" height="679" alt="Музыкальные инструменты: пианино, гитара, скрипка" loading="lazy"><span>Музыкальные инструменты</span></a></li>
+    <li id="kartochki-professii"><a href="kartochki-professii.pdf" download><img src="kartochki-professii.webp" width="480" height="679" alt="Профессии: врач, повар, строитель" loading="lazy"><span>Профессии</span></a></li>
+    <li id="kartochki-semya"><a href="kartochki-semya.pdf" download><img src="kartochki-semya.webp" width="480" height="679" alt="Семья: семья, мама, папа" loading="lazy"><span>Семья</span></a></li>
+    <li id="kartochki-emocii"><a href="kartochki-emocii.pdf" download><img src="kartochki-emocii.webp" width="480" height="679" alt="Эмоции: радостный, грустный, сердитый" loading="lazy"><span>Эмоции</span></a></li>
+    <li id="kartochki-telo"><a href="kartochki-telo.pdf" download><img src="kartochki-telo.webp" width="480" height="679" alt="Части тела: голова, глаз, ухо" loading="lazy"><span>Части тела</span></a></li>
+    <li id="kartochki-igrushki"><a href="kartochki-igrushki.pdf" download><img src="kartochki-igrushki.webp" width="480" height="679" alt="Игрушки: плюшевый медведь, кукла, мяч" loading="lazy"><span>Игрушки</span></a></li>
+    <li id="kartochki-shkola"><a href="kartochki-shkola.pdf" download><img src="kartochki-shkola.webp" width="480" height="679" alt="Школьные вещи: рюкзак, пенал, тетрадь" loading="lazy"><span>Школьные вещи</span></a></li>
+    <li id="kartochki-pogoda"><a href="kartochki-pogoda.pdf" download><img src="kartochki-pogoda.webp" width="480" height="679" alt="Погода: солнце, облако, дождь" loading="lazy"><span>Погода</span></a></li>
+    <li id="kartochki-sport"><a href="kartochki-sport.pdf" download><img src="kartochki-sport.webp" width="480" height="679" alt="Спорт: футбольный мяч, лыжи, коньки" loading="lazy"><span>Спорт</span></a></li>
+    <li id="kartochki-deystviya"><a href="kartochki-deystviya.pdf" download><img src="kartochki-deystviya.webp" width="480" height="679" alt="Действия: бегать, прыгать, спать" loading="lazy"><span>Действия</span></a></li>
+  </ul>
+  <!-- /kletki:raspechatat -->
+
+  <h2 id="vozrast">Как играть с карточками от 1 года до 7 лет</h2>
+  <p>Начните с того, что сегодня заметил ребёнок. Если по дороге домой он долго смотрел на экскаватор, найдите его среди машин. Спросите, что он делал ковшом. Дайте время на ответ. Если ребёнок покажет движение рукой, повторите за ним и назовите действие.</p>
+  <p>Возраст в таблице – ориентир для выбора игры. Можно вернуться к знакомой игре или поменяться ролями, когда ребёнок сам захочет задавать вопросы.</p>
+  <div class="k-table"><table class="sheets kto-chto">
+    <thead><tr><th scope="col">Возраст</th><th scope="col">Что взять</th><th scope="col">Как начать</th></tr></thead>
+    <tbody><tr><th scope="row">1 год</th><td>Мяч и кукла</td><td>Положите рядом настоящий мяч. Покажите его на картинке и покатите к ребёнку. Дождитесь взгляда или жеста.</td></tr>
+<tr><th scope="row">2 года</th><td>Кошка, собака и корова</td><td>Спросите «Кто мычит?». Если малыш выбрал корову, ответьте за неё. Если подал кошку, помяукайте вместе.</td></tr>
+<tr><th scope="row">3 года</th><td>Еда и посуда</td><td>Попросите накрыть стол для мишки. «У нас суп. Во что нальём?» Дайте выбрать между миской и стаканом.</td></tr>
+<tr><th scope="row">4 года</th><td>Одежда и погода</td><td>Начните с дождя. Пусть ребёнок оденет куклу на прогулку и объяснит, почему выбрал сапоги. Смените дождь на солнце.</td></tr>
+<tr><th scope="row">5 лет</th><td>Транспорт</td><td>Сравните автобус и трамвай. Предложите найти общее, а затем назвать одну деталь, по которой их легко различить.</td></tr>
+<tr><th scope="row">6 лет</th><td>Животные и детёныши</td><td>Спрячьте подписи. Пусть ребёнок найдёт пару «лиса – лисёнок» и по очереди хлопнет в ладоши на каждый слог обоих слов.</td></tr>
+<tr><th scope="row">7 лет</th><td>Профессии и действия</td><td>Предложите придумать рассказ от лица повара. В середине откройте неожиданное действие, скажем «танцевать». Как оно попадёт в рассказ?</td></tr></tbody>
+  </table></div>
+
+  <h2 id="igry">12 игр с карточками для детей</h2>
+  <ol><li><b>Почтальон.</b> Разложите у игрушек по конверту. «Отнеси зайцу морковь, а кукле яблоко». В следующем круге сами станьте почтальоном и попросите дать вам поручение.</li>
+<li><b>Кто спрятался?</b> Поставьте в ряд трёх зверей. Пока ребёнок закрывает глаза, накройте одного платком. Попросите назвать пропажу или изобразить её голос.</li>
+<li><b>Звуки за дверью.</b> Выберите поезд, пчелу и дождь. Отвернитесь и погудите, пожужжите или постучите пальцами по столу. Ребёнок поднимет подходящую картинку.</li>
+<li><b>Магазин без названий.</b> Разложите овощи как на прилавке. Покупатель говорит «Мне длинное, зелёное, хрустит», а продавец подбирает товар. Если подходят два овоща, попросите ещё одну подсказку.</li>
+<li><b>Что перепутал повар?</b> Сложите в кастрюлю картинки с картофелем, луком, капустой и ботинками. «Проверь мой суп. Что достанешь? Чем заменишь?»</li>
+<li><b>Тихое кино.</b> Игрок вытягивает действие и молча изображает его. Остальные ищут такую же картинку среди открытых карт второго комплекта или угадывают на словах.</li>
+<li><b>Собери оркестр.</b> Назначьте барабану хлопок, скрипке протяжное «и», бубну шорох ладоней. Дирижёр по очереди поднимает карточки. Перевернул последнюю – тишина.</li>
+<li><b>Две остановки.</b> Положите «дом» и «школу» на разных концах стола. Везите пассажиров на игрушечном автобусе. Ребёнок объявляет, кто вошёл, кто вышел и куда едет.</li>
+<li><b>Найди близнецов.</b> Распечатайте дважды один и тот же лист. Возьмите три пары, перемешайте и положите рубашкой вверх. За ход открывают две картинки. Совпали – забирайте, разные – верните на место.</li>
+<li><b>Лицо героя.</b> Расскажите, как щенок впервые увидел снег. «Какое у него могло быть настроение?» Пусть ребёнок выберет эмоцию и придумает, что случилось через минуту.</li>
+<li><b>Поймай звук.</b> Выложите сыр, сома, сову и мяч. Произнесите длинное «с-с-с». Предложите собрать картинки, названия которых начинаются с этого звука.</li>
+<li><b>Было и стало.</b> Откройте три картинки по одной. С первой начните историю, со второй придумайте препятствие, с третьей найдите выход. «Лиса вышла из леса. Началась гроза. Где тут автобусная остановка?»</li></ol>
+
+  <h2 id="doman">Карточки Домана и раннее чтение</h2>
+  <p>Под показом «по Доману» часто понимают такую игру: взрослый ненадолго показывает крупно написанное слово целиком и произносит его. Увидев знакомую карточку, малыш может заранее сказать «мама». Как понять, что он узнал – слово, картинку или их привычное место в стопке?</p>
+  <p>Исследования не подтвердили, что показ карточек учит младенцев читать. В <a href="https://eric.ed.gov/?id=EJ1054471" rel="nofollow">исследовании 2014 года</a> 117 детей в возрасте 9–18 месяцев случайным образом разделили на две группы. В одной семьи семь месяцев каждый день использовали видео, карточки со словами и картинками и книги. В другой жили как обычно. Проверки не показали, что малыши научились читать с помощью комплекта. Учёные проверяли весь комплект, поэтому отдельно судить по этой работе о карточках или обо всей методике Глена Домана нельзя.</p>
+  <p>Для развития речи карточка пригодится как повод поговорить. Ребёнок показал на автобус – вспомните вместе, куда вы на нём ездили. Сказал «би-би» – подхватите: «Да, автобус гудит. А кто сидит за рулём?» Так у малыша есть своя очередь в разговоре.</p>
+
+  <h2 id="vyrezat">Как вырезать, заламинировать и хранить карточки</h2>
+  <ol>
+    <li>Сначала распечатайте одну страницу на бумаге, которая подходит вашему принтеру. Выберите А4 и одну страницу PDF на листе. Разрежьте бумагу между соседними рамками ножницами или роликовым резаком.</li>
+    <li>Для ламинирования разложите вырезанные карточки в пакете с промежутками. Оставьте место для прозрачной каймы у каждой. Проверьте в инструкции, какой толщины пакет подходит и какой зазор нужен.</li>
+    <li>Подайте пакет запаянной стороной вперёд. Дайте ему остыть на ровном столе. Разрежьте плёнку между карточками, сохраняя сплошной прозрачный шов вокруг бумаги.</li>
+    <li>Чтобы вырубить круглые уголки, вставьте угол до упора в скруглитель и нажмите на рычаг. Сначала попробуйте на обрезке такой же толщины. Следите, чтобы вырубка сохранила шов. Резку и ламинирование берёт на себя взрослый.</li>
+    <li>Разложите стопки по конвертам с названиями тем. На конверте напишите число карточек. Заведите отдельный кармашек для слов, которые ребёнок хочет показать кому-то дома.</li>
+  </ol>
+  <h2>Что мешает игре</h2>
+  <ul>
+    <li><b>Слишком много картинок сразу.</b> Оставьте на столе две. Остальные выдавайте по одной, когда для них появится роль в игре.</li>
+    <li><b>Один и тот же порядок.</b> Поменяйте зверей местами. Попросите ребёнка самому разложить их и загадать вам одного.</li>
+    <li><b>Поправка после каждого ответа.</b> Если ребёнок назвал варежки перчатками, положите рядом обе картинки. Вместе посчитайте, сколько у каждой «домиков» для пальцев.</li>
+  </ul>
+  <h2 id="voprosy">Вопросы и ответы</h2>
+  <dl class="faq"><dt>Как распечатать только кошку?</dt><dd>Выберите домашних животных и одну карточку на листе. Откройте «Выбрать картинки», нажмите «Снять все» и отметьте кошку. Скачайте PDF.</dd>
+<dt>Как собрать на одном листе овощи и фрукты?</dt><dd>Выберите овощи, раскройте «Смешать темы» и отметьте фрукты. Оставьте шесть нужных картинок и поставьте шесть на листе. Смена основной темы начнёт новый набор.</dd>
+<dt>Можно ли убрать слово, но оставить рамку?</dt><dd>Да. В поле «Подпись» выберите «Без подписи». Цвет рамки меняется отдельно. Для показа на экране есть своя кнопка под картинкой.</dd>
+<dt>Как сделать карточки по слогам?</dt><dd>Выберите «По слогам». Под собакой появится «со-ба-ка», а «слон» останется одним слогом. Такое деление помогает проговорить слово вслух. Правила переноса на другую строку отличаются.</dd>
+<dt>Что выбрать для чёрно-белого принтера?</dt><dd>Поставьте чёрную рамку. В окне печати выберите оттенки серого. Для игр на узнавание цвета лучше сохранить цветную печать.</dd>
+<dt>Почему в конце набора есть пустые места?</dt><dd>Картинок не всегда хватает на полный лист. Так, в наборе обуви ровно шесть пар, а у морских животных пять картинок. В свободную рамку можно дорисовать краба.</dd>
+<dt>Какого размера получится карточка?</dt><dd>При печати в масштабе 100 % шесть карточек занимают по 9,45 на 8,63 см с учётом промежутков. Если принтер уменьшает лист, проверьте, выключена ли подгонка под поля.</dd>
+<dt>Как играть, если ребёнок ещё не говорит?</dt><dd>Дайте выбрать взглядом или рукой. Покажите две игрушки на картинках и спросите, какую принести. Принесите выбранную игрушку и назовите её.</dd></dl>
+  <h2>Источники</h2>
+  <ul><li><a href="https://eric.ed.gov/?id=EJ1054471" rel="nofollow">Сьюзан Ньюман и соавторы. Могут ли младенцы научиться читать? Рандомизированное исследование, 2014</a></li>
+<li><a href="https://mathessentials.org/downloads/literacy_essentials/6.2023_updated_literacy_essentials_birth_to_grade_5.pdf#page=15" rel="nofollow">Рекомендации педагогов штата Мичиган по развитию речи и знакомству с печатным словом от рождения до трёх лет, с. 13</a></li>
+<li><a href="https://www.asha.org/public/developmental-milestones/communication-milestones-13-to-18-months/" rel="nofollow">Американская ассоциация речи, языка и слуха. Как общаться с малышом в 13–18 месяцев</a></li>
+<li><a href="https://www.unicef.org/parentingtips/baby-talk-mini-parenting-master-class" rel="nofollow">ЮНИСЕФ. Разговор с малышом</a></li>
+<li><a href="https://www.scotchbrand.com/3M/en_US/scotch-brand/products/laminating/" rel="nofollow">Scotch. Как расположить несколько картинок в пакете для ламинирования</a></li>
+<li><a href="https://www.fellowes.com/us/en/resources/creativity/pg/laminating-tips-and-projects" rel="nofollow">Fellowes. Как ламинировать и обрезать плёнку</a></li></ul>
+  <p>Рядом: <a href="../razvitie-rechi/">развитие речи</a>, <a href="../zhivotnye-i-ih-detenyshi/">животные и их детёныши</a>, <a href="../slogi/">слоги</a>.</p>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kartoch-stranica.js"></script>
+</body>
+</html>

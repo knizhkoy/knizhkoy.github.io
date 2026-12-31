@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таймер онлайн со звуком и секундомер | Книжкой</title>
+<meta name="description" content="Поставьте таймер на урок или перемену, выберите мелодию и громкость. Секундомер с кругами, интервалы для чтения и гимнастики, пять листов для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/taymer-onlayn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/taymer-onlayn/">
+<meta property="og:title" content="Таймер онлайн со звуком и секундомер">
+<meta property="og:description" content="Поставьте таймер на урок или перемену, выберите мелодию и громкость. Секундомер с кругами, интервалы для чтения и гимнастики, пять листов для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-taymer-onlayn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Таймер онлайн со звуком и секундомер","item":"https://xn--f1adebcpk.xn--p1ai/shablony/taymer-onlayn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Таймер онлайн со звуком и секундомер</h1>
+  <p>Выберите минуты или введите своё время и нажмите «Старт». Для отсчёта от нуля переключитесь на секундомер.</p>
+  <p class="sk-formula">Цветная часть круга показывает, сколько времени осталось. Когда круг опустеет, прозвучит выбранный сигнал.</p>
+  <p>Сразу к нужному: <a href="#taymer">таймер</a>, <a href="#ta-watch">секундомер</a>, <a href="#otrezki">интервалы</a>, <a href="#normy">длина урока</a>, <a href="#zvuk">проверка звука</a>, <a href="#listy">листы</a>.</p>
+<div class="sostav taymer-panel" id="taymer">
+<div class="taymer-row" id="ta-modes">
+<button type="button" class="btn" id="ta-timer" aria-pressed="true">Таймер</button><button type="button" class="btn" id="ta-watch" aria-pressed="false">Секундомер</button><button type="button" class="btn" id="ta-cycles" aria-pressed="false">Интервалы</button>
+</div>
+<div class="taymer-face" id="ta-face">
+<div class="taymer-row"><div id="ta-sector" aria-hidden="true"></div><strong id="ta-status" role="status">Осталось</strong></div>
+<div id="ta-time" role="timer">05:00</div>
+<div class="taymer-row"><button class="btn primary" type="button" id="ta-go">Старт</button><button type="button" class="btn" id="ta-add" >+1 минута</button><button type="button" class="btn" id="ta-lap" hidden>Круг</button><button type="button" class="btn" id="ta-reset" >Сброс</button><button type="button" class="btn" id="ta-full" >Во весь экран</button></div>
+<div id="ta-error" role="alert"></div>
+</div>
+<div id="ta-options">
+<div class="taymer-row" id="ta-quick"><button type="button" class="btn" id="ta-m1" data-min="1" aria-pressed="false">1 мин</button><button type="button" class="btn" id="ta-m2" data-min="2" aria-pressed="false">2 мин</button><button type="button" class="btn" id="ta-m3" data-min="3" aria-pressed="false">3 мин</button><button type="button" class="btn" id="ta-m5" data-min="5" aria-pressed="true">5 мин</button><button type="button" class="btn" id="ta-m10" data-min="10" aria-pressed="false">10 мин</button><button type="button" class="btn" id="ta-m15" data-min="15" aria-pressed="false">15 мин</button><button type="button" class="btn" id="ta-m25" data-min="25" aria-pressed="false">25 мин</button><button type="button" class="btn" id="ta-m40" data-min="40" aria-pressed="false">40 мин</button><button type="button" class="btn" id="ta-m45" data-min="45" aria-pressed="false">45 мин</button></div>
+<div class="taymer-row"><strong>Своё время</strong><label>Минуты <input id="ta-min" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="numeric"></label><label>Секунды <input id="ta-sec" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="00" inputmode="numeric"></label></div>
+</div>
+<div id="ta-intervals" hidden>
+<div class="taymer-row"><label>Режим <select id="ta-type"><option value="focus" selected>Работа 25/5 мин</option><option value="read">Чтение 15/5 мин</option><option value="gym">Гимнастика 30/10 с</option></select></label><label>Повторы <select id="ta-count"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label></div>
+<div id="ta-plan"></div></div>
+<div id="ta-sound"><div class="taymer-row"><label>Сигнал <select id="ta-song"><option value="0" selected>Капли</option><option value="1">Ступеньки</option><option value="2">Эхо</option><option value="off">Без звука</option></select></label><label>Громкость <input type="range" id="ta-volume" min="0" max="100" value="50"> <span id="ta-level">50%</span></label><button type="button" class="btn" id="ta-listen" >Послушать</button></div>
+<div id="ta-audio" role="status"></div></div>
+<div id="ta-results" hidden><strong>Время круга и общее время</strong><ol id="ta-laps"></ol></div>
+</div>
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>На уборку отвели 5 минут. Прошло 3 минуты 30 секунд. Сколько останется, если сейчас нажать «+1 минута»?</p>
+<details><summary>Сверить ответ</summary><p>Сначала вычтите прошедшее время. На табло останется 01:30. После прибавки получится 02:30 – две минуты и тридцать секунд.</p></details>
+  <h2 id="urok">Таймер на уроке и дома</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Когда</th><th>Как отсчитывать время</th></tr></thead>
+    <tbody>
+      <tr><td>На уроке</td><td>Дайте классу 3 минуты на обсуждение в парах. Разверните табло во весь экран. Когда круг опустеет, попросите одну пару поделиться ответом.</td></tr>
+      <tr><td>На контрольной</td><td>Из 40 минут оставьте 5 на проверку. Сначала поставьте 35 минут, потом ещё 5. Договоритесь, что первый сигнал означает «пора проверить работу».</td></tr>
+      <tr><td>При чтении вслух</td><td>Поставьте минуту. Отметьте карандашом последнее прочитанное слово. Дайте ребёнку закончить фразу и спросите, о чём он прочитал.</td></tr>
+      <tr><td>Во время уборки</td><td>Выберите 5 минут. Пусть ребёнок сам выберет полку, которую успеет разобрать, пока круг ещё зелёный.</td></tr>
+      <tr><td>При чистке зубов</td><td>Нажмите «2 мин» и «Старт». Это 120 секунд. Если умывальник далеко от экрана, заранее проверьте, слышен ли сигнал.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="krugi">Секундомер с кругами</h2>
+  <p>Для эстафеты нажмите «Старт» при выходе первого участника. При каждой передаче нажимайте «Круг». Слева появится время участника, справа – время всей команды с начала эстафеты. На финише отметьте последний круг и нажмите «Пауза».</p>
+  <p>Пока секундомер стоит на паузе, перепишите результаты. Сброс и переход в другой режим очищают список.</p>
+  <h2 id="otrezki">Работа и перерыв по таймеру</h2>
+  <p>Нажмите «Интервалы», выберите режим и число повторов. Один повтор включает и дело, и отдых. Сигнал отмечает смену этапа. После последнего отдыха отсчёт остановится.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Режим</th><th>Что делать</th><th>Общее время</th></tr></thead>
+    <tbody>
+      <tr><td>Работа 25/5</td><td>Выделите 25 минут на одно дело, затем на 5 минут отложите тетрадь.</td><td>2 повтора – 60 минут</td></tr>
+      <tr><td>Чтение 15/5</td><td>Читайте 15 минут, меняясь с ребёнком ролями. Отдохните 5 минут.</td><td>1 повтор – 20 минут</td></tr>
+      <tr><td>Гимнастика 30/10</td><td>Шагайте на месте 30 секунд, отдыхайте 10 секунд.</td><td>3 повтора – 2 минуты</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если ребёнок устал раньше, остановите отсчёт. Для короткого дела выберите обычный таймер и задайте подходящее время.</p>
+  <h2 id="normy">Сколько минут ребёнок может заниматься без перерыва</h2>
+  <p>В школе продолжительность урока зависит от класса. Внутри урока дети меняют вид работы. Например, в 1–4-х классах на один вид работы отводят 5–7 минут. После письма можно обсудить ответ устно.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Класс</th><th>Урок, не больше</th></tr></thead>
+    <tbody>
+      <tr><td>1-й, сентябрь – декабрь</td><td>35 минут</td></tr>
+      <tr><td>1-й, январь – май</td><td>40 минут</td></tr>
+      <tr><td>2–11-е, общее правило</td><td>45 минут</td></tr>
+      <tr><td>Классы, где учатся дети с ограниченными возможностями здоровья</td><td>40 минут</td></tr>
+    </tbody>
+  </table></div>
+  <p>Обычная перемена между уроками длится не меньше 10 минут. Для первоклассников осенью соблюдайте более короткий предел в 35 минут. Домашний режим 25/5 не заменяет школьное расписание.</p>
+  <p>Источник – <a href="https://minjust.consultant.ru/files/55383#page=18">таблица 6.6 СанПиН 1.2.3685-21</a>, пункты 5, 12 и 15. Для работы с экраном есть отдельные ограничения в таблице 6.8 <a href="https://base.garant.ru/400274954/">тех же санитарных норм</a>.</p>
+  <h2 id="zvuk">Почему таймер мог не прозвенеть</h2>
+  <ul>
+    <li>Нажмите «Послушать» до старта. Если тихо, проверьте громкость на странице и на устройстве, беззвучный режим, звук вкладки и подключённые наушники.</li>
+    <li>Оставьте вкладку открытой на переднем плане. При спящем экране браузер может приостановить звук и обновление страницы. После пробуждения время пересчитается по часам, сигнал может опоздать.</li>
+    <li>Проверьте поля. Для тридцати секунд введите 0 в минуты и 30 в секунды. Если оставить в минутах 5, таймер добавит эти пять минут.</li>
+  </ul>
+  <h2 id="listy">Таймер и листы для печати</h2>
+  <p>У бумажного круга стрелку передвигают вручную. Для игры в парах разрежьте карточки, а лист ответов оставьте ведущему. Для своих замеров распечатайте таблицу, дневник или план дня.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="taymer-onlayn-krug"><a href="taymer-onlayn-krug.pdf" download><img src="taymer-onlayn-krug.webp" width="480" height="679" alt="Бумажный таймер со стрелкой: Круг со шкалой на час и отдельная стрелка для вырезания" loading="lazy"><span>Вырежьте круг и закрепите стрелку</span></a></li>
+    <li id="taymer-onlayn-kartochki"><a href="taymer-onlayn-kartochki.pdf" download><img src="taymer-onlayn-kartochki.webp" width="480" height="679" alt="Карточки «Сколько минут?»: Двенадцать задач про минуты и секунды с проверкой на второй странице" loading="lazy"><span>Время по часам и перевод секунд</span></a></li>
+    <li id="taymer-onlayn-chtenie"><a href="taymer-onlayn-chtenie.pdf" download><img src="taymer-onlayn-chtenie.webp" width="480" height="679" alt="Дневник чтения по 15 минут: Семь записей о книгах, страницах и событиях" loading="lazy"><span>Неделя чтения и любимый отрывок</span></a></li>
+    <li id="taymer-onlayn-plan"><a href="taymer-onlayn-plan.pdf" download><img src="taymer-onlayn-plan.webp" width="480" height="679" alt="План дня отрезками: Пять дел с перерывами и местом для итогов дня" loading="lazy"><span>Чередуйте дела и отдых</span></a></li>
+    <li id="taymer-onlayn-dlitelnost"><a href="taymer-onlayn-dlitelnost.pdf" download><img src="taymer-onlayn-dlitelnost.webp" width="480" height="679" alt="Таблица «Сколько длится»: Прогноз, замер и разница в секундах для десяти дел" loading="lazy"><span>Угадайте время и проверьте по часам</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Как поставить таймер на час?</h3>
+  <p>Введите 60 минут и 0 секунд. Если нужно, сначала нажмите «Пауза».</p>
+  <h3>Что произойдёт после сброса?</h3>
+  <p>Вернётся выбранное в полях время. Добавленные минуты исчезнут. В интервалах снова будет первый этап.</p>
+  <h3>Можно обойтись без звука?</h3>
+  <p>Выберите «Без звука». Смотрите на круг или на остаток времени в заголовке вкладки.</p>
+  <h3>Как продлить только перерыв?</h3>
+  <p>Во время отдыха нажмите «+1 минута». Длина следующих этапов сохранится.</p>
+  <h3>Как выйти из большого табло?</h3>
+  <p>Нажмите «Свернуть». Если браузер не поддерживает полный экран, табло займёт доступное место в окне.</p>
+  <h3>Нужен ли интернет?</h3>
+  <p>После загрузки страницы отсчёт, круги и сигналы работают без сети. Оставьте страницу открытой. При перезагрузке результаты пропадут.</p>
+  <p>Рядом: <a href="../tehnika-chteniya/">Техника чтения</a>, <a href="../chitatelskiy-dnevnik/">Читательский дневник</a>, <a href="../fizminutki/">Физминутки</a>.</p>
+  <div class="cta">
+    <p>Поделитесь таймером с классом.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/taymer-stranica.js"></script>
+</body>
+</html>

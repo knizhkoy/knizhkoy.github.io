@@ -1,0 +1,28 @@
+#razryady:not([data-gotovo]) { min-height: 570px; }
+#rz-n { max-width: 19em; font-variant-numeric: tabular-nums; }
+#razryady, #rz-tr, .rz-scroll { min-width: 0; overflow-wrap: anywhere; }
+.rz-scroll { max-width: 100%; overflow-x: auto; }
+.rz-scroll table.sheets { width: 100%; margin: 6px 0 12px; }
+#razryady table.sheets :is(th,td) { text-align: center; vertical-align: middle; white-space: nowrap; padding: 6px; }
+#razryady table.sheets tr > :first-child { text-align: left; }
+#razryady table.sheets td b { font-size: 1.35em; }
+#rz-model svg { display: block; width: 100%; max-width: 480px; margin: auto; }
+#rz-vid, #rz-model:not(:empty), #tr-knopki { margin-top: 12px; }
+#rz-vid button:disabled { opacity: .55; cursor: default; }
+#rz-tr .sostav-vybor { grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); }
+#rz-tr :is(label,select,input) { min-width: 0; }
+#rz-tr label { max-width: 100%; }
+#tr-varianty[hidden] { display: none; }
+#rz-tr select { text-overflow: ellipsis; }
+#rz-tr .btn, #rz-vid .btn { white-space: normal; max-width: 100%; }
+#tr-pole { font-weight: 700; font-size: 1.25em; }
+#tr-varianty:not([hidden]), #rz-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#tr-varianty .btn { flex: 1 1 auto; margin: 0; font-variant-numeric: tabular-nums; }
+#rz-form input { flex: 1 1 180px; }
+#tr-otvet { min-height: 1.6em; }
+#tr-otvet.net { color: #b30062; }
+#tr-otvet.da { color: #1d7a37; }
+@media (max-width: 480px) {
+  #razryady .sostav-otvet { padding: 8px 5px; }
+  #razryady table.sheets :is(th,td) { padding: 5px 3px; }
+}

@@ -1,0 +1,26 @@
+#glavchl:not([data-gotovo]) { min-height: 790px; }
+#glavchl .sostav-vybor { grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); }
+#glavchl label, #glavchl select { min-width: 0; }
+#glavchl select { padding-inline: 6px; text-overflow: ellipsis; }
+#glavchl .sostav-knopki .btn { padding-inline: 12px; }
+#gc-words button { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  #glavchl .sostav { padding: 10px; }
+  #glavchl .sostav > .hint { margin: 8px 0; }
+  #glavchl .sostav-knopki .btn { padding-inline: 8px; }
+}
+#glavchl .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#glavchl .gc-next { margin-top: 14px; align-items: center; }
+#gc-words, #tr-pole, .gc-mark { font-weight: 700; font-size: clamp(1.32rem, 5.8vw, 2rem); line-height: 1.85; }
+#gc-words { margin: 4px 0 14px; }
+#gc-words button { background: transparent; font: inherit; color: inherit; padding: 0 .1em; border: 0; min-height: 44px; min-width: 30px; cursor: pointer; }
+#gc-words button[aria-pressed=true] { background: #ffd200; }
+#gc-words button:hover { background: #fffdf3; }
+#gc-words button[aria-pressed=true]:hover { background: #ffd200; }
+.gc-p, .gc-s { text-decoration-line: underline; text-underline-offset: .17em; text-decoration-skip-ink: none; text-decoration-thickness: .065em; }
+.gc-s { text-decoration-style: double; }
+#gc-links div, #tr-itog div { margin-top: .35em; }
+#tr-varianty .btn, #tr-knopki .btn { margin: 4px 6px 4px 0; }
+#tr-otvet { margin: 10px 0; font-weight: 600; }
+.gc-scroll { overflow-x: auto; }
+.gc-scroll table { min-width: 480px; }

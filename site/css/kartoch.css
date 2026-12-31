@@ -1,0 +1,40 @@
+@font-face { font-family: "PT Sans"; font-weight: 700; src: url(../fonts/PTSans-Bold.ttf) format("truetype"); font-display: swap; }
+#kartochki:not([data-gotovo]) { min-height: 1000px; }
+#kartochki [hidden] { display: none; }
+#kartochki .sostav-vybor { grid-template-columns: repeat(auto-fit,minmax(min(100%,136px),1fr)); }
+#kartochki :is(label,select,.k-result > *) { min-width: 0; }
+#kartochki select { padding-inline: 6px; text-overflow: ellipsis; }
+#kartochki details { margin: 8px 0; }
+#kartochki summary { cursor: pointer; }
+#kartochki .k-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 6px 12px; max-height: 22rem; overflow: auto; margin-top: 8px; }
+#kartochki .k-grid label { display: flex; align-items: center; gap: 7px; font-weight: 400; overflow-wrap: anywhere; cursor: pointer; }
+#kartochki input[type=checkbox] { width: 22px; min-height: 22px; flex: none; padding: 0; }
+#kartochki .k-result { display: grid; gap: 12px; }
+#kartochki .sostav-otvet { margin: 0 0 10px; font-weight: 700; }
+#kartochki .sheet { display: block; width: 100%; height: auto; font-family: "PT Sans", sans-serif; }
+#k-sheet { min-width: 0; }
+#kartochki .sostav-knopki .btn { padding-inline: 12px; }
+#kartochki .hint:empty { display: none; }
+#kartochki .k-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0; }
+#kartochki .k-nav .btn { margin: 0; padding-inline: 14px; }
+#k-screen { text-align: center; }
+#k-photo { display: block; margin: auto; padding: 0; background: none; border: 0; cursor: pointer; width: min(100%,400px,53vh); }
+#k-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+#k-word { font-size: clamp(1.35rem,5vw,2.3rem); font-weight: 700; min-height: 1.6em; overflow-wrap: anywhere; }
+.k-table { overflow-x: auto; }
+@media (min-width: 760px) {
+  #kartochki .k-result { grid-template-columns: 1fr minmax(0,55%); }
+  #kartochki:not([data-gotovo]) { min-height: 1400px; }
+}
+@media (max-width: 370px) {
+  #kartochki .sostav-vybor { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #kartochki .sostav { padding-inline: 9px; }
+  #kartochki .sostav-vybor label { font-size: .93rem; }
+}
+@media (max-width: 759px) {
+  #kartochki .k-result { gap: 4px; }
+  #kartochki .sostav-vybor { gap: 6px 10px; }
+  #kartochki .sostav-vybor select { min-height: 42px; }
+  #kartochki .k-nav .btn { padding: 6px 12px; }
+  #kartochki details { margin: 5px 0; }
+}
