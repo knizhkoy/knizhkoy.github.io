@@ -50,7 +50,11 @@ const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'mate
   'sochineniya-2-klass', 'sochineniya-3-klass', 'sochineniya-4-klass', 'soyuzy', 'teorema-vieta', 'testy-po-okruzhayushchemu-miru-2-klass', 'testy-po-okruzhayushchemu-miru-3-klass', 'testy-po-okruzhayushchemu-miru-4-klass', 'uravneniya', 'vpr-po-angliyskomu-yazyku',
   'vytynanki-vesna', 'zadachi-1-klass', 'zadachi-2-klass', 'zadachi-3-klass', 'zadachi-4-klass', 'zadachi-5-klass', 'zadachi-6-klass',
   'skazka-carevna-lyagushka', 'skazka-kasha-iz-topora', 'skazka-kot-i-lisa', 'skazka-lisa-i-volk', 'skazka-lisichka-so-skalochkoy', 'skazka-morozko', 'skazka-petushok-i-bobovoe-zernyshko', 'skazka-po-shchuchemu-veleniyu', 'skazka-u-straha-glaza-veliki', 'skazka-vershki-i-koreshki',
-  'podgotovka-k-shkole'];
+  'podgotovka-k-shkole',
+  'kratkoe-soderzhanie', 'kratkoe-soderzhanie-bezhin-lug', 'kratkoe-soderzhanie-dubrovskiy', 'kratkoe-soderzhanie-evgeniy-onegin', 'kratkoe-soderzhanie-kapitanskaya-dochka', 'kratkoe-soderzhanie-kavkazskiy-plennik', 'kratkoe-soderzhanie-komu-na-rusi-zhit-horosho', 'kratkoe-soderzhanie-mcyri', 'kratkoe-soderzhanie-mednyy-vsadnik', 'kratkoe-soderzhanie-mumu',
+  'kratkoe-soderzhanie-oblomov', 'kratkoe-soderzhanie-otcy-i-deti', 'kratkoe-soderzhanie-posle-bala', 'kratkoe-soderzhanie-prestuplenie-i-nakazanie', 'kratkoe-soderzhanie-revizor', 'kratkoe-soderzhanie-shinel', 'kratkoe-soderzhanie-taras-bulba', 'ege-po-istorii', 'oge-po-istorii', 'analiz-stihotvoreniya',
+  'harakteristika-geroya', 'kontrolnye-raboty-9-klass', 'sochinenie-ege', 'itogovoe-sochinenie', 'kak-vyuchit-stih', 'proekt-po-matematike', 'kontrolnye-raboty-7-klass', 'kontrolnye-raboty-8-klass', 'kontrolnye-raboty-1-klass', 'samostoyatelnye-raboty-5-klass',
+  'samostoyatelnye-raboty-6-klass', 'kartochki-po-matematike-2-klass', 'kartochki-po-matematike-3-klass', 'kartochki-po-matematike-4-klass', 'rabochie-listy-po-angliyskomu-2-klass', 'rabochie-listy-po-angliyskomu-3-klass', 'rabochie-listy-po-angliyskomu-4-klass', 'ege-po-fizike', 'skazki-na-noch', 'sochinenie-oge'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

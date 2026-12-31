@@ -1,0 +1,78 @@
+// Все суммы и нормы для обновления. Дата проверки – только здесь, в checked: её берут страница, калькулятор и листы.
+// 1 февраля: вписать коэффициент в index (например, 1.056), сверить суммы с СФР и поменять checked.
+export const DATA = {
+  checked:'31.12.2026', index:null,
+  // Федеральные суммы в рублях, без районного коэффициента.
+  birth:28450.45, adoption:28450.45, adoptionSpecial:217384.58,
+  careFixed:10669.64, disabilityCare:11563.20, disabilityPension:22617.67, disabilityEDV:4397.23, conscriptPregnancy:45054.24, conscriptChild:19308.96,
+  capitalFirst:728921.90, capitalFull:963243.17, capitalExtra:234321.27, capitalRestLimit:10000,
+  mrot:28935, mrotPrevious:27093, base2025:2759000, base2026:2979000, daysBase:730,
+  careShare:0.4, monthDays:30.4, maternityDays:[140,156,194],
+  deduction:[1400,2800,6000], deductionDisabled:12000, deductionLimit:450000,
+  familyThreshold:1.5, familyRate:0.06,
+  pmHead:20227, pmWork:22047, pmChild:19620, // федеральный ПМ на 2027 год, только для ориентира
+  unifiedMinimum:10, unifiedMinimumPrevious:8, capitalIncomeLimit:2,
+  unifiedShares:[50,75,100], familyStart:'2027-06-01', familyEnd:'2027-09-30'
+};
+const base='https://sfr.gov.ru/grazhdanam/';
+export const SOURCES={
+  birth:base+'semyam_s_detmi/edinovremennoe_posobie_pri_rozhdenii_rebenka/',
+  birthWork:base+'socialnoe_strahovanie/posobie_pri_rozhdenii_rebenka_rabotayushchim',
+  birthAdoption:'https://sfr.gov.ru/branches/ulyanovsk/news/~2026/11/23/286611',
+  adoption: 'https://sfr.gov.ru/about/smev/perechen/posobiya/~9817',
+  unified:base+'semyam_s_detmi/edinoe_posobie~8406',
+  pregnant:base+'semyam_s_detmi/edinoe_posobie~8407',
+  income:base+'semyam_s_detmi/edinoe_posobie/ocenka/',
+  changes:'https://sfr.gov.ru/branches/samara/news/~2026/12/30/288012',
+  accounts:'https://www.garant.ru/news/2352081/',
+  law357:'https://www.garant.ru/products/ipo/prime/doc/415271039/',
+  law29:'https://sfr.gov.ru/files/id/zakonodatelstvo/2026/29fz.docx',
+  sick:'https://www.klerk.ru/buh/news/726439/',
+  twoMonths:'https://asi.org.ru/news/2026/12/24/gosduma-prinyala-zakon-o-bolee-dlinnom-bolnichnom-dlya-roditelej/',
+  inflation:'https://www.interfax.ru/business/1138552',
+  review:'https://www.vbr.ru/novosti/posobiya-i-viplati/2026/12/29/edinoe-posobie-sokratyat-srok-vyplat/',
+  care:base+'socialnoe_strahovanie/posobie_po_uhodu_za_rebenkom_rabotayushchim/',
+  careNon:base+'semyam_s_detmi/ezhemesyachnoe_posobie_po_uhodu_za_rebenkom/',
+  careDeadline:'https://sfr.gov.ru/files/id/press_center/pr/booklet/2026/Vyiplatyi_po_obyazatelnomu_sotsialnomu_strahovaniyu_2026.pdf#page=16',
+  maternity:base+'socialnoe_strahovanie/posobie_po_beremennosti_i_rodam_rabotayushchim/',
+  maternityNon:base+'semyam_s_detmi/posobie_po_beremennosti_i_rodam/',
+  student:'https://sfr.gov.ru/branches/chechnya/news/~2026/10/21/285755',
+  studentBoth:'https://sfr.gov.ru/branches/kbr/news/~2026/09/14/284705',
+  mrot:base+'socialnoe_strahovanie/posobie_po_vremennoi_netrudosposobnosti/',
+  jan:'https://sfr.gov.ru/branches/nizhnynovgorod/news/~2026/12/28/287879',
+  capital:base+'semyam_s_detmi/materinskij_kapital/razmer/',
+  capitalRight:base+'semyam_s_detmi/materinskij_kapital/kto_imeet_pravo_na_poluchenie',
+  multi:'https://sfr.gov.ru/branches/karelia/news~2026/05/08/281141',
+  certificate:base+'semyam_s_detmi/materinskij_kapital/poluchenie_sertifikata',
+  capitalMonthly:base+'semyam_s_detmi/materinskij_kapital/ezhemesyachnaya_vyplata/',
+  capitalRest:'https://sfr.gov.ru/files/id/press_center/pr/booklet/2026/Materinskiy_kapital_2026.pdf#page=22',
+  family:base+'semyam_s_detmi/ezhegodnaya_semejnaya_vyplata',
+  familyPM:'https://epp.genproc.gov.ru/ru/proc_33/activity/legal-education/explain/e8551917/',
+  familyTax:'https://sfr.gov.ru/branches/altaikr/news~2026/05/25/281433',
+  familyDates:'https://sfr.gov.ru/branches/sverdlovsk/info/~2026/10/08/7663',
+  deduction:'https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/standart_nv/',
+  disability:'https://sfr.gov.ru/files/id/press_center/pr/liflet/2026/22_Semyam_vospityivayuschim_detey_s_invalidnostyu_2026.pdf#page=2',
+  disabilityConditions:'https://sfr.gov.ru/branches/arkhangelsk/news~2026/12/08/287076',
+  conscriptPregnancy:base+'semyam_s_detmi/voennosluzhashchim/posobie_beremennoj_zhene/',
+  conscriptChild:base+'semyam_s_detmi/voennosluzhashchim/posobie_na_rebenka/',
+  disabilityPension:'https://sfr.gov.ru/branches/kaluga/info/~2026/10/11/15123?info_category=1',
+  disabilityEDV:'https://sfr.gov.ru/branches/vologda/news~2026/02/02/278523',
+  survivor:base+'pensionnoe_obespechenie/strahovaya_pensiya_po_sluchayu_poteri_kormilca/naznachenie/',
+  survivorSocial:base+'pensionnoe_obespechenie/socialnaya_pensiya/naznacheniye/',
+  base25:'https://www.nalog.gov.ru/rn77/news/activities_fts/15381695/',
+  base26:'https://www.nalog.gov.ru/rn77/news/activities_fts/16577139/',
+  index:'https://sfr.gov.ru/press_center/news~2026/12/30/288078'
+};
+export const REFUSALS=[
+ ['income','Доход выше нормы','СФР учёл доход на человека за установленный период.','Запросите расчёт и проверьте состав семьи, расчётный период и учтённые суммы. Для семейной выплаты берут доходы 2026 года и региональный минимум 2026 года; для единого пособия период другой. Если сведения верны, проверьте право позже.','income'],
+ ['minimum','Не хватает заработка','Доход отдельного трудоспособного члена семьи меньше установленного минимума. По сообщению СФР, в 2027 году это 10 МРОТ за 12 месяцев.','Проверьте доходы каждого взрослого и уважительные причины: уход за ребёнком до трёх лет, очная учёба до 23 лет, беременность, статус единственного родителя и другие. Не оформляйте фиктивную работу.','income'],
+ ['property','Превышены имущественные нормы','У семьи больше имущества, чем допускают правила конкретной выплаты.','Сверьте выписки и доли. Уточните, учитывается ли конкретное имущество. Ошибку в реестре можно исправить у ведомства, которое ведёт реестр.','income'],
+ ['accounts','Поступления на счета больше нормы','За 12 месяцев на счета и вклады семьи пришло вдвое больше её дохода или ещё больше.','Правило действует с 1 апреля 2027 года, а в Московской области, ХМАО и ЯНАО – раньше. Проверьте, не попали ли в расчёт переводы внутри семьи, кредиты, налоговые вычеты и деньги от продажи имущества. Для продажи нужны договор и документ об оплате.','accounts'],
+ ['alimony','Алименты или долг','В доход включены алименты либо выявлен долг, мешающий семейной выплате.','Уточните, по каким сведениям считались алименты, проверьте решение суда и сведения приставов. Для ежегодной семейной выплаты задолженность по алиментам препятствует назначению.','family'],
+ ['citizen','Гражданство или проживание','Не подтверждено одно из условий для этой меры поддержки.','Проверьте данные о гражданстве, регистрации и фактическом проживании. С 1 апреля 2027 года для единого пособия нужно прожить в России гражданином не меньше пяти лет; для граждан по рождению и ряда других людей это требование не действует.','unified'],
+ ['age','Возраст ребёнка или учёба','Ребёнок достиг предельного возраста либо очная учёба не подтверждена.','Сверьте дату рождения. Для семейной выплаты может учитываться очное обучение до 23 лет, для единого пособия предел другой. Передайте справку, если её запросили.','family'],
+ ['missing','Не хватает документов','СФР не смог получить необходимые сведения либо заявление требует доработки.','Откройте уведомление и соблюдайте указанный в нём срок. Исправьте данные и передайте только запрошенные документы через официальный канал.','birth'],
+ ['late','Пропущен срок','Обращение поступило после предусмотренного срока.','Уточните срок именно вашей выплаты и наличие оснований для его восстановления. Для единого пособия после шести месяцев с рождения обычно теряются прошлые месяцы, а не право на будущее.','unified'],
+ ['duplicate','Выплата уже назначена','Та же выплата может быть оформлена другому получателю, либо выплаты нельзя совмещать.','Уточните получателя и период. За одного ребёнка пособие при рождении выплачивают один раз; неработающие выбирают между единым пособием и пособием по уходу.','careNon'],
+ ['balance','Нет остатка маткапитала','На сертификате нет доступных средств для ежемесячной выплаты.','Закажите выписку об остатке через Госуслуги или СФР. Выплата идёт из маткапитала, а не сверх него.','capitalMonthly']
+];
