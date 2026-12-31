@@ -43,7 +43,12 @@ const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'mate
   'tehnika-chteniya-4-klass', 'teorema-kosinusov', 'teoriya-veroyatnosti', 'testy-8-klass', 'testy-po-matematike', 'testy-po-okruzhayushchemu-miru', 'testy-po-russkomu-yazyku', 'tire-mezhdu-podlezhashchim-i-skazuemym', 'to-be-going-to', 'trafarety',
   'trapeciya', 'trigonometricheskie-uravneniya', 'tundra', 'ugly-treugolnika', 'used-to', 'uslovnye-predlozheniya-v-angliyskom', 'vektory', 'voprosy-v-angliyskom', 'vpisannyy-ugol', 'vpr-po-geografii-5-klass',
   'vpr-po-geografii-6-klass', 'vpr-po-geografii-8-klass', 'vpr-po-okruzhayushchemu-miru-4-klass', 'vpr-po-russkomu-yazyku-4-klass', 'vremena-v-angliyskom', 'vremya-na-angliyskom', 'vysota-treugolnika', 'yaponskie-krossvordy', 'zakon-kulona', 'zakon-oma',
-  'zakony-nyutona', 'zona-lesov', 'zona-pustyn', 'zona-stepey'];
+  'zakony-nyutona', 'zona-lesov', 'zona-pustyn', 'zona-stepey',
+  'blokadnaya-lastochka', 'doklad-o-zhivotnom', 'kak-narisovat-olenya', 'kartochki-po-russkomu-3-klass', 'kartochki-po-russkomu-4-klass', 'kontrolnye-raboty-2-klass', 'kontrolnye-raboty-3-klass', 'kontrolnye-raboty-4-klass', 'koordinatnaya-ploskost', 'kormushka-dlya-ptic',
+  'korni-s-cheredovaniem', 'parnye-soglasnye', 'piramida-iz-bumagi', 'rabochie-listy-po-chteniyu-2-klass', 'rabochie-listy-po-chteniyu-3-klass', 'rabochie-listy-po-chteniyu-4-klass', 'razvertka-prizmy', 'risunok-moya-semya', 'risunok-na-den-rozhdeniya', 'shablon-kozy',
+  'skazka-gusi-lebedi', 'skazka-kolobok', 'skazka-kurochka-ryaba', 'skazka-lisa-i-zhuravl', 'skazka-repka', 'skazka-teremok', 'skazka-tri-medvedya', 'skazka-volk-i-semero-kozlyat', 'skazka-zayushkina-izbushka', 'skazka-zimovye-zverey',
+  'sochineniya-2-klass', 'sochineniya-3-klass', 'sochineniya-4-klass', 'soyuzy', 'teorema-vieta', 'testy-po-okruzhayushchemu-miru-2-klass', 'testy-po-okruzhayushchemu-miru-3-klass', 'testy-po-okruzhayushchemu-miru-4-klass', 'uravneniya', 'vpr-po-angliyskomu-yazyku',
+  'vytynanki-vesna', 'zadachi-1-klass', 'zadachi-2-klass', 'zadachi-3-klass', 'zadachi-4-klass', 'zadachi-5-klass', 'zadachi-6-klass'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

@@ -8,7 +8,7 @@ export const html = (ryad) => ryad.map((q) => (typeof q === 'string' ? esc(q) : 
 /** Одной строкой: «2 1/3 + 1/2». */
 export const tekst = (ryad) => ryad.map((q) => (typeof q === 'string' ? q : `${q.w ? `${q.w} ` : ''}${/[ +−]/.test(q.c) ? `(${q.c})` : q.c}/${/[ +−·]/.test(q.z) ? `(${q.z})` : q.z}`)).join('');
 
-const DROB = /\(([^()]+)\)\/(\([^()]+\)|\d+)|(\d+) (\d+)\/(\d+)|(\d*x|\d+)\/(\([^()]+\)|\d+)/g;
+const DROB = /\(([^()]+)\)\/(\([^()]+\)|\d+)|(\d+) (\d+)\/(\d+)|(\d*x|\d+)\/(\([^()]+\)|\d*x|\d+)/g;
 /** Дроби, записанные в тексте через косую черту, – кусочками. */
 export function kusochki(t) {
   const out = []; let i = 0;
