@@ -18,8 +18,8 @@ test('Сроки, даты, дни недели',()=>{
  for(const bad of ['2027-02-29','2027-04-31','2027-13-01','2027-4-9'])assert.throws(()=>asDay(bad));assert.throws(()=>countdown(4,'2027-01-01','2027-04-18'));
 });
 test('Каждый факт и каждая шкала имеют ссылку и дату',()=>{
- assert.ok(FACTS.every(f=>f.source&&f.checked&&f.part));assert.equal(SCALES.length,57);
- assert.equal(new Set(SCALES.map(s=>s.id)).size,57);for(const s of SCALES){assert.match(s.source,/opisanie/i);assert.ok(s.checked);assert.ok(grades.includes(s.grade));assert.equal(s.ranges.length,4);assert.equal(s.ranges[0][0],0);}
+ assert.ok(FACTS.every(f=>f.source&&f.checked&&f.part));assert.equal(SCALES.length,60);
+ assert.equal(new Set(SCALES.map(s=>s.id)).size,60);for(const s of SCALES){assert.match(s.source,/opisanie/i);assert.ok(s.checked);assert.ok(grades.includes(s.grade));assert.equal(s.ranges.length,4);assert.equal(s.ranges[0][0],0);}
 });
 test('Каждая шкала без пропусков, все границы и баллы проверяются',()=>{
  for(const s of SCALES){let n=0;for(let i=0;i<4;i++){const [a,b]=s.ranges[i];assert.equal(a,n);assert.ok(Number.isInteger(b)&&b>=a);for(let v=a;v<=b;v++){const got=mark(s.ranges,v);assert.equal(got.grade,i+2);assert.equal(got.next,i===3?null:b+1-v);}n=b+1;}assert.throws(()=>mark(s.ranges,n));}
@@ -27,7 +27,7 @@ test('Каждая шкала без пропусков, все границы �
 test('Для отсутствующих описаний нет вымышленных шкал',()=>{
  for(const g of grades){const options=subjectOptions(g);assert.ok(options.length>4);assert.equal(new Set(options.map(x=>x.id)).size,options.length);}
  assert.equal(subjectOptions(4).find(x=>x.label==='Русский язык').scale,null);
- assert.equal(subjectOptions(8).find(x=>x.label==='Русский язык').scale,null);
+ assert.equal(subjectOptions(8).find(x=>x.label==='Русский язык').scale.ranges[3][1],34);
  assert.equal(subjectOptions(7).filter(x=>x.scale?.subject==='Математика').length,6);
  assert.throws(()=>mark(null,1));
 });

@@ -1651,5 +1651,8 @@ export const SCALES=[
   "source": "vpr-2027-himiya-10-opisanie.pdf#page=16",
   "checked": "31.12.2026",
   "document": "Описание ВПР 2027, п. 9 (копия документа)"
- }
+ },
+{"id":"7-58","grade":7,"subject":"Биология","level":"","course":"","label":"Биология","ranges":[[0,10],[11,22],[23,33],[34,42]],"source":"VPR_BI-7_Opisanie_2027.pdf","checked":"31.12.2026","document":"Описание ВПР 2027, п. 9 (копия документа)"},
+{"id":"8-59","grade":8,"subject":"Русский язык","level":"","course":"","label":"Русский язык","ranges":[[0,16],[17,21],[22,27],[28,34]],"source":"VPR_RU-8_Opisanie_2027.pdf","checked":"31.12.2026","document":"Описание ВПР 2027, п. 9 (копия документа)"},
+{"id":"8-60","grade":8,"subject":"Английский язык","level":"","course":"","label":"Английский язык","ranges":[[0,9],[10,14],[15,21],[22,25]],"source":"VPR_EN-8_Opisanie_2027.pdf","checked":"31.12.2026","document":"Описание ВПР 2027, п. 9 (копия документа)"}
 ];
