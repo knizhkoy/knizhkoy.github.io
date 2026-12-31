@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {RU,EN,CIFRY,ZNAKI,SOS,kodirovat,dekodirovat,vremya,napev,VOPROSY} from '../site/js/engine/morze.js';
+test('все русские коды по таблице',()=>assert.equal(Object.values(RU).join(' '),'.- -... .-- --. -.. . . ...- --.. .. .--- -.- .-.. -- -. --- .--. .-. ... - ..- ..-. .... -.-. ---. ---- --.- --.-- -.-- -..- ..-.. ..-- .-.-'));
+test('латиница и цифры, независимая сверка',()=>{assert.equal(kodirovat('ABC XYZ 0123456789','en'),'.- -... -.-. / -..- -.-- --.. / ----- .---- ..--- ...-- ....- ..... -.... --... ---.. ----.');assert.equal(Object.keys(EN).length,26);assert.equal(Object.keys(CIFRY).length,10);});
+test('русский текст, пробелы, ё',()=>{assert.equal(kodirovat('Привет'),' .--. .-. .. .-- . -'.trim());assert.equal(dekodirovat(kodirovat('ЁЖ И СЪЁМКА')),'ЕЖ И СЪЕМКА');assert.equal(kodirovat('КОТ'),'-.- --- -');});
+test('пунктуация и разделитель',()=>{assert.equal(kodirovat('1/2?'),'.---- -..-. ..--- ..--..');assert.equal(dekodirovat('.---- -..-. ..--- ..--..'),'1/2?');assert.equal(ZNAKI['.'],'.-.-.-');assert.equal(ZNAKI[','],'--..--');});
+test('ошибки и нормализация',()=>{for(const t of ['', '☀','abc'])assert.throws(()=>kodirovat(t));for(const t of ['','////','-- /','x','.........'])assert.throws(()=>dekodirovat(t));assert.equal(dekodirovat('•– / —'),'А Т');});
+test('SOS одна группа, S O S три группы',()=>{assert.equal(SOS,'...---...');assert.equal(dekodirovat(SOS,'en'),'SOS');assert.equal(kodirovat('SOS','en'),'... --- ...');assert.notDeepEqual(vremya(SOS),vremya('... --- ...'));});
+test('длительности и паузы',()=>{assert.deepEqual(vremya('.- - / .'),[[true,1],[false,1],[true,3],[false,3],[true,3],[false,7],[true,1]]);assert.equal(vremya(SOS).reduce((a,[_,n])=>a+n,0),23);});
+test('напевы и совпадение Е/Ё',()=>{for(const k of Object.values(RU))assert.equal(napev(k).split('-').map(x=>x==='ти'?'.':'-').join(''),k);assert.equal(RU.Ё,RU.Е);});
+test('не меньше 80 вопросов, один ответ',()=>{assert.ok(VOPROSY.length>=80);for(const x of VOPROSY){assert.equal(new Set(x.v).size,4);assert.equal(x.v.filter(v=>v===x.a).length,1);if(x.ask==='Какое слово зашифровано?')assert.equal(dekodirovat(x.q),x.a);if(x.ask==='Какая это буква?'||x.ask==='Какая это цифра?')assert.equal(dekodirovat(x.q),x.a);if(x.ask==='Какой код у буквы?')assert.equal(kodirovat(x.q),x.a);}});

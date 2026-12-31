@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор QR-кода онлайн бесплатно: ссылка, текст, Wi-Fi | Книжкой</title>
+<meta name="description" content="Создайте QR-код для ссылки, текста, гостевой сети Wi-Fi, телефона, письма или визитки. Настройте цвет и размер, скачайте PNG, SVG или лист А4 в PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/generator-qr-koda/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/generator-qr-koda/">
+<meta property="og:title" content="Генератор QR-кода онлайн бесплатно: ссылка, текст, Wi-Fi">
+<meta property="og:description" content="Создайте QR-код для ссылки, текста, гостевой сети Wi-Fi, телефона, письма или визитки. Настройте цвет и размер, скачайте PNG, SVG или лист А4 в PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-generator-qr-koda.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Генератор QR-кода онлайн бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/generator-qr-koda/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Генератор QR-кода онлайн бесплатно</h1>
+  <p>Сделайте QR-код для ссылки, текста, Wi-Fi, телефона, письма или визитки. Скачайте картинку или лист А4 для печати.</p>
+  <p class="sk-formula">Выберите вид кода → введите данные → скачайте QR-код.</p>
+  <p>Сразу к нужному: <a href="#qr">генератор</a>, <a href="#wifi">Wi-Fi</a>, <a href="#razmer">размер для печати</a>, <a href="#listy">листы</a>.</p>
+<div id="qr" class="ym-hide-content ym-disable-keys">
+  <div class="sostav">
+<label>Что зашифровать <select id="qr-type"><option value="text" selected>Ссылка или текст</option><option value="wifi">Wi-Fi</option><option value="phone">Телефон</option><option value="mail">Письмо</option><option value="vcard">Визитка</option></select></label>
+<div data-qr-kind="text"><label>Ссылка или текст<textarea id="qr-text" rows="4" maxlength="2000" autocomplete="off" spellcheck="false">https://example.org</textarea></label></div>
+<div data-qr-kind="wifi" hidden><label>Название сети<input id="qr-ssid" autocomplete="off" spellcheck="false" maxlength="128"></label>
+<label>Защита сети <select id="qr-security"><option value="WPA" selected>WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Без пароля</option></select></label>
+<div id="qr-wifi-password"><label>Пароль сети<input id="qr-password" autocomplete="off" spellcheck="false" type="password" maxlength="128"></label></div>
+<label class="qr-check"><input id="qr-hidden" type="checkbox"> Скрытая сеть</label></div>
+<div data-qr-kind="phone" hidden><label>Телефон<input id="qr-phone" autocomplete="off" spellcheck="false" type="tel" placeholder="+7 900 123-45-67" maxlength="40"></label></div>
+<div data-qr-kind="mail" hidden><label>Кому<input id="qr-email" autocomplete="off" spellcheck="false" type="email" maxlength="150"></label>
+<label>Тема письма<input id="qr-subject" autocomplete="off" spellcheck="false" maxlength="100"></label></div>
+<div data-qr-kind="vcard" hidden><label>Имя<input id="qr-name" autocomplete="off" spellcheck="false" maxlength="100"></label>
+<label>Телефон<input id="qr-vphone" autocomplete="off" spellcheck="false" type="tel" maxlength="50"></label>
+<label>Почта<input id="qr-vemail" autocomplete="off" spellcheck="false" type="email" maxlength="150"></label></div>
+<div class="sostav-vybor"><label>Уровень защиты <select id="qr-level"><option value="L">L – низкий</option><option value="M" selected>M – средний</option><option value="Q">Q – высокий</option><option value="H">H – самый высокий</option></select></label><label>Размер картинки <select id="qr-size"><option value="256">Около 256 пикс.</option><option value="512" selected>Около 512 пикс.</option><option value="1024">Около 1024 пикс.</option><option value="2048">Около 2048 пикс.</option></select></label></div>
+<div class="sostav-vybor qr-color"><label>Цвет клеток<input id="qr-color" autocomplete="off" spellcheck="false" type="color" value="#000000"></label><label>Подпись под кодом<input id="qr-caption" autocomplete="off" spellcheck="false" maxlength="48" placeholder="Например, Wi-Fi для гостей"></label></div>
+<div class="sostav-otvet"><p id="qr-result" role="status"></p><div id="qr-preview"></div></div>
+<p class="qr-buttons"><button id="qr-png" data-qr-save class="btn primary" type="button">Скачать PNG</button> <button id="qr-svg" data-qr-save class="btn" type="button">Скачать SVG</button></p>
+<label>Сколько одинаковых кодов на А4 <select id="qr-copies"><option value="1">1 крупный</option><option value="6" selected>6 кодов</option><option value="12">12 кодов</option><option value="24">24 кода</option></select></label>
+<p id="qr-printstatus" class="hint" role="status"></p><button id="qr-pdf" type="button" data-qr-save class="btn">Скачать лист PDF</button>
+<p class="hint">Все данные обрабатываются на вашем устройстве.</p>
+  </div></div>
+  <h2 id="kak">Как сделать QR-код</h2>
+  <ol>
+    <li>Выберите, что хотите зашифровать.</li>
+    <li>Введите ссылку или другие данные. Код меняется сразу.</li>
+    <li>Выберите уровень защиты, цвет и размер. При желании добавьте подпись.</li>
+    <li>Скачайте PNG для картинки, SVG для чёткой печати или PDF с несколькими кодами на листе.</li>
+  </ol>
+  <h2 id="proverka">Как проверить код камерой</h2>
+  <p>Откройте камеру телефона и наведите её на код. Дождитесь подсказки. Проверьте адрес или текст, прежде чем открыть ссылку.</p>
+  <p>Если камера не читает код, увеличьте его и проверьте освещение. Протрите объектив.</p>
+  <h2 id="razmer">Какой размер QR-кода печатать</h2>
+  <p>Для печати выбирайте клетку не меньше 0,4 мм. Белое поле по краям – четыре клетки. Для чтения с расстояния около 30 см попробуйте код шириной 3 см или больше. Чем больше клеток, тем крупнее нужен код.</p>
+  <p>Это ориентир, а не гарантия. Перед тиражом распечатайте один лист и проверьте камерой.</p>
+  <h2 id="zashchita">Уровни защиты QR-кода</h2>
+  <p>Защита помогает восстановить часть данных, если код повреждён. Чем выше уровень, тем больше клеток может понадобиться. Проценты – доля восстанавливаемых кодовых слов, а не площади изображения.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets qr-levels">
+    <thead><tr><th>Уровень</th><th>Доля</th><th>Когда выбрать</th></tr></thead>
+    <tbody>
+      <tr><td>L</td><td>≈ 7%</td><td>Много данных</td></tr>
+      <tr><td>M</td><td>≈ 15%</td><td>На каждый день</td></tr>
+      <tr><td>Q</td><td>≈ 25%</td><td>Печать на карточке</td></tr>
+      <tr><td>H</td><td>≈ 30%</td><td>Риск загрязнения</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="ustroystvo">Что находится внутри QR-кода</h2>
+  <ul>
+    <li>Три больших квадрата помогают камере найти код и его поворот.</li>
+    <li>Маленькие квадраты выравнивания помогают читать крупные коды под углом.</li>
+    <li>Чередующиеся светлые и тёмные клетки задают шаг сетки.</li>
+    <li>Маска меняет узор клеток, чтобы код было легче читать.</li>
+    <li>Остальные клетки содержат данные и сведения для восстановления.</li>
+  </ul>
+  <h2 id="wifi">QR-код для Wi-Fi гостям</h2>
+  <p>Выберите Wi-Fi, впишите точное название сети и пароль. Укажите вид защиты. Если сеть скрыта, поставьте галочку. Распечатайте код для гостей.</p>
+  <p>Код содержит пароль сети. Не размещайте его там, где его увидят посторонние. Лучше использовать отдельную гостевую сеть.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Обрезают белое поле вокруг кода. Камере трудно найти границы.</li>
+    <li>Печатают светлые клетки на тёмном фоне или слишком мелкий код.</li>
+    <li>Закрывают часть кода рисунком. Это может помешать чтению.</li>
+    <li>Печатают ссылку с опечаткой. Сначала проверьте, куда ведёт код.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Разберите устройство QR-кода, сделайте табличку для гостевой сети или раскрасьте код по клеткам.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="generator-qr-koda-pamyatka"><a href="generator-qr-koda-pamyatka.pdf" download><img src="generator-qr-koda-pamyatka.webp" width="480" height="679" alt="Как устроен QR-код: памятка: схема кода, четыре пояснения и строка для слова" loading="lazy"><span>Три квадрата и клетки QR-кода</span></a></li>
+    <li id="generator-qr-koda-wifi"><a href="generator-qr-koda-wifi.pdf" download><img src="generator-qr-koda-wifi.webp" width="480" height="679" alt="Табличка Wi-Fi для гостей: белая рамка с местом для QR-кода и названием сети" loading="lazy"><span>Гостевая сеть: рамка для кода</span></a></li>
+    <li id="generator-qr-koda-raskras"><a href="generator-qr-koda-raskras.pdf" download><img src="generator-qr-koda-raskras.webp" width="480" height="679" alt="Раскрась QR-код по клеткам: матрица 21 на 21, список клеток и лист ответов" loading="lazy"><span>Сетка QR-кода с номерами клеток</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Будет ли код работать через год?</h3>
+  <p>Да. У статического QR-кода нет срока действия. Но адрес сайта, пароль или номер телефона могут измениться.</p>
+  <h3>Куда уходят введённые данные?</h3>
+  <p>Никуда. Код строится прямо в браузере на вашем устройстве.</p>
+  <h3>Можно ли сделать код без ссылки?</h3>
+  <p>Да, выберите текст. Камера покажет его после чтения.</p>
+  <h3>Чем PNG отличается от SVG?</h3>
+  <p>PNG – картинка из пикселей. SVG можно увеличить без потери чёткости.</p>
+  <h3>Можно ли изменить данные в готовом коде?</h3>
+  <p>Нет. Создайте и скачайте новый код.</p>
+  <h3>Безопасно ли открывать любой QR-код?</h3>
+  <p>Нет. Сначала проверьте адрес. Не вводите пароль или данные карты на незнакомой странице.</p>
+  <p>Рядом: <a href="../generator-sluchaynyh-chisel/">Генератор случайных чисел</a>, <a href="../generator-rebusov/">Генератор ребусов</a>.</p>
+  <div class="cta">
+    <p>Сохраните страницу, чтобы сделать новый QR-код.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/qr-stranica.js"></script>
+</body>
+</html>

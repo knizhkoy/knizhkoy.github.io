@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор НДС онлайн: выделить и начислить | Книжкой</title>
+<meta name="description" content="Начислите НДС на сумму или выделите из неё налог по ставкам 22, 20, 10, 7, 5 и 0 %. Расчёт до копеек, сумма прописью, таблица товаров и лист для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-nds/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-nds/">
+<meta property="og:title" content="Калькулятор НДС онлайн: выделить и начислить">
+<meta property="og:description" content="Начислите НДС на сумму или выделите из неё налог по ставкам 22, 20, 10, 7, 5 и 0 %. Расчёт до копеек, сумма прописью, таблица товаров и лист для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-nds.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор НДС онлайн: выделить и начислить","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-nds/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Калькулятор НДС онлайн: выделить и начислить</h1>
+  <p>Введите сумму и выберите ставку: НДС появится сразу. Можно посчитать стоимость партии товаров и скачать расчёт. Данные не отправляются и не сохраняются.</p>
+  <p class="sk-formula">Начислить: НДС = сумма без НДС · ставка : 100.<br>Выделить: НДС = сумма с НДС · ставка : (100 + ставка).</p>
+  <p>Сразу к нужному: <a href="#nds">калькулятор</a>, <a href="#tovary">расчёт товаров</a>, <a href="#nachislit">начисление</a>, <a href="#vydelit">выделение</a>, <a href="#stavki">ставки</a>, <a href="#listy">листы</a>.</p>
+<div id="nds">
+  <div class="sostav">
+<label>Сумма, руб. <input id="nd-sum" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1000" inputmode="decimal"></label>
+<div class="sostav-knopki"><button type="button" class="btn" id="nd-btn-mode-plus" data-mode="plus" aria-pressed="true">Начислить</button><button type="button" class="btn" id="nd-btn-mode-minus" data-mode="minus" aria-pressed="false">Выделить</button></div>
+<p>Ставка НДС</p><div class="sostav-knopki"><button type="button" class="btn" id="nd-btn-rate-22" data-rate="22" aria-pressed="true">22 %</button><button type="button" class="btn" id="nd-btn-rate-20" data-rate="20" aria-pressed="false">20 %</button><button type="button" class="btn" id="nd-btn-rate-10" data-rate="10" aria-pressed="false">10 %</button><button type="button" class="btn" id="nd-btn-rate-7" data-rate="7" aria-pressed="false">7 %</button><button type="button" class="btn" id="nd-btn-rate-5" data-rate="5" aria-pressed="false">5 %</button><button type="button" class="btn" id="nd-btn-rate-0" data-rate="0" aria-pressed="false">0 %</button><button type="button" class="btn" id="nd-btn-rate-own" data-rate="own" aria-pressed="false">Своя</button></div>
+<label id="nd-own-label" hidden>Своя ставка, % <input id="nd-rate-own" inputmode="decimal" maxlength="8" value="22"></label>
+    <div id="nd-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+<button type="button" class="btn" id="nd-copy">Скопировать</button><p id="nd-note" role="status"></p>
+  </div>
+  <h2 id="tovary">Расчёт НДС по товарам</h2>
+  <p>Укажите цену, количество и ставку для каждого товара. Можно добавить до 15 строк. Сначала округляется стоимость строки, затем её НДС, оба до копеек.</p>
+  <div class="sostav">
+<label>Введённые цены <select id="nd-price-mode"><option value="plus" selected>Без НДС</option><option value="minus">С НДС</option></select></label>
+<table class="sheets nds-party"><caption>Товары</caption><tbody id="nd-rows"></tbody></table><button type="button" class="btn" id="nd-add">Добавить товар</button>
+    <div id="nd-party-result" class="sostav-otvet" role="status"></div>
+<button type="button" class="btn primary" id="nd-pdf">Скачать лист с расчётом</button><p id="nd-pdf-note" role="status"></p>
+  </div>
+</div>
+  <h2 id="nachislit">Как начислить НДС</h2>
+  <p>Если цена дана без НДС, умножьте её на ставку и разделите на 100. Прибавьте налог к цене.</p>
+  <p class="sk-formula">1 000 · 22 : 100 = 220,00 руб.<br>1 000 + 220,00 = 1 220,00 руб.</p>
+  <h2 id="vydelit">Как выделить НДС из суммы</h2>
+  <p>При ставке 22 % цена с НДС составляет 122 % цены без налога. Поэтому делим на 122, а не на 100.</p>
+  <p class="sk-formula">1 220 · 22 : 122 = 220,00 руб.<br>1 220 − 220,00 = 1 000,00 руб.</p>
+  <h2 id="stavki">Ставки НДС и расчётные ставки</h2>
+  <p>Основная ставка с 1 января 2026 года – 22 %. До этого основная ставка была 20 %. Специальные ставки 5 % и 7 % предусмотрены для плательщиков НДС на УСН. Какую ставку применять, решает бухгалтер.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets nds-tabl">
+    <thead><tr><th>Ставка</th><th>Выделить из суммы</th><th>Когда применяется</th></tr></thead>
+    <tbody>
+      <tr><td>22 %</td><td>22/122</td><td>Основная</td></tr>
+      <tr><td>20 %</td><td>20/120</td><td>Основная до 2026 года</td></tr>
+      <tr><td>10 %</td><td>10/110</td><td>Отдельные товары и услуги</td></tr>
+      <tr><td>7 %</td><td>7/107</td><td>Специальная для УСН</td></tr>
+      <tr><td>5 %</td><td>5/105</td><td>Специальная для УСН</td></tr>
+      <tr><td>0 %</td><td>0</td><td>Экспорт и другие случаи по закону</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="tablica">Быстрая таблица начисления по ставке 22 %</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets nds-tabl">
+    <thead><tr><th>Без НДС, руб.</th><th>НДС, руб.</th><th>С НДС, руб.</th></tr></thead>
+    <tbody>
+      <tr><td>1 000,00</td><td>220,00</td><td>1 220,00</td></tr>
+      <tr><td>5 000,00</td><td>1 100,00</td><td>6 100,00</td></tr>
+      <tr><td>10 000,00</td><td>2 200,00</td><td>12 200,00</td></tr>
+      <tr><td>50 000,00</td><td>11 000,00</td><td>61 000,00</td></tr>
+      <tr><td>100 000,00</td><td>22 000,00</td><td>122 000,00</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="proverit">Как проверить себя</h2>
+  <ul>
+    <li>Сумма без НДС плюс налог равна сумме с НДС.</li>
+    <li>При начислении 22 % на 100 руб. налог равен 22 руб.</li>
+    <li>При выделении из 122 руб. налог равен 22 руб.</li>
+    <li>Из-за округления обратный расчёт произвольной суммы может отличаться на копейку.</li>
+  </ul>
+  <h2 id="kalkulyator">На калькуляторе и в электронной таблице</h2>
+  <p>Чтобы начислить НДС, умножьте цену на 22 и разделите на 100. Чтобы выделить, умножьте итог на 22 и разделите на 122.</p>
+  <p>В Excel, если сумма в ячейке A1: для начисления введите =ОКРУГЛ(A1*22/100;2), для выделения =ОКРУГЛ(A1*22/122;2).</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Выделяют налог как 22 % от полной цены. Это завышает НДС.</li>
+    <li>Округляют промежуточное деление и получают лишние копейки.</li>
+    <li>Смешивают нулевую ставку и «без НДС». Сумма налога одинакова, но это разные налоговые режимы.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка, две таблицы начисления и бланк для товаров.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-nds-pamyatka"><a href="kalkulyator-nds-pamyatka.pdf" download><img src="kalkulyator-nds-pamyatka.webp" width="480" height="679" alt="Памятка по начислению и выделению НДС: Формулы НДС с решением" loading="lazy"><span>Памятка НДС А4</span></a></li>
+    <li id="kalkulyator-nds-tablica-22"><a href="kalkulyator-nds-tablica-22.pdf" download><img src="kalkulyator-nds-tablica-22.webp" width="480" height="679" alt="Таблица НДС 22 процента от 100 до 100000 рублей: Суммы без НДС, налог 22 %, итог" loading="lazy"><span>Таблица 22 %</span></a></li>
+    <li id="kalkulyator-nds-tablica-10"><a href="kalkulyator-nds-tablica-10.pdf" download><img src="kalkulyator-nds-tablica-10.webp" width="480" height="679" alt="Таблица НДС 10 процентов от 100 до 100000 рублей: Суммы без НДС, налог 10 %, итог" loading="lazy"><span>Таблица 10 %</span></a></li>
+    <li id="kalkulyator-nds-blank"><a href="kalkulyator-nds-blank.pdf" download><img src="kalkulyator-nds-blank.webp" width="480" height="679" alt="Бланк расчёта НДС по товарам: Пустая таблица для цены, ставки и итога" loading="lazy"><span>Бланк для товаров</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Какую сумму вводить?</h3>
+  <p>Для начисления – цену без НДС, для выделения – цену с НДС.</p>
+  <h3>Можно ли посчитать прежние 20 %?</h3>
+  <p>Да. Выберите 20 % для нужного расчёта.</p>
+  <h3>Почему результат отличается на копейку?</h3>
+  <p>Проверьте, где округлялся НДС: в каждой строке или от общей суммы.</p>
+  <h3>Что значит 22/122?</h3>
+  <p>Это доля налога в сумме, которая уже включает НДС.</p>
+  <h3>Что делать со ставкой 0 %?</h3>
+  <p>Выберите 0 %. Налог будет равен нулю.</p>
+  <h3>Можно ли сохранить расчёт?</h3>
+  <p>Да. Скопируйте итог или скачайте лист расчёта по товарам.</p>
+  <h2 id="istochniki">Источники</h2>
+  <ul>
+    <li><a href="https://www.nalog.gov.ru/rn59/news/activities_fts/16600142/">ФНС: ставки НДС с 2026 года</a></li>
+    <li><a href="https://www.nalog.gov.ru/rn55/ifns/imns55_42/events/16596885/">ФНС: расчётные ставки</a></li>
+  </ul>
+  <p>Рядом: <a href="../procenty/">Проценты</a>, <a href="../okruglenie-chisel/">Округление чисел</a>, <a href="../kalkulyator-dney/">Калькулятор дней</a>.</p>
+  <div class="cta">
+    <p>Листы по математике: распечатайте и проверьте расчёты.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/nds-stranica.js"></script>
+</body>
+</html>

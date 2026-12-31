@@ -719,3 +719,59 @@ table.sheets.chast-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap:
 @font-face{font-family:PT;src:url(../fonts/PTSans-Regular.ttf);font-weight:400}
 @font-face{font-family:PT;src:url(../fonts/PTSans-Bold.ttf);font-weight:700}
 table.sheets.sech-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere}
+#tsya:not([data-gotovo]){min-height:460px}
+#tsya input,#tsya select,#tsya button{max-width:100%;min-height:44px;box-sizing:border-box}
+#tsya button{white-space:normal;overflow-wrap:anywhere}
+#tsya .sostav-otvet{overflow-wrap:anywhere}
+table.sheets.tsya-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere}
+#nds:not([data-gotovo]) {min-height: 480px}
+#nds input,#nds select,#nds button {min-height:44px;box-sizing:border-box;max-width:100%;min-width:0}
+#nds [aria-pressed="true"] {background:#222;color:#fff}
+#nds [hidden] {display:none!important}
+#nds .nds-total {display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap;overflow-wrap:anywhere}
+#nds .nds-total strong {color:#b30062}
+#nds .nds-party {width:100%;table-layout:fixed;min-width:0}
+#nds .nds-party input,#nds .nds-party select {width:100%;display:block}
+#nds .nds-party label {display:block;font-size:.85em}
+table.nds-tabl {width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere}
+table.nds-tabl td,table.nds-tabl th {padding:.35em}
+@media(max-width:600px) {
+ #nds .nds-party,#nds .nds-party tbody,#nds .nds-party tr,#nds .nds-party td {display:block;width:100%;box-sizing:border-box}
+ #nds .nds-party tr {border:1px solid #bbb;margin-bottom:.7rem;padding:.6rem}
+ #nds .nds-party td {border:0;padding:.2rem}
+}
+#morze textarea {display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:96px;font-size:1rem;}
+#morze input[type="range"] {width:100%;min-height:44px;box-sizing:border-box;}
+.morze-knopki {display:flex;gap:6px;flex-wrap:wrap;}
+#morze .btn,#morze select {min-height:44px;max-width:100%;white-space:normal;}
+.morze-kod {font-family:monospace;overflow-wrap:anywhere;white-space:pre-wrap;}
+.morze-lampa {display:inline-block;width:20px;height:20px;border-radius:50%;background:#817e60;border:2px solid #555;vertical-align:middle;margin-right:8px;}
+.morze-lampa.morze-svet {background:#c4ae54;}
+@media(max-width:390px){#morze .sostav-vybor {display:grid;grid-template-columns:minmax(0,1fr);} .morze-kod{letter-spacing:0;} }
+#qr .sostav { min-width: 0; }
+#qr [hidden] { display: none !important; }
+#qr label { display: block; min-width: 0; margin-bottom: 10px; }
+#qr input:not([type=checkbox]), #qr textarea, #qr select { box-sizing: border-box; display: block; width: 100%; min-width: 0; min-height: 44px; font: inherit; }
+#qr textarea { resize: vertical; padding: .5em; }
+#qr .qr-check { display: flex; align-items: center; gap: .6em; min-height: 44px; }
+#qr .qr-check input { width: 20px; height: 20px; }
+#qr .qr-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+#qr .qr-buttons button, #qr-pdf { min-height: 44px; }
+#qr #qr-preview { max-width: 360px; margin: auto; }
+#qr #qr-preview svg { display: block; max-width: 100%; height: auto; margin: auto; }
+#qr #qr-result, #qr #qr-printstatus { overflow-wrap: anywhere; }
+@media(max-width:390px){#qr .sostav-vybor { display: block; }}
+@media(max-width:390px){.qr-levels { width: 100%; table-layout: fixed; }table.qr-levels th,table.qr-levels td { padding: 4px 3px; font-size: 12px; overflow-wrap: anywhere; }}
+.parol-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; margin: 8px 0; }
+.parol-secret { width: 100%; min-width: 0; box-sizing: border-box; font-family: monospace; font-size: 1rem; }
+.parol-wrap { overflow-wrap: anywhere; word-break: break-word; }
+#parol .parol-check { display: flex; align-items: center; min-height: 44px; gap: 8px; }
+#parol .parol-check input { width: 22px; height: 22px; min-height: 0; flex: 0 0 auto; }
+#parol .parol-sets { min-width: 0; border: 0; padding: 0; margin: 12px 0; }
+#parol button, #parol select, #parol input[type=text], #pr-length { min-height: 44px; max-width: 100%; }
+#pr-length { width: 100%; }
+#parol [hidden] { display: none !important; }
+@media(max-width:390px) { .parol-row { grid-template-columns: minmax(0,1fr); } }
+table.parol-table { table-layout: fixed; width: 100%; min-width: 0; }
+table.parol-table td, table.parol-table th { overflow-wrap: anywhere; white-space: normal; }
+#parol label[for=pr-length] { display: block; margin-top: 12px; }

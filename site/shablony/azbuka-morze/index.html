@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Азбука Морзе: переводчик, таблица букв и звук | Книжкой</title>
+<meta name="description" content="Переведите русский или английский текст в точки и тире и обратно. Послушайте сигналы, изучите таблицы азбуки Морзе, проверьте себя и скачайте листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/azbuka-morze/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/azbuka-morze/">
+<meta property="og:title" content="Азбука Морзе: переводчик, таблица букв и звук">
+<meta property="og:description" content="Переведите русский или английский текст в точки и тире и обратно. Послушайте сигналы, изучите таблицы азбуки Морзе, проверьте себя и скачайте листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-azbuka-morze.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Азбука Морзе: переводчик, таблица букв и звук","item":"https://xn--f1adebcpk.xn--p1ai/shablony/azbuka-morze/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Азбука Морзе: переводчик, таблица букв и звук</h1>
+  <p>Азбука Морзе передаёт буквы, цифры и знаки короткими и длинными сигналами. Переведите текст, послушайте его или попробуйте набрать код ключом.</p>
+  <p class="sk-formula">Точка (.) – короткий сигнал. Тире (-) – сигнал втрое длиннее.</p>
+  <p>Сразу к нужному: <a href="#perevodchik">переводчик</a>, <a href="#klyuch">ключ</a>, <a href="#proverka">проверить себя</a>, <a href="#russkaya">русские буквы</a>, <a href="#angliyskaya">латиница</a>, <a href="#cifry">цифры и знаки</a>, <a href="#sos">SOS</a>, <a href="#listy">листы</a>.</p>
+<div id="morze">
+  <h2 id="perevodchik">Переводчик азбуки Морзе</h2>
+  <div class="sostav">
+<div class="sostav-vybor"><label>Направление <select id="mz-dir"><option value="encode" selected>Текст → код</option><option value="decode">Код → текст</option></select></label><label>Язык <select id="mz-lang"><option value="ru" selected>Русский</option><option value="en">Английский</option></select></label></div>
+<label>Введите текст или код<textarea id="mz-text" rows="4" maxlength="500" spellcheck="false">Привет</textarea></label>
+<p class="hint">В коде разделяйте буквы пробелом, слова – косой чертой /.</p>
+<div class="sostav-otvet"><p id="mz-out" class="morze-kod" role="status">.--. .-. .. .-- . -</p><p id="mz-note" class="hint"></p></div>
+<p class="morze-knopki"><button type="button" id="mz-copy" class="btn">Скопировать</button><button type="button" id="mz-sound" class="btn">Послушать</button><button type="button" id="mz-flash" class="btn">Мигать</button><button type="button" id="mz-stop" class="btn">Стоп</button><button type="button" id="mz-sos" class="btn">Сигнал SOS</button></p>
+<div class="sostav-vybor"><label>Длина точки: <output id="mz-speed-val">160 мс</output><input id="mz-speed" type="range" min="60" max="400" step="20" value="160"></label><label>Высота тона: <output id="mz-tone-val">600 Гц</output><input id="mz-tone" type="range" min="300" max="1000" step="50" value="600"></label></div>
+<p><span id="mz-lampa" class="morze-lampa" aria-hidden="true"></span><span id="mz-playstate" role="status"></span></p><p class="hint">Мигание выключено до нажатия кнопки. Если свет неприятен, нажмите «Стоп».</p>
+  </div>
+  <h2 id="klyuch">Телеграфный ключ</h2>
+  <div class="sostav">
+<label>Язык <select id="mz-key-lang"><option value="ru" selected>Русский</option><option value="en">Английский</option></select></label>
+  <p>Наберите один знак. Нажимайте кнопки или выберите ключ и удерживайте пробел. Короткое нажатие – точка, долгое – тире.</p>
+<p class="morze-knopki"><button type="button" id="mz-dot" class="btn">Точка .</button><button type="button" id="mz-dash" class="btn">Тире -</button><button type="button" id="mz-key" class="btn">Удерживайте ключ</button><button type="button" id="mz-clear" class="btn">Очистить</button></p><p id="mz-key-code" class="morze-kod"></p><p id="mz-key-letter" role="status"></p>
+  </div>
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>Выберите правильный ответ. За один раз – десять вопросов.</p>
+<div class="sostav"><p id="tr-schet" role="status"></p><div id="tr-pole"></div><p id="tr-vopros"></p><div id="tr-varianty" role="group" aria-label="Варианты ответа"></div><p id="tr-otvet" role="status"></p><div id="tr-itog" class="sostav-otvet" hidden></div><p class="sostav-knopki" id="tr-knopki"></p></div>
+</div>
+  <h2 id="russkaya">Русская азбука Морзе</h2>
+  <p>Напевы составлены из слогов «ти» и «ТА»: произносите «ТА» в три раза дольше. Е и Ё передаются одинаково. Для Ъ используется отдельный код --.--; в старых таблицах Ъ иногда передаётся как Ь.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Буква</th><th>Код</th><th>Напев</th></tr></thead>
+    <tbody>
+      <tr><td>А</td><td><span class="morze-kod">.-</span></td><td>ти-ТА</td></tr>
+      <tr><td>Б</td><td><span class="morze-kod">-...</span></td><td>ТА-ти-ти-ти</td></tr>
+      <tr><td>В</td><td><span class="morze-kod">.--</span></td><td>ти-ТА-ТА</td></tr>
+      <tr><td>Г</td><td><span class="morze-kod">--.</span></td><td>ТА-ТА-ти</td></tr>
+      <tr><td>Д</td><td><span class="morze-kod">-..</span></td><td>ТА-ти-ти</td></tr>
+      <tr><td>Е</td><td><span class="morze-kod">.</span></td><td>ти</td></tr>
+      <tr><td>Ё</td><td><span class="morze-kod">.</span></td><td>ти</td></tr>
+      <tr><td>Ж</td><td><span class="morze-kod">...-</span></td><td>ти-ти-ти-ТА</td></tr>
+      <tr><td>З</td><td><span class="morze-kod">--..</span></td><td>ТА-ТА-ти-ти</td></tr>
+      <tr><td>И</td><td><span class="morze-kod">..</span></td><td>ти-ти</td></tr>
+      <tr><td>Й</td><td><span class="morze-kod">.---</span></td><td>ти-ТА-ТА-ТА</td></tr>
+      <tr><td>К</td><td><span class="morze-kod">-.-</span></td><td>ТА-ти-ТА</td></tr>
+      <tr><td>Л</td><td><span class="morze-kod">.-..</span></td><td>ти-ТА-ти-ти</td></tr>
+      <tr><td>М</td><td><span class="morze-kod">--</span></td><td>ТА-ТА</td></tr>
+      <tr><td>Н</td><td><span class="morze-kod">-.</span></td><td>ТА-ти</td></tr>
+      <tr><td>О</td><td><span class="morze-kod">---</span></td><td>ТА-ТА-ТА</td></tr>
+      <tr><td>П</td><td><span class="morze-kod">.--.</span></td><td>ти-ТА-ТА-ти</td></tr>
+      <tr><td>Р</td><td><span class="morze-kod">.-.</span></td><td>ти-ТА-ти</td></tr>
+      <tr><td>С</td><td><span class="morze-kod">...</span></td><td>ти-ти-ти</td></tr>
+      <tr><td>Т</td><td><span class="morze-kod">-</span></td><td>ТА</td></tr>
+      <tr><td>У</td><td><span class="morze-kod">..-</span></td><td>ти-ти-ТА</td></tr>
+      <tr><td>Ф</td><td><span class="morze-kod">..-.</span></td><td>ти-ти-ТА-ти</td></tr>
+      <tr><td>Х</td><td><span class="morze-kod">....</span></td><td>ти-ти-ти-ти</td></tr>
+      <tr><td>Ц</td><td><span class="morze-kod">-.-.</span></td><td>ТА-ти-ТА-ти</td></tr>
+      <tr><td>Ч</td><td><span class="morze-kod">---.</span></td><td>ТА-ТА-ТА-ти</td></tr>
+      <tr><td>Ш</td><td><span class="morze-kod">----</span></td><td>ТА-ТА-ТА-ТА</td></tr>
+      <tr><td>Щ</td><td><span class="morze-kod">--.-</span></td><td>ТА-ТА-ти-ТА</td></tr>
+      <tr><td>Ъ</td><td><span class="morze-kod">--.--</span></td><td>ТА-ТА-ти-ТА-ТА</td></tr>
+      <tr><td>Ы</td><td><span class="morze-kod">-.--</span></td><td>ТА-ти-ТА-ТА</td></tr>
+      <tr><td>Ь</td><td><span class="morze-kod">-..-</span></td><td>ТА-ти-ти-ТА</td></tr>
+      <tr><td>Э</td><td><span class="morze-kod">..-..</span></td><td>ти-ти-ТА-ти-ти</td></tr>
+      <tr><td>Ю</td><td><span class="morze-kod">..--</span></td><td>ти-ти-ТА-ТА</td></tr>
+      <tr><td>Я</td><td><span class="morze-kod">.-.-</span></td><td>ти-ТА-ти-ТА</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="angliyskaya">Международная азбука Морзе: латиница</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Буква</th><th>Код</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td><span class="morze-kod">.-</span></td></tr>
+      <tr><td>B</td><td><span class="morze-kod">-...</span></td></tr>
+      <tr><td>C</td><td><span class="morze-kod">-.-.</span></td></tr>
+      <tr><td>D</td><td><span class="morze-kod">-..</span></td></tr>
+      <tr><td>E</td><td><span class="morze-kod">.</span></td></tr>
+      <tr><td>F</td><td><span class="morze-kod">..-.</span></td></tr>
+      <tr><td>G</td><td><span class="morze-kod">--.</span></td></tr>
+      <tr><td>H</td><td><span class="morze-kod">....</span></td></tr>
+      <tr><td>I</td><td><span class="morze-kod">..</span></td></tr>
+      <tr><td>J</td><td><span class="morze-kod">.---</span></td></tr>
+      <tr><td>K</td><td><span class="morze-kod">-.-</span></td></tr>
+      <tr><td>L</td><td><span class="morze-kod">.-..</span></td></tr>
+      <tr><td>M</td><td><span class="morze-kod">--</span></td></tr>
+      <tr><td>N</td><td><span class="morze-kod">-.</span></td></tr>
+      <tr><td>O</td><td><span class="morze-kod">---</span></td></tr>
+      <tr><td>P</td><td><span class="morze-kod">.--.</span></td></tr>
+      <tr><td>Q</td><td><span class="morze-kod">--.-</span></td></tr>
+      <tr><td>R</td><td><span class="morze-kod">.-.</span></td></tr>
+      <tr><td>S</td><td><span class="morze-kod">...</span></td></tr>
+      <tr><td>T</td><td><span class="morze-kod">-</span></td></tr>
+      <tr><td>U</td><td><span class="morze-kod">..-</span></td></tr>
+      <tr><td>V</td><td><span class="morze-kod">...-</span></td></tr>
+      <tr><td>W</td><td><span class="morze-kod">.--</span></td></tr>
+      <tr><td>X</td><td><span class="morze-kod">-..-</span></td></tr>
+      <tr><td>Y</td><td><span class="morze-kod">-.--</span></td></tr>
+      <tr><td>Z</td><td><span class="morze-kod">--..</span></td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="cifry">Цифры и знаки препинания</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Цифра</th><th>Код</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td><span class="morze-kod">-----</span></td></tr>
+      <tr><td>1</td><td><span class="morze-kod">.----</span></td></tr>
+      <tr><td>2</td><td><span class="morze-kod">..---</span></td></tr>
+      <tr><td>3</td><td><span class="morze-kod">...--</span></td></tr>
+      <tr><td>4</td><td><span class="morze-kod">....-</span></td></tr>
+      <tr><td>5</td><td><span class="morze-kod">.....</span></td></tr>
+      <tr><td>6</td><td><span class="morze-kod">-....</span></td></tr>
+      <tr><td>7</td><td><span class="morze-kod">--...</span></td></tr>
+      <tr><td>8</td><td><span class="morze-kod">---..</span></td></tr>
+      <tr><td>9</td><td><span class="morze-kod">----.</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Переводчик использует международные коды знаков. В русской телеграфии встречаются другие коды знаков препинания.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Знак</th><th>Код</th></tr></thead>
+    <tbody>
+      <tr><td>.</td><td><span class="morze-kod">.-.-.-</span></td></tr>
+      <tr><td>,</td><td><span class="morze-kod">--..--</span></td></tr>
+      <tr><td>:</td><td><span class="morze-kod">---...</span></td></tr>
+      <tr><td>?</td><td><span class="morze-kod">..--..</span></td></tr>
+      <tr><td>!</td><td><span class="morze-kod">-.-.--</span></td></tr>
+      <tr><td>'</td><td><span class="morze-kod">.----.</span></td></tr>
+      <tr><td>-</td><td><span class="morze-kod">-....-</span></td></tr>
+      <tr><td>/</td><td><span class="morze-kod">-..-.</span></td></tr>
+      <tr><td>(</td><td><span class="morze-kod">-.--.</span></td></tr>
+      <tr><td>)</td><td><span class="morze-kod">-.--.-</span></td></tr>
+      <tr><td>&quot;</td><td><span class="morze-kod">.-..-.</span></td></tr>
+      <tr><td>=</td><td><span class="morze-kod">-...-</span></td></tr>
+      <tr><td>+</td><td><span class="morze-kod">.-.-.</span></td></tr>
+      <tr><td>@</td><td><span class="morze-kod">.--.-.</span></td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="sos">Сигнал SOS</h2>
+  <p>SOS – международный сигнал бедствия. Его выбрали из-за простого и заметного рисунка: три точки, три тире, три точки. Передавайте их слитно, с короткими паузами внутри группы. Это не три отдельные буквы и не сокращение фразы.</p>
+  <p class="sk-formula"><span class="morze-kod">...---...</span></p>
+  <p>Не подавайте сигнал бедствия по радио или в открытом море ради игры.</p>
+  <h2 id="dlitelnost">Длительность сигналов и пауз</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Сигнал или пауза</th><th>Единицы</th></tr></thead>
+    <tbody>
+      <tr><td>Точка</td><td>1</td></tr>
+      <tr><td>Тире</td><td>3</td></tr>
+      <tr><td>Внутри буквы</td><td>1</td></tr>
+      <tr><td>Между буквами</td><td>3</td></tr>
+      <tr><td>Между словами</td><td>7</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если точка длится 100 мс, тире – 300 мс, пауза между буквами – 300 мс, между словами – 700 мс.</p>
+  <h2 id="kak-vyuchit">Как выучить азбуку Морзе</h2>
+  <ol>
+    <li>Начните с Е (.) и Т (-).</li>
+    <li>Добавьте И (..), М (--), С (...) и О (---).</li>
+    <li>Послушайте каждый знак и повторите его ритм.</li>
+    <li>Переходите к словам. Например, КОТ – это <span class="morze-kod">-.- --- -</span></li>
+    <li>Расшифровывайте короткие записки без подсказки.</li>
+  </ol>
+  <h2 id="istoriya">Кто придумал азбуку Морзе</h2>
+  <p>Сэмюэл Морзе и Альфред Вейл разработали код для электрического телеграфа в XIX веке. В 1844 году по телеграфной линии в США передали известную первую публичную депешу. Позже код изменили в Европе, и появился международный вариант.</p>
+  <p>Сегодня азбуку Морзе используют радиолюбители, а также в некоторых системах связи и для опознавания радиомаяков.</p>
+  <h2 id="igry">Игры с шифром дома и в лагере</h2>
+  <ul>
+    <li>Зашифруйте имя Коля и попросите друга прочитать его.</li>
+    <li>Составьте карту с тайной подсказкой из двух слов.</li>
+    <li>Простучите код карандашом по столу. Друг пусть запишет точки и тире.</li>
+  </ul>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Путают паузу между буквами и короткую паузу внутри буквы.</li>
+    <li>Записывают SOS как три отдельные группы.</li>
+    <li>Пытаются расшифровать русский код с английским алфавитом.</li>
+    <li>Ставят косую черту вместо тире. Черта / отделяет слова.</li>
+  </ul>
+  <h2 id="listy">Азбука Морзе: листы для печати</h2>
+  <p>Плакаты, карточки и тайные записки. Ответы к заданиям находятся на отдельном листе.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="azbuka-morze-russkiy-plakat"><a href="azbuka-morze-russkiy-plakat.pdf" download><img src="azbuka-morze-russkiy-plakat.webp" width="480" height="679" alt="Русская азбука Морзе – плакат: 33 буквы и точки с тире" loading="lazy"><span>Русские буквы с напевами</span></a></li>
+    <li id="azbuka-morze-latinskiy-plakat"><a href="azbuka-morze-latinskiy-plakat.pdf" download><img src="azbuka-morze-latinskiy-plakat.webp" width="480" height="679" alt="Латинская азбука и цифры – плакат: 26 латинских букв и 10 цифр" loading="lazy"><span>Латиница и цифры Морзе</span></a></li>
+    <li id="azbuka-morze-kartochki"><a href="azbuka-morze-kartochki.pdf" download><img src="azbuka-morze-kartochki.webp" width="480" height="679" alt="Карточки Морзе для разрезания: Русские буквы на карточках двух листов" loading="lazy"><span>Карточки: буква и код</span></a></li>
+    <li id="azbuka-morze-rasshifruy"><a href="azbuka-morze-rasshifruy.pdf" download><img src="azbuka-morze-rasshifruy.webp" width="480" height="679" alt="Расшифруй слова – два уровня: Восемь простых и восемь сложных слов" loading="lazy"><span>Расшифровка слов с ответами</span></a></li>
+    <li id="azbuka-morze-zashifruy"><a href="azbuka-morze-zashifruy.pdf" download><img src="azbuka-morze-zashifruy.webp" width="480" height="679" alt="Зашифруй имя и слова: Шесть слов и два собственных варианта" loading="lazy"><span>Шифрование с ответами</span></a></li>
+    <li id="azbuka-morze-zapiska"><a href="azbuka-morze-zapiska.pdf" download><img src="azbuka-morze-zapiska.webp" width="480" height="679" alt="Секретная записка азбукой Морзе: Шесть записок для расшифровки" loading="lazy"><span>Тайные подсказки с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чем отличаются точка и тире?</h3>
+  <p>Тире длится втрое дольше точки.</p>
+  <h3>Как разделить слова?</h3>
+  <p>Поставьте / между словами.</p>
+  <h3>Как передать Ё?</h3>
+  <p>Так же, как Е: одна точка.</p>
+  <h3>Можно ли передать цифры?</h3>
+  <p>Да. Каждая цифра имеет пять сигналов.</p>
+  <h3>Нужно ли разделять буквы SOS пробелами?</h3>
+  <p>Нет. Сигнал бедствия передают одной группой.</p>
+  <h3>Как включить звук?</h3>
+  <p>Нажмите «Послушать». Темп и высоту звука можно менять ползунками.</p>
+  <p>Рядом: <a href="../alfavit/">Русский алфавит</a>, <a href="../angliyskiy-alfavit/">Английский алфавит</a>, <a href="../generator-rebusov/">Генератор ребусов</a>.</p>
+  <div class="cta">
+    <p>Пригодилось? Поделитесь страницей с друзьями.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/morze-stranica.js"></script>
+</body>
+</html>

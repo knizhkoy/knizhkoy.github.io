@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор паролей онлайн: сложный и запоминаемый пароль | Книжкой</title>
+<meta name="description" content="Создайте случайный пароль или фразу из русских слов. Выберите длину, знаки и число вариантов. Проверка похожего пароля, советы по защите и памятки А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/generator-paroley/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/generator-paroley/">
+<meta property="og:title" content="Генератор паролей онлайн: сложный и запоминаемый пароль">
+<meta property="og:description" content="Создайте случайный пароль или фразу из русских слов. Выберите длину, знаки и число вариантов. Проверка похожего пароля, советы по защите и памятки А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-generator-paroley.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Генератор паролей онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/generator-paroley/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Генератор паролей онлайн</h1>
+
+  <p>Создайте случайный сложный пароль или фразу, которую легче запомнить. Пароль создаётся на вашем устройстве, никуда не отправляется и не сохраняется этой страницей.</p>
+
+<p class="sk-formula">Для каждого сайта – свой длинный случайный пароль.</p>
+
+  <p>Сразу к нужному: <a href="#generator">создать пароль</a>, <a href="#nadezhnost">оценить похожий пароль</a>, <a href="#pravila">правила</a>, <a href="#fraza">фраза из слов</a>, <a href="#wifi">Wi-Fi</a>, <a href="#listy">памятки</a>, <a href="#voprosy">вопросы</a>.</p>
+
+<div id="parol" class="ym-hide-content ym-disable-keys" data-private="true">
+
+  <h2 id="generator">Создать пароль</h2>
+  <div class="sostav">
+<label>Вид пароля <select id="pr-mode"><option value="random" selected>Случайный пароль</option><option value="phrase">Фраза из слов</option></select></label>
+<div id="pr-chars"><label for="pr-length">Длина: <span id="pr-length-label">16</span></label><input type="range" id="pr-length" min="6" max="64" value="16"><fieldset class="parol-sets"><legend>Знаки в пароле</legend><label class="parol-check"><input type="checkbox" id="pr-upper" data-set="upper" checked> Заглавные</label><label class="parol-check"><input type="checkbox" id="pr-lower" data-set="lower" checked> Строчные</label><label class="parol-check"><input type="checkbox" id="pr-digit" data-set="digit" checked> Цифры</label><label class="parol-check"><input type="checkbox" id="pr-symbol" data-set="symbol" checked> Знаки</label><label class="parol-check"><input type="checkbox" id="pr-similar" > Убрать похожие (0 O o 1 l I)</label></fieldset></div>
+<div id="pr-phrase" hidden><label>Количество слов <select id="pr-words"><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><label>Разделитель <select id="pr-separator"><option value="-" selected>Дефис</option><option value="_">Подчёркивание</option><option value=".">Точка</option><option value=" ">Пробел</option></select></label><label class="parol-check"><input type="checkbox" id="pr-latin"> Транслитом</label></div>
+<label>Сколько вариантов <select id="pr-count"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></label>
+<div class="sostav-knopki"><button class="btn primary" type="button" id="pr-new">Создать заново</button><button class="btn" type="button" id="pr-clear">Скрыть результаты</button></div>
+<p id="pr-summary" role="status"></p><div id="pr-result" class="sostav-otvet"></div><p id="pr-copy-status" role="status"></p>
+  </div>
+  <p>Каждый выбранный набор представлен хотя бы одним знаком. Короткие пароли от 6 знаков подходят только там, где нет выбора. Лучше от 16 знаков.</p>
+
+  <h2 id="nadezhnost">Насколько надёжен пароль</h2>
+  <div class="sostav">
+<p>Не вводите настоящий пароль! Введите только вымышленный образец похожей длины и сложности.</p>
+<label>Вымышленный образец <input id="pr-sample" type="text" value="abc123" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="256" class="ym-disable-keys"></label>
+    <div id="pr-estimate" class="sostav-otvet" role="status"></div>
+  </div>
+  <p>Это простая проверка длины, наборов знаков, повторов, цепочек и короткого списка частых паролей. Она не проверяет утечки.</p>
+
+</div>
+
+  <h2 id="pravila">Какой пароль надёжный</h2>
+  <ul>
+    <li>Длинный: для обычных учётных записей выбирайте от 16 знаков.</li>
+    <li>Случайный: не используйте имена, даты, номера телефонов и любимую команду.</li>
+    <li>Уникальный: для каждой учётной записи создайте отдельный пароль.</li>
+  </ul>
+
+  <h2 id="dlina">Почему длина важнее замысловатых знаков</h2>
+  <p>При добавлении знака растёт число вариантов. В шестизначном цифровом коде всего миллион вариантов, если допустим ноль в начале. В 16 случайных строчных латинских буквах вариантов гораздо больше.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets parol-table">
+    <thead><tr><th>Случайный выбор</th><th>Варианты</th></tr></thead>
+    <tbody>
+      <tr><td>6 цифр</td><td>1 000 000</td></tr>
+      <tr><td>16 строчных букв</td><td>43<wbr> 608<wbr> 742<wbr> 899<wbr> 428<wbr> 874<wbr> 059<wbr> 776</td></tr>
+    </tbody>
+  </table></div>
+  <p>Знаки полезны, когда сайт их требует или они увеличивают набор случайного выбора. Заменять «а» на «@» в обычном слове недостаточно.</p>
+
+  <h2 id="fraza">Запоминаемая фраза из слов</h2>
+  <p>Здесь 1648 разных слов. Каждое выбирается случайно и независимо. Для важных аккаунтов лучше взять 8 слов и не заменять выпавшие слова по своему вкусу.</p>
+  <p>Придумайте смешную картинку, которая объединяет выбранные слова. Не составляйте фразу из пословицы или известной песни. Если сайт не принимает кириллицу, переключитесь на транслит.</p>
+
+  <h2 id="hranenie">Как запомнить и где хранить</h2>
+  <p>Менеджер паролей хранит разные пароли в защищённом хранилище. Запомните длинную случайную фразу для самого менеджера.</p>
+  <p>Если храните резервную запись на бумаге, держите её в закрытом месте дома. Не оставляйте рядом с телефоном или компьютером. Буфер обмена – не хранилище.</p>
+
+  <h2 id="raznye">Один пароль – один сайт</h2>
+  <p>Если один сайт потеряет данные, чужой человек попробует тот же пароль и на других сайтах. Разные пароли защищают остальные учётные записи.</p>
+
+  <h2 id="vtoroy">Второй шаг входа</h2>
+  <p>Включите двухфакторную защиту, если она доступна. Например, приложение с одноразовым кодом или ключ безопасности. Не сообщайте коды из сообщений даже человеку, который представился сотрудником сервиса.</p>
+
+  <h2 id="nelzya">Чего не делать</h2>
+  <ul>
+    <li>Не отправляйте пароли в чатах и по электронной почте.</li>
+    <li>Не вводите пароль по ссылке из подозрительного сообщения.</li>
+    <li>Не используйте один пароль для почты, магазина и школы.</li>
+    <li>Не храните фотографию листочка с секретами в обычной галерее.</li>
+  </ul>
+
+  <h2 id="deti">Ребёнку и бабушке простыми словами</h2>
+  <p>Пароль – ключ от вашей учётной записи. Как ключ от квартиры, его нельзя показывать посторонним. Если просят код или пароль, не спешите и посоветуйтесь с близким человеком.</p>
+
+  <h2 id="wifi">Какой пароль выбрать для Wi-Fi</h2>
+  <p>Для домашней сети установите отдельный случайный пароль. Выберите WPA3, а если роутер его не поддерживает – WPA2 с AES. Используйте отдельную гостевую сеть.</p>
+  <p>Для гостей можно заполнить карточку с названием гостевой сети и её паролем. Не пишите на карточке пароль от настроек роутера.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Берут короткий пароль, добавив в конец восклицательный знак.</li>
+    <li>Повторяют один и тот же пароль с разными цифрами в конце.</li>
+    <li>Выбирают слова сами, а потом считают число вариантов как при случайном выборе.</li>
+    <li>Считают, что хороший пароль спасает даже при передаче его мошеннику.</li>
+  </ul>
+
+  <h2 id="listy">Памятки для печати</h2>
+  <p>Три листа А4: правила безопасного пароля, домашняя подсказка и карточка гостевой сети. Заполняйте карточку от руки.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="generator-paroley-pamyatka"><a href="generator-paroley-pamyatka.pdf" download><img src="generator-paroley-pamyatka.webp" width="480" height="679" alt="Надёжный пароль – памятка: шесть простых правил безопасного входа" loading="lazy"><span>Как придумать и хранить пароль</span></a></li>
+    <li id="generator-paroley-podskazka"><a href="generator-paroley-podskazka.pdf" download><img src="generator-paroley-podskazka.webp" width="480" height="679" alt="Домашняя подсказка для хранения: четыре поля для обозначений места хранения" loading="lazy"><span>Лист для домашних подсказок</span></a></li>
+    <li id="generator-paroley-wifi"><a href="generator-paroley-wifi.pdf" download><img src="generator-paroley-wifi.webp" width="480" height="679" alt="Wi-Fi для гостей – карточка: карточка для названия и ключа гостевой сети" loading="lazy"><span>Карточка гостевой сети</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Зачем нужны биты?</h3>
+  <p>Это мера числа вариантов. Один дополнительный бит означает вдвое больше вариантов при равномерном выборе.</p>
+  <h3>Можно ли подобрать пароль перебором?</h3>
+  <p>Любой пароль можно попробовать угадать. Чем больше равновероятных вариантов, тем труднее перебор.</p>
+  <h3>Почему здесь не указано точное время взлома?</h3>
+  <p>Оно зависит от способа атаки, защиты сайта и скорости проверки вариантов.</p>
+  <h3>Нужно ли менять пароль каждый месяц?</h3>
+  <p>Не обязательно. Меняйте пароль, если подозреваете утечку или он использован в другом месте.</p>
+  <h3>Что делать, если забыли пароль?</h3>
+  <p>Откройте сайт самостоятельно и воспользуйтесь восстановлением доступа.</p>
+  <h3>Хранит ли страница созданные пароли?</h3>
+  <p>Нет. Но скопированный пароль может остаться в буфере обмена вашего устройства.</p>
+
+  <p>Рядом: <a href="../generator-sluchaynyh-chisel/">генератор случайных чисел</a>, <a href="../prostye-chisla/">простые числа</a>.</p>
+
+  <div class="cta">
+    <p>Поделитесь памятками с близкими.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/parol-stranica.js"></script>
+</body>
+</html>
