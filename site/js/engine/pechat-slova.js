@@ -1,0 +1,175 @@
+// Словари, раскладки, уроки и тексты для страницы «Тренажёр печати».
+
+export const PALCY = [
+  ['lm', 'Левый мизинец', '#f7c6d0'],
+  ['lb', 'Левый безымянный', '#fbd8a8'],
+  ['ls', 'Левый средний', '#f7ef9f'],
+  ['lu', 'Левый указательный', '#bfe6c4'],
+  ['ru', 'Правый указательный', '#b9dff5'],
+  ['rs', 'Правый средний', '#d4ccf5'],
+  ['rb', 'Правый безымянный', '#f4ccf0'],
+  ['rm', 'Правый мизинец', '#e2d5c8'],
+  ['th', 'Большие пальцы', '#e6e8ec'],
+];
+
+export const PALEC_CVET = Object.fromEntries(PALCY.map(([id, , c]) => [id, c]));
+export const PALEC_IMYA = Object.fromEntries(PALCY.map(([id, n]) => [id, n]));
+
+// Ряды стандартной клавиатуры (ANSI-подобная компактная схема).
+// Каждая клавиша: [ru, en, shiftRu, shiftEn, palec, shirina]
+// shirina – в условных единицах стандартной клавиши (1 = обычная).
+export const RYADY = [
+  [
+    ['ё', '`', 'Ё', '~', 'lm', 1],
+    ['1', '1', '!', '!', 'lm', 1],
+    ['2', '2', '"', '@', 'lb', 1],
+    ['3', '3', '№', '#', 'ls', 1],
+    ['4', '4', ';', '$', 'lu', 1],
+    ['5', '5', '%', '%', 'lu', 1],
+    ['6', '6', ':', '^', 'ru', 1],
+    ['7', '7', '?', '&', 'ru', 1],
+    ['8', '8', '*', '*', 'rs', 1],
+    ['9', '9', '(', '(', 'rb', 1],
+    ['0', '0', ')', ')', 'rm', 1],
+    ['-', '-', '_', '_', 'rm', 1],
+    ['=', '=', '+', '+', 'rm', 1],
+    ['⌫', '⌫', '⌫', '⌫', 'rm', 1.6],
+  ],
+  [
+    ['Tab', 'Tab', 'Tab', 'Tab', 'lm', 1.3],
+    ['й', 'q', 'Й', 'Q', 'lm', 1],
+    ['ц', 'w', 'Ц', 'W', 'lb', 1],
+    ['у', 'e', 'У', 'E', 'ls', 1],
+    ['к', 'r', 'К', 'R', 'lu', 1],
+    ['е', 't', 'Е', 'T', 'lu', 1],
+    ['н', 'y', 'Н', 'Y', 'ru', 1],
+    ['г', 'u', 'Г', 'U', 'ru', 1],
+    ['ш', 'i', 'Ш', 'I', 'rs', 1],
+    ['щ', 'o', 'Щ', 'O', 'rb', 1],
+    ['з', 'p', 'З', 'P', 'rm', 1],
+    ['х', '[', 'Х', '{', 'rm', 1],
+    ['ъ', ']', 'Ъ', '}', 'rm', 1],
+    ['\\', '\\', '/', '|', 'rm', 1.3],
+  ],
+  [
+    ['Caps', 'Caps', 'Caps', 'Caps', 'lm', 1.6],
+    ['ф', 'a', 'Ф', 'A', 'lm', 1],
+    ['ы', 's', 'Ы', 'S', 'lb', 1],
+    ['в', 'd', 'В', 'D', 'ls', 1],
+    ['а', 'f', 'А', 'F', 'lu', 1],
+    ['п', 'g', 'П', 'G', 'lu', 1],
+    ['р', 'h', 'Р', 'H', 'ru', 1],
+    ['о', 'j', 'О', 'J', 'ru', 1],
+    ['л', 'k', 'Л', 'K', 'rs', 1],
+    ['д', 'l', 'Д', 'L', 'rb', 1],
+    ['ж', ';', 'Ж', ':', 'rm', 1],
+    ['э', "'", 'Э', '"', 'rm', 1],
+    ['Enter', 'Enter', 'Enter', 'Enter', 'rm', 2.0],
+  ],
+  [
+    ['Shift', 'Shift', 'Shift', 'Shift', 'lm', 2.1],
+    ['я', 'z', 'Я', 'Z', 'lm', 1],
+    ['ч', 'x', 'Ч', 'X', 'lb', 1],
+    ['с', 'c', 'С', 'C', 'ls', 1],
+    ['м', 'v', 'М', 'V', 'lu', 1],
+    ['и', 'b', 'И', 'B', 'lu', 1],
+    ['т', 'n', 'Т', 'N', 'ru', 1],
+    ['ь', 'm', 'Ь', 'M', 'ru', 1],
+    ['б', ',', 'Б', '<', 'rs', 1],
+    ['ю', '.', 'Ю', '>', 'rb', 1],
+    ['.', '/', ',', '?', 'rm', 1],
+    ['Shift', 'Shift', 'Shift', 'Shift', 'rm', 2.5],
+  ],
+  [
+    [' ', ' ', ' ', ' ', 'th', 6.4],
+  ],
+];
+
+// 30 уроков русской раскладки: [id, название, новые знаки, текст]
+// Для каждого урока: все символы текста принадлежат объединению новых знаков с начала по текущий урок + пробел.
+export const UROKI_RU = [
+  ['ru-01', 'а о', 'ао', 'ао оа аа оо аоа оао аао ооа ао оа аоа оао'],
+  ['ru-02', 'в л', 'вл', 'ав ол ва ло вал вол овал лава вола вал ал'],
+  ['ru-03', 'ы д', 'ыд', 'вы да ды ад лад дал вода лоды выл два вал'],
+  ['ru-04', 'п р', 'пр', 'пар ров пра пор дар роп рап пава пора права'],
+  ['ru-05', 'ф ж э', 'фжэ', 'фара жара эра рожа пожар дрова жар вражда'],
+  ['ru-06', 'Средний ряд вместе', '', 'лава права пожар вода дрова пол жара пара эра'],
+  ['ru-07', 'к н', 'кн', 'окно кон нак нора коран канава кран двор'],
+  ['ru-08', 'е г', 'ег', 'гора нога река грелка огород дорога недра'],
+  ['ru-09', 'у ш', 'уш', 'шура лужа душ груша пушка кружка шкура урал'],
+  ['ru-10', 'ц щ', 'цщ', 'роща овца пещера щека палец рука щедро'],
+  ['ru-11', 'й з', 'йз', 'зайка край роза луг зной рай закон поезда'],
+  ['ru-12', 'х ъ ё', 'хъё', 'ёж ёлка хор воздух подъезд вход орех ухо'],
+  ['ru-13', 'Два ряда вместе', '', 'на горе овраг у окна роща зелёный дупло'],
+  ['ru-14', 'м и', 'ми', 'мир зима мина игра гирла лимон пример икра'],
+  ['ru-15', 'т ь', 'ть', 'тень мать нить лень день медаль путь торт'],
+  ['ru-16', 'с ч', 'сч', 'час луч снег вечер чиж речка песок чисто'],
+  ['ru-17', 'я б', 'яб', 'яма буря рыба яблоня рябина берег басня'],
+  ['ru-18', 'ю', 'ю', 'юг уют люк тюк юрта клюв земля крюк люди'],
+  ['ru-19', 'Все строчные буквы', '', 'тёплый летний вечер в саду поёт зелёный чиж'],
+  ['ru-20', 'Простые слова', '', 'коля лена петя оля миша катя света игорь дома'],
+  ['ru-21', 'Короткие фразы', '', 'утро ясное на небе ни тучки дети идут в школу'],
+  ['ru-22', 'Заглавные А О В Л', 'АОВЛ', 'Оля и Лена Аня Валя Вова Алик Лодка Вечер'],
+  ['ru-23', 'Заглавные П Р К Н', 'ПРКН', 'Петя и Коля Нина Рома Кот Поле Река Небо'],
+  ['ru-24', 'Заглавные М С И Е', 'МСИЕ', 'Миша Света Игорь Ева Сад Море Игра Ель'],
+  ['ru-25', 'Точка и запятая', '.,', 'Коля взял книгу, тетрадь и пенал. Лена открыла окно.'],
+  ['ru-26', 'Остальные заглавные', 'БГДЖЗЙТУФХЦЧШЩЪЫЬЭЮЯ', 'Галя, Дима, Женя, Зоя, Илья, Катя, Наташа, Слава, Таня, Юра, Яша.'],
+  ['ru-27', 'Цифры 1 2 3 4 5', '12345', '12 34 51 23 45 У Коли 14 тетрадей, у Оли 25 книг.'],
+  ['ru-28', 'Цифры 6 7 8 9 0', '67890', '67 89 06 78 90 В году 365 дней, в часе 60 минут.'],
+  ['ru-29', 'Даты и знаки', '-?!', 'Какой сегодня день? 15 марта 2027 года. Почти весна!'],
+  ['ru-30', 'Смешанный текст', '', 'Петя, Миша и Света закончили урок в 14 часов 30 минут. Молодцы!'],
+];
+
+// 15 уроков английской раскладки
+export const UROKI_EN = [
+  ['en-01', 'f j', 'fj', 'fj jf ff jj fjf jfj fff jjj fj jf fjf jfj'],
+  ['en-02', 'd k', 'dk', 'df jk fd kj dfd jkj dkf kfd jdk fdk'],
+  ['en-03', 's l', 'sl', 'sd ls sl kl ds ks sl ld sf fl ls'],
+  ['en-04', 'a ;', 'a;', 'a; ;a as; lad; ask; fall; all; sad;'],
+  ['en-05', 'g h', 'gh', 'gas hag flag half glad flash dash hall'],
+  ['en-06', 'Home row mix', '', 'a glad lad had a half flask; dash all halls;'],
+  ['en-07', 'e i', 'ei', 'like side hide lid life did fig egg'],
+  ['en-08', 'r u', 'ru', 'fur rug red ride rule sure fire girl'],
+  ['en-09', 't y', 'ty', 'try fly sky day yet stay lady tidy'],
+  ['en-10', 'w o', 'wo', 'low row owl work word wood grow slow'],
+  ['en-11', 'q p', 'qp', 'quip park pup quiet top drop poor'],
+  ['en-12', 'c v m n', 'cvmn', 'man can van came name move cave mine'],
+  ['en-13', 'b z x', 'bzx', 'box fox zip buzz mix six size blue'],
+  ['en-14', 'Capitals and dots', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ.,', 'Good day. Mike and Kate read a book, write a note, and go home.'],
+  ['en-15', 'Digits and text', '0123456789', 'Page 14 has 25 words. Today is 30 May 2027, 10 minutes left.'],
+];
+
+// Тексты для проверки скорости: 16 русских + 12 английских = 28 текстов (300–700 знаков).
+export const TEKSTY_RU = [
+  { id: 'ru-t1', tema: 'Природа', tekst: 'Утром лес просыпается медленно. Сначала над рекой поднимается лёгкий туман, потом первые лучи солнца касаются верхушек сосен. В кустах начинают перекликаться птицы, а на траве блестят крупные капли росы. Когда ветер стихает, слышно, как журчит вода у камней и шелестит молодой лист на берёзе. В такое время хорошо просто постоять у тропинки и спокойно послушать тишину.' },
+  { id: 'ru-t2', tema: 'Школа', tekst: 'Коля пришёл в класс за десять минут до звонка. Он аккуратно разложил на парте учебник, тетрадь и пенал с карандашами. За окном шумели клёны, и в светлом кабинете пахло свежим воздухом. Вскоре пришла Лена, и они вместе повторили правило, которое задали накануне. Когда учитель вошёл в класс, ребята уже сидели ровно и были готовы к новой теме по математике.' },
+  { id: 'ru-t3', tema: 'Быт', tekst: 'В субботу утром вся семья собирается на кухне. Папа ставит чайник и режет свежий хлеб, а мама насыпает в миску овсяные хлопья и ягоды. Петя помогает расставить кружки и ложки, чтобы никто ничего не забыл. После завтрака нужно проветрить комнаты, полить цветы на подоконнике и протереть стол. Если делать всё дружно и без спешки, домашние дела заканчиваются очень быстро.' },
+  { id: 'ru-t4', tema: 'Природа', tekst: 'Осенью в парке под ногами шуршат жёлтые и красные листья. Оля собирает красивые кленовые листья для школьного альбома и бережно кладёт их между страницами старой книги. Воздух становится прохладным и прозрачным, а небо днём кажется особенно высоким. Белки быстро бегают по веткам и прячут запасы на зиму. Через неделю подует северный ветер, и деревья постепенно опустеют.' },
+  { id: 'ru-t5', tema: 'Школа', tekst: 'На уроке труда Миша и Катя делали бумажную модель самолёта. Сначала они ровно согнули лист по длинной стороне, потом аккуратно наметили крылья и хвост. Учитель показал, как проверять симметрию, чтобы модель летела прямо и не заваливалась набок. После звонка ребята вышли во двор и запустили свои самолётики. Тот, у которого крылья были ровнее, пролетел дальше всех.' },
+  { id: 'ru-t6', tema: 'Быт', tekst: 'Вечером Света любит наводить порядок на письменном столе. Она складывает тетради в ровную стопку, убирает лишние черновики и точит карандаши. На лампе зажигается мягкий тёплый свет, который не утомляет глаза. Когда на столе чисто и нет ничего лишнего, гораздо проще сосредоточиться на домашнем задании. Хорошая привычка экономит много времени и помогает не терять нужные мелочи.' },
+  { id: 'ru-t7', tema: 'Природа', tekst: 'Зимой двор меняется до неузнаваемости. Ночью выпадает пушистый снег и накрывает скамейки, кусты и дорожки мягким белым одеялом. Утром дворник расчищает тропинку к подъезду, а Игорь вместе с младшим братом лепит снеговика. Для носа берут морковку, а вместо шарфа повязывают старый полосатый платок. На солнце снежинки искрятся, словно крошечные стеклянные звёздочки.' },
+  { id: 'ru-t8', tema: 'Школа', tekst: 'В школьной библиотеке всегда тихо и уютно. Вдоль стен тянутся высокие деревянные полки с книгами о путешествиях, животных и далёких планетах. Библиотекарь быстро находит нужную повесть по карточке в ящике. Лена любит выбирать книги с картами и подробными рисунками на полях. Если читать каждый день хотя бы по двадцать минут, за месяц можно прочитать целую интересную историю.' },
+  { id: 'ru-t9', tema: 'Быт', tekst: 'Перед поездкой на дачу важно составить короткий список вещей. Нужно проверить, лежат ли в сумке тёплая кофта, фонарик, термос с чаем и запасные носки. Петя вычёркивает каждый пункт, как только кладёт вещь в рюкзак. Такой способ помогает не забыть зарядное устройство или ключи от калитки. В дороге спокойно, когда заранее знаешь, что всё необходимое уже собрано.' },
+  { id: 'ru-t10', tema: 'Природа', tekst: 'После летнего дождя воздух становится свежим и пахнет мокрой землёй. На асфальте остаются широкие лужи, в которых отражаются белые облака. Если солнце выглянет сразу после ливня, над горизонтом появляется яркая радуга. Коля считает её полосы по порядку и вспоминает старую поговорку про охотника и фазана. Через час дорожки высыхают, и двор снова наполняется детскими голосами.' },
+  { id: 'ru-t11', tema: 'Школа', tekst: 'На перемене в коридоре всегда оживлённо, но как только звенит звонок, классы быстро затихают. Катя открывает тетрадь по русскому языку и аккуратно записывает число и тему урока. Учитель диктует короткое предложение, а потом вместе с классом разбирает трудные слова. Когда ребята не торопятся и проверяют каждую букву, ошибок в диктанте становится заметно меньше.' },
+  { id: 'ru-t12', tema: 'Быт', tekst: 'Ухаживать за комнатными растениями совсем несложно, если помнить о простых правилах. Почти всем цветам нужен дневной свет, но не жаркие прямые лучи в полдень. Поливать их лучше отстоянной водой комнатной температуры, когда верхний слой почвы слегка подсох. Оля протирает широкие листья мягкой влажной тканью, чтобы на них не скапливалась пыль и растение дышало свободно.' },
+  { id: 'ru-t13', tema: 'Природа', tekst: 'Весна приходит в город незаметно. Сначала на солнечной стороне крыш начинают звенеть капели, потом у подъездов темнеют первые проталины. На вербе набухают серебристые пушистые почки, а воробьи громко спорят на ветках сирени. Миша заметил, что световой день стал заметно длиннее: возвращаться домой из школы можно ещё засветло и без фонарей.' },
+  { id: 'ru-t14', tema: 'Школа', tekst: 'Учить слепую печать лучше короткими подходами, но каждый день. Десять минут спокойной работы дают больше пользы, чем целый час в спешке и с усталыми руками. Главное правило простое: сначала добивайтесь точности и не смотрите на клавиши. Скорость придёт сама, когда пальцы запомнят дорогу к каждой букве от среднего ряда.' },
+  { id: 'ru-t15', tema: 'Быт', tekst: 'Хранить крупы и макароны удобнее в плотных банках с крышками. На каждую банку Игорь приклеивает бумажную наклейку с названием, чтобы сразу видеть, где рис, а где гречка. На полке появляется порядок, и готовить ужин становится намного быстрее. Если какой-то продукт подходит к концу, его сразу записывают в короткий список покупок на неделю.' },
+  { id: 'ru-t16', tema: 'Природа', tekst: 'У лесного озера всегда много интересных звуков. В камышах тихо шевелится утка с утятами, над водой кружат лёгкие синие стрекозы. Света сидит на деревянном мостке и наблюдает, как круги расходятся от маленького камешка. Берег порос мягким мхом, а чуть выше начинаются кусты черники и земляники. Возвращаться с такой прогулки приятно с ясной головой.' },
+];
+
+export const TEKSTY_EN = [
+  { id: 'en-t1', tema: 'Nature', tekst: 'Early in the morning the forest wakes up slowly. A light mist rises over the quiet river while the first rays of sun touch the tops of tall pine trees. Small birds begin to call from the bushes, and fresh drops of dew shine on the green grass. When the wind stops, you can hear water moving past smooth stones along the narrow bank.' },
+  { id: 'en-t2', tema: 'School', tekst: 'Mike arrived at the classroom ten minutes before the first bell. He placed his textbook, notebook, and pencil case neatly on the wooden desk. Outside the window tall maple trees swayed gently in the cool breeze. Soon Kate joined him, and they reviewed the spelling rule together so they would feel ready for the morning quiz.' },
+  { id: 'en-t3', tema: 'Daily life', tekst: 'On Saturday morning the family gathers in the bright kitchen. Warm tea is poured into ceramic mugs while fresh bread waits on a wooden board. Everyone takes one small task: setting plates, washing berries, or wiping the table. When you work calmly together, daily chores take little time and leave the rest of the day free.' },
+  { id: 'en-t4', tema: 'Nature', tekst: 'In autumn yellow and red leaves cover the quiet park paths. You can hear them rustle softly under your boots as you walk between old oaks. The air feels crisp and clear, and the afternoon sky looks wider and higher than in summer. Squirrels run quickly along the branches while collecting acorns for the long cold season ahead.' },
+  { id: 'en-t5', tema: 'School', tekst: 'During the art lesson the students folded simple paper planes. First they matched the long edges with care, then they pressed each crease flat with a thumb. The teacher explained how even wings help a plane fly straight across the yard. After class everyone tested their work outdoors and measured which paper plane glided farthest.' },
+  { id: 'en-t6', tema: 'Daily life', tekst: 'A tidy desk makes evening homework much easier to finish. Put your notebooks in one neat stack, sharpen two pencils, and keep only the book you need right now. Soft warm light from a desk lamp helps your eyes stay comfortable during reading. When you know where every item lives, you never waste time searching for an eraser.' },
+  { id: 'en-t7', tema: 'Nature', tekst: 'After a short summer shower the street smells fresh and clean. Wide puddles appear along the walkway and reflect bright white clouds drifting above. When the sun peeks out right after the rain, a colorful rainbow arches across the eastern sky. Within an hour the warm wind dries the stones and the yard fills with laughter again.' },
+  { id: 'en-t8', tema: 'School', tekst: 'The school library is calm even during the busiest break. Tall wooden shelves hold stories about oceans, mountains, inventions, and distant stars. Reading just twenty pages every evening builds both vocabulary and patience over time. Good books let you travel to quiet places and learn new facts without ever leaving your chair.' },
+  { id: 'en-t9', tema: 'Daily life', tekst: 'Before a weekend trip it helps to write a short packing list. Check for a warm sweater, a small flashlight, a water bottle, and comfortable walking shoes. Crossing off each item as it enters the backpack keeps your mind clear. Planning one small step at a time turns busy mornings into smooth and relaxed departures.' },
+  { id: 'en-t10', tema: 'Nature', tekst: 'By the quiet lake there is always something small to watch. Dragonflies glide low above the reeds while tiny ripples spread across the clear surface. Smooth pebbles shine beneath the shallow water near the wooden dock. Sitting still for five minutes lets you notice birds, clouds, and soft shadows moving across the grass.' },
+  { id: 'en-t11', tema: 'School', tekst: 'Practicing touch typing works best in short daily sessions. Ten focused minutes teach your fingers far more than one rushed hour when your hands feel tired. Start by chasing accuracy rather than speed, and keep your eyes on the screen. Once every finger learns its home key, steady rhythm and faster typing will follow naturally.' },
+  { id: 'en-t12', tema: 'Daily life', tekst: 'Houseplants stay green and healthy with just a little weekly care. Most plants enjoy bright daylight away from harsh afternoon heat. Water the soil only when the top layer feels dry to the touch, and wipe wide leaves with a damp cloth. Simple routines like these keep your home calm, fresh, and pleasant all year round.' },
+];

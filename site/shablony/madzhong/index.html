@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маджонг: играть онлайн бесплатно | Книжкой</title>
+<meta name="description" content="Играйте в маджонг-пасьянс: снимайте пары свободных костей. Восемь раскладок, простые рисунки, подсказки, перемешивание, сохранение партии и листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/madzhong/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/madzhong/">
+<meta property="og:title" content="Маджонг: играть онлайн бесплатно">
+<meta property="og:description" content="Играйте в маджонг-пасьянс: снимайте пары свободных костей. Восемь раскладок, простые рисунки, подсказки, перемешивание, сохранение партии и листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-madzhong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Маджонг: играть онлайн бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/madzhong/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Маджонг: играть онлайн бесплатно</h1>
+
+  <p>Снимайте пары одинаковых свободных костей. После загрузки игра работает без сети, рекламы и регистрации, звука нет.</p>
+
+<div id="madzh">
+
+<div class="madzh-controls"><label>Раскладка <select id="ma-layout"><option value="mini" selected>Маленькая (36)</option><option value="compact">Компактная (72)</option><option value="turtle">Черепаха (144)</option><option value="house">Дом (72)</option><option value="tree">Ёлка (80)</option><option value="boat">Лодка (70)</option><option value="butterfly">Бабочка (84)</option><option value="pyramid">Пирамида (120)</option></select></label><label>Кости <select id="ma-skin"><option value="classic" selected>Классические</option><option value="simple">Простые рисунки</option></select></label></div>
+
+<div class="madzh-status"><span id="ma-count">36 костей</span><span id="ma-pairs" role="status"></span><span id="ma-time">00:00</span><span id="ma-number"></span></div>
+
+<div id="ma-scroll" class="madzh-scroll" aria-label="Поле маджонга, можно прокручивать" tabindex="0"><div id="ma-board" class="madzh-board" role="group" aria-label="Кости маджонга"></div></div>
+
+<p id="ma-message" class="madzh-message" role="status">Найдите пару свободных костей.</p>
+
+<div class="madzh-toolbar"><button type="button" class="btn primary" id="ma-new">Новая игра</button><button type="button" class="btn" id="ma-hint">Подсказка</button><button type="button" class="btn" id="ma-undo">Отменить</button><button type="button" class="btn" id="ma-shuffle">Перемешать</button></div>
+
+<div class="madzh-toolbar"><button type="button" class="btn" id="ma-full" aria-pressed="false">Во весь экран</button><button type="button" class="btn" id="ma-zoom-in" aria-label="Увеличить поле">+</button><button type="button" class="btn" id="ma-zoom-out" aria-label="Уменьшить поле">−</button></div>
+
+<details class="madzh-options"><summary>Настройки и номер партии</summary><label class="madzh-check"><input type="checkbox" id="ma-shade" checked> Притенять закрытые кости</label><div class="madzh-seed"><label for="ma-seed">Номер партии <input type="text" id="ma-seed" inputmode="numeric" maxlength="10" autocomplete="off"></label><button type="button" class="btn" id="ma-play-seed">Начать по номеру</button></div><p id="ma-storage" class="hint"></p></details>
+
+</div>
+
+  <p>Сразу к нужному: <a href="#pravila">правила</a>, <a href="#kosti">какие кости образуют пару</a>, <a href="#priemy">приёмы</a>, <a href="#tupik">нет ходов</a>, <a href="#listy">листы для печати</a>.</p>
+
+  <h2 id="pravila">Правила за одну минуту</h2>
+  <p>Нажмите на одну свободную кость, затем на подходящую вторую. Обе исчезнут. Снимите все кости с поля. Свободная кость не накрыта сверху, и хотя бы один её бок, левый или правый, открыт.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets madzh-rule-table">
+    <thead><tr><th>Рисунок</th><th>Правило</th></tr></thead>
+    <tbody>
+      <tr><td><svg class="madzh-explain-svg" viewBox="0 0 150 90" role="img" aria-label="Свободен правый бок"><rect x="54" y="25" width="42" height="53" rx="5" fill="#fff9e9" stroke="#243441" stroke-width="2"/><g transform="translate(58 33) scale(.34)"><path d="M22 50a28 28 0 1 0 56 0a28 28 0 1 0 -56 0Z" fill="#287bb6" stroke="#243441" stroke-width="3"/><path d="M37 50a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="#fff7e6" stroke="#243441" stroke-width="1.5"/></g><rect x="12" y="25" width="42" height="53" rx="5" fill="#b0b0a2" stroke="#243441" stroke-width="2"/><path d="M102 51H142M132 43L142 51L132 59" fill="none" stroke="#207645" stroke-width="4"/></svg></td><td>Свободная кость: открыт правый бок и ничего нет сверху.</td></tr>
+      <tr><td><svg class="madzh-explain-svg" viewBox="0 0 150 90" role="img" aria-label="Оба бока закрыты"><rect x="12" y="25" width="42" height="53" rx="5" fill="#b0b0a2" stroke="#243441" stroke-width="2"/><rect x="54" y="25" width="42" height="53" rx="5" fill="#fff9e9" stroke="#243441" stroke-width="2"/><g transform="translate(58 33) scale(.34)"><path d="M22 50a28 28 0 1 0 56 0a28 28 0 1 0 -56 0Z" fill="#287bb6" stroke="#243441" stroke-width="3"/><path d="M37 50a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="#fff7e6" stroke="#243441" stroke-width="1.5"/></g><rect x="96" y="25" width="42" height="53" rx="5" fill="#b0b0a2" stroke="#243441" stroke-width="2"/></svg></td><td>Закрытая кость: оба бока заняты.</td></tr>
+      <tr><td><svg class="madzh-explain-svg" viewBox="0 0 150 90" role="img" aria-label="Кость накрыта сверху"><rect x="54" y="25" width="42" height="53" rx="5" fill="#fff9e9" stroke="#243441" stroke-width="2"/><g transform="translate(58 33) scale(.34)"><path d="M22 50a28 28 0 1 0 56 0a28 28 0 1 0 -56 0Z" fill="#287bb6" stroke="#243441" stroke-width="3"/><path d="M37 50a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="#fff7e6" stroke="#243441" stroke-width="1.5"/></g><rect x="66" y="12" width="42" height="53" rx="5" fill="#e9a92d" stroke="#243441" stroke-width="2"/></svg></td><td>Закрытая кость: сверху лежит другая.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Большую раскладку прокручивайте пальцем внутри игрового поля. Кнопки + и − меняют размер костей. На клавиатуре: Tab – переход к полю, стрелки – выбор кости, Enter или пробел – снять пару. Esc закрывает полноэкранный режим.</p>
+
+  <h2 id="kosti">Какие кости образуют пару</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Кости</th><th>Как подобрать пару</th></tr></thead>
+    <tbody>
+      <tr><td>Круги, палочки, числа 1–9</td><td>Та же масть и то же число</td></tr>
+      <tr><td>Стороны света С, Ю, З, В</td><td>Та же буква</td></tr>
+      <tr><td>Три дракона</td><td>Тот же знак</td></tr>
+      <tr><td>Четыре цветка</td><td>Любые два цветка</td></tr>
+      <tr><td>Четыре сезона</td><td>Любые два сезона</td></tr>
+      <tr><td>Простой набор</td><td>Два одинаковых рисунка</td></tr>
+    </tbody>
+  </table></div>
+  <p>Цветок и сезон не образуют пару. В классическом наборе 144 кости: 34 вида по четыре и восемь разных костей цветов и сезонов. Для маленьких раскладок берём часть пар.</p>
+
+  <h2 id="priemy">Семь приёмов</h2>
+  <ul>
+    <li>Сначала освобождайте верхние слои.</li>
+    <li>Снимайте кости на концах длинных рядов.</li>
+    <li>Ищите ходы, открывающие новые кости.</li>
+    <li>Когда свободны три одинаковые кости, подумайте, какая пара откроет больше места.</li>
+    <li>Не забывайте про свободный бок – одного достаточно.</li>
+    <li>Осматривайте всю раскладку, а не один угол.</li>
+    <li>Если ошиблись, отмените последний ход.</li>
+  </ul>
+
+  <h2 id="tupik">Что делать, когда ходов нет</h2>
+  <p>Если доступных пар нет, нажмите «Перемешать». Кости на оставшихся местах перемешаются так, чтобы был путь до конца. Если сами оставшиеся места уже не позволяют снимать пары, отмените ход или начните новую партию.</p>
+
+  <h2 id="otlichie">Пасьянс и настоящий маджонг</h2>
+  <p>В этом пасьянсе играет один человек: он снимает открытые пары. В традиционной игре обычно участвуют четверо. Они по очереди берут и сбрасывают кости, собирая определённые сочетания, например последовательности, тройки и пару. Варианты правил различаются.</p>
+
+  <h2 id="istoriya">Откуда взялся маджонг</h2>
+  <p>Традиционный маджонг возник в Китае в XIX веке. В начале XX века игра распространилась в других странах. Компьютерный пасьянс с такими костями появился в начале 1980-х годов. Это отдельная головоломка на снятие пар.</p>
+
+  <h2 id="deti">Маджонг для детей</h2>
+  <p>В простом наборе вместо традиционных знаков – фрукты, фигуры и животные. Начните с 36 костей. Во время игры ребёнок упражняется в поиске одинаковых рисунков, внимательном просмотре поля и запоминании расположения костей. Без таймера как ограничения: время лишь показывает длительность партии.</p>
+
+  <h2 id="listy">Маджонг: листы для печати</h2>
+  <p>Найдите пары на двух уровнях, вырежьте собственные кости или распечатайте памятку правил и таблицу.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="madzhong-pary-1"><a href="madzhong-pary-1.pdf" download><img src="madzhong-pary-1.webp" width="480" height="679" alt="Маджонг: найди пары, уровень 1: двенадцать пар рисунков и ответы" loading="lazy"><span>Найди 12 пар</span></a></li>
+    <li id="madzhong-pary-2"><a href="madzhong-pary-2.pdf" download><img src="madzhong-pary-2.webp" width="480" height="679" alt="Маджонг: найди пары, уровень 2: двадцать четыре пары рисунков и ответы" loading="lazy"><span>Найди 24 пары</span></a></li>
+    <li id="madzhong-vyrezat"><a href="madzhong-vyrezat.pdf" download><img src="madzhong-vyrezat.webp" width="480" height="679" alt="Кости маджонга для вырезания: полный классический комплект и простые картинки" loading="lazy"><span>Вырежи кости и играй</span></a></li>
+    <li id="madzhong-pamyatka"><a href="madzhong-pamyatka.pdf" download><img src="madzhong-pamyatka.webp" width="480" height="679" alt="Маджонг: правила и таблица костей: памятка с рисунками и таблица традиционных знаков" loading="lazy"><span>Правила и таблица костей</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли начать снова с того же расклада?</h3>
+  <p>Да. Выберите ту же раскладку и введите номер партии в настройках.</p>
+  <h3>Почему нельзя снять одинаковые кости?</h3>
+  <p>Обе должны быть свободны сверху, а у каждой должен быть открыт левый или правый бок.</p>
+  <h3>Подходит ли любой цветок к любому цветку?</h3>
+  <p>Да. Для сезонов действует такое же правило, но цветы и сезоны не смешиваются.</p>
+  <h3>Сохраняется ли партия?</h3>
+  <p>Да, в хранилище браузера на этом устройстве. После очистки хранилища сохранение исчезнет.</p>
+  <h3>Можно ли выиграть каждую раздачу?</h3>
+  <p>У каждой новой раздачи есть путь до конца. Отдельные ходы могут завести в тупик.</p>
+  <h3>Как увеличить кости?</h3>
+  <p>Нажмите +. Большое поле можно прокручивать внутри рамки.</p>
+  <h3>Есть ли разница между рисунками и обычными костями?</h3>
+  <p>Правила снятия пар одинаковые. Простые рисунки крупнее и легче различать.</p>
+  <h3>Что показывает число доступных пар?</h3>
+  <p>Все пары, которые можно снять в данный момент. Некоторые из них могут иметь общую кость.</p>
+
+  <p>Рядом: <a href="../naydi-otlichiya/">найди отличия</a>, <a href="../tablicy-shulte/">таблицы Шульте</a>, <a href="../sudoku/">судоку</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу, чтобы продолжить позже.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/madzh-stranica.js"></script>
+</body>
+</html>

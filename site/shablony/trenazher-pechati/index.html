@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр печати на клавиатуре: слепая печать онлайн | Книжкой</title>
+<meta name="description" content="Слепая печать онлайн бесплатно: 30 русских и 15 английских уроков, проверка скорости с PDF-листком, свой текст и листы А4 с клавиатурой для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/trenazher-pechati/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/trenazher-pechati/">
+<meta property="og:title" content="Тренажёр печати на клавиатуре: слепая печать онлайн">
+<meta property="og:description" content="Слепая печать онлайн бесплатно: 30 русских и 15 английских уроков, проверка скорости с PDF-листком, свой текст и листы А4 с клавиатурой для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-trenazher-pechati.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Тренажёр печати на клавиатуре","item":"https://xn--f1adebcpk.xn--p1ai/shablony/trenazher-pechati/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Тренажёр печати на клавиатуре</h1>
+
+  <p>Учитесь печатать десятью пальцами не глядя на клавиши. Внутри три режима: пошаговые уроки для русской и английской раскладки, проверка скорости с листком результата в PDF и набор своего текста.</p>
+
+  <p>Сразу к нужному: <a href="#trenazher">тренажёр</a>, <a href="#ruki">как положить руки</a>, <a href="#palcy">каким пальцем</a>, <a href="#skorost">ориентир скорости</a>, <a href="#oshibki">частые ошибки</a>, <a href="#goryachie">горячие клавиши</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <h2 id="trenazher">Онлайн-тренажёр: уроки, скорость и свой текст</h2>
+  <div id="pechat">
+    <p class="pc-tel-note">На телефоне без клавиатуры учиться слепой печати неудобно – для уроков лучше компьютер или ноутбук. А проверить скорость набора пальцами можно прямо здесь.</p>
+    <div class="pc-tabs" role="tablist" aria-label="Режимы тренажёра">
+      <button type="button" class="btn" id="pc-tab-uroki" aria-pressed="true">Уроки</button>
+      <button type="button" class="btn" id="pc-tab-skorost" aria-pressed="false">Проверка скорости</button>
+      <button type="button" class="btn" id="pc-tab-svoy" aria-pressed="false">Свой текст</button>
+    </div>
+
+    <div class="sostav pc-panel" id="pc-pan-uroki">
+      <div class="pc-vybor-dva">
+        <label>Раскладка <select id="pc-u-lang"><option value="ru" selected>Русская (30 уроков)</option><option value="en">Английская (15 уроков)</option></select></label>
+        <label>Урок <select id="pc-u-spisok"></select></label>
+      </div>
+      <p class="pc-progres" id="pc-u-progres">Пройдено уроков: 0 из 30.</p>
+      <div id="pc-u-fraza"><p class="mr-fraza">ао оа аа оо</p></div>
+      <input type="text" id="pc-u-vvod" class="pc-pole-vvod" placeholder="Начните печатать сюда..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Поле ввода для урока">
+      <p class="pc-podskazka" id="pc-u-podskazka"></p>
+      <div class="pc-stat">
+        <div class="pc-stat-karta"><span>Скорость</span><b id="pc-u-zpm">0 зн/мин</b></div>
+        <div class="pc-stat-karta"><span>Ошибки</span><b id="pc-u-osh">0%</b></div>
+        <div class="pc-stat-karta"><span>Время</span><b id="pc-u-vremya">0:00</b></div>
+      </div>
+      <div id="pc-u-itog" class="pc-itog-box" role="status" hidden></div>
+      <div class="pc-kb-wrap" id="pc-u-kb"></div>
+      <div class="pc-legenda" id="pc-u-legenda"></div>
+      <div class="pc-knopki">
+        <button type="button" class="btn" id="pc-u-restart">Повторить урок</button>
+        <button type="button" class="btn" id="pc-u-reset">Начать заново</button>
+      </div>
+    </div>
+
+    <div class="sostav pc-panel" id="pc-pan-skorost" hidden>
+      <div class="pc-vybor-dva">
+        <label>Язык текста <select id="pc-s-lang"><option value="ru" selected>Русский</option><option value="en">Английский</option></select></label>
+        <label>Время <select id="pc-s-min"><option value="1" selected>1 минута</option><option value="2">2 минуты</option><option value="5">5 минут</option></select></label>
+      </div>
+      <div class="pc-vybor-dva" style="grid-template-columns: 1fr;">
+        <label>Текст <select id="pc-s-tekst"></select></label>
+      </div>
+      <div id="pc-s-fraza"><p class="mr-fraza">Выберите текст и начните печатать.</p></div>
+      <input type="text" id="pc-s-vvod" class="pc-pole-vvod" placeholder="Таймер стартует с первой буквы..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Поле ввода для проверки скорости">
+      <p class="pc-podskazka" id="pc-s-podskazka"></p>
+      <div class="pc-stat">
+        <div class="pc-stat-karta"><span>Скорость</span><b id="pc-s-zpm">0 зн/мин</b></div>
+        <div class="pc-stat-karta"><span>Ошибки</span><b id="pc-s-osh">0%</b></div>
+        <div class="pc-stat-karta"><span>Осталось</span><b id="pc-s-vremya">1:00</b></div>
+      </div>
+      <div id="pc-s-itog" class="pc-itog-box" role="status" hidden></div>
+      <div class="pc-knopki">
+        <button type="button" class="btn primary" id="pc-s-start">Начать заново</button>
+      </div>
+    </div>
+
+    <div class="sostav pc-panel" id="pc-pan-svoy" hidden>
+      <div class="pc-vybor-dva">
+        <label>Подсветка клавиш <select id="pc-c-lang"><option value="ru" selected>Русская</option><option value="en">Английская</option></select></label>
+        <label>&nbsp;<button type="button" class="btn primary" id="pc-c-start">Загрузить текст</button></label>
+      </div>
+      <label style="display:block;font-weight:600;margin-bottom:4px;">Вставьте свой текст</label>
+      <textarea id="pc-c-area" class="pc-svoy-area">Коля и Лена открыли тетради и начали аккуратно записывать план работы на неделю.</textarea>
+      <div id="pc-c-fraza"><p class="mr-fraza">Коля и Лена открыли тетради.</p></div>
+      <input type="text" id="pc-c-vvod" class="pc-pole-vvod" placeholder="Наберите текст выше..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Поле ввода для своего текста">
+      <p class="pc-podskazka" id="pc-c-podskazka"></p>
+      <div class="pc-stat">
+        <div class="pc-stat-karta"><span>Скорость</span><b id="pc-c-zpm">0 зн/мин</b></div>
+        <div class="pc-stat-karta"><span>Ошибки</span><b id="pc-c-osh">0%</b></div>
+        <div class="pc-stat-karta"><span>Время</span><b id="pc-c-vremya">0:00</b></div>
+      </div>
+      <div id="pc-c-itog" class="pc-itog-box" role="status" hidden></div>
+      <div class="pc-kb-wrap" id="pc-c-kb"></div>
+    </div>
+  </div>
+
+  <h2 id="ruki">Как положить руки на клавиатуру</h2>
+  <p>Найдите на клавишах А и О (в английской раскладке F и J) маленькие бугорки. Поставьте на них указательные пальцы, а остальные разложите рядом по среднему ряду. Большие пальцы свободно лежат над пробелом.</p>
+<svg class="pc-ruki-svg" viewBox="0 0 420 210" role="img" aria-label="Постановка рук на среднем ряду: левая рука на Ф Ы В А, правая на О Л Д Ж, большие пальцы на пробеле"><rect x="2" y="2" width="416" height="206" rx="10" fill="#fffdf3" stroke="#121212" stroke-width="2"/><text x="108" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#121212">Левая рука</text><text x="312" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#121212">Правая рука</text><rect x="38" y="114" width="120" height="54" rx="22" fill="#f7ece1" stroke="#333" stroke-width="1.8"/><rect x="262" y="114" width="120" height="54" rx="22" fill="#f7ece1" stroke="#333" stroke-width="1.8"/><rect x="38" y="62" width="24" height="58" rx="12" fill="#f7c6d0" stroke="#222" stroke-width="1.8"/><text x="50" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">Ф</text><rect x="68" y="42" width="26" height="78" rx="12" fill="#fbd8a8" stroke="#222" stroke-width="1.8"/><text x="81" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">Ы</text><rect x="100" y="30" width="26" height="90" rx="12" fill="#f7ef9f" stroke="#222" stroke-width="1.8"/><text x="113" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">В</text><rect x="132" y="42" width="26" height="78" rx="12" fill="#bfe6c4" stroke="#222" stroke-width="1.8"/><text x="145" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">А</text><rect x="168" y="92" width="28" height="52" rx="12" fill="#e6e8ec" stroke="#222" stroke-width="1.8"/><text x="182" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#121212">Пробел</text><rect x="224" y="92" width="28" height="52" rx="12" fill="#e6e8ec" stroke="#222" stroke-width="1.8"/><text x="238" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#121212">Пробел</text><rect x="262" y="42" width="26" height="78" rx="12" fill="#b9dff5" stroke="#222" stroke-width="1.8"/><text x="275" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">О</text><rect x="294" y="30" width="26" height="90" rx="12" fill="#d4ccf5" stroke="#222" stroke-width="1.8"/><text x="307" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">Л</text><rect x="326" y="42" width="26" height="78" rx="12" fill="#f4ccf0" stroke="#222" stroke-width="1.8"/><text x="339" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">Д</text><rect x="358" y="62" width="24" height="58" rx="12" fill="#e2d5c8" stroke="#222" stroke-width="1.8"/><text x="370" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#121212">Ж</text><text x="98" y="189" text-anchor="middle" font-size="12" fill="#444">Ф · Ы · В · А (F · D · S · A)</text><text x="322" y="189" text-anchor="middle" font-size="12" fill="#444">О · Л · Д · Ж (J · K · L · ;)</text><text x="210" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#444">пробел</text></svg>
+  <p>После каждого нажатия на верхний или нижний ряд возвращайте палец обратно в «дом». Запястья не прижимайте сильно к столу – держите кисти чуть приподнятыми и расслабленными.</p>
+
+  <h2 id="palcy">Какие клавиши каким пальцем нажимать</h2>
+  <p>Каждый палец отвечает за свою вертикальную дорожку. Сначала двигайтесь медленно, чтобы запомнить направление.</p>
+  <div class="pc-tab-wrap"><table class="sheets pc-tab pc-tab-2">
+    <thead><tr><th>Палец</th><th>Клавиши (русская / английская)</th></tr></thead>
+    <tbody>
+      <tr><td>Левый мизинец</td><td>ё 1 Tab й ф я Shift (a q z)</td></tr>
+      <tr><td>Левый безымянный</td><td>2 ц ы ч (w s x)</td></tr>
+      <tr><td>Левый средний</td><td>3 у в с (e d c)</td></tr>
+      <tr><td>Левый указательный</td><td>4 5 к е а п м и (r t f g v b)</td></tr>
+      <tr><td>Правый указательный</td><td>6 7 н г р о т ь (y u h j n m)</td></tr>
+      <tr><td>Правый средний</td><td>8 ш л б (i k ,)</td></tr>
+      <tr><td>Правый безымянный</td><td>9 щ д ю (o l .)</td></tr>
+      <tr><td>Правый мизинец</td><td>0 - = з х ъ ж э . Enter (p ; /)</td></tr>
+      <tr><td>Большие пальцы</td><td>Пробел</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="vremya">Сколько времени заниматься в день</h2>
+  <p>Лучше заниматься по 10–15 минут каждый день, чем один раз в неделю по часу. Пальцы запоминают движения между тренировками, во время отдыха.</p>
+  <ul>
+    <li>Первые 5 минут – один новый урок без спешки.</li>
+    <li>Следующие 5 минут – повтор трудных букв из итога урока.</li>
+    <li>В конце можно пройти минутную проверку скорости, чтобы видеть прогресс.</li>
+  </ul>
+
+  <h2 id="skorost">Какая скорость печати считается обычной</h2>
+  <p>Это примерный ориентир для спокойного набора простого текста с малым числом ошибок (до 2–3%). У каждого человека свой темп.</p>
+  <div class="pc-tab-wrap"><table class="sheets pc-tab pc-tab-3">
+    <thead><tr><th>Кто печатает</th><th>Зн/мин</th><th>Ориентир</th></tr></thead>
+    <tbody>
+      <tr><td>3 класс</td><td>30–60</td><td>Знакомство с раскладкой</td></tr>
+      <tr><td>5 класс</td><td>60–110</td><td>Уверенный набор слов</td></tr>
+      <tr><td>9 класс</td><td>110–180</td><td>Школьные рефераты</td></tr>
+      <tr><td>Взрослый</td><td>180–280</td><td>Работа и переписка</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="posadka">Как сесть за стол</h2>
+  <ol>
+    <li>Поставьте стопы ровно на пол или подставку, не скрещивайте ноги.</li>
+    <li>Спину держите прямо, плечи опустите.</li>
+    <li>Локти согните примерно под прямым углом, на уровне столешницы.</li>
+    <li>Верх экрана расположите на уровне глаз, расстояние до монитора около вытянутой руки.</li>
+    <li>Делайте короткую разминку для кистей и глаз каждые 15–20 минут.</li>
+  </ol>
+
+  <h2 id="oshibki">Частые ошибки новичков</h2>
+  <ul>
+    <li>Смотреть на клавиши. Если подглядывать, память рук не развивается. Лучше напечатать медленнее, но вслепую.</li>
+    <li>Гнаться за скоростью с первого дня. Сначала точность не ниже 97%, скорость вырастет сама.</li>
+    <li>Нажимать пробел одним и тем же пальцем и не возвращать руку на средний ряд.</li>
+    <li>Игнорировать мизинцы. Сначала они кажутся слабыми, но через неделю привыкают к своим клавишам.</li>
+  </ul>
+
+  <h2 id="raskladki">Русская и английская раскладка</h2>
+  <p>В русской раскладке ЙЦУКЕН 33 буквы, поэтому знаки препинания расположены иначе, чем в английской QWERTY. Например, запятая и точка на русской раскладке находятся на одной клавише рядом с правым мизинцем (точка – обычно, запятая – с Shift).</p>
+  <p>Учите раскладки по очереди: сначала доведите до уверенного уровня основную (обычно русскую), затем добавляйте вторую.</p>
+
+  <h2 id="goryachie">10 полезных горячих клавиш</h2>
+  <div class="pc-tab-wrap"><table class="sheets pc-tab pc-tab-2">
+    <thead><tr><th>Сочетание</th><th>Что делает</th></tr></thead>
+    <tbody>
+      <tr><td>Ctrl + C</td><td>Копирует выделенный текст</td></tr>
+      <tr><td>Ctrl + V</td><td>Вставляет скопированный текст</td></tr>
+      <tr><td>Ctrl + X</td><td>Вырезает выделенное</td></tr>
+      <tr><td>Ctrl + Z</td><td>Отменяет последнее действие</td></tr>
+      <tr><td>Ctrl + Y</td><td>Возвращает отменённое действие</td></tr>
+      <tr><td>Ctrl + A</td><td>Выделяет весь текст</td></tr>
+      <tr><td>Ctrl + F</td><td>Открывает поиск по странице</td></tr>
+      <tr><td>Ctrl + S</td><td>Сохраняет документ</td></tr>
+      <tr><td>Ctrl + P</td><td>Отправляет страницу на печать</td></tr>
+      <tr><td>Alt + Tab</td><td>Переключает между окнами</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="listy">Листы для печати А4</h2>
+  <p>Распечатайте схемы клавиатуры с цветами пальцев, пустую клавиатуру для проверки памяти (с листом ответов) и дневник скорости на месяц.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="trenazher-pechati-klaviatura-ru"><a href="trenazher-pechati-klaviatura-ru.pdf" download><img src="trenazher-pechati-klaviatura-ru.webp" width="480" height="679" alt="Русская клавиатура с цветами пальцев: схема русской раскладки ЙЦУКЕН с цветами пальцев, легендой и правилами" loading="lazy"><span>Клавиатура русская: цвета пальцев</span></a></li>
+    <li id="trenazher-pechati-klaviatura-en"><a href="trenazher-pechati-klaviatura-en.pdf" download><img src="trenazher-pechati-klaviatura-en.webp" width="480" height="679" alt="Английская клавиатура с цветами пальцев: схема английской раскладки QWERTY с цветами пальцев и таблицей среднего ряда" loading="lazy"><span>Клавиатура английская: цвета пальцев</span></a></li>
+    <li id="trenazher-pechati-podpishi-bukvy"><a href="trenazher-pechati-podpishi-bukvy.pdf" download><img src="trenazher-pechati-podpishi-bukvy.webp" width="480" height="679" alt="Пустая клавиатура: подпиши буквы: пустая схема клавиатуры с заданиями и отдельный лист с ответами" loading="lazy"><span>Пустая клавиатура с ответом</span></a></li>
+    <li id="trenazher-pechati-dnevnik"><a href="trenazher-pechati-dnevnik.pdf" download><img src="trenazher-pechati-dnevnik.webp" width="480" height="679" alt="Дневник скорости печати на месяц: таблица на 30 дней для записи уроков, минут, скорости и ошибок" loading="lazy"><span>Дневник скорости на 30 дней</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>За сколько времени можно научиться слепой печати?</h3>
+  <p>При занятиях по 15 минут в день основные буквы запоминаются примерно за 2–3 недели. Уверенная скорость 180–220 зн/мин обычно приходит через 1–2 месяца.</p>
+  <h3>Сохраняется ли мой прогресс по урокам?</h3>
+  <p>Да, пройденные уроки и лучший результат сохраняются прямо в вашем браузере на этом устройстве. Кнопка «Начать заново» полностью очищает прогресс.</p>
+  <h3>Нужно ли учить сразу две раскладки?</h3>
+  <p>Нет. Лучше сначала освоить русскую раскладку до 120–150 зн/мин, и только потом переходить к английской.</p>
+  <h3>Какую клавишу Shift нажимать для заглавных букв?</h3>
+  <p>Используйте Shift противоположной руки: если буква под левой рукой, жмите правый Shift мизинцем.</p>
+  <h3>Почему тренажёр не пропускает ошибку?</h3>
+  <p>Чтобы пальцы не запоминали неверное движение. После промаха нужно нажать правильную клавишу – тогда ошибка попадёт в список трудных букв.</p>
+  <h3>Можно ли тренироваться на телефоне?</h3>
+  <p>Учиться слепой печати десятью пальцами удобно только на физической клавиатуре. На телефоне можно проверить скорость набора пальцами по экрану.</p>
+  <h3>Какой точности стремиться в начале?</h3>
+  <p>Держите ошибки ниже 3%. Лучше печатать 80 зн/мин без промахов, чем 160 зн/мин с постоянными исправлениями.</p>
+
+  <p>Рядом: <a href="../tehnika-chteniya/">техника чтения</a>, <a href="../transliteraciya/">транслитерация</a>, <a href="../kolichestvo-simvolov/">количество символов</a>, <a href="../taymer-onlayn/">таймер онлайн</a>.</p>
+
+  <div class="cta">
+    <p>Учитесь печатать вместе? Отправьте страницу другу или однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/pechat-stranica.js"></script>
+</body>
+</html>

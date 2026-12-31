@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Угадай слово из 5 букв: игра онлайн | Книжкой</title>
+<meta name="description" content="Игра «Угадай слово» из 4, 5 или 6 букв в браузере без сети и регистрации. Слово дня, загадка другу по ссылке, помощник подбора и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/ugaday-slovo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/ugaday-slovo/">
+<meta property="og:title" content="Угадай слово из 5 букв: игра онлайн">
+<meta property="og:description" content="Игра «Угадай слово» из 4, 5 или 6 букв в браузере без сети и регистрации. Слово дня, загадка другу по ссылке, помощник подбора и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-ugaday-slovo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Угадай слово из 5 букв","item":"https://xn--f1adebcpk.xn--p1ai/shablony/ugaday-slovo/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Угадай слово из 5 букв</h1>
+
+  <p>Угадайте русское существительное за 6 попыток. Игра работает целиком в браузере, без сети, без рекламы, без регистрации и без звука.</p>
+
+  <div id="ugad">
+
+    <div id="igra" class="ugad-pole-ramka" role="region" aria-label="Игровое поле">
+
+      <div class="ugad-fs-shapka"><span id="ug-nomer" class="ugad-nomer"></span><button type="button" class="btn" id="ug-fs-btn" aria-pressed="false">Во весь экран</button></div>
+
+      <div class="ugad-panel">
+
+        <label>Букв <select id="ug-dlina"><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select></label>
+
+        <label>Слова <select id="ug-uroven"><option value="osn" selected>обычные</option><option value="slozh">сложные</option></select></label>
+
+        <button type="button" class="btn" id="ug-btn-den">Слово дня</button>
+
+        <button type="button" class="btn primary" id="ug-btn-esche">Ещё слово</button>
+
+      </div>
+
+      <div id="ug-setka" class="ugad-setka" aria-live="polite"></div>
+
+      <p id="ug-soob" class="ugad-soob" role="status"></p>
+
+      <div id="ug-klav" class="ugad-klav" aria-label="Экранная клавиатура"></div>
+
+      <div class="ugad-legenda"><span><i class="ugad-da"></i> на месте (●)</span><span><i class="ugad-est"></i> не там (–)</span><span><i class="ugad-net"></i> нет</span></div>
+
+    </div>
+
+  <p>Сразу к нужному: <a href="#zagadat">загадать другу</a>, <a href="#pomoshchnik">помощник</a>, <a href="#pravila">правила</a>, <a href="#nachalo">с чего начать</a>, <a href="#priemy">приёмы</a>, <a href="#povtory">повторы букв</a>, <a href="#na-bumage">на бумаге</a>, <a href="#na-uroke">на уроке</a>, <a href="#statistika">статистика</a>, <a href="#listy">листы А4</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <h2 id="zagadat">Загадать слово другу</h2>
+  <div class="sostav">
+  <p>Впишите существительное из 4, 5 или 6 букв. Страница сделает короткую ссылку: слово скрыто в ней простым шифром и никуда не отправляется.</p>
+    <div class="ugad-polya-dva"><label>Ваше слово <input id="ug-drug-slovo" type="text" maxlength="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="например, КАРТА"></label><div style="display:flex;align-items:end"><button type="button" class="btn primary" id="ug-drug-btn">Сделать ссылку</button></div></div>
+    <div id="ug-drug-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="pomoshchnik">Помощник подбора слов</h2>
+  <div class="sostav">
+  <p>Укажите буквы, которые уже известны. Помощник найдёт подходящие существительные из словаря.</p>
+    <div class="ugad-panel"><label>Длина слова <select id="ug-pom-dlina"><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select></label></div>
+    <p class="ugad-meta">На своих местах (зелёные):</p>
+    <div id="ug-pom-toch" class="ugad-toch-ryad"></div>
+    <div class="ugad-polya-dva"><label>Есть, но не там (жёлтые) <input id="ug-pom-est" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="например, КР"></label><label>Нет в слове (серые) <input id="ug-pom-net" type="text" maxlength="25" autocomplete="off" spellcheck="false" placeholder="например, ОЕН"></label></div>
+    <div id="ug-pom-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="statistika">Ваша статистика</h2>
+  <div class="sostav">
+  <p>Партия сохраняется автоматически в вашем браузере и продолжается после закрытия вкладки. Данные никуда не передаются.</p>
+    <div id="ug-stat-box"></div>
+    <p><button type="button" class="btn" id="ug-stat-sbros">Сбросить статистику</button></p>
+  </div>
+
+  </div>
+
+  <h2 id="pravila">Правила игры</h2>
+  <p>Загадано обычное русское существительное в именительном падеже. У вас есть 6 попыток. Буквы Ё и Е считаются одной буквой.</p>
+<svg viewBox="0 0 266 184" width="268" height="184" role="img" aria-label="Пример трёх попыток отгадывания слова КАРТА" class="ugad-svg-pravila"><rect x="16" y="12" width="42" height="42" rx="5" fill="#7a7e82" stroke="#222" stroke-width="1.5"/><text x="37" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">О</text><rect x="64" y="12" width="42" height="42" rx="5" fill="#e0a800" stroke="#222" stroke-width="1.5"/><text x="85" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">К</text><rect x="94" y="18" width="8" height="2.4" rx="1" fill="#fff"/><rect x="112" y="12" width="42" height="42" rx="5" fill="#7a7e82" stroke="#222" stroke-width="1.5"/><text x="133" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">Е</text><rect x="160" y="12" width="42" height="42" rx="5" fill="#e0a800" stroke="#222" stroke-width="1.5"/><text x="181" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">А</text><rect x="190" y="18" width="8" height="2.4" rx="1" fill="#fff"/><rect x="208" y="12" width="42" height="42" rx="5" fill="#7a7e82" stroke="#222" stroke-width="1.5"/><text x="229" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">Н</text><rect x="16" y="60" width="42" height="42" rx="5" fill="#7a7e82" stroke="#222" stroke-width="1.5"/><text x="37" y="87" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">М</text><rect x="64" y="60" width="42" height="42" rx="5" fill="#7a7e82" stroke="#222" stroke-width="1.5"/><text x="85" y="87" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">О</text><rect x="112" y="60" width="42" height="42" rx="5" fill="#e0a800" stroke="#222" stroke-width="1.5"/><text x="133" y="87" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">Т</text><rect x="142" y="66" width="8" height="2.4" rx="1" fill="#fff"/><rect x="160" y="60" width="42" height="42" rx="5" fill="#7a7e82" stroke="#222" stroke-width="1.5"/><text x="181" y="87" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">О</text><rect x="208" y="60" width="42" height="42" rx="5" fill="#e0a800" stroke="#222" stroke-width="1.5"/><text x="229" y="87" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">Р</text><rect x="238" y="66" width="8" height="2.4" rx="1" fill="#fff"/><rect x="16" y="108" width="42" height="42" rx="5" fill="#2e8b57" stroke="#222" stroke-width="1.5"/><text x="37" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">К</text><circle cx="51" cy="115" r="2.6" fill="#fff"/><rect x="64" y="108" width="42" height="42" rx="5" fill="#2e8b57" stroke="#222" stroke-width="1.5"/><text x="85" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">А</text><circle cx="99" cy="115" r="2.6" fill="#fff"/><rect x="112" y="108" width="42" height="42" rx="5" fill="#2e8b57" stroke="#222" stroke-width="1.5"/><text x="133" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">Р</text><circle cx="147" cy="115" r="2.6" fill="#fff"/><rect x="160" y="108" width="42" height="42" rx="5" fill="#2e8b57" stroke="#222" stroke-width="1.5"/><text x="181" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">Т</text><circle cx="195" cy="115" r="2.6" fill="#fff"/><rect x="208" y="108" width="42" height="42" rx="5" fill="#2e8b57" stroke="#222" stroke-width="1.5"/><text x="229" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="PT Sans, Arial, sans-serif">А</text><circle cx="243" cy="115" r="2.6" fill="#fff"/><circle cx="21" cy="161" r="4" fill="#2e8b57"/><text x="29" y="164" font-size="11" fill="#222" font-family="PT Sans, Arial, sans-serif">на месте (●)</text><rect x="104" y="157" width="8" height="8" rx="1" fill="#e0a800"/><text x="116" y="164" font-size="11" fill="#222" font-family="PT Sans, Arial, sans-serif">не там (–)</text><rect x="181" y="157" width="8" height="8" rx="1" fill="#7a7e82"/><text x="193" y="164" font-size="11" fill="#222" font-family="PT Sans, Arial, sans-serif">нет в слове</text></svg>
+  <ul>
+    <li><b>Зелёная клетка с точкой (●):</b> буква есть в слове и стоит на своём месте.</li>
+    <li><b>Жёлтая клетка с чертой (–):</b> буква есть в слове, но в другой позиции.</li>
+    <li><b>Серая клетка:</b> этой буквы нет в загаданном слове.</li>
+    <li>Если введённого слова нет в словаре, игра скажет об этом и не спишет попытку.</li>
+  </ul>
+
+  <h2 id="nachalo">С какого слова начинать и почему</h2>
+  <p>Хорошее первое слово содержит разные частые буквы без повторов. Ниже показаны 12 самых частых букв из словаря обычных слов на 5 букв (всего в нём посчитано 625 слов).</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ugad-tab">
+    <thead><tr><th>Буква</th><th>Доля</th><th>Встречается</th></tr></thead>
+    <tbody>
+      <tr><td><b>А</b></td><td>13,5%</td><td>422</td></tr>
+      <tr><td><b>О</b></td><td>9,9%</td><td>309</td></tr>
+      <tr><td><b>Р</b></td><td>7,4%</td><td>229</td></tr>
+      <tr><td><b>К</b></td><td>7,3%</td><td>226</td></tr>
+      <tr><td><b>Т</b></td><td>5,7%</td><td>178</td></tr>
+      <tr><td><b>Е</b></td><td>5,5%</td><td>172</td></tr>
+      <tr><td><b>С</b></td><td>5,4%</td><td>168</td></tr>
+      <tr><td><b>Л</b></td><td>5,0%</td><td>155</td></tr>
+      <tr><td><b>Н</b></td><td>4,8%</td><td>151</td></tr>
+      <tr><td><b>П</b></td><td>4,2%</td><td>130</td></tr>
+      <tr><td><b>И</b></td><td>3,8%</td><td>117</td></tr>
+      <tr><td><b>У</b></td><td>3,4%</td><td>107</td></tr>
+    </tbody>
+  </table></div>
+  <p>Для старта хорошо подходят слова с тремя гласными или частыми согласными, например: <b>ОКЕАН</b>, <b>КАРТА</b>, <b>ПОЛКА</b>, <b>НОРМА</b>, <b>РАЙОН</b>.</p>
+
+  <h2 id="priemy">Шесть полезных приёмов</h2>
+  <ol>
+    <li><b>Не повторяйте буквы в первом слове.</b> Пять разных букв дадут больше сведений, чем четыре.</li>
+    <li><b>Сначала проверьте гласные.</b> По буквам А, О, Е, И, У легче понять строение слова.</li>
+    <li><b>Второе слово делайте из новых букв.</b> Даже если открылась одна зелёная буква, второй ход полезнее потратить на проверку оставшихся частых согласных.</li>
+    <li><b>Держите в уме частые окончания.</b> Многие существительные на 5 букв кончаются на А, К, Р, Н, Т.</li>
+    <li><b>Следите за серыми буквами на клавиатуре.</b> Не тратьте попытку на слово, где стоят уже исключённые буквы.</li>
+    <li><b>Используйте сложные уровни для тренировки.</b> Переключение на 6 букв учит замечать корни и приставки.</li>
+  </ol>
+
+  <h2 id="povtory">Что делать с повторами букв</h2>
+  <p>Подсказки считаются строго по количеству букв в загаданном слове. Сначала отмечаются точные совпадения (зелёные), затем оставшиеся копии (жёлтые).</p>
+  <p>Допустим, Коля загадал слово <b>КОШКА</b> (две буквы К). Если Лена впишет <b>КАКТУ</b>, первая К будет зелёной, а вторая К жёлтой. Если же в загаданном слове только одна буква К, вторая К в попытке станет серой.</p>
+
+  <h2 id="na-bumage">Как играть на бумаге вдвоём</h2>
+  <ol>
+    <li>Распечатайте лист с игровым полем на 6 партий.</li>
+    <li>Первый игрок (например, Петя) тайком записывает слово из 5 букв у себя на листке.</li>
+    <li>Второй игрок (например, Оля) вписывает попытки в сетку и ставит значки: точка – на месте, черта – не там, пусто – нет в слове.</li>
+    <li>На отдельном алфавите под сеткой удобно вычёркивать серые буквы.</li>
+    <li>Поменяйтесь ролями и сравните, кто угадал за меньшее число ходов.</li>
+  </ol>
+
+  <h2 id="na-uroke">Игра на уроке русского языка</h2>
+  <p>На уроке можно загадывать словарные слова или термины по текущей теме. Миша выходит к доске как ведущий, а класс предлагает слова по очереди. Катя, Света и Игорь могут записывать ходы в тетрадь или на распечатанный бланк.</p>
+  <p>Игра тренирует орфографию, внимание к составу слова и словарный запас. Для младших классов лучше выбрать длину 4 буквы, а для старших подойдёт 6 букв и сложный уровень.</p>
+
+  <h2 id="listy">Листы для печати: скачать А4</h2>
+  <p>Четыре готовых набора на листах А4: игровое поле на 6 партий, памятка с правилами, 40 загадок ведущего и задачи «собери слово по подсказкам» с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="ugaday-slovo-pole"><a href="ugaday-slovo-pole.pdf" download><img src="ugaday-slovo-pole.webp" width="480" height="679" alt="Поле для игры на бумаге (6 партий): шесть сеток пять на шесть клеток и алфавит для отметок" loading="lazy"><span>Игровое поле: 6 партий на одном листе</span></a></li>
+    <li id="ugaday-slovo-pravila"><a href="ugaday-slovo-pravila.pdf" download><img src="ugaday-slovo-pravila.webp" width="480" height="679" alt="Правила игры «Угадай слово»: памятка с тремя цветами, повторами букв и разбором трёх попыток" loading="lazy"><span>Правила и разбор трёх попыток</span></a></li>
+    <li id="ugaday-slovo-zagadki"><a href="ugaday-slovo-zagadki.pdf" download><img src="ugaday-slovo-zagadki.webp" width="480" height="679" alt="Загадки ведущего: 40 слов с подсказками: сорок существительных из пяти букв и короткие подсказки на двух листах" loading="lazy"><span>40 слов с подсказками для ведущего</span></a></li>
+    <li id="ugaday-slovo-soberi"><a href="ugaday-slovo-soberi.pdf" download><img src="ugaday-slovo-soberi.webp" width="480" height="679" alt="Собери слово по подсказкам: восемь задач с цветными подсказками и лист ответов" loading="lazy"><span>Собери слово по подсказкам, с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Нужен ли интернет для игры?</h3>
+  <p>Нет. После загрузки страницы игра работает целиком в вашем браузере без сети и без отправки данных.</p>
+  <h3>Как считается «Слово дня»?</h3>
+  <p>Оно вычисляется по текущей дате прямо в браузере. У всех игроков в один и тот же день выпадает одно слово.</p>
+  <h3>Учитывается ли разница между Ё и Е?</h3>
+  <p>Нет. Буквы Ё и Е считаются одной буквой, поэтому слово «ОСЁЛ» и «ОСЕЛ» обрабатываются одинаково.</p>
+  <h3>Что делать, если слова нет в списке?</h3>
+  <p>Попытка не сгорает. Проверьте опечатки и введите другое существительное в именительном падеже единственного числа.</p>
+  <h3>Как работает ссылка для друга?</h3>
+  <p>Введённое вами слово кодируется простым шифром прямо в адресную строку после знака #. На сервер оно не отправляется.</p>
+  <h3>Сохраняется ли игра после закрытия вкладки?</h3>
+  <p>Да. Ходы и статистика хранятся локально в браузере и восстанавливаются при следующем открытии страницы.</p>
+  <h3>Можно ли играть на телефоне?</h3>
+  <p>Да. Поле и клавиатура подстраиваются под узкие экраны от 320 px, а кнопка «Во весь экран» убирает всё лишнее.</p>
+
+  <p>Рядом: <a href="../slova-iz-slova/">слова из слова</a>, <a href="../krossvordy/">кроссворды</a>, <a href="../filvordy/">филворды</a>, <a href="../rebusy/">ребусы</a>.</p>
+
+  <div class="cta">
+    <p>Понравилась игра? Отправьте страницу другу или в чат класса.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/ugad-stranica.js"></script>
+</body>
+</html>

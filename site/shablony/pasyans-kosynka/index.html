@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пасьянс косынка: играть онлайн бесплатно | Книжкой</title>
+<meta name="description" content="Играйте в пасьянс косынка по одной или по три карты. Сходящиеся расклады, подсказки, отмена ходов, сохранение партии и статистика. Правила и карты для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/pasyans-kosynka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/pasyans-kosynka/">
+<meta property="og:title" content="Пасьянс косынка: играть онлайн бесплатно">
+<meta property="og:description" content="Играйте в пасьянс косынка по одной или по три карты. Сходящиеся расклады, подсказки, отмена ходов, сохранение партии и статистика. Правила и карты для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-pasyans-kosynka.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Пасьянс косынка: играть онлайн бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/pasyans-kosynka/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Пасьянс косынка: играть онлайн бесплатно</h1>
+  <p>Игра работает целиком в браузере, без сети, рекламы и регистрации.</p>
+<div id="kosyn">
+<div id="ko-game" class="sostav kosyn-game">
+  <div class="kosyn-statusbar"><p>Время: <b id="ko-time">00:00</b></p><p>Ходы: <b id="ko-moves">0</b></p><p>В домах: <b id="ko-found">0 из 52</b></p><button type="button" class="btn" id="ko-full" aria-pressed="false">Во весь экран</button></div>
+  <div id="ko-board" class="kosyn-board" aria-label="Игровое поле"></div>
+  <p id="ko-status" role="status" aria-live="polite">Соберите все 52 карты в четырёх домах.</p>
+  <p id="ko-current"></p>
+  <div class="kosyn-buttons"><button type="button" class="btn" id="ko-new">Новая партия</button><button type="button" class="btn" id="ko-undo">Отменить</button><button type="button" class="btn" id="ko-hint">Подсказка</button><button type="button" class="btn" id="ko-auto">Собрать до конца</button></div>
+  <div class="kosyn-controls">
+    <label>Сдача для новой партии <select id="ko-draw-mode"><option value="1">По одной карте</option><option value="3">По три карты</option></select></label>
+    <label>Номер расклада <input id="ko-number" type="text" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+  </div>
+  <div class="kosyn-buttons"><button type="button" class="btn" id="ko-repeat">Сыграть этот же расклад</button></div>
+  <div class="kosyn-checks"><label><input id="ko-win-only" type="checkbox" checked> Только сходящиеся расклады</label><label><input id="ko-large" type="checkbox"> Крупные карты</label><label><input id="ko-four" type="checkbox"> Четыре цвета мастей</label></div>
+  <p id="ko-save-status" role="status"></p>
+  <button type="button" class="btn" id="ko-restore" hidden>Восстановить запасную партию</button>
+</div>
+  <h2 id="statistika">Статистика</h2>
+<div class="sostav"><div class="kosyn-stat-grid"><p>Сыграно: <b id="ko-played">0</b></p><p>Сошлось: <b id="ko-won">0</b></p><p>Лучшее время: <b id="ko-best">–</b></p><p>Серия побед: <b id="ko-streak">0</b></p></div><button type="button" class="btn" id="ko-reset-stats">Обнулить</button></div>
+  <p>Статистика хранится только в этом браузере. Обнуление не удаляет текущую партию.</p>
+</div>
+  <p>Сразу к нужному: <a href="#pravila">правила</a>, <a href="#kartami">играть настоящими картами</a>, <a href="#priemy">как чаще выигрывать</a>, <a href="#sdacha">виды сдачи</a>, <a href="#shoditsya">сходящиеся расклады</a>, <a href="#klavishi">клавиши</a>, <a href="#drugie">другие пасьянсы</a>, <a href="#listy">карты для печати</a>.</p>
+  <h2 id="pravila">Правила за одну минуту</h2>
+  <p>Цель – собрать всю колоду в четырёх домах, по одному на каждую масть. Перекладывайте открытые карты мышью или пальцем. Можно также нажать на карту, а затем на место назначения.</p>
+<figure><svg class="kosyn-rules-svg" viewBox="0 0 300 91" width="300" height="91" role="img" aria-label="Красная восьмёрка, чёрная семёрка и стрелка к ней"><rect x="33" y="8" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="38" y="27" font-size="16" font-weight="bold" fill="#b11926">8</text><path fill="#b11926" transform="translate(57 13) scale(0.16)" d="M50 91C42 79 7 57 7 31C7 5 39 1 50 26C61 1 93 5 93 31C93 57 58 79 50 91Z"/><path fill="#b11926" transform="translate(47 37) scale(0.19)" d="M50 91C42 79 7 57 7 31C7 5 39 1 50 26C61 1 93 5 93 31C93 57 58 79 50 91Z"/><rect x="75" y="24" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="80" y="43" font-size="16" font-weight="bold" fill="#222">7</text><path fill="#222" transform="translate(99 29) scale(0.16)" d="M50 5C58 20 94 47 94 66C94 88 66 93 54 75L63 96H37L46 75C34 93 6 88 6 66C6 47 42 20 50 5Z"/><path fill="#222" transform="translate(89 53) scale(0.19)" d="M50 5C58 20 94 47 94 66C94 88 66 93 54 75L63 96H37L46 75C34 93 6 88 6 66C6 47 42 20 50 5Z"/><path d="M192 47H137l9-7m-9 7 9 7" fill="none" stroke="#444" stroke-width="2"/><rect x="195" y="10" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="200" y="29" font-size="16" font-weight="bold" fill="#222">7</text><path fill="#222" transform="translate(219 15) scale(0.16)" d="M50 5C58 20 94 47 94 66C94 88 66 93 54 75L63 96H37L46 75C34 93 6 88 6 66C6 47 42 20 50 5Z"/><path fill="#222" transform="translate(209 39) scale(0.19)" d="M50 5C58 20 94 47 94 66C94 88 66 93 54 75L63 96H37L46 75C34 93 6 88 6 66C6 47 42 20 50 5Z"/></svg><figcaption>На красную восьмёрку можно положить чёрную семёрку.</figcaption></figure>
+  <p>В семи столбцах карты идут по убыванию и чередуются по цвету. Можно переносить всю открытую цепочку или её часть. Когда закрытая карта освобождается, она открывается.</p>
+<figure><svg class="kosyn-rules-svg" viewBox="0 0 300 91" width="300" height="91" role="img" aria-label="Туз, двойка и тройка одной масти"><rect x="45" y="10" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="50" y="29" font-size="16" font-weight="bold" fill="#b11926">Т</text><path fill="#b11926" transform="translate(69 15) scale(0.16)" d="M50 3L93 50L50 97L7 50Z"/><path fill="#b11926" transform="translate(59 39) scale(0.19)" d="M50 3L93 50L50 97L7 50Z"/><rect x="125" y="10" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="130" y="29" font-size="16" font-weight="bold" fill="#b11926">2</text><path fill="#b11926" transform="translate(149 15) scale(0.16)" d="M50 3L93 50L50 97L7 50Z"/><path fill="#b11926" transform="translate(139 39) scale(0.19)" d="M50 3L93 50L50 97L7 50Z"/><rect x="205" y="10" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="210" y="29" font-size="16" font-weight="bold" fill="#b11926">3</text><path fill="#b11926" transform="translate(229 15) scale(0.16)" d="M50 3L93 50L50 97L7 50Z"/><path fill="#b11926" transform="translate(219 39) scale(0.19)" d="M50 3L93 50L50 97L7 50Z"/><path d="M95 40h24l-7-5m7 5-7 5 M175 40h24l-7-5m7 5-7 5" fill="none" stroke="#444" stroke-width="2"/></svg><figcaption>В каждом доме карты идут от туза до короля одной масти.</figcaption></figure>
+  <p>Дважды нажмите на карту, чтобы отправить её в подходящий дом. При необходимости верхнюю карту дома можно вернуть в столбец.</p>
+<figure><svg class="kosyn-rules-svg" viewBox="0 0 300 91" width="300" height="91" role="img" aria-label="Король переходит в пустой столбец"><rect x="50" y="10" width="46" height="62" rx="4" fill="#dbe9d8" stroke="#567" stroke-dasharray="4 3"/><path d="M200 40H105l8-6m-8 6 8 6" fill="none" stroke="#444" stroke-width="2"/><rect x="205" y="10" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="210" y="29" font-size="16" font-weight="bold" fill="#222">К</text><path fill="#222" transform="translate(229 15) scale(0.16)" d="M50 78C37 94 9 84 10 61C10 43 30 37 39 47C17 21 36 5 50 5C64 5 83 21 61 47C70 37 90 43 90 61C91 84 63 94 50 78ZM43 70L36 96H64L57 70Z"/><path fill="#222" transform="translate(219 39) scale(0.19)" d="M50 78C37 94 9 84 10 61C10 43 30 37 39 47C17 21 36 5 50 5C64 5 83 21 61 47C70 37 90 43 90 61C91 84 63 94 50 78ZM43 70L36 96H64L57 70Z"/></svg><figcaption>В пустой столбец можно положить только короля или цепочку с королём.</figcaption></figure>
+  <p>Нажмите на колоду, если нужен новый открытый набор карт. Когда колода кончится, переверните сброс и продолжите.</p>
+  <h2 id="kartami">Как разложить косынку настоящими картами</h2>
+  <ol>
+    <li>Возьмите 52 карты без джокеров и перемешайте.</li>
+    <li>Разложите семь столбцов слева направо: 1, 2, 3, 4, 5, 6, 7 карт. Откройте верхнюю карту каждого столбца. Остальные карты лежат рубашкой вверх.</li>
+    <li>В столбцах будет 28 карт, в колоде останется 24. Оставьте над ними место для сброса и четырёх домов.</li>
+    <li>Собирайте дома по мастям, а в столбцах чередуйте красные и чёрные карты.</li>
+    <li>Выберите сдачу по одной или по три карты. В сбросе доступна только верхняя. После перебора колоды переверните сброс, не перемешивая.</li>
+  </ol>
+  <h2 id="priemy">Как чаще выигрывать: 8 приёмов</h2>
+  <ol>
+    <li>Сначала ищите ход, который открывает закрытую карту. Так появляются новые варианты.</li>
+    <li>Открывайте длинные столбцы. Под шестью закрытыми картами может находиться нужный туз.</li>
+    <li>Отправляйте тузы и двойки в дома. Они освобождают место и редко нужны в столбцах.</li>
+    <li>Не спешите убирать старшую карту в дом. На неё ещё можно положить карту другого цвета.</li>
+    <li>Освобождайте столбец, если есть король, который поможет открыть другие карты.</li>
+    <li>Если доступны два короля, выберите того, за которым можно открыть больше карт.</li>
+    <li>Перед следующей сдачей просмотрите открытые карты. Можно пропустить удачный ход.</li>
+    <li>Если ход привёл в тупик, отмените его и попробуйте другой порядок.</li>
+  </ol>
+  <h2 id="sdacha">Сдача по одной или по три карты</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>По одной</th><th>По три</th></tr></thead>
+    <tbody>
+      <tr><td>Открывается одна карта.</td><td>Открывается до трёх карт.</td></tr>
+      <tr><td>Каждая карта по очереди становится доступной.</td><td>Доступна только верхняя карта сброса.</td></tr>
+      <tr><td>Легче находить ходы.</td><td>Нужно чаще помнить порядок карт.</td></tr>
+      <tr><td>Подходит для первых партий.</td><td>Усложняет игру.</td></tr>
+    </tbody>
+  </table></div>
+  <p>При обоих способах можно переворачивать сброс сколько угодно раз. Если в колоде осталось меньше трёх карт, открываются все оставшиеся.</p>
+  <h2 id="shoditsya">Всегда ли сходится пасьянс косынка?</h2>
+  <p>Нет. Существуют расклады без решения. В режиме «Только сходящиеся расклады» новая партия выбирается из заранее проверенных номеров.</p>
+  <p>При сдаче по одной проверены номера 1–4022. Найдены выигрышные пути для 2000 раскладов. При сдаче по три проверены номера 1–3877, доказана победа для 1000 раскладов.</p>
+  <p>На каждый номер было отведено до 180 узлов поиска. Если путь не найден, это ещё не означает, что пасьянс не сходится. Эти числа не показывают вероятность победы в любой партии.</p>
+  <p>Номер и способ сдачи определяют расклад. Даже в сходящейся партии можно попасть в тупик, поэтому полезна отмена хода.</p>
+  <h2 id="klavishi">Управление с клавиатуры</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Клавиша</th><th>Действие</th></tr></thead>
+    <tbody>
+      <tr><td>Tab</td><td>Выбрать карту или кнопку</td></tr>
+      <tr><td>Enter или пробел</td><td>Нажать выбранную карту</td></tr>
+      <tr><td>D</td><td>Сдать карты</td></tr>
+      <tr><td>U</td><td>Отменить ход</td></tr>
+      <tr><td>H</td><td>Подсказка</td></tr>
+      <tr><td>N</td><td>Новая партия</td></tr>
+      <tr><td>F</td><td>Собрать до конца</td></tr>
+      <tr><td>Esc</td><td>Снять выбор или выйти из полноэкранного режима</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="polza">Пасьянс для детей и пожилых</h2>
+  <p>В косынке нужно следить за порядком карт, различать цвета и масти, заранее намечать ходы. Игра даёт повод потренировать счёт, внимание и терпение. Каждую партию можно спокойно продолжить позже. Для удобства включите крупные карты и четыре цвета мастей.</p>
+  <h2 id="drugie">Другие простые пасьянсы на одной колоде</h2>
+<h3>Пирамида</h3>
+  <p>Разложите 28 открытых карт в семь рядов пирамиды, остальные держите в колоде. Убирайте свободные пары с суммой 13: туз равен 1, валет – 11, дама – 12, король – 13. Короля убирайте сразу. Открывайте карты из колоды по одной, используйте верхние карты колоды и сброса. Пройдите колоду один раз. Цель – очистить пирамиду.</p>
+<h3>Аккордеон</h3>
+  <p>Откройте карты в ряд слева направо. Переложите карту или целую стопку на ближайшую слева или третью слева, если верхние карты совпадают по масти или значению. Сдвигайте ряд после каждого хода. Цель – собрать все 52 карты в одну стопку.</p>
+<h3>Желание</h3>
+  <p>Из одной колоды уберите двойки, тройки, четвёрки, пятёрки и шестёрки. Разложите 32 оставшиеся карты рубашкой вверх в восемь стопок по четыре. Откройте верхние карты, снимайте пары одного значения любой масти и открывайте следующие. Цель – убрать все карты.</p>
+  <h2 id="listy">Правила и игральные карты для печати</h2>
+  <p>Распечатайте памятку, четыре листа с картами и четыре копии листа с рубашками. Вырежьте карточки. В отдельном наборе есть правила пяти пасьянсов.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="pasyans-kosynka-pamyatka"><a href="pasyans-kosynka-pamyatka.pdf" download><img src="pasyans-kosynka-pamyatka.webp" width="480" height="679" alt="Памятка: правила косынки: пять шагов косынки с изображениями карт" loading="lazy"><span>Крупная памятка для игры</span></a></li>
+    <li id="pasyans-kosynka-koloda"><a href="pasyans-kosynka-koloda.pdf" download><img src="pasyans-kosynka-koloda.webp" width="480" height="679" alt="Колода из 52 карт для вырезания: четыре листа лицевых карточек и пятый с рубашками" loading="lazy"><span>Четыре масти и лист с рубашками</span></a></li>
+    <li id="pasyans-kosynka-pyat-pasyansov"><a href="pasyans-kosynka-pyat-pasyansov.pdf" download><img src="pasyans-kosynka-pyat-pasyansov.webp" width="480" height="679" alt="Правила пяти пасьянсов: косынка, пирамида, аккордеон, желание и часы" loading="lazy"><span>Два листа с короткими правилами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько карт в косынке?</h3>
+  <p>52 карты: по 13 каждой масти. Джокеры не нужны.</p>
+  <h3>Как продолжить после закрытия вкладки?</h3>
+  <p>Откройте эту страницу в том же браузере. Сохранённая партия загрузится автоматически, если данные браузера не удалены.</p>
+  <h3>Чем различаются четыре цвета и два цвета?</h3>
+  <p>Четыре цвета помогают различать масти. Правила ходов не меняются: важно чередование исходных красных и чёрных мастей.</p>
+  <h3>Можно ли начинать столбец тузом?</h3>
+  <p>Нет. В пустой столбец кладут короля или цепочку с королём. Туз начинает дом.</p>
+  <h3>Можно ли отменить несколько ходов?</h3>
+  <p>Да, отменяйте ходы до начала текущей партии.</p>
+  <h3>Когда работает «Собрать до конца»?</h3>
+  <p>Когда все карты в столбцах открыты. Если найден путь до победы, игра разложит их автоматически.</p>
+  <h3>Как открыть тот же расклад на другом устройстве?</h3>
+  <p>Введите номер прежнего расклада, выберите тот же способ сдачи и начните его заново.</p>
+  <h3>Что означает серия побед?</h3>
+  <p>Сколько партий подряд завершилось победой. После начала новой партии без завершения прежней серия прерывается.</p>
+  <p>Рядом: <a href="../sudoku/">Судоку</a>, <a href="../domino/">Домино</a>, <a href="../shahmaty/">Шахматы</a>, <a href="../generator-sluchaynyh-chisel/">Случайные числа</a>.</p>
+  <div class="cta">
+    <p>Раскраски, задания, игры и листы для печати</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/kosyn-stranica.js"></script>
+</body>
+</html>

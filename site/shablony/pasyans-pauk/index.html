@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пасьянс Паук: играть онлайн бесплатно, 1, 2 и 4 масти | Книжкой</title>
+<meta name="description" content="Играйте в пасьянс Паук с одной, двумя или четырьмя мастями. Выбирайте проверенные расклады, отменяйте ходы и продолжайте сохранённую партию в браузере.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/pasyans-pauk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/pasyans-pauk/">
+<meta property="og:title" content="Пасьянс Паук: играть онлайн бесплатно, 1, 2 и 4 масти">
+<meta property="og:description" content="Играйте в пасьянс Паук с одной, двумя или четырьмя мастями. Выбирайте проверенные расклады, отменяйте ходы и продолжайте сохранённую партию в браузере.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-pasyans-pauk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Пасьянс Паук онлайн бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/pasyans-pauk/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Пасьянс Паук онлайн бесплатно</h1>
+  <p>Игра без рекламы, без регистрации и интернета после загрузки страницы.</p>
+<div id="pauk" class="ym-hide-content ym-disable-keys">
+<section id="pu-play" class="pauk-play" aria-label="Пасьянс Паук">
+<p id="pu-current" class="pauk-current" role="status"></p>
+<div class="pauk-stats"><span id="pu-moves">Ходы: 0</span><span id="pu-time">Время: 0:00</span><span id="pu-done">Ряды: 0 / 8</span></div>
+<div id="pu-board" class="pauk-board" role="group" aria-label="Десять столбцов карт"></div>
+<div class="pauk-buttons"><button type="button" id="pu-stock" class="btn primary">Раздать (5)</button><button type="button" id="pu-undo" class="btn ">Отменить</button><button type="button" id="pu-hint" class="btn ">Подсказка</button><button type="button" id="pu-full" class="btn ">Во весь экран</button></div>
+<p id="pu-status" class="pauk-message" role="status">Переложите карты по убыванию.</p>
+<div class="pauk-choices"><label class="pauk-check"><input id="pu-large" type="checkbox"> Крупные карты</label><label class="pauk-check"><input id="pu-four" type="checkbox"> Четыре цвета мастей</label></div>
+<div class="pauk-choices"><label>Следующая партия <select id="pu-level"><option value="1" selected>1 масть</option><option value="2">2 масти</option><option value="4">4 масти</option></select></label><button type="button" id="pu-new" class="btn primary">Новая партия</button></div>
+<div class="pauk-buttons"><button type="button" id="pu-restart" class="btn ">Начать этот же</button></div>
+<details class="pauk-seed"><summary id="pu-number">Играть по номеру расклада</summary>
+<div class="pauk-choices"><label>Номер <input id="pu-seed" type="text" inputmode="numeric" maxlength="10" autocomplete="off"></label><button type="button" id="pu-same" class="btn ">Начать по номеру</button></div></details>
+<p id="pu-storage" class="hint" role="status">Партия сохраняется в этом браузере.</p>
+</section>
+<h2 id="statistika">Статистика</h2>
+<p>Итоги по каждому уровню хранятся только в этом браузере.</p>
+<div class="sk-shirokaya"><table class="sheets pauk-table"><thead><tr><th>Масти</th><th>Начато</th><th>Победы</th></tr></thead><tbody>
+<tr><td>1</td><td id="pu-stat-1-started">0</td><td id="pu-stat-1-won">0</td></tr><tr><td>2</td><td id="pu-stat-2-started">0</td><td id="pu-stat-2-won">0</td></tr><tr><td>4</td><td id="pu-stat-4-started">0</td><td id="pu-stat-4-won">0</td></tr>
+</tbody></table></div></div>
+  <p>Сразу к нужному: <a href="#pu-play">игра</a>, <a href="#pravila">правила</a>, <a href="#priemy">приёмы</a>, <a href="#sostav">проверенные расклады</a>, <a href="#listy">листы</a>.</p>
+  <h2 id="pravila">Правила за одну минуту</h2>
+<div class="pauk-explain"><div class="pauk-diagram"><svg viewBox="0 0 190 70" role="img" aria-label="Ряд из восьмёрки, семёрки и шестёрки"><rect width="190" height="70" rx="5" fill="#e7f3e7"/><rect x="26" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="31" y="26" font-family="sans-serif" font-size="12" font-weight="bold">8</text><g transform="translate(45 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g><rect x="64" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="69" y="26" font-family="sans-serif" font-size="12" font-weight="bold">7</text><g transform="translate(83 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g><rect x="102" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="107" y="26" font-family="sans-serif" font-size="12" font-weight="bold">6</text><g transform="translate(121 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g></svg></div>  <p>Собирайте открытые карты по убыванию: король, дама, валет, 10, 9 и так до туза.</p></div>
+<div class="pauk-explain"><div class="pauk-diagram"><svg viewBox="0 0 190 70" role="img" aria-label="Шестёрка перемещается на семёрку"><rect width="190" height="70" rx="5" fill="#e7f3e7"/><rect x="28" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="33" y="26" font-family="sans-serif" font-size="12" font-weight="bold">6</text><g transform="translate(47 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g><rect x="128" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="133" y="26" font-family="sans-serif" font-size="12" font-weight="bold">7</text><g transform="translate(147 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g><path d="M64 35H122l-9-7m9 7-9 7" fill="none" stroke="#165d36" stroke-width="3"/></svg></div>  <p>Карту можно положить на соседнюю по значению старшую карту. Например, шестёрку на семёрку. Ряд одной масти переносится целиком.</p></div>
+<div class="pauk-explain"><div class="pauk-diagram"><svg viewBox="0 0 190 70" role="img" aria-label="Собранный ряд от короля до туза уходит"><rect width="190" height="70" rx="5" fill="#e7f3e7"/><rect x="12" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="17" y="26" font-family="sans-serif" font-size="12" font-weight="bold">К</text><g transform="translate(31 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g><rect x="45" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="50" y="26" font-family="sans-serif" font-size="12" font-weight="bold">Д</text><g transform="translate(64 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g><text x="90" y="39" font-size="15" text-anchor="middle">…</text><rect x="110" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="115" y="26" font-family="sans-serif" font-size="12" font-weight="bold">2</text><g transform="translate(129 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g><rect x="145" y="12" width="32" height="43" rx="3" fill="#fff" stroke="#263038"/><text x="150" y="26" font-family="sans-serif" font-size="12" font-weight="bold">Т</text><g transform="translate(164 16) scale(.6)"><path d="M8 1C5 4 1 7 1 10c0 3 4 4 6 1l-1 4h4l-1-4c2 3 6 2 6-1C15 7 11 4 8 1Z"/></g></svg></div>  <p>Полный ряд одной масти от короля до туза автоматически убирается. Соберите восемь рядов, чтобы выиграть.</p></div>
+  <p>На пустое место можно перенести любую открытую карту или правильный ряд одной масти. Из запаса раздаётся по одной карте на каждый из десяти столбцов. Пустых столбцов перед раздачей быть не должно.</p>
+  <h2 id="masti">Одна, две и четыре масти</h2>
+  <ul>
+    <li>Одна масть: все карты одной масти, собирать ряды легче.</li>
+    <li>Две масти: переносить вместе можно только карты одной масти.</li>
+    <li>Четыре масти: обычные пики, червы, трефы и бубны. Нужно внимательнее планировать ходы.</li>
+  </ul>
+  <p>На старшую карту другой масти можно положить младшую. Но весь смешанный ряд переносить нельзя.</p>
+  <h2 id="karty">Как раскладывать настоящими картами</h2>
+  <ol>
+    <li>Возьмите две обычные колоды по 52 карты без джокеров.</li>
+    <li>Перемешайте все 104 карты.</li>
+    <li>В первые четыре столбца разложите по шесть карт, в остальные шесть – по пять. Всего 54 карты.</li>
+    <li>Откройте верхнюю карту в каждом столбце. Остальные 50 карт оставьте закрытыми в запасе.</li>
+    <li>Собирайте ряды от короля до туза. Для простой игры считайте все масти одной; для двух мастей – все красные одной, все чёрные другой.</li>
+  </ol>
+  <h2 id="priemy">Восемь приёмов для победы</h2>
+  <ol>
+    <li>Сначала открывайте закрытые карты. Переложите доступную верхнюю карту на подходящую старшую, чтобы добраться до следующей.</li>
+    <li>Собирайте ряды одной масти. Две карты одной масти, например 8 и 7, можно позже перенести вместе.</li>
+    <li>Освобождайте целый столбец. Пустое место удобно для переноса длинного ряда и перестройки остальных столбцов.</li>
+    <li>Не торопитесь занимать свободное место королём. На короля можно положить даму, но самого короля перенести на другую карту нельзя.</li>
+    <li>Используйте промежуточный столбец. Если ряд одной масти лежит под картой другой масти, сначала переложите верхнюю карту.</li>
+    <li>Старайтесь соединять длинные ряды. Например, к ряду К–Д–В подберите подходящий ряд той же масти, начинающийся с 10.</li>
+    <li>Раздавайте запас после полезных перестановок. Новые карты могут закрыть уже собранные ряды.</li>
+    <li>Если застряли, отмените несколько ходов. Попробуйте сначала открыть другую закрытую карту или освободить другой столбец.</li>
+  </ol>
+  <h2 id="pustye">Почему нельзя раздать при пустом столбце</h2>
+  <p>По этим правилам запас раскладывается сразу на все десять столбцов. Если столбец пустой, сначала перенесите туда одну карту или подходящий ряд. Потом нажмите «Раздать».</p>
+  <h2 id="sostav">Сколько раскладов можно собрать</h2>
+  <p>Для одной масти мы проверили 500 разных номеров расклада и нашли для каждого победную последовательность ходов. Новая партия этого уровня по умолчанию выбирается из них.</p>
+  <p>Это не означает, что любой номер сходится или что победа возможна с любой позиции. Для произвольных номеров и уровней с двумя и четырьмя мастями долю решаемых партий мы не определяли.</p>
+  <h2 id="raznica">Паук и Косынка – в чём разница</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pauk-table">
+    <thead><tr><th>Паук</th><th>Косынка</th></tr></thead>
+    <tbody>
+      <tr><td>104 карты</td><td>52 карты</td></tr>
+      <tr><td>10 столбцов</td><td>7 столбцов</td></tr>
+      <tr><td>Ряды от короля до туза</td><td>Основы от туза до короля</td></tr>
+      <tr><td>Перенос рядов одной масти</td><td>На столе чередуют красный и чёрный цвет</td></tr>
+      <tr><td>Запас: по карте в каждый столбец</td><td>Запас: карты берут по одной или по три</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Памятка с правилами игры и таблица побед на месяц.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="pasyans-pauk-pamyatka"><a href="pasyans-pauk-pamyatka.pdf" download><img src="pasyans-pauk-pamyatka.webp" width="480" height="679" alt="Пасьянс Паук: памятка правил: правила с рисунками карт, крупные надписи" loading="lazy"><span>Как играть в Паук</span></a></li>
+    <li id="pasyans-pauk-pobedy"><a href="pasyans-pauk-pobedy.pdf" download><img src="pasyans-pauk-pobedy.webp" width="480" height="679" alt="Таблица побед в пасьянсе на месяц: 31 день, три уровня сложности" loading="lazy"><span>Таблица побед на 31 день</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+<h3>Можно ли выиграть в любую партию?</h3>  <p>Нет гарантии. Для одной масти есть 500 заранее проверенных раскладов.</p>
+<h3>Можно ли положить карту на другую масть?</h3>  <p>Да, если нижняя карта на одно значение старше. Вместе переносится только правильный ряд одной масти.</p>
+<h3>Как раздать дополнительные карты?</h3>  <p>Нажмите «Раздать», когда во всех десяти столбцах есть хотя бы одна карта.</p>
+<h3>Сколько карт в игре?</h3>  <p>104 карты. Сначала на столе 54, в запасе 50.</p>
+<h3>Сколько рядов нужно собрать?</h3>  <p>Восемь полных рядов по 13 карт.</p>
+<h3>Как вернуть ошибочный ход?</h3>  <p>Нажмите «Отменить». Число отмен не ограничено.</p>
+<h3>Останется ли партия после закрытия вкладки?</h3>  <p>Да, если браузер разрешает сохранять данные сайта. Продолжите в том же браузере.</p>
+<h3>Как повторить расклад?</h3>  <p>Нажмите «Начать этот же» или введите его номер и выберите то же число мастей.</p>
+  <p>Рядом: <a href="../sudoku/">Судоку</a>, <a href="../domino/">Домино</a>, <a href="../shashki/">Шашки</a>.</p>
+  <div class="cta">
+    <p>Сохраните страницу и вернитесь к партии позже.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/pauk-stranica.js"></script>
+</body>
+</html>

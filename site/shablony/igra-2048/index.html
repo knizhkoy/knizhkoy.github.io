@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048: играть онлайн бесплатно, правила и как выиграть | Книжкой</title>
+<meta name="description" content="Игра 2048 прямо в браузере: поля 3×3, 4×4 и 5×5, отмена хода, подсказка, режимы Фибоначчи и буквы, 30 задач, таблица степеней двойки и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/igra-2048/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/igra-2048/">
+<meta property="og:title" content="2048: играть онлайн бесплатно, правила и как выиграть">
+<meta property="og:description" content="Игра 2048 прямо в браузере: поля 3×3, 4×4 и 5×5, отмена хода, подсказка, режимы Фибоначчи и буквы, 30 задач, таблица степеней двойки и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-igra-2048.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"2048: играть онлайн бесплатно, правила и как выиграть","item":"https://xn--f1adebcpk.xn--p1ai/shablony/igra-2048/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>2048: играть онлайн бесплатно, правила и как выиграть</h1>
+  <p>Игра работает целиком в браузере, без сети, без рекламы, без регистрации и без звука. Партия сама сохраняется на вашем устройстве.</p>
+  <div id="dvatysh">
+    <div class="sostav dt-wrap" id="dt-igra-wrap">
+      <div class="dt-schet-ryad">
+        <div class="dt-schet-karta"><span>Счёт</span><b id="dt-schet">0</b></div>
+        <div class="dt-schet-karta"><span>Лучший</span><b id="dt-luch">0</b></div>
+        <div class="dt-schet-karta"><span>Ходов</span><b id="dt-hodov">0</b></div>
+      </div>
+      <div class="dt-nastr">
+        <label>Поле <select id="dt-razmer"><option value="3">3 × 3</option><option value="4" selected>4 × 4</option><option value="5">5 × 5</option></select></label>
+        <label>Правила <select id="dt-rezhim"><option value="classic" selected>Классика</option><option value="fib">Фибоначчи</option><option value="threes">Тройки</option><option value="bukvy">Буквы А–Я</option></select></label>
+      </div>
+      <p class="dt-status" id="dt-status" role="status">Классика 2048, поле 4 × 4, цель 2048.</p>
+      <div class="dt-pole-box" id="dt-pole-box"></div>
+      <div class="dt-strelki" role="group" aria-label="Стрелки управления">
+        <span class="dt-pusto"></span>
+        <button type="button" class="btn" data-dt-dir="up" aria-label="Вверх">↑</button>
+        <span class="dt-pusto"></span>
+        <button type="button" class="btn" data-dt-dir="left" aria-label="Влево">←</button>
+        <button type="button" class="btn" data-dt-dir="down" aria-label="Вниз">↓</button>
+        <button type="button" class="btn" data-dt-dir="right" aria-label="Вправо">→</button>
+      </div>
+      <div class="dt-knopki">
+        <button type="button" class="btn primary" id="dt-novaya">Новая игра</button>
+        <button type="button" class="btn" id="dt-otmena" disabled>Отменить ход</button>
+        <button type="button" class="btn" id="dt-podsk">Подсказка</button>
+        <button type="button" class="btn" id="dt-full" aria-pressed="false">Во весь экран</button>
+      </div>
+      <div class="dt-zerno-ryad">
+        <label>Номер партии (зерно) <input id="dt-zerno" type="number" min="1" max="999999999" value="2048"></label>
+        <button type="button" class="btn" id="dt-po-zernu">Повторить</button>
+      </div>
+    </div>
+
+  <h2 id="drugie">Другие правила</h2>
+  <p>Попробуйте три варианта игры на том же поле. Выберите режим кнопкой – партия начнётся сразу наверху.</p>
+  <div class="dt-rezhimy">
+    <div class="dt-rezhim-karta"><h3>Фибоначчи</h3><p>Складываются соседние числа ряда: 1 + 1 = 2, 1 + 2 = 3, 2 + 3 = 5, 3 + 5 = 8. Цель на 4 × 4 – плитка 987.</p><button type="button" class="btn" data-dt-rezhim="fib">Играть в Фибоначчи</button></div>
+    <div class="dt-rezhim-karta"><h3>Тройки</h3><p>Единица соединяется только с двойкой (1 + 2 = 3). Дальше сливаются одинаковые: 3 + 3 = 6, 6 + 6 = 12.</p><button type="button" class="btn" data-dt-rezhim="threes">Играть в Тройки</button></div>
+    <div class="dt-rezhim-karta"><h3>Буквы А–Я</h3><p>Подойдёт дошкольникам: вместо чисел соединяются буквы. А + А = Б, Б + Б = В, В + В = Г.</p><button type="button" class="btn" data-dt-rezhim="bukvy">Играть с буквами</button></div>
+  </div>
+
+  <h2 id="zadachi">Задачи: собери нужное число за 3, 4 или 5 ходов</h2>
+  <p>Здесь новые плитки не появляются. Подберите точную цепочку сдвигов, чтобы получить цель. Все 30 решений проверены перебором.</p>
+  <div class="sostav dt-wrap">
+    <label>Выберите задачу <select id="dt-z-vybor"></select></label>
+    <p class="dt-status" id="dt-z-info" role="status"></p>
+    <div class="dt-pole-box dt-z-box" id="dt-z-pole"></div>
+    <div class="dt-strelki" role="group" aria-label="Стрелки для задачи">
+      <span class="dt-pusto"></span>
+      <button type="button" class="btn" data-dt-zdir="up" aria-label="Вверх">↑</button>
+      <span class="dt-pusto"></span>
+      <button type="button" class="btn" data-dt-zdir="left" aria-label="Влево">←</button>
+      <button type="button" class="btn" data-dt-zdir="down" aria-label="Вниз">↓</button>
+      <button type="button" class="btn" data-dt-zdir="right" aria-label="Вправо">→</button>
+    </div>
+    <div class="dt-knopki">
+      <button type="button" class="btn" id="dt-z-sbros">Сбросить</button>
+      <button type="button" class="btn" id="dt-z-otv">Показать решение</button>
+    </div>
+    <p id="dt-z-otvet" role="status"></p>
+  </div>
+
+  <p>Сразу к нужному: <a href="#pravila">правила</a>, <a href="#strategiya">как набрать 2048</a>, <a href="#maksimum">наибольшее число</a>, <a href="#hody">сколько ходов</a>, <a href="#stepeni">степени двойки</a>, <a href="#bayty">2048 байт</a>, <a href="#trenazher">проверьте себя</a>, <a href="#listy">листы для печати</a>.</p>
+
+  <h2 id="pravila">Правила за одну минуту</h2>
+  <p>На поле 4 × 4 в начале стоят две плитки. Вы сдвигаете все плитки сразу в одну из четырёх сторон: стрелками на клавиатуре, кнопками под полем или пальцем по полю.</p>
+  <div class="dt-pravila-ris">
+    <figure><svg viewBox="0 0 188 54" role="img" aria-label="Сдвиг двух двоек влево"><rect x="0" y="0" width="188" height="54" rx="7" fill="#bbada0"/><rect x="10" y="7" width="38" height="38" rx="5" fill="#cdc1b4"/><rect x="53" y="7" width="38" height="38" rx="5" fill="#eee4da"/><text x="72" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">2</text><rect x="96" y="7" width="38" height="38" rx="5" fill="#cdc1b4"/><rect x="139" y="7" width="38" height="38" rx="5" fill="#eee4da"/><text x="158" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">2</text><text x="180" y="31" text-anchor="end" font-weight="700" font-size="16" fill="#121212">←</text></svg><figcaption>1. Сдвигаем ряд влево</figcaption></figure>
+    <figure><svg viewBox="0 0 188 54" role="img" aria-label="Слияние в четвёрку"><rect x="0" y="0" width="188" height="54" rx="7" fill="#bbada0"/><rect x="10" y="7" width="38" height="38" rx="5" fill="#ede0c8"/><text x="29" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">4</text><rect x="53" y="7" width="38" height="38" rx="5" fill="#cdc1b4"/><rect x="96" y="7" width="38" height="38" rx="5" fill="#cdc1b4"/><rect x="139" y="7" width="38" height="38" rx="5" fill="#cdc1b4"/></svg><figcaption>2. Две двойки стали 4</figcaption></figure>
+    <figure><svg viewBox="0 0 188 54" role="img" aria-label="Четыре двойки в ряд"><rect x="0" y="0" width="188" height="54" rx="7" fill="#bbada0"/><rect x="10" y="7" width="38" height="38" rx="5" fill="#eee4da"/><text x="29" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">2</text><rect x="53" y="7" width="38" height="38" rx="5" fill="#eee4da"/><text x="72" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">2</text><rect x="96" y="7" width="38" height="38" rx="5" fill="#eee4da"/><text x="115" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">2</text><rect x="139" y="7" width="38" height="38" rx="5" fill="#eee4da"/><text x="158" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">2</text><text x="180" y="31" text-anchor="end" font-weight="700" font-size="16" fill="#121212">←</text></svg><figcaption>3. Четыре двойки рядом</figcaption></figure>
+    <figure><svg viewBox="0 0 188 54" role="img" aria-label="Одно слияние за ход"><rect x="0" y="0" width="188" height="54" rx="7" fill="#bbada0"/><rect x="10" y="7" width="38" height="38" rx="5" fill="#ede0c8"/><text x="29" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">4</text><rect x="53" y="7" width="38" height="38" rx="5" fill="#ede0c8"/><text x="72" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#3c3631">4</text><rect x="96" y="7" width="38" height="38" rx="5" fill="#cdc1b4"/><rect x="139" y="7" width="38" height="38" rx="5" fill="#cdc1b4"/></svg><figcaption>4. Получилось 4 и 4, не 8</figcaption></figure>
+  </div>
+  <p>После каждого удачного хода в случайной пустой клетке появляется новая плитка: двойка (девять раз из десяти) или четвёрка (один раз из десяти). За каждое слияние к счёту прибавляется новое число. Когда все клетки заняты и соседних одинаковых плиток нет, партия заканчивается.</p>
+
+  <h2 id="strategiya">Как набрать 2048: угол, змейка и 7 приёмов</h2>
+  <ol>
+    <li>Выберите один угол (например, левый нижний) и держите там самую большую плитку.</li>
+    <li>Не нажимайте направление, которое уводит главную плитку из угла. В примере с левым нижним углом избегайте хода «вверх».</li>
+    <li>Стройте ряд убывающей «змейкой»: 2048, 1024, 512, 256 внизу, затем 128, 64, 32, 16 над ними в обратном порядке.</li>
+    <li>Старайтесь, чтобы нижний ряд был полностью заполнен: тогда сдвиги влево и вправо не сдвинут самую большую плитку.</li>
+    <li>Не гонитесь за случайным слиянием, если оно ломает порядок в ряду.</li>
+    <li>Держите на поле хотя бы 3–4 пустые клетки для манёвра.</li>
+    <li>Перед каждым ходом проверьте, куда может упасть новая 2 или 4, чтобы она не заперла нужную пару.</li>
+  </ol>
+
+  <h2 id="maksimum">Какое число наибольшее возможно на поле 4 × 4</h2>
+  <p>Если бы везло идеально и каждый раз в самом конце появлялась четвёрка, на 16 клетках можно было бы выстроить убывающую цепочку от 65536 до 4 и ещё одну 4 для последнего слияния.</p>
+  <p class="sk-formula">4 + 8 + 16 + … + 65536 + 4 = 131068 + 4 = 131072</p>
+  <p>Поэтому теоретический предел классического поля 4 × 4 равен 2¹⁷ = 131072. Для поля 3 × 3 (9 клеток) предел равен 2¹⁰ = 1024.</p>
+
+  <h2 id="hody">Сколько ходов нужно до 2048</h2>
+  <p>Каждый ход приносит на поле либо 2 (с вероятностью 0,9), либо 4 (с вероятностью 0,1). Значит, в среднем за один ход сумма всех плиток растёт на:</p>
+  <p class="sk-formula">2 · 0,9 + 4 · 0,1 = 2,2</p>
+  <p>Чтобы собрать плитку 2048, сумма всех чисел на поле должна стать не меньше 2048 (плюс мелкие плитки вокруг). Делим 2048 на 2,2 и получаем ≈ 931 ход. На практике, с учётом хвоста из мелких плиток, победа приходит примерно за 950–1050 ходов.</p>
+
+  <h2 id="stepeni">Степени двойки от 1 до 17</h2>
+  <p>Таблица пригодится на уроках математики и информатики. В игре каждая новая плитка равна удвоенной предыдущей.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets dt-tab">
+    <thead><tr><th>Степень</th><th>Значение</th><th>Заметка</th></tr></thead>
+    <tbody>
+      <tr><td>2¹</td><td>2</td><td>удвоение</td></tr>
+      <tr><td>2²</td><td>4</td><td>удвоение</td></tr>
+      <tr><td>2³</td><td>8</td><td>1 байт (в битах)</td></tr>
+      <tr><td>2⁴</td><td>16</td><td>удвоение</td></tr>
+      <tr><td>2⁵</td><td>32</td><td>удвоение</td></tr>
+      <tr><td>2⁶</td><td>64</td><td>удвоение</td></tr>
+      <tr><td>2⁷</td><td>128</td><td>удвоение</td></tr>
+      <tr><td>2⁸</td><td>256</td><td>значений в 1 байте</td></tr>
+      <tr><td>2⁹</td><td>512</td><td>удвоение</td></tr>
+      <tr><td>2¹⁰</td><td>1024</td><td>1 КБ (1 КиБ)</td></tr>
+      <tr><td>2¹¹</td><td>2048</td><td>цель игры 2048</td></tr>
+      <tr><td>2¹²</td><td>4096</td><td>размер страницы памяти</td></tr>
+      <tr><td>2¹³</td><td>8192</td><td>удвоение</td></tr>
+      <tr><td>2¹⁴</td><td>16384</td><td>удвоение</td></tr>
+      <tr><td>2¹⁵</td><td>32768</td><td>удвоение</td></tr>
+      <tr><td>2¹⁶</td><td>65536</td><td>значений в 2 байтах</td></tr>
+      <tr><td>2¹⁷</td><td>131072</td><td>предел поля 4 × 4</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="bayty">Сколько весит 2048 байт</h2>
+  <p>В двоичном счёте памяти 1 кибибайт (КиБ, часто пишут просто 1 КБ) равен 2¹⁰ = 1024 байтам. Значит, 2048 байт – это ровно 2 КиБ или 16384 бита (по 8 бит в байте).</p>
+  <p>В кодировке UTF-8 одна русская буква занимает 2 байта, поэтому в 2048 байт поместится около 1024 русских букв – это короткий рассказ примерно на 170–340 слов.</p>
+
+  <h2 id="bumaga">Игра на бумаге и карточками</h2>
+  <p>Если хотите сыграть без экрана, распечатайте лист ниже с полем 4 × 4 и карточками 2–2048. Удобно играть вдвоём: один сдвигает карточки, другой кладёт новую «2» в свободную клетку и записывает очки.</p>
+
+  <h2 id="trenazher">Проверьте себя: степени двойки и ходы</h2>
+  <p>В наборе 64 вопроса о степенях двойки, правилах слияния и байтах.</p>
+  <div class="sostav">
+    <div class="sostav-vybor">
+      <label>Сколько вопросов <select id="tr-skolko"><option value="5" selected>5</option><option value="10">10</option><option value="20">20</option></select></label>
+    </div>
+    <p id="tr-schet" role="status"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+
+  <h2 id="listy">Листы А4 для печати</h2>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="igra-2048-kartochki-pole"><a href="igra-2048-kartochki-pole.pdf" download><img src="igra-2048-kartochki-pole.webp" width="480" height="679" alt="Настольная игра 2048: поле и карточки: поле 4 на 4 и карточки от 2 до 2048 для вырезания" loading="lazy"><span>Поле 4 × 4 и карточки 2–2048</span></a></li>
+    <li id="igra-2048-stepeni-tablica"><a href="igra-2048-stepeni-tablica.pdf" download><img src="igra-2048-stepeni-tablica.webp" width="480" height="679" alt="Степени двойки: таблица от 1 до 17: таблица степеней двойки с заметками про байты и игру 2048" loading="lazy"><span>Таблица степеней двойки 2¹–2¹⁷</span></a></li>
+    <li id="igra-2048-zadachi-ryad"><a href="igra-2048-zadachi-ryad.pdf" download><img src="igra-2048-zadachi-ryad.webp" width="480" height="679" alt="Задачи: какой будет ряд после хода в 2048: двенадцать задач на сдвиг ряда и лист ответов" loading="lazy"><span>Какой будет ряд после хода (с ответами)</span></a></li>
+    <li id="igra-2048-raskraska"><a href="igra-2048-raskraska.pdf" download><img src="igra-2048-raskraska.webp" width="480" height="679" alt="Раскраска по степеням двойки: сетка 8 на 8 со степенями двойки и ключом цветов" loading="lazy"><span>Раскраска 2¹–2⁵ (с ответом)</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли играть без интернета?</h3>
+  <p>Да. Игра работает целиком в вашем браузере, без сети и без регистрации.</p>
+  <h3>Куда сохраняется партия?</h3>
+  <p>Текущая партия и лучший счёт сохраняются в браузере на вашем устройстве. После закрытия вкладки игра продолжится с того же места.</p>
+  <h3>Зачем нужен номер партии (зерно)?</h3>
+  <p>Одинаковый номер партии даёт одинаковую последовательность новых плиток. Так можно повторить удачную партию или соревноваться с друзьями на равных условиях.</p>
+  <h3>Сколько слияний может быть в одном ряду за ход?</h3>
+  <p>Каждая плитка сливается только один раз за ход. Поэтому ряд [2, 2, 2, 2] при сдвиге влево превращается в [4, 4, 0, 0], а не в [8, 0, 0, 0].</p>
+  <h3>Что делать после того, как собрана плитка 2048?</h3>
+  <p>Нажмите «Играть дальше» – партия продолжится, и можно собирать 4096, 8192 и выше.</p>
+  <h3>Зачем в игре кнопка «Подсказка»?</h3>
+  <p>Она делает короткий перебор ходов вперёд и показывает стрелкой выгодное направление сдвига.</p>
+  <h3>Как играть на телефоне, чтобы страница не дёргалась?</h3>
+  <p>Проводите пальцем прямо внутри игрового поля или нажимайте кнопки-стрелки под ним.</p>
+
+  <p>Рядом: <a href="../tablica-stepeney/">Таблица степеней</a>, <a href="../svoystva-stepeney/">Свойства степеней</a>, <a href="../sudoku/">Судоку</a>, <a href="../sistemy-schisleniya/">Системы счисления</a>.</p>
+  <div class="cta">
+    <p>Понравилась игра 2048 и разбор правил? Отправьте страницу друзьям или учителю.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/dvatysh-stranica.js"></script>
+</body>
+</html>

@@ -9,6 +9,14 @@ import { KNIGI } from '../site/js/engine/dnevnik-knigi.js';
 const ROOT = new URL('../site/shablony/', import.meta.url);
 // Слова, по которым лист должен находиться, хотя на карточке их нет
 const LISTY_TEMY = {
+  'pasyans-kosynka/': 'пасьянс косынка колода карты правила',
+  'pasyans-pauk/': 'пасьянс паук карты победы',
+  'madzhong/': 'маджонг пары кости правила',
+  'slova-iz-slova/': 'слова буквы игра составление',
+  'ugaday-slovo/': 'угадай слово поле правила загадки',
+  'trenazher-pechati/': 'клавиатура цвета пальцев раскладка дневник',
+  'igra-2048/': '2048 степени двойки карточки задачи',
+  'raschet-peney/': 'пени формулы бланк задачи ставка',
   'kalkulyator-otpusknyh/': 'отпускные расчёт график отпусков',
   'kalkulyator-bolnichnogo/': 'больничный стаж расчёт пособие',
   'kalkulyator-ndfl/': 'ндфл зарплата налог вычеты',
@@ -1039,6 +1047,14 @@ const TAGS = {
   'krestiki-noliki/': 'крестики нолики играть онлайн пять в ряд правила как выиграть вилка разбор задачи поля для печати',
   'pravila-futbola/': 'правила футбола 17 правил схема поля размеры ворот офсайд жесты судьи табло мини футбол пенальти',
   'loto/': 'лото русское карточки бочонки распечатать ведущий онлайн прозвища чисел правила детское бинго',
+  'pasyans-kosynka/': 'пасьянс косынка онлайн бесплатно карты играть расклад сходящийся колода правила солитер',
+  'pasyans-pauk/': 'пасьянс паук онлайн играть бесплатно карты масть расклад партия правила пасьянсы победа',
+  'madzhong/': 'маджонг онлайн играть бесплатно пасьянс черепаха пары кости головоломка простые раскладки',
+  'slova-iz-slova/': 'слова слово играть игра онлайн буквы составить найти маска кроссворд балда словарь',
+  'ugaday-slovo/': 'угадай слово из 5 букв игра онлайн слова дня загадать другу помощник подбора бумага',
+  'trenazher-pechati/': 'тренажёр печати слепая печать клавиатура скорость набора уроки русская английская раскладка онлайн десять пальцев тренировка дневник',
+  'igra-2048/': 'игра 2048 онлайн бесплатно как выиграть правила стратегия степени двойки фибоначчи тройки задачи тренажёр карточки настольная',
+  'raschet-peney/': 'калькулятор пеней расчет неустойки ключевая ставка цб жкх налог зарплата 395 гк договор просрочка дни долг',
   'razbor-slova-po-sostavu/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык начальная школа распечатать а4 онлайн словарь знаки обозначения',
   'razbor-slova-2-klass/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык 2 класс 2-й второй второго однокоренные родственные карточки карточка задания распечатать а4 с ответами',
   'razbor-slova-3-klass/': 'разбор слова слов по составу разбери разобрать разбирать морфемный морфемы морфема состав части корень приставка суффикс окончание основа русский язык 3 класс 3-й третий третьего карточки карточка задания распечатать а4 с ответами',
@@ -2426,6 +2442,32 @@ const TOOLS = [
   ['loto/#vedushchiy', 'Ведущий онлайн', '90 бочонков с доской', 'loto/karta-loto.webp', 'ведущий бочонки онлайн прозвища'],
   ['loto/#svoe', 'Своё лото', 'конструктор 3 × 3 и 4 × 4', 'loto/karta-loto.webp', 'свое лото конструктор урок бинго'],
   ['loto/#prozvishcha', 'Прозвища чисел', 'таблица народных названий', 'loto/karta-loto.webp', 'прозвища бочонков названия чисел'],
+  ['pasyans-kosynka/#pravila', 'Правила косынки', 'как раскладывать карты', 'pasyans-kosynka/karta-pasyans-kosynka.webp', 'пасьянс правила косынка'],
+  ['pasyans-kosynka/#shoditsya', 'Сходящиеся расклады', 'проверенные номера партий', 'pasyans-kosynka/karta-pasyans-kosynka.webp', 'косынка сходится всегда номера'],
+  ['pasyans-kosynka/#listy', 'Карты для печати', 'колода и памятка', 'pasyans-kosynka/karta-pasyans-kosynka.webp', 'карты колода распечатать пасьянс'],
+  ['pasyans-pauk/#pu-play', 'Играть в Паук', 'одна, две и четыре масти', 'pasyans-pauk/karta-pasyans-pauk.webp', 'паук играть онлайн'],
+  ['pasyans-pauk/#pravila', 'Правила Паука', 'как раскладывать карты', 'pasyans-pauk/karta-pasyans-pauk.webp', 'пасьянс правила карты'],
+  ['pasyans-pauk/#sostav', 'Проверенные расклады', '500 номеров одной масти', 'pasyans-pauk/karta-pasyans-pauk.webp', 'расклад номер решаемый'],
+  ['madzhong/#pravila', 'Правила маджонга', 'как снять свободные пары', 'madzhong/karta-madzhong.webp', 'маджонг правила'],
+  ['madzhong/#kosti', 'Кости маджонга', 'знаки и подходящие пары', 'madzhong/karta-madzhong.webp', 'маджонг кости картинки'],
+  ['madzhong/#deti', 'Маджонг для детей', 'простые рисунки', 'madzhong/karta-madzhong.webp', 'маджонг для детей'],
+  ['slova-iz-slova/#iz-bukv', 'Слова из букв', 'поиск с неизвестными буквами', 'slova-iz-slova/karta-slova-iz-slova.webp', 'найти слова букв'],
+  ['slova-iz-slova/#po-maske', 'Слово по маске', 'пропуски для кроссворда', 'slova-iz-slova/karta-slova-iz-slova.webp', 'кроссворд слово маска'],
+  ['ugaday-slovo/#zagadat', 'Загадать слово другу', 'ссылка с шифром слова', 'ugaday-slovo/karta-ugaday-slovo.webp', 'загадать слово другу ссылка'],
+  ['ugaday-slovo/#pomoshchnik', 'Угадай слово: помощник', 'подбор слова по подсказкам', 'ugaday-slovo/karta-ugaday-slovo.webp', 'помощник угадай слово подбор'],
+  ['ugaday-slovo/#pravila', 'Угадай слово: правила', 'три цвета и повторы букв', 'ugaday-slovo/karta-ugaday-slovo.webp', 'правила угадай слово повторы'],
+  ['ugaday-slovo/#listy', 'Угадай слово на бумаге', 'поле правила и 40 загадок', 'ugaday-slovo/karta-ugaday-slovo.webp', 'угадай слово распечатать а4'],
+  ['trenazher-pechati/#ruki', 'Как положить руки', 'постановка пальцев на средний ряд', 'trenazher-pechati/karta-trenazher-pechati.webp', 'как положить руки постановка пальцев'],
+  ['trenazher-pechati/#palcy', 'Каким пальцем нажимать', 'таблица зон клавиатуры', 'trenazher-pechati/karta-trenazher-pechati.webp', 'какой палец клавиша таблица'],
+  ['trenazher-pechati/#goryachie', 'Горячие клавиши', '10 сочетаний для работы', 'trenazher-pechati/karta-trenazher-pechati.webp', 'горячие клавиши сочетания ctrl'],
+  ['trenazher-pechati/#listy', 'Клавиатура: листы А4', 'схемы клавиатуры и дневник', 'trenazher-pechati/karta-trenazher-pechati.webp', 'клавиатура распечатать листы а4 дневник'],
+  ['igra-2048/#drugie', '2048 по другим правилам', 'Фибоначчи, тройки и буквы', 'igra-2048/karta-igra-2048.webp', 'фибоначчи тройки буквы режимы'],
+  ['igra-2048/#zadachi', '2048: 30 задач', 'собери число за 3–5 ходов', 'igra-2048/karta-igra-2048.webp', 'задачи головоломка ходы'],
+  ['igra-2048/#stepeni', 'Степени двойки', 'таблица от 1 до 17', 'igra-2048/karta-igra-2048.webp', 'степени двойки таблица байты'],
+  ['igra-2048/#trenazher', 'Тест: игра 2048', '64 вопроса о степенях и ходах', 'igra-2048/karta-igra-2048.webp', 'тренажёр тест вопросы'],
+  ['raschet-peney/#kalkulyator', 'Расчёт пеней', 'по периодам каждой ставки', 'raschet-peney/karta-raschet-peney.webp', 'калькулятор пеней расчет онлайн'],
+  ['raschet-peney/#dni', 'Дни просрочки', 'счёт дней с високосным годом', 'raschet-peney/karta-raschet-peney.webp', 'сколько дней просрочки'],
+  ['raschet-peney/#stavka-tablica', 'Ключевая ставка ЦБ', 'таблица с 2015 года и поиск', 'raschet-peney/karta-raschet-peney.webp', 'ключевая ставка цб по датам'],
   ['krossvordy/#onlayn', 'Кроссворды онлайн', 'решать на экране, с подсказками', 'krossvordy/karta-krossvordy.webp', 'кроссворд кроссворды кроссвордов онлайн решать решить разгадать разгадывать отгадать играть игра с ответами для детей бесплатно'],
   ['krossvordy/#1-2-klass', 'Кроссворды 1–2 класс', 'сказки, семья, времена года', 'krossvordy/krossvord-skazki.webp', 'кроссворд кроссворды кроссвордов 1 класс 2 класс для детей школьнику 7 лет 8 лет простые лёгкие с ответами распечатать'],
   ['krossvordy/#3-4-klass', 'Кроссворды 3–4 класс', 'русский, окружающий мир, английский', 'krossvordy/krossvord-kosmos.webp', 'кроссворд кроссворды кроссвордов 3 класс 4 класс для детей школьнику 9 лет 10 лет с ответами распечатать'],
@@ -2654,7 +2696,7 @@ export function buildCatalog() {
   for (const dir of dirs) {
     const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8');
     const [, i, w] = library.match(new RegExp(`<a href="${dir}"><img src="([^"]+)"[^>]*><b>[^<]*</b><span>([^<]*)</span>`)) ?? [];
-    if (i) out.push({ u: dir, t: { 'chto-sdelat-iz-bumagi/': 'Поделки: что можно сделать из бумаги', 'razvertki-figur/': 'Развёртки фигур', 'glavnye-chleny-predlozheniya/': 'Подлежащее и сказуемое: главные члены предложения' }[dir] ?? (dir.startsWith('proekt-') ? nameOf(html).split(',')[0] : nameOf(html)), w, i, g: TAGS[dir], p: 2, ...(['vpr-4-klass/', 'razvertki-figur/', 'primery-1-klass/', 'uravneniya/'].includes(dir) && { o: 1 }) }); // класс у проекта есть в подписи
+    if (i) out.push({ u: dir, t: { 'chto-sdelat-iz-bumagi/': 'Поделки: что можно сделать из бумаги', 'razvertki-figur/': 'Развёртки фигур', 'ugaday-slovo/': 'Угадай слово', 'glavnye-chleny-predlozheniya/': 'Подлежащее и сказуемое: главные члены предложения' }[dir] ?? (dir.startsWith('proekt-') ? nameOf(html).split(',')[0] : nameOf(html)), w, i, g: TAGS[dir], p: 2, ...(['vpr-4-klass/', 'razvertki-figur/', 'primery-1-klass/', 'uravneniya/'].includes(dir) && { o: 1 }) }); // класс у проекта есть в подписи
     if (dir !== 'raskraski/') continue;
     for (const d of readdirSync(new URL(dir, ROOT), { withFileTypes: true }).filter((x) => x.isDirectory())) {
       const page = readFileSync(new URL(`${dir}${d.name}/index.html`, ROOT), 'utf8');

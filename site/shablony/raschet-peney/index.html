@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор пеней: по ключевой ставке и по договору | Книжкой</title>
+<meta name="description" content="Расчёт пеней по ключевой ставке ЦБ РФ и по договору: ЖКХ, налоги, зарплата, ст. 395 ГК РФ. Учёт частичных оплат, таблица ставок с 2015 года и PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/raschet-peney/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/raschet-peney/">
+<meta property="og:title" content="Калькулятор пеней: по ключевой ставке и по договору">
+<meta property="og:description" content="Расчёт пеней по ключевой ставке ЦБ РФ и по договору: ЖКХ, налоги, зарплата, ст. 395 ГК РФ. Учёт частичных оплат, таблица ставок с 2015 года и PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-raschet-peney.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор пеней: расчёт по ключевой ставке и по договору","item":"https://xn--f1adebcpk.xn--p1ai/shablony/raschet-peney/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор пеней: расчёт по ключевой ставке и по договору</h1>
+
+  <p>Выберите вид долга, сумму и даты просрочки. Расчёт появится сразу: по периодам каждой ставки, с учётом частичных оплат и високосных лет. Ключевая ставка ЦБ РФ проверена на 30.12.2026.</p>
+  <p>Расчёт примерный: точную сумму делает тот, кто начислил пени, или суд.</p>
+
+  <p class="sk-formula">пеня = долг · ставка · доля · дни</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать пени</a>, <a href="#dni">дни просрочки</a>, <a href="#stavka-tablica">ключевая ставка</a>, <a href="#formula">формула</a>, <a href="#zhkh">коммунальные платежи</a>, <a href="#nalog">налог</a>, <a href="#zp">зарплата</a>, <a href="#gk395">статья 395</a>, <a href="#dogovor">договор</a>, <a href="#oshibki">где ошибаются</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="peni">
+  <h2 id="kalkulyator">Рассчитать пени онлайн</h2>
+  <div class="sostav">
+    <label class="pn-odno">Вид долга <select id="pn-vid"><option value="zhkh" selected>Коммунальные платежи (ч. 14 ст. 155 ЖК РФ)</option><option value="nalog">Налог и страховые взносы (ст. 75 НК РФ)</option><option value="zp">Задержка зарплаты (ст. 236 ТК РФ)</option><option value="gk395">Проценты за пользование деньгами (ст. 395 ГК РФ)</option><option value="dogovor">По договору (процент в день)</option></select></label>
+    <div class="pn-polya">
+      <label>Сумма долга, ₽ <input id="pn-summa" type="text" inputmode="decimal" autocomplete="off" value="100000"></label>
+      <label>Ставка после 30.12.2026, % <input id="pn-novaya" type="text" inputmode="decimal" autocomplete="off" placeholder="необязательно"></label>
+    </div>
+    <div class="pn-polya">
+      <label>С какой даты просрочки <input id="pn-s" type="date" value="2026-09-01"></label>
+      <label>По дату оплаты <input id="pn-po" type="date" value="2026-12-10"></label>
+    </div>
+    <div id="pn-blok-zhkh">
+      <label class="pn-gal"><input id="pn-zhkh-limit" type="checkbox" checked> До 31.12.2026 брать не выше 9,5% (пост. Правительства РФ № 329)</label>
+    </div>
+    <div id="pn-blok-nalog" hidden>
+      <label class="pn-odno">Порядок для налога <select id="pn-nalog-por"><option value="2025_2026" selected>Организация, 2025–2027 гг. (1/300, 1/150, с 91 дня 1/300)</option><option value="std">Обычное правило (1/300 до 30 дней, с 31 дня 1/150)</option><option value="1300">Физическое лицо или льготный период (всегда 1/300)</option></select></label>
+    </div>
+    <div id="pn-blok-dogovor" hidden>
+      <div class="pn-polya">
+        <label>Процент в день, % <input id="pn-dog-proc" type="text" inputmode="decimal" autocomplete="off" value="0,1"></label>
+        <label>Предел, % от долга <input id="pn-dog-predel" type="text" inputmode="decimal" autocomplete="off" placeholder="без предела"></label>
+      </div>
+    </div>
+    <p id="pn-pravilo-korotko" class="pn-pravilo"></p>
+    <div class="pn-platezhi">
+      <p id="pn-pl-info" class="hint" style="margin:0 0 6px"></p>
+      <div id="pn-platezhi-spisok"></div>
+      <p class="pn-knopki"><button type="button" class="btn" id="pn-pl-dob">Добавить частичную оплату</button></p>
+    </div>
+    <div id="pn-otvet" class="sostav-otvet" role="status"></div>
+    <div id="pn-knopki-itog" class="pn-knopki">
+      <button type="button" class="btn" id="pn-kop">Скопировать таблицу</button>
+      <button type="button" class="btn primary" id="pn-pdf">Скачать расчёт (PDF)</button>
+    </div>
+    <p id="pn-kop-status" class="hint" role="status" style="margin:4px 0 0"></p>
+  </div>
+
+  <h2 id="dni">Сколько дней просрочки</h2>
+  <p>Укажите дату начала и дату окончания. Если вводите последний день срока оплаты, снимите галочку ниже: просрочка начнётся со следующего дня.</p>
+  <div class="sostav">
+    <div class="pn-polya">
+      <label>Дата начала <input id="pn-d-s" type="date" value="2026-09-01"></label>
+      <label>Дата окончания <input id="pn-d-po" type="date" value="2026-12-10"></label>
+    </div>
+    <label class="pn-gal"><input id="pn-d-vkl" type="checkbox" checked> Включать первый день (дата уже является днём просрочки)</label>
+    <div id="pn-d-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="stavka-tablica">Таблица ключевой ставки ЦБ РФ по датам</h2>
+  <p>Данные взяты с сайта Банка России (cbr.ru) с 2015 года по 30.12.2026. Выберите год или введите дату для проверки.</p>
+  <div class="sostav">
+    <div class="pn-polya">
+      <label>Год <select id="pn-st-god"><option value="all">Все годы</option></select></label>
+      <label>Поиск по дате <input id="pn-st-poisk" type="date"></label>
+    </div>
+    <p id="pn-st-naideno" class="pn-pravilo"></p>
+    <div class="pn-stavki-wrap" tabindex="0" role="region" aria-label="История ключевой ставки">
+      <table class="sheets pn-tab-uzk">
+        <thead><tr><th>Период действия</th><th>Ставка</th></tr></thead>
+        <tbody id="pn-st-telo"></tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+
+  <h2 id="formula">Формула расчёта и решённый расчёт</h2>
+  <p>Общая формула одинакова для всех законных пеней: сумму долга умножают на годовую ключевую ставку ЦБ РФ, на установленную законом долю и на число календарных дней просрочки.</p>
+  <p class="sk-formula">пеня = долг · ставка · доля · дни</p>
+  <p>Например, долг за коммунальные услуги 100 000 ₽ с 01.09.2026 по 10.12.2026 (101 день) при ставке 9,5%: первые 30 дней пени равны 0, следующие 60 дней считаются по 1/300 ставки, последние 11 дней – по 1/130. Итог ≈ 2 703,85 ₽.</p>
+
+  <h2 id="zhkh">Коммунальные платежи: с какого дня и какая доля</h2>
+  <p>По части 14 статьи 155 Жилищного кодекса РФ пени за просрочку коммунальных услуг начисляют не сразу, а с 31-го дня после срока оплаты:</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pn-tab-uzk">
+    <thead><tr><th>Дни просрочки</th><th>Доля ставки</th></tr></thead>
+    <tbody>
+      <tr><td>С 1-го по 30-й день</td><td>0 (не начисляют)</td></tr>
+      <tr><td>С 31-го по 90-й день</td><td>1/300 ключевой ставки</td></tr>
+      <tr><td>С 91-го дня</td><td>1/130 ключевой ставки</td></tr>
+    </tbody>
+  </table></div>
+  <p>Особый порядок: до 31 декабря 2026 года постановление Правительства РФ № 329 предписывает применять меньшую из двух ставок – действующую на день оплаты или ставку на 27.02.2022 (9,5% годовых).</p>
+  <p>Ключевую ставку для коммунальных пеней берут на день оплаты, одну на весь срок. На 31.12.2026 решения о продлении предела 9,5% на 2027 год нет: за дни с 1 января 2027 года калькулятор считает по ключевой ставке без предела.</p>
+
+  <h2 id="nalog">Пени по налогам и страховым взносам</h2>
+  <p>По статье 75 Налогового кодекса РФ в 2025–2027 годах для организаций действует временный порядок (пункт 5.1, на 2027 год продлён Федеральным законом от 30.11.2026 № 363-ФЗ):</p>
+  <ul>
+    <li>с 1-го по 30-й день просрочки – 1/300 ключевой ставки ЦБ РФ;</li>
+    <li>с 31-го по 90-й день – 1/150 ключевой ставки;</li>
+    <li>начиная с 91-го дня – снова 1/300 ключевой ставки.</li>
+  </ul>
+  <p>Для физических лиц всегда применяют 1/300. Пример для организации: долг 100 000 ₽, срок с 01.08.2026 по 30.10.2026 (91 день при ставке 14%). Пени ≈ 7 046,67 ₽.</p>
+
+  <h2 id="zp">Задержка зарплаты: статья 236 ТК РФ</h2>
+  <p>Если работодатель задержал зарплату, отпускные или расчёт при увольнении, он обязан выплатить компенсацию не ниже 1/150 действующей ключевой ставки ЦБ РФ за каждый день задержки от невыплаченной суммы.</p>
+  <p>Пример: зарплата 45 000 ₽ задержана на 15 дней (23.03.2026 – 06.04.2026, ставка 15%). Компенсация = 45 000 · 15% · 15 : 150 = 675,00 ₽.</p>
+
+  <h2 id="gk395">Проценты по статье 395 ГК РФ</h2>
+  <p>За неправомерное удержание или просрочку возврата чужих денег начисляют проценты по ключевой ставке Банка России, действовавшей в соответствующие периоды. Годовую ставку делят на 365 дней в обычном году и на 366 в високосном.</p>
+  <p>Пример: долг 100 000 ₽ с 05.12.2023 по 29.01.2024. Период пересекает смену ставки (с 15% на 16% с 18.12.2023) и переход в високосный 2024 год (делитель 366 вместо 365). Итог ≈ 2 415,70 ₽.</p>
+
+  <h2 id="dogovor">Пеня по договору</h2>
+  <p>В договоре поставки, аренды, займа или услуг стороны часто сами прописывают процент за каждый день просрочки (например, 0,1% в день) и иногда верхний предел неустойки (например, не больше 10% от суммы долга).</p>
+  <p>Пример: долг 50 000 ₽, неустойка 0,1% в день, просрочка 20 дней. Пеня = 50 000 · 0,1% · 20 = 1 000,00 ₽.</p>
+
+  <h2 id="raznica">Чем пеня отличается от штрафа и неустойки</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets pn-tab-uzk">
+    <thead><tr><th>Понятие</th><th>Как считают</th></tr></thead>
+    <tbody>
+      <tr><td>Неустойка</td><td>Общее название: и пеня, и штраф</td></tr>
+      <tr><td>Пеня</td><td>Растёт за каждый день просрочки</td></tr>
+      <tr><td>Штраф</td><td>Разовая твёрдая сумма или процент</td></tr>
+    </tbody>
+  </table></div>
+  <p>Например, «0,1% за каждый день опоздания» – это пеня. А «1 000 ₽ за нарушение срока» – это штраф. Оба вида относятся к неустойке.</p>
+
+  <h2 id="chasti">Если долг погашали частями</h2>
+  <p>Каждая частичная оплата уменьшает сумму долга, на которую продолжают начислять пени. День самой оплаты ещё входит в расчёт по старому остатку, а новая сумма действует со следующего дня.</p>
+  <p>Если в одном периоде изменилась и сумма долга, и ключевая ставка ЦБ РФ, срок делят на короткие отрезки, в каждом из которых обе величины постоянны. Потом пени за все отрезки складывают.</p>
+
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Включают день срока оплаты в дни просрочки. По общим правилам счёт начинается со следующего дня.</li>
+    <li>По налогам, зарплате и статье 395 берут одну ставку ЦБ на весь срок, хотя за это время она менялась несколько раз.</li>
+    <li>Делят на 365 дней в високосном году (например, в 2024 году нужно делить на 366).</li>
+    <li>Забывают, что по коммунальным платежам первые 30 дней просрочки пени не начисляют.</li>
+    <li>Считают пени на весь начальный долг после того, как часть суммы уже погашена.</li>
+  </ul>
+
+  <h2 id="zadacha">Задача по финансовой грамотности с решением</h2>
+  <p>Миша заказал ремонт у мастера. По договору долг 60 000 ₽ нужно было оплатить до 31 мая, пеня – 0,2% в день. Просрочка шла с 01.06.2026 по 20.06.2026, а 10.06.2026 Миша внёс 20 000 ₽. Сколько пени набежало?</p>
+  <ol>
+    <li>С 01.06 по 10.06 (10 дней) долг равен 60 000 ₽: 60 000 · 0,2% · 10 = 1 200,00 ₽.</li>
+    <li>С 11.06 по 20.06 (10 дней) остаток долга равен 60 000 − 20 000 = 40 000 ₽: 40 000 · 0,2% · 10 = 800,00 ₽.</li>
+    <li>Складываем оба периода: 1 200,00 + 800,00 = 2 000,00 ₽.</li>
+  </ol>
+
+  <h2 id="listy">Листы для печати: памятка, бланк и задачи</h2>
+  <p>Три набора листов А4: памятка с формулами, бланк для ручного расчёта по периодам и 8 задач по финансовой грамотности с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="raschet-peney-pamyatka"><a href="raschet-peney-pamyatka.pdf" download><img src="raschet-peney-pamyatka.webp" width="480" height="679" alt="Памятка: формулы расчёта пеней по законам и договору: формулы пеней по ЖК РФ, НК РФ, ТК РФ, ГК РФ 395 и договору на одном листе" loading="lazy"><span>Памятка с формулами и долями</span></a></li>
+    <li id="raschet-peney-blank"><a href="raschet-peney-blank.pdf" download><img src="raschet-peney-blank.webp" width="480" height="679" alt="Бланк расчёта пеней по периодам: таблица для ручного расчёта пеней со сменой ставок и частичными оплатами" loading="lazy"><span>Бланк расчёта по периодам</span></a></li>
+    <li id="raschet-peney-zadachi"><a href="raschet-peney-zadachi.pdf" download><img src="raschet-peney-zadachi.webp" width="480" height="679" alt="Задачи по финансовой грамотности: расчёт пеней с ответами: восемь задач на расчёт пеней с листом ответов" loading="lazy"><span>8 задач с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Включается ли день оплаты в расчёт пеней?</h3>
+  <p>Да, день фактической оплаты обычно считается последним днём просрочки. А первым днём просрочки является следующий день после установленного срока.</p>
+  <h3>Какую ставку брать, если она менялась внутри срока?</h3>
+  <p>Расчёт делят на периоды: к каждому дню применяют ту ключевую ставку ЦБ РФ, которая действовала именно в этот день.</p>
+  <h3>Зачем нужна строка со ставкой после даты обновления?</h3>
+  <p>Встроенная таблица проверена на 30.12.2026. Если Банк России изменит ставку позже, вы можете вписать новое значение вручную.</p>
+  <h3>Почему по ЖКХ стоит ограничение 9,5%?</h3>
+  <p>До 31 декабря 2026 года действует постановление Правительства РФ № 329: для расчёта пеней за коммунальные услуги берут меньшую ставку из действующей и ставки на 27.02.2022 (9,5%). На 2027 год предел пока не продлён.</p>
+  <h3>Сколько знаков оставляют при округлении?</h3>
+  <p>Деньги считают в копейках. В калькуляторе суммы внутри расчёта ведутся точно (в дробях), а итог округляется до ближайшей копейки.</p>
+  <h3>Ограничена ли договорная пеня?</h3>
+  <p>Только если предел прямо записан в договоре или в специальном законе. При споре суд вправе уменьшить явно несоразмерную неустойку по статье 333 ГК РФ.</p>
+  <h3>Можно ли использовать этот расчёт в суде?</h3>
+  <p>Расчёт носит справочный характер. Перед подачей документов сверьте даты, ставки и условия договора с юристом или с тем, кто начислил долг.</p>
+
+  <p>Рядом: <a href="../procenty/">проценты</a>, <a href="../kalkulyator-dney/">калькулятор дней</a>, <a href="../kreditnyy-kalkulyator/">кредитный калькулятор</a>, <a href="../kalkulyator-vkladov/">калькулятор вкладов</a>.</p>
+
+  <div class="cta">
+    <p>Нужно проверить расчёт с другом или коллегой? Отправьте ссылку на страницу.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/peni-stranica.js"></script>
+</body>
+</html>

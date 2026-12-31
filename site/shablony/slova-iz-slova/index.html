@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Слова из слова: игра онлайн и поиск по буквам | Книжкой</title>
+<meta name="description" content="Составляйте слова из букв длинного слова, играйте онлайн с подсказками, найдите слова по маске и распечатайте задания. Партия сохраняется в браузере.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/slova-iz-slova/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/slova-iz-slova/">
+<meta property="og:title" content="Слова из слова: игра онлайн и поиск по буквам">
+<meta property="og:description" content="Составляйте слова из букв длинного слова, играйте онлайн с подсказками, найдите слова по маске и распечатайте задания. Партия сохраняется в браузере.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-slova-iz-slova.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Слова из слова: игра онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/slova-iz-slova/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Слова из слова: игра онлайн</h1>
+  <p>Игра работает в браузере после загрузки, без регистрации и рекламы внутри игры.</p>
+<div id="slova">
+<section class="sostav slova-game" id="sl-game"><div class="slova-head"><strong id="sl-word">ЭЛЕКТРОСТАНЦИЯ</strong><button type="button" class="btn" id="sl-full">Во весь экран</button></div><p id="sl-count">Найдено 0 из 208 · осталось 208</p><div id="sl-tiles" class="slova-tiles" aria-label="Буквы исходного слова"></div><form id="sl-form" class="slova-form" autocomplete="off"><label for="sl-draft">Ваше слово</label><div class="slova-entry"><input id="sl-draft" type="text" maxlength="15" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off"><button type="submit" id="sl-submit" class="btn primary">Проверить</button></div></form><p class="sostav-knopki slova-actions"><button type="button" class="btn" id="sl-shuffle">Перемешать</button><button type="button" class="btn" id="sl-clear">Стереть</button><button type="button" class="btn" id="sl-hint">Подсказка</button></p><p id="sl-message" role="status" class="slova-message"></p><p id="sl-score">Очки: 0</p><details open><summary>Найденные слова по длине</summary><div id="sl-found"></div></details><div class="slova-seed"><label>Номер партии <input id="sl-seed" type="text" inputmode="numeric" maxlength="10" value="1"></label><button type="button" class="btn" id="sl-repeat">Повторить</button><button type="button" class="btn" id="sl-new">Новая партия</button></div><p class="hint">Партия сохраняется на этом устройстве. Чтобы повторить её, введите тот же номер.</p></section>
+  <h2 id="iz-bukv">Найти слова из букв</h2>
+  <p>Введите от 3 до 15 русских букв. Знак «?» заменяет одну неизвестную букву. Можно использовать не все буквы.</p>
+  <div class="sostav">
+<label>Буквы <input id="sl-letters" type="text" maxlength="15" value="картон" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+    <div id="sl-letters-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+  </div>
+  <h2 id="po-maske">Слово по маске</h2>
+  <p>Введите буквы и знаки «?» на местах пропусков. Длина слова равна числу знаков маски.</p>
+  <div class="sostav">
+<div class="sostav-vybor"><label>Маска <input id="sl-mask" type="text" maxlength="15" value="к?р?а" autocomplete="off" spellcheck="false"></label><label>Длина <input id="sl-len" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5" inputmode="numeric"></label></div>
+    <div id="sl-mask-result" class="sostav-otvet" role="status"><p class="hint">Загружаем…</p></div>
+  </div>
+</div>
+  <p>Сразу к нужному: <a href="#sl-game">игра</a>, <a href="#iz-bukv">слова из букв</a>, <a href="#po-maske">маска</a>, <a href="#pravila">правила</a>, <a href="#listy">листы</a>.</p>
+  <h2 id="pravila">Правила игры</h2>
+  <ul>
+    <li>Составляйте нарицательные существительные в именительном падеже единственного числа от трёх букв.</li>
+    <li>Букву нельзя использовать чаще, чем она встречается в исходном слове. Е и Ё считаются одной буквой.</li>
+    <li>Исходное слово и найденное ранее слово не засчитываются.</li>
+    <li>Наберите слово клавишами или нажмите буквы на экране. За каждую букву найденного слова начисляется одно очко.</li>
+  </ul>
+  <h2 id="skolko">Сколько слов можно найти</h2>
+  <p>В игровом словаре 6098 слов. Полные списки ответов по нашему словарю:</p>
+<details><summary>электростанция – 208 слов</summary><p>акр, акт, икс, кит, кон, кот, лак, лён, лес, лик, лис, нос, оса, рак, рис, рот, сет, сок, сон, соя, тис, тля, ток, тон, эра, аист, алоэ, ария, ёлка, енот, иена, икра, кета, кино, клён, клон, кора, корт, коса, кран, крот, лето, лира, лиса, лист, литр, лицо, нора, нота, орёл, осёл, отец, река, риск, роса, рост, сало, село, сено, сера, сила, сито, скат, скот, слон, сорт, срок, стая, стол, такт, тело, тест, тётя, толк, торт, тост, трио, трон, трос, цена, цент, цикл, цирк, акрил, актёр, акция, анкер, атлет, икота, искра, исток, каноэ, катер, катет, клёст, колея, конец, крест, крона, ларёк, ларец, лента, налёт, нация, нерка, нитка, норка, океан, орлан, осётр, осина, отлёт, ранец, рация, рента, ролик, салон, сатин, серия, серна, сетка, синяк, склон, сонет, сотня, старт, стена, сцена, сцинк, такси, талия, талон, танец, театр, текст, тёрка, тесто, тонер, тоник, тоска, центр, экран, этика, акцент, артист, картон, клиент, корица, костёр, кресло, ластик, лектор, лекция, лесник, листок, нектар, ослица, оценка, сектор, секция, сериал, сирена, сирота, сканер, сланец, снятие, солнце, станок, старик, стекло, стенка, стирка, столик, столяр, строка, сценка, танкер, танцор, теория, тостер, треска, тритон, целина, циклон, этикет, калория, каротин, кислота, кларнет, концерт, котлета, реакция, реостат, секатор, солянка, станция, столица, стоянка, стрелка, теснота, трясина, акционер, контраст, лестница, тростник, цистерна, электрон, кинотеатр</p></details>
+<details><summary>библиотекарь – 77 слов</summary><p>акр, акт, бак, бал, бит, боб, бок, бор, бра, ель, кит, кот, лак, лик, лоб, рак, рот, ток, альт, бета, блок, бобр, болт, боль, борт, брак, брат, ёлка, икра, кета, кора, корт, корь, краб, крот, лето, лира, литр, орёл, река, тело, толк, трио, акрил, актёр, балет, белка, белок, билет, бирка, бокал, икота, катер, кобра, колба, ларёк, облик, отель, ролик, тёрка, торба, болтик, борьба, братик, брикет, бритьё, кабель, лектор, обилие, орбита, токарь, картель, колибри, корабль, обёртка, кольраби, библиотека</p></details>
+<details><summary>календарь – 30 слов</summary><p>акр, дар, еда, ель, лад, лак, лёд, лён, рак, арка, даль, день, дёрн, ёлка, кадр, кедр, клад, клён, кран, лань, река, анкер, арена, декан, дрель, канал, ларёк, нерка, аренда, редька</p></details>
+<details><summary>пластилин – 17 слов</summary><p>лис, пас, тип, тис, аист, липа, лиса, лист, пила, план, сила, пласт, плита, сатин, спина, истина, пианист</p></details>
+<details><summary>карандашница – 17 слов</summary><p>акр, дар, рак, шар, арка, икра, кадр, каша, кран, цирк, шина, аршин, шарик, аркада, кашица, шарада, карандаш</p></details>
+  <h2 id="priemy">Шесть приёмов поиска</h2>
+  <ol>
+    <li>Начните с коротких слов из трёх букв.</li>
+    <li>Возьмите знакомый корень и проверьте оставшиеся буквы.</li>
+    <li>Попробуйте уменьшительный суффикс: дом и домик.</li>
+    <li>Попробуйте знакомую приставку: ход и заход.</li>
+    <li>Переставьте буквы: ток и кот.</li>
+    <li>Запишите разные сочетания; проверьте, хватает ли повторяющихся букв.</li>
+  </ol>
+  <h2 id="vdvoem">Как играть вдвоём и классом</h2>
+  <p>Выберите одно исходное слово и одинаковое время. Каждый записывает свои ответы. После игры зачеркните повторы у одного игрока и сравните очки. В классе удобно работать парами или командами.</p>
+  <h2 id="ochki">Как считать очки</h2>
+  <p>В этой игре за слово из трёх букв – три очка, из пяти – пять. Одинаковый ответ второй раз очков не даёт. На бумаге можно договориться считать по одному очку за каждое слово.</p>
+  <h2 id="urok">Для урока русского языка</h2>
+  <p>Во 2–3 классе удобно искать короткие знакомые слова. В 4–5 классе добавьте разбор состава слова: найдите корень, приставку и суффикс.</p>
+  <h2 id="igry">Похожие игры на бумаге</h2>
+  <ul>
+    <li>Цепочка: каждое новое слово начинается на последнюю букву предыдущего. Если слово оканчивается на Ь или Ъ, заранее договоритесь брать предыдущую букву.</li>
+    <li>Балда: нарисуйте поле 5 × 5, впишите в среднюю строку слово из пяти букв. Добавляйте по одной букве, составляя новое слово по соседним клеткам без диагоналей и повторов клеток. Новое слово обязательно включает добавленную букву.</li>
+    <li>Угадай слово по буквам: ведущий загадывает слово, рисует клетки по длине. Игрок называет буквы; ведущий открывает все совпадения и отмечает неверные попытки.</li>
+  </ul>
+  <h2 id="spory">Где спорят</h2>
+  <p>Договоритесь о словаре и правилах до начала игры. Например, слово во множественном числе или имя собственное здесь не принимается. Если знакомого слова нет в игровой подборке, это не означает, что такого русского слова нет.</p>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Три уровня «Слова из слова», поле для балды и бланк для игры классом.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="slova-iz-slova-2-3"><a href="slova-iz-slova-2-3.pdf" download><img src="slova-iz-slova-2-3.webp" width="480" height="679" alt="Слова из слова для 2–3 класса с ответами: Шесть простых исходных слов и полный список ответов" loading="lazy"><span>2–3 класс, 2 листа</span></a></li>
+    <li id="slova-iz-slova-4-5"><a href="slova-iz-slova-4-5.pdf" download><img src="slova-iz-slova-4-5.webp" width="480" height="679" alt="Слова из слова для 4–5 класса с ответами: Шесть слов среднего уровня и полный список ответов" loading="lazy"><span>4–5 класс, 2 листа</span></a></li>
+    <li id="slova-iz-slova-6-7"><a href="slova-iz-slova-6-7.pdf" download><img src="slova-iz-slova-6-7.webp" width="480" height="679" alt="Слова из слова для 6–7 класса с ответами: Шесть длинных слов и полный список ответов" loading="lazy"><span>6–7 класс, 2 листа</span></a></li>
+    <li id="slova-iz-slova-balda"><a href="slova-iz-slova-balda.pdf" download><img src="slova-iz-slova-balda.webp" width="480" height="679" alt="Поле для игры балда 5 на 5: Клетки 5 на 5 с исходным словом школа" loading="lazy"><span>Балда 5 × 5</span></a></li>
+    <li id="slova-iz-slova-klass"><a href="slova-iz-slova-klass.pdf" download><img src="slova-iz-slova-klass.webp" width="480" height="679" alt="Бланк игры слова из слова для класса: Двадцать четыре места для слов и поля очков" loading="lazy"><span>Бланк классом</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли брать Ё вместо Е?</h3>
+  <p>Да, буквы Е и Ё считаются одной буквой.</p>
+  <h3>Можно ли использовать одну букву дважды?</h3>
+  <p>Только если в исходном слове она встречается два раза.</p>
+  <h3>Почему слово не принято?</h3>
+  <p>Проверьте буквы, начальную форму существительного и игровой словарь.</p>
+  <h3>Можно ли продолжить игру завтра?</h3>
+  <p>Да, если в браузере разрешено сохранять данные сайта.</p>
+  <h3>Как повторить партию?</h3>
+  <p>Введите её номер и нажмите «Повторить».</p>
+  <h3>Что означает вопросительный знак в поиске?</h3>
+  <p>Это одна неизвестная русская буква.</p>
+  <h3>Можно ли играть без интернета?</h3>
+  <p>После загрузки страницы все игровые вычисления выполняются в браузере.</p>
+  <h2 id="istochniki">Словарь</h2>
+  <p>Собственная тематическая подборка с проверкой по орфографическому словарю Института русского языка РАН и открытым морфологическим данным OpenCorpora. Словарь не охватывает всю лексику русского языка.</p>
+<p>Часть слов взята из частотных данных FrequencyWords (автор Hermit Dave) и отобрана заново. Файл слов распространяется по лицензии CC BY-SA 4.0: <a href="/js/engine/slova-slova-license.txt">источники и условия</a>.</p>
+  <p>Рядом: <a href="../ugaday-slovo/">угадай слово из 5 букв</a>, <a href="../filvordy/">Филворды</a>, <a href="../krossvordy/">Кроссворды</a>, <a href="../rebusy/">Ребусы</a>.</p>
+  <div class="cta">
+    <p>Распечатайте листы и сыграйте на бумаге.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/slova-stranica.js"></script>
+</body>
+</html>
