@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { adres, naDiske } from '../scripts/lib/pdf-otdelno.mjs';
 import { PDFDocument } from 'pdf-lib';
 import { GLYPHS, cleanWord, wordWidth, nameSheet } from '../site/js/propisi-bukvy.js';
 import { LETTERS, plan, strokes, lengthOf } from '../scripts/lib/propisi.mjs';
@@ -47,9 +48,10 @@ test('прописи: у каждой буквы линии по порядку,
 });
 
 test('прописи: в комплектах листы А4, в тетрадке — по листу бумаги на 4 страницы', async () => {
-  const pages = async (f) => (await PDFDocument.load(readFileSync(new URL(`../site/shablony/${f}.pdf`, import.meta.url)))).getPages().map((p) => Math.round((p.getWidth() / 72) * 25.4));
+  const pages = async (f) => (await PDFDocument.load(readFileSync(naDiske(`${f}.pdf`)))).getPages().map((p) => Math.round((p.getWidth() / 72) * 25.4));
   const sets = { 'propisi/propisi-3-4-goda': 10, 'propisi/propisi-4-5-let': 10, 'propisi/propisi-5-6-let': 14, 'propisi/propisi-6-7-let': 18, 'propisi-cifry/propisi-vse-cifry': 14, 'propisi-bukvy/propisi-vse-bukvy': 34 };
   for (const [f, n] of Object.entries(sets)) {
+    if (!naDiske(`${f}.pdf`)) { assert.ok(adres(`${f}.pdf`).startsWith('../pdf/'), f); continue; } // лист во втором репозитории
     assert.deepEqual(await pages(f), Array(n).fill(210), f);
     assert.deepEqual(await pages(`${f}-tetradkoy`), Array((n + 2) / 2).fill(297), `${f}: тетрадка`);
   }

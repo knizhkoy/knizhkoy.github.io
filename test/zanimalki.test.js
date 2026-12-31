@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { ZANIMALKI, KOMPLEKTY } from '../scripts/lib/zanimalki.mjs';
-import { adres, est } from '../scripts/lib/pdf-otdelno.mjs';
+import { adres, est, naDiske } from '../scripts/lib/pdf-otdelno.mjs';
 import { PIC } from '../scripts/lib/risunki.mjs';
 import { cleanWord } from '../site/js/propisi-bukvy.js';
 
@@ -38,6 +38,6 @@ test('комплекты: файлы на месте, страниц столь�
       for (const p of [...tasks, ...keys]) assert.ok(p <= total, `${file}: нет страницы ${p}`);
       n += tasks.length + keys.length;
     }
-    assert.equal((await PDFDocument.load(readFileSync(new URL(`zadaniya/${id}.pdf`, SHABLONY)))).getPageCount(), n, id);
+    const list1 = `zadaniya/${id}.pdf`; if (naDiske(list1)) assert.equal((await PDFDocument.load(readFileSync(naDiske(list1)))).getPageCount(), n, id); else assert.ok(adres(list1).startsWith('../pdf/'), id);
   }
 });

@@ -23,7 +23,8 @@ const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'mate
   'srednie-veka-4-klass', 'sredstva-vyrazitelnosti', 'stepeni-sravneniya-prilagatelnyh', 'stili-rechi', 'strana-gorodov-4-klass', 'strany-mira-proekt', 'stroenie-atmosfery', 'stroenie-cheloveka',
   'stroenie-cvetka', 'stroenie-glaza', 'stroenie-kletki', 'stroenie-kornya', 'stroenie-lista', 'stroenie-semeni', 'stroenie-serdca', 'stroenie-steblya',
   'stroenie-uha', 'svoystva-vody', 'tipy-himicheskih-reakciy', 'tkani-rasteniy', 'umey-preduprezhdat-bolezni-3-klass', 'velikaya-otechestvennaya-voyna-4-klass', 'velikie-polkovodcy-rossii', 'vidy-skazuemyh',
-  'vodnye-bogatstva-2-klass', 'vvodnye-slova', 'vydelitelnaya-sistema', 'zapovedniki-rossii-4-klass', 'zdorovyy-obraz-zhizni-3-klass', 'zhivotnovodstvo-3-klass', 'zhizn-drevnih-slavyan-4-klass', 'zolotoe-kolco-rossii'];
+  'vodnye-bogatstva-2-klass', 'vvodnye-slova', 'vydelitelnaya-sistema', 'zapovedniki-rossii-4-klass', 'zdorovyy-obraz-zhizni-3-klass', 'zhivotnovodstvo-3-klass', 'zhizn-drevnih-slavyan-4-klass', 'zolotoe-kolco-rossii',
+  'propisi', 'propisi-bukvy', 'kartochki-dlya-detey', 'zadaniya', 'vremena-goda', 'frazeologizmy', 'raskraski-bukvy', 'batter-skvish', 'narodnye-promysly', 'predlogi', 'sochineniya', 'eda-na-angliyskom', 'lishayniki', 'chitatelskiy-dnevnik', 'paporotniki', 'glagol'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

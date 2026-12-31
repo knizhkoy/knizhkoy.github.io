@@ -198,3 +198,55 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .taymer-wide .taymer-face { min-height:95vh; display:flex; flex-direction:column; justify-content:center; box-sizing:border-box }
 .taymer-wide > :not(.taymer-face) { display:none }
 @media(max-height:450px){.taymer-wide #ta-sector {width:38px}.taymer-wide .taymer-row { margin:.25rem 0 }}
+/* Дополнительные стили страницы «Прямоугольник» (добавить в site/css/schet.css) */
+.pg-itogi { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.pg-karta { padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; text-align: center; overflow-wrap: anywhere; }
+.pg-label { display: block; font-size: .82rem; color: #555; }
+.pg-karta b { display: block; font-size: clamp(1.05rem, 4.5vw, 1.3rem); line-height: 1.25; }
+.pg-oshibka { margin: 4px 0; padding: 10px 12px; border-left: 4px solid #c4183c; background: #fde4e9; font-weight: 600; }
+.pg-nastroiki { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; }
+.sostav label.pg-gal { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.pg-gal input { width: 20px; height: 20px; flex: none; }
+.pg-perevod { margin-top: 8px; }
+.pg-perevod p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.pg-tr-usl { margin: 6px 0; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+.pg-tr-shapka { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+@media (max-width: 480px) { .pg-tr-shapka { grid-template-columns: 1fr; } }
+/* Стили страницы «Длина волны» (приставка dlvolny-). Добавить в конец site/css/schet.css. */
+.dlvolny-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dlvolny-pole { display: flex; flex-direction: column; gap: 4px; }
+.dlvolny-pole .dlvolny-row { display: flex; gap: 6px; align-items: stretch; }
+.dlvolny-pole input { flex: 1 1 auto; min-width: 0; width: 100%; box-sizing: border-box; }
+.dlvolny-pole select { flex: 0 0 auto; width: 5.2em; min-width: 0; box-sizing: border-box; }
+.dlvolny-sredy { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.article .dlvolny-sredy .btn { margin: 0; padding: 6px 10px; min-height: 40px; font-size: .92rem; }
+.dlvolny-volna { margin: 10px 0 6px; max-width: 420px; }
+.dlvolny-volna svg { width: 100%; height: auto; display: block; }
+.dlvolny-cvet { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 2px solid #121212; border-radius: 6px; font-weight: 700; margin: 6px 0; }
+.dlvolny-swatch { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid #121212; display: inline-block; flex: none; }
+.dlvolny-raduga { display: grid; grid-template-columns: repeat(7, 1fr); border: 2px solid #121212; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; height: 22px; }
+.dlvolny-shkala { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid #121212; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; font-size: .78rem; font-weight: 700; text-align: center; }
+.dlvolny-shkala span { padding: 8px 2px; border-right: 1px solid rgba(18,18,18,.25); line-height: 1.2; overflow-wrap: anywhere; }
+.dlvolny-shkala span:last-child { border-right: 0; }
+.dlvolny-itog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.dlvolny-card { padding: 8px 10px; border: 2px solid #121212; border-radius: 6px; background: #fff; }
+.dlvolny-card-lbl { font-size: .85rem; color: #555; }
+.dlvolny-card-val { font-size: 1.25rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.dlvolny-card-sub { font-size: .85rem; color: #444; overflow-wrap: anywhere; }
+.dlvolny-card.dlvolny-naiden { background: #fffdf3; border-color: #b30062; }
+.dlvolny-card.dlvolny-naiden .dlvolny-card-val { color: #b30062; }
+.dlvolny-tabl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.dlvolny-tabl th, .dlvolny-tabl td { padding: 6px 6px; overflow-wrap: normal; word-break: normal; vertical-align: middle; }
+.dlvolny-color-dot { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid #121212; vertical-align: middle; margin-right: 4px; }
+@media (max-width: 520px) {
+  .dlvolny-grid, .dlvolny-itog-grid { grid-template-columns: 1fr; }
+  .dlvolny-tabl { font-size: .78rem; line-height: 1.25; }
+  .dlvolny-tabl th, .dlvolny-tabl td { padding: 4px 3px; }
+  .dlvolny-shkala { font-size: .68rem; }
+  .dlvolny-shkala span { padding: 6px 1px; }
+}
+@media (max-width: 390px) {
+  .dlvolny-tabl { font-size: .72rem; }
+  .dlvolny-tabl th, .dlvolny-tabl td { padding: 3px 2px; }
+  .dlvolny-color-dot { width: 10px; height: 10px; margin-right: 2px; }
+}

@@ -1,0 +1,34 @@
+/* Стороны горизонта */
+#gorizont:not([data-gotovo]) { min-height: 360px; }
+.gr-top { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 16px; align-items: center; }
+#gr-kompas-box { max-width: 280px; width: 100%; margin: 0 auto; }
+.gr-kompas-svg { display: block; width: 100%; height: auto; user-select: none; }
+.gr-storona { cursor: pointer; outline: none; }
+.gr-storona:focus-visible text { text-decoration: underline; }
+.gr-strelka { transition: transform .2s ease; }
+.gr-pole { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 10px; align-items: end; }
+.gr-pole label { min-width: 0; }
+.gr-pole input, .gr-pole select { min-width: 0; }
+.gr-glavnoe { font-size: 1.15em; }
+.gr-pov-setka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr)); gap: 8px 12px; }
+.gr-pov-setka span { display: block; font-size: .88em; color: #555; }
+.gr-sun-itog { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 12px; }
+.gr-sun-itog .sostav-otvet { margin: 0; }
+.gr-sun-svg { display: block; width: 140px; height: 140px; }
+.gr-tabl { overflow-x: auto; }
+.gr-tabl table { background: #fff; }
+.gr-plan-svg { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
+#tr-schet { margin: 12px 0 6px; font-weight: 700; text-align: center; }
+#tr-pole { padding: 12px 8px; background: #fffdf3; border-radius: 4px; text-align: center; font-size: 1.05em; }
+#tr-vopros { margin: 10px 0 8px; font-weight: 600; }
+#tr-varianty { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+#tr-varianty .btn { margin: 0; }
+#tr-otvet { min-height: 1.5em; margin: 6px 0 10px; font-weight: 600; }
+#tr-otvet.net { color: #c4183c; }
+#tr-otvet.da { color: #1d7a37; }
+#tr-itog { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid #ffd200; background: #fffdf3; }
+@media (max-width: 640px) {
+  .gr-top { grid-template-columns: 1fr; }
+  .gr-sun-itog { grid-template-columns: 1fr; justify-items: center; }
+  .gr-sun-itog .sostav-otvet { width: 100%; box-sizing: border-box; }
+}

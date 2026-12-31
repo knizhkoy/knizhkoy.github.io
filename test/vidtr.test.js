@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {poStorona,poUglam,risunok,vpisat,FIGURY,varianty,vzyat,schetTreugolnikov} from '../site/js/engine/vidtr.js';
+import {OPREDELI,RASKRASKA,NACHERTI,UGLY,GOLOVOLOMKI} from '../site/js/engine/vidtr-slova.js';
+const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,`${x} != ${y}`);
+test('Стороны 3, 4, 5',()=>{const r=poStorona(3,4,5); assert.equal(r.perimetr,'12');assert.equal(r.vidUgly,'прямоугольный');assert.equal(r.vidStorony,'разносторонний');near(r.ugly[0],Math.asin(.6)*180/Math.PI);near(r.ugly[2],90);});
+test('Три и две одинаковые стороны',()=>{for(const [xs,s,u] of [[[4,4,4],'равносторонний','остроугольный'],[[5,5,6],'равнобедренный','остроугольный'],[[3,3,5],'равнобедренный','тупоугольный']]){const r=poStorona(...xs);assert.equal(r.vidStorony,s);assert.equal(r.vidUgly,u);if(xs[0]===xs[2])assert.deepEqual(r.ugly,[60,60,60]);}});
+test('Неравенство треугольника и ошибочный ввод',()=>{for(const xs of [[2,3,5],[2,3,6],[0,2,2],[-1,4,4],['1/0',4,4],['',2,2],['abc',3,3],['1234567890123',2,2]])assert.equal(poStorona(...xs).ok,false,xs.join(';'));});
+test('Дробные стороны',()=>{const r=poStorona('1/2','0,5','0,6');assert.equal(r.perimetr,'1,6');assert.equal(r.vidStorony,'равнобедренный');});
+test('Очень тонкий треугольник',()=>{const r=poStorona('999999999999','999999999999','0,000000000001');assert.equal(r.ok,true);assert.ok(r.ugly.every(v=>v>0&&Number.isFinite(v)));assert.ok(!/NaN|Infinity/.test(risunok(r)));});
+test('Прямоугольный равнобедренный по углам',()=>{const r=poUglam(45,45);assert.deepEqual(r.ugly,[45,45,90]);assert.equal(r.perimetr,null);assert.equal(r.vidStorony,'равнобедренный');assert.equal(r.vidUgly,'прямоугольный');});
+test('Дробные углы, неверные углы',()=>{const r=poUglam('30,5','1/2');assert.equal(r.tochU[2],'149');assert.equal(r.vidUgly,'тупоугольный');for(const xs of [[90,90],[110,71],[-1,40],[0,70],['',10]])assert.equal(poUglam(...xs).ok,false);});
+test('Все фигуры: расстояния и классы',()=>{for(const xs of [...FIGURY,...OPREDELI,...RASKRASKA,...NACHERTI]){const r=poStorona(...xs);assert.equal(r.ok,true);const s=[...xs].sort((a,b)=>a-b),k=s[2]**2-s[0]**2-s[1]**2;assert.equal(r.vidUgly,k>0?'тупоугольный':k===0?'прямоугольный':'остроугольный');r.P.forEach((_,i)=>{const a=r.P[(i+1)%3],b=r.P[(i+2)%3];near(Math.hypot(a[0]-b[0],a[1]-b[1]),xs[i]);});near(r.ugly.reduce((s,u)=>s+u,0),180);assert.ok(vpisat(r.P,0,0,320,200,26).every(([x,y])=>x>=25.99&&x<=294.01&&y>=25.99&&y<=174.01));}});
+test('Задания на третий угол',()=>{for(const [a,b] of UGLY)assert.equal(Number(poUglam(a,b).tochU[2]),180-a-b);});
+test('Тренажёр: один правильный ответ, без повторов',()=>{for(const mode of ['vse','ugly','storony']){const q=vzyat(mode,10,()=>.17);assert.equal(q.length,10);assert.equal(new Set(q.map(x=>x.i)).size,10);for(const x of q){const v=varianty(x,()=>.7);assert.equal(v.length,3);assert.equal(v.filter(t=>t.verno).length,1);assert.equal(v.find(t=>t.verno).t,x.tip==='ugly'?x.r.vidUgly:x.r.vidStorony);}}});
+test('Головоломки: 6 пар лучей; 10 пар на двух уровнях; 1 большой + 6 половинок + 9 с центром',()=>assert.deepEqual(GOLOVOLOMKI.map(q=>schetTreugolnikov(q).length),[6,20,16]));

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прямоугольник: площадь, периметр, диагональ и стороны | Книжкой</title>
+<meta name="description" content="Как найти площадь, периметр, стороны и диагональ прямоугольника. Введите две величины и увидите решение с чертежом. Задачи для 2–8 класса и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/pryamougolnik/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/pryamougolnik/">
+<meta property="og:title" content="Прямоугольник: площадь, периметр, диагональ и стороны">
+<meta property="og:description" content="Как найти площадь, периметр, стороны и диагональ прямоугольника. Введите две величины и увидите решение с чертежом. Задачи для 2–8 класса и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-pryamougolnik.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Прямоугольник: площадь, периметр, диагональ и стороны","item":"https://xn--f1adebcpk.xn--p1ai/shablony/pryamougolnik/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Прямоугольник: площадь, периметр, диагональ и стороны</h1>
+  <p>Введите любые две величины – увидите остальные, решение по шагам и чертёж. Для 2–4 класса поставьте галочку: числа будут целыми, а площадь видна по клеткам.</p>
+  <p class="sk-formula">S = a · b &nbsp;&nbsp; P = 2 · (a + b) &nbsp;&nbsp; d = √(a² + b²)</p>
+  <p>Сразу к нужному: <a href="#reshatel">решатель</a>, <a href="#trenazher">проверить себя</a>, <a href="#formuly">формулы</a>, <a href="#svoystva">свойства</a>, <a href="#storona">как найти сторону</a>, <a href="#diagonal">диагональ</a>, <a href="#edinicy">единицы площади</a>, <a href="#sostavnaya">составная фигура</a>, <a href="#listy">листы А4</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="pryam4">
+  <h2 id="reshatel">Найти стороны, площадь, периметр и диагональ</h2>
+  <div class="sostav">
+    <div class="sk-dva">
+      <label>Первая величина <select id="pg-k1"><option value="a" selected>Длина a</option><option value="b">Ширина b</option><option value="P">Периметр P</option><option value="S">Площадь S</option><option value="d">Диагональ d</option></select></label>
+      <label>Значение <input id="pg-v1" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="8" inputmode="decimal"></label>
+    </div>
+    <div class="sk-dva">
+      <label>Вторая величина <select id="pg-k2"><option value="a">Длина a</option><option value="b" selected>Ширина b</option><option value="P">Периметр P</option><option value="S">Площадь S</option><option value="d">Диагональ d</option></select></label>
+      <label>Значение <input id="pg-v2" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6" inputmode="decimal"></label>
+    </div>
+    <div class="pg-nastroiki">
+      <label>Единицы <select id="pg-ed"><option value="mm">мм</option><option value="cm" selected>см</option><option value="dm">дм</option><option value="m">м</option></select></label>
+      <label class="pg-gal"><input id="pg-nach" type="checkbox"> 2–4 класс (целые числа, клетки)</label>
+    </div>
+    <div class="sk-primery" id="pg-primery">
+      <button type="button" class="btn" data-p="a|8|b|6|cm">a = 8, b = 6</button>
+      <button type="button" class="btn" data-p="P|20|S|24|m">P = 20, S = 24</button>
+      <button type="button" class="btn" data-p="a|5|d|13|cm">a = 5, d = 13</button>
+    </div>
+    <div id="pg-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="trenazher">Проверьте себя</h2>
+  <p>Выберите тему и число вопросов. После ошибки появится подсказка.</p>
+  <div class="sostav">
+    <div class="pg-tr-shapka">
+      <label>Тема <select id="tr-nabor"><option value="vse" selected>Всё вперемешку</option><option value="perim">Периметр</option><option value="ploshch">Площадь</option><option value="storonaS">Сторона по площади</option><option value="storonaP">Сторона по периметру</option><option value="diag">Диагональ</option><option value="edinicy">Единицы площади</option><option value="kvadrat">Квадрат</option><option value="zadachi">Задачи из жизни</option></select></label>
+      <label>Вопросов <select id="tr-skolko"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select></label>
+    </div>
+    <p id="tr-schet" role="status"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+  </div>
+
+  <h2 id="formuly">Все формулы прямоугольника</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets sk-formuly">
+    <thead><tr><th>Что ищем</th><th>Что известно</th><th>Формула</th></tr></thead>
+    <tbody>
+      <tr><td>Площадь S</td><td>Стороны a и b</td><td>S = a · b</td></tr>
+      <tr><td>Периметр P</td><td>Стороны a и b</td><td>P = 2 · (a + b)</td></tr>
+      <tr><td>Сторона a</td><td>Площадь S и сторона b</td><td>a = S : b</td></tr>
+      <tr><td>Сторона a</td><td>Периметр P и сторона b</td><td>a = P : 2 − b</td></tr>
+      <tr><td>Диагональ d</td><td>Стороны a и b</td><td>d = √(a² + b²)</td></tr>
+      <tr><td>Сторона a</td><td>Диагональ d и сторона b</td><td>a = √(d² − b²)</td></tr>
+      <tr><td>Стороны a и b</td><td>Периметр P и площадь S</td><td>a + b = P : 2, a · b = S</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="svoystva">Что такое прямоугольник и его свойства</h2>
+  <p>Прямоугольник – это четырёхугольник, у которого все четыре угла прямые (по 90°). В тетради его удобно чертить по линиям клеток.</p>
+  <ul>
+    <li>Противоположные стороны равны и параллельны: верхняя равна нижней, левая равна правой.</li>
+    <li>Две соседние стороны называют длиной (a) и шириной (b).</li>
+    <li>Диагонали соединяют противоположные углы. Они равны между собой и точкой пересечения делятся пополам.</li>
+    <li>Каждая диагональ делит прямоугольник на два равных прямоугольных треугольника.</li>
+  </ul>
+
+  <h2 id="ploshchad">Площадь прямоугольника</h2>
+  <p>Площадь показывает, сколько единичных квадратов помещается внутри фигуры. Чтобы её найти, умножьте длину на ширину. Обе стороны должны быть в одних и тех же единицах.</p>
+  <p class="sk-formula">S = a · b</p>
+  <p>Например, у прямоугольника со сторонами 8 см и 6 см площадь равна 8 · 6 = 48 см². Если включить режим «2–4 класс», на рисунке будут видны все 48 клеток: 6 рядов по 8 клеток.</p>
+
+  <h2 id="perimetr">Периметр прямоугольника</h2>
+  <p>Периметр – это сумма длин всех четырёх сторон. Поскольку противоположные стороны равны, достаточно сложить длину и ширину, а потом умножить на 2.</p>
+  <p class="sk-formula">P = a + b + a + b = 2 · (a + b)</p>
+  <p>Для прямоугольника 8 см на 6 см периметр равен 2 · (8 + 6) = 2 · 14 = 28 см. Периметр измеряется в обычных единицах длины (мм, см, дм, м), а не в квадратных.</p>
+
+  <h2 id="storona">Как найти сторону прямоугольника</h2>
+  <p>Если известна площадь и одна сторона, разделите площадь на эту сторону. Если дан периметр, сначала найдите полупериметр P : 2, а затем вычтите известную сторону.</p>
+  <ol>
+    <li>По площади: S = 48 см², a = 8 см → b = 48 : 8 = 6 см.</li>
+    <li>По периметру: P = 28 см, a = 8 см → P : 2 = 14 см, b = 14 − 8 = 6 см.</li>
+    <li>По периметру и площади: P = 20 м, S = 24 м² → ищем два числа с суммой 20 : 2 = 10 и произведением 24. Подходят 6 и 4 (6 + 4 = 10, 6 · 4 = 24).</li>
+  </ol>
+  <p>Не для любых P и S существует прямоугольник. При сумме сторон p = P : 2 самая большая возможная площадь бывает у квадрата: (p : 2)². Если площадь больше этого числа, такого прямоугольника нет.</p>
+
+  <h2 id="diagonal">Диагональ прямоугольника</h2>
+  <p>Диагональ вместе с двумя сторонами образует прямоугольный треугольник. Поэтому длину диагонали находят по теореме Пифагора (7–8 класс).</p>
+  <p class="sk-formula">d = √(a² + b²)</p>
+  <p>Например, если a = 8 см и b = 6 см, то d = √(8² + 6²) = √(64 + 36) = √100 = 10 см. Если известна диагональ и одна сторона, вторую находят вычитанием квадратов: b = √(d² − a²).</p>
+
+  <h2 id="kvadrat">Квадрат – тоже прямоугольник</h2>
+  <p>У квадрата все четыре угла прямые, как у любого прямоугольника, а ещё все стороны равны (a = b). Поэтому для него подходят все формулы прямоугольника, только они становятся короче.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Величина</th><th>Прямоугольник</th><th>Квадрат (a = b)</th></tr></thead>
+    <tbody>
+      <tr><td>Периметр</td><td>2 · (a + b)</td><td>4 · a</td></tr>
+      <tr><td>Площадь</td><td>a · b</td><td>a²</td></tr>
+      <tr><td>Диагональ</td><td>√(a² + b²)</td><td>a · √2 ≈ 1,41 · a</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="edinicy">Единицы площади</h2>
+  <p>При переходе к следующей единице длины число меняется в 10 раз, а для площади – в 10 · 10 = 100 раз. Поэтому 1 м² = 100 дм² = 10 000 см².</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Единица</th><th>В меньших единицах</th><th>Как получить</th></tr></thead>
+    <tbody>
+      <tr><td>1 см²</td><td>100 мм²</td><td>10 мм · 10 мм</td></tr>
+      <tr><td>1 дм²</td><td>100 см²</td><td>10 см · 10 см</td></tr>
+      <tr><td>1 м²</td><td>100 дм²</td><td>10 дм · 10 дм</td></tr>
+      <tr><td>1 м²</td><td>10 000 см²</td><td>100 см · 100 см</td></tr>
+      <tr><td>1 м²</td><td>1 000 000 мм²</td><td>1000 мм · 1000 мм</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="sostavnaya">Составная фигура из двух прямоугольников</h2>
+  <p>Чтобы найти площадь Г-образной или ступенчатой фигуры, её можно мысленно разрезать на два обычных прямоугольника и сложить их площади. Второй способ – достроить до большого прямоугольника и вычесть пустой кусок.</p>
+  <p>Пусть общая ширина площадки 10 м, общая высота 6 м, а в углу вырезан прямоугольник 6 м на 3 м. Тогда площадь равна 10 · 6 − 6 · 3 = 60 − 18 = 42 м². Периметр такой Г-образной фигуры совпадает с периметром большого прямоугольника: 2 · (10 + 6) = 32 м.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Умножают длину в метрах на ширину в сантиметрах. Сначала переведите обе стороны в одну единицу.</li>
+    <li>Вычитают известную сторону из всего периметра вместо полупериметра. Нужно P : 2 − a, а не P − a.</li>
+    <li>Путают периметр и площадь: для забора вокруг участка ищут периметр, для ковра и плитки – площадь.</li>
+    <li>Записывают площадь в сантиметрах без квадрата. Правильно: 48 см².</li>
+    <li>При поиске диагонали складывают стороны вместо их квадратов: для 3 см и 4 см диагональ 5 см, а не 7 см.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати А4</h2>
+  <p>Распечатайте памятку со всеми формулами или наборы заданий для работы в тетради. Ко всем заданиям есть листы с ответами.</p>
+  <!-- kletki:pryamougolnik -->
+  <!-- /kletki:pryamougolnik -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чем отличаются периметр и площадь?</h3>
+  <p>Периметр – это длина границы фигуры (измеряется в см, м). Площадь – это место внутри фигуры (измеряется в см², м²).</p>
+  <h3>Можно ли найти стороны, если известен только периметр?</h3>
+  <p>Нет. Например, периметр 20 см бывает у прямоугольников 9 × 1, 8 × 2, 7 × 3, 6 × 4 и у квадрата 5 × 5. Нужна вторая величина.</p>
+  <h3>Как найти сторону, если даны периметр и площадь?</h3>
+  <p>Разделите периметр на 2 – получите сумму сторон. Затем подберите два числа с этой суммой и произведением, равным площади.</p>
+  <h3>Равны ли диагонали любого прямоугольника?</h3>
+  <p>Да. Обе диагонали прямоугольника имеют одинаковую длину и делятся точкой пересечения пополам.</p>
+  <h3>Почему 1 м² равен 10 000 см², а не 100 см²?</h3>
+  <p>В 1 метре 100 сантиметров. Квадрат 1 м × 1 м вмещает 100 рядов по 100 квадратных сантиметров: 100 · 100 = 10 000 см².</p>
+  <h3>У какого прямоугольника самая большая площадь?</h3>
+  <p>Если периметр один и тот же, самая большая площадь у квадрата.</p>
+
+  <p>Рядом: <a href="../perimetr-i-ploshchad/">периметр и площадь разных фигур</a>, <a href="../ploshchad-trapecii/">площадь трапеции</a>, <a href="../ploshchad-treugolnika/">площадь треугольника</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>, <a href="../edinicy-izmereniya/">единицы измерения</a>.</p>
+
+  <div class="cta">
+    <p>Отправьте страницу одноклассникам: пригодится перед контрольной.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/pryam4-stranica.js"></script>
+</body>
+</html>

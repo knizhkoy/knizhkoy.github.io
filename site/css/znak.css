@@ -1,0 +1,15 @@
+#myagkiy:not([data-gotovo]) { min-height: 320px; }
+#myagkiy .sostav, #myagkiy .zn-controls > label { min-width: 0; }
+#myagkiy .zn-controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,136px),1fr)); }
+#myagkiy select, #myagkiy input { min-height: 44px; max-width: 100%; box-sizing: border-box; }
+#myagkiy .zn-big, #myagkiy .zn-pole { font-size: 1.55rem; line-height: 1.3; overflow-wrap: anywhere; }
+#myagkiy .zn-big { margin: .3em 0; }
+#myagkiy .zn-letter { text-decoration: underline; text-underline-offset: .14em; }
+#myagkiy #zn-result { overflow-wrap: anywhere; }
+#myagkiy #tr-varianty { display: flex; flex-wrap: wrap; gap: 8px; }
+#myagkiy #tr-varianty[hidden] { display: none; }
+#myagkiy #tr-varianty button { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.article .zn-wrap { overflow-x: auto; }
+.article .zn-slovar { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 10px 20px; }
+.article .zn-slovar table { width: 100%; margin: 0; }
+.article .zn-slovar h4 { margin-top: .5em; }
