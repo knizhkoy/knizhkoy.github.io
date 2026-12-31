@@ -250,3 +250,55 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
   .dlvolny-tabl th, .dlvolny-tabl td { padding: 3px 2px; }
   .dlvolny-color-dot { width: 10px; height: 10px; margin-right: 2px; }
 }
+/* Дополнительные стили страницы «Теорема синусов» (приставка teorsin-) */
+.teorsin-kartochka { padding: 10px 0; }
+.teorsin-kartochka + .teorsin-kartochka { border-top: 2px dashed #c8c2b2; margin-top: 10px; padding-top: 14px; }
+.teorsin-podzag { margin: 0 0 6px; font-size: 1.05rem; color: #b30062; }
+.teorsin-itogo-dop { margin: 4px 0; font-size: 1rem; overflow-wrap: anywhere; }
+.teorsin-dva-info { margin: 0 0 8px; padding: 8px 12px; border-left: 4px solid #b30062; background: #fff3c9; }
+.teorsin-oshibka { margin: 0; color: #b00020; font-weight: 600; }
+.teorsin-vopros-t { margin: 0 0 6px; font-size: 1.08rem; font-weight: 600; }
+.teorsin-tab-uzk { width: 100%; border-collapse: collapse; table-layout: auto; }
+.teorsin-tab-uzk th, .teorsin-tab-uzk td { padding: 5px 6px; font-size: .92rem; text-align: center; }
+@media (max-width: 420px) {
+  .teorsin-tab-uzk th, .teorsin-tab-uzk td { padding: 4px 3px; font-size: .82rem; }
+  .sk-formula { font-size: 1.05rem; padding: 8px 10px; overflow-wrap: anywhere; }
+  #teorsin .sk-itogo b { font-size: 1.15rem; }
+  #teorsin #tr-varianty { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  #teorsin #tr-varianty .btn { width: 100%; text-align: left; }
+}
+/* Стили страницы «Давление» (приставка davl-) */
+.davl-vkladki { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.article .davl-vkladki .btn { margin: 0; padding: 7px 12px; min-height: 44px; font-weight: 700; }
+.davl-vkladki .btn[aria-pressed="true"] { background: #ffe27a; border-color: #121212; }
+.davl-pole-ryad { display: flex; gap: 6px; align-items: stretch; }
+.davl-pole-ryad input { flex: 1 1 auto; min-width: 0; }
+.davl-pole-ryad select { flex: 0 0 auto; width: auto; max-width: 112px; }
+.davl-g { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 10px 0 0; }
+.davl-g label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-weight: 600; }
+.davl-g input[type="radio"] { width: 18px; height: 18px; margin: 0; }
+.davl-svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 4px auto; }
+.davl-ed { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; margin: 10px 0; }
+.davl-ed span { padding: 6px 8px; border: 1.5px solid #d9d0b8; border-radius: 4px; background: #fffdf6; font-size: .95rem; overflow-wrap: anywhere; }
+.davl-ed b { display: block; font-size: 1.02rem; }
+.davl-tabl th, .davl-tabl td { padding: 6px 7px; font-size: .94rem; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .davl-tabl th, .davl-tabl td { padding: 5px 5px; font-size: .85rem; }
+  .davl-pole-ryad { gap: 4px; }
+  .davl-pole-ryad select { max-width: 96px; font-size: .9rem; }
+}
+.davl-sravn { width: 100%; max-width: 320px; height: auto; display: block; margin: 6px auto; }
+/* Стили страницы «Модуль числа» */
+.md-os svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 10px 0 6px; }
+.md-grafik { margin: 12px 0; }
+.md-grafik svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
+.md-tabl td, .md-tabl th { white-space: normal; word-break: normal; overflow-wrap: normal; }
+.md-tabl { min-width: 300px; }
+.md-tabl td:nth-child(2), .md-tabl th:nth-child(2) { white-space: nowrap; }
+.md-urav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+.md-urav-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+.sostav .md-urav label, .sostav .md-urav-4 label { display: flex; flex-direction: column; justify-content: end; }
+.sostav .md-urav input, .sostav .md-urav-4 input, .sostav .md-urav-4 select { width: 100%; box-sizing: border-box; }
+.md-usl { font-size: 1.35rem; font-weight: 700; margin: 6px 0; }
+.md-res { font-weight: 700; color: #b30062; }
+@media (min-width: 640px) { .md-urav-4 { grid-template-columns: repeat(4, 1fr); } }

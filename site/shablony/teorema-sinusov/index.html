@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теорема синусов: формула, примеры и решение треугольников | Книжкой</title>
+<meta name="description" content="Теорема синусов: формула, доказательство, два решения и радиус R. Треугольник по шагам с чертежом, 64 вопроса с ответами и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/teorema-sinusov/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/teorema-sinusov/">
+<meta property="og:title" content="Теорема синусов: формула, примеры и решение треугольников">
+<meta property="og:description" content="Теорема синусов: формула, доказательство, два решения и радиус R. Треугольник по шагам с чертежом, 64 вопроса с ответами и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-teorema-sinusov.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Теорема синусов: формула, примеры и решение треугольников","item":"https://xn--f1adebcpk.xn--p1ai/shablony/teorema-sinusov/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Теорема синусов: формула, примеры и решение треугольников</h1>
+
+  <p>Введите сторону, противолежащий ей угол и ещё одну сторону или угол. Страница сразу найдёт все стороны, углы, радиус описанной окружности R, площадь и покажет решение по шагам.</p>
+
+  <p class="sk-formula">a : sin A = b : sin B = c : sin C = 2R</p>
+
+  <p>Сразу к нужному: <a href="#reshatel">решатель</a>, <a href="#trenazher">проверить себя</a>, <a href="#formulirovka">формула</a>, <a href="#dokazatelstvo">доказательство</a>, <a href="#radius-2r">теорема с 2R</a>, <a href="#sravnenie">синусы или косинусы</a>, <a href="#dva-resheniya">два решения</a>, <a href="#po-shagam">по шагам</a>, <a href="#oshibki">где ошибаются</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="teorsin">
+  <h2 id="reshatel">Решатель треугольника по теореме синусов</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Что известно <select id="sn-tip"><option value="saa" selected>сторона a, угол A и угол B</option><option value="ssa">сторона a, угол A и сторона b</option></select></label><label>Сторона a <input id="sn-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label></div>
+    <div class="sk-polya sk-p2"><label>Угол A, ° <input id="sn-A" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30"></label><div id="sn-pole-b" hidden><label>Сторона b <input id="sn-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label></div><div id="sn-pole-B"><label>Угол B, ° <input id="sn-B" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="45"></label></div></div>
+    <label class="sl-gal"><input id="sn-krug" type="checkbox"> Показать описанную окружность</label>
+    <div class="sk-primery" id="sn-primery"><button type="button" class="btn" data-tip="saa" data-a="10" data-ugol="30" data-ub="45">30° и 45°</button><button type="button" class="btn" data-tip="ssa" data-a="7" data-ugol="30" data-b="10">2 решения</button><button type="button" class="btn" data-tip="ssa" data-a="5" data-ugol="30" data-b="10">1 решение (90°)</button><button type="button" class="btn" data-tip="ssa" data-a="4" data-ugol="30" data-b="10">Нет решения</button></div>
+    <div id="sn-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <p><span class="hint">Дроби можно писать через запятую (7,5) или через «/» (15/2). Введённые числа никуда не отправляются.</span></p>
+
+  <h2 id="trenazher">Проверьте себя</h2>
+  <p>Выберите тему и число заданий. После каждого ответа появится разбор.</p>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Тема <select id="tr-nabor"><option value="vse">Всё вперемешку</option><option value="formula">Какая формула подходит</option><option value="storona">Найти сторону</option><option value="ugol">Найти угол</option><option value="radius">Радиус описанной окружности</option><option value="vybor">Синусы или косинусы</option><option value="oge">Задачи вида ОГЭ № 15</option></select></label><label>Сколько заданий <select id="tr-skolko"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label></div>
+    <p id="tr-schet" class="sk-schet" role="status"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros" class="sk-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" class="sk-itog" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+  </div>
+
+  <h2 id="formulirovka">Формулировка и формула</h2>
+  <p>Стороны треугольника пропорциональны синусам противолежащих углов. Напротив стороны a лежит угол A; напротив b лежит угол B; напротив c лежит угол C.</p>
+  <p class="sk-formula">a : sin A = b : sin B = c : sin C</p>
+  <p>Из этой записи удобно выражать любую сторону или синус угла: b = a · sin B : sin A; sin B = b · sin A : a.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Углы</th><th>Синус</th></tr></thead>
+    <tbody>
+      <tr><td>30° и 150°</td><td>1/2</td></tr>
+      <tr><td>45° и 135°</td><td>√2/2</td></tr>
+      <tr><td>60° и 120°</td><td>√3/2</td></tr>
+      <tr><td>90°</td><td>1</td></tr>
+    </tbody>
+  </table></div>
+  <p>Запомните полезное правило: синусы смежных углов равны. Поэтому sin 120° = sin 60° = √3/2; sin 135° = sin 45° = √2/2; sin 150° = sin 30° = 1/2.</p>
+
+  <h2 id="dokazatelstvo">Доказательство коротко через площадь</h2>
+  <p>Площадь любого треугольника равна половине произведения двух сторон на синус угла между ними. Запишем её тремя способами:</p>
+  <p class="sk-formula">S = a · b · sin C : 2 = b · c · sin A : 2 = a · c · sin B : 2</p>
+  <ol>
+    <li>Разделим все части на положительное число a · b · c : 2.</li>
+    <li>В первой дроби сократятся a и b, останется sin C : c.</li>
+    <li>Во второй и третьей получатся sin A : a и sin B : b.</li>
+    <li>Перевернём дроби и получим a : sin A = b : sin B = c : sin C.</li>
+  </ol>
+
+  <h2 id="radius-2r">Расширенная теорема синусов с 2R</h2>
+  <p>Если около треугольника описать окружность радиуса R, то отношение стороны к синусу противолежащего угла всегда равно её диаметру 2R.</p>
+  <p class="sk-formula">a : sin A = b : sin B = c : sin C = 2R</p>
+<svg viewBox="0 0 100 100" role="img" aria-label="Треугольник ABC, вписанный в окружность радиуса R" style="display:block;width:100%;max-width:249.60000000000002px;margin:8px auto"><circle cx="50" cy="50" r="34" fill="none" stroke="#2a5db0" stroke-width="0.8"/><path d="M19.2 64.4L47.0 16.1L80.8 64.4Z" fill="#fff3c9" fill-opacity="0.7" stroke="#222" stroke-width="0.9" stroke-linejoin="round"/><line x1="50" y1="50" x2="80.8" y2="64.4" stroke="#b30062" stroke-width="0.75" stroke-dasharray="2 1.5"/><circle cx="50" cy="50" r="1.2" fill="#b30062"/><text x="45.8" y="51.4" font-size="4.6" font-weight="700" fill="#b30062" text-anchor="middle">O</text><text x="67.4" y="54.6" font-size="4.6" font-weight="700" fill="#b30062" text-anchor="middle">R</text><text x="14.0" y="66.9" font-size="5" font-weight="700" fill="#222" text-anchor="middle">A</text><text x="47.0" y="11.6" font-size="5" font-weight="700" fill="#222" text-anchor="middle">B</text><text x="86.0" y="66.9" font-size="5" font-weight="700" fill="#222" text-anchor="middle">C</text></svg>
+  <p>Например, если a = 12 и ∠A = 30°, то 2R = 12 : (1/2) = 24; значит R = 12. В прямоугольном треугольнике sin 90° = 1, поэтому гипотенуза равна диаметру 2R.</p>
+
+  <h2 id="sravnenie">Когда применять синусы, а когда косинусы</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets teorsin-tab-uzk">
+    <thead><tr><th>Что известно</th><th>Что выбрать</th><th>Зачем</th></tr></thead>
+    <tbody>
+      <tr><td>Два угла и одна сторона</td><td>Синусы</td><td>Найти третий угол и стороны</td></tr>
+      <tr><td>Сторона, противолежащий угол и вторая сторона</td><td>Синусы</td><td>Найти второй угол (проверь 2 решения)</td></tr>
+      <tr><td>Сторона, противолежащий угол и R</td><td>Синусы (2R)</td><td>Найти радиус или диаметр</td></tr>
+      <tr><td>Две стороны и угол между ними</td><td>Косинусы</td><td>Найти третью сторону</td></tr>
+      <tr><td>Три стороны</td><td>Косинусы</td><td>Найти любой угол</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="dva-resheniya">Когда получаются два решения</h2>
+  <p>Если известны две стороны a, b и острый угол A напротив стороны a, проверьте высоту h = b · sin A. Когда h < a < b, сторона a может повернуться внутрь или наружу – выходят два разных треугольника.</p>
+  <p>Разберём числа: a = 7; b = 10; ∠A = 30°. Высота h = 10 · 1/2 = 5. Так как 5 < 7 < 10, подходят оба варианта:</p>
+  <ul>
+    <li>Первый треугольник: ∠B ≈ 45,6°; ∠C ≈ 104,4°; c ≈ 13,56.</li>
+    <li>Второй треугольник: ∠B ≈ 134,4°; ∠C ≈ 15,6°; c ≈ 3,76.</li>
+  </ul>
+  <p>Если a < h, треугольника нет. Если a = h, угол B прямой (одно решение). Если a ≥ b или угол A тупой при a > b, решение тоже одно.</p>
+
+  <h2 id="po-shagam">Решение треугольников по шагам</h2>
+  <ol>
+    <li>Проверьте, есть ли пара «сторона – противолежащий угол». Если даны два угла, сначала найдите третий через 180°.</li>
+    <li>Найдите диаметр описанной окружности: 2R = a : sin A; затем R.</li>
+    <li>Найдите недостающие стороны по формулам b = 2R · sin B; c = 2R · sin C.</li>
+    <li>Если искали угол через синус, проверьте второй вариант 180° − B и убедитесь, что сумма углов меньше 180°.</li>
+    <li>По желанию вычислите площадь: S = a · b · sin C : 2.</li>
+  </ol>
+  <p>Разбор для a = 10; ∠A = 30°; ∠B = 45°: ∠C = 180° − 30° − 45° = 105°; 2R = 10 : (1/2) = 20; b = 20 · √2/2 ≈ 14,14; c ≈ 19,32; R = 10; S ≈ 68,3.</p>
+<svg viewBox="-6 -4 112 72" role="img" aria-label="Треугольник ABC: стороны 10; 14,1; 19,3, углы 30°; 45°; 105°" style="display:block;width:100%;max-width:340px;margin:8px auto"><circle cx="44.64" cy="19.72" r="41.41" fill="none" stroke="#2a5db0" stroke-width="0.4" stroke-dasharray="1.5 1.2"/><circle cx="44.64" cy="19.72" r="0.8" fill="#2a5db0"/><path d="M15.36 49.00L84.64 9.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M84.64 9.00L73.92 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.36 49.00L73.92 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#222222" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M20.76 49.00L20.76 48.80L20.74 48.60L20.73 48.40L20.70 48.20L20.66 48.00L20.62 47.80L20.57 47.60L20.52 47.41L20.46 47.22L20.39 47.03L20.31 46.84L20.22 46.66L20.13 46.48L20.04 46.30" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="35.354" y="45.262" font-size="4.5" textLength="7.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">30°</text><path d="M79.96 11.70L80.12 11.96L80.30 12.21L80.48 12.45L80.68 12.67L80.89 12.89L81.12 13.09L81.35 13.28L81.60 13.46L81.85 13.63L82.12 13.77L82.39 13.91L82.67 14.03L82.95 14.13L83.24 14.22" transform="translate(0 0) scale(1)" fill="none" stroke="#1565c0" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="74.438" y="23.917" font-size="4.5" textLength="7.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#1565c0">45°</text><path d="M75.32 43.78L74.63 43.65L73.92 43.60L73.22 43.65L72.53 43.78L71.86 44.01L71.22 44.32L70.64 44.72L70.10 45.18L69.64 45.71L69.25 46.30L68.93 46.93L68.71 47.60L68.57 48.30L68.52 49.00" transform="translate(0 0) scale(1)" fill="none" stroke="#b30062" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/><text x="67.244" y="41.915" font-size="4.5" textLength="9.621" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#b30062">105°</text><text x="10.859" y="52.62" font-size="4.5" textLength="2.723" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">A</text><text x="88.641" y="6.02" font-size="4.5" textLength="2.66" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">B</text><text x="78.423" y="52.62" font-size="4.5" textLength="2.516" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-weight="700" fill="#222222">C</text><text x="83.7" y="31.6" font-size="3.9" font-weight="700" fill="#222" text-anchor="middle">a=10</text><text x="44.6" y="55.0" font-size="3.9" font-weight="700" fill="#222" text-anchor="middle">b=14,1</text><text x="47.7" y="26.4" font-size="3.9" font-weight="700" fill="#222" text-anchor="middle">c=19,3</text></svg>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Берут прилежащий угол вместо противолежащего. В формуле всегда пара a и ∠A.</li>
+    <li>Умножают сторону на синус вместо деления: пишут 2R = a · sin A вместо a : sin A.</li>
+    <li>Забывают про второе решение с тупым углом B₂ = 180° − B₁.</li>
+    <li>Не замечают, что sin B > 1 – тогда треугольника не существует.</li>
+    <li>Путают радиус R и диаметр 2R в задачах ОГЭ № 15.</li>
+  </ul>
+
+  <h2 id="listy">Листы А4 для печати</h2>
+  <p>Шесть наборов: памятка, таблица синусов частых углов и четыре листа с заданиями и ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="teorema-sinusov-pamyatka"><a href="teorema-sinusov-pamyatka.pdf" download><img src="teorema-sinusov-pamyatka.webp" width="480" height="679" alt="Теорема синусов: памятка: формула, 2R, два решения и чертёж с описанной окружностью" loading="lazy"><span>Памятка с формулами и окружностью</span></a></li>
+    <li id="teorema-sinusov-tablica"><a href="teorema-sinusov-tablica.pdf" download><img src="teorema-sinusov-tablica.webp" width="480" height="679" alt="Таблица синусов частых углов: таблица синусов от 15° до 150° с точными корнями" loading="lazy"><span>Таблица синусов частых углов</span></a></li>
+    <li id="teorema-sinusov-storony"><a href="teorema-sinusov-storony.pdf" download><img src="teorema-sinusov-storony.webp" width="480" height="679" alt="Теорема синусов: найди сторону: восемь задач на поиск стороны с ответами" loading="lazy"><span>Найди сторону, с ответами</span></a></li>
+    <li id="teorema-sinusov-ugly"><a href="teorema-sinusov-ugly.pdf" download><img src="teorema-sinusov-ugly.webp" width="480" height="679" alt="Теорема синусов: найди угол: восемь задач на углы и проверку двух решений с ответами" loading="lazy"><span>Найди угол и два решения, с ответами</span></a></li>
+    <li id="teorema-sinusov-radius"><a href="teorema-sinusov-radius.pdf" download><img src="teorema-sinusov-radius.webp" width="480" height="679" alt="Теорема синусов: радиус описанной окружности: восемь задач на формулу a : sin A = 2R с ответами" loading="lazy"><span>Радиус окружности R, с ответами</span></a></li>
+    <li id="teorema-sinusov-vybor"><a href="teorema-sinusov-vybor.pdf" download><img src="teorema-sinusov-vybor.webp" width="480" height="679" alt="Синусы или косинусы: выбери теорему: восемь задач на выбор между теоремами синусов и косинусов" loading="lazy"><span>Синусы или косинусы, с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>В каком классе проходят теорему синусов?</h3>
+  <p>Обычно в 9 классе на уроках геометрии и закрепляют в 10 классе при решении треугольников.</p>
+  <h3>Почему нельзя применять теорему синусов к трём сторонам?</h3>
+  <p>Нужен хотя бы один угол, иначе нельзя составить дробь со знаменателем sin.</p>
+  <h3>Что делать, если sin B получился больше 1?</h3>
+  <p>Такого угла не существует, значит треугольника с заданными числами нет.</p>
+  <h3>Когда обязательно проверять тупой угол B₂ = 180° − B₁?</h3>
+  <p>Когда даны две стороны a, b, острый угол A напротив a и выполняется b · sin A < a < b.</p>
+  <h3>Как связаны теорема синусов и ОГЭ № 15?</h3>
+  <p>Часто дают сторону и угол напротив и просят найти радиус описанной окружности: R = a : (2 · sin A).</p>
+  <h3>Можно ли найти стороны, зная только три угла?</h3>
+  <p>Нет. По трём углам определяют только форму треугольника, но не его размер.</p>
+
+  <p>Рядом: <a href="../teorema-kosinusov/">теорема косинусов</a>, <a href="../tablica-sinusov/">таблица синусов</a>, <a href="../ploshchad-treugolnika/">площадь треугольника</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/teorsin-stranica.js"></script>
+</body>
+</html>

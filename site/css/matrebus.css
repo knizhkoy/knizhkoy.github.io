@@ -1,0 +1,59 @@
+/* Математические ребусы */
+#matrebus:not([data-gotovo]) { min-height: 540px; }
+@media (max-width: 520px) { #matrebus:not([data-gotovo]) { min-height: 620px; } }
+
+.mr-vybor { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; align-items: end; }
+.mr-vybor label { min-width: 0; }
+.mr-vybor select { min-width: 0; width: 100%; padding: 8px; }
+
+.mr-zadanie { margin: 14px 0 12px; padding: 14px 12px; background: #faf8f2; border: 1px solid #dfd9c8; border-radius: 10px; text-align: center; }
+.mr-stolbik { display: inline-grid; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: clamp(22px, 6vw, 32px); font-weight: 700; line-height: 1.3; letter-spacing: 0.14em; text-align: right; color: #222; }
+.mr-stolbik-op { display: flex; justify-content: flex-end; align-items: baseline; gap: 10px; }
+.mr-stolbik-sum { border-top: 2px solid #222; margin-top: 4px; padding-top: 4px; }
+.mr-znaki-expr { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: clamp(19px, 5vw, 28px); font-weight: 700; color: #222; word-spacing: 0.12em; }
+.mr-opis { margin: 8px 0 0; font-size: 0.94rem; color: #555; }
+
+.mr-pole-otvet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr)); gap: 8px; margin: 12px 0; }
+.mr-pole-otvet label { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 700; font-size: 0.95rem; }
+.mr-pole-otvet input { width: 100%; max-width: 78px; text-align: center; font-size: 1.15rem; font-weight: 700; padding: 7px 4px; }
+.mr-pole-otvet input.mr-ok { border-color: #2e7d32; background: #edf7ed; color: #1b5e20; }
+.mr-pole-otvet input.mr-err { border-color: #c2185b; background: #fde9ec; color: #a31245; }
+
+.mr-expr-wrap { margin: 12px 0; }
+.mr-expr-wrap input { width: 100%; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.15rem; font-weight: 700; padding: 10px; text-align: center; }
+
+.mr-kvadrat { display: inline-grid; grid-template-columns: repeat(3, 56px); gap: 4px; margin: 6px auto 0; }
+.mr-kvadrat span, .mr-kvadrat input { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #222; border-radius: 6px; background: #fff; font-size: 1.25rem; font-weight: 700; text-align: center; padding: 0; }
+.mr-kvadrat input { background: #fff8e1; }
+.mr-kvadrat input.mr-ok { border-color: #2e7d32; background: #edf7ed; color: #1b5e20; }
+.mr-kvadrat input.mr-err { border-color: #c2185b; background: #fde9ec; color: #a31245; }
+
+.mr-piramida { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px auto 0; }
+.mr-piramida-row { display: flex; gap: 4px; justify-content: center; }
+.mr-piramida span, .mr-piramida input { width: 52px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #222; border-radius: 6px; background: #fff; font-size: 1.1rem; font-weight: 700; text-align: center; padding: 0; }
+.mr-piramida input { background: #fff8e1; }
+.mr-piramida input.mr-ok { border-color: #2e7d32; background: #edf7ed; color: #1b5e20; }
+.mr-piramida input.mr-err { border-color: #c2185b; background: #fde9ec; color: #a31245; }
+
+.mr-kartinki { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mr-uravn { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.25rem; font-weight: 700; flex-wrap: wrap; }
+.mr-fig { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; vertical-align: middle; }
+
+#mr-otvet { display: block; margin: 0 0 12px; }
+.mr-podskazka { margin: 8px 0 0; padding: 8px 12px; background: #fff3c9; border-radius: 8px; font-size: 0.94rem; }
+.mr-stat-ok { color: #1b5e20; font-weight: 700; }
+.mr-stat-err { color: #a31245; font-weight: 700; }
+
+.mr-shagi { padding-left: 20px; }
+.mr-shagi li { margin-bottom: 6px; }
+
+.mr-tabl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mr-tabl table { background: #fff; min-width: 100%; }
+.mr-tabl th, .mr-tabl td { word-break: normal; overflow-wrap: normal; white-space: normal; }
+@media (max-width: 520px) {
+  .mr-tabl table { font-size: 14px; }
+  .mr-tabl th, .mr-tabl td { padding: 6px 8px; }
+  .mr-kvadrat { grid-template-columns: repeat(3, 48px); }
+  .mr-kvadrat span, .mr-kvadrat input { width: 48px; height: 48px; font-size: 1.1rem; }
+  .mr-piramida span, .mr-piramida input { width: 46px; height: 40px; font-size: 1rem; }
+}

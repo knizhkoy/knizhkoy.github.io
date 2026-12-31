@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вписанная и описанная окружность: радиус, формулы | Книжкой</title>
+<meta name="description" content="Вписанная и описанная окружность: формулы радиусов, центры и чертежи. Найдите r и R треугольника, квадрата и многоугольника. Задания ОГЭ и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/vpisannaya-okruzhnost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/vpisannaya-okruzhnost/">
+<meta property="og:title" content="Вписанная и описанная окружность: радиус, формулы">
+<meta property="og:description" content="Вписанная и описанная окружность: формулы радиусов, центры и чертежи. Найдите r и R треугольника, квадрата и многоугольника. Задания ОГЭ и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-vpisannaya-okruzhnost.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Вписанная и описанная окружность: радиус, формулы, центр","item":"https://xn--f1adebcpk.xn--p1ai/shablony/vpisannaya-okruzhnost/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Вписанная и описанная окружность: радиус, формулы, центр</h1>
+
+  <p>Вписанная окружность касается всех сторон фигуры. Описанная окружность проходит через все её вершины. Найдите оба радиуса по известным размерам.</p>
+
+  <p class="sk-formula">S = pr; r = S : p; R = abc : (4S)</p>
+
+  <p>p – полупериметр, S – площадь. Последняя формула – для треугольника.</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">найти радиусы</a>, <a href="#obratno">найти сторону</a>, <a href="#proverka">проверить себя</a>, <a href="#opredeleniya">правила</a>, <a href="#centry">центры</a>, <a href="#formuly">таблица формул</a>, <a href="#chetyre">четырёхугольник</a>, <a href="#listy">листы А4</a>.</p>
+
+<div id="vpokr" class="ym-hide-content">
+
+  <h2 id="kalkulyator">Найти радиусы вписанной и описанной окружностей</h2>
+  <div class="sostav">
+<label>Выберите фигуру <select id="vo-vid"><option value="treug" selected>Треугольник: три стороны</option><option value="pryam">Прямоугольный треугольник</option><option value="ravn">Равносторонний треугольник</option><option value="kvadrat">Квадрат</option><option value="pryamougolnik">Прямоугольник</option><option value="pravilnyy">Правильный многоугольник</option><option value="chetyre">Выпуклый четырёхугольник</option></select></label>
+<div class="sostav-vybor" id="vo-fields" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr))"></div>
+    <div id="vo-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <p>Введите длины в сантиметрах, площадь в квадратных сантиметрах. Дроби можно писать через запятую или черту: 1/2.</p>
+
+  <h2 id="obratno">Найти сторону по радиусу</h2>
+  <div class="sostav">
+<div class="sostav-vybor"><label>Фигура <select id="vo-obfig"><option value="kvadrat" selected>Квадрат</option><option value="ravn">Равносторонний треугольник</option></select></label><label>Известный радиус <select id="vo-obkind"><option value="r" selected>r – вписанной</option><option value="R">R – описанной</option></select></label></div>
+<label>Радиус, см <input id="vo-obval" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="4" inputmode="decimal"></label>
+    <div id="vo-obotvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>Выберите вид задания. Среди вопросов есть задачи на радиусы и свойства окружностей, похожие на задания ОГЭ № 16. Если нужно, округлите ответ до сотых.</p>
+  <div class="sostav">
+<div class="sostav-vybor"><label>Вид задания <select id="vo-tr-mode"><option value="vse" selected>Все вопросы</option><option value="r">Радиус r</option><option value="R">Радиус R</option><option value="centr">Центр и свойства</option><option value="che">Четырёхугольник</option><option value="oge">Задачи ОГЭ № 16</option></select></label><label>Сколько заданий <select id="vo-tr-n"><option value="5">5</option><option value="10" selected>10</option></select></label></div>
+<p id="tr-schet" role="status"></p><div id="tr-pole"></div><p id="tr-vopros"></p><div id="tr-varianty" role="group" aria-label="Варианты ответа"></div><p id="tr-otvet" role="status"></p><div id="tr-itog" class="sostav-otvet" hidden></div><p id="tr-knopki" class="sostav-knopki"></p>
+  </div>
+
+</div>
+
+  <h2 id="opredeleniya">Что такое вписанная и описанная окружность</h2>
+<div class="sk-dva" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr))"><figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><polygon points="43,168 277,168 160,12" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="109.5" r="58.5" fill="none" stroke="#b30062" stroke-width="1.8"/><path d="M160 109.5L160 168" stroke="#b30062" stroke-width="1.6" fill="none"/><circle cx="160" cy="109.5" r="3.4" fill="#b30062"/></svg><figcaption>Окружность вписана в треугольник.</figcaption></figure><figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><circle cx="160" cy="90" r="78" fill="none" stroke="#245da8" stroke-width="1.8"/><polygon points="85.12,111.84 234.88,111.84 160,12" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M160 90L85.12 111.84" stroke="#245da8" stroke-width="1.6" fill="none"/><circle cx="160" cy="90" r="3.4" fill="#245da8"/></svg><figcaption>Окружность описана около треугольника.</figcaption></figure></div>
+  <p>Радиус вписанной окружности обозначают r. Он проведён от центра к точке касания и перпендикулярен стороне. Радиус описанной окружности R соединяет центр с вершиной.</p>
+  <p>В любой треугольник можно вписать ровно одну окружность. Около любого треугольника можно описать ровно одну окружность.</p>
+
+  <h2 id="centry">Где находятся центры</h2>
+  <ul>
+    <li>Центр вписанной окружности – точка пересечения биссектрис углов. Он всегда внутри треугольника.</li>
+    <li>Центр описанной окружности – точка пересечения серединных перпендикуляров к сторонам.</li>
+    <li>У остроугольного треугольника центр описанной окружности внутри; у прямоугольного – на середине гипотенузы; у тупоугольного – снаружи.</li>
+  </ul>
+<div class="sk-dva" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr))"><figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><circle cx="160" cy="90" r="78" fill="none" stroke="#245da8" stroke-width="1.8"/><polygon points="113.2,152.4 206.8,152.4 113.2,27.6" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M160 90L113.2 152.4" stroke="#245da8" stroke-width="1.6" fill="none"/><circle cx="160" cy="90" r="3.4" fill="#245da8"/></svg><figcaption>Центр описанной окружности на середине гипотенузы.</figcaption></figure><figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><circle cx="160" cy="90" r="78" fill="none" stroke="#245da8" stroke-width="1.8"/><polygon points="96.184,45.15 223.816,45.15 168.9741,12.518" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M160 90L96.184 45.15" stroke="#245da8" stroke-width="1.6" fill="none"/><circle cx="160" cy="90" r="3.4" fill="#245da8"/></svg><figcaption>Центр описанной окружности вне треугольника.</figcaption></figure></div>
+
+  <h2 id="formuly">Таблица формул радиусов</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kto-chto" style="width:100%;table-layout:fixed;overflow-wrap:anywhere">
+    <thead><tr><th>Фигура</th><th>Радиусы</th></tr></thead>
+    <tbody>
+      <tr><td>Треугольник</td><td>r = S : p<br>R = abc : (4S)</td></tr>
+      <tr><td>Прямоугольный треугольник</td><td>r = (a + b − c) : 2<br>R = c : 2</td></tr>
+      <tr><td>Равносторонний треугольник</td><td>r = a√3 : 6<br>R = a√3 : 3</td></tr>
+      <tr><td>Квадрат</td><td>r = a : 2<br>R = a√2 : 2</td></tr>
+      <tr><td>Прямоугольник</td><td>r – только у квадрата<br>R = √(a² + b²) : 2</td></tr>
+      <tr><td>Правильный n-угольник</td><td>r = a : (2 tg(180° : n))<br>R = a : (2 sin(180° : n))</td></tr>
+      <tr><td>Четырёхугольник</td><td>r = S : p, если a + c = b + d<br>R = √((ab + cd)(ac + bd)(ad + bc)) : (4S), если вписанный</td></tr>
+    </tbody>
+  </table></div>
+  <p>a, b, c, d – длины сторон, у четырёхугольника по порядку. В прямоугольном треугольнике a и b – катеты, c – гипотенуза. p = P : 2.</p>
+
+  <h2 id="treugolnik">Радиусы треугольника по трём сторонам</h2>
+  <p>У треугольника стороны 5, 5 и 6 см. Полупериметр 8 см. Площадь по формуле Герона: 12 см².</p>
+  <p class="sk-formula">r = S : p = 1,5 см; R = abc : (4S) = 3,125 (≈ 3,13) см.</p>
+
+  <h2 id="pryamougolnyy">Прямоугольный треугольник</h2>
+<figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><circle cx="160" cy="90" r="78" fill="none" stroke="#245da8" stroke-width="1.8"/><polygon points="113.2,152.4 206.8,152.4 113.2,27.6" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><circle cx="144.4" cy="121.2" r="31.2" fill="none" stroke="#b30062" stroke-width="1.8"/><path d="M144.4 121.2L144.4 152.4" stroke="#b30062" stroke-width="1.6" fill="none"/><path d="M160 90L113.2 152.4" stroke="#245da8" stroke-width="1.6" fill="none"/><circle cx="144.4" cy="121.2" r="3.4" fill="#b30062"/><circle cx="160" cy="90" r="3.4" fill="#245da8"/></svg><figcaption>Две окружности и их центры.</figcaption></figure>
+  <p>Катеты 6 и 8 см. Гипотенуза √(6² + 8²) = 10 см.</p>
+  <p class="sk-formula">r = (6 + 8 − 10) : 2 = 2 см; R = 10 : 2 = 5 см.</p>
+
+  <h2 id="chetyre">Вписанная и описанная окружность четырёхугольника</h2>
+  <p>В выпуклый четырёхугольник можно вписать окружность, если суммы противоположных сторон равны: a + c = b + d. Тогда S = pr.</p>
+  <p>Около выпуклого четырёхугольника можно описать окружность, если сумма противоположных углов равна 180°. Тогда четыре вершины лежат на окружности.</p>
+  <p>У ромба со стороной 5 см и площадью 20 см² полупериметр 10 см. Радиус вписанной окружности 2 см. Описанной окружности нет, так как ромб не квадрат.</p>
+<figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><polygon points="123,164 308,164 197,16 12,16" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="90" r="74" fill="none" stroke="#b30062" stroke-width="1.8"/><path d="M160 90L160 164" stroke="#b30062" stroke-width="1.6" fill="none"/><circle cx="160" cy="90" r="3.4" fill="#b30062"/></svg><figcaption>Вписанная окружность ромба.</figcaption></figure>
+  <p>Если известны четыре стороны и площадь, проверьте, равна ли площадь √((p − a)(p − b)(p − c)(p − d)). Если равна, четырёхугольник вписанный.</p>
+
+  <h2 id="kvadrat">Квадрат и правильные многоугольники</h2>
+  <p>Квадрат со стороной 8 см: r = 4 см, R = 4√2 (≈ 5,66) см. Центры совпадают.</p>
+  <p>Правильный шестиугольник со стороной 6 см: R = 6 см; r = 3√3 (≈ 5,2) см. В нём шесть равносторонних треугольников.</p>
+<div class="sk-dva" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr))"><figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><circle cx="160" cy="90" r="78" fill="none" stroke="#245da8" stroke-width="1.8"/><polygon points="104.8457,145.1543 215.1543,145.1543 215.1543,34.8457 104.8457,34.8457" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="90" r="55.1543" fill="none" stroke="#b30062" stroke-width="1.8"/><path d="M160 90L160 145.1543" stroke="#b30062" stroke-width="1.6" fill="none"/><path d="M160 90L104.8457 145.1543" stroke="#245da8" stroke-width="1.6" fill="none"/><circle cx="160" cy="90" r="3.4" fill="#245da8"/><circle cx="160" cy="90" r="1.9" fill="#b30062"/></svg><figcaption>Квадрат.</figcaption></figure><figure style="min-width:0;margin:8px 0;text-align:center"><svg viewBox="0 0 320 180" role="img" aria-label="Чертёж фигуры и окружностей" style="display:block;width:100%;max-width:360px;height:auto;margin:auto"><circle cx="160" cy="90" r="78" fill="none" stroke="#245da8" stroke-width="1.8"/><polygon points="121,157.55 199,157.55 238,90 199,22.45 121,22.45 82,90" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="90" r="67.55" fill="none" stroke="#b30062" stroke-width="1.8"/><path d="M160 90L160 157.55" stroke="#b30062" stroke-width="1.6" fill="none"/><path d="M160 90L121 157.55" stroke="#245da8" stroke-width="1.6" fill="none"/><circle cx="160" cy="90" r="3.4" fill="#245da8"/><circle cx="160" cy="90" r="1.9" fill="#b30062"/></svg><figcaption>Правильный шестиугольник.</figcaption></figure></div>
+  <p>Обратная задача. R равностороннего треугольника равен 3 см. Сторона a = R√3 = 3√3 (≈ 5,2) см.</p>
+
+  <h2 id="postroenie">Как построить окружности циркулем и линейкой</h2>
+<h3>Вписанная окружность треугольника</h3>
+  <ol>
+    <li>Постройте биссектрисы двух углов треугольника.</li>
+    <li>Отметьте точку их пересечения.</li>
+    <li>Проведите из этой точки перпендикуляр к любой стороне.</li>
+    <li>Возьмите его длину циркулем и проведите окружность из найденного центра.</li>
+  </ol>
+<h3>Описанная окружность треугольника</h3>
+  <ol>
+    <li>На двух сторонах постройте серединные перпендикуляры: проведите дуги одинакового радиуса (больше половины стороны) из её концов и соедините точки пересечения дуг.</li>
+    <li>Отметьте точку пересечения перпендикуляров.</li>
+    <li>Возьмите расстояние от неё до любой вершины циркулем.</li>
+    <li>Проведите окружность из найденного центра.</li>
+  </ol>
+  <p>Чтобы построить биссектрису циркулем, сделайте дугу из вершины, пересекающую обе стороны угла. Из двух полученных точек проведите равные пересекающиеся дуги внутри угла и соедините их пересечение с вершиной.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kto-chto" style="width:100%;table-layout:fixed;overflow-wrap:anywhere">
+    <thead><tr><th>Ошибка</th><th>Как правильно</th></tr></thead>
+    <tbody>
+      <tr><td>r и R – одно и то же</td><td>r – до стороны, R – до вершины.</td></tr>
+      <tr><td>p – периметр</td><td>p – половина периметра.</td></tr>
+      <tr><td>Центр описанной окружности всегда внутри</td><td>У тупоугольного треугольника он снаружи.</td></tr>
+      <tr><td>В любой прямоугольник можно вписать окружность</td><td>Только в квадрат.</td></tr>
+      <tr><td>У вписанного четырёхугольника равны суммы сторон</td><td>Для вписанного сравнивают углы, для описанного – стороны.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="listy">Вписанная и описанная окружность: листы для печати</h2>
+  <p>Памятка, таблица формул, задачи на r и R, четырёхугольники и построения. К заданиям есть ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="vpisannaya-okruzhnost-pamyatka"><a href="vpisannaya-okruzhnost-pamyatka.pdf" download><img src="vpisannaya-okruzhnost-pamyatka.webp" width="480" height="679" alt="Вписанная и описанная окружность: памятка: два чертежа треугольника и свойства радиусов" loading="lazy"><span>Памятка с двумя окружностями</span></a></li>
+    <li id="vpisannaya-okruzhnost-formuly"><a href="vpisannaya-okruzhnost-formuly.pdf" download><img src="vpisannaya-okruzhnost-formuly.webp" width="480" height="679" alt="Таблица формул радиусов окружностей: семь фигур и формулы для r и R" loading="lazy"><span>Таблица формул радиусов</span></a></li>
+    <li id="vpisannaya-okruzhnost-radius-vpisannoy"><a href="vpisannaya-okruzhnost-radius-vpisannoy.pdf" download><img src="vpisannaya-okruzhnost-radius-vpisannoy.webp" width="480" height="679" alt="Найди радиус вписанной окружности: восемь задач с чертежами и листом ответов" loading="lazy"><span>Задачи на радиус r, с ответами</span></a></li>
+    <li id="vpisannaya-okruzhnost-radius-opisannoy"><a href="vpisannaya-okruzhnost-radius-opisannoy.pdf" download><img src="vpisannaya-okruzhnost-radius-opisannoy.webp" width="480" height="679" alt="Найди радиус описанной окружности: восемь задач по радиусу R с ответами" loading="lazy"><span>Задачи на радиус R, с ответами</span></a></li>
+    <li id="vpisannaya-okruzhnost-chetyre"><a href="vpisannaya-okruzhnost-chetyre.pdf" download><img src="vpisannaya-okruzhnost-chetyre.webp" width="480" height="679" alt="Вписанные и описанные четырёхугольники: шесть задач на стороны, радиус и углы" loading="lazy"><span>Четырёхугольники, с ответами</span></a></li>
+    <li id="vpisannaya-okruzhnost-postroenie"><a href="vpisannaya-okruzhnost-postroenie.pdf" download><img src="vpisannaya-okruzhnost-postroenie.webp" width="480" height="679" alt="Построение окружностей циркулем: четыре треугольника для построений с ключом" loading="lazy"><span>Построй окружности, с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что означает r?</h3>
+  <p>Радиус вписанной окружности.</p>
+  <h3>Что означает R?</h3>
+  <p>Радиус описанной окружности.</p>
+  <h3>Как найти r, если известны S и периметр?</h3>
+  <p>Разделите периметр пополам. Затем разделите площадь на полупериметр.</p>
+  <h3>Могут ли центры совпадать?</h3>
+  <p>Да, например, в равностороннем треугольнике и квадрате.</p>
+  <h3>Как найти R прямоугольного треугольника?</h3>
+  <p>Разделите гипотенузу пополам.</p>
+  <h3>Можно ли описать окружность около любого четырёхугольника?</h3>
+  <p>Нет. Сумма его противоположных углов должна быть 180°.</p>
+
+  <p>Рядом: <a href="../vpisannyy-ugol/">вписанный угол</a>, <a href="../pryamougolnyy-treugolnik/">прямоугольный треугольник</a>, <a href="../teorema-pifagora/">теорема Пифагора</a>.</p>
+
+  <div class="cta">
+    <p>Потренируйтесь находить радиусы и строить окружности.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/vpokr-stranica.js"></script>
+</body>
+</html>

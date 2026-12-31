@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Давление: формула, твёрдые тела и жидкость | Книжкой</title>
+<meta name="description" content="Давление твёрдых тел p = F : S, жидкости p = ρgh и гидравлический пресс: расчёт с переводом единиц, задачи, 64 вопроса и листы А4 с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/davlenie/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/davlenie/">
+<meta property="og:title" content="Давление: формула, твёрдые тела и жидкость">
+<meta property="og:description" content="Давление твёрдых тел p = F : S, жидкости p = ρgh и гидравлический пресс: расчёт с переводом единиц, задачи, 64 вопроса и листы А4 с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-davlenie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Давление: формула, давление твёрдых тел и жидкости","item":"https://xn--f1adebcpk.xn--p1ai/shablony/davlenie/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Давление: формула, давление твёрдых тел и жидкости</h1>
+  <p>Введите силу и площадь или глубину жидкости – давление посчитается сразу, с переводом единиц. Есть и гидравлический пресс.</p>
+  <p class="sk-formula">p = F : S; &nbsp; p = ρ · g · h; &nbsp; F₂ : F₁ = S₂ : S₁</p>
+  <p>Сразу к нужному: <a href="#davl">решатель</a>, <a href="#prover-sebya">проверь себя</a>, <a href="#edinicy">единицы</a>, <a href="#zhidkost">жидкость</a>, <a href="#press">пресс</a>, <a href="#atmosfera">атмосфера</a>, <a href="#zadachi">задачи</a>, <a href="#listy">листы</a>.</p>
+  <div id="davl">
+  <div class="sostav">
+<div id="dl-reshatel">
+  <div class="davl-vkladki" role="group" aria-label="Вид расчёта">
+    <button type="button" class="btn" id="dl-tab-tverdoe" aria-pressed="true">Твёрдое тело</button>
+    <button type="button" class="btn" id="dl-tab-zhidkost" aria-pressed="false">Жидкость</button>
+    <button type="button" class="btn" id="dl-tab-press" aria-pressed="false">Гидравлический пресс</button>
+  </div>
+  <div id="dl-pan-tverdoe">
+    <div class="sostav-vybor">
+      <label>Что найти <select id="dl-tv-chto"><option value="p" selected>Давление p</option><option value="F">Силу F</option><option value="S">Площадь S</option></select></label>
+      <label>Опоры <select id="dl-tv-opory"><option value="1" selected>Одна опора (S)</option><option value="2">Две опоры (2 · S₁)</option></select></label>
+    </div>
+    <div class="sk-polya">
+      <div id="dl-tv-row-vidf"><label>Как задана сила <select id="dl-tv-vidf"><option value="F" selected>Сила F</option><option value="m">Масса m (F = mg)</option></select></label></div>
+      <div id="dl-tv-row-f"><label>Сила F<span class="davl-pole-ryad"><input id="dl-tv-f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="200"><select id="dl-tv-edf"><option value="N" selected>Н</option><option value="kN">кН</option></select></span></label></div>
+      <div id="dl-tv-row-m" hidden><label>Масса m<span class="davl-pole-ryad"><input id="dl-tv-m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="20"><select id="dl-tv-edm"><option value="kg" selected>кг</option><option value="g">г</option></select></span></label></div>
+      <div id="dl-tv-row-s"><label>Площадь опоры<span class="davl-pole-ryad"><input id="dl-tv-s" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="0,5"><select id="dl-tv-eds"><option value="m2" selected>м²</option><option value="dm2">дм²</option><option value="cm2">см²</option><option value="mm2">мм²</option></select></span></label></div>
+      <div id="dl-tv-row-p" hidden><label>Давление p<span class="davl-pole-ryad"><input id="dl-tv-p" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="400"><select id="dl-tv-edp"><option value="Pa" selected>Па</option><option value="gPa">гПа</option><option value="kPa">кПа</option><option value="MPa">МПа</option><option value="mmrt">мм рт. ст.</option><option value="atm">атм</option></select></span></label></div>
+    </div>
+  </div>
+  <div id="dl-pan-zhidkost" hidden>
+    <div class="sostav-vybor">
+      <label>Что найти <select id="dl-zh-chto"><option value="p" selected>Давление p</option><option value="h">Глубину h</option><option value="rho">Плотность ρ</option></select></label>
+      <div id="dl-zh-row-zhid"><label>Жидкость <select id="dl-zh-zhid"><option value="voda" selected>Вода (1000 кг/м³)</option><option value="morskaya">Морская вода (1030 кг/м³)</option><option value="kerosin">Керосин (800 кг/м³)</option><option value="spirt">Спирт (800 кг/м³)</option><option value="neft">Нефть (800 кг/м³)</option><option value="maslo">Масло подсолнечное (930 кг/м³)</option><option value="rtut">Ртуть (13 600 кг/м³)</option></select></label></div>
+    </div>
+    <div class="sk-polya">
+      <div id="dl-zh-row-rho"><label>Плотность ρ, кг/м³ <input id="dl-zh-rho" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="20" value="1000"></label></div>
+      <div id="dl-zh-row-h"><label>Глубина h<span class="davl-pole-ryad"><input id="dl-zh-h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="2"><select id="dl-zh-edh"><option value="m" selected>м</option><option value="cm">см</option><option value="mm">мм</option></select></span></label></div>
+      <div id="dl-zh-row-p" hidden><label>Давление p<span class="davl-pole-ryad"><input id="dl-zh-p" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="20"><select id="dl-zh-edp"><option value="Pa">Па</option><option value="gPa">гПа</option><option value="kPa" selected>кПа</option><option value="MPa">МПа</option><option value="mmrt">мм рт. ст.</option><option value="atm">атм</option></select></span></label></div>
+    </div>
+  </div>
+  <div id="dl-pan-press" hidden>
+    <div class="sostav-vybor">
+      <label>Что найти <select id="dl-pr-chto"><option value="F2" selected>Силу F₂ (большой поршень)</option><option value="F1">Силу F₁ (малый поршень)</option><option value="S2">Площадь S₂</option><option value="S1">Площадь S₁</option></select></label>
+    </div>
+    <div class="sk-polya">
+      <div id="dl-pr-row-f1"><label>Сила F₁<span class="davl-pole-ryad"><input id="dl-pr-f1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="50"><select id="dl-pr-edf1"><option value="N" selected>Н</option><option value="kN">кН</option></select></span></label></div>
+      <div id="dl-pr-row-f2" hidden><label>Сила F₂<span class="davl-pole-ryad"><input id="dl-pr-f2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="1000"><select id="dl-pr-edf2"><option value="N" selected>Н</option><option value="kN">кН</option></select></span></label></div>
+      <div id="dl-pr-row-s1"><label>Площадь S₁<span class="davl-pole-ryad"><input id="dl-pr-s1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="4"><select id="dl-pr-eds1"><option value="m2">м²</option><option value="dm2">дм²</option><option value="cm2" selected>см²</option><option value="mm2">мм²</option></select></span></label></div>
+      <div id="dl-pr-row-s2"><label>Площадь S₂<span class="davl-pole-ryad"><input id="dl-pr-s2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" value="80"><select id="dl-pr-eds2"><option value="m2">м²</option><option value="dm2">дм²</option><option value="cm2" selected>см²</option><option value="mm2">мм²</option></select></span></label></div>
+    </div>
+  </div>
+  <div class="davl-g" role="group" aria-label="Значение g">
+    <span>g:</span>
+    <label><input type="radio" name="dl-g" id="dl-g-10" value="10" checked> 10 Н/кг</label>
+    <label><input type="radio" name="dl-g" id="dl-g-98" value="9.8"> 9,8 Н/кг</label>
+  </div>
+</div>
+    <div id="dl-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="prover-sebya">Проверьте себя</h2>
+  <p>Отвечайте на вопросы из курса 7 класса. После ошибки появится короткая подсказка.</p>
+  <div class="sostav">
+<div class="sostav-vybor">
+  <label>Тема вопросов <select id="dl-tr-tip"><option value="vse" selected>Все темы</option><option value="formula">Формулы и расчёт</option><option value="edinicy">Единицы</option><option value="izmenit">Что изменить</option><option value="sravni">Сравни по рисунку</option><option value="sosudy">Сообщающиеся сосуды</option><option value="paskal">Закон Паскаля</option></select></label>
+  <label>Сколько вопросов <select id="dl-tr-kol"><option value="6" selected>6</option><option value="10">10</option><option value="15">15</option></select></label>
+</div>
+<p id="tr-schet" class="sk-schet" role="status"></p>
+<div id="tr-pole"></div>
+<p id="tr-vopros" class="sk-vopros"></p>
+<div id="tr-varianty" class="sk-primery" role="group" aria-label="Варианты ответа"></div>
+<p id="tr-otvet" class="sk-itog" role="status"></p>
+<div id="tr-itog" class="sostav-otvet" hidden></div>
+<p id="tr-knopki" class="sostav-knopki"></p>
+  </div>
+  </div>
+  <h2 id="chto-takoe">Что такое давление</h2>
+  <p>Давление показывает, какая сила действует на единицу площади поверхности. Оно равно отношению силы к площади опоры: p = F : S.</p>
+  <p>Чем больше сила, тем выше давление. Чем больше площадь опоры, тем давление меньше.</p>
+  <h2 id="edinicy">Единицы давления</h2>
+  <p>В системе СИ давление измеряют в паскалях (Па). Один паскаль – это сила 1 Н, которая действует на площадку 1 м².</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets davl-tabl">
+    <thead><tr><th>Единица</th><th>Сколько в Па</th><th>Как перевести</th></tr></thead>
+    <tbody>
+      <tr><td>1 Па</td><td>1 Па</td><td>1 Н : м²</td></tr>
+      <tr><td>1 гПа</td><td>100 Па</td><td>умножить на 100</td></tr>
+      <tr><td>1 кПа</td><td>1000 Па</td><td>умножить на 1000</td></tr>
+      <tr><td>1 МПа</td><td>1 000 000 Па</td><td>умножить на 1 000 000</td></tr>
+      <tr><td>1 мм рт. ст.</td><td>≈ 133,3 Па</td><td>760 мм рт. ст. = 101 300 Па</td></tr>
+      <tr><td>1 атм</td><td>101 325 Па</td><td>нормальное давление</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="tverdye">Давление твёрдых тел</h2>
+  <p>Твёрдое тело передаёт давление в направлении действия силы. Чтобы уменьшить давление, увеличивают площадь опоры. Чтобы увеличить – площадь уменьшают.</p>
+  <ul>
+    <li>Лыжи имеют большую площадь, поэтому человек не проваливается в глубокий снег.</li>
+    <li>Нож затачивают, чтобы уменьшить площадь лезвия и легко резать малой силой.</li>
+    <li>Гвоздь и кнопка имеют острый кончик, поэтому они легко входят в дерево.</li>
+  </ul>
+  <h2 id="zhidkost">Жидкость и глубина</h2>
+  <p>Внутри жидкости есть давление из-за силы тяжести верхних слоёв. Оно зависит только от плотности жидкости и глубины: p = ρ · g · h. Форма и ширина сосуда на давление не влияют.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets davl-tabl">
+    <thead><tr><th>Жидкость</th><th>Плотность, кг/м³</th></tr></thead>
+    <tbody>
+      <tr><td>Вода</td><td>1000</td></tr>
+      <tr><td>Морская вода</td><td>1030</td></tr>
+      <tr><td>Керосин</td><td>800</td></tr>
+      <tr><td>Спирт</td><td>800</td></tr>
+      <tr><td>Нефть</td><td>800</td></tr>
+      <tr><td>Масло подсолнечное</td><td>930</td></tr>
+      <tr><td>Ртуть</td><td>13 600</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="paskal">Закон Паскаля</h2>
+  <p>Давление, производимое на жидкость или газ, передаётся в любую точку без изменений во всех направлениях.</p>
+  <p>Если сжать шар Паскаля с отверстиями, вода ударит одинаково со всех сторон. Так же равномерно надувается мяч или велосипедная шина.</p>
+  <h2 id="sosudy">Сообщающиеся сосуды</h2>
+  <p>В сообщающихся сосудах однородная жидкость всегда устанавливается на одном уровне, независимо от формы и ширины трубок. Так работают чайник, лейка, водяной уровень и сифон под раковиной.</p>
+  <p>Если налить две разные жидкости, выше встанет та, у которой меньше плотность: ρ₁ · h₁ = ρ₂ · h₂.</p>
+  <h2 id="press">Гидравлический пресс</h2>
+  <p>Гидравлический пресс состоит из двух цилиндров с поршнями разной площади, соединённых трубкой с жидкостью. По закону Паскаля давление под поршнями одинаково: F₂ : F₁ = S₂ : S₁.</p>
+  <p>Во сколько раз площадь большого поршня больше малого, во столько раз больше сила на большом поршне.</p>
+  <h2 id="atmosfera">Атмосферное давление</h2>
+  <p>Воздушная оболочка Земли давит на все тела на её поверхности. Нормальное атмосферное давление равно 760 мм рт. ст., или примерно 101 300 Па (1013 гПа).</p>
+  <p>При подъёме вверх столб воздуха становится короче. У поверхности Земли давление падает примерно на 1 мм рт. ст. каждые 12 м подъёма.</p>
+  <h2 id="zadachi">Решённые задачи</h2>
+  <p><b>Задача 1.</b> Коля массой 40 кг стоит на двух лыжах. Площадь одной лыжи 0,2 м². Найдите давление на снег (g = 10 Н/кг). Решение: F = 40 · 10 = 400 Н; S = 2 · 0,2 = 0,4 м²; p = 400 : 0,4 = 1000 Па = 1 кПа.</p>
+  <p><b>Задача 2.</b> Какое давление создаёт керосин (800 кг/м³) на дне бака высотой 50 см (g = 10 Н/кг)? Решение: h = 0,5 м; p = 800 · 10 · 0,5 = 4000 Па = 4 кПа.</p>
+  <p><b>Задача 3.</b> В прессе площади поршней 4 см² и 80 см². На малый давят силой 50 Н. Какую силу даёт большой поршень? Решение: F₂ = 50 · (80 : 4) = 1000 Н = 1 кН.</p>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Не переводят см² и мм² в м². Помните: 1 см² = 0,0001 м²; 1 мм² = 0,000001 м².</li>
+    <li>Считают площадь одной лыжи или одной ноги вместо двух.</li>
+    <li>Берут ширину сосуда вместо глубины столба жидкости.</li>
+    <li>Путают давление с силой: сила измеряется в ньютонах (Н), давление – в паскалях (Па).</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Распечатайте памятку, таблицу единиц или задачи с ответами для тренировки дома и на уроке.</p>
+  <!-- kletki:davlenie -->
+  <!-- /kletki:davlenie -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>В чём измеряют давление в системе СИ?</h3>
+  <p>В паскалях (Па). Один паскаль равен силе 1 Н на площадь 1 м².</p>
+  <h3>Как найти давление жидкости на глубине?</h3>
+  <p>Умножьте плотность жидкости, g и глубину столба: p = ρ · g · h.</p>
+  <h3>Влияет ли форма сосуда на давление воды на дно?</h3>
+  <p>Нет. Давление зависит только от плотности жидкости и высоты столба.</p>
+  <h3>Какое атмосферное давление считают нормальным?</h3>
+  <p>760 мм рт. ст., или примерно 101 300 Па.</p>
+  <h3>Как работает гидравлический пресс?</h3>
+  <p>Он передаёт давление по жидкости: во сколько раз больше площадь поршня, во столько раз больше сила.</p>
+  <h3>Почему нужно переводить площадь в м²?</h3>
+  <p>Чтобы получить давление в паскалях (Н : м²), все величины подставляют в системе СИ.</p>
+  <p>Рядом: <a href="../sila-arhimeda/">Сила Архимеда</a>, <a href="../plotnost-veshchestv/">Плотность веществ</a>, <a href="../formuly-po-fizike/">Формулы по физике</a>.</p>
+  <div class="cta">
+    <p>Нужны памятка и задачи по давлению? Отправьте страницу одноклассникам или учителю.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/davl-stranica.js"></script>
+</body>
+</html>
