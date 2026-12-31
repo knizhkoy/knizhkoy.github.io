@@ -1,0 +1,12 @@
+#portfolio:not([data-gotovo]){min-height:660px}
+#portfolio{width:100%;box-sizing:border-box;min-width:0}
+#portfolio .portf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px}
+#portfolio label{min-width:0}
+#portfolio input,#portfolio select,#portfolio button{min-height:44px;max-width:100%;box-sizing:border-box}
+#portfolio input,#portfolio select{width:100%;min-width:0}
+#portfolio .portf-preview{max-width:430px;margin:12px auto;border:1px solid #b5b5b5;background:#fff}
+@font-face{font-family:PortPT;src:url(../fonts/PTSans-Regular.ttf);font-weight:400}
+@font-face{font-family:PortPT;src:url(../fonts/PTSans-Bold.ttf);font-weight:700}
+#portfolio .portf-preview svg{display:block;width:100%;height:auto;font-family:PortPT,sans-serif}
+#portfolio #portf-itog{overflow-wrap:anywhere}
+.portf-table{width:100%;table-layout:fixed;overflow-wrap:anywhere}.portf-table th:first-child,.portf-table td:first-child{width:40%}

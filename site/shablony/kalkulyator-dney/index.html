@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор дней между датами: сколько прошло или осталось | Книжкой</title>
+<meta name="description" content="Посчитайте дни, недели, месяцы, будние и выходные между двумя датами. Прибавление срока к дате, отсчёт до праздников, тренажёр и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-dney/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-dney/">
+<meta property="og:title" content="Калькулятор дней между датами: сколько прошло или осталось">
+<meta property="og:description" content="Посчитайте дни, недели, месяцы, будние и выходные между двумя датами. Прибавление срока к дате, отсчёт до праздников, тренажёр и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-dney.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор дней между датами","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-dney/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор дней между датами</h1>
+
+  <p>Выберите две даты – сразу увидите число дней, недель, месяцев и лет, а также количество будних и выходных. Ниже можно прибавить срок к дате или узнать, сколько дней осталось до праздника.</p>
+
+  <p class="sk-formula">1 неделя = 7 дней; 1 сутки = 24 часа; обычный год = 365 дней; високосный = 366 дней</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать</a>, <a href="#proverka">проверить себя</a>, <a href="#vruchnuyu">как считать вручную</a>, <a href="#posledniy-den">включать ли последний день</a>, <a href="#mesyacy">дни в месяцах</a>, <a href="#visokosnyy">високосный год</a>, <a href="#den-nedeli">день недели</a>, <a href="#sezony">четверти и сезоны</a>, <a href="#otpusk">отпуск и возраст</a>, <a href="#oshibki">где ошибаются</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="dney">
+  <h2 id="kalkulyator">Посчитать дни между датами</h2>
+  <div class="sostav">
+    <div class="dn-vkladki" role="tablist" aria-label="Режим расчёта">
+      <button type="button" class="btn primary" role="tab" id="dn-tab-1" aria-selected="true" data-dn-tab="1">Между датами</button>
+      <button type="button" class="btn" role="tab" id="dn-tab-2" aria-selected="false" data-dn-tab="2">Дата ± срок</button>
+      <button type="button" class="btn" role="tab" id="dn-tab-3" aria-selected="false" data-dn-tab="3">Сколько осталось</button>
+    </div>
+    <div data-dn-panel="1" role="tabpanel" aria-labelledby="dn-tab-1">
+      <div class="sostav-vybor">
+        <label>Начальная дата <input id="dn-ot" type="date" min="1900-01-01" max="2100-12-31" value="2027-01-01"></label>
+        <label>Конечная дата <input id="dn-do" type="date" min="1900-01-01" max="2100-12-31" value="2027-09-01"></label>
+      </div>
+      <label class="dn-gal"><input id="dn-vklyuch" type="checkbox"> считать и последний день</label>
+          <div id="dn-otvet-1" class="sostav-otvet" role="status"></div>
+    </div>
+    <div data-dn-panel="2" role="tabpanel" aria-labelledby="dn-tab-2" hidden>
+      <label>Исходная дата <input id="dn-baza" type="date" min="1900-01-01" max="2100-12-31" value="2027-01-31"></label>
+      <div class="dn-sdvig">
+        <label>Действие <select id="dn-znak"><option value="+" selected>прибавить (+)</option><option value="-">вычесть (−)</option></select></label>
+        <label>Сколько <input id="dn-n" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="1"></label>
+        <div class="dn-ed"><label>Единица <select id="dn-ed"><option value="dni">дней</option><option value="nedeli">недель</option><option value="mesyacy" selected>месяцев</option></select></label></div>
+      </div>
+          <div id="dn-otvet-2" class="sostav-otvet" role="status"></div>
+      <p class="hint">При прибавлении месяца к 31 января дата прижимается к концу февраля: 28 или 29 февраля.</p>
+    </div>
+    <div data-dn-panel="3" role="tabpanel" aria-labelledby="dn-tab-3" hidden>
+      <div class="sostav-vybor">
+        <label>До какой даты <select id="dn-cel"><option value="novyy-god" selected>Новый год (1 января)</option><option value="8-marta">8 марта</option><option value="25-maya">25 мая</option><option value="1-sentyabrya">1 сентября</option><option value="svoya">своя дата</option></select></label>
+        <div id="dn-svoya-wrap" hidden><label>Своя дата <input id="dn-svoya" type="date" min="1900-01-01" max="2100-12-31" value="2027-06-01"></label></div>
+      </div>
+          <div id="dn-otvet-3" class="sostav-otvet" role="status"></div>
+    </div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>Тренажёр с вопросами про число дней в месяцах, високосные годы и простые задачи для 3–5 класса.</p>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Тема <select id="tr-nabor"><option value="vse" selected>Всё вперемешку</option><option value="mesyac">Дни в месяцах</option><option value="visokosnyy">Високосный год</option><option value="zadacha">Задачи на дни и недели</option></select></label><label>Сколько вопросов <select id="tr-skolko"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label></div>
+    <p id="tr-schet" role="status"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+  </div>
+
+  <h2 id="vruchnuyu">Как считать дни вручную</h2>
+  <ol>
+    <li>Если обе даты в одном месяце, вычтите из большего числа меньшее. С 5 по 19 марта: 19 − 5 = 14 дней.</li>
+    <li>Если даты в разных месяцах, сначала посчитайте, сколько дней осталось до конца первого месяца, потом добавьте целые месяцы и число второй даты.</li>
+    <li>Чтобы перевести дни в недели, разделите на 7 с остатком. Например, 45 : 7 = 6 недель и 3 дня.</li>
+    <li>В часах: умножьте число дней на 24. За 10 дней проходит 10 · 24 = 240 часов.</li>
+  </ol>
+  <p>Пример: с 28 апреля по 5 мая. В апреле 30 дней: 30 − 28 = 2 дня в апреле и ещё 5 дней в мае. Итого 2 + 5 = 7 дней.</p>
+
+  <h2 id="posledniy-den">Включать ли последний день</h2>
+  <p>Зависит от того, что вы считаете. Разница между датами показывает число полных суток: с 4 по 10 апреля проходит 10 − 4 = 6 суток.</p>
+  <p>Если же считают дни вместе с датой начала и датой окончания – например, дни смены в лагере или чтения книги – ставьте галочку «считать и последний день». Тогда прибавляется единица: 10 − 4 + 1 = 7 дней.</p>
+
+  <h2 id="mesyacy">Сколько дней в каждом месяце</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets dn-tablica">
+    <thead><tr><th>Месяц</th><th>Дней</th><th>Номера (об.)</th></tr></thead>
+    <tbody>
+      <tr><td>Январь</td><td>31</td><td>1–31</td></tr>
+      <tr><td>Февраль</td><td>28 / 29</td><td>32–59 (60)</td></tr>
+      <tr><td>Март</td><td>31</td><td>60–90</td></tr>
+      <tr><td>Апрель</td><td>30</td><td>91–120</td></tr>
+      <tr><td>Май</td><td>31</td><td>121–151</td></tr>
+      <tr><td>Июнь</td><td>30</td><td>152–181</td></tr>
+      <tr><td>Июль</td><td>31</td><td>182–212</td></tr>
+      <tr><td>Август</td><td>31</td><td>213–243</td></tr>
+      <tr><td>Сентябрь</td><td>30</td><td>244–273</td></tr>
+      <tr><td>Октябрь</td><td>31</td><td>274–304</td></tr>
+      <tr><td>Ноябрь</td><td>30</td><td>305–334</td></tr>
+      <tr><td>Декабрь</td><td>31</td><td>335–365</td></tr>
+    </tbody>
+  </table></div>
+  <p>В скобках для февраля указан последний номер дня в високосном году (60-й). С 1 марта и дальше в високосном году все номера больше на 1. Запомнить длину месяцев удобно по косточкам кулака: косточка – 31 день, ямка – 30 (в феврале 28 или 29).</p>
+
+  <h2 id="visokosnyy">Как определить високосный год</h2>
+  <p>В григорианском календаре год считается високосным по правилу 4, 100 и 400:</p>
+  <ul>
+    <li>делится на 400 – високосный (2000 год);</li>
+    <li>делится на 100, но не на 400 – обычный (1900 и 2100 годы);</li>
+    <li>делится на 4, но не на 100 – високосный (2024, 2028, 2032 годы);</li>
+    <li>в остальных случаях – обычный (2025, 2026, 2027 годы).</li>
+  </ul>
+  <p>В обычном году 365 дней, в високосном 366 дней из-за 29 февраля. Расчёт ведётся в целых сутках по UTC, поэтому перевод часов на летнее или зимнее время не сбивает результат.</p>
+
+  <h2 id="den-nedeli">Как найти день недели по дате</h2>
+  <p>Через каждые 7 дней день недели повторяется. Чтобы узнать его на несколько дней вперёд, разделите число дней на 7 и отсчитайте только остаток.</p>
+  <p>Например, сегодня вторник. Через 10 дней: 10 = 7 + 3, значит прибавляем 3 дня к вторнику и получаем пятницу. Через 14 дней остаток 0, поэтому снова будет вторник.</p>
+
+  <h2 id="sezony">Сколько дней в четвертях и временах года</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets dn-tablica">
+    <thead><tr><th>Сезон</th><th>Дней</th><th>Месяцы</th></tr></thead>
+    <tbody>
+      <tr><td>Зима</td><td>90 / 91</td><td>дек, янв, фев</td></tr>
+      <tr><td>Весна</td><td>92</td><td>мар, апр, май</td></tr>
+      <tr><td>Лето</td><td>92</td><td>июн, июл, авг</td></tr>
+      <tr><td>Осень</td><td>91</td><td>сен, окт, ноя</td></tr>
+    </tbody>
+  </table></div>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets dn-tablica">
+    <thead><tr><th>Квартал</th><th>Дней</th><th>Месяцы</th></tr></thead>
+    <tbody>
+      <tr><td>I квартал</td><td>90 / 91</td><td>янв – мар</td></tr>
+      <tr><td>II квартал</td><td>91</td><td>апр – июн</td></tr>
+      <tr><td>III квартал</td><td>92</td><td>июл – сен</td></tr>
+      <tr><td>IV квартал</td><td>92</td><td>окт – дек</td></tr>
+    </tbody>
+  </table></div>
+  <p>Первое число в столбце «Дней» для обычного года, второе – для високосного.</p>
+
+  <h2 id="otpusk">Как посчитать срок отпуска и возраст в днях</h2>
+  <p>Чтобы узнать, сколько дней длится поездка или отпуск, введите дату начала и окончания и отметьте «считать и последний день». Если нужно учесть государственные праздники и переносы выходных, откройте <a href="../proizvodstvennyy-kalendar-2027/">производственный календарь</a>.</p>
+  <p>Чтобы узнать возраст в днях, поставьте в первое поле дату рождения, а во второе – текущую дату (без галочки). Например, с 1 января 2015 года по 1 января 2027 года проходит ровно 4 383 дня (с учётом трёх високосных лет: 2016, 2020 и 2024).</p>
+
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Считают, что в каждом месяце по 30 дней. За год набегает ошибка на 5–6 дней.</li>
+    <li>Забывают, что в июле и августе подряд по 31 дню.</li>
+    <li>Считают 1900 и 2100 годы високосными, хотя они делятся на 100 и не делятся на 400.</li>
+    <li>Путают включительный и невключительный счёт: разница между ними всегда ровно 1 день.</li>
+    <li>Ожидают 31 февраля при прибавлении месяца к 31 января. В этом случае дата сдвигается на 28 или 29 февраля.</li>
+  </ul>
+
+  <h2 id="listy">Листы А4 для печати</h2>
+  <p>Пять наборов: календари-отсчёты на 30 и 100 дней, таблица номеров дней в году, счёт по косточкам кулака и задачи с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-dney-otschet-30"><a href="kalkulyator-dney-otschet-30.pdf" download><img src="kalkulyator-dney-otschet-30.webp" width="480" height="679" alt="Календарь-отсчёт на 30 дней: сетка из тридцати крупных клеток для зачёркивания дней" loading="lazy"><span>Календарь-отсчёт на 30 дней</span></a></li>
+    <li id="kalkulyator-dney-otschet-100"><a href="kalkulyator-dney-otschet-100.pdf" download><img src="kalkulyator-dney-otschet-100.webp" width="480" height="679" alt="Календарь-отсчёт на 100 дней: сетка десять на десять клеток для зачёркивания ста дней" loading="lazy"><span>Календарь-отсчёт на 100 дней</span></a></li>
+    <li id="kalkulyator-dney-nomera-dney"><a href="kalkulyator-dney-nomera-dney.pdf" download><img src="kalkulyator-dney-nomera-dney.webp" width="480" height="679" alt="Таблица номеров дней в году: номера первого и последнего дня каждого месяца в обычном и високосном году" loading="lazy"><span>Номера дней в году: таблица</span></a></li>
+    <li id="kalkulyator-dney-kostochki"><a href="kalkulyator-dney-kostochki.pdf" download><img src="kalkulyator-dney-kostochki.webp" width="480" height="679" alt="Счёт дней по косточкам кулака: схема двух кулаков с подписями месяцев и таблица длин месяцев" loading="lazy"><span>Счёт по косточкам кулака</span></a></li>
+    <li id="kalkulyator-dney-zadachi-dney"><a href="kalkulyator-dney-zadachi-dney.pdf" download><img src="kalkulyator-dney-zadachi-dney.webp" width="480" height="679" alt="Задачи на дни и недели: восемь задач на дни, недели и часы с листом ответов" loading="lazy"><span>Задачи на дни и недели с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему 31 января плюс 1 месяц даёт 28 или 29 февраля?</h3>
+  <p>В феврале нет 30-го и 31-го числа, поэтому дата прижимается к последнему дню февраля: 28-му в обычном году и 29-му в високосном.</p>
+  <h3>Учитываются ли праздники при подсчёте будних дней?</h3>
+  <p>Нет. Показаны обычные будни с понедельника по пятницу и все субботы с воскресеньями. Праздничные переносы сверяйте по производственному календарю.</p>
+  <h3>Почему расчёт не сбивается при переводе часов?</h3>
+  <p>Даты переводятся в целые сутки через Date.UTC без часовых поясов, поэтому каждые сутки всегда равны 24 часам.</p>
+  <h3>Какие годы поддерживаются?</h3>
+  <p>От 1900 до 2100 включительно. В этом диапазоне действует григорианский календарь.</p>
+  <h3>Сколько дней от 1 января до 31 декабря?</h3>
+  <p>Если не включать последний день – 364 в обычном году и 365 в високосном. Включительно – 365 и 366 дней.</p>
+  <h3>Что делать, если первая дата позже второй?</h3>
+  <p>Расчёт всё равно сработает: покажется точное число дней между ними и подсказка о порядке дат.</p>
+
+  <p>Рядом: <a href="../proizvodstvennyy-kalendar-2027/">производственный календарь 2027</a>, <a href="../kalendari-2027/">календари на 2027 год</a>, <a href="../dvenadcat-mesyacev/">двенадцать месяцев</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу знакомым.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/dney-stranica.js"></script>
+</body>
+</html>

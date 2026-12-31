@@ -436,3 +436,131 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 @media (max-width: 420px) {
   .pl-tab th, .pl-tab td { padding: 5px 6px; font-size: .86rem; }
 }
+#neglag:not([data-gotovo]){min-height:420px}
+#neglag .sostav-otvet{overflow-wrap:anywhere}
+#neglag input,#neglag button{max-width:100%;min-height:44px}
+#neglag #tr-varianty .btn{white-space:normal;overflow-wrap:anywhere}
+
+table.sheets.neglag-tabl{width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere}
+/* Страница «Вирусы»: интерактивные схемы, шаги бактериофага, узкие таблицы для телефона */
+.vr-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px auto 10px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; }
+.vr-svg text { font-family: "PT Sans", Onest, system-ui, sans-serif; }
+.vr-chast { cursor: pointer; transition: opacity .15s ease; }
+.vr-chast:hover, .vr-chast:focus-visible { opacity: .82; outline: none; }
+.vr-chast.vr-akt { filter: drop-shadow(0 0 4px #b30062); }
+.vr-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article .vr-knopki .btn { margin: 0; min-height: 44px; padding: 6px 12px; }
+.vr-vopros { margin: 8px 0 4px; font-size: 1.08rem; font-weight: 700; line-height: 1.35; }
+#virus #tr-varianty { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+#virus #tr-varianty .btn { margin: 0; min-height: 44px; padding: 6px 12px; text-align: left; }
+#virus #tr-otvet { min-height: 1.5em; margin: 6px 0; font-weight: 600; }
+#virus #tr-otvet.da { color: #1d7a37; }
+#virus #tr-otvet.net { color: #c4183c; }
+#virus #tr-schet { margin: 10px 0 4px; font-weight: 700; text-align: center; }
+
+.vr-tab-wrap { overflow-x: visible; margin: 10px 0; }
+.article table.sheets.vr-tab { width: 100%; border-collapse: collapse; table-layout: auto; margin: 0; }
+.article table.sheets.vr-tab th,
+.article table.sheets.vr-tab td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  white-space: normal;
+}
+.article table.sheets.vr-tab th { text-transform: none; font-family: inherit; font-weight: 700; font-size: 13.5px; }
+@media (max-width: 480px) {
+  .article table.sheets.vr-tab { font-size: 13px; line-height: 1.3; }
+  .article table.sheets.vr-tab th { font-size: 12px; padding: 5px 5px; }
+  .article table.sheets.vr-tab td { padding: 5px 5px; }
+}
+@media (max-width: 390px) {
+  .article table.sheets.vr-tab { font-size: 12px; line-height: 1.25; }
+  .article table.sheets.vr-tab th { font-size: 11px; padding: 4px 4px; }
+  .article table.sheets.vr-tab td { padding: 4px 4px; }
+}
+/* Стили страницы «Калькулятор дней» (приставка dn-) */
+.dn-vkladki { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.article .dn-vkladki .btn { margin: 0; min-height: 44px; padding: 8px 14px; flex: 1 1 auto; }
+.dn-spisok { margin: 8px 0 10px; padding-left: 1.2em; }
+.dn-spisok li { margin: 0 0 4px; overflow-wrap: break-word; }
+.dn-budni { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0; padding: 8px 12px; border: 1.5px solid #121212; border-radius: 4px; background: #fff; }
+.sostav label.dn-gal { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 8px 0 0; font-weight: 600; cursor: pointer; }
+.dn-gal input { width: 22px; height: 22px; flex: none; margin: 0; }
+.dn-sdvig { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.dn-sdvig .dn-ed { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+  .dn-sdvig { grid-template-columns: 1fr 1fr 1.2fr; }
+  .dn-sdvig .dn-ed { grid-column: auto; }
+}
+.dn-tr-vopros { margin: 6px 0; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+#tr-varianty { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+.article #tr-varianty .btn { margin: 0; min-height: 44px; padding: 8px 16px; }
+#tr-otvet { min-height: 1.6em; margin: 6px 0; font-weight: 600; }
+#tr-otvet.da { color: #1d7a37; }
+#tr-otvet.net { color: #c4183c; }
+.dn-tablica { width: 100%; border-collapse: collapse; table-layout: auto; }
+.dn-tablica th, .dn-tablica td { padding: 6px 8px; text-align: left; white-space: normal; word-break: normal; overflow-wrap: normal; }
+.dn-tablica td:nth-child(2), .dn-tablica td:nth-child(3),
+.dn-tablica th:nth-child(2), .dn-tablica th:nth-child(3) { text-align: center; }
+@media (max-width: 420px) {
+  .dn-tablica { font-size: .92rem; }
+  .dn-tablica th, .dn-tablica td { padding: 5px 5px; }
+  .dn-vkladki { gap: 6px; }
+  .article .dn-vkladki .btn { font-size: .92rem; padding: 6px 10px; }
+}
+/* Стили страницы «Витамины»: приставка vt-. */
+.vt-tab-wrap { width: 100%; overflow: visible; margin: 10px 0 16px; }
+.article table.vt-tab { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; font-size: 0.94rem; line-height: 1.38; }
+.vt-tab th, .vt-tab td { padding: 7px 6px; border: 1.5px solid #121212; vertical-align: top; text-align: left; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.vt-tab th { background: #ffe27a; font-weight: 700; font-size: 0.8rem; padding: 7px 3px; hyphens: manual; }
+.vt-tab tr:nth-child(even) td { background: #faf8f0; }
+.vt-tab col.vt-c1 { width: 22%; }
+.vt-tab col.vt-c2 { width: 52%; }
+.vt-tab col.vt-c3 { width: 26%; }
+.vt-tab .vt-bukva { font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
+.vt-badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.84rem; font-weight: 700; white-space: nowrap; }
+.vt-voda { background: #dff0ff; color: #124a80; border: 1px solid #8ab8e6; }
+.vt-zhir { background: #fff0c7; color: #6e4500; border: 1px solid #e0b85c; }
+.vt-det { margin-top: 4px; }
+.vt-det summary { cursor: pointer; font-weight: 600; color: #1d4e89; font-size: 0.88rem; }
+.vt-det p { margin: 4px 0 0; font-size: 0.88rem; }
+.vt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.vt-chip { display: inline-block; padding: 4px 9px; border: 1.5px solid #121212; border-radius: 4px; background: #fff; font-weight: 700; font-size: 0.92rem; }
+.vt-chip-v { background: #e8f4ff; border-color: #1d4e89; }
+.vt-chip-zh { background: #fff4d6; border-color: #8a5a00; }
+.vt-knopki-vit { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.article .vt-knopki-vit .btn { margin: 0; padding: 5px 10px; min-height: 40px; min-width: 44px; font-weight: 700; }
+.article .vt-knopki-vit .btn.vt-akt { background: #ffd200; border-color: #121212; }
+.vt-vrach { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid #121212; background: #f6f3e8; font-weight: 600; }
+.vt-razdel { margin-top: 14px; }
+.vt-razdel h3 { margin: 0 0 6px; }
+@media (min-width: 640px) {
+  .article table.vt-tab { font-size: 1rem; }
+  .vt-tab th, .vt-tab td { padding: 9px 10px; }
+  .vt-tab col.vt-c1 { width: 14%; }
+  .vt-tab col.vt-c2 { width: 64%; }
+  .vt-tab col.vt-c3 { width: 22%; }
+}
+/* Строение Земли: приставка классов zm- */
+.zm-svg, .zm-kora-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.zm-sloy { cursor: pointer; transition: opacity .15s; }
+.zm-sloy:hover, .zm-sloy:focus-visible { opacity: .88; outline: none; }
+.zm-pod { cursor: pointer; }
+.zm-knopki { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+.article .zm-knopki .btn { margin: 0; padding: 6px 10px; min-height: 40px; font-size: .95rem; }
+.article .zm-spisok { margin: 6px 0 8px; padding-left: 1.2em; }
+.article .zm-spisok li { margin: 0 0 4px; }
+.zm-tr-vopros { margin: 0; font-size: 1.12rem; font-weight: 600; text-align: center; }
+.zm-tablica { width: 100%; table-layout: fixed; }
+.zm-tablica th, .zm-tablica td { padding: 6px 7px; font-size: .92rem; line-height: 1.3; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+.zm-tablica th:first-child, .zm-tablica td:first-child { width: 34%; }
+.zm-tablica th:nth-child(2), .zm-tablica td:nth-child(2) { width: 30%; }
+.zm-tablica th:nth-child(3), .zm-tablica td:nth-child(3) { width: 36%; }
+@media (max-width: 420px) {
+  .zm-tablica th, .zm-tablica td { padding: 5px 4px; font-size: .82rem; }
+  .zm-knopki { gap: 5px; }
+  .article .zm-knopki .btn { padding: 5px 8px; font-size: .86rem; }
+}
