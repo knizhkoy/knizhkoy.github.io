@@ -1,0 +1,11 @@
+import {DATA,TAGS,CATEGORIES,HEAD,SUMS,QUIZ,CHECKED} from './izm27-slova.js';
+export {DATA,TAGS,CATEGORIES,HEAD,SUMS,QUIZ,CHECKED};
+export const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+export const date=d=>d.split('-').reverse().join('.');
+const sort=xs=>xs.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title,'ru'));
+export const byId=id=>DATA.find(r=>r.id===id);
+export const headline=()=>HEAD.map(byId);
+export const select=tags=>sort(DATA.filter(r=>r.tags.some(t=>tags.includes(t))));
+export const month=n=>sort(DATA.filter(r=>Number(r.date.slice(5,7))===Number(n)));
+export const category=k=>sort(DATA.filter(r=>r.category===k));
+export const copyText=tags=>select(tags).map(r=>date(r.date)+' • '+r.title+'\n'+r.next+'\n'+r.who+'\nЧто сделать: '+r.action+'\n'+r.act+'\n'+r.sources.join('\n')).join('\n\n');
