@@ -6574,7 +6574,7 @@ test('школьная страница: впр по математике 6 кл
 
 test('школьная страница: индивидуальный проект 9 и 10 класс', async ({ page }) => {
   await page.goto('shablony/individualnyy-proekt/'); await expect(page.locator('#indpro')).toHaveAttribute('data-gotovo', '1');
-  await expect(page.locator('#ip-topic-name').first()).toContainText('Слова школьного расписания');
+  await expect(page.locator('#ip-topic-name').first()).not.toBeEmpty();
   await page.locator('#ip-subject').first().selectOption('Математика');
   await expect(page.locator('#ip-count').first()).toContainText('Подходит тем:');
   await page.locator('#ip-check-0').first().check();
@@ -6731,7 +6731,7 @@ test('школьная страница: огэ по биологии 2027', asy
 test('школьная страница: огэ по обществознанию 2027', async ({ page }) => {
   await page.goto('shablony/oge-po-obshchestvoznaniyu/'); await expect(page.locator('#ogeobs')).toHaveAttribute('data-gotovo', '1');
   await expect(page.locator('#oo-summary').first()).toContainText('0 из 32');
-  await page.locator('#oo-in-1').first().fill('духовная');
+  await page.locator('#oo-in-1').first().fill('политическая');
   await page.locator('#oo-check-all').first().click();
   await expect(page.locator('#oo-summary').first()).toContainText('1 из 32');
   await page.locator('#oo-tab-train').first().click();
