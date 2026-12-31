@@ -29,7 +29,8 @@ export function abzacD(t, x, y, w, size, o = {}) {
   return { chasti, niz: q };
 }
 /** Рисунок SVG со страницы → элементы листа (чёрно-белый). */
-export function svgNaList(svg, x, y, shirMm) {
+// beliy – белые надписи поверх тёмных столбиков оставить белыми
+export function svgNaList(svg, x, y, shirMm, { beliy = false } = {}) {
   if (!svg) return { chasti: [], niz: y };
   const [x0, y0, ...vb] = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(svg).slice(1).map(Number); vb.unshift(0); const k0 = shirMm / vb[1]; let k = k0, ox = x - x0 * k0, oy = y - y0 * k0; const stek = []; const X = (v) => ox + Number(v) * k; const Y = (v) => oy + Number(v) * k; const out = [];
   const cvet = (s) => (!s || s === 'none' ? 'none' : /^#(b30062|222|333|444|555|121212)$/.test(s) ? '#222' : /^#(fff|ffffff)$/.test(s) ? '#fff' : /^#[bc]/.test(s) ? '#bbb' : '#eee');
@@ -44,7 +45,7 @@ export function svgNaList(svg, x, y, shirMm) {
     if (m[1] === 'polyline' || m[1] === 'polygon') { if (pun && m[1] === 'polyline') { let faza = 0; const q = a.points.trim().split(/\s+/).map((s) => s.split(',').map(Number)); q.slice(1).forEach(([u, v], i) => { const x1 = X(q[i][0]), y1 = Y(q[i][1]), L = Math.hypot(X(u) - x1, Y(v) - y1), sx = (X(u) - x1) / L, sy = (Y(v) - y1) / L; for (let z = -faza; z < L; z += 2.6) { const b = Math.max(0, z), e = Math.min(L, z + 1.5); if (e > b) out.push(liniya(+(x1 + sx * b).toFixed(2), +(y1 + sy * b).toFixed(2), +(x1 + sx * e).toFixed(2), +(y1 + sy * e).toFixed(2), lw, '#222')); } faza = (faza + L) % 2.6; }); continue; } const p = a.points.trim().split(/\s+/).map((s) => s.split(',')).map(([u, v]) => `${f(X(u))} ${f(Y(v))}`); out.push({ d: `M${p.join('L')}${m[1] === 'polygon' ? 'Z' : ''}`, m: [0, 0, 1], fill: m[1] === 'polygon' ? (a['fill-opacity'] ? 'none' : fi) : 'none', stroke: '#222', lw }); }
     if (m[1] === 'circle') { const r = a.r * k; out.push({ d: `M${f(X(a.cx) - r)} ${f(Y(a.cy))}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0Z`, m: [0, 0, 1], fill: fi, ...(st !== 'none' ? { stroke: st, lw } : {}) }); }
     if (m[1] === 'path') out.push({ d: a.d, m: [ox, oy, k], fill: fi === '#eee' && !a.fill ? 'none' : fi, ...(st !== 'none' ? { stroke: st, lw } : {}) });
-    if (m[1] === 'text') { const s = String(m[3]).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); const size = Number(a['font-size']) * k; const an = a['text-anchor']; const sh = shirina(s, size, false); out.push(levo(s, X(a.x) - (an === 'middle' ? sh / 2 : an === 'end' ? sh : 0), Y(a.y), size)); }
+    if (m[1] === 'text') { const s = String(m[3]).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); const size = Number(a['font-size']) * k; const an = a['text-anchor']; const sh = shirina(s, size, false); out.push(levo(s, X(a.x) - (an === 'middle' ? sh / 2 : an === 'end' ? sh : 0), Y(a.y), size, beliy && /^#fff/.test(a.fill ?? '') ? { c: '#fff' } : {})); }
   }
   return { chasti: out, niz: y + Number(vb[2]) * k0 };
 }
