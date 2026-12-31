@@ -159,6 +159,7 @@ export const PAGES={
  'rakoobraznye':'Ракообразные',
  'paukoobraznye':'Паукообразные',
  'vegetativnoe-razmnozhenie':'Вегетативное размножение',
- 'iglokozhie':'Иглокожие'
+ 'iglokozhie':'Иглокожие',
+ 'doklad-o-zhivotnom':'Доклад о животном'
 };
 export async function zagruzit(id){if(!Object.prototype.hasOwnProperty.call(PAGES,id))throw Error('Неизвестная тема');return (await import('./mir-temy/'+id+'.js')).default;}

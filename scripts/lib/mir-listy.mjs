@@ -1,5 +1,5 @@
 import {zagruzit,PAGES} from '../../site/js/engine/mir-dannye.js';
-import {listyMir,svgMirParts,names} from '../../site/js/engine/mir-list.js';
+import {listyMir,dokladList,svgMirParts,names} from '../../site/js/engine/mir-list.js';
 import {kartJPEG} from './okr-listy.mjs';
 import {readFileSync} from 'node:fs';
 import {P,sheet,text} from './listy.mjs';
@@ -167,7 +167,8 @@ export const TYPES={
  'rakoobraznye':['table','cards','quiz','match'],
  'paukoobraznye':['table','cards','quiz','match'],
  'vegetativnoe-razmnozhenie':['table','cards','quiz','match'],
- 'iglokozhie':['table','cards','quiz','match']
+ 'iglokozhie':['table','cards','quiz','match'],
+ 'doklad-o-zhivotnom':['table','bw','cards','match','quiz']
 };
 // Раскраски на весь лист: [файл в scripts/risunki/mir, название, что на рисунке].
 export const RASKRASKI={
@@ -180,6 +181,7 @@ export async function nabor(id){const d=await zagruzit(id);let sc={};if(['stroen
  const all=[...d.items.flatMap(w=>[w.img,...(w.ruleImages||[])]),...(d.gallery||[]).map(w=>w.img),...(d.illustrations||[]).map(w=>w.img),...(id==='stroenie-cheloveka'?['telo-shema.webp']:[])].filter(Boolean),resolve=await kartJPEG(id,all),wrap=p=>sheet(P,svgMirParts(p,resolve)),types=TYPES[id];
  const LISTY=types.map(t=>({id:id+'-'+t,r:'listy',n:PAGES[id]+': '+(id==='opyty-dlya-detey'&&t==='observe'?'Мой опыт':id==='harakteristika-na-rebenka'&&t==='parent'?'Проверьте характеристику':names[t]),t:id==='opyty-dlya-detey'&&t==='observe'?'Мой опыт':id==='harakteristika-na-rebenka'&&t==='parent'?'Проверьте характеристику':names[t],alt:id==='harakteristika-na-rebenka'&&t==='parent'?'десять пунктов перед сдачей':descriptions[t],listy:()=>listyMir(d,t,sc).map(wrap)}));
  for(const [f,n,alt] of RASKRASKI[id]||[])LISTY.push({id:id+'-raskraska-'+f,r:'raskraski',n:'Раскраска: '+n.toLowerCase(),alt,t:n,listy:()=>[sheet(P,raskraska(f,n))]});
+ for(const w of d.items)if(w.korotko)LISTY.push({id:id+'-'+w.id,r:'doklady',n:'Сообщение: '+w.name,alt:'короткое сообщение и подробный доклад',t:w.name,listy:()=>[wrap(dokladList(w))]});
  LISTY.unshift(...urokListy(id,PAGES[id]));
  const first=d.items.find(w=>w.img)||(d.gallery||[]).find(w=>w.img);return {LISTY,svgGlavnaya:()=>stol(naStole(110,195,170,-8,LISTY[1].listy()[0])+naStole(420,199,170,8,LISTY[2].listy()[0])+naStole(270,178,225,0,LISTY[0].listy()[0])+karandash(27,336,-14,'#c2185b')),svgKarty:()=>'<svg width="480" height="480" viewBox="0 0 120 120"><rect width="120" height="120" fill="#ffd200"/><rect x="9" y="9" width="102" height="102" rx="3" fill="#fff" stroke="#222"/>'+(first?'<image href="'+resolve(first.img)+'" x="25" y="13" width="70" height="70"/>':'')+vpisat(PAGES[id],60,100,8.6,96)+'</svg>'};
 }

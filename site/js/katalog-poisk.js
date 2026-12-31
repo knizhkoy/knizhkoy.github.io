@@ -26,12 +26,16 @@ export const stem = (w) => {
 };
 const hit = (list, w) => list.some((v) => (w === 'лет' || /^\d+$/.test(w) ? v === w : v.startsWith(w))); // «1» — это не «10», «лет» — не «лето»
 
+/** Классы, названные в строке: «2, 3 и 4 класс», «5–9 класс» → числа перед словом «класс». */
+const klassy = (list) => { const out = []; list.forEach((v, i) => { if (!/^класс/.test(v)) return; for (let k = i - 1; k >= 0 && (/^\d+$/.test(list[k]) || (list[k] === 'и' && k < i - 1)); k--) if (list[k] !== 'и') out.push(+list[k]); }); return out; };
+
 /** list — katalog.json: t название, w подпись, g слова для поиска, p: 1 — лист делают под себя, 2 — раздел, 3 — место на странице, 4 — запись о книге (на одно слово из равных ниже картинки), o: 1 — общий раздел, выше своих частей. */
 export function find(list, query) {
   const all = tokens(SAME.reduce((q, [a, b]) => q.replace(a, b), query.toLowerCase()));
   const celikom = all.filter((w) => !SKIP.has(w));
   const words = celikom.map(stem);
   if (!words.length) return all.length ? list : [];
+  const nuzhen = klassy(all); // «диктант 4 класс 2 четверть» — это не 2 класс, 4 четверть
   const shablon = all.some((w) => w.startsWith('шаблон')); // само слово не ищем, но из равных первым — тот, что так и назван
   const hits = list
     .map((x, i) => {
@@ -41,7 +45,9 @@ export function find(list, query) {
       const inRest = words.filter((w) => !hit(t, w) && (hit(slova(x.w), w) || hit(slova(x.g), w))).length;
       // Из равных разделов первым — с названием короче: он общий, остальные — его части
       const base = x.p === 2 ? (inTitle === words.length ? 5 : words.length > 1 && inTitle ? 3 : 1.5) - t.filter((w) => !SKIP.has(w)).length / 100 : x.p === 1 ? 0.5 : x.p === 4 && words.length === 1 ? -0.05 : 0;
-      return { x, score: base + inTitle * 3 + inRest + (plain ? (inRest ? 2.1 : 0.1) : 0) + (shablon && t.some((v) => v.startsWith('шаблон')) ? 0.2 : 0) + (x.o ? 0.2 : celikom.every((w) => t.includes(w)) ? 0.15 : 0), miss: words.length - inTitle - inRest, i };
+      const est = nuzhen.length === 1 ? klassy(slova(x.t)).concat(klassy(slova(x.w))) : [];
+      const chuzhoy = est.length && (nuzhen[0] < Math.min(...est) || nuzhen[0] > Math.max(...est)) ? -3 : 0;
+      return { x, score: chuzhoy + base + inTitle * 3 + inRest + (plain ? (inRest ? 2.1 : 0.1) : 0) + (shablon && t.some((v) => v.startsWith('шаблон')) ? 0.2 : 0) + (x.o ? 0.2 : celikom.every((w) => t.includes(w)) ? 0.15 : 0), miss: words.length - inTitle - inRest, i };
     })
     .filter((r) => r.miss <= words.length / 2 && r.miss < words.length);
   const best = Math.min(...hits.map((r) => r.miss));

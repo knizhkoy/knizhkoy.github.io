@@ -11,7 +11,7 @@ function card(d,w,level='all'){
  const cols=d.columns.filter(c=>(!w.rules||!['rule','emergency'].includes(c.key))&&![w.summary,w.group].includes(display(w.fields?.[c.key])));
  const field=(c)=>{const v=display(w.fields[c.key]);if(c.key==='steps')return '<ol>'+v.split(/;\s*|\s+(?=\d+\. )/).map(q=>'<li>'+esc(q.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';if(c.key==='observe')return v.split(/;\s*/).map(q=>'<p>'+esc(q)+'</p>').join('');if(c.key==='ask')return (v.match(/[^?]+(?:\?|$)/g)||[v]).map(q=>'<p>'+esc(q.trim())+'</p>').join('');return esc(v).replace(/\n/g,'<br>');};
  const fields=cols.filter(c=>w.fields?.[c.key]!=null).map(c=>'<dt>'+esc(c.label)+'</dt><dd'+(c.key==='safety'?' class="mir-warning"':'')+'>'+field(c)+'</dd>').join('');
- return '<article class="mir-card">'+pic(w)+'<div><h3>'+esc(w.name)+'</h3><p class="hint">'+esc(w.group||'')+'</p>'+(w.rules?.includes(w.summary)?'':'<p>'+esc(w.summary)+'</p>')+rules+steps+'<dl>'+fields+'</dl></div></article>';
+ return '<article class="mir-card">'+pic(w)+'<div><h3>'+esc(w.name)+'</h3><p class="hint">'+esc(w.group||'')+'</p>'+(w.rules?.includes(w.summary)?'':'<p>'+esc(w.summary)+'</p>')+rules+steps+'<dl>'+fields+'</dl>'+(w.korotko?'<h4>Короткое сообщение</h4><p>'+esc(w.korotko)+'</p><h4>Подробный доклад</h4>'+w.podrobno.split(/\n+/).map(x=>'<p>'+esc(x)+'</p>').join('')+'<p><a class="btn" href="'+esc(d.id+'-'+w.id)+'.pdf" download="'+esc('Сообщение – '+w.name)+'.pdf">Скачать лист А4</a></p>':'')+'</div></article>';
 }
 export async function initMir(root=document.getElementById('mir')){
  if(!root||root.dataset.loading)return;root.dataset.loading='1';let d;

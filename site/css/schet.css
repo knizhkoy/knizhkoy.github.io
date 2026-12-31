@@ -9820,3 +9820,813 @@ table.ogers-tabl :is(th,td){white-space:normal;padding:6px;text-align:left;verti
   .prnh-tablica td:last-child { border-bottom: 0; }
   .prnh-tablica td::before { content: attr(data-zag); display: block; font-size: .82rem; font-weight: 700; color: #555; margin-bottom: 2px; }
 }
+/* Стили страницы «Диктанты для 1 класса». Все классы начинаются с dktp-. */
+
+.dktp-blok {
+  display: grid;
+  gap: 12px;
+}
+
+.dktp-ryad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .dktp-ryad {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dktp-pole {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dktp-pole select,
+.dktp-pole textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  background: #fff;
+  color: #121212;
+}
+
+.dktp-pole textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.45;
+}
+
+.article label.dktp-galka {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.article label.dktp-galka input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.dktp-knopki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.dktp-knopki .btn {
+  min-height: 38px;
+}
+
+.dktp-meta {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.dktp-podsk {
+  margin: 0 0 6px;
+  padding: 8px 10px;
+  background: #fff7d6;
+  border-left: 3px solid #d49b00;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.dktp-etalon {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.dktp-zhdem {
+  margin: 0;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.dktp-razbor {
+  margin: 8px 0 0;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.dktp-sl-ok {
+  color: #166534;
+}
+
+.dktp-sl-net {
+  color: #b30062;
+  background: #ffe9f3;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.dktp-pravila {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #fff3f8;
+  border-left: 3px solid #b30062;
+  border-radius: 4px;
+}
+
+.dktp-pravila p {
+  margin: 0 0 6px;
+}
+
+.dktp-pravila ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.dktp-zrit-ekran {
+  min-height: 76px;
+  padding: 14px 12px;
+  border-radius: 8px;
+  border: 2px solid #222;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #fffdf3;
+  color: #121212;
+  overflow-wrap: break-word;
+}
+
+.dktp-zrit-skryto {
+  background: #f0f0f0;
+  color: #555;
+  font-weight: 400;
+  font-size: 1rem;
+  border-style: dashed;
+}
+
+.dktp-tablica {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dktp-tablica th,
+.dktp-tablica td {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 380px) {
+  .dktp-tablica th,
+  .dktp-tablica td {
+    padding: 5px 4px;
+    font-size: 0.84rem;
+  }
+}
+
+.dktp-golos-net {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+/* Литературное чтение */
+#rabcht{min-width:0;max-width:100%;overflow-wrap:break-word}
+#rabcht [hidden]{display:none!important}
+#rabcht .rcht-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#rabcht label{display:block;margin:12px 0;min-width:0}
+#rabcht .rcht-fields label{margin:0}
+#rabcht input:not([type=checkbox]),#rabcht select,#rabcht textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;padding:7px}
+#rabcht textarea{resize:vertical}
+#rabcht button{min-height:44px;white-space:normal}
+#rabcht .rcht-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#rabcht .rcht-preview{width:min(100%,620px);margin:12px auto;border:1px solid #b5c4d1;border-radius:6px;overflow:hidden;box-sizing:border-box;background:white}
+#rabcht .rcht-preview svg{display:block;width:100%;height:auto}
+#rabcht .rcht-note{font-weight:600;color:#315b80}
+#rabcht .rcht-events{list-style:none;margin:8px 0;padding:0}
+#rabcht .rcht-events li{padding:4px 0}
+.article label.rcht-check{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:44px;margin:4px 0}
+.article label.rcht-check input{width:20px;height:20px;margin:0;flex:0 0 20px}
+#rabcht .rcht-ok{color:#17663b}
+#rabcht .rcht-error{color:#842626}
+@media(max-width:390px){#rabcht .rcht-fields{grid-template-columns:minmax(0,1fr)}}
+/* Стили для страниц тестов по окружающему миру 2–4 класс (приставка okrk-). */
+.okrk-filtry { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+@media (max-width: 390px) { .okrk-filtry { grid-template-columns: 1fr; } }
+.okrk-filtry label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.okrk-filtry select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+.okrk-karta { padding: 12px 14px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.okrk-meta { margin: 0 0 8px; font-size: .9rem; color: #595959; }
+.okrk-vopr { margin: 0 0 12px; font-size: 1.1rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.okrk-varianty { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.article label.okrk-var { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1.5px solid #c9c9c9; border-radius: 4px; background: #fff; cursor: pointer; min-height: 44px; box-sizing: border-box; }
+.article label.okrk-var input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; }
+.article label.okrk-var span { flex: 1; min-width: 0; overflow-wrap: break-word; line-height: 1.35; }
+.okrk-podsk { margin: 0 0 6px; font-size: .92rem; color: #595959; }
+.okrk-order-list { display: flex; flex-direction: column; gap: 8px; }
+.article .okrk-ord-btn { display: flex; align-items: center; gap: 8px; text-align: left; white-space: normal; min-height: 44px; margin: 0; }
+.okrk-ord-on { border-color: #b30062; background: #fff3c9; }
+.okrk-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #b30062; color: #fff; font-size: .9rem; flex: none; }
+.okrk-reset-btn { margin-top: 4px; }
+.okrk-hint { margin: 0 0 12px; }
+.okrk-hint summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.okrk-hint p { margin: 4px 0 0; padding: 8px 10px; background: #fffdf3; border-left: 3px solid #ffd200; }
+.okrk-knopki { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.okrk-msg { min-height: 1.3em; margin: 8px 0 0; color: #c4183c; font-weight: 600; }
+.okrk-razbor { margin: 12px 0 0; padding: 10px 12px; border-radius: 4px; border-left: 4px solid #1d7a37; background: #dff3e4; }
+.okrk-razbor.okrk-net { border-left-color: #c4183c; background: #fde4e9; }
+.okrk-razbor p { margin: 0; }
+.okrk-itog-blok { margin-top: 12px; padding: 12px 14px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; }
+.okrk-tabl { width: 100%; border-collapse: collapse; margin: 10px 0; table-layout: auto; }
+.okrk-tabl th, .okrk-tabl td { padding: 8px 8px; border: 1px solid #c9c9c9; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+.okrk-tabl th { background: #ffe27a; }
+.okrk-temy details { margin: 6px 0; border: 1.5px solid #e0e0e0; border-radius: 4px; padding: 6px 10px; background: #fff; }
+.okrk-temy summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+/* Свои стили для карточек по русскому языку (приставка krrs-, без совпадений с schet.css) */
+.krrs-forma { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.krrs-forma label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.krrs-forma select, .krrs-forma input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.article label.krrs-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; }
+.article label.krrs-gal input { width: 20px; height: 20px; flex: none; margin: 0; }
+.krrs-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.article .krrs-knopki .btn { margin: 0; min-height: 44px; }
+.krrs-status { margin: 8px 0 0; font-size: 0.95rem; color: #444; }
+.krrs-meta { margin: 12px 0 8px; font-weight: 600; color: #333; overflow-wrap: break-word; }
+
+.krrs-setka { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.krrs-karta { border: 2px dashed #555; border-radius: 4px; padding: 10px 12px; background: #fff; min-width: 0; box-sizing: border-box; }
+.krrs-karta-gl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 5px 8px; margin: -10px -12px 8px; background: #ffe27a; border-bottom: 1.5px solid #222; border-radius: 2px 2px 0 0; font-size: 0.98rem; }
+.krrs-imya { margin: 0 0 8px; font-size: 0.92rem; color: #444; overflow-wrap: break-word; }
+.article .krrs-spisok { margin: 0 0 8px; padding-left: 1.4em; font-size: 0.98rem; line-height: 1.45; }
+.article .krrs-spisok li { margin: 0 0 5px; overflow-wrap: break-word; }
+.krrs-otv-skryto { margin: 8px 0 0; padding: 6px 8px; background: #f8f6ef; border-radius: 4px; font-size: 0.92rem; }
+.krrs-otv-skryto summary { cursor: pointer; font-weight: 600; }
+.article .krrs-otv-skryto ol { margin: 6px 0 2px; padding-left: 1.4em; }
+.article .krrs-otv-skryto li { margin: 0 0 3px; overflow-wrap: break-word; }
+
+.krrs-tr-schet { margin: 0 0 6px; font-weight: 700; color: #555; }
+.krrs-tr-vopros { margin: 0 0 10px; font-size: 1.15rem; font-weight: 700; line-height: 1.35; overflow-wrap: break-word; }
+.krrs-tr-form label { display: block; margin-bottom: 4px; font-weight: 600; }
+.krrs-tr-form input { width: 100%; max-width: 340px; box-sizing: border-box; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; font: inherit; background: #fff; }
+.krrs-razbor { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; border-radius: 2px; }
+.krrs-razbor[hidden] { display: none; }
+.krrs-razbor.krrs-da { border-left-color: #1d7a37; background: #eff9f2; }
+.krrs-razbor.krrs-net { border-left-color: #c4183c; background: #fdf1f4; }
+.krrs-razbor.krrs-podsk { border-left-color: #2a5db0; background: #f1f6fd; }
+.krrs-razbor p { margin: 0 0 6px; }
+.krrs-razbor p:last-child { margin-bottom: 0; }
+
+/* Таблицы на 320–360 px без горизонтальной прокрутки и побуквенного переноса */
+.article .krrs-tabl-wrap { overflow-x: auto; margin: 10px 0; }
+.article table.krrs-tabl { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 0.92rem; background: #fff; }
+.article table.krrs-tabl th,
+.article table.krrs-tabl td { padding: 7px 8px; border: 1px solid #d5d0c0; text-align: left; vertical-align: top; white-space: normal; word-break: normal; overflow-wrap: break-word; hyphens: auto; }
+.article table.krrs-tabl th { background: #ffe27a; font-weight: 700; }
+
+.krrs-pravila-spisok { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.krrs-pravilo-karta { border: 1.5px solid #d5d0c0; border-left: 4px solid #b30062; border-radius: 4px; padding: 10px 12px; background: #fff; }
+.krrs-pravilo-karta h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.krrs-pravilo-karta p { margin: 0 0 4px; font-size: 0.95rem; }
+.krrs-pravilo-karta p:last-child { margin-bottom: 0; color: #444; }
+
+@media (min-width: 560px) {
+  .krrs-forma { grid-template-columns: 1fr 1fr; }
+  .krrs-forma .krrs-full { grid-column: 1 / -1; }
+  .krrs-setka.krrs-vid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 780px) {
+  .krrs-forma { grid-template-columns: 2fr 1.5fr 1fr; }
+  .krrs-forma .krrs-full { grid-column: auto; }
+}
+/* Сочинения 2–4 класс: стили только с приставкой schk- */
+.schk-vybor-setka { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 520px) { .schk-vybor-setka { grid-template-columns: 1fr 1fr; } }
+.schk-vybor-setka .schk-shiroko { grid-column: 1 / -1; }
+.sostav .schk-vybor-setka label { display: flex; flex-direction: column; gap: 6px; margin: 0; font-weight: 600; }
+.sostav .schk-vybor-setka select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 6px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+
+.schk-plan-blok { display: grid; gap: 12px; margin: 14px 0; }
+.schk-punkt { display: flex; flex-direction: column; gap: 6px; }
+.schk-punkt label { font-size: .98rem; line-height: 1.35; }
+.schk-pole-otv { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; }
+
+.schk-slova-blok { margin: 12px 0; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fffdf3; }
+.schk-slova-zag { margin: 0 0 8px; font-weight: 700; }
+.schk-slova-spisok { display: flex; flex-wrap: wrap; gap: 6px; }
+.schk-slovo { display: inline-block; padding: 3px 9px; border: 1.5px solid #121212; border-radius: 4px; background: #fff; font-size: .94rem; }
+
+.schk-ramka-otv { margin-top: 12px; }
+.schk-stat { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: .98rem; }
+.schk-sovet { margin: 0 0 8px; font-weight: 600; }
+.schk-st-norma { color: #1d7a37; }
+.schk-st-malo { color: #8a5300; }
+.schk-st-mnogo { color: #2a5db0; }
+.schk-st-pusto { color: #595959; }
+.schk-tekst { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fff; line-height: 1.55; overflow-wrap: break-word; }
+.schk-povt { margin: 8px 0 0; color: #8a1f3d; font-size: .95rem; }
+.schk-ok { margin: 8px 0 0; color: #1d7a37; font-size: .95rem; }
+
+.schk-pdf-ryad { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.schk-pdf-status { margin: 0; font-size: .94rem; color: #444; }
+
+.article details.schk-detal { margin: 8px 0; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: none; }
+.schk-detal summary { cursor: pointer; font-weight: 600; line-height: 1.35; }
+.schk-detal p { margin: 8px 0 0; line-height: 1.5; }
+.article .schk-detal ol { margin: 8px 0 0; padding-left: 1.4em; }
+.schk-detal small { font-weight: 400; color: #555; }
+.article .schk-kak { margin: 10px 0 12px; padding-left: 1.4em; }
+.article .schk-kak li { margin: 0 0 6px; }
+
+.schk-vopr { margin: 12px 0; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; }
+.schk-vopr > p { margin: 0 0 8px; }
+.schk-vopr.schk-da { border-color: #1d7a37; background: #dff3e4; }
+.schk-vopr.schk-net { border-color: #c4183c; background: #fde4e9; }
+.schk-var { display: grid; gap: 6px; }
+.article label.schk-radio { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; min-height: 36px; margin: 0; cursor: pointer; }
+.article label.schk-radio input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; }
+.schk-razb { margin: 8px 0 0; font-size: .95rem; }
+.schk-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+
+/* Таблицы без горизонтальной прокрутки и побуквенного переноса на 320–360 px */
+.article .schk-tab { width: 100%; table-layout: auto; border-collapse: collapse; margin: 10px 0; }
+.article .schk-tab th,
+.article .schk-tab td { padding: 7px 6px; border: 1.5px solid #121212; text-align: left; vertical-align: top; font-size: .88rem; line-height: 1.3; word-break: normal; overflow-wrap: break-word; hyphens: none; }
+.article .schk-tab th { background: #ffe27a; font-weight: 700; }
+.article .schk-tab tr:nth-child(even) td { background: #f9f7f0; }
+@media (min-width: 480px) {
+  .article .schk-tab th,
+  .article .schk-tab td { padding: 8px 10px; font-size: .96rem; }
+}
+/* Стили только для страниц контрольных работ 2, 3 и 4 классов (приставка knrb-). */
+.knrb-setka {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.knrb-setka label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+
+.knrb-setka select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #c5bfae;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+}
+
+.knrb-opciya {
+  margin: 0 0 12px;
+}
+
+.article label.knrb-chek {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.article label.knrb-chek input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.knrb-knopki,
+.knrb-dikt-knopki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.knrb-shapka-raboty {
+  margin: 14px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2dccb;
+}
+
+.knrb-shapka-raboty h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.knrb-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.knrb-diktant {
+  background: #fffdf3;
+  border: 1px solid #e6ddb8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+}
+
+.knrb-diktant h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.knrb-dikt-status {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  color: #555;
+}
+
+.knrb-dikt-tekst {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px dashed #c5bfae;
+  border-radius: 6px;
+  line-height: 1.55;
+}
+
+.knrb-zadanie {
+  border: 1px solid #e2dccb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  background: #fff;
+}
+
+.knrb-zadanie.knrb-da {
+  border-color: #2e7d32;
+  background: #f4fbf4;
+}
+
+.knrb-zadanie.knrb-net {
+  border-color: #b30062;
+  background: #fdf4f8;
+}
+
+.knrb-zad-shapka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+
+.knrb-nomer {
+  font-weight: 700;
+  color: #222;
+}
+
+.knrb-tip {
+  color: #555;
+}
+
+.knrb-ball {
+  margin-left: auto;
+  color: #444;
+  font-weight: 600;
+}
+
+.knrb-vopros {
+  margin: 0 0 10px;
+  line-height: 1.48;
+  overflow-wrap: break-word;
+}
+
+.knrb-risunok {
+  margin: 6px 0 10px;
+}
+
+.knrb-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.knrb-vvod {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+}
+
+.knrb-vvod label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.knrb-input {
+  flex: 1 1 150px;
+  min-width: 0;
+  max-width: 260px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #c5bfae;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+}
+
+.knrb-podskazka {
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+.knrb-podskazka summary {
+  cursor: pointer;
+  color: #2a5db0;
+  font-weight: 600;
+}
+
+.knrb-podskazka p {
+  margin: 6px 0 0;
+  color: #333;
+}
+
+.knrb-razbor {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #ccc;
+  font-size: 0.93rem;
+}
+
+.knrb-itog-stroka {
+  margin: 0 0 4px;
+}
+
+.knrb-shagi {
+  margin: 0;
+  color: #333;
+  line-height: 1.45;
+}
+
+.knrb-tabl {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.knrb-tabl td,
+.knrb-tabl th {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  vertical-align: top;
+  hyphens: none;
+}
+
+@media (max-width: 420px) {
+  .knrb-setka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .knrb-tabl td,
+  .knrb-tabl th {
+    padding: 5px 6px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .knrb-setka {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.article details.knrb-gotovaya { margin: 8px 0; padding: 10px 12px; border: 2px solid #121212; border-radius: 4px; background: #fff; box-shadow: none; }
+.knrb-gotovaya summary { cursor: pointer; font-weight: 600; }
+.article .knrb-gotovaya ol { margin: 8px 0; padding-left: 1.5em; }
+.knrb-gotovaya li { margin: 0 0 8px; }
+.knrb-gotovaya small { color: #555; }
+.article table.knrb-tabl td, .article table.knrb-tabl th { text-align: left; }
+/* Стили страницы «Задачи для 1 класса» (приставка классов zdon-) */
+.zdon-meta { margin: 0 0 6px; color: #595959; font-size: .95rem; font-weight: 600; }
+.zdon-usl { margin: 0 0 10px; font-size: clamp(1.12rem, 4.6vw, 1.35rem); line-height: 1.45; font-weight: 700; color: #121212; }
+.zdon-svg { margin: 8px 0 10px; }
+.zdon-svg svg { display: block; width: 100%; max-width: 340px; height: auto; }
+.zdon-shema { margin: 8px 0; padding: 8px 10px; border-left: 4px solid #3a86ff; background: #f2f7ff; }
+.zdon-shema[hidden], .zdon-podsk[hidden], .zdon-resh[hidden] { display: none; }
+.zdon-shema svg { display: block; width: 100%; max-width: 340px; height: auto; }
+.zdon-podsk { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #ffd200; background: #fffdf3; }
+.zdon-resh { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #1d7a37; background: #eef9f1; }
+.zdon-otv { margin: 6px 0 0; font-weight: 700; color: #1d7a37; }
+.zdon-varianty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.article .zdon-varianty .btn { min-height: 50px; margin: 0; padding: 6px 8px; font-size: 1.25rem; font-weight: 700; }
+.article .zdon-varianty .btn.zdon-da { border-color: #1d7a37; background: #dff3e4; color: #124d22; }
+.article .zdon-varianty .btn.zdon-net { border-color: #c4183c; background: #fde4e9; color: #7a0e24; }
+.zdon-knopki { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.article .zdon-knopki .btn { margin: 0; min-height: 44px; padding: 8px 12px; }
+.zdon-golos-msg { margin: 6px 0 0; font-size: .92rem; color: #595959; }
+.zdon-gotovo li { margin: 0 0 10px; }
+.zdon-gotovo-otvet summary { min-height: 32px; cursor: pointer; color: #595959; }
+.zdon-gotovo-otvet p { margin: 4px 0; }
+.zdon-temy-grid { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 8px 0 12px; }
+.article label.zdon-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 40px; font-weight: 400; }
+.article label.zdon-gal input { flex: none; width: 20px; min-height: 20px; height: 20px; margin: 0; }
+.zdon-polya { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.zdon-polya label { margin-bottom: 12px; }
+.zdon-tabl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95rem; }
+.zdon-tabl th, .zdon-tabl td { padding: 8px 8px; border: 1px solid #d8d3c4; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+.zdon-tabl th { background: #ffe27a; font-weight: 700; }
+.zdon-tabl tr:nth-child(even) td { background: #faf7ee; }
+@media (max-width: 390px) {
+  .zdon-polya { grid-template-columns: 1fr; }
+  .zdon-tabl th, .zdon-tabl td { padding: 6px 5px; font-size: .88rem; }
+}
+@media (min-width: 600px) {
+  .zdon-varianty { grid-template-columns: repeat(6, 1fr); }
+  .zdon-temy-grid { grid-template-columns: 1fr 1fr; }
+}
+/* Дополнительные стили только для страниц «Задачи по математике, 5 класс» и «6 класс» (приставка zdpv-). */
+.zdpv-meta {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  color: #444;
+}
+
+.zdpv-usl {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  line-height: 1.48;
+  font-weight: 600;
+}
+
+.zdpv-box {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: #f7f8fa;
+  border: 1px solid #d9dfe6;
+  border-radius: 8px;
+}
+
+.zdpv-svg {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.zdpv-svg svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.zdpv-otv {
+  margin: 8px 0 0;
+  color: #1b4d8a;
+  font-size: 1.04rem;
+}
+
+.zdpv-knopki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.zdpv-temy {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 14px;
+  margin: 10px 0 14px;
+}
+
+.article label.zdpv-gal,
+label.zdpv-gal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.zdpv-gal input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.zdpv-pole-ryad {
+  margin-bottom: 12px;
+}
+
+.zdpv-tabl-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.zdpv-tabl {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.zdpv-tabl th,
+.zdpv-tabl td {
+  padding: 8px;
+  border: 1px solid #d4d8de;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  font-size: 0.94rem;
+  line-height: 1.38;
+}
+
+.zdpv-tabl th {
+  background: #fff3c9;
+  font-weight: 700;
+}
+
+.zdpv-sposob2 {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #d9dfe6;
+}
+
+@media (max-width: 420px) {
+  .zdpv-temy {
+    grid-template-columns: 1fr;
+  }
+  .zdpv-tabl th,
+  .zdpv-tabl td {
+    padding: 6px;
+    font-size: 0.88rem;
+  }
+}
+/* Стили страниц «Тесты по литературному чтению 2–4 класс». Только приставка chtk-. */
+.chtk-vybor { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 520px) { .chtk-vybor { grid-template-columns: 1fr 1fr; } }
+.chtk-vybor label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; margin-bottom: 12px; }
+.chtk-vybor select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; font: inherit; color: #121212; }
+.chtk-schet { margin: 8px 0 12px; font-weight: 700; color: #121212; }
+.chtk-meta { margin: 0 0 12px; color: #444; font-size: .95rem; }
+.chtk-vopr { margin: 0 0 14px; padding: 12px; border: 1.5px solid #d7d2c4; border-radius: 6px; background: #fff; }
+.chtk-q { margin: 0 0 10px; font-weight: 700; line-height: 1.4; overflow-wrap: break-word; }
+.chtk-vars { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .chtk-vars { grid-template-columns: 1fr 1fr; } }
+.article .chtk-var { width: 100%; min-height: 44px; padding: 9px 12px; border: 1.5px solid #121212; border-radius: 5px; background: #fffdf5; color: #121212; font: inherit; text-align: left; cursor: pointer; line-height: 1.35; overflow-wrap: break-word; }
+.article .chtk-var:hover:not(:disabled) { background: #fff3c9; }
+.article .chtk-var:disabled { cursor: default; opacity: .95; }
+.article .chtk-var.chtk-da { background: #dff3e4; border-color: #1d7a37; color: #123c1d; }
+.article .chtk-var.chtk-net { background: #fde4e9; border-color: #c4183c; color: #5c0c1c; }
+.chtk-podsk { margin: 8px 0 0; }
+.chtk-podsk summary { cursor: pointer; font-weight: 600; color: #2a5db0; padding: 4px 0; }
+.chtk-podsk p { margin: 4px 0 0; padding: 8px 10px; background: #f6f3e8; border-radius: 4px; font-size: .95rem; }
+.chtk-razbor { margin: 8px 0 0; padding: 8px 12px; border-left: 4px solid #ffd200; background: #fffdf3; font-size: .95rem; }
+.chtk-razbor p { margin: 0; }
+.chtk-razbor-da { border-left-color: #1d7a37; background: #eef9f1; }
+.chtk-razbor-net { border-left-color: #c4183c; background: #fff0f3; }
+.chtk-razbor[hidden] { display: none; }
+.chtk-itog-ramka { margin: 12px 0; padding: 12px 14px; border: 2px solid #121212; border-radius: 6px; background: #fff3c9; }
+.chtk-itog-ramka p { margin: 6px 0; }
+.chtk-knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.chtk-tekst-card { margin: 10px 0 14px; padding: 14px; border: 2px solid #121212; border-radius: 6px; background: #fffdf5; }
+.chtk-tekst-card h3 { margin: 0 0 4px; }
+.chtk-tekst-meta { margin: 0 0 8px; color: #555; font-size: .9rem; }
+.chtk-tekst-body { margin: 0; line-height: 1.6; overflow-wrap: break-word; }
+.article .chtk-tabl { width: 100%; border-collapse: collapse; table-layout: auto; }
+.article .chtk-tabl th, .article .chtk-tabl td { white-space: normal; word-break: normal; overflow-wrap: break-word; padding: 7px 8px; font-size: .92rem; line-height: 1.35; vertical-align: top; }
+.article label.chtk-gal { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 12px; }
+.article label.chtk-gal input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
+.chtk-sk-otvet { margin: 10px 0 0; }
+.article .chtk-tabl th, .article .chtk-tabl td { text-align: left; hyphens: none; }
+.article details.chtk-podsk { margin: 8px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
