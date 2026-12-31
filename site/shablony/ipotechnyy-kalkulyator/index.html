@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ипотечный калькулятор онлайн: платёж и переплата | Книжкой</title>
+<meta name="description" content="Рассчитайте платёж по ипотеке, первый взнос, переплату и график. Сравните досрочное погашение, аренду и покупку, оцените стоимость квартиры и налоговый вычет.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/ipotechnyy-kalkulyator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/ipotechnyy-kalkulyator/">
+<meta property="og:title" content="Ипотечный калькулятор онлайн: платёж и переплата">
+<meta property="og:description" content="Рассчитайте платёж по ипотеке, первый взнос, переплату и график. Сравните досрочное погашение, аренду и покупку, оцените стоимость квартиры и налоговый вычет.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-ipotechnyy-kalkulyator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Ипотечный калькулятор онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/ipotechnyy-kalkulyator/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Ипотечный калькулятор онлайн</h1>
+
+  <p>Введите цену жилья, первый взнос, материнский капитал, ставку и срок. Суммы рассчитываются на устройстве. Расчёт примерный, точный график даёт кредитор.</p>
+
+<p class="sk-formula">Сумма кредита = цена жилья − собственный взнос − материнский капитал</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">платёж</a>, <a href="#dosrochno">досрочно</a>, <a href="#potyanu">цену квартиры</a>, <a href="#arenda">аренда или покупка</a>, <a href="#vychet">вычет</a>, <a href="#programmy">госпрограммы</a>, <a href="#listy">листы</a>.</p>
+
+<div id="ipot" class="ym-hide-content ym-disable-keys">
+
+  <h2 id="kalkulyator">Рассчитать ипотеку</h2>
+  <div class="sostav">
+<div class="sk-dva"><label>Цена жилья, руб. <input id="ip-price" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="6000000" inputmode="decimal"></label><label>Первый взнос <select id="ip-downMode"><option value="percent" selected>В процентах</option><option value="rub">В рублях</option></select></label></div>
+<div class="sk-dva"><label><span id="ip-down-label">Собственный первый взнос, %</span> <input id="ip-down" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="20" inputmode="decimal"></label><label>Материнский капитал, руб. <input id="ip-mat" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+<div class="sk-dva"><label>Годовая ставка, % <input id="ip-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label><label>Срок в годах <input id="ip-years" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="20" inputmode="decimal"></label></div>
+<div class="sk-dva"><label>Вид платежа <select id="ip-type"><option value="annuity" selected>Одинаковый (аннуитетный)</option><option value="diff">Убывающий (дифференцированный)</option></select></label><label>Доля первого платежа в доходе, % <input id="ip-share" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="40" inputmode="decimal"></label></div>
+<p class="hint">Взнос укажите без материнского капитала: его вычитаем отдельно. Доля 40% – только выбранный вами пример, не требование кредитора.</p>
+<div id="ip-main-result" class="sostav-otvet" role="status"></div>
+<details id="ip-year-details"><summary>График по годам</summary><div id="ip-year-list"></div></details><details id="ip-month-details"><summary>График по месяцам</summary><div id="ip-month-list"></div></details>
+<button class="btn primary" type="button" id="ip-pdf">Скачать расчёт (PDF)</button><p id="ip-pdf-status" role="status"></p>
+  </div>
+  <p>Ставка постоянная, платежи в конце каждого месяца. Страховку, расходы на сделку, комиссии и изменение ставки не включаем. Последний платёж корректируется из-за округления до копеек. Для договоров с меняющейся ставкой нужен отдельный график.</p>
+
+  <h2 id="dosrochno">Досрочное погашение</h2>
+  <div class="sostav">
+  <p>Используем параметры ипотеки из первого расчёта. Досрочную сумму вычитаем после обычного платежа.</p>
+<div class="sk-dva"><label>Дополнительно каждый месяц, руб. <input id="ip-extra-monthly" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10000" inputmode="decimal"></label><label>Что уменьшить <select id="ip-strategy"><option value="term" selected>Срок</option><option value="payment">Платёж</option></select></label></div>
+<details><summary>Разовые досрочные платежи (до 12)</summary><p>Введите номер месяца с начала ипотеки и сумму.</p><div id="ip-extra-list"></div><button id="ip-extra-add" class="btn" type="button">Добавить платёж</button></details>
+<div id="ip-early-result" class="sostav-otvet" role="status"></div><details id="ip-early-details"><summary>Новый график по месяцам</summary><div id="ip-early-list"></div></details><button type="button" class="btn" id="ip-pdf-early">Скачать досрочный расчёт (PDF)</button><p id="ip-pdf-early-status" role="status"></p>
+  </div>
+
+  <h2 id="potyanu">Какую квартиру потяну</h2>
+  <div class="sostav">
+<div class="sk-dva"><label>Посильный платёж, руб. <input id="ip-a-payment" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="50000" inputmode="decimal"></label><label>Первый взнос вместе с маткапиталом, руб. <input id="ip-a-down" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1000000" inputmode="decimal"></label></div>
+<div class="sk-dva"><label>Годовая ставка, % <input id="ip-a-rate" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="12" inputmode="decimal"></label><label>Срок, лет <input id="ip-a-years" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="20" inputmode="decimal"></label></div>
+<label>Вид платежа <select id="ip-a-type"><option value="annuity" selected>Одинаковый (аннуитетный)</option><option value="diff">Убывающий (дифференцированный)</option></select></label>
+<div id="ip-a-result" role="status" class="sostav-otvet"></div>
+  </div>
+  <p>Это математическая оценка, а не одобрение кредита. Для убывающего варианта ограничиваем первый, самый большой платёж.</p>
+
+  <h2 id="arenda">Снимать или покупать</h2>
+  <div class="sostav">
+  <p>Покупка использует цену, взнос и ставку из первого расчёта. Укажите свои расходы и срок сравнения. По умолчанию цены не растут.</p>
+<div class="sk-dva"><label>Сколько лет сравнить <input id="ip-r-horizon" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10" inputmode="decimal"></label><label>Аренда в месяц, руб. <input id="ip-r-rent" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30000" inputmode="decimal"></label></div>
+<div class="sk-dva"><label>Расходы владельца в месяц, руб. <input id="ip-r-own" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="5000" inputmode="decimal"></label><label>Расходы при покупке кроме взноса, руб. <input id="ip-r-upfront" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="100000" inputmode="decimal"></label></div>
+<div class="sk-dva"><label>Изменение аренды за год, % <input id="ip-r-growth" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label><label>Изменение цены жилья за год, % <input id="ip-r-price" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+<div id="ip-r-result" role="status" class="sostav-otvet"></div><details id="ip-r-details"><summary>Сравнение по годам</summary><div id="ip-r-list"></div></details>
+  </div>
+  <ul>
+    <li>Аренду считаем без залога и одинаковых для обоих вариантов коммунальных расходов.</li>
+    <li>Покупка: собственный взнос, платежи и расходы владельца. Маткапитал не считаем личным расходом.</li>
+    <li>При оценке продажи из стоимости квартиры вычитаем остаток кредита. Чистые расходы покупки – денежные расходы минус оставшаяся стоимость жилья за вычетом долга.</li>
+    <li>Не учитываем доход от вложения свободных денег, инфляцию, налоги и расходы на продажу. Значения изменения цен задаёте сами: это не прогноз.</li>
+  </ul>
+
+  <h2 id="vychet">Налоговый вычет при покупке жилья</h2>
+  <div class="sostav">
+<div class="sk-dva"><label>Расходы на покупку жилья, руб. <input id="ip-d-price" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="3000000" inputmode="decimal"></label><label>Маткапитал и другие исключаемые субсидии, руб. <input id="ip-d-subsidy" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div>
+<label>Все фактически уплаченные проценты по этому кредиту из своих средств, руб. <input id="ip-d-interest" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="500000" inputmode="decimal"></label>
+<details><summary>Ранее использованные суммы вычета (база расходов)</summary><div class="sk-dva"><label>По всем покупкам, руб. <input id="ip-d-usedPurchase" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label><label>Из них по этой квартире, руб. <input id="ip-d-usedPurchaseThis" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></div><label>По процентам по этому же объекту, руб. <input id="ip-d-usedInterest" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="0" inputmode="decimal"></label></details>
+<div class="sk-dva"><label>Основная налогооблагаемая база за год после других вычетов, руб. <input id="ip-d-income" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1000000" inputmode="decimal"></label><label>НДФЛ, уплаченный с этой базы, руб. <input id="ip-d-tax" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="130000" inputmode="decimal"></label></div>
+<div id="ip-d-result" role="status" class="sostav-otvet"></div>
+  </div>
+  <p>Для налогового резидента РФ, если есть право на вычет, и для жилья и кредита по правилам с 2014 года. Расходы из маткапитала и других исключённых средств нельзя включать в вычет. Введите только фактически уплаченные проценты. Основная база и НДФЛ – за тот год, за который хотите получить возврат. Сначала учитываем вычет по покупке, затем по процентам.</p>
+
+</div>
+
+  <h2 id="formula">Формула ипотечного платежа</h2>
+  <p>При одинаковом платеже используется формула: P = S × i × (1 + i)^n : ((1 + i)^n − 1), где S – долг, i – месячная ставка (годовой процент : 1200), n – число месяцев. При нулевой ставке делим долг на месяцы.</p>
+  <p>Жильё за 6 000 000,00 руб. Первый взнос 20%, то есть 1 200 000,00 руб. Долг = 4 800 000,00 руб. Ставка 12% годовых, срок 20 лет (240 месяцев). Первый платёж ≈ 52 852,13 руб. Переплата ≈ 7 884 515,44 руб.</p>
+
+  <h2 id="vznos">Первый взнос и переплата</h2>
+  <p>Одинаковые цена 6 млн руб., ставка 12% и срок 20 лет, маткапитал не используется.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Взнос</th><th>Платёж и переплата</th></tr></thead>
+    <tbody>
+      <tr><td>10%</td><td>Платёж ≈ 59 458,65 руб.<br>Переплата ≈ 8 870 077,37 руб.</td></tr>
+      <tr><td>20%</td><td>Платёж ≈ 52 852,13 руб.<br>Переплата ≈ 7 884 515,44 руб.</td></tr>
+      <tr><td>30%</td><td>Платёж ≈ 46 245,62 руб.<br>Переплата ≈ 6 898 946,34 руб.</td></tr>
+      <tr><td>50%</td><td>Платёж ≈ 33 032,58 руб.<br>Переплата ≈ 4 927 823,32 руб.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="srok">Срок 10, 15, 20 или 30 лет</h2>
+  <p>Сравним один и тот же кредит: 4,8 млн руб. под 12% годовых.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Срок</th><th>Платёж и переплата</th></tr></thead>
+    <tbody>
+      <tr><td>10 лет</td><td>Платёж ≈ 68 866,06 руб.<br>Переплата ≈ 3 463 926,07 руб.</td></tr>
+      <tr><td>15 лет</td><td>Платёж ≈ 57 608,07 руб.<br>Переплата ≈ 5 569 451,06 руб.</td></tr>
+      <tr><td>20 лет</td><td>Платёж ≈ 52 852,13 руб.<br>Переплата ≈ 7 884 515,44 руб.</td></tr>
+      <tr><td>30 лет</td><td>Платёж ≈ 49 373,40 руб.<br>Переплата ≈ 12 974 439,96 руб.</td></tr>
+    </tbody>
+  </table></div>
+  <p>При более длинном сроке одинаковый платёж ниже, а общая сумма процентов при прочих равных выше.</p>
+
+  <h2 id="strategiya">Досрочно: срок или платёж</h2>
+  <p>При сокращении срока обычный размер платежа сохраняется, долг закрывается раньше. При уменьшении платежа перерасчёт производится на оставшийся срок. В обоих случаях проценты считаются на меньший остаток долга.</p>
+  <p>Условия внесения денег и дату досрочного платежа определяет договор. Здесь считаем платёж в конце выбранного месяца.</p>
+
+  <h2 id="rashody">Расходы кроме ипотечного платежа</h2>
+  <ul>
+    <li>Страхование заложенного жилья и возможные дополнительные виды страхования.</li>
+    <li>Оценка недвижимости, если она требуется.</li>
+    <li>Госпошлина за регистрацию, возможные нотариальные расходы.</li>
+    <li>Ремонт, содержание жилья, коммунальные услуги, налог на имущество.</li>
+  </ul>
+  <p>Эти расходы не включены в основной график. Стоимость зависит от жилья и условий сделки.</p>
+
+  <h2 id="matcapital">Материнский капитал</h2>
+  <p>С 1 февраля 2026 года: 728 921,90 руб. на первого ребёнка при наличии права; 963 243,17 руб. при появлении второго или последующего ребёнка с 2020 года, если ранее права не возникало. Доплата при рождении второго, когда право на первого было, – 234 321,27 руб.</p>
+  <p>Средства можно направить на первоначальный взнос, основной долг или проценты по жилищному кредиту. Введите фактический доступный остаток из сертификата; на 2027 год не подставляем прогноз индексации. Источник: <a href="https://sfr.gov.ru/grazhdanam/semyam_s_detmi/materinskij_kapital/razmer/">СФР, размер маткапитала</a>.</p>
+
+  <h2 id="programmy">Льготные государственные программы</h2>
+  <p>Действующие условия проверены на 30.12.2026. Они зависят от категории заёмщика, объекта и лимитов программы; проверяйте их перед оформлением. Ставку для калькулятора вводите из своего предложения.</p>
+  <ul>
+    <li><b>Семейная ипотека.</b> С 01.10.2026 размер льготной ставки и предельного кредита зависит от числа детей и региона. В большинстве регионов ставки для семей с одним, двумя, тремя, четырьмя и пятью детьми – 10%, 8%, 6%, 4% и 2% соответственно (при наличии ребёнка младше 7 лет). Для семей с ребёнком-инвалидом, строительства индивидуального жилья и некоторых условий крупного взноса есть отдельные правила. Субсидирование ограничено 15 годами. <a href="https://cbr.ru/press/regevent/?id=71727">Банк России: условия</a>; <a href="https://www.cbr.ru/press/event/?id=32901">о сроке свыше 15 лет</a>.</li>
+    <li><b>Дальневосточная и арктическая ипотека.</b> Для подходящих категорий граждан при покупке или строительстве жилья на предусмотренных территориях – ставка до 2%. Действуют требования к заёмщику и объекту. <a href="https://xn--h1alcedd.xn--d1aqf.xn--p1ai/services/check-city-for-dva-mortgage/">Условия и проверка населённого пункта</a>.</li>
+    <li><b>Сельская ипотека.</b> На жильё в сельских территориях для установленных категорий заёмщиков, в том числе работающих в АПК и социальной сфере; ставка до 3%, сумма кредита до 6 млн руб., срок до 25 лет. Доступность зависит от бюджетных лимитов. <a href="https://xn--h1alcedd.xn--d1aqf.xn--p1ai/instructions/selskaya-ipoteka/">Условия программы</a>.</li>
+    <li><b>ИТ-ипотека.</b> До 6% для подходящих работников аккредитованных ИТ-организаций, кредит до 9 млн руб. на льготных условиях. Москва и Санкт-Петербург исключены. Проверяйте работодателя, доход и жильё. <a href="https://xn--h1alcedd.xn--d1aqf.xn--p1ai/services/akkreditovannye-it-kompanii/">Условия и проверка организации</a>.</li>
+  </ul>
+  <p>Если семейная ипотека оформляется дольше 15 лет, после окончания субсидирования ставка и платежи могут измениться. Этот калькулятор не предсказывает будущую ключевую ставку.</p>
+
+  <h2 id="nalog">Имущественные вычеты</h2>
+  <p>При соблюдении условий лимит базы по покупке – 2 000 000,00 руб.; по фактически уплаченным процентам целевого кредита – 3 000 000,00 руб. При ставке 13% это до 260 000 и 390 000 руб. соответственно. При прогрессивной шкале сумма зависит от основной налоговой базы. Возврат ограничен уплаченным НДФЛ.</p>
+  <p>Вычет по процентам предоставляется только по одному объекту. Остаток вычета за покупку по правилам с 2014 года может переноситься, неиспользованный за год остаток также учитывают в будущем. Источник: <a href="https://www.nalog.gov.ru/rn77/fl/pay_taxes/flat/realty_buy/">ФНС</a>.</p>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Дважды вычитают материнский капитал, если он уже включён во взнос.</li>
+    <li>Вместо годовой ставки в формулу подставляют процент за месяц.</li>
+    <li>Путают переплату по процентам с полной стоимостью жилья.</li>
+    <li>Не учитывают возможность изменения льготной ставки после установленного периода.</li>
+    <li>Вычисляют вычет по начисленным, но ещё не уплаченным процентам.</li>
+  </ul>
+
+  <h2 id="zadacha">Задача в формате ЕГЭ с решением</h2>
+  <p>В учебной задаче кредит 120 000 руб. выдан на год под 12% годовых. В конце каждого месяца выплачивают одинаковую часть основного долга, а проценты начисляют на остаток по ставке 1% за месяц. Найдите общую переплату.</p>
+  <p>Основной долг в каждом месяце: 120 000 : 12 = 10 000 руб. Проценты за первый месяц 1 200 руб., за второй 1 100 руб., за последний 100 руб. Сумма арифметической прогрессии: (1 200 + 100) · 12 : 2 = 7 800 руб. Это авторская задача в формате экзамена, а не оригинальное задание экзамена.</p>
+
+  <h2 id="listy">Ипотека: листы для печати</h2>
+  <p>Таблица платежей на миллион, памятка документов, бланк сравнения предложений и учебные задачи с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="ipotechnyy-kalkulyator-tablica"><a href="ipotechnyy-kalkulyator-tablica.pdf" download><img src="ipotechnyy-kalkulyator-tablica.webp" width="480" height="679" alt="Таблица ипотечного платежа на миллион: платёж на миллион по ставкам и срокам" loading="lazy"><span>Платёж на 1 млн руб.</span></a></li>
+    <li id="ipotechnyy-kalkulyator-dokumenty"><a href="ipotechnyy-kalkulyator-dokumenty.pdf" download><img src="ipotechnyy-kalkulyator-dokumenty.webp" width="480" height="679" alt="Документы и шаги покупки жилья: шесть шагов и список документов" loading="lazy"><span>Памятка при покупке жилья</span></a></li>
+    <li id="ipotechnyy-kalkulyator-sravnenie"><a href="ipotechnyy-kalkulyator-sravnenie.pdf" download><img src="ipotechnyy-kalkulyator-sravnenie.webp" width="480" height="679" alt="Бланк сравнения трёх ипотек: таблица для сравнения условий" loading="lazy"><span>Сравните три предложения</span></a></li>
+    <li id="ipotechnyy-kalkulyator-zadachi"><a href="ipotechnyy-kalkulyator-zadachi.pdf" download><img src="ipotechnyy-kalkulyator-zadachi.webp" width="480" height="679" alt="Задачи на проценты и ипотеку: шесть задач и лист ответов" loading="lazy"><span>Задачи с решениями</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что такое аннуитет?</h3>
+  <p>Обычные платежи одинаковые, но доля процентов и долга меняется. Последний платёж может отличаться из-за округления.</p>
+  <h3>Что такое убывающий платёж?</h3>
+  <p>Основной долг делится на части, а проценты уменьшаются вместе с остатком долга.</p>
+  <h3>Почему фактическая сумма отличается?</h3>
+  <p>В договоре могут быть другие даты начисления, правила округления, страховка и изменяемая ставка.</p>
+  <h3>Что вводить как первый взнос?</h3>
+  <p>Собственные средства без маткапитала, который учитывается отдельным полем.</p>
+  <h3>Какой доход нужен?</h3>
+  <p>Калькулятор делит первый платёж на указанную долю дохода. Кредитор учитывает и другие обязательства.</p>
+  <h3>Можно ли посчитать без досрочного внесения?</h3>
+  <p>Да, оставьте все досрочные суммы равными нулю.</p>
+  <h3>Сколько налога вернут за год?</h3>
+  <p>Это зависит от подтверждённых расходов, налоговой базы, ранее использованного вычета и уплаченного НДФЛ.</p>
+  <h3>Можно ли узнать ипотечную ставку на 2027 год?</h3>
+  <p>Будущую рыночную ставку предсказать нельзя. Используйте конкретные условия действующего предложения.</p>
+
+  <p>Рядом: <a href="../kreditnyy-kalkulyator/">кредитный калькулятор</a>, <a href="../procenty/">проценты</a>, <a href="../kalkulyator-ndfl/">калькулятор НДФЛ</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу для сравнения расчётов.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/ipot-stranica.js"></script>
+</body>
+</html>

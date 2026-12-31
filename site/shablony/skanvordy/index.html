@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сканворды онлайн: разгадывать бесплатно и распечатать | Книжкой</title>
+<meta name="description" content="Разгадывайте 50 авторских сканвордов разных размеров бесплатно. Выбирайте вопросы, ищите слова по буквам, сохраняйте ответы и распечатывайте сетки в PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/skanvordy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/skanvordy/">
+<meta property="og:title" content="Сканворды онлайн: разгадывать бесплатно и распечатать">
+<meta property="og:description" content="Разгадывайте 50 авторских сканвордов разных размеров бесплатно. Выбирайте вопросы, ищите слова по буквам, сохраняйте ответы и распечатывайте сетки в PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-skanvordy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Сканворды онлайн бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/skanvordy/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Сканворды онлайн бесплатно</h1>
+  <p>Игра без рекламы, без регистрации и интернета после загрузки страницы.</p>
+<div id="skanv" class="ym-hide-content ym-disable-keys">
+<section id="sk9-play" class="skanv-play" aria-label="Сканворд">
+<div class="skanv-controls"><label>Номер <select id="sk9-number"><option value="1">№ 1 · 8 × 10</option><option value="2">№ 2 · 8 × 10</option><option value="3">№ 3 · 8 × 10</option><option value="4">№ 4 · 8 × 10</option><option value="5">№ 5 · 8 × 10</option><option value="6">№ 6 · 8 × 10</option><option value="7">№ 7 · 8 × 10</option><option value="8">№ 8 · 8 × 10</option><option value="9">№ 9 · 8 × 10</option><option value="10">№ 10 · 8 × 10</option><option value="11">№ 11 · 8 × 10</option><option value="12">№ 12 · 8 × 10</option><option value="13">№ 13 · 8 × 10</option><option value="14">№ 14 · 8 × 10</option><option value="15">№ 15 · 8 × 10</option><option value="16">№ 16 · 8 × 10</option><option value="17">№ 17 · 8 × 10</option><option value="18">№ 18 · 8 × 10</option><option value="19">№ 19 · 8 × 10</option><option value="20">№ 20 · 8 × 10</option><option value="21">№ 21 · 10 × 13</option><option value="22">№ 22 · 10 × 13</option><option value="23">№ 23 · 10 × 13</option><option value="24">№ 24 · 10 × 13</option><option value="25">№ 25 · 10 × 13</option><option value="26">№ 26 · 10 × 13</option><option value="27">№ 27 · 10 × 13</option><option value="28">№ 28 · 10 × 13</option><option value="29">№ 29 · 10 × 13</option><option value="30">№ 30 · 10 × 13</option><option value="31">№ 31 · 10 × 13</option><option value="32">№ 32 · 10 × 13</option><option value="33">№ 33 · 10 × 13</option><option value="34">№ 34 · 10 × 13</option><option value="35">№ 35 · 10 × 13</option><option value="36">№ 36 · 10 × 13</option><option value="37">№ 37 · 10 × 13</option><option value="38">№ 38 · 10 × 13</option><option value="39">№ 39 · 10 × 13</option><option value="40">№ 40 · 10 × 13</option><option value="41">№ 41 · 12 × 16</option><option value="42">№ 42 · 12 × 16</option><option value="43">№ 43 · 12 × 16</option><option value="44">№ 44 · 12 × 16</option><option value="45">№ 45 · 12 × 16</option><option value="46">№ 46 · 12 × 16</option><option value="47">№ 47 · 12 × 16</option><option value="48">№ 48 · 12 × 16</option><option value="49">№ 49 · 12 × 16</option><option value="50">№ 50 · 12 × 16</option></select></label><button type="button" id="sk9-full" class="btn ">Во весь экран</button></div>
+<p id="sk9-question" class="skanv-question" role="status">Выберите вопрос.</p>
+<p id="sk9-progress" class="skanv-progress" role="status">Заполнено: 0</p>
+<div id="sk9-viewport" class="skanv-viewport"><div id="sk9-grid" class="skanv-grid" role="group" aria-label="Клетки сканворда"></div></div>
+<div id="sk9-keyboard" class="skanv-keyboard" role="group" aria-label="Русская клавиатура"><div class="skanv-keyrow"><button type="button" data-letter="Й" aria-label="Й">Й</button><button type="button" data-letter="Ц" aria-label="Ц">Ц</button><button type="button" data-letter="У" aria-label="У">У</button><button type="button" data-letter="К" aria-label="К">К</button><button type="button" data-letter="Е" aria-label="Е">Е</button><button type="button" data-letter="Н" aria-label="Н">Н</button><button type="button" data-letter="Г" aria-label="Г">Г</button><button type="button" data-letter="Ш" aria-label="Ш">Ш</button><button type="button" data-letter="Щ" aria-label="Щ">Щ</button><button type="button" data-letter="З" aria-label="З">З</button><button type="button" data-letter="Х" aria-label="Х">Х</button><button type="button" data-letter="Ъ" aria-label="Ъ">Ъ</button></div><div class="skanv-keyrow"><button type="button" data-letter="Ф" aria-label="Ф">Ф</button><button type="button" data-letter="Ы" aria-label="Ы">Ы</button><button type="button" data-letter="В" aria-label="В">В</button><button type="button" data-letter="А" aria-label="А">А</button><button type="button" data-letter="П" aria-label="П">П</button><button type="button" data-letter="Р" aria-label="Р">Р</button><button type="button" data-letter="О" aria-label="О">О</button><button type="button" data-letter="Л" aria-label="Л">Л</button><button type="button" data-letter="Д" aria-label="Д">Д</button><button type="button" data-letter="Ж" aria-label="Ж">Ж</button><button type="button" data-letter="Э" aria-label="Э">Э</button></div><div class="skanv-keyrow"><button type="button" data-letter="Я" aria-label="Я">Я</button><button type="button" data-letter="Ч" aria-label="Ч">Ч</button><button type="button" data-letter="С" aria-label="С">С</button><button type="button" data-letter="М" aria-label="М">М</button><button type="button" data-letter="И" aria-label="И">И</button><button type="button" data-letter="Т" aria-label="Т">Т</button><button type="button" data-letter="Ь" aria-label="Ь">Ь</button><button type="button" data-letter="Б" aria-label="Б">Б</button><button type="button" data-letter="Ю" aria-label="Ю">Ю</button><button type="button" data-letter="Ё" aria-label="Ё">Ё</button><button type="button" data-letter="⌫" aria-label="Стереть">⌫</button></div></div>
+<p id="sk9-result" class="skanv-result" role="status"></p>
+<div class="skanv-actions"><button type="button" id="sk9-check" class="btn primary">Проверить</button><button type="button" id="sk9-letter" class="btn ">Открыть букву</button><button type="button" id="sk9-word" class="btn ">Открыть слово</button><button type="button" id="sk9-answers" class="btn ">Показать ответы</button><button type="button" id="sk9-zoom-in" class="btn ">+</button><button type="button" id="sk9-zoom-out" class="btn ">−</button></div>
+<div class="skanv-actions"><button type="button" id="sk9-restart" class="btn ">Начать заново</button></div>
+<p id="sk9-storage" class="hint" role="status">Ответы сохраняются в этом браузере.</p>
+</section>
+<h2 id="slovo">Слово по буквам</h2>
+<p>Введите известные буквы, а вместо неизвестных поставьте ?. Например, к?р?н? или укажите число букв.</p>
+<div class="sostav"><div class="sostav-vybor"><label>Маска слова <input id="sk9-pattern" type="text" maxlength="16" autocomplete="off"></label><label>Длина <input id="sk9-length" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>
+<p id="sk9-find-result" role="status">Введите маску или длину.</p><ul id="sk9-find-list" class="skanv-find-list"></ul><button id="sk9-more" type="button" class="btn" hidden>Ещё слова</button></div>
+<h2 id="raspechatat">Распечатать сканворд</h2>
+<p>Выберите любой из 50 номеров. В PDF два листа: сетка и ответы.</p>
+<div class="sostav"><div class="sostav-vybor"><label>Номер <select id="sk9-print-number"><option value="1">№ 1 · 8 × 10</option><option value="2">№ 2 · 8 × 10</option><option value="3">№ 3 · 8 × 10</option><option value="4">№ 4 · 8 × 10</option><option value="5">№ 5 · 8 × 10</option><option value="6">№ 6 · 8 × 10</option><option value="7">№ 7 · 8 × 10</option><option value="8">№ 8 · 8 × 10</option><option value="9">№ 9 · 8 × 10</option><option value="10">№ 10 · 8 × 10</option><option value="11">№ 11 · 8 × 10</option><option value="12">№ 12 · 8 × 10</option><option value="13">№ 13 · 8 × 10</option><option value="14">№ 14 · 8 × 10</option><option value="15">№ 15 · 8 × 10</option><option value="16">№ 16 · 8 × 10</option><option value="17">№ 17 · 8 × 10</option><option value="18">№ 18 · 8 × 10</option><option value="19">№ 19 · 8 × 10</option><option value="20">№ 20 · 8 × 10</option><option value="21">№ 21 · 10 × 13</option><option value="22">№ 22 · 10 × 13</option><option value="23">№ 23 · 10 × 13</option><option value="24">№ 24 · 10 × 13</option><option value="25">№ 25 · 10 × 13</option><option value="26">№ 26 · 10 × 13</option><option value="27">№ 27 · 10 × 13</option><option value="28">№ 28 · 10 × 13</option><option value="29">№ 29 · 10 × 13</option><option value="30">№ 30 · 10 × 13</option><option value="31">№ 31 · 10 × 13</option><option value="32">№ 32 · 10 × 13</option><option value="33">№ 33 · 10 × 13</option><option value="34">№ 34 · 10 × 13</option><option value="35">№ 35 · 10 × 13</option><option value="36">№ 36 · 10 × 13</option><option value="37">№ 37 · 10 × 13</option><option value="38">№ 38 · 10 × 13</option><option value="39">№ 39 · 10 × 13</option><option value="40">№ 40 · 10 × 13</option><option value="41">№ 41 · 12 × 16</option><option value="42">№ 42 · 12 × 16</option><option value="43">№ 43 · 12 × 16</option><option value="44">№ 44 · 12 × 16</option><option value="45">№ 45 · 12 × 16</option><option value="46">№ 46 · 12 × 16</option><option value="47">№ 47 · 12 × 16</option><option value="48">№ 48 · 12 × 16</option><option value="49">№ 49 · 12 × 16</option><option value="50">№ 50 · 12 × 16</option></select></label><button type="button" id="sk9-print" class="btn primary">Скачать PDF</button></div><p id="sk9-print-result" role="status"></p></div></div>
+  <p>Сразу к нужному: <a href="#sk9-play">сканворд</a>, <a href="#slovo">поиск слова</a>, <a href="#raspechatat">PDF</a>, <a href="#strelki">стрелки</a>, <a href="#listy">листы</a>.</p>
+  <h2 id="strelki">Как читать стрелки</h2>
+  <p>В сканворде вопрос находится внутри сетки. Стрелка указывает первую клетку слова и направление, в котором нужно писать следующие буквы.</p>
+<div class="skanv-arrows"><figure class="skanv-example"><svg viewBox="0 0 54 54" role="img" aria-label="Вправо"><rect x="2" y="2" width="16" height="16" fill="#f3e6a9" stroke="#333"/><rect x="18" y="2" width="16" height="16" fill="#fff" stroke="#333"/><polyline points="1,5 9,5 6.8,2.8 9,5 6.8,7.2" transform="translate(5 5)" fill="none" stroke="#333" stroke-width="1.2" stroke-linecap="round"/><text x="26" y="13" text-anchor="middle" font-size="8">1</text></svg><figcaption>Вправо</figcaption></figure><figure class="skanv-example"><svg viewBox="0 0 54 54" role="img" aria-label="Вниз"><rect x="2" y="2" width="16" height="16" fill="#f3e6a9" stroke="#333"/><rect x="2" y="18" width="16" height="16" fill="#fff" stroke="#333"/><polyline points="5,1 5,9 2.8,6.8 5,9 7.2,6.8" transform="translate(5 5)" fill="none" stroke="#333" stroke-width="1.2" stroke-linecap="round"/><text x="10" y="29" text-anchor="middle" font-size="8">1</text></svg><figcaption>Вниз</figcaption></figure><figure class="skanv-example"><svg viewBox="0 0 54 54" role="img" aria-label="Вправо, затем вниз"><rect x="2" y="2" width="16" height="16" fill="#f3e6a9" stroke="#333"/><rect x="18" y="2" width="16" height="16" fill="#fff" stroke="#333"/><rect x="18" y="18" width="16" height="16" fill="#fff" stroke="#333"/><polyline points="1,2 7,2 7,9 4.8,6.8 7,9 9.2,6.8" transform="translate(5 5)" fill="none" stroke="#333" stroke-width="1.2" stroke-linecap="round"/><text x="26" y="13" text-anchor="middle" font-size="8">1</text></svg><figcaption>Вправо, затем вниз</figcaption></figure><figure class="skanv-example"><svg viewBox="0 0 54 54" role="img" aria-label="Вниз, затем вправо"><rect x="2" y="2" width="16" height="16" fill="#f3e6a9" stroke="#333"/><rect x="2" y="18" width="16" height="16" fill="#fff" stroke="#333"/><rect x="18" y="18" width="16" height="16" fill="#fff" stroke="#333"/><polyline points="2,1 2,7 9,7 6.8,4.8 9,7 6.8,9.2" transform="translate(5 5)" fill="none" stroke="#333" stroke-width="1.2" stroke-linecap="round"/><text x="10" y="29" text-anchor="middle" font-size="8">1</text></svg><figcaption>Вниз, затем вправо</figcaption></figure></div>
+  <p>Если стрелка согнута вправо-вниз, начинайте справа от вопроса и пишите вниз. Если вниз-вправо, начинайте под вопросом и пишите вправо.</p>
+  <h2 id="nachalo">С чего начинать – 7 приёмов</h2>
+  <ol>
+    <li>Сначала посмотрите на короткие слова. Их часто можно угадать по одной известной букве.</li>
+    <li>Заполняйте ответы, в которых уверены. Они помогут на пересечениях.</li>
+    <li>Сверяйте длину ответа с числом клеток.</li>
+    <li>Если возможны два слова, дождитесь ещё одной буквы на пересечении.</li>
+    <li>Проверяйте, куда ведёт согнутая стрелка.</li>
+    <li>Пропускайте трудный вопрос и возвращайтесь к нему позже.</li>
+    <li>Если не получается, откройте одну букву или воспользуйтесь поиском слова по буквам.</li>
+  </ol>
+  <h2 id="otlichie">Чем сканворд отличается от кроссворда</h2>
+  <p>В обычном кроссворде вопросы стоят отдельным списком с номерами. В сканворде вопросы помещаются прямо в клетки, а направление каждого ответа показывает стрелка.</p>
+  <h2 id="chastye">Частые слова в сканвордах</h2>
+  <p>Небольшие подборки коротких слов по знакомым темам.</p>
+<h3>Реки</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skanv-table">
+    <thead><tr><th>Слово</th><th>Подсказка</th></tr></thead>
+    <tbody>
+      <tr><td>Дон</td><td>Река впадает в Азовское море</td></tr>
+      <tr><td>Ока</td><td>Правый приток Волги</td></tr>
+      <tr><td>Нева</td><td>Река Санкт-Петербурга</td></tr>
+      <tr><td>Обь</td><td>Река Западной Сибири</td></tr>
+      <tr><td>Лена</td><td>Река в море Лаптевых</td></tr>
+    </tbody>
+  </table></div>
+<h3>Птицы</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skanv-table">
+    <thead><tr><th>Слово</th><th>Подсказка</th></tr></thead>
+    <tbody>
+      <tr><td>Аист</td><td>Птица с длинными красными ногами</td></tr>
+      <tr><td>Сова</td><td>Ночной пернатый хищник</td></tr>
+      <tr><td>Стриж</td><td>Быстрый воздушный летун</td></tr>
+      <tr><td>Гусь</td><td>Домашняя водоплавающая птица</td></tr>
+      <tr><td>Дятел</td><td>Птица, стучащая по стволу</td></tr>
+    </tbody>
+  </table></div>
+<h3>Меры</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skanv-table">
+    <thead><tr><th>Слово</th><th>Подсказка</th></tr></thead>
+    <tbody>
+      <tr><td>Метр</td><td>100 сантиметров</td></tr>
+      <tr><td>Грамм</td><td>1000 миллиграммов</td></tr>
+      <tr><td>Литр</td><td>1000 миллилитров</td></tr>
+      <tr><td>Час</td><td>60 минут</td></tr>
+      <tr><td>Сутки</td><td>24 часа</td></tr>
+    </tbody>
+  </table></div>
+<h3>Ноты</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skanv-table">
+    <thead><tr><th>Слово</th><th>Подсказка</th></tr></thead>
+    <tbody>
+      <tr><td>До</td><td>Перед ре</td></tr>
+      <tr><td>Ре</td><td>Между до и ми</td></tr>
+      <tr><td>Фа</td><td>Между ми и соль</td></tr>
+      <tr><td>Ля</td><td>После соль</td></tr>
+      <tr><td>Си</td><td>После ля</td></tr>
+    </tbody>
+  </table></div>
+<h3>Греческие буквы</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets skanv-table">
+    <thead><tr><th>Слово</th><th>Знак</th></tr></thead>
+    <tbody>
+      <tr><td>Альфа</td><td>α</td></tr>
+      <tr><td>Бета</td><td>β</td></tr>
+      <tr><td>Гамма</td><td>γ</td></tr>
+      <tr><td>Дельта</td><td>δ</td></tr>
+      <tr><td>Пи</td><td>π</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="sostavit">Как составить свой сканворд</h2>
+  <ol>
+    <li>Выберите несколько коротких и длинных слов.</li>
+    <li>Придумайте точный вопрос к каждому ответу.</li>
+    <li>Разместите слова по горизонтали и вертикали, соединяя одинаковые буквы.</li>
+    <li>Оставьте перед словом место для вопроса и стрелки.</li>
+    <li>Проверьте, что стрелки ведут к нужным ответам и пересечения совпадают.</li>
+  </ol>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Маленькие и обычные сканворды, большая сетка и вариант с крупным шрифтом. Ответы идут отдельными листами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="skanvordy-malenkie"><a href="skanvordy-malenkie.pdf" download><img src="skanvordy-malenkie.webp" width="480" height="679" alt="Маленькие сканворды 8 на 10: две сетки 8 на 10 и отдельные листы ответов" loading="lazy"><span>2 маленьких сканворда</span></a></li>
+    <li id="skanvordy-obychnye"><a href="skanvordy-obychnye.pdf" download><img src="skanvordy-obychnye.webp" width="480" height="679" alt="Обычные сканворды 10 на 13: две сетки 10 на 13 и два листа ответов" loading="lazy"><span>2 обычных сканворда</span></a></li>
+    <li id="skanvordy-bolshoy"><a href="skanvordy-bolshoy.pdf" download><img src="skanvordy-bolshoy.webp" width="480" height="679" alt="Большой сканворд 12 на 16: сетка 12 на 16 и ответы на отдельном листе" loading="lazy"><span>Большой сканворд</span></a></li>
+    <li id="skanvordy-krupnyy"><a href="skanvordy-krupnyy.pdf" download><img src="skanvordy-krupnyy.webp" width="480" height="679" alt="Сканворд крупным шрифтом: маленькая сетка с крупными вопросами и ответами" loading="lazy"><span>Сканворд крупным шрифтом</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+<h3>Сколько сканвордов можно разгадать?</h3>  <p>50: 20 маленьких, 20 обычных и 10 больших.</p>
+<h3>Как узнать полный вопрос?</h3>  <p>Нажмите на клетку-вопрос или на клетку ответа. Полный вопрос появится над сеткой.</p>
+<h3>Можно ли писать Ё вместо Е?</h3>  <p>Да. В сетках используются обе буквы как равнозначные.</p>
+<h3>Как выбрать направление на пересечении?</h3>  <p>Нажмите на клетку-вопрос нужного слова или повторно на общую клетку.</p>
+<h3>Что делать, если текст мелкий?</h3>  <p>Нажмите + или откройте игру во весь экран. Полный вопрос всегда показан над полем.</p>
+<h3>Как найти слово с пропущенными буквами?</h3>  <p>Введите известные буквы и ? на месте пропусков.</p>
+<h3>Сохраняются ли ответы?</h3>  <p>Да, в том же браузере, если он разрешает сохранять данные сайта.</p>
+<h3>Как получить сетку с ответами?</h3>  <p>Выберите номер и скачайте PDF. Ответы находятся на втором листе.</p>
+  <p>Рядом: <a href="../krossvordy/">Кроссворды</a>, <a href="../filvordy/">Филворды</a>.</p>
+  <div class="cta">
+    <p>Сохраните страницу и продолжите разгадывать позже.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/skanv-stranica.js"></script>
+</body>
+</html>

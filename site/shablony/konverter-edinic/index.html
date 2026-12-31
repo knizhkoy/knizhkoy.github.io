@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конвертер единиц измерения онлайн: перевод всех величин | Книжкой</title>
+<meta name="description" content="Быстрый перевод длины, площади, объёма, массы, давления, температуры и скорости. Точные дроби, 17 видов, таблица 1–100 в PDF и задачи с ответами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/konverter-edinic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/konverter-edinic/">
+<meta property="og:title" content="Конвертер единиц измерения онлайн: перевод всех величин">
+<meta property="og:description" content="Быстрый перевод длины, площади, объёма, массы, давления, температуры и скорости. Точные дроби, 17 видов, таблица 1–100 в PDF и задачи с ответами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-konverter-edinic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Конвертер единиц измерения","item":"https://xn--f1adebcpk.xn--p1ai/shablony/konverter-edinic/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Конвертер единиц измерения</h1>
+
+  <p>Переводите длину, площадь, объём, массу, скорость, температуру, давление и ещё 10 видов величин без погрешности. Впишите запрос обычными словами, например «180 фунтов в кг» или «6 соток в м2», и сразу увидите ответ.</p>
+
+  <p class="sk-formula">1 дюйм = 2,54 см; 1 фунт = 0,45359237 кг; °F = °C · 9/5 + 32</p>
+
+  <p>Сразу к нужному: <a href="#perevod">перевести</a>, <a href="#glaz">размеры на глаз</a>, <a href="#tablica-pdf">таблица и PDF</a>, <a href="#proverka">проверить себя</a>, <a href="#kak">как переводить</a>, <a href="#tablicy">таблицы</a>, <a href="#oshibki">где ошибаются</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="konv">
+  <h2 id="perevod">Перевести единицы</h2>
+  <div class="sostav">
+    <div class="kv-zapros"><label for="kv-zapros">Напишите словами (например: 5 футов в см)</label><input id="kv-zapros" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="100" value="5 футов в см"></div>
+    <div class="kv-primery"><button type="button" class="btn" data-kv-ex="5 футов в см">5 футов в см</button><button type="button" class="btn" data-kv-ex="180 фунтов в кг">180 фунтов в кг</button><button type="button" class="btn" data-kv-ex="6 соток в м2">6 соток в м2</button><button type="button" class="btn" data-kv-ex="100 F в C">100 °F в °C</button><button type="button" class="btn" data-kv-ex="2 атм в бар">2 атм в бар</button></div>
+    <div class="kv-vybory"><label for="kv-kat">Вид величины <select id="kv-kat"></select></label><label for="kv-val">Число <input id="kv-val" type="text" inputmode="decimal" autocomplete="off" value="5"></label></div>
+    <div class="kv-vybory"><label for="kv-from">Из <select id="kv-from"></select></label><label for="kv-to">В <select id="kv-to"></select></label></div>
+    <div class="kv-knopki"><button type="button" class="btn" id="kv-swap">Поменять местами</button></div>
+    <div id="kv-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="glaz">Размеры на глаз</h2>
+  <div class="sostav">
+    <p>Наглядное сравнение введённой величины с привычными предметами:</p>
+    <div id="kv-glaz-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="tablica-pdf">Таблица перевода 1–100 и PDF</h2>
+  <div class="sostav">
+    <div class="kv-polya-dva"><label for="kv-t-kat">Вид <select id="kv-t-kat"></select></label><label for="kv-t-step">Шаг <input id="kv-t-step" type="text" inputmode="decimal" value="1"></label></div>
+    <div class="kv-polya-dva"><label for="kv-t-from">Из единицы <select id="kv-t-from"></select></label><label for="kv-t-to">В единицу <select id="kv-t-to"></select></label></div>
+    <div class="kv-knopki"><button type="button" class="btn primary" id="kv-pdf">Скачать PDF (100 строк)</button></div>
+    <p id="kv-pdf-note" class="kv-podskazka" role="status"></p>
+    <div id="kv-t-otvet"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Сколько вопросов <select id="tr-skolko"><option value="5" selected>5</option><option value="10">10</option><option value="20">20</option></select></label></div>
+    <p id="tr-schet" role="status"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+  </div>
+
+  <h2 id="kak">Как переводить единицы вручную</h2>
+  <ol>
+    <li>Найдите точное соотношение между единицами (например, 1 фут = 30,48 см).</li>
+    <li>Если переводите из крупной единицы в мелкую – умножайте. Если из мелкой в крупную – делите.</li>
+    <li>Для площади возводите линейный коэффициент в квадрат, для объёма – в куб.</li>
+    <li>Температуру переводите со сдвигом: сначала умножьте или разделите, потом прибавьте или вычтите 32 (или 273,15).</li>
+  </ol>
+  <p><b>Пример 1.</b> Переведём 5 футов в сантиметры: 5 · 30,48 = 152,4 см. Точный ответ: = 152,4 см.</p>
+  <p><b>Пример 2.</b> Переведём 6 соток в квадратные метры: 1 сотка (ар) = 100 м², значит 6 · 100 = 600 м².</p>
+  <p><b>Пример 3.</b> Переведём 100 °F в °C: (100 − 32) · 5/9 = 68 · 5/9 ≈ 37,78 °C.</p>
+
+  <h2 id="tablicy">Таблицы частых переводов</h2>
+  <h3>Самые частые пары</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Перевод</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>1 дюйм → см</td><td>= 2,54 см</td></tr>
+      <tr><td>1 фут → см</td><td>= 30,48 см</td></tr>
+      <tr><td>1 ярд → см</td><td>= 91,44 см</td></tr>
+      <tr><td>1 миля (сух.) → км</td><td>≈ 1,60934 км</td></tr>
+      <tr><td>1 морская миля → м</td><td>= 1852 м</td></tr>
+      <tr><td>1 сотка → м²</td><td>= 100 м²</td></tr>
+      <tr><td>1 га → м²</td><td>= 10 000 м²</td></tr>
+      <tr><td>1 акр → м²</td><td>≈ 4046,86 м²</td></tr>
+      <tr><td>1 фунт (lb) → г</td><td>≈ 453,592 г</td></tr>
+      <tr><td>1 унция (oz) → г</td><td>≈ 28,35 г</td></tr>
+      <tr><td>1 кг → фунтов (lb)</td><td>≈ 2,2046 фунт</td></tr>
+      <tr><td>1 галлон US → л</td><td>≈ 3,7854 л</td></tr>
+      <tr><td>1 галлон UK → л</td><td>≈ 4,5461 л</td></tr>
+      <tr><td>1 бар → psi</td><td>≈ 14,504 psi</td></tr>
+      <tr><td>1 атм → мм рт. ст.</td><td>= 760 мм рт. ст.</td></tr>
+      <tr><td>1 м/с → км/ч</td><td>= 3,6 км/ч</td></tr>
+      <tr><td>1 л. с. → кВт</td><td>≈ 0,7355 кВт</td></tr>
+      <tr><td>1 кВт·ч → МДж</td><td>= 3,6 МДж</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Дюймы экрана и трубы</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Размер</th><th>Метрический аналог</th></tr></thead>
+    <tbody>
+      <tr><td>24″ (монитор)</td><td>60,96 см</td></tr>
+      <tr><td>27″ (монитор)</td><td>68,58 см</td></tr>
+      <tr><td>32″ (ТВ)</td><td>81,28 см</td></tr>
+      <tr><td>43″ (ТВ)</td><td>≈ 109,2 см</td></tr>
+      <tr><td>55″ (ТВ)</td><td>139,7 см</td></tr>
+      <tr><td>65″ (ТВ)</td><td>165,1 см</td></tr>
+      <tr><td>1/2″ (труба усл.)</td><td>15 мм (Ду 15)</td></tr>
+      <tr><td>3/4″ (труба усл.)</td><td>20 мм (Ду 20)</td></tr>
+      <tr><td>1″ (труба усл.)</td><td>25 мм (Ду 25)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Футы и рост человека</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Футы и дюймы</th><th>Сантиметры</th></tr></thead>
+    <tbody>
+      <tr><td>5 футов 0″</td><td>152,4 см</td></tr>
+      <tr><td>5 футов 4″</td><td>≈ 162,6 см</td></tr>
+      <tr><td>5 футов 7″</td><td>≈ 170,2 см</td></tr>
+      <tr><td>5 футов 10″</td><td>177,8 см</td></tr>
+      <tr><td>6 футов 0″</td><td>≈ 182,9 см</td></tr>
+      <tr><td>6 футов 3″</td><td>190,5 см</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Фунты и вес</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Фунты (lb)</th><th>Килограммы</th></tr></thead>
+    <tbody>
+      <tr><td>100 фунтов</td><td>≈ 45,36 кг</td></tr>
+      <tr><td>130 фунтов</td><td>≈ 58,97 кг</td></tr>
+      <tr><td>150 фунтов</td><td>≈ 68,04 кг</td></tr>
+      <tr><td>180 фунтов</td><td>≈ 81,65 кг</td></tr>
+      <tr><td>200 фунтов</td><td>≈ 90,72 кг</td></tr>
+      <tr><td>220 фунтов</td><td>≈ 99,79 кг</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Галлоны и баррели</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Мера</th><th>Литры</th></tr></thead>
+    <tbody>
+      <tr><td>1 галлон US</td><td>≈ 3,7854 л</td></tr>
+      <tr><td>5 галлонов US</td><td>≈ 18,927 л</td></tr>
+      <tr><td>10 галлонов US</td><td>≈ 37,854 л</td></tr>
+      <tr><td>1 галлон UK</td><td>≈ 4,5461 л</td></tr>
+      <tr><td>1 баррель (42 гал. US)</td><td>≈ 158,99 л</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Лошадиные силы и киловатты</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Мощность</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td>75 л. с.</td><td>≈ 55,16 кВт</td></tr>
+      <tr><td>100 л. с.</td><td>≈ 73,55 кВт</td></tr>
+      <tr><td>150 л. с.</td><td>≈ 110,3 кВт</td></tr>
+      <tr><td>200 л. с.</td><td>≈ 147,1 кВт</td></tr>
+      <tr><td>100 кВт</td><td>≈ 136 л. с.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Давление в шинах</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Бар</th><th>psi и кПа</th></tr></thead>
+    <tbody>
+      <tr><td>2,0 бар</td><td>≈ 29,01 psi; 200 кПа</td></tr>
+      <tr><td>2,2 бар</td><td>≈ 31,91 psi; 220 кПа</td></tr>
+      <tr><td>2,4 бар</td><td>≈ 34,81 psi; 240 кПа</td></tr>
+      <tr><td>2,5 бар</td><td>≈ 36,26 psi; 250 кПа</td></tr>
+      <tr><td>3,0 бар</td><td>≈ 43,51 psi; 300 кПа</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Температура</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Цельсий</th><th>Фаренгейт и кельвин</th></tr></thead>
+    <tbody>
+      <tr><td>−40 °C</td><td>= −40 °F; 233,15 K</td></tr>
+      <tr><td>0 °C</td><td>= 32 °F; 273,15 K</td></tr>
+      <tr><td>20 °C</td><td>= 68 °F; 293,15 K</td></tr>
+      <tr><td>36,6 °C</td><td>= 97,88 °F; 309,75 K</td></tr>
+      <tr><td>100 °C</td><td>= 212 °F; 373,15 K</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Мегабайты, мегабиты, КиБ и КБ</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Единица</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>1 байт</td><td>8 бит</td></tr>
+      <tr><td>1 КБ (СИ)</td><td>1 000 Б</td></tr>
+      <tr><td>1 КиБ (МЭК)</td><td>1 024 Б</td></tr>
+      <tr><td>1 МБ (СИ)</td><td>1 000 КБ</td></tr>
+      <tr><td>1 МиБ (МЭК)</td><td>1 024 КиБ</td></tr>
+      <tr><td>100 Мбит/с</td><td>= 12,5 МБ/с</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Старинные русские меры</h3>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets kv-tabl-uzk">
+    <thead><tr><th>Мера</th><th>Современное значение</th></tr></thead>
+    <tbody>
+      <tr><td>1 вершок</td><td>= 4,445 см</td></tr>
+      <tr><td>1 пядь</td><td>= 17,78 см</td></tr>
+      <tr><td>1 аршин</td><td>= 71,12 см</td></tr>
+      <tr><td>1 сажень</td><td>= 2,1336 м</td></tr>
+      <tr><td>1 верста</td><td>= 1,0668 км</td></tr>
+      <tr><td>1 русский фунт</td><td>≈ 409,51 г</td></tr>
+      <tr><td>1 пуд</td><td>≈ 16,38 кг</td></tr>
+      <tr><td>1 ведро</td><td>≈ 12,299 л</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="oshibki">Где ошибаются при переводе</h2>
+  <ul>
+    <li><b>Площадь переводят как длину.</b> Пишут «1 м² = 100 см²». Правильно: 100² = 10 000 см².</li>
+    <li><b>Объём переводят без куба.</b> 1 м³ – это 10³ = 1 000 л (дм³), а не 100.</li>
+    <li><b>Путают КБ и КиБ.</b> В системе СИ 1 КБ = 1 000 Б, а в двоичной системе МЭК 1 КиБ = 1 024 Б.</li>
+    <li><b>Путают Мбит/с и МБ/с.</b> Скорость интернета указывают в мегабитах: чтобы получить мегабайты в секунду, делите на 8.</li>
+    <li><b>Путают галлоны США и UK.</b> Американский галлон ≈ 3,785 л, а британский ≈ 4,546 л.</li>
+    <li><b>Забывают про сдвиг в температуре.</b> 20 °C – это не «вдвое теплее», чем 10 °C, а в °F нужно добавлять 32.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Четыре готовых набора А4: таблица частых переводов, лесенка для школы, 60 задач с ответами и шпаргалка мер для кухни.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="konverter-edinic-chastye"><a href="konverter-edinic-chastye.pdf" download><img src="konverter-edinic-chastye.webp" width="480" height="679" alt="Таблица частых переводов единиц: дюймы, футы, мили, галлоны, фунты, бары, аршин, пуд" loading="lazy"><span>Таблица частых переводов на 1 листе</span></a></li>
+    <li id="konverter-edinic-lesenka"><a href="konverter-edinic-lesenka.pdf" download><img src="konverter-edinic-lesenka.webp" width="480" height="679" alt="Перевод единиц: лесенка для школы: правила перевода длины, площади, объёма, массы и времени" loading="lazy"><span>Лесенка единиц для тетради и класса</span></a></li>
+    <li id="konverter-edinic-zadachi"><a href="konverter-edinic-zadachi.pdf" download><img src="konverter-edinic-zadachi.webp" width="480" height="679" alt="60 задач на перевод единиц с ответами: шесть страниц по 10 задач на длину, площадь, объём, массу, скорость и давление" loading="lazy"><span>60 задач на перевод (с ответами)</span></a></li>
+    <li id="konverter-edinic-zadachi-2"><a href="konverter-edinic-zadachi-2.pdf" download><img src="konverter-edinic-zadachi-2.webp" width="480" height="679" alt="Задачи на перевод единиц: задачи 11–20: десять задач на площадь: м², сотки, гектары, дм²" loading="lazy"><span>Задачи 11–20 (площадь, с ответами)</span></a></li>
+    <li id="konverter-edinic-zadachi-3"><a href="konverter-edinic-zadachi-3.pdf" download><img src="konverter-edinic-zadachi-3.webp" width="480" height="679" alt="Задачи на перевод единиц: задачи 21–30: десять задач на объём, литры и галлоны" loading="lazy"><span>Задачи 21–30 (объём, с ответами)</span></a></li>
+    <li id="konverter-edinic-zadachi-4"><a href="konverter-edinic-zadachi-4.pdf" download><img src="konverter-edinic-zadachi-4.webp" width="480" height="679" alt="Задачи на перевод единиц: задачи 31–40: десять задач на массу, фунты, караты и пуды" loading="lazy"><span>Задачи 31–40 (масса, с ответами)</span></a></li>
+    <li id="konverter-edinic-zadachi-5"><a href="konverter-edinic-zadachi-5.pdf" download><img src="konverter-edinic-zadachi-5.webp" width="480" height="679" alt="Задачи на перевод единиц: задачи 41–50: десять задач на время и скорость" loading="lazy"><span>Задачи 41–50 (время и скорость)</span></a></li>
+    <li id="konverter-edinic-zadachi-6"><a href="konverter-edinic-zadachi-6.pdf" download><img src="konverter-edinic-zadachi-6.webp" width="480" height="679" alt="Задачи на перевод единиц: задачи 51–60: десять задач на температуру, давление, данные и аршины" loading="lazy"><span>Задачи 51–60 (физика и данные)</span></a></li>
+    <li id="konverter-edinic-kuhnya"><a href="konverter-edinic-kuhnya.pdf" download><img src="konverter-edinic-kuhnya.webp" width="480" height="679" alt="Меры для кухни: ложки и стаканы: объёмы ложек, стаканов и чашек США и примерная масса продуктов" loading="lazy"><span>Шпаргалка мер для кухни</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Чем отличается точный знак «=» от «≈»?</h3>
+  <p>Знак «=» стоит, когда коэффициент задан точно по определению (например, 1 дюйм = 2,54 см). Знак «≈» означает, что бесконечную дробь округлили.</p>
+  <h3>Почему в расчётах нет ошибки 0,30000000000000004?</h3>
+  <p>Конвертер считает в точных обыкновенных дробях на BigInt, а не в обычных числах с плавающей точкой.</p>
+  <h3>Какой фунт используется по умолчанию?</h3>
+  <p>Международный фунт (avoirdupois) = 0,45359237 кг. Для дореволюционных задач отдельно есть русский фунт (≈ 409,5 г).</p>
+  <h3>Как перевести л/100 км в миль на галлон?</h3>
+  <p>Это обратная величина: 235,21458 разделите на расход в л/100 км (для галлона США). Например, 10 л/100 км ≈ 23,5 mpg US.</p>
+  <h3>Почему 1″ трубы не равен 25,4 мм внутри?</h3>
+  <p>В сантехнике дюйм трубы – это историческое условное обозначение прохода (Ду). Например, труба 1/2″ соответствует Ду 15.</p>
+  <h3>Чем отличается метрическая лошадиная сила от механической?</h3>
+  <p>Метрическая л. с. (Россия, Европа) = 735,49875 Вт. Механическая hp (США, Великобритания) ≈ 745,7 Вт.</p>
+  <h3>Сколько чайных ложек в столовой ложке?</h3>
+  <p>В стандартной метрической мере 1 столовая ложка = 15 мл = 3 чайных ложки по 5 мл.</p>
+  <h3>В каком классе проходят перевод единиц?</h3>
+  <p>Простые переводы длины, массы и времени изучают в 3–4 классах, площадь и объём – в 4–5, а давление, энергию и мощность – в 7–8 классах физики.</p>
+
+  <p>Рядом: <a href="../edinicy-izmereniya/">единицы измерения</a>, <a href="../skolko-gramm-v-lozhke/">сколько грамм в ложке</a>, <a href="../kalkulyator-onlayn/">калькулятор онлайн</a>, <a href="../razmery-detskoy-odezhdy/">размеры детской одежды</a>.</p>
+
+  <div class="cta">
+    <p>Пригодился конвертер? Отправьте страницу другу или коллеге.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/konv-stranica.js"></script>
+</body>
+</html>

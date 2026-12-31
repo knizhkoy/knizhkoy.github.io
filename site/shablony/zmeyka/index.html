@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Змейка онлайн: играть бесплатно, правила и уроки Python | Книжкой</title>
+<meta name="description" content="Играйте в «Змейку» прямо в браузере без сети и регистрации: 3 поля, 12 карт, режим по шагам, 40 задач с командами, код на Python и листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/zmeyka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/zmeyka/">
+<meta property="og:title" content="Змейка онлайн: играть бесплатно, правила и уроки Python">
+<meta property="og:description" content="Играйте в «Змейку» прямо в браузере без сети и регистрации: 3 поля, 12 карт, режим по шагам, 40 задач с командами, код на Python и листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-zmeyka.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Змейка онлайн","item":"https://xn--f1adebcpk.xn--p1ai/shablony/zmeyka/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Змейка онлайн</h1>
+
+  <p><span class="zmey-top-note">Игра работает прямо в браузере, без сети, без рекламы и без регистрации; звука нет.</span></p>
+
+  <div id="zmey">
+    <div id="zm-box" class="zmey-box">
+      <div class="zmey-stat">
+        <div class="zmey-stat-item"><span class="zmey-stat-lbl">Счёт</span><span id="zm-schet" class="zmey-stat-val">0</span></div>
+        <div class="zmey-stat-item"><span class="zmey-stat-lbl">Длина</span><span id="zm-dlina" class="zmey-stat-val">3/225</span></div>
+        <div class="zmey-stat-item"><span class="zmey-stat-lbl">Рекорд</span><span id="zm-rekord" class="zmey-stat-val">0</span></div>
+        <div class="zmey-stat-item"><span class="zmey-stat-lbl">Плоды</span><span id="zm-yablok" class="zmey-stat-val">0</span></div>
+      </div>
+      <div id="zm-pole" class="zmey-pole-wrap"></div>
+      <p id="zm-status" class="zmey-status" role="status">Идёт игра</p>
+      <div class="zmey-pad" aria-label="Кнопки направления">
+        <span class="zmey-pad-pusto"></span>
+        <button type="button" class="btn" id="zm-up" aria-label="Вверх">▲</button>
+        <span class="zmey-pad-pusto"></span>
+        <button type="button" class="btn" id="zm-left" aria-label="Влево">◄</button>
+        <button type="button" class="btn" id="zm-down" aria-label="Вниз">▼</button>
+        <button type="button" class="btn" id="zm-right" aria-label="Вправо">►</button>
+      </div>
+      <div class="zmey-actions">
+        <button type="button" class="btn primary" id="zm-novaya">Новая игра</button>
+        <button type="button" class="btn" id="zm-pauza">Пауза</button>
+        <button type="button" class="btn" id="zm-shagi-btn">По шагам</button>
+        <button type="button" class="btn" id="zm-full">Во весь экран</button>
+      </div>
+      <details class="zmey-fold">
+        <summary>Настройки поля, скорости и партии</summary>
+        <div class="zmey-opts">
+          <label>Поле <select id="zm-razmer"><option value="10">10 × 10 (для малышей)</option><option value="15" selected>15 × 15 (обычное)</option><option value="20">20 × 20 (большое)</option></select></label>
+          <label>Скорость <select id="zm-skorost"><option value="1">1. Медленно</option><option value="2" selected>2. Обычно</option><option value="3">3. Быстро</option><option value="4">4. Очень быстро</option></select></label>
+        </div>
+        <div class="zmey-opts">
+          <label>Карта препятствий <select id="zm-karta"><option value="0">1. Чистое поле</option><option value="1">2. Рамка с воротами</option><option value="2">3. Два забора</option><option value="3">4. Четыре столба</option><option value="4">5. Крест с проходами</option><option value="5">6. Уголки</option><option value="6">7. Коридор</option><option value="7">8. Острова</option><option value="8">9. Змейка из стен</option><option value="9">10. Ступеньки</option><option value="10">11. Рамка с крестом</option><option value="11">12. Шахматные блоки</option></select></label>
+        </div>
+        <div class="zmey-gal-row">
+          <label><input type="checkbox" id="zm-skvoz"> Сквозь стены</label>
+        </div>
+        <div class="zmey-seed-row">
+          <label>Номер партии <input type="number" id="zm-zerno" min="1" max="999999" value="1024"></label>
+          <button type="button" class="btn" id="zm-povtor">Повторить</button>
+        </div>
+      </details>
+    </div>
+
+  <h2 id="programma">Программа: 40 задач «собери яблоко»</h2>
+  <p>Выберите задачу, составьте список команд и запустите змейку. Кнопка с подсказкой откроет самый короткий путь, найденный перебором.</p>
+    <div class="zmey-box">
+      <div class="zmey-opts" style="grid-template-columns:1fr">
+        <label>Задача <select id="zm-zadacha"></select></label>
+      </div>
+      <div id="zm-prog-pole" class="zmey-prog-svg-wrap"></div>
+      <p id="zm-prog-otvet" class="zmey-status" role="status">Соберите все яблоки командами.</p>
+      <div class="zmey-cmd-bar">
+        <button type="button" class="btn" id="zm-cmd-f">Вперёд</button>
+        <button type="button" class="btn" id="zm-cmd-r">Направо</button>
+        <button type="button" class="btn" id="zm-cmd-l">Налево</button>
+      </div>
+      <div class="zmey-rep-row">
+        <label>Повторить вперёд: <select id="zm-rep-n"><option value="2">2 раза</option><option value="3">3 раза</option><option value="4">4 раза</option><option value="5">5 раз</option><option value="6">6 раз</option></select></label>
+        <button type="button" class="btn" id="zm-cmd-rep">Добавить цикл</button>
+      </div>
+      <div id="zm-cmd-list" class="zmey-cmd-list"></div>
+      <div class="zmey-actions">
+        <button type="button" class="btn primary" id="zm-prog-run">Запустить</button>
+        <button type="button" class="btn" id="zm-cmd-del">Шаг назад</button>
+        <button type="button" class="btn" id="zm-cmd-clr">Очистить</button>
+        <button type="button" class="btn" id="zm-prog-hint">Показать короткий путь</button>
+      </div>
+      <p id="zm-prog-sol" class="zmey-sol" hidden></p>
+    </div>
+  </div>
+
+  <p>Сразу к нужному: <a href="#programma">40 задач</a>, <a href="#pravila">правила</a>, <a href="#priemy">7 приёмов</a>, <a href="#dlina">наибольшая длина</a>, <a href="#ochered">как устроена</a>, <a href="#python">код на Python</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <h2 id="pravila">Правила за одну минуту</h2>
+<svg class="zmey-schema" viewBox="0 0 420 120" role="img" aria-label="Правила: еда растит змейку, стена и хвост останавливают игру">
+  <rect x="4" y="4" width="128" height="112" rx="8" fill="#eef6e8" stroke="#121212" stroke-width="2"/>
+  <rect x="20" y="42" width="24" height="24" rx="5" fill="#2e7d32"/>
+  <rect x="46" y="42" width="24" height="24" rx="6" fill="#1b5e20"/>
+  <circle cx="96" cy="54" r="11" fill="#e53935" stroke="#222" stroke-width="1.5"/>
+  <text x="68" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#121212">+1 клетка</text>
+
+  <rect x="146" y="4" width="128" height="112" rx="8" fill="#fde4e9" stroke="#121212" stroke-width="2"/>
+  <rect x="180" y="42" width="24" height="24" rx="6" fill="#1b5e20"/>
+  <rect x="218" y="24" width="26" height="58" rx="4" fill="#6e655f" stroke="#3a332f" stroke-width="1.5"/>
+  <text x="210" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#b30062">стена = стоп</text>
+
+  <rect x="288" y="4" width="128" height="112" rx="8" fill="#fff3c9" stroke="#121212" stroke-width="2"/>
+  <rect x="316" y="34" width="22" height="22" rx="5" fill="#388e3c"/>
+  <rect x="340" y="34" width="22" height="22" rx="5" fill="#2e7d32"/>
+  <rect x="340" y="58" width="22" height="22" rx="5" fill="#388e3c"/>
+  <rect x="316" y="58" width="22" height="22" rx="6" fill="#1b5e20"/>
+  <text x="352" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#121212">не задевай хвост</text>
+</svg>
+  <ul>
+    <li>Управляйте змейкой стрелками, клавишами ЦФЫВ (WASD), свайпами по полю или крупными кнопками внизу.</li>
+    <li>Каждый съеденный плод увеличивает длину ровно на 1 клетку. Яблоко даёт 1 очко, груша – 2 очка, слива – 3 очка.</li>
+    <li>Не врезайтесь в стену, в серые препятствия и в собственный хвост. В режиме «Сквозь стены» змейка выходит с противоположного края.</li>
+    <li>Два быстрых поворота подряд сохраняются в очереди, поэтому змейка не теряет управление и не разворачивается на 180° в саму себя.</li>
+  </ul>
+
+  <h2 id="priemy">Как набрать больше очков: 7 приёмов</h2>
+  <ol>
+    <li>Змейка-гармошка: ходите рядами туда и обратно, оставляя один свободный коридор вдоль стены.</li>
+    <li>Хвост – твоя дорога: всегда держите голову рядом с кончиком хвоста, тогда вы не окажетесь в тупике.</li>
+    <li>Не бегите за яблоком напрямик через середину поля, если оно разрежет пространство на две части.</li>
+    <li>Если яблоко появилось у края, забирайте его по кругу вдоль стенки.</li>
+    <li>В начале партии тренируйтесь на поле 10 × 10 в режиме «По шагам» – так легче видеть опасные углы.</li>
+    <li>Сверяйте два поворота заранее: на большой скорости нажимайте стрелки на клетку раньше угла.</li>
+    <li>Попробуйте повторить сложную партию по её номеру: плоды появятся в тех же местах.</li>
+  </ol>
+
+  <h2 id="dlina">Какая длина наибольшая</h2>
+  <p>На чистом поле наибольшая длина равна числу всех клеток. Если на карте есть стены, их количество вычитается из площади.</p>
+<div class="zmey-tab-wrap">  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets zmey-tab">
+    <thead><tr><th>Поле</th><th>Чистое</th><th>Рамка</th></tr></thead>
+    <tbody>
+      <tr><td>10 × 10</td><td>= 100</td><td>= 76</td></tr>
+      <tr><td>15 × 15</td><td>= 225</td><td>= 181</td></tr>
+      <tr><td>20 × 20</td><td>= 400</td><td>= 336</td></tr>
+    </tbody>
+  </table></div></div>
+  <p>Когда длина змейки становится равна числу свободных клеток, партия завершается победой, а новый плод больше не появляется.</p>
+
+  <h2 id="ochered">Как устроена змейка внутри: очередь клеток</h2>
+<svg class="zmey-schema" viewBox="0 0 420 112" role="img" aria-label="Змейка внутри программы хранится как очередь координат клеток">
+  <rect x="14" y="28" width="84" height="46" rx="6" fill="#e6f5ea" stroke="#121212" stroke-width="2"/>
+  <text x="56" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#121212">Хвост</text>
+  <text x="56" y="65" text-anchor="middle" font-size="12" fill="#444">(5, 7)</text>
+  <text x="56" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#b30062">убираем</text>
+
+  <path d="M104 51 H126" stroke="#121212" stroke-width="2.5"/>
+  <rect x="132" y="28" width="84" height="46" rx="6" fill="#e6f5ea" stroke="#121212" stroke-width="2"/>
+  <text x="174" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#121212">Тело</text>
+  <text x="174" y="65" text-anchor="middle" font-size="12" fill="#444">(6, 7)</text>
+
+  <path d="M222 51 H244" stroke="#121212" stroke-width="2.5"/>
+  <rect x="250" y="28" width="156" height="46" rx="6" fill="#ffe27a" stroke="#121212" stroke-width="2"/>
+  <text x="328" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#121212">Новая голова</text>
+  <text x="328" y="65" text-anchor="middle" font-size="12" fill="#444">(7, 7)</text>
+  <text x="328" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1d7a37">добавляем</text>
+</svg>
+  <p>Программа не двигает все клетки сразу. Она хранит список координат от головы до хвоста как очередь: на каждом шаге новая голова добавляется в начало, а последняя клетка хвоста убирается.</p>
+  <p>Если на новой клетке лежит яблоко, хвост просто не убирается – так змейка вырастает ровно на 1 клетку. Поэтому Миша и Катя могут написать свой вариант игры всего за один урок.</p>
+
+  <h2 id="python">Как написать змейку самому на Python</h2>
+  <p>В этом коде ровно 40 строк. Нужна только стандартная библиотека turtle, которая уже идёт вместе с Python.</p>
+<pre class="zmey-code"><code>import turtle, random
+
+ekran = turtle.Screen()
+ekran.setup(420, 420)
+ekran.tracer(0)
+z = [(0, 0), (-20, 0), (-40, 0)]
+dx, dy = 20, 0
+nova = lambda: (random.randint(-9, 9) * 20, random.randint(-9, 9) * 20)
+eda = nova()
+pero = turtle.Turtle()
+pero.hideturtle()
+pero.penup()
+
+def kursor(a, b):
+    global dx, dy
+    if (a, b) != (-dx, -dy):
+        dx, dy = a, b
+
+ekran.listen()
+for k, v in [("Right", (20, 0)), ("Left", (-20, 0)), ("Up", (0, 20)), ("Down", (0, -20))]:
+    ekran.onkey(lambda v=v: kursor(*v), k)
+
+def kadr():
+    global eda
+    hx, hy = z[0][0] + dx, z[0][1] + dy
+    if abs(hx) &gt; 190 or abs(hy) &gt; 190 or (hx, hy) in z[:-1]:
+        return
+    z.insert(0, (hx, hy))
+    if (hx, hy) == eda:
+        eda = nova()
+        while eda in z: eda = nova()
+    else:
+        z.pop()
+    pero.clear()
+    for x, y in z:
+        pero.goto(x, y); pero.dot(18, "green")
+    pero.goto(*eda); pero.dot(16, "red")
+    ekran.update(); ekran.ontimer(kadr, 160)
+
+kadr(); ekran.mainloop()</code></pre>
+  <ul>
+    <li>Список z хранит клетки змейки: первая пара чисел – это голова.</li>
+    <li>Функция kursor не даёт повернуть на 180° прямо в хвост.</li>
+    <li>Функция kadr каждые 160 миллисекунд добавляет новую голову и убирает хвост, если плод не съеден.</li>
+    <li>Новое яблоко выбирается заново, пока оно не окажется на свободной клетке.</li>
+  </ul>
+
+  <h2 id="bumaga">Змейка на бумаге вдвоём</h2>
+  <p>Распечатайте первый лист ниже. Коля и Лена ставят по три фишки разных цветов на противоположные края поля 10 × 10 и ходят по очереди на одну клетку вверх, вниз, влево или вправо.</p>
+  <p>Кто съест плод, тот добавляет ещё одну фишку в хвост. Побеждает тот, кто первым соберёт 5 плодов и не упрётся в край или соперника.</p>
+
+  <h2 id="urok">Для урока информатики (5–7 класс)</h2>
+  <ul>
+    <li>5 класс: режим «По шагам» помогает отрабатывать систему команд исполнителя (вперёд, направо, налево).</li>
+    <li>6 класс: в режиме «Программа» ученики сравнивают свои цепочки команд с самым коротким путём, найденным перебором.</li>
+    <li>7 класс: разбор структуры данных «очередь» на примере координат головы и хвоста, а затем написание 40 строк кода на Python.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Четыре набора А4: поле и фишки для игры вдвоём, задачи «напиши команды» двух уровней с ответами, лабиринт для малышей с ответом и раскраска по клеткам.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="zmeyka-bumaga"><a href="zmeyka-bumaga.pdf" download><img src="zmeyka-bumaga.webp" width="480" height="679" alt="Змейка на бумаге: поле и фишки: поле 10 на 10 и вырезные фишки змеек и плодов" loading="lazy"><span>Поле и фишки для игры вдвоём</span></a></li>
+    <li id="zmeyka-komandy-1"><a href="zmeyka-komandy-1.pdf" download><img src="zmeyka-komandy-1.webp" width="480" height="679" alt="Змейка: напиши команды (уровень 1): пять простых задач на программирование змейки с ответами" loading="lazy"><span>Задачи «команды», уровень 1</span></a></li>
+    <li id="zmeyka-komandy-2"><a href="zmeyka-komandy-2.pdf" download><img src="zmeyka-komandy-2.webp" width="480" height="679" alt="Змейка: напиши команды (уровень 2): пять задач с препятствиями и несколькими яблоками с ответами" loading="lazy"><span>Задачи «команды», уровень 2</span></a></li>
+    <li id="zmeyka-labirint"><a href="zmeyka-labirint.pdf" download><img src="zmeyka-labirint.webp" width="480" height="679" alt="Лабиринт-змейка для малышей: простой лабиринт 10 на 10 до яблока с листом ответа" loading="lazy"><span>Лабиринт для малышей с ответом</span></a></li>
+    <li id="zmeyka-raskraska"><a href="zmeyka-raskraska.pdf" download><img src="zmeyka-raskraska.webp" width="480" height="679" alt="Раскраска по клеткам «Змейка»: поле 10 на 10 с цифрами для раскрашивания змейки и яблока" loading="lazy"><span>Раскраска по клеткам</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Нужен ли интернет для игры?</h3>
+  <p>Нет. После открытия страница работает полностью на вашем устройстве, без сети и регистрации.</p>
+  <h3>Сохраняется ли моя партия?</h3>
+  <p>Да. Состояние игры и лучшие счета для каждого режима хранятся в браузере (localStorage) и продолжаются после закрытия вкладки.</p>
+  <h3>Почему два быстрых нажатия не срабатывают назад?</h3>
+  <p>Движок держит очередь до двух поворотов и отбрасывает разворот на 180°, чтобы змейка не врезалась сама в себя.</p>
+  <h3>Зачем нужен номер партии?</h3>
+  <p>Номер задаёт порядок появления плодов. Введите то же число – и Коля с Петей смогут сыграть одинаковые партии.</p>
+  <h3>Можно ли играть на телефоне?</h3>
+  <p>Да. Проводите пальцем по полю или нажимайте четыре крупные кнопки внизу. Страница при свайпах не дёргается.</p>
+  <h3>Есть ли в игре звук?</h3>
+  <p>Звука нет, поэтому можно спокойно играть в дороге, дома или на перемене.</p>
+  <h3>Как победить в «Змейке»?</h3>
+  <p>Заполните все свободные клетки поля. Как только длина станет равна числу свободных клеток, засчитается победа.</p>
+
+  <p>Рядом: <a href="../igra-2048/">игра 2048</a>, <a href="../labirinty/">лабиринты</a>, <a href="../tri-v-ryad/">три в ряд</a>, <a href="../graficheskiy-diktant/">графический диктант</a>.</p>
+
+  <div class="cta">
+    <p>Понравилась змейка? Отправьте страницу другу или на урок информатики.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/zmey-stranica.js"></script>
+</body>
+</html>

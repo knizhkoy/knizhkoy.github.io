@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пенсионный калькулятор 2026–2027: баллы, стаж и пенсия | Книжкой</title>
+<meta name="description" content="Расчёт страховой пенсии по старости в ценах 2026 года: баллы ИПК за год, стаж, дата выхода и отсрочка. Официальные цифры СФР и выгрузка расчёта в PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-pensii/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-pensii/">
+<meta property="og:title" content="Пенсионный калькулятор 2026–2027: баллы, стаж и пенсия">
+<meta property="og:description" content="Расчёт страховой пенсии по старости в ценах 2026 года: баллы ИПК за год, стаж, дата выхода и отсрочка. Официальные цифры СФР и выгрузка расчёта в PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-pensii.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Пенсионный калькулятор 2026–2027: баллы, стаж и размер страховой пенсии","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-pensii/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<div id="pens">
+  <h1>Пенсионный калькулятор 2026–2027: баллы, стаж и размер страховой пенсии</h1>
+  <p>Узнайте примерный размер страховой пенсии в сегодняшних деньгах, число баллов за год и дату выхода на пенсию. Данные взяты с официальных страниц СФР и publication.pravo.gov.ru.</p>
+  <p class="pe-data-metka">Официальные числа проверены: <b>30.12.2026</b>.</p>
+  <p class="sk-formula">Пенсия = ИПК · 156,76 руб. + 9 584,69 руб.</p>
+  <p>Сразу к нужному: <a href="#razmer">Размер пенсии</a>, <a href="#bally">Баллы за год</a>, <a href="#kogda">Когда на пенсию</a>, <a href="#formula">Формула</a>, <a href="#listy">Листы А4</a>, <a href="#voprosy">Вопросы</a>.</p>
+
+  <h2 id="razmer">Размер пенсии: примерный расчёт</h2>
+  <div class="sostav">
+    <div class="pe-grid">
+      <label>Год рождения <input id="pe-god" type="text" inputmode="numeric" value="1980"></label>
+      <label>Пол <select id="pe-pol"><option value="m" selected>Мужской</option><option value="f">Женский</option></select></label>
+      <label>Уже накоплено баллов <input id="pe-ipk" type="text" inputmode="decimal" value="45"></label>
+      <label>Текущий стаж, лет <input id="pe-stazh" type="text" inputmode="decimal" value="18"></label>
+      <label>Зарплата до налога, руб. <input id="pe-zp" type="text" inputmode="decimal" value="80000"></label>
+      <label>Сколько лет ещё работать <input id="pe-let" type="text" inputmode="decimal" value="20"></label>
+    </div>
+    <p class="hint">Где посмотреть накопленные баллы и стаж: выписка о состоянии лицевого счёта на Госуслугах или в клиентской службе СФР.</p>
+    <details class="pe-dop">
+      <summary>Дополнительно: уход за детьми, служба, отсрочка и год базы</summary>
+      <div class="pe-grid">
+        <label>База взносов <select id="pe-baza-god"><option value="2026" selected>2026 (2 979 000,00 руб.)</option><option value="2027">2027 (3 311 000,00 руб.)</option></select></label>
+        <label>Служба по призыву, лет <input id="pe-sluzhba" type="text" inputmode="decimal" value="1"></label>
+        <label>Первый ребёнок (до 1,5 лет) <select id="pe-deti1"><option value="0" selected>Не учитывать</option><option value="1">Учитывать (+2,7 балла)</option></select></label>
+        <label>Второй ребёнок (до 1,5 лет) <select id="pe-deti2"><option value="0" selected>Не учитывать</option><option value="1">Учитывать (+5,4 балла)</option></select></label>
+        <label>Третий и далее (число детей) <input id="pe-deti3" type="text" inputmode="numeric" value="0"></label>
+        <label>Выйти позже срока, лет <select id="pe-otsr"><option value="0" selected>Вовремя (0 лет)</option><option value="1">+1 лет</option><option value="2">+2 лет</option><option value="3">+3 лет</option><option value="4">+4 лет</option><option value="5">+5 лет</option><option value="6">+6 лет</option><option value="7">+7 лет</option><option value="8">+8 лет</option><option value="9">+9 лет</option><option value="10">+10 лет</option></select></label>
+      </div>
+    </details>
+    <div class="pe-deystviya">
+      <button type="button" class="btn primary" id="pe-pdf-btn">Скачать расчёт в PDF</button>
+    </div>
+    <div id="pe-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="bally">Баллы за год по зарплате</h2>
+  <div class="sostav">
+    <div class="pe-grid">
+      <label>Зарплата до налога, руб./мес. <input id="pe-b-zp" type="text" inputmode="decimal" value="100000"></label>
+      <label>Год предельной базы <select id="pe-b-god"><option value="2026" selected>2026 год</option><option value="2027">2027 год</option></select></label>
+    </div>
+    <div id="pe-b-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="kogda">Когда на пенсию</h2>
+  <div class="sostav">
+    <div class="pe-grid">
+      <label>Дата рождения <input id="pe-k-data" type="text" placeholder="ДД.ММ.ГГГГ" value="15.05.1970"></label>
+      <label>Пол <select id="pe-k-pol"><option value="m" selected>Мужской</option><option value="f">Женский</option></select></label>
+    </div>
+    <div id="pe-k-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <p>Расчёт примерный, точный размер пенсии определяет <a href="https://sfr.gov.ru/grazhdanam/pensionnoe_obespechenie/ipk/">Социальный фонд России</a>. Прогнозов роста зарплат, будущих индексаций и советов о вложениях здесь нет.</p>
+  <p>Досрочные и особые виды пенсий (северные, педагоги, врачи, инвалидность, военные) здесь не считаем: условия смотрите в разделе <a href="https://sfr.gov.ru/grazhdanam/pensionnoe_obespechenie/strahovaya_pensiya_po_starosti/dosrochnaya/">СФР о досрочной пенсии</a>.</p>
+
+  <h2 id="formula">Формула и решённый расчёт</h2>
+  <p>В 2026 году один пенсионный коэффициент стоит <b>156,76 руб.</b>, а фиксированная выплата равна <b>9 584,69 руб.</b> Для 2027 года в законе предусмотрена двухэтапная индексация: с 1 февраля на 6,8 % и с 1 апреля на 3,3 %.</p>
+  <p>Пример для Коли (1980 г.р., мужчина): уже есть 45 баллов и 18 лет стажа, зарплата до налога 80 000 руб., впереди 20 лет работы и учтён 1 год службы по призыву.</p>
+  <ol>
+    <li>Баллы за год работы (база 2026): (960 000 : 2 979 000) · 10 ≈ 3,223 балла.</li>
+    <li>За 20 лет работы: 3,223 · 20 ≈ 64,451 балла.</li>
+    <li>Служба по призыву: 1 · 1,8 = 1,8 балла. Всего баллов ≈ 111,251.</li>
+    <li>Страховая часть: 111,251 · 156,76 ≈ 17 439,73 руб.</li>
+    <li>Прибавляем фиксированную выплату: 17 439,73 руб. + 9 584,69 руб. ≈ <b>27 024,42 руб.</b></li>
+  </ol>
+  <p>Ещё пример для Оли (1985 г.р., женщина): 60 баллов, 16 лет стажа, зарплата 90 000 руб., ещё 18 лет работы и уход за первым ребёнком (+2,7 балла). Итого ≈ <b>29 643,20 руб.</b> в месяц в ценах 2026 года.</p>
+
+  <h2 id="tablica-ballov">Сколько баллов дают за год</h2>
+  <p>Формула СФР: годовая зарплата до налога делится на предельную базу взносов и умножается на 10 (но не больше 10). При зарплате 100 000 руб./мес. норматив взносов за 2026 год (477 235,80 руб.) даёт ≈ 4,028 балла.</p>
+  <div class="pe-tabl-wrap"><table class="sheets pe-tabl">
+    <thead><tr><th>Зарплата в мес.</th><th>Баллы (2026 / 2027)</th></tr></thead>
+    <tbody>
+      <tr><td>30 000 руб.</td><td>1,208 / 1,087</td></tr>
+      <tr><td>50 000 руб.</td><td>2,014 / 1,812</td></tr>
+      <tr><td>75 000 руб.</td><td>3,021 / 2,718</td></tr>
+      <tr><td>100 000 руб.</td><td>4,028 / 3,624</td></tr>
+      <tr><td>150 000 руб.</td><td>6,042 / 5,436</td></tr>
+      <tr><td>200 000 руб.</td><td>8,056 / 7,249</td></tr>
+      <tr><td>250 000 руб.</td><td>10 / 9,061</td></tr>
+      <tr><td>300 000 руб.</td><td>10 / 10</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="vozrast">Пенсионный возраст по годам рождения</h2>
+  <p>Переходный период заканчивается в 2028 году. В 2027 году новых выходов на общих основаниях нет: выходят те, кто получил право раньше, или на досрочную пенсию.</p>
+  <div class="pe-tabl-wrap"><table class="sheets pe-tabl">
+    <thead><tr><th>Год рождения: муж. / жен.</th><th>Мужчине</th><th>Женщине</th></tr></thead>
+    <tbody>
+      <tr><td>до 1958 / до 1963</td><td>60</td><td>55</td></tr>
+      <tr><td>1959 / 1964</td><td>60,5</td><td>55,5</td></tr>
+      <tr><td>1960 / 1965</td><td>61,5</td><td>56,5</td></tr>
+      <tr><td>1961 / 1966</td><td>63</td><td>58</td></tr>
+      <tr><td>1962 / 1967</td><td>64</td><td>59</td></tr>
+      <tr><td>с 1963 / с 1968</td><td>65</td><td>60</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="minimum">Минимальный стаж и баллы</h2>
+  <p>Чтобы назначили страховую пенсию по старости, нужны три условия: достичь пенсионного возраста, накопить не меньше <b>15 лет стажа</b> и не меньше <b>30 баллов (ИПК)</b>.</p>
+
+  <h2 id="fv">Что такое фиксированная выплата</h2>
+  <p>Это гарантированная часть пенсии, которую получают все получатели страховой пенсии по старости. В 2026 году её базовый размер равен <b>9 584,69 руб.</b> Она повышается после 80 лет, при I группе инвалидности, наличии иждивенцев, северном или сельском стаже.</p>
+
+  <h2 id="uhod">Уход за ребёнком</h2>
+  <p>За период ухода до 1,5 лет начисляют стаж и баллы: за первого ребёнка – 1,8 балла в год (2,7 за полтора года), за второго – 3,6 (5,4), за третьего и последующих – 5,4 (8,1). С 1 января 2026 года ограничение в 6 лет (максимум за четырёх детей) отменено.</p>
+
+  <h2 id="sluzhba">Служба в армии</h2>
+  <p>Год военной службы по призыву даёт 1,8 пенсионного балла и включается в страховой стаж. В длительный стаж (37 или 42 года) службу по призыву по общему правилу не включают; если служили в особых условиях, уточните свой случай в СФР.</p>
+
+  <h2 id="rabota">Пенсионерам, которые работают</h2>
+  <p>Работающим пенсионерам баллы начисляются и дальше, но не больше <b>3 баллов за год</b>. Перерасчёт проходит автоматически с 1 августа каждого года.</p>
+
+  <h2 id="nehvataet">Если баллов не хватает</h2>
+  <p>Когда не хватает стажа или баллов, можно продолжить работать официально, докупить часть стажа и баллов через добровольные взносы в СФР или подождать социальной пенсии (её назначают на 5 лет позже общеустановленного возраста).</p>
+
+  <h2 id="proverka">Как проверить свой счёт</h2>
+  <ul>
+    <li>Закажите выписку о состоянии индивидуального лицевого счёта на Госуслугах.</li>
+    <li>Сверьте годы работы, особенно до 2002 года, службу и уход за детьми.</li>
+    <li>Если записи нет, передайте подтверждающие документы в СФР.</li>
+  </ul>
+
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Считают по зарплате «на руки», а взносы идут с суммы до вычета НДФЛ.</li>
+    <li>Забывают про годовой потолок: больше 10 баллов за год работы получить нельзя.</li>
+    <li>Путают общий стаж и длительный стаж 37 / 42 года для раннего выхода.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати (А4)</h2>
+  <p>Распечатайте памятку крупным шрифтом, бланк учёта стажа по годам и чек-лист документов.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-pensii-pamyatka"><a href="kalkulyator-pensii-pamyatka.pdf" download><img src="kalkulyator-pensii-pamyatka.webp" width="480" height="679" alt="Памятка по страховой пенсии 2026–2027: формула пенсии, стоимость балла, фиксированная выплата, отсрочка" loading="lazy"><span>Памятка крупным шрифтом</span></a></li>
+    <li id="kalkulyator-pensii-blank"><a href="kalkulyator-pensii-blank.pdf" download><img src="kalkulyator-pensii-blank.webp" width="480" height="679" alt="Бланк: мой стаж и баллы по годам: таблица для записи стажа, зарплаты и баллов по годам" loading="lazy"><span>Бланк учёта стажа и баллов</span></a></li>
+    <li id="kalkulyator-pensii-shagi"><a href="kalkulyator-pensii-shagi.pdf" download><img src="kalkulyator-pensii-shagi.webp" width="480" height="679" alt="Список документов и шагов перед пенсией: чек-лист документов и план действий перед выходом на пенсию" loading="lazy"><span>Чек-лист документов и шагов</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько стоит один пенсионный балл в 2026 году?</h3>
+  <p>В 2026 году один балл (ИПК) стоит 156,76 руб., фиксированная выплата равна 9 584,69 руб.</p>
+  <h3>Какая предельная база взносов на 2027 год?</h3>
+  <p>По постановлению Правительства № 1558 на 2027 год база равна 3 311 000,00 руб.</p>
+  <h3>Кто выходит на пенсию по старости в 2027 году?</h3>
+  <p>В 2027 году новых выходов на общих основаниях нет (пауза переходного периода). Выходят те, кто получил право в 2026 году и раньше, либо по досрочным основаниям.</p>
+  <h3>Можно ли выйти раньше при длительном стаже?</h3>
+  <p>Да: женщины со стажем 37 лет и мужчины со стажем 42 года выходят на 24 месяца раньше, но не ранее 55 и 60 лет соответственно.</p>
+  <h3>Сколько баллов максимум можно получить за год?</h3>
+  <p>Обычному работнику – до 10 баллов в год, работающему пенсионеру – до 3 баллов.</p>
+  <h3>Считается ли декрет в стаж и баллы?</h3>
+  <p>Да: уход за ребёнком до 1,5 лет даёт стаж и баллы (1,8 / 3,6 / 5,4 балла за год). С 2026 года лимит в 6 лет отменён.</p>
+  <h3>Как увеличить пенсию, если выйти позже?</h3>
+  <p>За каждый полный год отсрочки применяются повышающие коэффициенты. За 5 лет ИПК умножается на 1,45, а фиксированная выплата на 1,36.</p>
+  <h3>Почему сумма в калькуляторе отличается от СФР?</h3>
+  <p>Здесь расчёт в ценах 2026 года без учёта индивидуальных надбавок, северных коэффициентов, пенсии до 2002 года и будущих индексаций.</p>
+
+  <p>Рядом: <a href="../kalkulyator-stazha/">Калькулятор стажа</a>, <a href="../kalkulyator-ndfl/">Калькулятор НДФЛ</a>, <a href="../skolko-let/">Сколько лет</a>, <a href="../kalkulyator-dney/">Калькулятор дней</a>.</p>
+  <div class="cta">
+    <p>Расчёт примерный и работает прямо в браузере без сохранения ваших данных.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/pens-stranica.js"></script>
+</body>
+</html>

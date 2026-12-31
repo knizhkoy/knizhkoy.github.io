@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кроссворды онлайн: разгадывать бесплатно | Книжкой</title>
+<meta name="description" content="Решайте 90 кроссвордов онлайн бесплатно: лёгкие, обычные и большие сетки, кроссворд дня, подсказки, сохранение партии и листы с ответами для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/krossvordy-onlayn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/krossvordy-onlayn/">
+<meta property="og:title" content="Кроссворды онлайн: разгадывать бесплатно">
+<meta property="og:description" content="Решайте 90 кроссвордов онлайн бесплатно: лёгкие, обычные и большие сетки, кроссворд дня, подсказки, сохранение партии и листы с ответами для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-krossvordy-onlayn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Кроссворды онлайн: разгадывать бесплатно, без регистрации","item":"https://xn--f1adebcpk.xn--p1ai/shablony/krossvordy-onlayn/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Кроссворды онлайн: разгадывать бесплатно, без регистрации</h1>
+  <p>Игра работает в браузере после загрузки, без регистрации и рекламы внутри игры.</p>
+<div id="krosson">
+<section class="sostav krosson-game" id="kr-game"><div class="krosson-top"><label>Кроссворд <select id="kr-pick"><option>1</option></select></label><button type="button" class="btn" id="kr-full">Во весь экран</button></div><p id="kr-progress">Кроссворд № 1</p><p id="kr-question" class="krosson-question" role="status">Загружаем сетку…</p><div id="kr-grid" role="grid" aria-label="Клетки кроссворда" class="krosson-grid"></div><p id="kr-counter" role="status">Угадано 0 из 12</p><div id="kr-keyboard" class="krosson-keyboard" aria-label="Русская клавиатура"></div><div class="sostav-knopki krosson-actions"><button type="button" class="btn" id="kr-back">Стереть</button><button type="button" class="btn" id="kr-prev">Предыдущее</button><button type="button" class="btn" id="kr-next">Следующее слово</button></div><div class="sostav-knopki krosson-actions"><button type="button" class="btn" id="kr-check">Проверить</button><button type="button" class="btn" id="kr-hint-letter">Открыть букву</button><button type="button" class="btn" id="kr-hint-word">Открыть слово</button></div><div class="sostav-knopki krosson-actions"><button type="button" class="btn" id="kr-reveal">Показать ответы</button><button type="button" class="btn" id="kr-reset">Начать заново</button></div><p id="kr-note" role="status"></p><details open><summary>Вопросы по горизонтали</summary><ol id="kr-across" class="krosson-clues"></ol></details><details><summary>Вопросы по вертикали</summary><ol id="kr-down" class="krosson-clues"></ol></details><p class="hint">Партия сохраняется в браузере. Е и Ё считаются одной буквой.</p></section>
+  <h2 id="den">Кроссворд дня</h2>
+  <p>Каждый календарный день открывается определённый номер из готовых сеток. Номер одинаков при одной и той же дате.</p>
+<p id="kr-daily-label">Сегодня</p><button type="button" class="btn" id="kr-daily">Играть в кроссворд дня</button>
+  <h2 id="raspechatat">Распечатать кроссворд</h2>
+  <p>Выберите номер от 1 до 90. Скачайте сетку с вопросами и отдельный лист с ответами.</p>
+  <div class="sostav">
+<label>Номер <input id="kr-print-num" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="1" inputmode="numeric"></label>
+<button type="button" class="btn" id="kr-pdf">Скачать PDF и ответы</button>
+<p id="kr-pdf-note" role="status"></p>
+  </div>
+</div>
+  <p>Сразу к нужному: <a href="#kr-game">игра</a>, <a href="#den">кроссворд дня</a>, <a href="#raspechatat">распечатать</a>, <a href="#pravila">правила</a>, <a href="#listy">листы</a>.</p>
+  <h2 id="pravila">Как решать кроссворд</h2>
+  <p>Выберите клетку: над полем появится вопрос. Впишите слово. Буква в месте пересечения общая для двух ответов.</p>
+<svg class="krosson-diagram" viewBox="0 0 230 112" role="img" aria-label="Слово КОТ по горизонтали и ТОК по вертикали пересекаются на Т"><g stroke="#222" fill="#fff"><rect x="8" y="8" width="32" height="32"/><rect x="40" y="8" width="32" height="32"/><rect x="72" y="8" width="32" height="32" fill="#ffe27a"/><rect x="72" y="40" width="32" height="32"/><rect x="72" y="72" width="32" height="32"/></g><g fill="#222" font-size="19" text-anchor="middle"><text x="24" y="30">К</text><text x="56" y="30">О</text><text x="88" y="30">Т</text><text x="88" y="62">О</text><text x="88" y="94">К</text></g><g fill="#222" font-size="11"><text x="11" y="18">1</text><text x="75" y="18">2</text><text x="113" y="29">1. По горизонтали</text><text x="113" y="54">2. По вертикали</text><text x="113" y="81">Общая буква Т</text></g></svg>
+  <p>Нажмите на клетку повторно, чтобы поменять направление. Используйте стрелки и Backspace на клавиатуре или кнопки под полем.</p>
+  <h2 id="nachat">С чего начинать: 7 приёмов</h2>
+  <ol>
+    <li>Прочитайте все вопросы, не останавливаясь на трудных.</li>
+    <li>Заполните самые знакомые ответы.</li>
+    <li>Смотрите, какие буквы открылись в пересечениях.</li>
+    <li>Считайте клетки: длина помогает выбрать слово.</li>
+    <li>Проверьте, существительное ли это в начальной форме.</li>
+    <li>Вернитесь к пропущенным вопросам после нескольких ответов.</li>
+    <li>Если не получается, откройте одну букву и попробуйте снова.</li>
+  </ol>
+  <h2 id="korotkie">Частые короткие слова</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets krosson-table">
+    <thead><tr><th>Слово</th><th>Что означает</th></tr></thead>
+    <tbody>
+      <tr><td>ум</td><td>Способность рассуждать</td></tr>
+      <tr><td>ил</td><td>Мелкий осадок на дне водоёма</td></tr>
+      <tr><td>уж</td><td>Безногая неядовитая змея</td></tr>
+      <tr><td>бык</td><td>Самец домашней коровы</td></tr>
+      <tr><td>лук</td><td>Огородное растение с луковицей</td></tr>
+      <tr><td>лес</td><td>Участок с деревьями</td></tr>
+      <tr><td>луг</td><td>Открытый участок с травой</td></tr>
+      <tr><td>лён</td><td>Растение для изготовления волокна</td></tr>
+      <tr><td>чай</td><td>Напиток из заваренных листьев</td></tr>
+      <tr><td>рис</td><td>Злак с белыми зёрнами</td></tr>
+      <tr><td>век</td><td>Сто лет</td></tr>
+      <tr><td>год</td><td>Двенадцать календарных месяцев</td></tr>
+      <tr><td>нос</td><td>Орган обоняния</td></tr>
+      <tr><td>рот</td><td>Отверстие для приёма пищи</td></tr>
+      <tr><td>сон</td><td>Ночной отдых человека</td></tr>
+      <tr><td>шар</td><td>Геометрическое тело круглой формы</td></tr>
+      <tr><td>куб</td><td>Тело с шестью квадратными гранями</td></tr>
+      <tr><td>луч</td><td>Часть прямой с одним началом</td></tr>
+      <tr><td>ось</td><td>Прямая для отсчёта координат</td></tr>
+      <tr><td>вал</td><td>Вращающаяся деталь машины</td></tr>
+      <tr><td>ток</td><td>Упорядоченное движение заряда</td></tr>
+      <tr><td>код</td><td>Условное обозначение информации</td></tr>
+      <tr><td>бит</td><td>Двоичная единица информации</td></tr>
+      <tr><td>миф</td><td>Древнее предание</td></tr>
+      <tr><td>том</td><td>Одна книга многотомного издания</td></tr>
+      <tr><td>мяч</td><td>Упругий предмет для спортивной игры</td></tr>
+      <tr><td>бра</td><td>Настенный светильник</td></tr>
+      <tr><td>пуф</td><td>Низкое мягкое сиденье</td></tr>
+      <tr><td>таз</td><td>Широкий сосуд для воды</td></tr>
+      <tr><td>эхо</td><td>Отражённый звук</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="zastat">Как не застрять</h2>
+  <p>Пропустите незнакомое определение. Решите пересекающееся слово, используйте длину ответа или подсказку первой буквы. Кнопка «Проверить» выделяет неправильные введённые буквы.</p>
+  <h2 id="raznica">Кроссворд, сканворд и филворд</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets krosson-table">
+    <thead><tr><th>Игра</th><th>Как устроена</th></tr></thead>
+    <tbody>
+      <tr><td>Кроссворд</td><td>Вопросы рядом с сеткой, ответы пересекаются.</td></tr>
+      <tr><td>Сканворд</td><td>Определения внутри сетки, стрелки указывают направление.</td></tr>
+      <tr><td>Филворд</td><td>Слова ищут среди уже написанных букв.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="sostavit">Как составить свой кроссворд</h2>
+  <ol>
+    <li>Выберите короткие и длинные существительные.</li>
+    <li>Нарисуйте сетку и запишите первое слово.</li>
+    <li>Пересеките его с другими словами по общей букве.</li>
+    <li>Пронумеруйте клетки начала слов слева направо, сверху вниз.</li>
+    <li>Придумайте определения без подсказки самого ответа. Проверьте сетку.</li>
+  </ol>
+  <h2 id="polza">Почему кроссворды интересны</h2>
+  <p>Кроссворд даёт повод вспомнить знакомые слова, узнать новые значения и потренировать внимание. Можно решать одному или вместе.</p>
+  <h2 id="listy">Кроссворды для печати</h2>
+  <p>Шесть готовых кроссвордов разной сложности, один крупным шрифтом. К каждому приложены ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="krossvordy-onlayn-legkie"><a href="krossvordy-onlayn-legkie.pdf" download><img src="krossvordy-onlayn-legkie.webp" width="480" height="679" alt="Два лёгких кроссворда 11 на 11 с ответами: Кроссворды №1 и №2 и ответы" loading="lazy"><span>Лёгкие, 4 листа</span></a></li>
+    <li id="krossvordy-onlayn-obychnye"><a href="krossvordy-onlayn-obychnye.pdf" download><img src="krossvordy-onlayn-obychnye.webp" width="480" height="679" alt="Два обычных кроссворда 13 на 13 с ответами: Кроссворды №31 и №32 и ответы" loading="lazy"><span>Обычные, 4 листа</span></a></li>
+    <li id="krossvordy-onlayn-bolshoy"><a href="krossvordy-onlayn-bolshoy.pdf" download><img src="krossvordy-onlayn-bolshoy.webp" width="480" height="679" alt="Большой кроссворд 15 на 15 с ответом: Кроссворд №71 и заполненная сетка" loading="lazy"><span>Большой, 2 листа</span></a></li>
+    <li id="krossvordy-onlayn-krupnyy"><a href="krossvordy-onlayn-krupnyy.pdf" download><img src="krossvordy-onlayn-krupnyy.webp" width="480" height="679" alt="Кроссворд крупным шрифтом с ответом: Крупные клетки кроссворда №3 и заполненная сетка" loading="lazy"><span>Крупный шрифт, 2 листа</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько кроссвордов есть?</h3>
+  <p>90 готовых сеток: 30 лёгких, 40 обычных и 20 больших.</p>
+  <h3>Можно ли продолжить позже?</h3>
+  <p>Да, если браузер разрешает сохранять данные сайта.</p>
+  <h3>Как поменять направление?</h3>
+  <p>Нажмите на клетку пересечения ещё раз.</p>
+  <h3>Что означает число в вопросе?</h3>
+  <p>Длину ответа в клетках.</p>
+  <h3>Обязательно писать Ё?</h3>
+  <p>Нет. Е и Ё одинаково засчитываются.</p>
+  <h3>Как найти неправильную букву?</h3>
+  <p>Нажмите «Проверить»: ошибки выделятся цветом.</p>
+  <h3>Можно ли открыть весь ответ?</h3>
+  <p>Да, выберите слово и нажмите «Открыть слово».</p>
+  <h3>Как распечатать?</h3>
+  <p>Введите номер в разделе печати и скачайте PDF с ответами.</p>
+  <p>Рядом: <a href="../krossvordy/">Детские кроссворды</a>, <a href="../sostavit-krossvord/">Составить кроссворд</a>, <a href="../filvordy/">Филворды</a>.</p>
+  <div class="cta">
+    <p>Распечатайте кроссворд и решите его на бумаге.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/krosson-stranica.js"></script>
+</body>
+</html>

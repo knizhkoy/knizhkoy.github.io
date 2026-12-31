@@ -1,0 +1,34 @@
+import {puzzle,initial,restore,action,stats,number,daily,norm,count} from './engine/krosson.js';
+import {raspechatat} from './engine/krosson-list.js';
+const KEY='kn-krossvordy-onlayn-v1',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys=['ЙЦУКЕНГШЩЗХ','ФЫВАПРОЛДЖЭ','ЯЧСМИТЬБЮЪЁ'];
+export async function zapusk(){
+ const root=document.getElementById('krosson');if(!root||root.dataset.gotovo)return;const f=k=>root.querySelector('#kr-'+k);
+ let data;try{data=await Promise.all([import('./engine/krosson-slova.js'),import('./engine/krosson-setki.js'),import('./engine/zadachka.js')]);}catch{f('question').textContent='Не удалось загрузить игру. Обновите страницу.';return;}const [{SLOVA},{SETKI},{gotovo,schitaem}]=data;
+ let saved={id:1,games:{},done:{}};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){saved={id:Number(v.id)||1,games:v.games&&typeof v.games==='object'?v.games:{},done:v.done&&typeof v.done==='object'?v.done:{}};}}catch{}
+ let p,s,checked=false,busy=false;const store=()=>{saved.id=p.id;saved.games[p.id]=s;const z=stats(p,s);if(z.complete)saved.done[p.id]=s.revealed?'reveal':s.hints?'hint':'done';try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{}};
+ function clues(){for(const [d,id] of [[0,'across'],[1,'down']])f(id).innerHTML=p.ordered.filter(i=>p.words[i].d===d).map(i=>{const w=p.words[i];return '<li><button type="button" class="krosson-clue" data-word="'+i+'"><b>'+w.num+'.</b> '+esc(w.clue)+' ('+w.keys.length+')</button></li>';}).join('');}
+ function list(){for(const o of f('pick').options){const i=Number(o.value),done=saved.done[i];o.textContent='№ '+i+' · '+(i<=30?'лёгкий':i<=70?'обычный':'большой')+(done?' · '+(done==='done'?'решён':done==='hint'?'с подсказками':'ответы открыты'):'');}}
+ function render(focus=false){const w=p.words[s.active],z=stats(p,s),foc=document.activeElement?.closest?.('[data-cell]');f('question').textContent=w.num+'. '+(w.d?'По вертикали':'По горизонтали')+': '+w.clue+' ('+w.keys.length+')';f('counter').textContent='Угадано '+z.good+' из '+z.total+(z.complete?' · Готово!':'');f('progress').textContent='Кроссворд № '+p.id+' · '+p.size+' × '+p.size;f('grid').style.setProperty('--krosson-n',p.size);f('grid').setAttribute('aria-rowcount',p.size);f('grid').setAttribute('aria-colcount',p.size);
+ f('grid').innerHTML=p.cells.map((c,i)=>{if(!c)return '<span class="krosson-black" aria-hidden="true"></span>';const a=s.letters[i]||'',active=w.keys.includes(i),selected=s.pos===i,wrong=checked&&a&&a!==c.letter;return '<button type="button" role="gridcell" aria-rowindex="'+(Math.floor(i/p.size)+1)+'" aria-colindex="'+(i%p.size+1)+'" aria-label="Строка '+(Math.floor(i/p.size)+1)+', столбец '+(i%p.size+1)+(a?', '+a:', пусто')+'" aria-selected="'+selected+'" tabindex="'+(selected?'0':'-1')+'" class="krosson-cell'+(active?' krosson-active':'')+(selected?' krosson-selected':'')+(wrong?' krosson-wrong':'')+'" data-cell="'+i+'">'+(c.num?'<span class="krosson-num">'+c.num+'</span>':'')+'<span class="krosson-letter">'+a+'</span></button>';}).join('');
+ root.querySelectorAll('[data-word]').forEach(b=>{const i=Number(b.dataset.word),q=p.words[i];b.classList.toggle('krosson-current',i===s.active);b.classList.toggle('krosson-correct',q.keys.every(k=>s.letters[k]===p.cells[k].letter));});
+ store();list();if(focus||foc)f('grid').querySelector('[data-cell="'+s.pos+'"]')?.focus({preventScroll:true});
+ }
+ function open(n){try{p=puzzle(n,SLOVA,SETKI);s=restore(p,saved.games[p.id]);checked=false;f('pick').value=String(p.id);f('print-num').value=String(p.id);f('note').textContent='';clues();render();}catch(e){f('note').textContent=e.message;}}
+ const run=(a,focus=false)=>{s=action(p,s,a);if(a.type==='letter'||a.type==='backspace'||a.type==='delete')checked=false;schitaem('krosson');render(focus);};
+ f('grid').addEventListener('click',e=>{const b=e.target.closest('[data-cell]');if(b)run({type:'select',key:b.dataset.cell},true);});
+ f('grid').addEventListener('keydown',e=>{let a=null;if(e.key==='Backspace')a={type:'backspace'};else if(e.key==='Delete')a={type:'delete'};else if(/^Arrow/.test(e.key))a={type:'arrow',dir:e.key.substring(5).toLowerCase()};else if(/^[а-яё]$/i.test(e.key))a={type:'letter',letter:e.key};else if(e.key===' '||e.key==='Enter')a={type:'select',key:s.pos};if(a){e.preventDefault();run(a,true);}});
+ f('keyboard').innerHTML=keys.map(row=>'<div class="krosson-keyrow">'+[...row].map(c=>'<button type="button" class="btn krosson-key" data-letter="'+c+'">'+c+'</button>').join('')+'</div>').join('');
+ f('keyboard').addEventListener('click',e=>{const b=e.target.closest('[data-letter]');if(b)run({type:'letter',letter:b.dataset.letter},true);});
+ for(const [id,a] of [['back',{type:'backspace'}],['prev',{type:'next',delta:-1}],['next',{type:'next',delta:1}],['hint-letter',{type:'letterHint'}],['hint-word',{type:'wordHint'}]])f(id).addEventListener('click',()=>run(a,true));
+ for(const id of ['across','down'])f(id).addEventListener('click',e=>{const b=e.target.closest('[data-word]');if(b)run({type:'word',word:b.dataset.word},true);});
+ f('check').addEventListener('click',()=>{checked=true;f('note').textContent='Неверные введённые буквы выделены красным.';schitaem('krosson');render();});
+ f('reveal').addEventListener('click',()=>{if(confirm('Точно показать все ответы?'))run({type:'reveal'});});
+ f('reset').addEventListener('click',()=>{if(confirm('Точно начать этот кроссворд заново?')){checked=false;run({type:'reset'});}});
+ f('pick').addEventListener('change',()=>{schitaem('krosson');open(f('pick').value);});f('daily').addEventListener('click',()=>{schitaem('krosson');open(daily());});
+ const full=()=>{const a=f('game').classList.toggle('krosson-full');f('full').textContent=a?'Выйти':'Во весь экран';f('full').setAttribute('aria-pressed',String(a));};f('full').addEventListener('click',full);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&f('game').classList.contains('krosson-full'))full();});
+ f('pick').innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');f('daily-label').textContent='Сегодня № '+daily();
+ f('pdf').addEventListener('click',async()=>{if(busy)return;busy=true;f('pdf').disabled=true;try{const q=puzzle(f('print-num').value,SLOVA,SETKI),pages=raspechatat(q),{listyPdf}=await import('./engine/list-pdf.js'),{shrift}=await import('./engine/holst.js'),{savePdf}=await import('./save-pdf.js');await savePdf(await listyPdf(pages,await Promise.all([shrift('Regular'),shrift('Bold')]),'Кроссворд № '+q.id),'krossvord-'+q.id+'.pdf',f('pdf'));f('pdf-note').textContent='';}catch(e){f('pdf-note').textContent='Проверьте номер. Если он верен, попробуйте ещё раз.';}finally{busy=false;f('pdf').disabled=false;}});
+ if(saved.id<1||saved.id>count)saved.id=1;open(saved.id);gotovo('krosson');
+}
+if(typeof document!=='undefined')zapusk();

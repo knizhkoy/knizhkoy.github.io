@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три в ряд: играть онлайн бесплатно, без регистрации | Книжкой</title>
+<meta name="description" content="Три в ряд онлайн: меняйте соседние фигуры, проходите 60 уровней или играйте спокойно. Есть поле 6 × 6 для малышей, задачи, подсказки и листы для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/tri-v-ryad/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/tri-v-ryad/">
+<meta property="og:title" content="Три в ряд: играть онлайн бесплатно, без регистрации">
+<meta property="og:description" content="Три в ряд онлайн: меняйте соседние фигуры, проходите 60 уровней или играйте спокойно. Есть поле 6 × 6 для малышей, задачи, подсказки и листы для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-tri-v-ryad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Три в ряд: играть онлайн бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/tri-v-ryad/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Три в ряд: играть онлайн бесплатно</h1>
+  <p>Игра работает целиком в браузере, без сети, рекламы и регистрации.</p>
+<div id="triryad">
+<div class="sostav triryad-game" id="tr3-game">
+<div class="triryad-statusbar"><p>Очки: <b id="tr3-score">0</b></p><p>Лучший: <b id="tr3-best">0</b></p><button type="button" id="tr3-full" class="btn" aria-pressed="false">Во весь экран</button></div>
+<p id="tr3-mode-info">Ходов: 0</p>
+<div id="tr3-board" class="triryad-board" aria-label="Поле игры «Три в ряд»"></div>
+<p id="tr3-status" role="status">Соедините три одинаковые фигуры в ряд.</p>
+<div class="triryad-buttons"><button type="button" id="tr3-new" class="btn">Новая партия</button><button type="button" id="tr3-hint" class="btn" aria-pressed="false">Подсказка</button><button type="button" id="tr3-repeat" class="btn">Повторить расклад</button><button type="button" id="tr3-next" class="btn" hidden>Следующий уровень</button></div>
+<p>Номер партии: <b id="tr3-number"></b></p>
+<div class="triryad-controls">
+<label>Режим <select id="tr3-mode"><option value="calm">Спокойно</option><option value="levels">Уровни</option><option value="time">90 секунд</option></select></label>
+<label>Размер <select id="tr3-size"><option value="8">8 × 8</option><option value="6">6 × 6 для малышей</option></select></label>
+<label id="tr3-level-wrap" hidden>Уровень <select id="tr3-level"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option></select></label>
+<label id="tr3-seed-wrap">Номер нового расклада <input id="tr3-seed" inputmode="numeric" type="text" autocomplete="off" maxlength="10"></label>
+</div>
+<div class="triryad-buttons"><button type="button" id="tr3-random" class="btn">Случайный расклад</button></div>
+<p>Выберите режим и размер, затем нажмите «Новая партия». В режиме на время отсчёт начинается с первого удачного хода.</p>
+<p id="tr3-save-status" role="status"></p><button type="button" id="tr3-restore" class="btn" hidden>Восстановить запасную партию</button>
+</div>
+  <h2 id="zadachi">Задачи: какой ход лучше?</h2>
+<div class="sostav"><p>Найдите обмен соседних фигур, который сразу уберёт больше всего фишек. Не учитывайте новые фигуры и дальнейшее падение.</p><label>Выберите задачу <select id="tr3-puzzle-select"><option value="0">1 (6 × 6)</option><option value="1">2 (6 × 6)</option><option value="2">3 (6 × 6)</option><option value="3">4 (6 × 6)</option><option value="4">5 (6 × 6)</option><option value="5">6 (6 × 6)</option><option value="6">7 (6 × 6)</option><option value="7">8 (6 × 6)</option><option value="8">9 (6 × 6)</option><option value="9">10 (6 × 6)</option><option value="10">11 (6 × 6)</option><option value="11">12 (6 × 6)</option><option value="12">13 (6 × 6)</option><option value="13">14 (6 × 6)</option><option value="14">15 (6 × 6)</option><option value="15">16 (6 × 6)</option><option value="16">17 (6 × 6)</option><option value="17">18 (6 × 6)</option><option value="18">19 (6 × 6)</option><option value="19">20 (6 × 6)</option><option value="20">21 (8 × 8)</option><option value="21">22 (8 × 8)</option><option value="22">23 (8 × 8)</option><option value="23">24 (8 × 8)</option><option value="24">25 (8 × 8)</option><option value="25">26 (8 × 8)</option><option value="26">27 (8 × 8)</option><option value="27">28 (8 × 8)</option><option value="28">29 (8 × 8)</option><option value="29">30 (8 × 8)</option><option value="30">31 (8 × 8)</option><option value="31">32 (8 × 8)</option><option value="32">33 (8 × 8)</option><option value="33">34 (8 × 8)</option><option value="34">35 (8 × 8)</option><option value="35">36 (8 × 8)</option><option value="36">37 (8 × 8)</option><option value="37">38 (8 × 8)</option><option value="38">39 (8 × 8)</option><option value="39">40 (8 × 8)</option></select></label><p id="tr3-puzzle-number"></p><div id="tr3-puzzle-board" class="triryad-board" aria-label="Поле задачи"></div><p id="tr3-puzzle-feedback" role="status"></p><p id="tr3-puzzle-answer" hidden></p><div class="triryad-buttons"><button type="button" id="tr3-puzzle-again" class="btn">Попробовать снова</button><button type="button" id="tr3-puzzle-next" class="btn">Следующая задача</button></div></div>
+</div>
+  <p>Сразу к нужному: <a href="#pravila">правила</a>, <a href="#osobye">особые фигуры</a>, <a href="#priemy">как набрать очки</a>, <a href="#opyt">опыт с ходами</a>, <a href="#veroyatnost">вероятность</a>, <a href="#malyshi">для малышей</a>, <a href="#listy">листы для печати</a>.</p>
+  <h2 id="pravila">Правила за одну минуту</h2>
+  <p>Поменяйте местами две соседние фигуры, чтобы получить ряд из трёх или больше одинаковых. Можно перетащить фигуру или нажать сначала на неё, потом на соседнюю.</p>
+<figure><svg class="triryad-rule-figure" viewBox="0 0 180 90" role="img" aria-label="Перестановка соседних фигур"><rect x="38" y="10" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(41 13) scale(.26)" d="M50 6A44 44 0 1 1 49.99 6Z" fill="#ca3047" stroke="#263238" stroke-width="3"/><rect x="72" y="10" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(75 13) scale(.26)" d="M12 12H88V88H12Z" fill="#2475bb" stroke="#263238" stroke-width="3"/><rect x="106" y="10" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(109 13) scale(.26)" d="M50 6A44 44 0 1 1 49.99 6Z" fill="#ca3047" stroke="#263238" stroke-width="3"/><rect x="38" y="44" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(41 47) scale(.26)" d="M50 5L96 88H4Z" fill="#208045" stroke="#263238" stroke-width="3"/><rect x="72" y="44" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(75 47) scale(.26)" d="M50 6A44 44 0 1 1 49.99 6Z" fill="#ca3047" stroke="#263238" stroke-width="3"/><rect x="106" y="44" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(109 47) scale(.26)" d="M50 3L64 33L97 38L73 61L79 95L50 79L21 95L27 61L3 38L36 33Z" fill="#b66b04" stroke="#263238" stroke-width="3"/><path d="M148 27v40m-5-5 5 5 5-5m6-5v-40m-5 5 5-5 5 5" stroke="#222" fill="none" stroke-width="1.5"/></svg><svg class="triryad-rule-figure" viewBox="0 0 180 90" role="img" aria-label="Перестановка соседних фигур"><rect x="38" y="10" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(41 13) scale(.26)" d="M50 6A44 44 0 1 1 49.99 6Z" fill="#ca3047" stroke="#263238" stroke-width="3"/><rect x="72" y="10" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(75 13) scale(.26)" d="M50 6A44 44 0 1 1 49.99 6Z" fill="#ca3047" stroke="#263238" stroke-width="3"/><rect x="106" y="10" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(109 13) scale(.26)" d="M50 6A44 44 0 1 1 49.99 6Z" fill="#ca3047" stroke="#263238" stroke-width="3"/><rect x="38" y="44" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(41 47) scale(.26)" d="M50 5L96 88H4Z" fill="#208045" stroke="#263238" stroke-width="3"/><rect x="72" y="44" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(75 47) scale(.26)" d="M12 12H88V88H12Z" fill="#2475bb" stroke="#263238" stroke-width="3"/><rect x="106" y="44" width="32" height="32" rx="3" fill="#fff" stroke="#a0aab5"/><path transform="translate(109 47) scale(.26)" d="M50 3L64 33L97 38L73 61L79 95L50 79L21 95L27 61L3 38L36 33Z" fill="#b66b04" stroke="#263238" stroke-width="3"/><rect x="37" y="9" width="102" height="34" fill="none" stroke="#b26300" stroke-width="3" rx="4"/></svg><figcaption>Поменяйте две фигуры в середине, чтобы в верхнем ряду оказались три круга.</figcaption></figure>
+  <p>Совпадения исчезают, а сверху падают новые фигуры. Если образуется новый ряд, он исчезает следом. Это каскад. Если ряда нет, фигуры возвращаются на прежние места. Когда ни одного хода не осталось, поле перемешивается.</p>
+  <p>За каждую исчезнувшую фигуру начисляются 10 очков в первом исчезновении, 20 во втором, 30 в третьем и так далее.</p>
+  <p>В спокойном режиме нет ограничения. В уровнях нужно набрать указанное число очков за заданное число ходов. В режиме «90 секунд» старайтесь набрать больше очков до конца времени.</p>
+  <h2 id="osobye">Особые фигуры</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Фигура</th><th>Что делает</th></tr></thead>
+    <tbody>
+      <tr><td>Четыре горизонтально</td><td>Даёт фишку с горизонтальной полосой. При совпадении убирает всю строку.</td></tr>
+      <tr><td>Четыре вертикально</td><td>Даёт фишку с вертикальной полосой. При совпадении убирает весь столбец.</td></tr>
+      <tr><td>Пять в ряд</td><td>Даёт фишку с кружком. При обмене убирает все фигуры цвета соседней.</td></tr>
+      <tr><td>Две фишки с кружками</td><td>При обмене убирают всё поле.</td></tr>
+    </tbody>
+  </table></div>
+<div class="triryad-specials"><span class="triryad-special-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6A44 44 0 1 1 49.99 6Z" fill="#ca3047" stroke="#202430" stroke-width="3" stroke-linejoin="round"/><path d="M16 44H84M16 56H84" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M16 44H84M16 56H84" stroke="#263238" stroke-width="2"/></svg></span><span class="triryad-special-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5L96 88H4Z" fill="#208045" stroke="#202430" stroke-width="3" stroke-linejoin="round"/><path d="M44 16V84M56 16V84" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M44 16V84M56 16V84" stroke="#263238" stroke-width="2"/></svg></span><span class="triryad-special-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3L64 33L97 38L73 61L79 95L50 79L21 95L27 61L3 38L36 33Z" fill="#b66b04" stroke="#202430" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="21" stroke="#fff" stroke-width="9" fill="#222"/><circle cx="50" cy="50" r="15" fill="#fff"/><circle cx="50" cy="50" r="7" fill="#222"/></svg></span></div>
+  <p>В ряду из четырёх три фигуры исчезают, одна становится особой. В пятёрке особой становится одна фигура. Если одновременно сошлись ряды крестом, считаем все совпадения без повторов.</p>
+  <h2 id="priemy">Как набрать больше очков: семь приёмов</h2>
+  <ol>
+    <li>Ищите ход в нижних рядах: больше фигур может упасть сверху.</li>
+    <li>Готовьте ряд из четырёх фигур, чтобы получить полосу.</li>
+    <li>Соединяйте пять фигур ради фишки с кружком.</li>
+    <li>Смотрите сразу по горизонтали и вертикали: один ход иногда убирает два ряда.</li>
+    <li>Используйте полосу в длинном ряду одинаковых фигур, чтобы вызвать каскад.</li>
+    <li>Фишкой с кружком выбирайте цвет, которого много на поле.</li>
+    <li>На уровне следите за остатком ходов и целью, а не только за общим счётом.</li>
+  </ol>
+  <h2 id="opyt">Почему ход внизу часто выгоднее</h2>
+  <p>При исчезновении нижней фигуры падает всё, что над ней. Поэтому чаще возникают новые совпадения.</p>
+  <p>Проверили все подходящие ходы в верхних и нижних рядах на 500 начальных полях 8 × 8. Вверху получилось 2 775 ходов и 12 542 исчезнувших фигур с каскадами: в среднем ≈ 4,52 на ход. Внизу – 2 813 ходов и 16 333 фигур: в среднем ≈ 5,81.</p>
+  <p>Это результат опыта на этих полях, а не правило для любого положения. Иногда лучший ход находится сверху.</p>
+  <h2 id="veroyatnost">Задача на вероятность для 7–9 класса</h2>
+  <p>В ряд случайно и независимо поставили восемь фигур. Каждый из шести видов встречается с одинаковой вероятностью. Сколько троек из одинаковых соседних фигур ожидается в среднем?</p>
+  <p>Решение: первый вид тройки может быть любым. Вторая и третья фигуры должны совпасть с первой. Вероятность = 1/6 · 1/6 = 1/36.</p>
+  <p>В ряду из восьми фигур шесть отрезков длиной три. Среднее число совпавших троек = 6 · 1/36 = 1/6. На 36 таких рядов ожидается в среднем 6 троек. Если совпали четыре подряд, считаем две перекрывающиеся тройки.</p>
+  <p>Ответ: 1/6 тройки в среднем на один ряд. Это случайный ряд до удаления совпадений; начальное поле игры, напротив, специально создаётся без троек.</p>
+  <h2 id="malyshi">Три в ряд для малышей</h2>
+  <p>Выберите поле 6 × 6 и спокойный режим. Попросите ребёнка назвать форму и цвет, затем найти три одинаковые фигуры. Сосчитайте вместе: один, два, три. Формы различаются даже без цвета.</p>
+  <h2 id="bumaga">Как играть на бумаге</h2>
+  <ol>
+    <li>Распечатайте поле и 64 фишки, вырежьте их. Для поля 6 × 6 хватит 36 фишек.</li>
+    <li>Разложите фишки на поле так, чтобы готовых троек не было. Остальные держите рядом.</li>
+    <li>Меняйте местами соседние фишки. Если появился ряд из трёх, уберите его. Сдвиньте верхние фишки вниз и заполните свободные места случайными фишками из запаса.</li>
+    <li>Если запас пуст, перемешайте снятые фишки и берите из них. На большом поле проще сразу вырезать дополнительные фишки. Если нет ходов, перемешайте поле.</li>
+  </ol>
+  <p>Можно использовать пуговицы шести разных цветов или фигурки из бумаги. Для маленьких детей выбирайте крупные бумажные карточки, а мелкие пуговицы не давайте.</p>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Поле и фишки для вырезания, задачи двух размеров с ответами и листы с поиском трёх одинаковых фигур.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="tri-v-ryad-pole"><a href="tri-v-ryad-pole.pdf" download><img src="tri-v-ryad-pole.webp" width="480" height="679" alt="Игровое поле и 64 фишки для вырезания: два пустых поля и шесть видов цветных фигур" loading="lazy"><span>Поля 8 × 8, 6 × 6 и фишки</span></a></li>
+    <li id="tri-v-ryad-naydi-hod"><a href="tri-v-ryad-naydi-hod.pdf" download><img src="tri-v-ryad-naydi-hod.webp" width="480" height="679" alt="Найди лучший ход: два уровня с ответами: задачи на 6 на 6 и 8 на 8 с выделенными обменами" loading="lazy"><span>Восемь задач на поле с ответами</span></a></li>
+    <li id="tri-v-ryad-tri-odinakovyh"><a href="tri-v-ryad-tri-odinakovyh.pdf" download><img src="tri-v-ryad-tri-odinakovyh.webp" width="480" height="679" alt="Три одинаковые фигуры для малышей: ряды из шести фигур, три одинаковые в каждом ряду" loading="lazy"><span>16 рядов для поиска с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли играть без времени?</h3>
+  <p>Да, выберите «Спокойно» и начните новую партию.</p>
+  <h3>Что такое каскад?</h3>
+  <p>После исчезновения фигур сверху падают новые и образуют следующий ряд.</p>
+  <h3>Почему иногда обмен не проходит?</h3>
+  <p>Обмен должен создать ряд из трёх и больше, либо задействовать фишку с кружком.</p>
+  <h3>Что делать, если ходов не осталось?</h3>
+  <p>Поле автоматически перемешивается.</p>
+  <h3>Все ли уровни проходимы?</h3>
+  <p>Простой игрок, который выбирал ход с наибольшим первым исчезновением, прошёл все 60 уровней на обоих размерах поля. Другой игрок, бравший первый доступный ход, прошёл 12 из первых 20 уровней на большом поле и 17 на малом.</p>
+  <h3>Сохранится ли партия?</h3>
+  <p>Да, в том же браузере. Если очистить данные сайта или отключить хранилище, сохранение может пропасть.</p>
+  <h3>Как играть с клавиатуры?</h3>
+  <p>Перейдите на поле клавишей Tab. Выбирайте соседнюю фигуру стрелками, нажимайте Enter или пробел.</p>
+  <p>Рядом: <a href="../madzhong/">Маджонг</a>, <a href="../naydi-otlichiya/">Найди отличия</a>, <a href="../krestiki-noliki/">Крестики-нолики</a>, <a href="../igra-2048/">2048</a>.</p>
+  <div class="cta">
+    <p>Игры, раскраски и задания для печати</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/triryad-stranica.js"></script>
+</body>
+</html>

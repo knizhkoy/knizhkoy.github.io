@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расчёт при увольнении: компенсация отпуска и зарплата | Книжкой</title>
+<meta name="description" content="Калькулятор расчёта при увольнении 2026–2027: зарплата, компенсация отпуска по правилу 29,3, выходное пособие, НДФЛ, последний день и задержка.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/raschet-pri-uvolnenii/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/raschet-pri-uvolnenii/">
+<meta property="og:title" content="Расчёт при увольнении: компенсация отпуска и зарплата">
+<meta property="og:description" content="Калькулятор расчёта при увольнении 2026–2027: зарплата, компенсация отпуска по правилу 29,3, выходное пособие, НДФЛ, последний день и задержка.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-raschet-pri-uvolnenii.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Расчёт при увольнении","item":"https://xn--f1adebcpk.xn--p1ai/shablony/raschet-pri-uvolnenii/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Расчёт при увольнении</h1>
+
+  <p>Посчитайте последнюю зарплату, компенсацию за неиспользованный отпуск, выходное пособие при сокращении и НДФЛ. Ниже можно узнать точный последний рабочий день и проценты за задержку выплаты.</p>
+
+  <p class="sk-formula">Компенсация = СДЗ · дни отпуска</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать</a>, <a href="#posledniy-den">последний день</a>, <a href="#zaderzhka">задержали выплату</a>, <a href="#chto-polozheno">что положено</a>, <a href="#tablica-dney">таблица дней</a>, <a href="#sokraschenie">сокращение</a>, <a href="#dokumenty">документы</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="uvol">
+  <h2 id="kalkulyator">Посчитать выплату при увольнении</h2>
+  <div class="sostav">
+    <div class="uv-grid">
+      <div class="uv-pole"><label for="uv-priem">Дата приёма</label><input id="uv-priem" type="date" value="2026-03-01"></div>
+      <div class="uv-pole"><label for="uv-uvol">Дата увольнения</label><input id="uv-uvol" type="date" value="2026-10-15"></div>
+      <div class="uv-pole"><label for="uv-prichina">Причина</label><select id="uv-prichina"><option value="zhelanie" selected>По собственному желанию (ст. 80 ТК РФ)</option><option value="soglashenie">По соглашению сторон (ст. 78 ТК РФ)</option><option value="sokraschenie">Сокращение штата (ст. 81, 178 ТК РФ)</option><option value="konec">Истечение срочного договора (ст. 79 ТК РФ)</option></select></div>
+      <div class="uv-pole"><label for="uv-sposob">От чего считать</label><select id="uv-sposob"><option value="oklad" selected>от оклада</option><option value="sdz">от среднего дневного заработка</option></select></div>
+      <div class="uv-pole" id="uv-oklad-wrap"><label for="uv-oklad">Оклад в месяц, руб.</label><input id="uv-oklad" type="text" inputmode="decimal" maxlength="20" value="80 000"></div>
+      <div class="uv-pole" id="uv-sdz-wrap"><label for="uv-sdz">Средний дневной, руб.</label><input id="uv-sdz" type="text" inputmode="decimal" maxlength="20" value="2 500"></div>
+      <div class="uv-pole"><label for="uv-isp">Использовано дней отпуска</label><input id="uv-isp" type="text" inputmode="decimal" maxlength="10" value="7"></div>
+      <div class="uv-pole" id="uv-dney-wrap"><label for="uv-otrab">Отработано дней в последнем мес.</label><input id="uv-otrab" type="text" inputmode="numeric" maxlength="4" value="" placeholder="авто"><span class="uv-podpis" id="uv-norma-podpis"></span></div>
+    </div>
+    <details class="uv-detali"><summary>Дополнительно: отпуск вперёд и доход с начала года</summary><div class="uv-grid" style="margin-top:8px">
+      <div class="uv-pole"><label for="uv-dolg">Долг за отпуск вперёд, дн.</label><input id="uv-dolg" type="text" inputmode="decimal" maxlength="10" value="0"></div>
+      <div class="uv-pole"><label for="uv-god-dohod">Доход с начала года, руб.</label><input id="uv-god-dohod" type="text" inputmode="decimal" maxlength="20" value="0"></div>
+    </div></details>
+    <div id="uv-otvet" class="sostav-otvet" role="status"></div>
+    <div class="uv-knopki"><button type="button" class="btn primary" id="uv-pdf-btn">Скачать расчёт в PDF</button></div>
+    <p class="uv-podpis">Расчёт примерный, точный делает бухгалтерия. Все числа считаются прямо в вашем браузере и никуда не отправляются.</p>
+  </div>
+
+  <h2 id="posledniy-den">Последний рабочий день по дате заявления</h2>
+  <p>Укажите дату, когда работодатель получил заявление, и нужный срок предупреждения. Счёт идёт со следующего дня (ст. 80 ТК РФ).</p>
+  <div class="sostav">
+    <div class="uv-grid">
+      <div class="uv-pole"><label for="uv-zayav">Дата подачи заявления</label><input id="uv-zayav" type="date" value="2026-10-01"></div>
+      <div class="uv-pole"><label for="uv-srok">Срок предупреждения</label><select id="uv-srok"><option value="14" selected>2 недели (ст. 80 ТК РФ)</option><option value="3">3 дня, испытательный (ст. 71 ТК РФ)</option><option value="30">1 месяц, руководитель (ст. 280 ТК РФ)</option></select></div>
+    </div>
+    <div id="uv-den-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="zaderzhka">Задержали выплату: проценты по статье 236 ТК РФ</h2>
+  <p>За каждый день просрочки работодатель платит компенсацию не ниже 1/150 ключевой ставки Банка России. Актуальную ставку смотрите на <a href="https://www.cbr.ru/hd_base/KeyRate/" rel="nofollow noopener">cbr.ru</a>.</p>
+  <div class="sostav">
+    <div class="uv-grid">
+      <div class="uv-pole"><label for="uv-zad-summa">Сумма долга, руб.</label><input id="uv-zad-summa" type="text" inputmode="decimal" maxlength="20" value="50 000"></div>
+      <div class="uv-pole"><label for="uv-zad-dney">Дней задержки</label><input id="uv-zad-dney" type="text" inputmode="numeric" maxlength="6" value="10"></div>
+      <div class="uv-pole"><label for="uv-zad-dolya">Доля от ставки</label><input id="uv-zad-dolya" type="text" maxlength="12" value="1/150"></div>
+      <div class="uv-pole"><label for="uv-zad-stavka">Ключевая ставка, % годовых</label><input id="uv-zad-stavka" type="text" inputmode="decimal" maxlength="8" value="14"></div>
+    </div>
+    <div id="uv-zad-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+
+  <h2 id="chto-polozheno">Что положено в последний рабочий день</h2>
+  <ul>
+    <li>Зарплата за все отработанные дни последнего месяца.</li>
+    <li>Компенсация за все неиспользованные дни ежегодного отпуска (ст. 127 ТК РФ).</li>
+    <li>Премии и доплаты, предусмотренные трудовым договором.</li>
+    <li>При сокращении или ликвидации: выходное пособие (ст. 178 ТК РФ).</li>
+  </ul>
+
+  <h2 id="formula-kompensacii">Формула компенсации за отпуск</h2>
+  <p>Средний дневной заработок (СДЗ) по Постановлению Правительства РФ от 24.04.2025 № 540 считают через среднемесячное число календарных дней 29,3.</p>
+  <p><b>Пример.</b> Коля устроился 01.03.2026 на оклад 80 000 руб., уволился 15.10.2026, успел отгулять 7 дней отпуска.</p>
+  <ol>
+    <li>Стаж: 7 полных месяцев и 15 дней. Так как остаток 15 дней и больше, выходит 8 мес.</li>
+    <li>Накоплено отпуска: ≈ 18,67 дн. Минус 7 использованных ≈ 11,67 дн.</li>
+    <li>СДЗ: 80 000 : 29,3 ≈ 2 730,38 руб.</li>
+    <li>Компенсация отпуска: ≈ 31 854,43 руб.</li>
+    <li>Зарплата за последний месяц (11 из 22 раб. дн.): 40 000,00 руб.</li>
+    <li>НДФЛ: 9 341 руб. К выплате на руки: ≈ 62 513,43 руб.</li>
+  </ol>
+
+  <h2 id="tablica-dney">Сколько дней отпуска накопилось: таблица по месяцам</h2>
+  <p>Расчёт для стандартного ежегодного отпуска 28 календарных дней (Правила НКТ СССР № 169):</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets uv-tab">
+    <thead><tr><th>Стаж</th><th>Дней отпуска</th></tr></thead>
+    <tbody>
+      <tr><td>1 мес.</td><td>2,33 дн.</td></tr>
+      <tr><td>2 мес.</td><td>4,67 дн.</td></tr>
+      <tr><td>3 мес.</td><td>7 дн.</td></tr>
+      <tr><td>4 мес.</td><td>9,33 дн.</td></tr>
+      <tr><td>5 мес.</td><td>11,67 дн.</td></tr>
+      <tr><td>6 мес.</td><td>14 дн.</td></tr>
+      <tr><td>7 мес.</td><td>16,33 дн.</td></tr>
+      <tr><td>8 мес.</td><td>18,67 дн.</td></tr>
+      <tr><td>9 мес.</td><td>21 дн.</td></tr>
+      <tr><td>10 мес.</td><td>23,33 дн.</td></tr>
+      <tr><td>11 мес.</td><td>28 дн. (полный)</td></tr>
+      <tr><td>12 мес.</td><td>28 дн.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="menshe-goda">Если отработал меньше года</h2>
+  <p>Компенсация считается пропорционально отработанным месяцам (п. 28 Правил № 169).</p>
+  <p>Если остаток дней меньше половины месяца (до 14 дней включительно), он отбрасывается. Если 15 дней и больше – округляется до полного месяца. Если в рабочем году набралось ровно 11 месяцев, положена компенсация за полный отпуск (28 дней).</p>
+  <p>Обратите внимание: для полной ставки зарплата за месяц не может быть ниже федерального МРОТ (27 093 руб. в 2026 году и 28 935 руб. в 2027 году).</p>
+
+  <h2 id="sokraschenie">Сокращение штата</h2>
+  <p>При сокращении (ст. 178 ТК РФ) выплачивают выходное пособие в размере среднего месячного заработка за первый месяц. За второй месяц выплата сохраняется, если вы не устроились на новую работу. За третий месяц – по решению службы занятости, если вы встали на учёт в течение 14 рабочих дней после увольнения.</p>
+  <p>По п. 1 ст. 217 НК РФ выходное пособие не облагается НДФЛ в пределах трёх среднемесячных заработков (для Крайнего Севера – шести).</p>
+
+  <h2 id="soglashenie">Увольнение по соглашению сторон</h2>
+  <p>По ст. 78 ТК РФ дату и условия можно согласовать без двухнедельной отработки. Если договорились об отступных, проверьте, прописана ли сумма в письменном соглашении. Необлагаемый лимит НДФЛ для всех выплат при увольнении также равен трём средним месячным заработкам.</p>
+
+  <h2 id="ispytatelnyy">Увольнение на испытательном сроке</h2>
+  <p>Если работа не подошла, на испытательном сроке достаточно предупредить за 3 календарных дня (ст. 71 ТК РФ). Если вы проработали меньше 15 дней, компенсация за отпуск не начисляется.</p>
+
+  <h2 id="otpusk-s-uvolneniem">Отпуск с последующим увольнением</h2>
+  <p>По ст. 127 ТК РФ работодатель вправе, но не обязан предоставить неиспользованный отпуск перед увольнением. Днём увольнения тогда считается последний день отпуска, а документы и деньги выдают в последний рабочий день перед началом отпуска.</p>
+
+  <h2 id="otpusk-vpered">Если взял отпуск вперёд</h2>
+  <p>При увольнении до конца рабочего года работодатель может удержать оплату за неотработанные дни отпуска (ст. 137 ТК РФ). Исключение – сокращение, ликвидация и ряд других случаев, когда удержание запрещено. По позиции Минтруда общий лимит удержания при расчёте составляет 20 % от суммы к выплате после НДФЛ (ст. 138 ТК РФ).</p>
+
+  <h2 id="dokumenty">Какие документы выдают в последний день</h2>
+  <ul>
+    <li>Трудовая книжка с записью об увольнении (если ведётся на бумаге) или сведения СТД-Р (ст. 84.1 ТК РФ).</li>
+    <li>Расчётный листок с расшифровкой всех начислений, удержаний и НДФЛ.</li>
+    <li>Сведения из персонифицированного учёта (подраздел 1.2 формы ЕФС-1 и раздел 3 РСВ).</li>
+    <li>По вашему письменному заявлению: справка о доходах, копии приказов о приёме и увольнении.</li>
+  </ul>
+
+  <h2 id="kogda-platyat">Когда должны заплатить</h2>
+  <p>Все положенные суммы выплачивают в последний рабочий день (ст. 140 ТК РФ). Если вы в этот день не работали, расчёт обязаны перечислить не позднее следующего дня после вашего требования. За каждый день задержки работодатель должен заплатить проценты по ст. 236 ТК РФ.</p>
+
+  <h2 id="oshibki">Где чаще всего ошибаются</h2>
+  <ul>
+    <li>Считают две недели от даты написания заявления, а не со следующего дня после его получения.</li>
+    <li>Забывают, что 11 месяцев стажа в рабочем году дают полный отпуск (28 дней).</li>
+    <li>Округляют дни отпуска до целого числа в меньшую сторону, хотя закон этого не требует.</li>
+    <li>Удерживают за отпуск вперёд больше 20 % от суммы к выплате или при сокращении.</li>
+    <li>Не проверяют перенос последнего дня, если он выпал на выходной или праздник.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати</h2>
+  <p>Распечатайте памятку последнего дня, бланк расчёта, таблицу дней отпуска и образец заявления. Все листы формата А4.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="raschet-pri-uvolnenii-pamyatka"><a href="raschet-pri-uvolnenii-pamyatka.pdf" download><img src="raschet-pri-uvolnenii-pamyatka.webp" width="480" height="679" alt="Памятка при увольнении: что проверить в последний день: список документов, выплат и проверок при увольнении на одном листе А4" loading="lazy"><span>Чек-лист последнего дня</span></a></li>
+    <li id="raschet-pri-uvolnenii-blank"><a href="raschet-pri-uvolnenii-blank.pdf" download><img src="raschet-pri-uvolnenii-blank.webp" width="480" height="679" alt="Бланк расчёта при увольнении для заполнения вручную: пустые поля для оклада, дней отпуска, зарплаты, НДФЛ и суммы на руки" loading="lazy"><span>Бланк расчёта</span></a></li>
+    <li id="raschet-pri-uvolnenii-tablica"><a href="raschet-pri-uvolnenii-tablica.pdf" download><img src="raschet-pri-uvolnenii-tablica.webp" width="480" height="679" alt="Таблица дней отпуска по месяцам стажа (28 дней в год): таблица накопленных дней отпуска с 1 до 12 месяцев и правила округления" loading="lazy"><span>Дни отпуска по месяцам</span></a></li>
+    <li id="raschet-pri-uvolnenii-zayavlenie"><a href="raschet-pri-uvolnenii-zayavlenie.pdf" download><img src="raschet-pri-uvolnenii-zayavlenie.webp" width="480" height="679" alt="Образец заявления об увольнении по собственному желанию: готовый шаблон заявления с пустыми строками и памяткой по подаче" loading="lazy"><span>Образец заявления</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Нужно ли отрабатывать две недели при увольнении?</h3>
+  <p>По общему правилу предупредить нужно минимум за 14 календарных дней (ст. 80 ТК РФ). По соглашению сторон уволиться можно раньше.</p>
+  <h3>Облагается ли компенсация за отпуск НДФЛ?</h3>
+  <p>Да. Компенсация за неиспользованный отпуск облагается НДФЛ по обычной шкале 13–22 % (ст. 224 НК РФ).</p>
+  <h3>Как считается НДФЛ в 2026 и 2027 годах?</h3>
+  <p>До 2,4 млн руб. годового дохода – 13 %. Свыше 2,4 до 5 млн – 15 %, от 5 до 20 млн – 18 %, от 20 до 50 млн – 20 %, свыше 50 млн – 22 %.</p>
+  <h3>Что делать, если я отработал 10 месяцев и 16 дней?</h3>
+  <p>16 дней – это больше половины месяца, поэтому стаж округляется до 11 месяцев. А 11 месяцев дают полный отпуск (28 дней).</p>
+  <h3>Можно ли забрать остаток долга за отпуск вперёд через суд?</h3>
+  <p>Если сотрудник не согласен вернуть остаток добровольно, взыскать его через суд обычно нельзя: переплата не считается счётной ошибкой.</p>
+  <h3>Считается ли больничный в эти две недели?</h3>
+  <p>Да. Болезнь или отпуск не продлевают срок предупреждения об увольнении.</p>
+  <h3>Какая дата пишется в заявлении «без предлога с»?</h3>
+  <p>Пишите «прошу уволить меня 15 октября 2026 года» без предлога «с», чтобы не было разночтений о последнем рабочем дне.</p>
+  <h3>Как проверить точность расчёта?</h3>
+  <p>Сверьте числа с расчётным листком от бухгалтерии. Если есть расхождение, попросите письменную расшифровку среднего заработка.</p>
+
+  <p>Рядом: <a href="../kalkulyator-otpusknyh/">калькулятор отпускных</a>, <a href="../kalkulyator-ndfl/">калькулятор НДФЛ</a>, <a href="../kalkulyator-stazha/">калькулятор стажа</a>, <a href="../kalkulyator-dney/">калькулятор дней</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Сохраните или отправьте страницу коллегам.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/uvol-stranica.js"></script>
+</body>
+</html>
