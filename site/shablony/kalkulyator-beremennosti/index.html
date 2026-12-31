@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор беременности: срок по неделям и дата родов | Книжкой</title>
+<meta name="description" content="Калькулятор беременности по неделям и предполагаемой дате родов: расчёт по месячным, зачатию, ЭКО и УЗИ, график скринингов по приказу № 747н, декрет и PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-beremennosti/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-beremennosti/">
+<meta property="og:title" content="Калькулятор беременности: срок по неделям и дата родов">
+<meta property="og:description" content="Калькулятор беременности по неделям и предполагаемой дате родов: расчёт по месячным, зачатию, ЭКО и УЗИ, график скринингов по приказу № 747н, декрет и PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-kalkulyator-beremennosti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор беременности: срок по неделям и дата родов","item":"https://xn--f1adebcpk.xn--p1ai/shablony/kalkulyator-beremennosti/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор беременности: срок по неделям и дата родов</h1>
+  <p>Посчитайте текущий акушерский срок, срок от зачатия, триместр и предполагаемую дату родов (ПДР). Расчёт меняется сразу при вводе, а введённые даты остаются на вашем устройстве.</p>
+  <p>Это примерный справочный расчёт. Он не заменяет консультацию врача: точный срок и план наблюдения определяет акушер-гинеколог.</p>
+  <p class="br-warn">Если появилась сильная боль в животе, кровотечение, высокая температура или резкое ухудшение самочувствия, сразу звоните 103 или 112.</p>
+  <p class="sk-formula">ПДР = первый день последних месячных + 280 дней + (длина цикла − 28 дней)</p>
+  <p>Сразу к нужному: <a href="#raschet">расчёт срока</a>, <a href="#vazhnye-daty">важные даты и PDF</a>, <a href="#kalendar">неделя и дата</a>, <a href="#kak-schitayut">как считают срок</a>, <a href="#tablica">таблица недель</a>, <a href="#dekret">декретный отпуск</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+  <div id="berem">
+  <h2 id="raschet">Расчёт срока и предполагаемой даты родов</h2>
+  <div class="sostav">
+    <div class="br-grid">
+      <label>Способ расчёта <select id="br-sposob"><option value="mesyachnye" selected>По последним месячным</option><option value="zachatie">По дате зачатия</option><option value="podsadka">По дате подсадки (ЭКО)</option><option value="uzi">По сроку из УЗИ</option></select></label>
+      <label><span id="br-data-lbl">Первый день последних месячных</span> <input id="br-data" type="date"></label>
+      <label id="br-cikl-wrap">Длина цикла (21–40 дней) <input id="br-cikl" type="number" min="21" max="40" step="1" value="28"></label>
+      <label id="br-embryo-wrap" hidden>Возраст эмбриона <select id="br-embryo"><option value="3">3 дня</option><option value="5" selected>5 дней</option></select></label>
+      <label id="br-uzi-ned-wrap" hidden>Недель по УЗИ (4–42) <input id="br-uzi-ned" type="number" min="4" max="42" step="1" value="12"></label>
+      <label id="br-uzi-dni-wrap" hidden>Дней по УЗИ (0–6) <input id="br-uzi-dni" type="number" min="0" max="6" step="1" value="0"></label>
+    </div>
+    <div id="br-otvet" class="sostav-otvet" role="status"></div>
+    <p class="br-note">Все введённые даты остаются только на вашем устройстве и никуда не отправляются.</p>
+  </div>
+  <h2 id="vazhnye-daty">Важные даты: скрининги и декретный отпуск</h2>
+  <p>Даты рассчитаны автоматически от данных выше. Сроки обязательных скринингов приведены по действующему приказу Минздрава РФ от 19 декабря 2025 г. № 747н (в силе с 10 января 2026 года), а сроки отпуска по беременности и родам – по статье 255 ТК РФ.</p>
+  <div class="sostav">
+    <label class="br-gal"><input id="br-mnogo" type="checkbox"> Многоплодная беременность (декрет с 28 недель)</label>
+    <div id="br-daty-tabl" role="status"></div>
+    <div class="br-actions"><button type="button" class="btn primary" id="br-pdf">Скачать PDF</button><span id="br-pdf-status" class="br-note" role="status"></span></div>
+  </div>
+  <h2 id="kalendar">Календарь: неделя и дата в обе стороны</h2>
+  <p>Узнайте, на какие даты выпадает нужная акушерская неделя, или какой срок будет в выбранный день.</p>
+  <div class="sostav">
+    <div class="br-grid">
+      <label>Номер недели (1–42) <input id="br-kal-ned" type="number" min="1" max="42" step="1" value="12"></label>
+      <label>Или выберите дату <input id="br-kal-data" type="date"></label>
+    </div>
+    <div id="br-kal-ned-otv" class="sostav-otvet" role="status"></div>
+    <div id="br-kal-data-otv" class="sostav-otvet" role="status"></div>
+  </div>
+  </div>
+  <h2 id="kak-schitayut">Как считают срок: решённый пример</h2>
+  <p>У Лены первый день последних месячных был 01.04.2026, цикл обычный – 28 дней. Прибавим 280 дней (40 недель): ПДР = 06.01.2027. Обратите внимание, что дата перешла через Новый год.</p>
+  <p>Если проверить срок на 27.06.2026, с начала отсчёта прошло 87 дней. Значит, акушерский срок = 12 недель 3 дня, от зачатия = 10 недель 3 дня, идёт 1-й триместр.</p>
+  <h2 id="akusherskiy-i-zachatie">Акушерский срок и от зачатия: почему разница две недели</h2>
+  <p>Овуляция и зачатие обычно происходят в середине цикла, примерно за 14 дней до начала следующих месячных. Точный день зачатия знают не все, а первый день менструации обычно отмечают в календаре.</p>
+  <p>Поэтому в медицине договорились считать акушерский срок с первого дня последних месячных. При цикле 28 дней он всегда на две недели больше эмбрионального срока (срока от зачатия).</p>
+  <h2 id="formula-pdr">Формула предполагаемой даты родов</h2>
+  <p>Классическая формула Негеле звучит так: от первого дня последних месячных отнимают 3 месяца и прибавляют 7 дней. Для стандартизированного расчёта в календарях прибавляют ровно 280 календарных дней (40 недель).</p>
+  <p>Если известна точная дата зачатия, прибавляют 266 дней (38 недель). При переносе эмбриона (ЭКО) сначала вычитают его возраст (3 или 5 дней), чтобы получить дату зачатия, а затем прибавляют 266 дней.</p>
+  <h2 id="tablica">Недели, месяцы и триместры</h2>
+  <p>Акушерские недели делят на три триместра. В таблице ниже – краткий ориентир по периодам.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets br-tabl">
+    <thead><tr><th>Недели</th><th>Месяц / трим.</th><th>Ориентир</th></tr></thead>
+    <tbody>
+      <tr><td>1–4</td><td>1-й мес., 1 тр.</td><td>задержка, первые недели</td></tr>
+      <tr><td>5–8</td><td>2-й мес., 1 тр.</td><td>первый визит к врачу</td></tr>
+      <tr><td>9–13</td><td>3-й мес., 1 тр.</td><td>I скрининг (11–13 нед. 6 дн.)</td></tr>
+      <tr><td>14–17</td><td>4-й мес., 2 тр.</td><td>начало второго триместра</td></tr>
+      <tr><td>18–21</td><td>5-й мес., 2 тр.</td><td>II скрининг (18–20 нед. 6 дн.)</td></tr>
+      <tr><td>22–26</td><td>6-й мес., 2 тр.</td><td>плановые приёмы</td></tr>
+      <tr><td>27–30</td><td>7-й мес., 3 тр.</td><td>отпуск с 28 или 30 нед.</td></tr>
+      <tr><td>31–35</td><td>8-й мес., 3 тр.</td><td>III скрининг (34–35 нед. 6 дн.)</td></tr>
+      <tr><td>36–40</td><td>9-й мес., 3 тр.</td><td>с 37 нед. срок доношенный</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="ne-vse-v-srok">Почему в дату ПДР рождаются не все</h2>
+  <p>Предполагаемая дата родов – это середина нормального промежутка, а не точный день по расписанию. Доношенной считается беременность с 37 нед. 0 дн. до 41 нед. 6 дн.</p>
+  <p>На реальную дату влияют день овуляции, особенности цикла и другие факторы. Поэтому расхождения на одну-две недели от ПДР встречаются часто.</p>
+  <h2 id="dlinnyy-cikl">Если цикл длинный или короткий</h2>
+  <p>При цикле длиннее 28 дней овуляция обычно наступает позже. Например, у Оли цикл 35 дней, а первый день последних месячных тоже 01.04.2026. Поправка: 35 − 28 = +7 дней, поэтому ПДР сдвигается на 13.01.2027.</p>
+  <p>Если цикл короче 28 дней, поправка отрицательная: дата родов сдвигается раньше.</p>
+  <h2 id="po-uzi">Если срок по УЗИ отличается</h2>
+  <p>УЗИ в I триместре (11 нед. 0 дн. – 13 нед. 6 дн.) оценивает размеры плода и помогает уточнить срок при нерегулярном цикле или неизвестной дате последних месячных.</p>
+  <p>Если разница между расчётом по месячным и по УЗИ заметная, врач может ориентироваться на более точный показатель. Выберите в первом блоке «По сроку из УЗИ», чтобы пересчитать даты.</p>
+  <h2 id="k-vrachu">Что взять и спросить у врача</h2>
+  <p>На первый плановый приём удобно взять паспорт, полис ОМС, СНИЛС, результаты прошлых анализов или УЗИ (если есть) и список вопросов:</p>
+  <ul>
+    <li>Какой точный срок вы ставите по дате месячных и по УЗИ?</li>
+    <li>Когда нужно записаться на ближайший скрининг?</li>
+    <li>Какие анализы и консультации врачей нужно пройти до следующего визита?</li>
+    <li>С какого дня откроют электронный больничный лист по беременности и родам?</li>
+    <li>Куда обращаться при срочных вопросах или тревожных симптомах?</li>
+  </ul>
+  <h2 id="dekret">Декретный отпуск в 2026 и 2027 годах</h2>
+  <p>По статье 255 ТК РФ отпуск по беременности и родам предоставляется на основании электронного листка нетрудоспособности. При одноплодной беременности его открывают в 30 недель на 140 календарных дней (70 до родов и 70 после), при осложнённых родах отпуск продлевают до 156 дней.</p>
+  <p>При многоплодной беременности отпуск начинается в 28 недель и длится 194 календарных дня (84 до родов и 110 после).</p>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Распечатайте готовые листы А4: календарь на 40 недель для заметок, список вопросов врачу и таблицу недель, месяцев и триместров.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="kalkulyator-beremennosti-kalendar-40-nedel"><a href="kalkulyator-beremennosti-kalendar-40-nedel.pdf" download><img src="kalkulyator-beremennosti-kalendar-40-nedel.webp" width="480" height="679" alt="Календарь 40 недель для заметок: таблица на 40 недель с полями для дат и записей" loading="lazy"><span>Календарь на 40 недель с полем для заметок</span></a></li>
+    <li id="kalkulyator-beremennosti-voprosy-vrachu"><a href="kalkulyator-beremennosti-voprosy-vrachu.pdf" download><img src="kalkulyator-beremennosti-voprosy-vrachu.webp" width="480" height="679" alt="Список вопросов врачу и важных дат: таблица скринингов, декрета и чек-лист вопросов врачу" loading="lazy"><span>Чек-лист вопросов врачу и таблица важных дат</span></a></li>
+    <li id="kalkulyator-beremennosti-tablica-nedel"><a href="kalkulyator-beremennosti-tablica-nedel.pdf" download><img src="kalkulyator-beremennosti-tablica-nedel.webp" width="480" height="679" alt="Таблица недель, месяцев и триместров: соответствие недель, месяцев, триместров и формулы расчёта" loading="lazy"><span>Справочная таблица недель, месяцев и триместров</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Почему срок считают с первого дня последних месячных?</h3>
+  <p>Точную дату зачатия знают не все, а первый день менструации обычно помнят точно. Поэтому врачи договорились вести акушерский отсчёт от него и добавлять 280 дней (40 недель).</p>
+  <h3>Чем отличается акушерский срок от срока от зачатия?</h3>
+  <p>Акушерский срок на две недели (при цикле 28 дней) больше эмбрионального. Овуляция и зачатие обычно происходят примерно в середине цикла, за две недели до следующих месячных.</p>
+  <h3>Что делать, если цикл длиннее или короче 28 дней?</h3>
+  <p>Поправка равна разнице между длиной цикла и 28 днями. При цикле 35 дней к дате родов добавляют 7 дней, при цикле 24 дня вычитают 4 дня. На странице это учитывается автоматически.</p>
+  <h3>Почему ПДР и срок по УЗИ могут не совпадать?</h3>
+  <p>УЗИ I триместра оценивает реальный размер плода. Если овуляция была раньше или позже середины цикла, разница в несколько дней или неделю встречается часто. Врач ориентируется на совокупность данных.</p>
+  <h3>Почему ровно в дату ПДР рождаются не все?</h3>
+  <p>Предполагаемая дата родов – это середина нормального окна. Доношенной считается беременность от 37 до 41 недели 6 дней. Точно в 40 недель 0 дней рожает лишь небольшая часть женщин.</p>
+  <h3>Когда начинается декретный отпуск в 2026 и 2027 годах?</h3>
+  <p>По статье 255 ТК РФ отпуск по беременности и родам открывают в 30 недель при одноплодной беременности (140 календарных дней, при осложнённых родах 156 дней) и в 28 недель при многоплодной (194 дня).</p>
+  <h3>Сколько обязательных скринингов по порядку Минздрава?</h3>
+  <p>По приказу Минздрава РФ от 19 декабря 2025 г. № 747н, вступившему в силу в январе 2026 года, скрининги проводят в 11 нед. 0 дн. – 13 нед. 6 дн., 18 нед. 0 дн. – 20 нед. 6 дн. и 34 нед. 0 дн. – 35 нед. 6 дн.</p>
+  <h3>Сохраняются ли мои даты на сервере?</h3>
+  <p>Нет. Все расчёты идут прямо в вашем браузере на этом устройстве. Введённые даты никуда не отправляются и не записываются.</p>
+  <p>Рядом: <a href="../kalkulyator-dney/">Калькулятор дней</a>, <a href="../skolko-let/">Сколько лет</a>, <a href="../kalkulyator-bolnichnogo/">Калькулятор больничного</a>, <a href="../kalkulyator-vremeni/">Калькулятор времени</a>.</p>
+  <div class="cta">
+    <p>Отправьте страницу тому, кому удобно рассчитать срок и скачать график важных дат.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/berem-stranica.js"></script>
+</body>
+</html>

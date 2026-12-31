@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дурак онлайн: играть с компьютером бесплатно | Книжкой</title>
+<meta name="description" content="Дурак онлайн с компьютером: подкидной и переводной, колоды 24, 36 и 52 карты, три силы соперника. Правила, подсказки, сохранение и задачи с открытыми картами.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/igra-durak/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/igra-durak/">
+<meta property="og:title" content="Дурак онлайн: играть с компьютером бесплатно">
+<meta property="og:description" content="Дурак онлайн с компьютером: подкидной и переводной, колоды 24, 36 и 52 карты, три силы соперника. Правила, подсказки, сохранение и задачи с открытыми картами.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-igra-durak.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Дурак онлайн: играть с компьютером бесплатно","item":"https://xn--f1adebcpk.xn--p1ai/shablony/igra-durak/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Дурак онлайн: играть с компьютером бесплатно</h1>
+  <p>Игра работает целиком в браузере, без сети, рекламы и регистрации.</p>
+<div id="durak">
+<div class="sostav durak-game" id="dk-game">
+<div class="durak-top"><b>Игра с компьютером</b><button type="button" class="btn" id="dk-full" aria-pressed="false">Во весь экран</button></div>
+<div id="dk-opponents" class="durak-opponents"></div>
+<div id="dk-stock" class="durak-stock"></div>
+<p id="dk-round"></p>
+<div id="dk-table" class="durak-table" aria-label="Карты на столе"></div>
+<p id="dk-status" role="status">Готовим раздачу.</p>
+<div class="durak-top"><b>Ваши карты: <span id="dk-mine">6 карт</span></b><span>Отбой: <b id="dk-discard">0</b></span></div>
+<div id="dk-hand" class="durak-hand" aria-label="Ваши карты"></div>
+<div class="durak-buttons"><button type="button" class="btn" id="dk-throw">Подкинуть</button><button type="button" class="btn" id="dk-beat">Побить</button><button type="button" class="btn" id="dk-transfer" hidden>Перевести</button><button type="button" class="btn" id="dk-take">Беру</button><button type="button" class="btn" id="dk-pass">Бито</button></div>
+<p id="dk-notice" role="status"></p>
+<div class="durak-buttons"><button type="button" class="btn" id="dk-hint">Подсказка</button><button type="button" class="btn" id="dk-undo">Отменить ход</button><button type="button" class="btn" id="dk-new">Новая партия</button><button type="button" class="btn" id="dk-repeat">Повторить расклад</button></div>
+<p>Номер партии: <b id="dk-number"></b></p>
+<p id="dk-save-status" role="status"></p><button type="button" class="btn" id="dk-restore" hidden>Восстановить запасную партию</button>
+<details><summary>Настройки новой партии</summary>
+<div class="durak-settings">
+<label>Колода <select id="dk-deck"><option value="36">36 карт</option><option value="24">24 карты</option><option value="52">52 карты</option></select></label>
+<label>Игроков <select id="dk-players"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Вид игры <select id="dk-variant"><option value="throw">Подкидной</option><option value="transfer">Переводной</option></select></label>
+<label>Сила соперников <select id="dk-level"><option value="simple">Простые</option><option value="normal" selected>Обычные</option><option value="strong">Сильные</option></select></label>
+<label>Номер нового расклада <input type="text" inputmode="numeric" autocomplete="off" maxlength="10" id="dk-seed"></label>
+</div>
+<div class="durak-checks">
+<label><input type="checkbox" id="dk-first-five" checked> В первом бою до пяти карт</label>
+<label><input type="checkbox" id="dk-neighbors"> Подкидывают только соседи</label>
+<label><input type="checkbox" id="dk-low-trump" checked> Первый ход у младшего козыря</label>
+<label><input type="checkbox" id="dk-draw" checked> Разрешить ничью</label>
+</div>
+<p>Если отключить первый ход у младшего козыря, первым ходите вы. Если отключить ничью, при одновременном выходе проигрывает отбивавшийся. Выберите настройки и нажмите «Новая партия».</p>
+</details>
+<p>Выберите подсвеченную карту, затем кнопку хода. Можно дважды нажать карту, если у неё только один возможный ход. Для отмены выберите простых соперников.</p>
+</div>
+  <h2 id="zadachi">Дурак: задачи с открытыми картами</h2>
+<div class="sostav"><label>Выберите задачу <select id="dk-puzzle-select"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option><option value="4">5</option><option value="5">6</option><option value="6">7</option><option value="7">8</option><option value="8">9</option><option value="9">10</option><option value="10">11</option><option value="11">12</option><option value="12">13</option><option value="13">14</option><option value="14">15</option><option value="15">16</option><option value="16">17</option><option value="17">18</option><option value="18">19</option><option value="19">20</option><option value="20">21</option><option value="21">22</option><option value="22">23</option><option value="23">24</option><option value="24">25</option><option value="25">26</option><option value="26">27</option><option value="27">28</option><option value="28">29</option><option value="29">30</option></select></label><p id="dk-puzzle-title"></p><p>Козырь: <span id="dk-puzzle-trump"></span></p><p>Карты соперника:</p><div id="dk-puzzle-opp" class="durak-hand"></div><p>Ваши карты:</p><div id="dk-puzzle-hand" class="durak-hand"></div><p id="dk-puzzle-status" role="status"></p><div class="durak-buttons"><button type="button" class="btn" id="dk-puzzle-again">Попробовать снова</button><button type="button" class="btn" id="dk-puzzle-next">Следующая задача</button></div><p>В каждой задаче перебраны все возможные ходы. Найдите единственный первый ход, который позволяет гарантированно выиграть при точной дальнейшей игре.</p></div>
+</div>
+  <p>Сразу к нужному: <a href="#pravila">правила</a>, <a href="#starshinstvo">старшинство и козыри</a>, <a href="#vidy">подкидной и переводной</a>, <a href="#podkid">сколько подкидывать</a>, <a href="#priemy">как чаще выигрывать</a>, <a href="#listy">листы для печати</a>.</p>
+  <h2 id="pravila">Дурак: правила за одну минуту</h2>
+  <ol>
+    <li>Каждому игроку раздают по шесть карт. Открытая карта под колодой определяет козырную масть.</li>
+    <li>Первым ходит игрок с самым младшим козырем на руке. Если козырей ни у кого нет, первым ходите вы.</li>
+    <li>Атакующий кладёт карту. Отбивающийся бьёт её старшей картой той же масти или козырем. Козырь можно побить только старшим козырем.</li>
+    <li>Подкидывать можно карты того же достоинства, что уже есть на столе. Если отбивающийся не может или не хочет побить карты, он берёт всё со стола.</li>
+    <li>После отбоя карты уходят в отбой. Все добирают до шести: атакующий первым, остальные по кругу, отбивавшийся последним.</li>
+    <li>Когда колода кончится, игроки выходят по мере окончания карт. Последний с картами проигрывает. Если все вышли одновременно, возможна ничья.</li>
+  </ol>
+<figure><svg class="durak-rule-svg" viewBox="0 0 300 85" role="img" aria-label="Семёрку червей бьёт девятка червей"><rect x="70" y="8" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="75" y="27" font-size="17" font-weight="bold" fill="#b11926">7</text><path fill="#b11926" transform="translate(95 14) scale(.15)" d="M50 91C42 79 7 57 7 31C7 5 39 1 50 26C61 1 93 5 93 31C93 57 58 79 50 91Z"/><path fill="#b11926" transform="translate(84 38) scale(.20)" d="M50 91C42 79 7 57 7 31C7 5 39 1 50 26C61 1 93 5 93 31C93 57 58 79 50 91Z"/><rect x="170" y="8" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="175" y="27" font-size="17" font-weight="bold" fill="#b11926">9</text><path fill="#b11926" transform="translate(195 14) scale(.15)" d="M50 91C42 79 7 57 7 31C7 5 39 1 50 26C61 1 93 5 93 31C93 57 58 79 50 91Z"/><path fill="#b11926" transform="translate(184 38) scale(.20)" d="M50 91C42 79 7 57 7 31C7 5 39 1 50 26C61 1 93 5 93 31C93 57 58 79 50 91Z"/><path d="M164 40h-40l8-6m-8 6 8 6" fill="none" stroke="#555" stroke-width="2"/></svg><figcaption>Девятка червей бьёт семёрку червей.</figcaption></figure><figure><svg class="durak-rule-svg" viewBox="0 0 300 85" role="img" aria-label="Туз треф можно побить шестёркой пик, если пики козыри"><rect x="70" y="8" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="75" y="27" font-size="17" font-weight="bold" fill="#222">Т</text><path fill="#222" transform="translate(95 14) scale(.15)" d="M50 78C37 94 9 84 10 61C10 43 30 37 39 47C17 21 36 5 50 5C64 5 83 21 61 47C70 37 90 43 90 61C91 84 63 94 50 78ZM43 70L36 96H64L57 70Z"/><path fill="#222" transform="translate(84 38) scale(.20)" d="M50 78C37 94 9 84 10 61C10 43 30 37 39 47C17 21 36 5 50 5C64 5 83 21 61 47C70 37 90 43 90 61C91 84 63 94 50 78ZM43 70L36 96H64L57 70Z"/><rect x="170" y="8" width="46" height="62" rx="4" fill="#fff" stroke="#555"/><text x="175" y="27" font-size="17" font-weight="bold" fill="#222">6</text><path fill="#222" transform="translate(195 14) scale(.15)" d="M50 5C58 20 94 47 94 66C94 88 66 93 54 75L63 96H37L46 75C34 93 6 88 6 66C6 47 42 20 50 5Z"/><path fill="#222" transform="translate(184 38) scale(.20)" d="M50 5C58 20 94 47 94 66C94 88 66 93 54 75L63 96H37L46 75C34 93 6 88 6 66C6 47 42 20 50 5Z"/><path d="M164 40h-40l8-6m-8 6 8 6" fill="none" stroke="#555" stroke-width="2"/></svg><figcaption>Если пики козырные, шестёрка пик бьёт даже туза треф.</figcaption></figure>
+  <h2 id="starshinstvo">Старшинство карт и козыри</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Колода</th><th>От младшей к старшей</th></tr></thead>
+    <tbody>
+      <tr><td>24 карты</td><td>9, 10, В, Д, К, Т</td></tr>
+      <tr><td>36 карт</td><td>6, 7, 8, 9, 10, В, Д, К, Т</td></tr>
+      <tr><td>52 карты</td><td>2, 3, 4, 5, 6, 7, 8, 9, 10, В, Д, К, Т</td></tr>
+    </tbody>
+  </table></div>
+  <p>Валет обозначается В, дама – Д, король – К, туз – Т. Козырем можно побить карту любой другой масти. При четырёх игроках и колоде 24 карты запас пуст: козырной становится масть последней розданной карты.</p>
+  <h2 id="vidy">Подкидной и переводной дурак</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets">
+    <thead><tr><th>Подкидной</th><th>Переводной</th></tr></thead>
+    <tbody>
+      <tr><td>Отбивающийся бьёт карты или берёт их.</td><td>Есть ещё перевод: до первого отбоя положите карту того же достоинства.</td></tr>
+      <tr><td>Подкидывают карты любого достоинства со стола.</td><td>После перевода следующим отбивается игрок по кругу.</td></tr>
+      <tr><td>Отбившийся начинает новый бой.</td><td>Перевод допускается, если у нового отбивающегося достаточно карт.</td></tr>
+    </tbody>
+  </table></div>
+  <p>В переводном нельзя перевести уже побитые карты. Если на столе несколько атакующих карт, они должны быть одного достоинства для перевода.</p>
+  <h2 id="podkid">Сколько карт можно подкинуть?</h2>
+  <p>В первом бою не больше пяти атакующих карт, дальше не больше шести. Нельзя подкинуть больше карт, чем было у отбивающегося в начале боя. После перевода предел пересчитывается по руке нового отбивающегося.</p>
+  <p>Подкидывать можно только достоинства, уже появившиеся на столе. Учитываются и атакующие карты, и те, которыми их побили. Например, если на столе семёрка и девятка, можно подкинуть любую семёрку или девятку. Если игрок берёт, подходящие карты можно ещё подкинуть в пределах того же ограничения.</p>
+  <h2 id="priemy">Как чаще выигрывать: 8 приёмов</h2>
+  <ol>
+    <li>Начинайте со слабой некозырной карты, особенно если на руке есть ещё карты того же достоинства.</li>
+    <li>Старайтесь бить самой младшей подходящей картой.</li>
+    <li>Берегите старшие козыри для сильных карт соперника.</li>
+    <li>Если предстоит добор, иногда выгоднее взять одну слабую карту, чем потратить старший козырь.</li>
+    <li>Запоминайте вышедшие козыри и тузы.</li>
+    <li>Не подкидывайте старшую карту просто ради избавления от неё: она может пригодиться в защите.</li>
+    <li>Если колода пуста, учитывайте число карт на руках и возможный последний ход.</li>
+    <li>В переводном оставляйте подходящую карту для перевода, пока не начался отбой.</li>
+  </ol>
+  <h2 id="kozyri">Как считать козыри</h2>
+  <p>В колоде 36 карт по девять карт каждой масти. Если у вас три козыря, а четыре вы видели в отбое, ещё два козыря остались в колоде или у соперников. Считайте только разные карты, не дважды одну и ту же. В колоде 24 карты козырей шесть, а в колоде 52 карты – тринадцать.</p>
+  <p>Сильный соперник запоминает вышедшие карты и оценивает возможные ответы. Чужие карты и порядок колоды ему неизвестны.</p>
+  <h2 id="spory">Частые споры по правилам</h2>
+  <ul>
+    <li>Сколько карт в первом бою? Здесь по умолчанию пять; флажок позволяет установить шесть.</li>
+    <li>Кто подкидывает? Все противники отбивающегося или только его соседи – выберите заранее.</li>
+    <li>Кто ходит первым? Обычно игрок с младшим козырем на руке; это можно изменить.</li>
+    <li>Что делать при ничьей? По умолчанию ничья разрешена. При отключении этого правила проигрывает отбивавшийся.</li>
+    <li>Обязан ли игрок побить карту, если может? Нет, он имеет право взять.</li>
+    <li>Кто ходит после взятия? Следующий по кругу после взявшего карты.</li>
+  </ul>
+  <h2 id="kompaniya">Как играть вдвоём, втроём и вчетвером</h2>
+  <p>Вдвоём один атакует, другой отбивается. Втроём и вчетвером к атакам могут присоединяться остальные, если у них есть подходящие карты. Ходы идут по кругу. Если игрок выходит из игры, остальные продолжают без него.</p>
+  <p>Вариант пара на пару: четверо садятся так, чтобы напарники сидели напротив. Напарники не атакуют друг друга, а команда проигрывает, если противники первыми избавились от карт. В этой онлайн-игре соперники играют каждый за себя.</p>
+  <h2 id="listy">Правила и задачи для печати</h2>
+  <p>Распечатайте памятку, таблицу результатов для компании или двенадцать задач с открытыми картами. Ответы идут на отдельных листах.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="igra-durak-pamyatka"><a href="igra-durak-pamyatka.pdf" download><img src="igra-durak-pamyatka.webp" width="480" height="679" alt="Дурак: правила и старшинство карт: раздача, отбой, подкидывание, перевод, добор, старшинство" loading="lazy"><span>Памятка крупным шрифтом</span></a></li>
+    <li id="igra-durak-schet"><a href="igra-durak-schet.pdf" download><img src="igra-durak-schet.webp" width="480" height="679" alt="Таблица результатов для компании: четыре игрока, поля для имён и учёта результатов" loading="lazy"><span>Бланк для записи партий</span></a></li>
+    <li id="igra-durak-zadachi"><a href="igra-durak-zadachi.pdf" download><img src="igra-durak-zadachi.webp" width="480" height="679" alt="12 задач с открытыми картами и ответами: двенадцать концовок с указанным козырем и выигрышными ходами" loading="lazy"><span>Четыре листа задач с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что лучше: подкидной или переводной?</h3>
+  <p>Начните с подкидного. Переводной добавляет возможность передать атаку дальше.</p>
+  <h3>Можно ли подкинуть козырь?</h3>
+  <p>Да, если такое достоинство уже есть на столе.</p>
+  <h3>Можно ли брать, даже если есть чем бить?</h3>
+  <p>Да.</p>
+  <h3>Что происходит с открытым козырем под колодой?</h3>
+  <p>Его добирают последним. Если колоду раздали целиком, масть определяет последняя розданная карта.</p>
+  <h3>Как сохранить партию?</h3>
+  <p>Она сохраняется после хода в том же браузере. Очистка данных сайта может удалить сохранение.</p>
+  <h3>Как повторить раздачу?</h3>
+  <p>Нажмите «Повторить расклад» или введите номер и выберите те же настройки новой партии.</p>
+  <h3>Можно ли отменить ход?</h3>
+  <p>Да, в игре с простыми соперниками. Отменяется ваш ход и последующие ответы компьютера.</p>
+  <h3>Как выбрать карту клавиатурой?</h3>
+  <p>Клавишей Tab перейдите к карте и нажмите Enter или пробел, затем выберите кнопку нужного хода.</p>
+  <p>Рядом: <a href="../pasyans-kosynka/">Пасьянс косынка</a>, <a href="../pasyans-pauk/">Пасьянс паук</a>, <a href="../domino/">Домино</a>, <a href="../shahmaty/">Шахматы</a>.</p>
+  <div class="cta">
+    <p>Игры, раскраски и листы для печати</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/durak-stranica.js"></script>
+</body>
+</html>

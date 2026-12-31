@@ -1,0 +1,20 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {calc,EXAMPLE,period,money,rub,property} from '../site/js/engine/epos.js';
+const c=(o={})=>calc({...EXAMPLE,...o});const zero=Array(7).fill('0');const earned=(n)=>[String(n),...zero.slice(1)];
+test('15 ручных проверок',()=>{
+assert.equal(c().tier,75);assert.equal(c().monthly,2700450n);assert.equal(c().average,1250000n);
+assert.equal(c({incomes:earned(820000)}).tier,50);assert.equal(c({incomes:earned(400000)}).tier,100);
+assert.equal(c({incomes:earned(900000)}).tier,0);
+assert.equal(c({personal:[{income:0,months:0},{income:300000,months:0}]}).tier,0);
+assert.equal(c({personal:[{income:0,months:10},{income:300000,months:0}]}).tier,75);
+assert.equal(c({personal:[{income:162558,months:3},{income:300000,months:0}]}).tier,75);
+assert.equal(c({personal:[{income:162557,months:3},{income:300000,months:0}]}).tier,0);
+assert.equal(c({property:['yes','yes','yes','no','yes','yes','yes']}).tier,0);
+assert.equal(c({students:1,personal:[...EXAMPLE.personal,{income:0,months:12}]}).tier,100);
+assert.equal(c({kids:3,recipients:3,incomes:earned(1170000),multiple:'yes',extra:'yes'}).tier,50);
+assert.equal(c({kind:'pregnant',incomes:earned(600000)}).tier,100);
+assert.equal(c({year:2027,personal:[{income:289349,months:0},{income:300000,months:0}]}).tier,0);
+assert.equal(c({year:2027,month:4,residence:'unknown'}).eligible,false);
+});
+test('500 independent calculations with integer rubles',()=>{let s=357;const r=n=>(s=(s*48271)%2147483647)%n;for(let i=0;i<500;i++){const adults=1+r(3),kids=1+r(5),recipients=1+r(kids),pm=12000+r(20000),base=10000+r(20000),total=r(2000000),den=12*(adults+kids);const a=c({adults,kids,recipients,pm,childPm:base,incomes:earned(total),personal:Array.from({length:adults},()=>({income:0,months:12}))});let p=0;if(total/den<=pm){p=50;if((total/12+recipients*base/2)/(adults+kids)<=pm){p=75;if((total/12+recipients*base*.75)/(adults+kids)<=pm)p=100;}}assert.equal(a.tier,p);assert.equal(a.monthly,BigInt(base*p*recipients));}});
+test('period all 24 months',()=>{for(let y=2026;y<=2027;y++)for(let m=1;m<=12;m++){const a=period(y,m);assert.equal(a.indices.length,12);assert.equal(a.indices[11]-a.indices[0],11);assert.equal(a.indices[11],y*12+m-3);}assert.equal(period(2026,1).start,'декабрь 2024');});
+test('invalid inputs',()=>{for(const v of ['','-1','1/2','0,123','1e9'])assert.throws(()=>money(v));assert.equal(money('1 234,05'),123405n);assert.equal(rub(123405n),'1 234,05');assert.throws(()=>c({pm:0}));assert.throws(()=>c({recipients:3}));assert.throws(()=>property([]));});

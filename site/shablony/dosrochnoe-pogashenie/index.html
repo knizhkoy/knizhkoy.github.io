@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор досрочного погашения кредита: срок или платёж | Книжкой</title>
+<meta name="description" content="Посчитайте досрочное погашение кредита по дням (365/366): сравните уменьшение срока и платежа, подберите доплату к дате, сравните со вкладом и скачайте PDF.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/dosrochnoe-pogashenie/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/dosrochnoe-pogashenie/">
+<meta property="og:title" content="Калькулятор досрочного погашения кредита: срок или платёж">
+<meta property="og:description" content="Посчитайте досрочное погашение кредита по дням (365/366): сравните уменьшение срока и платежа, подберите доплату к дате, сравните со вкладом и скачайте PDF.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-dosrochnoe-pogashenie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Калькулятор досрочного погашения кредита: срок или платёж","item":"https://xn--f1adebcpk.xn--p1ai/shablony/dosrochnoe-pogashenie/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Калькулятор досрочного погашения кредита: срок или платёж</h1>
+  <p>Посмотрите, сколько процентов вы сэкономите и на сколько месяцев раньше закроете кредит при разовых, ежемесячных или ежегодных доплатах.</p>
+  <p>Расчёт ведётся в копейках с начислением процентов по календарным дням (365 или 366 дней в году). График примерный: точные суммы даёт ваш банк.</p>
+  <p class="sk-formula">Экономия = проценты без досрочных − проценты с досрочными</p>
+  <p>Сразу к нужному: <a href="#kalkulyator">расчёт досрочных платежей</a>, <a href="#srok-ili-platezh">срок или платёж</a>, <a href="#skolko-doplachivat">сколько доплачивать к дате</a>, <a href="#vklad">погасить или вклад</a>, <a href="#kak-rabotaet">как работает досрочное</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+  <div id="dosr">
+  <h2 id="kalkulyator">Расчёт досрочного погашения</h2>
+  <div class="sostav">
+    <div class="sk-primery" id="dp5-primery"></div>
+    <div class="dp5-form">
+      <label>Остаток долга, руб.<input id="dp5-ost" type="text" value="2000000" inputmode="decimal" autocomplete="off"></label>
+      <label>Ставка, % годовых<input id="dp5-stavka" type="text" value="18" inputmode="decimal" autocomplete="off"></label>
+      <label>Дата следующего платежа<input id="dp5-data" type="text" value="15.01.2027" autocomplete="off"></label>
+      <label>Вид платежей<select id="dp5-vid"><option value="ann" selected>Одинаковые (аннуитет)</option><option value="diff">Убывающие (дифф.)</option></select></label>
+      <label id="dp5-mode-wrap">Что вы знаете<select id="dp5-srok-mode"><option value="srok" selected>Оставшийся срок</option><option value="plat">Ежемесячный платёж</option></select></label>
+      <label id="dp5-srok-wrap">Осталось месяцев<input id="dp5-srok" type="text" value="120" inputmode="numeric" autocomplete="off"></label>
+      <label id="dp5-plat-wrap" hidden>Платёж в месяц, руб.<input id="dp5-plat" type="text" value="36037" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <p class="dp5-sub">Регулярные досрочные платежи</p>
+    <div class="dp5-form">
+      <label>Каждый месяц, руб.<input id="dp5-ezhem" type="text" value="10000" inputmode="decimal" autocomplete="off"></label>
+      <label>Цель ежемесячного<select id="dp5-ezhem-rezh"><option value="srok" selected>Меньше срок</option><option value="plat">Меньше платёж</option></select></label>
+      <label>Раз в год, руб.<input id="dp5-god" type="text" value="0" inputmode="decimal" autocomplete="off"></label>
+      <label>Цель ежегодного<select id="dp5-god-rezh"><option value="srok" selected>Меньше срок</option><option value="plat">Меньше платёж</option></select></label>
+    </div>
+    <details class="dp5-details">
+      <summary>Разовые досрочные платежи (до 24)</summary>
+      <div id="dp5-raz-list" class="dp5-raz-list"></div>
+      <p class="dp5-actions"><button type="button" class="btn" id="dp5-add-raz">Добавить разовый платёж</button></p>
+    </details>
+    <div id="dp5-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="srok-ili-platezh">Срок или платёж: одна сумма тремя путями</h2>
+  <div class="sostav">
+    <div class="dp5-form">
+      <label>Разовая сумма, руб.<input id="dp5-cmp-sum" type="text" value="200000" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div id="dp5-otvet-2" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="skolko-doplachivat">Сколько доплачивать, чтобы закрыть к дате</h2>
+  <div class="sostav">
+    <div class="dp5-form">
+      <label>Хочу закрыть до<input id="dp5-target-date" type="text" value="15.12.2031" autocomplete="off"></label>
+    </div>
+    <div id="dp5-otvet-3" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="vklad">Погасить кредит или положить на вклад</h2>
+  <div class="sostav">
+    <div class="dp5-form">
+      <label>Свободная сумма, руб.<input id="dp5-vk-sum" type="text" value="200000" inputmode="decimal" autocomplete="off"></label>
+      <label>Ставка кредита, %<input id="dp5-vk-kr" type="text" value="18" inputmode="decimal" autocomplete="off"></label>
+      <label>Ставка вклада, %<input id="dp5-vk-st" type="text" value="20" inputmode="decimal" autocomplete="off"></label>
+      <label>Налог с процентов, %<input id="dp5-vk-nalog" type="text" value="13" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div id="dp5-otvet-4" class="sostav-otvet" role="status"></div>
+  </div>
+  <h2 id="prover">Проверьте себя</h2>
+    <div class="sostav" id="dp5-quiz"></div>
+  </div>
+  <h2 id="kak-rabotaet">Как работает досрочный платёж</h2>
+  <p>Проценты начисляются каждый день только на текущий остаток основного долга. Когда вы вносите досрочную сумму, она уменьшает тело долга, и со следующего дня проценты идут уже с меньшей суммы.</p>
+  <p>Пример: у Коли остаток 2 000 000 руб. под 18 % на 120 месяцев (платёж ≈ 36 037,04 руб., проценты без досрочных ≈ 2 323 749,55 руб.). Если 15.01.2027 внести разово 200 000 руб. на уменьшение срока, кредит закроется на 26 месяцев раньше (15.10.2034), а экономия составит ≈ 764 028,15 руб.</p>
+  <h2 id="sravnenie-tabl">Меньше срок или меньше платёж</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets dp5-tbl">
+    <thead><tr><th>Путь</th><th>Платёж, руб.</th><th>Экономия, руб.</th></tr></thead>
+    <tbody>
+      <tr><td>Меньше срок</td><td>≈ 36 037</td><td>≈ 764 028</td></tr>
+      <tr><td>Меньше платёж</td><td>≈ 32 433</td><td>≈ 231 876</td></tr>
+      <tr><td>Платёж меньше, разницу вносить</td><td>≈ 32 433 + 3 604</td><td>≈ 764 028</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если выбрать уменьшение платежа, но каждый месяц довносить разницу с прежним, экономия на процентах совпадает с уменьшением срока.</p>
+  <h2 id="ranshe-vygodnee">Почему раньше выгоднее</h2>
+  <p>В начале срока доля процентов в ежемесячном платеже максимальна. Один и тот же взнос в первый год экономит заметно больше процентов, чем в последний год, когда долг и так невелик.</p>
+  <h2 id="kogda-vnosit">В какой день вносить</h2>
+  <p>Если свободные деньги уже лежат без дела, вносите их сразу после подачи заявления: проценты считают за каждый день пользования деньгами. Если вносить досрочно в дату обычного платежа, не нужно отдельно доплачивать проценты, набежавшие с прошлого платежа.</p>
+  <h2 id="vidy">Одинаковые и убывающие платежи</h2>
+  <p>При одинаковых (аннуитетных) платежах сумма каждый месяц одна и та же: сначала большую часть съедают проценты. При убывающих (дифференцированных) платежах тело долга делится на равные доли, а проценты начисляются на остаток и падают каждый месяц.</p>
+  <h2 id="zayavlenie">Что написать в заявлении</h2>
+  <ul>
+    <li>Номер кредитного договора и дату списания.</li>
+    <li>Точную сумму досрочного платежа (полного или частичного).</li>
+    <li>Что пересчитать: срок или размер ежемесячного платежа.</li>
+    <li>Согласие на списание суммы с указанного счёта.</li>
+  </ul>
+  <p>По ст. 11 закона № 353-ФЗ и ст. 810 ГК РФ заёмщик вправе вернуть потребительский кредит досрочно без штрафа и комиссии. По общему правилу банк уведомляют за 30 календарных дней, если в договоре не указан более короткий срок.</p>
+  <h2 id="strahovka">Страховка после погашения</h2>
+  <p>Если кредит закрыт полностью и страховых случаев не было, по ч. 10 и ч. 12 ст. 11 закона № 353-ФЗ можно вернуть часть страховой премии за неиспользованный срок. Деньги возвращают в течение 7 рабочих дней после заявления.</p>
+  <h2 id="zakrytie">Как проверить, что долг закрыт</h2>
+  <ol>
+    <li>Дождитесь даты списания и проверьте нулевой остаток в приложении или выписке.</li>
+    <li>Запросите справку о полном погашении кредита и отсутствии задолженности.</li>
+    <li>При залоге проверьте снятие обременения.</li>
+  </ol>
+  <h2 id="oshibki">Где ошибаются</h2>
+  <ul>
+    <li>Кладут деньги на счёт, но не подают заявление на досрочное погашение.</li>
+    <li>Не оставляют сумму на очередной обязательный платёж.</li>
+    <li>Считают, что при уменьшении платежа переплата снижается так же сильно, как при уменьшении срока.</li>
+    <li>Забывают про справку о закрытии договора.</li>
+  </ul>
+  <h2 id="listy">Листы для печати</h2>
+  <p>Листы А4: таблица платежей, памятка и бланк расчёта. Печатайте в масштабе 100 %.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="dosrochnoe-pogashenie-blank"><a href="dosrochnoe-pogashenie-blank.pdf" download><img src="dosrochnoe-pogashenie-blank.webp" width="480" height="679" alt="Бланк: мои досрочные платежи: таблица для записи дат, сумм, цели и остатка долга" loading="lazy"><span>Бланк учёта досрочных платежей</span></a></li>
+    <li id="dosrochnoe-pogashenie-pamyatka"><a href="dosrochnoe-pogashenie-pamyatka.pdf" download><img src="dosrochnoe-pogashenie-pamyatka.webp" width="480" height="679" alt="Памятка: 7 шагов досрочного погашения: правила, формула экономии и проверка закрытия кредита" loading="lazy"><span>Памятка из 7 шагов</span></a></li>
+    <li id="dosrochnoe-pogashenie-zadachi"><a href="dosrochnoe-pogashenie-zadachi.pdf" download><img src="dosrochnoe-pogashenie-zadachi.webp" width="480" height="679" alt="Задачи на досрочное погашение с ответами: семь задач на проценты по дням, срок и сравнение со вкладом" loading="lazy"><span>7 задач с решениями</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Можно ли гасить кредит досрочно без комиссии?</h3>
+  <p>Да. Статья 11 закона № 353-ФЗ запрещает штрафы и комиссии за полное или частичное досрочное погашение.</p>
+  <h3>За сколько дней нужно предупредить банк?</h3>
+  <p>По общему правилу – за 30 календарных дней. Во многих договорах срок короче (часто до даты платежа).</p>
+  <h3>Что выгоднее: уменьшать срок или платёж?</h3>
+  <p>Если платить ровно по новому графику, уменьшение срока экономит больше процентов. Если уменьшить платёж и вносить разницу досрочно, экономия та же.</p>
+  <h3>Можно ли вернуть кредит сразу после получения?</h3>
+  <p>Нецелевой кредит можно вернуть целиком в течение 14 календарных дней без предварительного уведомления, целевой – в течение 30 дней, уплатив проценты за фактические дни.</p>
+  <h3>Зачем сравнивать кредит со вкладом после налога?</h3>
+  <p>Часть процентов по вкладу может облагаться налогом. Сравнивать честно только чистую доходность вклада со ставкой кредита.</p>
+  <h3>Почему в високосный год платёж за проценты чуть меньше?</h3>
+  <p>Ставка делится на 366 дней вместо 365, поэтому один день стоит чуть дешевле.</p>
+  <h3>Что делать, если внёс сумму меньше указанной в заявлении?</h3>
+  <p>Сам факт меньшей суммы не всегда отменяет зачёт досрочного платежа – уточните правила в банке и проверьте новый график.</p>
+  <h3>Точный ли здесь расчёт?</h3>
+  <p>Расчёт примерный. Итоговые суммы зависят от правил округления и дат списания в вашем банке.</p>
+  <h2 id="ege">Задача из ЕГЭ с решением</h2>
+  <p>Условие: Миша взял в кредит 900 000 руб. на 3 месяца под 10 % годовых с убывающими платежами (долг снижается на 300 000 руб. каждый месяц). Сколько всего процентов он заплатит за три месяца при равных месяцах по 30 дней и 365 днях в году?</p>
+  <p>Решение: в первый месяц остаток 900 000 руб., проценты ≈ 7 397 руб. Во второй месяц остаток 600 000 руб., проценты ≈ 4 932 руб. В третий месяц остаток 300 000 руб., проценты ≈ 2 466 руб. Всего ≈ 14 795 руб.</p>
+  <p>Рядом: <a href="../kreditnyy-kalkulyator/">Кредитный калькулятор</a>, <a href="../kalkulyator-vkladov/">Калькулятор вкладов</a>, <a href="../procenty/">Проценты</a>, <a href="../raschet-peney/">Расчёт пеней</a>.</p>
+  <div class="cta">
+    <p>Отправьте страницу тому, кто планирует закрыть кредит раньше срока.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/dosr-stranica.js"></script>
+</body>
+</html>
