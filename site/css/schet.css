@@ -302,3 +302,137 @@ table.sheets.gf-sv th, table.sheets.gf-t th { text-transform: none; font-family:
 .md-usl { font-size: 1.35rem; font-weight: 700; margin: 6px 0; }
 .md-res { font-weight: 700; color: #b30062; }
 @media (min-width: 640px) { .md-urav-4 { grid-template-columns: repeat(4, 1fr); } }
+/* Четырёхугольники: вкладки решателя, свойства, чертежи, схема вложенности */
+.ch-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.article .ch-tabs .btn { margin: 0; min-height: 44px; padding: 8px 14px; }
+.ch-panel[hidden] { display: none; }
+.ch-checks { display: grid; gap: 6px; margin: 8px 0; }
+.sostav .ch-check { display: flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 500; cursor: pointer; }
+.sostav .ch-check input { width: 20px; height: 20px; flex: none; margin: 0; }
+.ch-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; background: #fff; border: 1.5px solid #e4dfd0; border-radius: 4px; }
+.ch-tr-fig { margin: 6px 0 10px; }
+.ch-tr-fig .ch-svg { max-width: 280px; }
+.ch-shema { display: block; width: 100%; max-width: 560px; height: auto; margin: 12px auto; }
+.ch-tablica th, .ch-tablica td { word-break: normal; overflow-wrap: normal; white-space: normal; font-size: .92rem; padding: 6px 8px; }
+.ch-tablica td:not(:first-child), .ch-tablica th:not(:first-child) { text-align: center; }
+@media (max-width: 480px) {
+  .ch-tablica th, .ch-tablica td { font-size: .82rem; padding: 5px 5px; }
+  .ch-tabs .btn { flex: 1 1 auto; }
+}
+/* Стили страницы «Тонкая линза» (приставка ln-) */
+.ln-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ln-chip { display: inline-block; padding: 3px 9px; border: 1.5px solid #121212; border-radius: 4px; background: #fff3c9; font-weight: 700; font-size: .95rem; white-space: nowrap; }
+.ln-opis { margin: 6px 0 10px; font-size: 1.05rem; }
+.ln-graf { margin: 8px 0; overflow-x: auto; }
+.ln-svg { display: block; width: 100%; max-width: 520px; height: auto; border: 1.5px solid #d9d9d9; border-radius: 4px; background: #fff; box-sizing: border-box; }
+.ln-tr-svg { max-width: 440px; margin: 0 auto 10px; }
+.ln-legenda { margin: 4px 0 10px; }
+.article .ln-tab { width: 100%; table-layout: auto; border-collapse: collapse; font-size: .95rem; }
+.article .ln-tab th, .article .ln-tab td { padding: 7px 8px; vertical-align: top; word-break: normal; overflow-wrap: normal; hyphens: none; }
+.article .ln-tab th:first-child, .article .ln-tab td:first-child { white-space: nowrap; }
+@media (max-width: 480px) {
+  .article .ln-tab { font-size: .88rem; }
+  .article .ln-tab th, .article .ln-tab td { padding: 6px 6px; }
+}
+/* Дополнительные стили страницы «Наклонение глагола» (вставить в конец schet.css) */
+.nk-zag { margin: 0 0 6px; font-size: 1.05rem; }
+.nk-tab { width: 100%; border-collapse: collapse; }
+.nk-tab th, .nk-tab td { padding: 8px 10px; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+.nk-tab th[scope="row"] { width: 34%; min-width: 112px; font-weight: 700; background: #fffdf3; }
+.nk-q { margin: 0; padding: 6px 8px; text-align: center; font-size: clamp(1.1rem, 4.8vw, 1.45rem); font-weight: 700; line-height: 1.35; overflow-wrap: break-word; }
+.nk-net p { margin: 0 0 6px; line-height: 1.45; }
+.nk-net p:last-child { margin-bottom: 0; }
+.nk-kompakt { width: 100%; border-collapse: collapse; }
+.nk-kompakt th, .nk-kompakt td { padding: 7px 8px; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  .nk-tab th, .nk-tab td, .nk-kompakt th, .nk-kompakt td { padding: 6px 6px; font-size: .92rem; }
+  .nk-tab th[scope="row"] { width: auto; min-width: 104px; }
+}
+/* Формулы тригонометрии: вкладки помощника, единичная окружность, сетка ответов, таблицы на 320–390 px */
+.tf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.article .tf-tabs .btn { margin: 0; min-height: 44px; padding: 8px 14px; }
+.article .tf-tabs .btn[aria-selected="true"] { background: #ffd200; font-weight: 700; }
+.tf-panel[hidden] { display: none; }
+.tf-krug { display: block; width: 100%; max-width: 260px; height: auto; margin: 8px auto; }
+.tf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.tf-karta { padding: 8px 10px; border: 2px solid #121212; border-radius: 4px; background: #fff; text-align: center; }
+.tf-karta span { display: block; font-size: .88rem; color: #595959; }
+.tf-karta b { display: block; font-size: 1.25rem; color: #b30062; line-height: 1.3; }
+.tf-tab-uzkaya { width: 100%; border-collapse: collapse; }
+.tf-tab-uzkaya th, .tf-tab-uzkaya td { padding: 6px 5px; word-break: normal; overflow-wrap: normal; }
+@media (max-width: 420px) {
+  .tf-tab-uzkaya { font-size: .86rem; }
+  .tf-tab-uzkaya th, .tf-tab-uzkaya td { padding: 5px 4px; }
+}
+.tf-ryad-okrug { display: grid; gap: 10px 18px; align-items: center; }
+@media (min-width: 720px) { .tf-ryad-okrug { grid-template-columns: 260px 1fr; } }
+.tf-osh { color: #c4183c; font-weight: 600; }
+/* Стили для страницы «Округление чисел» (добавить в schet.css) */
+.ok-razbor { margin: 8px 0 4px; font-size: clamp(1.35rem, 6.5vw, 2rem); font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; overflow-wrap: anywhere; }
+.ok-cifry span, .ok-cifry mark { display: inline-block; padding: 1px 4px; margin: 0 1px; border-radius: 3px; }
+.ok-cifry .ok-sep { padding: 0 1px; margin: 0; }
+.ok-cel { background: #ffe27a; color: #121212; font-weight: 700; border: 1.5px solid #b38600; }
+.ok-resha { background: #ffd9e6; color: #8c004a; font-weight: 700; border: 1.5px solid #b30062; }
+.ok-otbr { color: #777; text-decoration: line-through; text-decoration-color: #b30062; }
+.ok-legenda { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 2px 0 10px; font-size: 0.9rem; align-items: center; }
+.ok-legenda mark, .ok-legenda span { padding: 1px 6px; border-radius: 3px; font-weight: 600; }
+.ok-pryamaya { margin: 10px 0 12px; padding: 8px 6px; background: #fff; border: 1.5px solid #d8d8d8; border-radius: 4px; }
+.ok-pryamaya svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.article .ok-tab { width: 100%; min-width: 0; table-layout: auto; font-size: 0.95rem; }
+.article .ok-tab th, .article .ok-tab td { padding: 6px 7px; word-break: normal; overflow-wrap: normal; }
+.article .ok-tab td:nth-child(2), .article .ok-tab th:nth-child(2) { text-align: center; width: 2.6em; white-space: nowrap; }
+.article .ok-tab td:nth-child(3), .article .ok-tab th:nth-child(3) { text-align: right; white-space: nowrap; font-weight: 700; }
+.article .ok-tab tr.ok-aktiv td { background: #fff3c9; font-weight: 700; }
+.ok-step { color: #595959; font-size: 0.85em; white-space: nowrap; }
+.ok-raz-tab td:first-child, .ok-raz-tab th:first-child { white-space: nowrap; }
+.ok-raz-tab td:last-child, .ok-raz-tab th:last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 420px) {
+  .article .ok-tab, .article .ok-raz-tab { font-size: 0.86rem; }
+  .article .ok-tab th, .article .ok-tab td, .article .ok-raz-tab th, .article .ok-raz-tab td { padding: 5px 5px; }
+  .ok-step { display: none; }
+}
+/* Стили страницы «Состав почвы» (добавляются в schet.css) */
+.pv-svg-razrez, .pv-svg-diag, .pv-svg-tri { display: block; width: 100%; max-width: 600px; height: auto; margin: 8px auto; }
+.pv-sloy-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+.article .pv-sloy-btns .btn { margin: 0; padding: 6px 10px; min-height: 40px; font-size: 0.92rem; }
+.pv-sloy-zag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
+.pv-kod { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 0.95rem; }
+.pv-warn { margin: 0 0 8px; padding: 8px 10px; border-left: 4px solid #c4183c; background: #fde4e9; color: #7a0e25; }
+.pv-safe { margin: 0 0 8px; padding: 6px 10px; border-left: 4px solid #1d7a37; background: #dff3e4; color: #124d23; }
+.pv-dokaz { margin: 8px 0 0; font-weight: 600; color: #121212; }
+.pv-tr-vopros { margin: 0; font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.35; }
+.pv-sloy:focus { outline: none; }
+.pv-sloy:focus-visible rect { stroke: #b30062; stroke-width: 3.5; }
+.pv-tabl { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.pv-tabl th, .pv-tabl td { padding: 7px 8px; border: 1px solid #d8d3c4; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: normal; }
+.pv-tabl th { background: #ffe27a; font-weight: 700; }
+.pv-tabl tbody tr:nth-child(even) td { background: #faf8f2; }
+@media (max-width: 420px) {
+  .pv-tabl { font-size: 0.84rem; }
+  .pv-tabl th, .pv-tabl td { padding: 5px 5px; }
+}
+/* Стили для страницы «Виды плодов растений» (приставка pl-) */
+.pl-shag { margin: 0 0 12px; }
+.pl-shag-q { margin: 0 0 6px; font-weight: 700; }
+.pl-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.article .pl-btn, .article .pl-chip { margin: 0; padding: 7px 12px; min-height: 42px; font-size: .96rem; }
+.pl-chip { background: #fffdf3; }
+.pl-res { display: grid; gap: 12px; align-items: start; }
+.pl-res-pic { display: flex; justify-content: center; background: #fff; border: 1.5px solid #e0dac7; border-radius: 6px; padding: 8px; }
+.pl-res-pic .pl-svg { width: 100%; max-width: 150px; height: auto; }
+.pl-res-body p { margin: 0 0 6px; }
+.pl-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; background: #ffe27a; color: #121212; font-size: .82rem; font-weight: 700; }
+.pl-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin: 12px 0; }
+.pl-card { margin: 0; padding: 8px; border: 1.5px solid #121212; border-radius: 6px; background: #fff; text-align: center; }
+.pl-card .pl-svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 auto 4px; }
+.pl-card figcaption { display: flex; flex-direction: column; gap: 2px; font-size: .9rem; line-height: 1.25; }
+.pl-card figcaption span { color: #4a4a4a; font-size: .82rem; }
+.pl-tr-q { font-size: 1.15rem; font-weight: 700; margin: 8px 0; }
+.pl-tab { width: 100%; border-collapse: collapse; }
+.pl-tab th, .pl-tab td { padding: 6px 8px; font-size: .94rem; line-height: 1.3; word-break: normal; overflow-wrap: normal; }
+@media (min-width: 640px) {
+  .pl-res { grid-template-columns: 168px 1fr; }
+}
+@media (max-width: 420px) {
+  .pl-tab th, .pl-tab td { padding: 5px 6px; font-size: .86rem; }
+}

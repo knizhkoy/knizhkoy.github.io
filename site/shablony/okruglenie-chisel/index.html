@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Округление чисел: правила и калькулятор | Книжкой</title>
+<meta name="description" content="Округлите целое число или десятичную дробь до миллионов или тысячных. Точный расчёт без ошибок, подсветка цифр, числовая прямая, тренажёр и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/okruglenie-chisel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/okruglenie-chisel/">
+<meta property="og:title" content="Округление чисел: правила и калькулятор">
+<meta property="og:description" content="Округлите целое число или десятичную дробь до миллионов или тысячных. Точный расчёт без ошибок, подсветка цифр, числовая прямая, тренажёр и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-okruglenie-chisel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Округление чисел: правила и калькулятор","item":"https://xn--f1adebcpk.xn--p1ai/shablony/okruglenie-chisel/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Округление чисел: правила и калькулятор</h1>
+
+  <p>Впишите целое число или десятичную дробь и выберите разряд. Страница сразу покажет точный ответ, выделит решающую цифру и нарисует числовую прямую.</p>
+
+  <p class="sk-formula">0–4 → оставляем, 5–9 → плюс 1</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">калькулятор</a>, <a href="#proverka">проверить себя</a>, <a href="#pravilo">правило за 3 шага</a>, <a href="#razryady">таблица разрядов</a>, <a href="#celye">целые числа</a>, <a href="#desyatichnye">десятичные дроби</a>, <a href="#devyatki">случай с девятками</a>, <a href="#prikidka">прикидка</a>, <a href="#izbytok">вверх и вниз</a>, <a href="#znak">знак ≈</a>, <a href="#oshibki">где ошибаются</a>, <a href="#listy">листы для печати</a>, <a href="#voprosy">вопросы</a>.</p>
+
+  <div id="okrug">
+  <h2 id="kalkulyator">Калькулятор округления чисел</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Число (до 15 цифр) <input id="ok-chislo" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="399,97" inputmode="decimal"></label><label>Округлить до <select id="ok-razryad"><option value="6">миллионы</option><option value="5">сотни тысяч</option><option value="4">десятки тысяч</option><option value="3">тысячи</option><option value="2">сотни</option><option value="1">десятки</option><option value="0">единицы</option><option value="-1" selected>десятые</option><option value="-2">сотые</option><option value="-3">тысячные</option></select></label></div>
+    <div class="sk-primery" id="ok-primery"><button type="button" class="btn" data-t="399,97|-1">399,97 до десятых</button><button type="button" class="btn" data-t="1,005|-2">1,005 до сотых</button><button type="button" class="btn" data-t="1 248|2">1 248 до сотен</button><button type="button" class="btn" data-t="−4,7|0">−4,7 до целых</button><button type="button" class="btn" data-t="4 850 600|5">4 850 600 до сотен тысяч</button></div>
+    <div id="ok-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+  <p><span class="hint">Поддерживаются запятая и точка, пробелы между разрядами и минус в начале.</span></p>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>В тренажёре 90 заданий: округление, выбор решающей цифры, проверка готовых ответов, прикидка и текстовые задачи.</p>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Что решаем <select id="ok-tr-nabor"><option value="vse" selected>Всё вперемешку</option><option value="okrugli">Округли до разряда</option><option value="resha">Какая цифра решает</option><option value="verno">Верно ли округлено</option><option value="prikidka">Прикинь ответ</option><option value="zadacha">Задачи (вверх и вниз)</option></select></label><label>Сколько заданий <select id="ok-tr-skolko"><option value="5" selected>5</option><option value="10">10</option><option value="15">15</option></select></label></div>
+    <p id="tr-schet" role="status"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+  </div>
+
+  <h2 id="pravilo">Правило округления за три шага</h2>
+  <ol>
+    <li>Найдите цифру того разряда, до которого нужно округлить число.</li>
+    <li>Посмотрите на следующую цифру справа: если там 0, 1, 2, 3 или 4 – оставьте цифру разряда без изменений; если 5, 6, 7, 8 или 9 – прибавьте к ней 1.</li>
+    <li>В целой части все цифры справа замените нулями, а в дробной – просто отбросьте.</li>
+  </ol>
+  <p>Калькулятор считает по строке цифр, поэтому дробь 1,005 до сотых даёт точный школьный результат: 1,005 ≈ 1,01.</p>
+
+  <h2 id="razryady">Таблица разрядов</h2>
+  <p>Названия разрядов идут по убыванию – от миллионов к тысячным. Запятая отделяет целую часть от дробной.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ok-raz-tab">
+    <thead><tr><th>Разряд</th><th>Единица разряда</th></tr></thead>
+    <tbody>
+      <tr><td>миллионы</td><td>1 000 000</td></tr>
+      <tr><td>сотни тысяч</td><td>100 000</td></tr>
+      <tr><td>десятки тысяч</td><td>10 000</td></tr>
+      <tr><td>тысячи</td><td>1 000</td></tr>
+      <tr><td>сотни</td><td>100</td></tr>
+      <tr><td>десятки</td><td>10</td></tr>
+      <tr><td>единицы</td><td>1</td></tr>
+      <tr><td>десятые</td><td>0,1</td></tr>
+      <tr><td>сотые</td><td>0,01</td></tr>
+      <tr><td>тысячные</td><td>0,001</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="celye">Округление целых чисел</h2>
+  <p>В натуральных и целых числах цифры справа от нужного разряда нельзя просто отбросить – их заменяют нулями, чтобы число не стало в десятки раз меньше.</p>
+  <p>Например, до тысяч: 2 840 ≈ 3 000 (после двойки стоит 8, значит прибавляем 1); 1 086 ≈ 1 000 (после единицы стоит 0, оставляем 1).</p>
+  <p>Для отрицательных чисел правило применяют к числу без минуса и возвращают знак: −4,7 ≈ −5.</p>
+
+  <h2 id="desyatichnye">Округление десятичных дробей</h2>
+  <p>В дробной части цифры после выбранного разряда отбрасывают. По правилу школьного учебника: 0,14 до десятых ≈ 0,1; 43,97865 до тысячных ≈ 43,979.</p>
+  <p>Если при округлении в нужном разряде дробной части получился нуль (например, 43,99 ≈ 44,0 до десятых), его обычно оставляют, чтобы показать точность.</p>
+
+  <h2 id="devyatki">Случай с девятками: 399,97</h2>
+  <p>Когда в нужном разряде стоит 9 и нужно прибавить 1, получается 10. На месте девятки пишут 0, а единицу переносят влево – и так, пока не закончится цепочка девяток.</p>
+  <p>Округлим 399,97 до десятых: справа от 9 стоит 7, значит прибавляем 1. Перенос проходит через все девятки: 399,97 ≈ 400,0. До целых будет 399,97 ≈ 400.</p>
+
+  <h2 id="prikidka">Прикидка результата</h2>
+  <p>Прикидка помогает быстро оценить ответ в уме и заметить грубую ошибку при счёте в столбик. Каждое число округляют до удобного разряда, затем выполняют действие:</p>
+  <p class="sk-formula">198 + 305 ≈ 200 + 300 = 500; 49 · 6 ≈ 50 · 6 = 300</p>
+  <p>Здесь приближённое значение отмечено знаком «≈», а точное равенство круглых чисел – знаком «=».</p>
+
+  <h2 id="izbytok">Когда округляют только вверх или только вниз</h2>
+  <p>Если округлённое число больше исходного, говорят, что округлили с избытком (вверх). Если меньше – с недостатком (вниз). В жизненных задачах выбор зависит от смысла:</p>
+  <ul>
+    <li><b>С избытком (вверх):</b> сколько автобусов, банок краски или упаковок нужно купить, чтобы хватило на всё. Для 52 учеников в автобусах по 20 мест: 52 : 20 = 2,6 → нужно 3 автобуса.</li>
+    <li><b>С недостатком (вниз):</b> сколько тетрадей можно купить или сколько полных банок получится. На 100 руб. по 32 руб.: 100 : 32 = 3,125 → хватит только на 3 тетради.</li>
+  </ul>
+
+  <h2 id="znak">Знак «≈» и точный знак «=»</h2>
+  <p>Точное число и результат вычисления без потери знаков всегда записывают через «=», например: 200 + 300 = 500.</p>
+  <p>Округлённое значение записывают через знак приближённого равенства «≈» (читается «приближённо равно»): 399,97 ≈ 400,0.</p>
+
+  <h2 id="oshibki">Где ошибаются: округление по цепочке</h2>
+  <ul>
+    <li><b>Округляют по шагам.</b> Нельзя делать так: 6,49 → 6,5 → 7 при округлении до целых. Смотрите сразу на первую цифру справа от единиц – это 4, значит 6,49 ≈ 6.</li>
+    <li><b>Забывают нули в целой части.</b> Пишут 2 840 ≈ 3 вместо 2 840 ≈ 3 000.</li>
+    <li><b>Не переносят единицу через девятки.</b> В 399,97 до десятых нельзя оставить 399,0 – верный ответ 400,0.</li>
+    <li><b>Путают «до десятков» и «до десятых».</b> Десятки стоят слева от запятой, а десятые – сразу справа.</li>
+  </ul>
+
+  <h2 id="listy">Листы для печати: округление чисел</h2>
+  <p>Шесть наборов формата А4: памятка, натуральные числа, десятичные дроби, числовая прямая, прикидка и текстовые задачи. К заданиям есть листы с ответами.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="okruglenie-chisel-pamyatka"><a href="okruglenie-chisel-pamyatka.pdf" download><img src="okruglenie-chisel-pamyatka.webp" width="480" height="679" alt="Памятка: правила округления чисел: правило за три шага, таблица разрядов и перенос девяток" loading="lazy"><span>Памятка с правилами и таблицей</span></a></li>
+    <li id="okruglenie-chisel-naturalnye"><a href="okruglenie-chisel-naturalnye.pdf" download><img src="okruglenie-chisel-naturalnye.webp" width="480" height="679" alt="Округли натуральные числа: задания: 16 примеров от десятков до миллионов и лист ответов" loading="lazy"><span>Округли натуральные числа, с ответами</span></a></li>
+    <li id="okruglenie-chisel-desyatichnye"><a href="okruglenie-chisel-desyatichnye.pdf" download><img src="okruglenie-chisel-desyatichnye.webp" width="480" height="679" alt="Округли десятичные дроби: задания: 16 примеров до целых, десятых, сотых и тысячных с ответами" loading="lazy"><span>Округли десятичные дроби, с ответами</span></a></li>
+    <li id="okruglenie-chisel-pryamaya"><a href="okruglenie-chisel-pryamaya.pdf" download><img src="okruglenie-chisel-pryamaya.webp" width="480" height="679" alt="Округление на числовой прямой: задания: шесть числовых шкал с делениями и ответами" loading="lazy"><span>Числовая прямая: 6 шкал с ответами</span></a></li>
+    <li id="okruglenie-chisel-prikidka"><a href="okruglenie-chisel-prikidka.pdf" download><img src="okruglenie-chisel-prikidka.webp" width="480" height="679" alt="Прикинь ответ: устный счёт с округлением: 14 выражений для прикидки и лист ответов" loading="lazy"><span>Прикинь ответ: 14 примеров с ответами</span></a></li>
+    <li id="okruglenie-chisel-zadachi"><a href="okruglenie-chisel-zadachi.pdf" download><img src="okruglenie-chisel-zadachi.webp" width="480" height="679" alt="Задачи на округление с избытком и недостатком: восемь задач про ряды, банки, лодки и покупки с ответами" loading="lazy"><span>Текстовые задачи с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Что делать, если справа от нужного разряда стоит ровно 5?</h3>
+  <p>По школьному правилу цифру разряда увеличивают на 1: например, 1,005 до сотых ≈ 1,01; 85 до десятков ≈ 90.</p>
+  <h3>Чем отличается округление с избытком от округления с недостатком?</h3>
+  <p>С избытком число становится больше исходного (4,3 → 5), с недостатком – меньше (4,8 → 4).</p>
+  <h3>Нужно ли писать нуль в конце после округления дроби?</h3>
+  <p>Если округляете 399,97 до десятых, запись 400,0 показывает, что точность сохранена именно до десятых.</p>
+  <h3>Как округлять отрицательные числа?</h3>
+  <p>В школе округляют число без знака минус по обычному правилу, а потом возвращают минус: −4,7 ≈ −5; −4,2 ≈ −4.</p>
+  <h3>Почему нельзя округлять по цепочке?</h3>
+  <p>Повторное округление накапливает ошибку: 6,49 ближе к 6, чем к 7, но при округлении через десятые ошибочно получается 7.</p>
+  <h3>В каком классе проходят округление чисел?</h3>
+  <p>Округление натуральных чисел начинают изучать в 5 классе, десятичных дробей – в 5–6 классе.</p>
+
+  <p>Рядом: <a href="../razryady-chisel/">разряды чисел</a>, <a href="../desyatichnye-drobi/">десятичные дроби</a>, <a href="../procenty/">проценты</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/okrug-stranica.js"></script>
+</body>
+</html>

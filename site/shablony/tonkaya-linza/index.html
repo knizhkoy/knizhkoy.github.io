@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тонкая линза: формула, построение и увеличение | Книжкой</title>
+<meta name="description" content="Формула тонкой линзы, правило знаков, оптическая сила и увеличение. Введите две величины – получите третью, чертёж лучей SVG и разбор задач. Тест и листы А4.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/tonkaya-linza/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/tonkaya-linza/">
+<meta property="og:title" content="Тонкая линза: формула, построение и увеличение">
+<meta property="og:description" content="Формула тонкой линзы, правило знаков, оптическая сила и увеличение. Введите две величины – получите третью, чертёж лучей SVG и разбор задач. Тест и листы А4.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-tonkaya-linza.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Тонкая линза: формула, построение изображений и увеличение","item":"https://xn--f1adebcpk.xn--p1ai/shablony/tonkaya-linza/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+  <h1>Тонкая линза: формула, построение изображений и увеличение</h1>
+
+  <p>Укажите две известные величины – страница сразу найдёт третью, оптическую силу, увеличение и построит чертёж хода лучей. Подходит для 8 и 11 класса.</p>
+
+  <p class="sk-formula">1/F = 1/d + 1/f ;&nbsp; D = 1/F ;&nbsp; Г = |f| : d = H : h</p>
+
+  <p>Сразу к нужному: <a href="#kalkulyator">посчитать</a>, <a href="#proverka">проверить себя</a>, <a href="#chto-eto">что такое линза</a>, <a href="#vidy">собирающая и рассеивающая</a>, <a href="#sila">фокус и сила</a>, <a href="#formula">формула и знаки</a>, <a href="#postroenie">три луча</a>, <a href="#sluchai">таблица случаев</a>, <a href="#primenenie">где применяют</a>, <a href="#zadachi">решённые задачи</a>, <a href="#listy">листы А4</a>, <a href="#voprosy">частые вопросы</a>.</p>
+
+  <div id="linza">
+  <h2 id="kalkulyator">Калькулятор тонкой линзы</h2>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Найти <select id="ln-chto"><option value="f" selected>расстояние до изображения f</option><option value="d">расстояние до предмета d</option><option value="F">фокусное расстояние F</option></select></label><label>Единицы <select id="ln-ed"><option value="cm" selected>см</option><option value="m">м</option><option value="mm">мм</option></select></label></div>
+    <div class="sk-tri" style="margin-top:10px"><label><span id="ln-na">Фокусное расстояние F, см</span> <input id="ln-a" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="10"></label><label><span id="ln-nb">Расстояние до предмета d, см</span> <input id="ln-b" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value="30"></label><label><span id="ln-nh">Высота предмета h (необяз.), см</span> <input id="ln-h" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" value=""></label></div>
+    <div class="sk-primery" id="ln-primery"></div>
+    <div id="ln-otvet" class="sostav-otvet" role="status"></div>
+  </div>
+
+  <h2 id="proverka">Проверьте себя</h2>
+  <p>Выберите тему и попробуйте ответить. После каждого ответа появится разбор.</p>
+  <div class="sostav">
+    <div class="sostav-vybor"><label>Тема <select id="tr-nabor"></select></label><label>Сколько <select id="tr-skolko"><option value="5">5</option><option value="10">10</option><option value="15">15</option></select></label></div>
+    <p id="tr-schet" role="status"></p>
+    <div id="tr-pole"></div>
+    <p id="tr-vopros"></p>
+    <div id="tr-varianty" role="group" aria-label="Варианты ответа"></div>
+    <p id="tr-otvet" role="status"></p>
+    <div id="tr-itog" class="sostav-otvet" hidden></div>
+    <p class="sostav-knopki" id="tr-knopki"></p>
+  </div>
+  </div>
+
+  <h2 id="chto-eto">Что такое тонкая линза</h2>
+  <p>Линза – это прозрачное тело, ограниченное двумя сферическими поверхностями. Чаще всего её делают из стекла или пластика.</p>
+  <p>Линзу называют тонкой, если её толщина намного меньше радиусов кривизны её поверхностей. Прямая, проходящая через центры обеих сфер, называется главной оптической осью. Точку посередине линзы называют оптическим центром O: луч через неё не меняет направления.</p>
+
+  <h2 id="vidy">Собирающая и рассеивающая линзы</h2>
+  <ul>
+    <li><b>Собирающая</b> – в середине толще, чем по краям (двояковыпуклая, плосковыпуклая). Параллельный пучок лучей после неё сходится в одной точке – главном фокусе.</li>
+    <li><b>Рассеивающая</b> – в середине тоньше, чем по краям (двояковогнутая, плосковогнутая). Параллельные лучи после неё расходятся, а их продолжения пересекаются в мнимом фокусе с той же стороны.</li>
+  </ul>
+
+  <h2 id="sila">Фокусное расстояние и оптическая сила</h2>
+  <p>Расстояние от оптического центра O до главного фокуса F называют фокусным расстоянием. Величина, обратная фокусному расстоянию в метрах, называется оптической силой линзы:</p>
+  <p class="sk-formula">D = 1/F ;&nbsp; [D] = дптр (диоптрия)</p>
+  <p>У собирающей линзы F > 0 и D > 0; у рассеивающей F < 0 и D < 0. Например, если F = 25 см = 0,25 м, то D = 1 : 0,25 = +4 дптр. Чем короче фокусное расстояние, тем сильнее линза преломляет лучи.</p>
+
+  <h2 id="formula">Формула тонкой линзы и правило знаков</h2>
+  <p class="sk-formula">1/F = 1/d + 1/f</p>
+  <p>Здесь F – фокусное расстояние линзы; d – расстояние от предмета до линзы; f – расстояние от линзы до изображения.</p>
+  <ul>
+    <li><b>F > 0</b> – собирающая линза; <b>F < 0</b> – рассеивающая.</li>
+    <li><b>f > 0</b> – действительное изображение (по другую сторону от линзы, его можно поймать на экран).</li>
+    <li><b>f < 0</b> – мнимое изображение (с той же стороны, что и предмет, видно только глазом через линзу).</li>
+    <li><b>d > 0</b> – для действительного предмета.</li>
+  </ul>
+
+  <h2 id="postroenie">Построение по трём лучам по шагам</h2>
+  <ol>
+    <li>Проведите главную оптическую ось, вертикальную линзу, отметьте оптический центр O, фокусы F и 2F с обеих сторон.</li>
+    <li>Поставьте предмет-стрелку перпендикулярно оси на нужном расстоянии d.</li>
+    <li><b>Первый луч</b> проведите от верхушки стрелки параллельно оси до линзы; после собирающей он идёт через дальний фокус F (после рассеивающей – так, что его продолжение идёт от ближнего фокуса).</li>
+    <li><b>Второй луч</b> проведите от верхушки через оптический центр O – он не преломляется.</li>
+    <li><b>Третий луч</b> направьте через ближний фокус F до линзы; после линзы он пойдёт параллельно оси. Для рассеивающей его направляют к дальнему фокусу.</li>
+    <li>Точка пересечения лучей (или их пунктирных продолжений) – верхушка изображения. Опустите перпендикуляр на ось.</li>
+  </ol>
+
+  <h2 id="sluchai">Таблица всех случаев</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets ln-tab">
+    <thead><tr><th>Случай</th><th>Вид</th><th>Размер</th></tr></thead>
+    <tbody>
+      <tr><td>d > 2F</td><td>действ., перев.</td><td>уменьш.</td></tr>
+      <tr><td>d = 2F</td><td>действ., перев.</td><td>равное</td></tr>
+      <tr><td>F < d < 2F</td><td>действ., перев.</td><td>увелич.</td></tr>
+      <tr><td>d = F</td><td>нет (лучи ∥)</td><td>–</td></tr>
+      <tr><td>d < F</td><td>мнимое, прямое</td><td>увелич.</td></tr>
+      <tr><td>Рассеив.</td><td>мнимое, прямое</td><td>уменьш.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Для собирающей линзы при d > F изображение действительное и перевёрнутое, а при d < F – мнимое и прямое. Рассеивающая линза всегда даёт мнимое, прямое, уменьшенное изображение.</p>
+
+  <h2 id="uvelichenie">Линейное увеличение линзы</h2>
+  <p class="sk-formula">Г = |f| : d = H : h</p>
+  <p>Здесь h – высота предмета, H – высота изображения. Если Г > 1, изображение увеличенное; при Г = 1 – в натуральную величину; при Г < 1 – уменьшенное. Например, если d = 20 см и f = 60 см, то Г = 60 : 20 = 3.</p>
+
+  <h2 id="primenenie">Где применяют тонкие линзы</h2>
+  <ul>
+    <li><b>Лупа</b> – собирающая линза; предмет держат ближе фокуса (d < F), поэтому видно прямое увеличенное изображение.</li>
+    <li><b>Глаз</b> – хрусталик работает как собирающая линза с переменным фокусом. На сетчатке получается действительное, перевёрнутое, уменьшенное изображение.</li>
+    <li><b>Фотоаппарат</b> – даёт действительное, перевёрнутое, уменьшенное изображение на матрице (d > 2F).</li>
+    <li><b>Очки</b> – при близорукости используют рассеивающие линзы (D < 0), при дальнозоркости – собирающие (D > 0).</li>
+  </ul>
+
+  <h2 id="zadachi">Решённые задачи</h2>
+  <p><b>Задача 1.</b> Собирающая линза имеет F = 10 см. Коля поставил предмет в 30 см от неё. Найдите f, D и Г.<br>Решение: 1/f = 1/10 − 1/30 = 2/30 = 1/15 → f = 15 см. D = 1 : 0,1 = +10 дптр. Г = 15 : 30 = 0,5. Изображение действительное, перевёрнутое, уменьшенное.</p>
+  <p><b>Задача 2.</b> Оля рассматривает марку через лупу с F = 10 см, держа её в 5 см от линзы. Где изображение?<br>Решение: 1/f = 1/10 − 1/5 = −1/10 → f = −10 см. Г = |−10| : 5 = 2. Изображение мнимое, прямое, увеличенное вдвое.</p>
+  <p><b>Задача 3.</b> Рассеивающая линза имеет F = −15 см, предмет стоит на d = 30 см. Найдите f.<br>Решение: 1/f = 1/(−15) − 1/30 = −3/30 = −1/10 → f = −10 см. Г = |−10| : 30 ≈ 0,33. Изображение мнимое, прямое, уменьшенное.</p>
+
+  <h2 id="oshibki">Где часто ошибаются</h2>
+  <ul>
+    <li>Забывают знак минус у рассеивающей линзы (F < 0) или у мнимого изображения (f < 0).</li>
+    <li>Считают оптическую силу в сантиметрах вместо метров: для F = 20 см получают D = 1 : 20 вместо D = 1 : 0,2 = +5 дптр.</li>
+    <li>Считают, что 1/F = 1/d + 1/f можно просто перевернуть как F = d + f. Сначала складывают дроби, и только потом переворачивают результат.</li>
+    <li>Забывают перевести все расстояния (F, d, f) в одни и те же единицы перед подстановкой.</li>
+  </ul>
+
+  <h2 id="listy">Листы А4 для печати</h2>
+  <p>Шесть наборов с формулами, чертежами, пустыми сетками и задачами. К заданиям приложены ответы.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="tonkaya-linza-pamyatka"><a href="tonkaya-linza-pamyatka.pdf" download><img src="tonkaya-linza-pamyatka.webp" width="480" height="679" alt="Памятка: формула тонкой линзы и знаки: формула тонкой линзы, оптическая сила, увеличение, три луча" loading="lazy"><span>Памятка с формулами</span></a></li>
+    <li id="tonkaya-linza-plakat"><a href="tonkaya-linza-plakat.pdf" download><img src="tonkaya-linza-plakat.webp" width="480" height="679" alt="Плакат: пять случаев собирающей и рассеивающая линза: шесть чертежей хода лучей в тонкой линзе с подписями" loading="lazy"><span>Плакат шести случаев</span></a></li>
+    <li id="tonkaya-linza-postroy"><a href="tonkaya-linza-postroy.pdf" download><img src="tonkaya-linza-postroy.webp" width="480" height="679" alt="Построй изображение в линзе по клеткам: пустые сетки с линзой и предметом для построения лучей и ответы" loading="lazy"><span>Построение по клеткам, с ответами</span></a></li>
+    <li id="tonkaya-linza-zadachi"><a href="tonkaya-linza-zadachi.pdf" download><img src="tonkaya-linza-zadachi.webp" width="480" height="679" alt="Задачи на формулу тонкой линзы: восемь задач на нахождение F, d и f с подробными ответами" loading="lazy"><span>Задачи на формулу, с ответами</span></a></li>
+    <li id="tonkaya-linza-sila-uv"><a href="tonkaya-linza-sila-uv.pdf" download><img src="tonkaya-linza-sila-uv.webp" width="480" height="679" alt="Оптическая сила линзы и увеличение: таблица: десять строк с фокусным расстоянием в см, мм и м, найти D и тип линзы" loading="lazy"><span>Сила D и увеличение Г, с ответами</span></a></li>
+    <li id="tonkaya-linza-opredeli"><a href="tonkaya-linza-opredeli.pdf" download><img src="tonkaya-linza-opredeli.webp" width="480" height="679" alt="Определи изображение в линзе: таблица десяти случаев: действительное или мнимое, прямое или перевёрнутое, размер" loading="lazy"><span>Таблица случаев с ответами</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>В каком классе проходят формулу тонкой линзы?</h3>
+  <p>Первое знакомство с линзами, построением изображений и оптической силой проходит в 8 классе; подробно с формулой и задачами работают в 11 классе.</p>
+  <h3>Почему при d = F изображения нет?</h3>
+  <p>Подстановка d = F даёт 1/f = 1/F − 1/F = 0. Преломлённые лучи выходят параллельным пучком и не пересекаются.</p>
+  <h3>Можно ли получить мнимое изображение на экране?</h3>
+  <p>Нет. Мнимое изображение образуется пересечением продолжений расходящихся лучей, его видно только глазом через линзу.</p>
+  <h3>Как найти D, если фокусное расстояние дано в сантиметрах?</h3>
+  <p>Разделите F на 100, чтобы получить метры, а затем найдите D = 1/F. Например, 50 см = 0,5 м → D = +2 дптр.</p>
+  <h3>Сколько лучей достаточно построить?</h3>
+  <p>Минимум два – их пересечение определяет положение точки изображения. Третий луч рисуют для проверки.</p>
+  <h3>Какие очки нужны при близорукости?</h3>
+  <p>Рассеивающие линзы с отрицательной оптической силой (D < 0). Они слегка разводят лучи, чтобы те сходились ровно на сетчатке.</p>
+
+  <p>Рядом: <a href="../prelomlenie-sveta/">преломление света</a>, <a href="../stroenie-glaza/">строение глаза</a>, <a href="../formuly-po-fizike/">формулы по физике</a>.</p>
+
+  <div class="cta">
+    <p>Пригодилось? Отправьте страницу однокласснику.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/linza-stranica.js"></script>
+</body>
+</html>

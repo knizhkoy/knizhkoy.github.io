@@ -1,0 +1,20 @@
+/* Стили страницы «Состав почвы» (добавляются в schet.css) */
+.pv-svg-razrez, .pv-svg-diag, .pv-svg-tri { display: block; width: 100%; max-width: 600px; height: auto; margin: 8px auto; }
+.pv-sloy-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+.article .pv-sloy-btns .btn { margin: 0; padding: 6px 10px; min-height: 40px; font-size: 0.92rem; }
+.pv-sloy-zag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
+.pv-kod { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 0.95rem; }
+.pv-warn { margin: 0 0 8px; padding: 8px 10px; border-left: 4px solid #c4183c; background: #fde4e9; color: #7a0e25; }
+.pv-safe { margin: 0 0 8px; padding: 6px 10px; border-left: 4px solid #1d7a37; background: #dff3e4; color: #124d23; }
+.pv-dokaz { margin: 8px 0 0; font-weight: 600; color: #121212; }
+.pv-tr-vopros { margin: 0; font-size: 1.15rem; font-weight: 700; text-align: center; line-height: 1.35; }
+.pv-sloy:focus { outline: none; }
+.pv-sloy:focus-visible rect { stroke: #b30062; stroke-width: 3.5; }
+.pv-tabl { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.pv-tabl th, .pv-tabl td { padding: 7px 8px; border: 1px solid #d8d3c4; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: normal; }
+.pv-tabl th { background: #ffe27a; font-weight: 700; }
+.pv-tabl tbody tr:nth-child(even) td { background: #faf8f2; }
+@media (max-width: 420px) {
+  .pv-tabl { font-size: 0.84rem; }
+  .pv-tabl th, .pv-tabl td { padding: 5px 5px; }
+}

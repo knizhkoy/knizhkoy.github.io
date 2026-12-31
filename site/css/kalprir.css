@@ -1,0 +1,15 @@
+#kalprir:not([data-gotovo]) { min-height: 460px; }
+#kalprir .kp-controls { grid-template-columns: repeat(auto-fit,minmax(min(100%,136px),1fr)); }
+#kalprir .kp-controls label { min-width: 0; }
+#kalprir select, #kalprir button { min-height: 44px; max-width: 100%; }
+#kalprir #kp-itog { overflow-wrap: anywhere; font-weight: 600; }
+#kalprir .kp-preview { width: 100%; max-width: 600px; margin: 12px auto 0; }
+#kalprir .kp-preview svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--soft-line); box-sizing: border-box; font-family: 'PT Sans',Arial,sans-serif; }
+.article .kp-symbols { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,136px),1fr)); gap: 12px; }
+.article .kp-symbols figure { margin: 0; text-align: center; min-width: 0; }
+.article .kp-symbols svg { display: block; width: 76px; max-width: 100%; margin: 0 auto; height: auto; }
+.article .kp-wrap { overflow-x: auto; }
+.article .kp-table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+@font-face { font-family: KPPT; src: url('../fonts/PTSans-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: KPPT; src: url('../fonts/PTSans-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+#kalprir .kp-preview svg { font-family: KPPT,'PT Sans',Arial,sans-serif; }
