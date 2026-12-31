@@ -48,7 +48,9 @@ const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'mate
   'korni-s-cheredovaniem', 'parnye-soglasnye', 'piramida-iz-bumagi', 'rabochie-listy-po-chteniyu-2-klass', 'rabochie-listy-po-chteniyu-3-klass', 'rabochie-listy-po-chteniyu-4-klass', 'razvertka-prizmy', 'risunok-moya-semya', 'risunok-na-den-rozhdeniya', 'shablon-kozy',
   'skazka-gusi-lebedi', 'skazka-kolobok', 'skazka-kurochka-ryaba', 'skazka-lisa-i-zhuravl', 'skazka-repka', 'skazka-teremok', 'skazka-tri-medvedya', 'skazka-volk-i-semero-kozlyat', 'skazka-zayushkina-izbushka', 'skazka-zimovye-zverey',
   'sochineniya-2-klass', 'sochineniya-3-klass', 'sochineniya-4-klass', 'soyuzy', 'teorema-vieta', 'testy-po-okruzhayushchemu-miru-2-klass', 'testy-po-okruzhayushchemu-miru-3-klass', 'testy-po-okruzhayushchemu-miru-4-klass', 'uravneniya', 'vpr-po-angliyskomu-yazyku',
-  'vytynanki-vesna', 'zadachi-1-klass', 'zadachi-2-klass', 'zadachi-3-klass', 'zadachi-4-klass', 'zadachi-5-klass', 'zadachi-6-klass'];
+  'vytynanki-vesna', 'zadachi-1-klass', 'zadachi-2-klass', 'zadachi-3-klass', 'zadachi-4-klass', 'zadachi-5-klass', 'zadachi-6-klass',
+  'skazka-carevna-lyagushka', 'skazka-kasha-iz-topora', 'skazka-kot-i-lisa', 'skazka-lisa-i-volk', 'skazka-lisichka-so-skalochkoy', 'skazka-morozko', 'skazka-petushok-i-bobovoe-zernyshko', 'skazka-po-shchuchemu-veleniyu', 'skazka-u-straha-glaza-veliki', 'skazka-vershki-i-koreshki',
+  'podgotovka-k-shkole'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

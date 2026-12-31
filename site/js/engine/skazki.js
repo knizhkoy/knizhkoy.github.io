@@ -8,14 +8,20 @@ import zhuravl from './skazki-temy/lisa-i-zhuravl.js';
 import zimovye from './skazki-temy/zimovye-zverey.js';
 import gusi from './skazki-temy/gusi-lebedi.js';
 import medvedi from './skazki-temy/tri-medvedya.js';
-export const SKAZKI=[kolobok,repka,teremok,kurochka,zayushkina,kozlyata,zhuravl,zimovye,gusi,medvedi];
+import skalochka from './skazki-temy/skalochka.js';
+import petushok from './skazki-temy/petushok.js';
+import morozko from './skazki-temy/morozko.js';
+import carevnaLyagushka from './skazki-temy/carevna-lyagushka.js';
+import poShchuchemu from './skazki-temy/po-shchuchemu.js';
+import kashaIzTopora from './skazki-temy/kasha-iz-topora.js';
+import lisaIVolk from './skazki-temy/lisa-i-volk.js';
+import kotILisa from './skazki-temy/kot-i-lisa.js';
+import vershki from './skazki-temy/vershki.js';
+import uStraha from './skazki-temy/u-straha.js';
+export * from './skazki-pomosch.js';
+export const SKAZKI=[kolobok,repka,teremok,kurochka,zayushkina,kozlyata,zhuravl,zimovye,gusi,medvedi,skalochka,petushok,morozko,carevnaLyagushka,poShchuchemu,kashaIzTopora,lisaIVolk,kotILisa,vershki,uStraha];
 export const PAGES=Object.fromEntries(SKAZKI.map(d=>[d.folder,d.name]));
 export const skazka=id=>SKAZKI.find(d=>d.id===id||d.folder===id);
-export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const kart=(d,num,bw=false,print=false)=>d.prefix+(bw?'-k':'-')+num+(print?'.jpg':bw?'.png':'.webp');
-export const proverit=(q,i)=>Number.isInteger(i)&&q.answer===i;
-export const bukva=i=>'АБВ'[i];
-export const voice=voices=>voices.find(v=>/^ru(?:[-_]|$)/i.test(v.lang)&&v.localService!==false);
 export const LISTY=[
  ['knizhka','Цветная книжка-малышка','8 страниц на одном А4'],
  ['raskraska','Книжка для раскрашивания','8 страниц с контурами'],

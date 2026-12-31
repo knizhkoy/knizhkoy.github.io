@@ -7,6 +7,16 @@ import {shirina} from '../site/js/engine/shirina.js';
 import {init} from '../site/js/skazki-stranica.js';
 import {nabor} from '../scripts/lib/skazki-listy.mjs';
 const expected={
+  "skalochka": [ "Скалочку", "Под лавочку", "Сожгла в печке", "Индюшечку", "Девочку", "Плач в мешке", "Спеть песенку", "Собака" ],
+  "petushok": [ "Бобовым зёрнышком", "Хозяйка", "Сена", "Косцам", "Топить печь", "Угли", "Маслице", "По зёрнышку" ],
+  "morozko": [ "Две", "Под сосной", "Ласково", "Шубу и короб", "Собачка", "За подарками", "Горсть снега", "Обогрела их" ],
+  "carevna-lyagushka": [ "В болото", "Испечь хлеб", "Утро вечера мудренее", "Озеро", "Белой лебедью", "Клубочек", "Медведь", "Щука" ],
+  "po-shchuchemu": [ "На печи", "Щуку", "Вёдра", "В лес", "На печке", "В бочку", "Дворец", "Царь помирился с ними" ],
+  "kasha-iz-topora": [ "Из похода", "«Повесь на гвоздик»", "Топор", "Крупы", "В ней крупа и масло", "Хлеб и соль", "Он не уварился", "Скупой" ],
+  "lisa-i-volk": [ "Рыбу", "Воротником на шубу", "На реку", "Хвостом", "«Мёрзни, волчий хвост!»", "Женщины", "В тесте", "Волк лису" ],
+  "kot-i-lisa": [ "На чердаке избушки", "Бурмистром", "Рыбу", "Зайца", "Под листьями", "«Мало, мало!»", "За мышь", "Испугался кота" ],
+  "vershki": [ "Репу", "Ботву", "Сладкой", "Корешки", "Пшеницу", "В колосьях", "Пироги", "В лес" ],
+  "u-straha": [ "С напёрсток", "По воду", "Заяц", "Яблоко", "Медведя", "За печку", "Котом", "Охотников" ],
   "kolobok": [
     "Из муки и сметаны",
     "С окна",
@@ -108,18 +118,18 @@ const expected={
     "Через открытое окно"
   ]
 };
-test('10 сказок, полные тексты, 8 страниц, уникальные абзацы',()=>{
- assert.equal(SKAZKI.length,10);assert.equal(new Set(SKAZKI.map(d=>d.folder)).size,10);
+test('20 сказок, полные тексты, 8 страниц, уникальные абзацы',()=>{
+ assert.equal(SKAZKI.length,20);assert.equal(new Set(SKAZKI.map(d=>d.folder)).size,20);
  const paragraphs=SKAZKI.flatMap(d=>d.text);
  assert.equal(new Set(paragraphs).size,paragraphs.length);
  for(const d of SKAZKI){assert.equal(skazka(d.folder),d);assert.equal(d.book.length,8);assert.equal(d.pageImages.length,8);assert.equal(d.sceneLabels.length,9);assert.equal(d.theatre.length,6);assert.equal(d.questions.length,6);assert(d.words.length>=5);assert(d.faq.length>=6&&d.faq.length<=8);assert(d.plan.length>=5);assert(d.source.length>20);assert(d.title.length+10<=65);assert(d.description.length>=140&&d.description.length<=175);for(const row of [...d.questions,...d.words,...d.faq])assert(row.length===2&&row.every(Boolean),d.id+JSON.stringify(row));}
 });
-test('80 заданий, ключ по исходному тексту, три различающихся варианта',()=>{
+test('160 заданий, ключ по исходному тексту, три различающихся варианта',()=>{
  for(const d of SKAZKI){assert.equal(d.quiz.length,8);const count=[0,0,0];for(const [i,q] of d.quiz.entries()){
   assert(q.q.length<=110&&q.why);assert.equal(q.options.length,3);assert.equal(new Set(q.options).size,3);assert.equal(q.options[q.answer],expected[d.id][i]);assert.equal(q.options.filter((_,j)=>proverit(q,j)).length,1);assert(!proverit(q,-1));count[q.answer]++;
  }assert(count.every(n=>n>=2&&n<=3),d.id+': '+count);}
 });
-test('девять сцен и 270 файлов рисунков, каждый меньше 300 КБ',()=>{
+test('девять сцен и 540 файлов рисунков, каждый меньше 300 КБ',()=>{
  for(const d of SKAZKI){assert.deepEqual(d.order.slice().sort((a,b)=>a-b),[1,2,3,4,5,6,7,8,9]);for(let i=1;i<=9;i++)for(const f of [kart(d,i),kart(d,i,false,true),kart(d,i,true,true)]){
   const file=new URL((f.endsWith('.jpg')?'../scripts/skazki-kart/':'../site/shablony/'+d.folder+'/kart/')+f,import.meta.url);
   assert(statSync(file).size<300000,file.pathname);
@@ -154,13 +164,13 @@ function check(parts,w,h,label,book=false){
  const relevant=parts.filter(p=>['text','img'].includes(p.type));
  for(let i=0;i<relevant.length;i++)for(let j=i+1;j<relevant.length;j++)assert(!intersects(bounds(relevant[i]),bounds(relevant[j])),label+' пересечение '+JSON.stringify([relevant[i],relevant[j]]));
 }
-test('91 лист: расчёт границ и отсутствие наложений текста и рисунков',()=>{
+test('181 лист: расчёт границ и отсутствие наложений текста и рисунков',()=>{
  let n=0;const seen=new Set();
  for(const d of [null,...SKAZKI])for(const [t] of d?LISTY:[LISTY[2]])for(const s of listySkazki(d,t)){
   n++;check(s.parts,s.w,s.h,(d?.id||'skazki')+' '+t);
   const v=svgSkazki(s,f=>f);assert(v.startsWith('<svg'));assert(!v.includes('NaN'));assert(!seen.has(v));seen.add(v);
  }
- assert.equal(n,91);
+ assert.equal(n,181);
 });
 test('лист ответов совпадает по условиям и выделяет ровно верные ответы',()=>{
  for(const d of SKAZKI){const [a,b]=listySkazki(d,'test');assert.equal(a.parts.length,b.parts.length);
@@ -202,9 +212,9 @@ test('действия посетителя: возраст и полный те
  globalThis.document={getElementById:k=>nodes[k],body:{},querySelectorAll:()=>[],addEventListener(){}};
  globalThis.window={addEventListener(){}};
  try{
-  const cards=SKAZKI.map(d=>new El({skCard:d.id}));const root=new El();root.querySelector=s=>nodes[s.slice(1)];root.querySelectorAll=()=>cards;init(root);
-  assert.equal(nodes['skazki-count'].textContent,'10 сказок');nodes['sk-age'].value='2';nodes['sk-age'].listeners.change();assert.equal(nodes['skazki-count'].textContent,'2 сказки');assert.equal(cards.filter(c=>!c.hidden).length,2);
-  const r=new El({skazka:'kolobok'});r.querySelector=s=>nodes[s.slice(1)];init(r);assert.equal(r.dataset.gotovo,'1');
+  const cards=SKAZKI.map(d=>new El({skCard:d.id,ot:d.age.match(/^\d+/)[0],do:d.age.match(/^\d+[–-](\d+)/)[1]}));const root=new El();root.querySelector=s=>nodes[s.slice(1)];root.querySelectorAll=()=>cards;init(root);
+  assert.equal(nodes['skazki-count'].textContent,'20 сказок');nodes['sk-age'].value='2';nodes['sk-age'].listeners.change();assert.equal(nodes['skazki-count'].textContent,'2 сказки');assert.equal(cards.filter(c=>!c.hidden).length,2);
+  const r=new El({skazka:'kolobok'});r.querySelector=s=>nodes[s.slice(1)];init(r,SKAZKI[0]);assert.equal(r.dataset.gotovo,'1');
   assert.equal(nodes['tr-schet'].textContent,'Задание 1 из 8');assert(nodes['sk-read'].disabled);const d=SKAZKI[0];
   for(let i=0;i<8;i++){nodes['tr-varianty'].click('v',String(d.quiz[i].answer));assert(nodes['tr-otvet'].textContent.includes('Верно'));nodes['tr-knopki'].click('k','dalshe');}
   assert.equal(nodes['tr-schet'].textContent,'Готово: без ошибок 8 из 8');

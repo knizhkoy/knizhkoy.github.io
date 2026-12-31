@@ -1,17 +1,17 @@
-import {SKAZKI,skazka,esc,kart,proverit,bukva,voice} from './engine/skazki.js';
+import {esc,proverit,bukva,voice} from './engine/skazki-pomosch.js';
 import {trenazher} from './engine/trenazher.js';
 
-export function init(root=document.getElementById('skazki')){
+// d – данные одной сказки; без них это общая страница с выбором по возрасту.
+export function init(root,d){
  if(!root||root.dataset.gotovo)return;
  let started=false;
  function play(){if(started)return;started=true;import('./stats.js').then(({goal})=>goal('play',{igra:'skazki'})).catch(()=>{});}
- const d=skazka(root.dataset.skazka);
  if(!d){
   const age=root.querySelector('#sk-age'),count=root.querySelector('#skazki-count');
   function filter(){
    const value=Number(age.value);let n=0;
    root.querySelectorAll('[data-sk-card]').forEach(el=>{
-    const story=skazka(el.dataset.skCard),min=Number(story.age.match(/^\d+/)[0]),max=Number(story.age.match(/^\d+[–-](\d+)/)[1]);
+    const min=Number(el.dataset.ot),max=Number(el.dataset.do);
     el.hidden=!!value&&(value<min||value>max);
     if(!el.hidden)n++;
    });
@@ -55,4 +55,7 @@ export function init(root=document.getElementById('skazki')){
  }
  root.dataset.gotovo='1';
 }
-if(typeof document!=='undefined')init();
+if(typeof document!=='undefined'){
+ const root=document.getElementById('skazki'),id=root?.dataset.skazka;
+ if(id)import('./engine/skazki-temy/'+id+'.js').then(m=>init(root,m.default));else init(root);
+}
