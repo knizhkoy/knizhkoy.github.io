@@ -1,0 +1,25 @@
+
+#kuprin .kuprin-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#kuprin .kuprin-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#kuprin button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#kuprin .kuprin-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#kuprin .kuprin-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#kuprin .kuprin-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#kuprin .kuprin-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#kuprin .kuprin-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#kuprin .kuprin-settings label {display:flex;flex-direction:column;flex:1 1 230px;min-width:0;max-width:100%;}
+#kuprin .kuprin-settings select {width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#kuprin textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#kuprin [hidden] {display:none !important;}
+#kuprin .kuprin-question p[data-vopros] {font-weight:700;}
+#kuprin .kuprin-question details {margin-top:10px;}
+.article details.kuprin-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#kuprin .kuprin-answer:not([open]) > :not(summary) {display:none;}
+#kuprin #kuprin-reset, #kuprin #kuprin-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#kuprin .kuprin-reading .btn {min-height:44px;}
+#kuprin .sk-shirokaya {overflow:auto;max-width:100%;}
+#kuprin .sk-shirokaya table {min-width:520px;word-break:normal;}
+#kuprin ul.pics.tituly {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:0;}
+#kuprin ul.pics.tituly li {min-width:0;height:auto;list-style:none;}
+#kuprin ul.pics.tituly li a {display:flex;flex-direction:column;height:auto;min-width:0;}
+#kuprin ul.pics.tituly li img {width:100%;height:auto;max-width:100%;aspect-ratio:480 / 679;object-fit:contain;}

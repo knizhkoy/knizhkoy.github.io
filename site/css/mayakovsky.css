@@ -1,0 +1,25 @@
+
+#mayakovsky .mayakovsky-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#mayakovsky .mayakovsky-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#mayakovsky button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#mayakovsky .mayakovsky-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#mayakovsky .mayakovsky-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#mayakovsky .mayakovsky-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#mayakovsky .mayakovsky-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#mayakovsky .mayakovsky-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#mayakovsky .mayakovsky-settings label {display:flex;flex-direction:column;flex:1 1 230px;min-width:0;max-width:100%;}
+#mayakovsky .mayakovsky-settings select {width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#mayakovsky textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#mayakovsky [hidden] {display:none !important;}
+#mayakovsky .mayakovsky-question p[data-vopros] {font-weight:700;}
+#mayakovsky .mayakovsky-question details {margin-top:10px;}
+.article details.mayakovsky-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#mayakovsky .mayakovsky-answer:not([open]) > :not(summary) {display:none;}
+#mayakovsky #mayakovsky-reset, #mayakovsky #mayakovsky-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#mayakovsky .mayakovsky-reading .btn {min-height:44px;}
+#mayakovsky .sk-shirokaya {overflow:auto;max-width:100%;}
+#mayakovsky .sk-shirokaya table {min-width:520px;word-break:normal;}
+#mayakovsky ul.pics.tituly {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:0;}
+#mayakovsky ul.pics.tituly li {min-width:0;height:auto;list-style:none;}
+#mayakovsky ul.pics.tituly li a {display:flex;flex-direction:column;height:auto;min-width:0;}
+#mayakovsky ul.pics.tituly li img {width:100%;height:auto;max-width:100%;aspect-ratio:480 / 679;object-fit:contain;}

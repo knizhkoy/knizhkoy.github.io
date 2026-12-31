@@ -1,0 +1,25 @@
+
+#ostrovsky .ostrovsky-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#ostrovsky .ostrovsky-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#ostrovsky button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#ostrovsky .ostrovsky-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#ostrovsky .ostrovsky-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#ostrovsky .ostrovsky-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#ostrovsky .ostrovsky-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#ostrovsky .ostrovsky-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#ostrovsky .ostrovsky-settings label {display:flex;flex-direction:column;flex:1 1 230px;min-width:0;max-width:100%;}
+#ostrovsky .ostrovsky-settings select {width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#ostrovsky textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#ostrovsky [hidden] {display:none !important;}
+#ostrovsky .ostrovsky-question p[data-vopros] {font-weight:700;}
+#ostrovsky .ostrovsky-question details {margin-top:10px;}
+.article details.ostrovsky-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#ostrovsky .ostrovsky-answer:not([open]) > :not(summary) {display:none;}
+#ostrovsky #ostrovsky-reset, #ostrovsky #ostrovsky-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#ostrovsky .ostrovsky-reading .btn {min-height:44px;}
+#ostrovsky .sk-shirokaya {overflow:auto;max-width:100%;}
+#ostrovsky .sk-shirokaya table {min-width:520px;word-break:normal;}
+#ostrovsky ul.pics.tituly {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:0;}
+#ostrovsky ul.pics.tituly li {min-width:0;height:auto;list-style:none;}
+#ostrovsky ul.pics.tituly li a {display:flex;flex-direction:column;height:auto;min-width:0;}
+#ostrovsky ul.pics.tituly li img {width:100%;height:auto;max-width:100%;aspect-ratio:480 / 679;object-fit:contain;}
