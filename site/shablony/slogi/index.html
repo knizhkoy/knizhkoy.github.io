@@ -31,6 +31,14 @@
 <script type="module" src="../../js/stats.js"></script>
 <script type="module" src="../../js/pwa.js"></script>
 <!-- /head-extras -->
+<style>
+#slogi-practice details {margin:10px 0;border:1px solid #b8b8b8;border-radius:8px;padding:8px 12px;background:#fff}
+#slogi-practice summary {min-height:44px;padding:10px 0;cursor:pointer;font-weight:700;box-sizing:border-box}
+#slogi-practice .sp-cards {list-style:none;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px}
+#slogi-practice .sp-cards.sp-words li {flex:1 1 120px;white-space:nowrap}
+#slogi-practice .sp-cards li {margin:0;padding:10px 0;min-width:0;flex:1 1 64px;box-sizing:border-box;border:1px solid #b8b8b8;border-radius:6px;text-align:center;font-family:Arial,sans-serif;font-size:30px;line-height:1.25;font-weight:700;color:#121212}
+#slogi-practice .sp-cards b {color:#a82020}
+</style>
 </head>
 <body>
 <header class="top">
@@ -55,6 +63,8 @@
   <h1>Читаем по слогам: таблица, карточки и листы</h1>
   <p>Для 5–7 лет, когда буквы уже знакомы. Буквы крупные печатные, гласные красные. Нажмите на картинку, и лист скачается. Бесплатно и без регистрации.</p>
 
+  <p><a href="#tablica">Таблица для печати</a> · <a href="#slogi-practice">Читать с экрана</a> · <a href="#bukvy">Листы по буквам</a></p>
+
   <h2 id="tablica">Таблица и карточки</h2>
   <!-- kletki:obshchie -->
   <ul class="pics">
@@ -63,6 +73,66 @@
     <li><a href="../../pdf/slogi/slogi-kartochki.pdf" download><img src="slogi-kartochki.webp" width="320" height="320" alt="Слоги: карточки для вырезания" loading="lazy"><span>Карточки: 120 штук</span></a></li>
   </ul>
   <!-- /kletki:obshchie -->
+
+  <section id="slogi-practice" aria-labelledby="slogi-practice-title">
+    <h2 id="slogi-practice-title">Читаем слоги с экрана</h2>
+    <p>Нет принтера? Откройте один набор и показывайте слоги по очереди. Попросите ребёнка читать их слитно, не называя буквы по отдельности.</p>
+    <details>
+      <summary>1. Прямые слоги – согласный, затем гласный</summary>
+      <p>Прочитай слитно. Гласные выделены цветом.</p>
+      <ul class="sp-cards">
+        <li>М<b>У</b></li>
+        <li>С<b>А</b></li>
+        <li>Н<b>О</b></li>
+        <li>Л<b>Ы</b></li>
+        <li>Р<b>О</b></li>
+        <li>М<b>А</b></li>
+        <li>С<b>У</b></li>
+        <li>Л<b>А</b></li>
+        <li>Н<b>Ы</b></li>
+        <li>Р<b>У</b></li>
+        <li>М<b>О</b></li>
+        <li>Н<b>А</b></li>
+      </ul>
+    </details>
+    <details>
+      <summary>2. Обратные слоги – гласный, затем согласный</summary>
+      <p>Начни с гласного и без паузы добавь согласный.</p>
+      <ul class="sp-cards">
+        <li><b>А</b>М</li>
+        <li><b>О</b>Н</li>
+        <li><b>У</b>С</li>
+        <li><b>А</b>Р</li>
+        <li><b>У</b>Л</li>
+        <li><b>О</b>М</li>
+        <li><b>А</b>Н</li>
+        <li><b>У</b>Р</li>
+        <li><b>О</b>С</li>
+        <li><b>У</b>М</li>
+        <li><b>О</b>Л</li>
+        <li><b>А</b>С</li>
+      </ul>
+    </details>
+    <details>
+      <summary>3. Первые слова – два слога</summary>
+      <p>Прочитай слово по слогам, затем целиком.</p>
+      <ul class="sp-cards sp-words">
+        <li>Н<b>О</b>-Р<b>А</b></li>
+        <li>Л<b>У</b>-Н<b>А</b></li>
+        <li>С<b>А</b>-Н<b>И</b></li>
+        <li>М<b>О</b>-Р<b>Е</b></li>
+        <li>Л<b>И</b>-С<b>А</b></li>
+        <li>Р<b>А</b>-М<b>А</b></li>
+        <li>Н<b>О</b>-Г<b>А</b></li>
+        <li>П<b>И</b>-Л<b>А</b></li>
+        <li>Р<b>У</b>-К<b>А</b></li>
+        <li>В<b>А</b>-З<b>А</b></li>
+        <li>С<b>О</b>-В<b>А</b></li>
+        <li>М<b>У</b>-Х<b>А</b></li>
+      </ul>
+    </details>
+    <p>Выбирайте знакомые ребёнку буквы. Если буква пока незнакома, пропустите её. Если ребёнок устанет, сделайте перерыв.</p>
+  </section>
 
   <h2 id="soedini">Прочитай и соедини</h2>
   <p>Ребёнок читает слово по слогам и сам находит рисунок. Сразу видно, понял ли он прочитанное. Ответ на второй странице.</p>

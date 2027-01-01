@@ -34,6 +34,13 @@
 <script type="module" src="../../js/stats.js"></script>
 <script type="module" src="../../js/pwa.js"></script>
 <!-- /head-extras -->
+<style>
+.pics.tituly.raznop-plan-gallery {display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;}
+.raznop-plan-gallery li {display:block;flex:1 1 120px;max-width:156px;min-width:0;}
+.raznop-plan-gallery li > a[download] {display:block;}
+.raznop-plan-gallery li > a[download]::after {display:block;margin-top:4px;}
+.raznop-plan-gallery img {display:block;width:100%;height:auto;aspect-ratio:480/679;}
+</style>
 </head>
 <body>
 <header class="top">
@@ -59,7 +66,7 @@
 
   <p>Проект для 3 класса можно собрать из десяти страниц. Выберите регион, впишите свои наблюдения, добавьте фотографии или рисунки.</p>
 
-  <p>Сразу к нужному: <a href="#sobrat">собрать проект</a>, <a href="#rasskaz">рассказ для класса</a>, <a href="#posle">вопросы после рассказа</a>, <a href="#obrazec">готовый проект</a>, <a href="#listy">листы для печати</a>.</p>
+  <p>Сразу к нужному: <a href="#sobrat">собрать проект</a>, <a href="#rasskaz">рассказ для класса</a>, <a href="#posle">вопросы после рассказа</a>, <a href="#obrazec">готовый проект</a>, <a href="#plan-raboty">план и самооценка</a>, <a href="#listy">листы для печати</a>.</p>
 
 <div id="raznop" class="raznop-wrap ym-hide-content ym-disable-keys">
 
@@ -102,6 +109,21 @@
     <li>Составьте вывод и прочитайте рассказ вслух.</li>
   </ol>
 
+  <h2 id="plan-raboty">План проекта для рабочей тетради</h2>
+  <p>Сначала запишите, что хотите узнать и как будете работать. Это план подготовки, а не рассказ о том, что уже сделали. Ниже – варианты формулировок, которые можно изменить под своё задание.</p>
+  <p><a class="btn primary" href="../../pdf/proekt-raznoobrazie-prirody/proekt-raznoobrazie-prirody-plan-raboty.pdf" download>Скачать план и самооценку А4</a></p>
+  <ul>
+    <li><b>Цель:</b> узнать, какие растения, грибы и животные встречаются в моём крае и как их беречь.</li>
+    <li><b>Форма работы:</b> самостоятельно или в группе.</li>
+    <li><b>Этапы:</b> выбрать природные объекты, найти сведения, оформить проект.</li>
+    <li><b>Моя часть работы:</b> подобрать проверенные сведения и рисунки. Если работаете в группе, согласуйте обязанности.</li>
+    <li><b>Срок:</b> впишите дату, которую назначил учитель.</li>
+    <li><b>Результат:</b> книжка о природе края, плакат или презентация.</li>
+    <li><b>План выступления:</b> где находится край; что в нём растёт и кто живёт; как беречь природу.</li>
+  </ul>
+  <h3>Как оценить свою работу над проектом</h3>
+  <p>После выполнения отметьте, достигли ли вы цели и проверили ли сведения. Запишите, что получилось лучше всего и что ещё хочется улучшить. Не придумывайте наблюдения, которых не было.</p>
+
   <h2 id="obrazec">Готовый проект: Московская область</h2>
   <p>Это выдуманный школьный образец Коли. Запишите свои имя и регион, замените наблюдения на настоящие.</p>
 <h3>Обложка</h3><p>Коля. 3 класс. Московская область.</p>
@@ -112,7 +134,7 @@
 <h3>Грибы</h3><p>Примеры грибов: белый гриб, подберёзовик обыкновенный, лисичка обыкновенная. Грибы нужны лесу. Незнакомые грибы не трогаю и не пробую.</p>
 <h3>Животные</h3><p>Звери: лось, обыкновенная лисица, обыкновенная белка, заяц-беляк, обыкновенный ёж. Птицы: большая синица, большой пёстрый дятел, сорока, кряква, зяблик. Рыбы: обыкновенная щука, речной окунь, плотва. Насекомые: капустница, крапивница, божья коровка семиточечная.</p>
 <h3>Кого нужно беречь</h3><p>Редкие виды, которые нужно беречь: зубр, скопа. Охраняемая территория: Приокско-Террасный заповедник.</p>
-<h3>Что я видел</h3><p>Мне удалось увидеть: берёза повислая, большая синица.</p>
+<h3>Что я видел</h3><p>Мне удалось увидеть повислую берёзу и большую синицу.</p>
 <h3>Как беречь природу</h3><p>Я не оставляю мусор, не ломаю ветки, не разоряю гнёзда. Даже небольшой добрый поступок помогает сохранить родной край.</p>
 
   <h2 id="zony">Природные зоны: кто живёт и что растёт</h2>
@@ -144,7 +166,7 @@
     <li>Ходите по тропам, не вытаптывайте растения.</li>
     <li>Не трогайте незнакомые ягоды и грибы.</li>
     <li>Не приближайтесь к диким зверям и гнёздам.</li>
-    <li>Не заходите на лёд или в воду без взрослого.</li>
+    <li>Во время наблюдений не выходите на лёд и не заходите в воду. У водоёма оставайтесь со взрослым.</li>
     <li>Не разжигайте огонь. Унесите мусор с собой.</li>
   </ul>
 
@@ -152,15 +174,16 @@
   <p>Назовите свой край и покажите карту. Выберите самые интересные факты. Расскажите, что видели сами. Закончите мыслью о том, как можно беречь природу. Не нужно читать весь текст с листа.</p>
 
   <h2 id="listy">Распечатать листы проекта</h2>
-  <p>Шесть наборов: проект со строчками, дневник наблюдений, карточки растений и животных, обложки и памятка.</p>
+  <p>Семь наборов: проект со строчками, дневник наблюдений, карточки растений и животных, обложки, памятка и план работы с самооценкой.</p>
   <!-- kletki:listy -->
-  <ul class="pics tituly">
+  <ul class="pics tituly raznop-plan-gallery">
     <li id="proekt-raznoobrazie-prirody-proekt"><a href="proekt-raznoobrazie-prirody-proekt.pdf" download><img src="proekt-raznoobrazie-prirody-proekt.webp" width="480" height="679" alt="Проект о природе со строчками: Десять листов проекта о природе родного края" loading="lazy"><span>Проект: десять страниц</span></a></li>
     <li id="proekt-raznoobrazie-prirody-nablyudeniya"><a href="proekt-raznoobrazie-prirody-nablyudeniya.pdf" download><img src="proekt-raznoobrazie-prirody-nablyudeniya.webp" width="480" height="679" alt="Таблица наблюдений природы: Дневник наблюдений за природой" loading="lazy"><span>Таблица наблюдений</span></a></li>
     <li id="proekt-raznoobrazie-prirody-zhivotnoe"><a href="proekt-raznoobrazie-prirody-zhivotnoe.pdf" download><img src="proekt-raznoobrazie-prirody-zhivotnoe.webp" width="480" height="679" alt="Карточка животного края: Карточка для рассказа о животном" loading="lazy"><span>Карточка животного</span></a></li>
     <li id="proekt-raznoobrazie-prirody-rastenie"><a href="proekt-raznoobrazie-prirody-rastenie.pdf" download><img src="proekt-raznoobrazie-prirody-rastenie.webp" width="480" height="679" alt="Карточка растения края: Карточка для рассказа о растении" loading="lazy"><span>Карточка растения</span></a></li>
     <li id="proekt-raznoobrazie-prirody-oblozhki"><a href="proekt-raznoobrazie-prirody-oblozhki.pdf" download><img src="proekt-raznoobrazie-prirody-oblozhki.webp" width="480" height="679" alt="Обложки проекта о природе: Две обложки для школьного проекта" loading="lazy"><span>Обложки проекта</span></a></li>
     <li id="proekt-raznoobrazie-prirody-pravila"><a href="proekt-raznoobrazie-prirody-pravila.pdf" download><img src="proekt-raznoobrazie-prirody-pravila.webp" width="480" height="679" alt="Правила друзей природы: Памятка бережного отношения к природе" loading="lazy"><span>Правила природы</span></a></li>
+    <li id="proekt-raznoobrazie-prirody-plan-raboty"><a href="../../pdf/proekt-raznoobrazie-prirody/proekt-raznoobrazie-prirody-plan-raboty.pdf" download><img src="proekt-raznoobrazie-prirody-plan-raboty.webp" width="480" height="679" alt="Лист для планирования проекта: цель, этапы, сроки, оформление, защита и самооценка" loading="lazy"><span>План работы и самооценка</span></a></li>
   </ul>
   <!-- /kletki:listy -->
 
