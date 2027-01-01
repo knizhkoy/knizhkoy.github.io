@@ -142,3 +142,12 @@
 - odnochleny-7-klass | 01.01.2027 | Проверены знаки, степени произведений, коэффициенты и показатели x и y. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf) · [2](https://my-uchebnik.ru/book/algebra/5/algebra-00000016.htm)
 - raskrytie-skobok | 01.01.2027 | Раскрыты вложенные скобки, проверены коэффициенты и свободные члены, включая нули. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=19) · [2](https://openstax.org/books/prealgebra-2e/pages/7-3-distributive-property)
 - razlozhenie-mnogochlena-na-mnozhiteli | 01.01.2027 | Проверка обратным умножением, группировкой и подстановкой пропусков. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=45) · [2](https://my-uchebnik.ru/book/algebra/5/algebra-00000016.htm)
+
+## 01.01.2027 · Задачи на время и грамматика (dot)
+
+Частично. Повторное решение и сопоставление с PDF. Обе проверки на локальных пакетах дали 0 ошибок. Исправленные файлы повторно получены из dot и сверены, просмотрены изменённые листы, статическая вёрстка на примерах из каждого изменённого раздела при 1280, 390 и 320. Не все пояснения проверены по двум источникам, не все листы просмотрены визуально.
+
+- zadachi-na-vremya-4-klass | 01.01.2027 | В 30 задачах вместо «Во сколько это началось…», «Сколько времени это заняло?» названы действия. Проверены 60 результатов, включая интервалы по таблицам, углы стрелок, доли шкалы и февраль 2028 года. Обновлены HTML, JSON, три PDF и три обложки, 8d682947bcaf. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_matematika_1-4.pdf#page=25)
+- grammaticheskie-zadaniya-2-klass | 01.01.2027 | Проверены 40 заданий от границ предложения до предлогов. Ключи и текст в PDF согласуются. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf#page=120)
+- grammaticheskie-zadaniya-3-klass | 01.01.2027 | Сверены 40 заданий с выбором ответа, в том числе формы слов, падежи, грамматические основы. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf) · [2](https://xn--16-6kc3bfr2e.xn--80acgfbsl1azdqr.xn--p1ai/file/card?id=15055)
+- grammaticheskie-zadaniya-4-klass | 01.01.2027 | Обращение на «вы» в 40 заданиях заменено на «ты» по печатному варианту. После правки 40 формулировок совпали с PDF, ответы проверены. d351891e20c6. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf)
