@@ -1,0 +1,7 @@
+.zimniepodelki-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-left:1.5em}
+.zimniepodelki-steps figure{margin:0;max-width:100%} .zimniepodelki-steps li{min-width:0} .zimniepodelki-steps figcaption{margin-top:8px} .zimniepodelki-project{margin:1.6em 0}@media (max-width: 600px){.zimniepodelki-steps{grid-template-columns:minmax(0,1fr);gap:16px}}
+#zimniepodelki .pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+#zimniepodelki .pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0}
+#zimniepodelki .pics a[download]{display:block}
+#zimniepodelki .pics a[download]::after{display:block;margin-top:4px}
+#zimniepodelki .pics img{width:100%;height:auto;aspect-ratio:480/679}
