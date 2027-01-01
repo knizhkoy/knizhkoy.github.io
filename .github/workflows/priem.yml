@@ -30,7 +30,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.66.0-noble
-    timeout-minutes: 90
+    timeout-minutes: 200
     permissions:
       contents: write
     outputs:
