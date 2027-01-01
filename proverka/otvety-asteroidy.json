@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Астероиды обращаются вокруг Солнца.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Главный пояс расположен между Землёй и Марсом.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Существуют астероиды, богатые металлами.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Все астероиды имеют одинаковую форму.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Астероиды – это маленькие звёзды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "На Весте есть кратеры.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+  },
+  {
+    "vopros": "Паллада находится в главном поясе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.eso.org/public/images/potw1749a/"
+  },
+  {
+    "vopros": "Каждый астероид находится в главном поясе.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://neo.ssa.esa.int/search-for-asteroids"
+  },
+  {
+    "vopros": "Астероиды помогают изучать образование планет.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Пояс представляет собой единственное сплошное каменное тело.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.eso.org/public/images/potw1749a/"
+  },
+  {
+    "vopros": "Кометы состоят только из металла.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Комета около Солнца может образовать хвост.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Цереру относят к карликовым планетам.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://distant.msu.ru/mod/page/view.php?id=13269"
+  },
+  {
+    "vopros": "Астероиды по размерам обычно намного больше планет.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://distant.msu.ru/mod/page/view.php?id=13269"
+  },
+  {
+    "vopros": "Телескопы используют для изучения астероидов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/10-things-whats-that-space-rock/"
+  },
+  {
+    "vopros": "Все астероиды состоят только из железа.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Между астероидами главного пояса нет свободного пространства.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.eso.org/public/images/potw1749a/"
+  },
+  {
+    "vopros": "Астероиды могли сохраниться от времени формирования Солнечной системы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Веста относится к большим планетам.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+  },
+  {
+    "vopros": "Существуют астероиды со спутниками.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://distant.msu.ru/mod/page/view.php?id=13269"
+  },
+  {
+    "vopros": "Паллада – звезда.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.eso.org/public/images/potw2008a/"
+  },
+  {
+    "vopros": "Космические аппараты способны фотографировать астероиды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+  },
+  {
+    "vopros": "Орбита – путь движения тела вокруг другого небесного тела.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://distant.msu.ru/mod/page/view.php?id=13269"
+  },
+  {
+    "vopros": "Церера находится за орбитой Нептуна.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://distant.msu.ru/mod/page/view.php?id=13269"
+  },
+  {
+    "vopros": "Между какими орбитами лежит главный пояс астероидов?",
+    "otvet": "Марса и Юпитера",
+    "vtoroy": "Марса и Юпитера",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Вокруг чего обращаются астероиды Солнечной системы?",
+    "otvet": "Вокруг Солнца",
+    "vtoroy": "Вокруг Солнца",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Какой объект относится к астероидам?",
+    "otvet": "Веста",
+    "vtoroy": "Веста",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+  },
+  {
+    "vopros": "Что характерно для поверхности многих астероидов?",
+    "otvet": "Кратеры",
+    "vtoroy": "Кратеры",
+    "istochnik": "https://www.eso.org/public/images/potw2008a/"
+  },
+  {
+    "vopros": "Почему комета при приближении к Солнцу может иметь хвост?",
+    "otvet": "Выделяются газ и пыль",
+    "vtoroy": "Выделяются газ и пыль",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Какой объект в главном поясе является карликовой планетой?",
+    "otvet": "Церера",
+    "vtoroy": "Церера",
+    "istochnik": "https://distant.msu.ru/mod/page/view.php?id=13269"
+  },
+  {
+    "vopros": "Почему астероиды видны в оптический телескоп?",
+    "otvet": "Отражают свет Солнца",
+    "vtoroy": "Отражают свет Солнца",
+    "istochnik": "https://science.nasa.gov/photojournal/how-to-tell-the-size-of-an-asteroid/"
+  },
+  {
+    "vopros": "Какой состав характерен для части астероидов?",
+    "otvet": "Горные породы и металлы",
+    "vtoroy": "Горные породы и металлы",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  {
+    "vopros": "Чем удобно изучать перемещение астероида на фоне звёзд?",
+    "otvet": "Телескопом",
+    "vtoroy": "Телескопом",
+    "istochnik": "https://science.nasa.gov/solar-system/10-things-whats-that-space-rock/"
+  },
+  {
+    "vopros": "Какой аппарат исследовал Весту?",
+    "otvet": "«Доун»",
+    "vtoroy": "«Доун»",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+  },
+  {
+    "vopros": "Почему главный пояс не похож на сплошное кольцо из камня?",
+    "otvet": "Между телами много пустого пространства",
+    "vtoroy": "Между телами много пустого пространства",
+    "istochnik": "https://www.eso.org/public/images/potw1749a/"
+  },
+  {
+    "vopros": "Что учёные могут узнать благодаря астероидам?",
+    "otvet": "Как формировалась Солнечная система",
+    "vtoroy": "Как формировалась Солнечная система",
+    "istochnik": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  }
+]

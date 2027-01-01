@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Твёрдый космический обломок до входа в атмосферу может быть метеороидом.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Каждый метеор заканчивается падением метеорита.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+  },
+  {
+    "vopros": "Метеор – настоящее падение звезды на Землю.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/"
+  },
+  {
+    "vopros": "Объект А на схеме M1 находится за пределами атмосферы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Метеориты изучают, чтобы узнать состав вещества других космических тел.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://naturalhistory.si.edu/education/teaching-resources/earth-science/meteorites-messengers-outer-space"
+  },
+  {
+    "vopros": "При входе тела в атмосферу воздух перед ним может сильно нагреваться.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/"
+  },
+  {
+    "vopros": "Метеороид обязательно состоит только из железа.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+  },
+  {
+    "vopros": "В области Б на схеме M1 происходит свечение в атмосфере.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Персеиды – название группы падающих на Землю настоящих звёзд.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  },
+  {
+    "vopros": "Словом «метеорит» называют свет на ночном небе.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Метеороиды могут происходить от комет.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  },
+  {
+    "vopros": "Твёрдый остаток отмечен на схеме M1 буквой Г.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Леониды связаны с веществом кометы Темпеля – Туттля.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  },
+  {
+    "vopros": "Каменные метеориты состоят исключительно из металла.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://naturalhistory.si.edu/education/teaching-resources/earth-science/meteorites-messengers-outer-space"
+  },
+  {
+    "vopros": "Для метеорного потока Земля должна пересечь поток частиц.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  },
+  {
+    "vopros": "На схеме M1 путь В обязательно продолжается до поверхности.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "По одному цвету метеора можно безошибочно определить состав тела.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+  },
+  {
+    "vopros": "Свечение метеора может прекратиться задолго до того, как остаток достигнет земли.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Метеорный поток состоит из раскрывающихся облаков земного дождя.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  },
+  {
+    "vopros": "Атмосфера не влияет на движение и вещество влетающих космических тел.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/"
+  },
+  {
+    "vopros": "Очень яркий метеор называют болидом.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Железокаменные метеориты содержат одновременно каменное вещество и металл.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://naturalhistory.si.edu/education/teaching-resources/earth-science/meteorites-messengers-outer-space"
+  },
+  {
+    "vopros": "Метеориты не содержат сведений о прошлом Солнечной системы.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://naturalhistory.si.edu/education/teaching-resources/earth-science/meteorites-messengers-outer-space"
+  },
+  {
+    "vopros": "Метеорит можно безошибочно определить только по тому, что камень тёмный.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+  },
+  {
+    "vopros": "Как называется небольшое твёрдое природное тело, летящее в космосе?",
+    "otvet": "Метеороид",
+    "vtoroy": "Метеороид",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Какое слово обозначает само световое явление в атмосфере?",
+    "otvet": "Метеор",
+    "vtoroy": "Метеор",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Какая буква на M1 показывает остаток, достигший поверхности Земли?",
+    "otvet": "Г",
+    "vtoroy": "Г",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Почему воздух перед быстрым космическим телом нагревается?",
+    "otvet": "Тело резко сжимает воздух",
+    "vtoroy": "Тело резко сжимает воздух",
+    "istochnik": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/"
+  },
+  {
+    "vopros": "Что видно на M1 под буквой В?",
+    "otvet": "Конец светящегося пути в воздухе",
+    "vtoroy": "Конец светящегося пути в воздухе",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "С какой кометой связан поток Персеид?",
+    "otvet": "Свифта – Таттла",
+    "vtoroy": "Свифта – Таттла",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  },
+  {
+    "vopros": "Что увеличивает число метеоров во время метеорного потока?",
+    "otvet": "Встреча Земли с потоком частиц",
+    "vtoroy": "Встреча Земли с потоком частиц",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  },
+  {
+    "vopros": "Как называют особенно яркий метеор?",
+    "otvet": "Болид",
+    "vtoroy": "Болид",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Какие вещества характерны для железокаменного метеорита?",
+    "otvet": "Каменные минералы и металл",
+    "vtoroy": "Каменные минералы и металл",
+    "istochnik": "https://naturalhistory.si.edu/education/teaching-resources/earth-science/meteorites-messengers-outer-space"
+  },
+  {
+    "vopros": "Какой вывод допустим после наблюдения одного метеора?",
+    "otvet": "В атмосфере возникло свечение",
+    "vtoroy": "В атмосфере возникло свечение",
+    "istochnik": "https://www.iau.org/static/science/scientific_bodies/commissions/f1/meteordefinitions_approved.pdf#page=1"
+  },
+  {
+    "vopros": "Что учёные могут узнать при исследовании метеоритов?",
+    "otvet": "Состав древнего космического вещества",
+    "vtoroy": "Состав древнего космического вещества",
+    "istochnik": "https://naturalhistory.si.edu/education/teaching-resources/earth-science/meteorites-messengers-outer-space"
+  },
+  {
+    "vopros": "С какой кометой связаны Леониды?",
+    "otvet": "Темпеля – Туттля",
+    "vtoroy": "Темпеля – Туттля",
+    "istochnik": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+  }
+]

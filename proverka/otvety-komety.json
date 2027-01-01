@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Комета состоит только из чистого водяного льда.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "У кометы есть твёрдое ядро.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Солнечное тепло способствует образованию комы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Ионный хвост направлен точно по пути полёта кометы.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "Кома состоит из газа и пыли.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Пылевой хвост состоит из крупных сплошных камней.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "У любой кометы обязательно есть два видимых хвоста, даже вдали от Солнца.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/learning-resources/science-activation/helio-and-you-comets-the-sun-and-you/"
+  },
+  {
+    "vopros": "Голова активной кометы включает ядро и кому.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/"
+  },
+  {
+    "vopros": "Комета Галлея возвращается к Солнцу в среднем через 76 лет.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+  },
+  {
+    "vopros": "Все кометы движутся только по круговым орбитам.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/what-types-of-comets-are-there"
+  },
+  {
+    "vopros": "Хвост кометы обязательно появляется из-за горения ядра.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Льды ядра могут переходить в газ, минуя жидкость.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Пылевой хвост может иметь изогнутую форму.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/"
+  },
+  {
+    "vopros": "На рисунке C1 цифра 1 отмечает Солнце.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "На рисунке C1 цифра 2 отмечает ионный хвост.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "На рисунке C1 цифра 3 отмечает облако вокруг ядра.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "На рисунке C1 оба хвоста вытянуты в сторону Солнца.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "На рисунке C1 цифра 5 отмечает почти прямой хвост.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "На рисунке C1 цифра 4 отмечает почти прямой хвост.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "Комета Галлея – естественный спутник Земли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+  },
+  {
+    "vopros": "Космические аппараты помогли изучить ядро кометы Галлея в 1986 году.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Солнечный ветер – это поток воздуха из земной атмосферы.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/learning-resources/science-activation/helio-and-you-comets-the-sun-and-you/"
+  },
+  {
+    "vopros": "Кометы помогают изучать прошлое Солнечной системы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Незамкнутая орбита гарантирует возвращение кометы к Солнцу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/what-types-of-comets-are-there"
+  },
+  {
+    "vopros": "Что составляет твёрдую центральную часть кометы?",
+    "otvet": "Ядро",
+    "vtoroy": "Ядро",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Почему при сближении кометы с Солнцем возникает кома?",
+    "otvet": "Нагретое ядро выделяет газ и пыль",
+    "vtoroy": "Нагретое ядро выделяет газ и пыль",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "vopros": "Как называются ядро и кома вместе?",
+    "otvet": "Голова кометы",
+    "vtoroy": "Голова кометы",
+    "istochnik": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/"
+  },
+  {
+    "vopros": "Из чего главным образом состоит пылевой хвост?",
+    "otvet": "Из мелких твёрдых частиц",
+    "vtoroy": "Из мелких твёрдых частиц",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "Какую часть рисунка C1 обозначает цифра 2?",
+    "otvet": "Ядро",
+    "vtoroy": "Ядро",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "Какая часть рисунка C1 соответствует ионному хвосту?",
+    "otvet": "4",
+    "vtoroy": "4",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "Какая часть рисунка C1 соответствует пылевому хвосту?",
+    "otvet": "5",
+    "vtoroy": "5",
+    "istochnik": "https://www.esa.int/media/structure-of-a-comet-en-270391"
+  },
+  {
+    "vopros": "Что может произойти с хвостом кометы при значительном удалении от Солнца?",
+    "otvet": "Он ослабевает и исчезает",
+    "vtoroy": "Он ослабевает и исчезает",
+    "istochnik": "https://science.nasa.gov/learning-resources/science-activation/helio-and-you-comets-the-sun-and-you/"
+  },
+  {
+    "vopros": "Какой средний период обращения у кометы Галлея?",
+    "otvet": "Около 76 лет",
+    "vtoroy": "Около 76 лет",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+  },
+  {
+    "vopros": "Что помогает образованию почти прямого ионного хвоста?",
+    "otvet": "Солнечный ветер",
+    "vtoroy": "Солнечный ветер",
+    "istochnik": "https://science.nasa.gov/learning-resources/science-activation/helio-and-you-comets-the-sun-and-you/"
+  },
+  {
+    "vopros": "Какое утверждение о путях движения комет верно?",
+    "otvet": "Бывают замкнутые и незамкнутые пути",
+    "vtoroy": "Бывают замкнутые и незамкнутые пути",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/what-types-of-comets-are-there"
+  },
+  {
+    "vopros": "Какие сведения помогают получить исследования состава комет?",
+    "otvet": "Сведения о ранней Солнечной системе",
+    "vtoroy": "Сведения о ранней Солнечной системе",
+    "istochnik": "https://science.nasa.gov/solar-system/comets/facts/"
+  }
+]

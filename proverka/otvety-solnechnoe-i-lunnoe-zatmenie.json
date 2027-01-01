@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "При солнечном затмении Луна находится между Землёй и Солнцем.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "При лунном затмении Луна отбрасывает тень на Солнце.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "Солнечное затмение возможно в фазе новолуния.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "Лунное затмение бывает в новолуние.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "Во время солнечного затмения Солнце продолжает светить.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "На рисунке Z1 тело Б отбрасывает тень на тело В.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "На рисунке Z2 тень от тела В падает на тело Б.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "При полном солнечном затмении для наблюдателя закрыт весь яркий солнечный диск.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "При частном солнечном затмении Солнце скрыто целиком.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "При кольцеобразном солнечном затмении вокруг Луны не видно солнечного света.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "При лунном затмении Луна может быть красноватой.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/how-we-predict-eclipses"
+  },
+  {
+    "vopros": "Небольшой наклон лунной орбиты влияет на возможность затмения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "При каждом полнолунии обязательно происходит лунное затмение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "На Z1 свет идёт от тела А к телам Б и В.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "На Z2 тело В целиком находится в основной тени тела Б.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "Полутень – область, куда не попадает ни один прямой солнечный луч.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "Луна светит благодаря собственному свету, как Солнце.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-an-eclipse/"
+  },
+  {
+    "vopros": "Для затмения одного названия фазы Луны недостаточно.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "Солнечное затмение одновременно одинаково видно со всей Земли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "При полутеневом лунном затмении Луна проходит только через полутень Земли.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "Во время частного лунного затмения весь лунный диск находится в основной тени Земли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "Лунное затмение можно увидеть, когда Луна над горизонтом и не скрыта облаками.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "При затмении орбита Луны на короткое время прекращает существовать.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/how-we-predict-eclipses"
+  },
+  {
+    "vopros": "Лунное затмение происходит из-за тени Луны на Земле.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "Какой порядок тел соответствует солнечному затмению?",
+    "otvet": "Солнце, Луна, Земля",
+    "vtoroy": "Солнце, Луна, Земля",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "Какое из трёх тел находится посередине при лунном затмении?",
+    "otvet": "Земля",
+    "vtoroy": "Земля",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "Какая фаза Луны нужна для солнечного затмения?",
+    "otvet": "Новолуние",
+    "vtoroy": "Новолуние",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "Что обозначает тело Б на Z1?",
+    "otvet": "Луну",
+    "vtoroy": "Луну",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "Где видно частное солнечное затмение на Земле?",
+    "otvet": "В полутени Луны",
+    "vtoroy": "В полутени Луны",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "Что остаётся видно при кольцеобразном солнечном затмении?",
+    "otvet": "Светлое кольцо",
+    "vtoroy": "Светлое кольцо",
+    "istochnik": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+    "vopros": "Что обозначает тело Б на Z2?",
+    "otvet": "Землю",
+    "vtoroy": "Землю",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "Что помогает объяснить красноватый цвет Луны при полном затмении?",
+    "otvet": "Рассеяние света в атмосфере Земли",
+    "vtoroy": "Рассеяние света в атмосфере Земли",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/how-we-predict-eclipses"
+  },
+  {
+    "vopros": "В какой фазе возможно лунное затмение?",
+    "otvet": "Полнолуние",
+    "vtoroy": "Полнолуние",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "Почему затмения не наступают каждый месяц?",
+    "otvet": "Орбита Луны наклонена",
+    "vtoroy": "Орбита Луны наклонена",
+    "istochnik": "https://cesar.esa.int/index.php?LookingFor=&Section=Que_son_los_eclipses"
+  },
+  {
+    "vopros": "Что происходит при частном лунном затмении?",
+    "otvet": "Часть Луны в основной тени Земли",
+    "vtoroy": "Часть Луны в основной тени Земли",
+    "istochnik": "https://science.nasa.gov/Moon/eclipses/"
+  },
+  {
+    "vopros": "Как школьнику безопасно изучить внешний вид солнечного затмения?",
+    "otvet": "По снимкам затмений",
+    "vtoroy": "По снимкам затмений",
+    "istochnik": "https://science.nasa.gov/eclipses/safety/"
+  }
+]
