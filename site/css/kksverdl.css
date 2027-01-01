@@ -27,6 +27,6 @@
 #kksverdl .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #kksverdl .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #kksverdl .sk-shirokaya table td {overflow-wrap:break-word;}
-#kksverdl .kksverdl-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.kksverdl-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #kksverdl ul.pics.tituly li a span, #kksverdl ul.pics.tituly li a::after {display:block;margin-top:5px;}

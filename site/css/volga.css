@@ -27,6 +27,6 @@
 #volga .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #volga .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #volga .sk-shirokaya table td {overflow-wrap:break-word;}
-#volga .volga-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.volga-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #volga ul.pics.tituly li a span, #volga ul.pics.tituly li a::after {display:block;margin-top:5px;}

@@ -27,7 +27,7 @@
 #suvorov .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #suvorov .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #suvorov .sk-shirokaya table td {overflow-wrap:break-word;}
-#suvorov .suvorov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.suvorov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #suvorov ul.pics.tituly li a span, #suvorov ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

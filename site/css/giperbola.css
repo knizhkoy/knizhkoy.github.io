@@ -27,7 +27,7 @@
 #giperbola .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #giperbola .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #giperbola .sk-shirokaya table td {overflow-wrap:break-word;}
-#giperbola .giperbola-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.giperbola-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #giperbola ul.pics.tituly li a span, #giperbola ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

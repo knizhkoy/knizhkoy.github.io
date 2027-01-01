@@ -27,7 +27,7 @@
 #merkuriy .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #merkuriy .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #merkuriy .sk-shirokaya table td {overflow-wrap:break-word;}
-#merkuriy .merkuriy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.merkuriy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #merkuriy ul.pics.tituly li a span, #merkuriy ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

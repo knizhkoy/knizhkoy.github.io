@@ -27,7 +27,7 @@
 #vaskodagama .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #vaskodagama .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #vaskodagama .sk-shirokaya table td {overflow-wrap:break-word;}
-#vaskodagama .vaskodagama-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.vaskodagama-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #vaskodagama ul.pics.tituly li a span, #vaskodagama ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

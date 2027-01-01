@@ -27,7 +27,7 @@
 #soob4 .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #soob4 .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #soob4 .sk-shirokaya table td {overflow-wrap:break-word;}
-#soob4 .soob4-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.soob4-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #soob4 ul.pics.tituly li a span, #soob4 ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

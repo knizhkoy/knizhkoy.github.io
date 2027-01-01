@@ -27,7 +27,7 @@
 #shopen .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #shopen .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #shopen .sk-shirokaya table td {overflow-wrap:break-word;}
-#shopen .shopen-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.shopen-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #shopen ul.pics.tituly li a span, #shopen ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

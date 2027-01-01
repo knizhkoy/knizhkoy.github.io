@@ -27,6 +27,6 @@
 #pion .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #pion .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #pion .sk-shirokaya table td {overflow-wrap:break-word;}
-#pion .pion-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.pion-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #pion ul.pics.tituly li a span, #pion ul.pics.tituly li a::after {display:block;margin-top:5px;}

@@ -27,7 +27,7 @@
 #nikitin .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #nikitin .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #nikitin .sk-shirokaya table td {overflow-wrap:break-word;}
-#nikitin .nikitin-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.nikitin-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #nikitin ul.pics.tituly li a span, #nikitin ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

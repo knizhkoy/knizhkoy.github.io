@@ -27,7 +27,7 @@
 #hlestakov .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #hlestakov .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #hlestakov .sk-shirokaya table td {overflow-wrap:break-word;}
-#hlestakov .hlestakov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.hlestakov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #hlestakov ul.pics.tituly li a span, #hlestakov ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

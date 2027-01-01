@@ -27,7 +27,7 @@
 #magellan .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #magellan .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #magellan .sk-shirokaya table td {overflow-wrap:break-word;}
-#magellan .magellan-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.magellan-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #magellan ul.pics.tituly li a span, #magellan ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

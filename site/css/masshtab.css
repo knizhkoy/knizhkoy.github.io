@@ -27,7 +27,7 @@
 #masshtab .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #masshtab .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #masshtab .sk-shirokaya table td {overflow-wrap:break-word;}
-#masshtab .masshtab-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.masshtab-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #masshtab ul.pics.tituly li a span, #masshtab ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

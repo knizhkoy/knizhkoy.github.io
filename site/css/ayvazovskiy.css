@@ -27,7 +27,7 @@
 #ayvazovskiy .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #ayvazovskiy .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #ayvazovskiy .sk-shirokaya table td {overflow-wrap:break-word;}
-#ayvazovskiy .ayvazovskiy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.ayvazovskiy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #ayvazovskiy ul.pics.tituly li a span, #ayvazovskiy ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

@@ -27,7 +27,7 @@
 #skobki .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #skobki .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #skobki .sk-shirokaya table td {overflow-wrap:break-word;}
-#skobki .skobki-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.skobki-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #skobki ul.pics.tituly li a span, #skobki ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

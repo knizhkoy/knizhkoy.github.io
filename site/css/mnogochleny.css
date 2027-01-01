@@ -27,7 +27,7 @@
 #mnogochleny .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #mnogochleny .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #mnogochleny .sk-shirokaya table td {overflow-wrap:break-word;}
-#mnogochleny .mnogochleny-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.mnogochleny-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #mnogochleny ul.pics.tituly li a span, #mnogochleny ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

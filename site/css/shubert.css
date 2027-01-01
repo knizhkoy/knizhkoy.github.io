@@ -27,7 +27,7 @@
 #shubert .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #shubert .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #shubert .sk-shirokaya table td {overflow-wrap:break-word;}
-#shubert .shubert-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.shubert-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #shubert ul.pics.tituly li a span, #shubert ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

@@ -27,7 +27,7 @@
 #filimonovskaya .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #filimonovskaya .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #filimonovskaya .sk-shirokaya table td {overflow-wrap:break-word;}
-#filimonovskaya .filimonovskaya-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.filimonovskaya-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #filimonovskaya ul.pics.tituly li a span, #filimonovskaya ul.pics.tituly li a::after {display:block;margin-top:5px;}
 

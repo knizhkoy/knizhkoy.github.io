@@ -27,7 +27,7 @@
 #planmestnosti .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
 #planmestnosti .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
 #planmestnosti .sk-shirokaya table td {overflow-wrap:break-word;}
-#planmestnosti .planmestnosti-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+.planmestnosti-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
 
 #planmestnosti ul.pics.tituly li a span, #planmestnosti ul.pics.tituly li a::after {display:block;margin-top:5px;}
 
