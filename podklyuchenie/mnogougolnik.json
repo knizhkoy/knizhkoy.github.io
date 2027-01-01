@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "mnogougolnik",
+    "konteyner": "#mnogougolnik",
+    "nazvanie": "Многоугольник",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "многоугольник стороны и вершины многоугольника многоугольник математика правило таблица тест",
+    "slova_listov": "многоугольник правило задания",
+    "zaprosy": [
+      "многоугольник",
+      "стороны и вершины многоугольника"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Многоугольник",
+        "Правило и примеры",
+        "многоугольник стороны и вершины многоугольника"
+      ],
+      [
+        "vvod",
+        "Многоугольник – задания",
+        "8 заданий с ответом",
+        "многоугольник задания"
+      ],
+      [
+        "vernye",
+        "Многоугольник – тест",
+        "24 утверждения",
+        "многоугольник тест"
+      ],
+      [
+        "listy",
+        "Многоугольник – листы А4",
+        "10 PDF",
+        "многоугольник листы"
+      ]
+    ],
+    "podborka": [
+      "mnogougolnik-skhema",
+      "Многоугольник",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "vidy-treugolnikov",
+      "perimetr-i-ploshchad",
+      "ugly-treugolnika"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Что такое многоугольник"
+      ],
+      [
+        "click",
+        "#mnogougolnik-tfreset"
+      ],
+      [
+        "zhdat",
+        "#mnogougolnik-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#mnogougolnik-reset"
+      ],
+      [
+        "zhdat",
+        "#mnogougolnik-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#mnogougolnik-inputreset"
+      ],
+      [
+        "zhdat",
+        "#mnogougolnik-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

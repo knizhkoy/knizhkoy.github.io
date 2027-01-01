@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Через две разные точки можно провести две разные прямые.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L6 фигура 3 представляет отрезок EF.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L4 все отмеченные точки лежат на прямой AB.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "У луча есть начальная точка.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L4 прямые AB и CD имеют общую точку P.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L7 прямые AB и AC совпадают.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L1 точка A принадлежит прямой BA.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Через одну точку можно провести много разных прямых.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L8 точка E принадлежит обоим отрезкам.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Точка D на рисунке L3 принадлежит отрезку AB.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L5 лучи PA и PB совпадают.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Точка C на рисунке L2 принадлежит лучу OA.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Длина прямой равна длине её видимой части на рисунке.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Точка P на рисунке L5 принадлежит обоим лучам.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Луч BA начинается в точке A.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L7 точка D лежит на прямой AB.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L8 точки A и C являются концами одного из двух изображённых отрезков.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L3 точка C лежит между A и B.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L1 точка C лежит на прямой AB.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "У прямой есть два конца.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L6 фигура 2 имеет два конца.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Отрезки AB и BA совпадают.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Отрезок включает оба своих конца.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "На рисунке L2 луч OB совпадает с лучом OA.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Сколько концов у отрезка?",
+    "otvet": "Два",
+    "vtoroy": "Два",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какую фигуру называют лучом AB?",
+    "otvet": "Луч с началом A через B",
+    "vtoroy": "Луч с началом A через B",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какая точка не лежит на прямой AB рисунка L1?",
+    "otvet": "C",
+    "vtoroy": "C",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какие две отмеченные точки, кроме O, находятся на луче OA рисунка L2?",
+    "otvet": "A и B",
+    "vtoroy": "A и B",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какая точка на рисунке L3 не входит в отрезок AB?",
+    "otvet": "D",
+    "vtoroy": "D",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "В какой точке пересекаются две прямые рисунка L4?",
+    "otvet": "P",
+    "vtoroy": "P",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какие два луча на рисунке L5 имеют одно начало и противоположные направления?",
+    "otvet": "PA и PB",
+    "vtoroy": "PA и PB",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какой порядок фигур на рисунке L6 сверху вниз?",
+    "otvet": "Прямая, луч, отрезок",
+    "vtoroy": "Прямая, луч, отрезок",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какая пара точек на рисунке L7 задаёт ту же прямую, что AB?",
+    "otvet": "B и D",
+    "vtoroy": "B и D",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Какие два отрезка пересекаются в E на рисунке L8?",
+    "otvet": "AB и CD",
+    "vtoroy": "AB и CD",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Сколько разных прямых можно провести через две разные точки?",
+    "otvet": "Одну",
+    "vtoroy": "Одну",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  },
+  {
+    "vopros": "Как называется фигура, у которой есть начало, но нет конца в направлении её продолжения?",
+    "otvet": "Луч",
+    "vtoroy": "Луч",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000039.htm"
+  }
+]

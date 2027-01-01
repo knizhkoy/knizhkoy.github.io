@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "У многоугольника число сторон равно числу вершин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Круг – многоугольник.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "У фигуры M4 пять вершин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Периметр квадрата со стороной 6 см равен 24 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "Граница многоугольника может иметь два свободных конца.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "У треугольника есть одна диагональ.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "На рисунке M5 изображён четырёхугольник.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Сумма длин сторон треугольника 3, 4 и 5 см равна 12 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "Точка внутри стороны обязательно является новой вершиной.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "У четырёхугольника есть две диагонали.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Невыпуклый многоугольник не имеет периметра.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Фигура M6 выпуклая.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "В обозначении квадрата вершины можно перечислить в любом порядке.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Из четырёх сторон длиной по 5 см получаем периметр 20 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "На рисунке M7 шесть вершин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Диагональ обязательно является стороной.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Периметр измеряют в квадратных сантиметрах.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "У восьмиугольника восемь сторон.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Фигура M1 имеет три стороны.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "У многоугольника может быть всего две стороны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Равные стороны сами по себе делают любой четырёхугольник квадратом.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "В периметр входят все стороны многоугольника.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "Выпуклый многоугольник содержит все свои диагонали.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "У фигуры M8 пять вершин.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Где встречаются две соседние стороны?",
+    "otvet": "В вершине",
+    "vtoroy": "В вершине",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Как назвать фигуру M5?",
+    "otvet": "Шестиугольник",
+    "vtoroy": "Шестиугольник",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Сколько диагоналей у квадрата?",
+    "otvet": "2",
+    "vtoroy": "2",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Чему равен периметр треугольника со сторонами 5, 7 и 9 см?",
+    "otvet": "21 см",
+    "vtoroy": "21 см",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "Какая из линий служит границей многоугольника?",
+    "otvet": "Замкнутая простая ломаная",
+    "vtoroy": "Замкнутая простая ломаная",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Какой отрезок – диагональ фигуры M2?",
+    "otvet": "AC",
+    "vtoroy": "AC",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Как называется фигура с семью сторонами?",
+    "otvet": "Семиугольник",
+    "vtoroy": "Семиугольник",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Какой вид многоугольника показан на M7?",
+    "otvet": "Невыпуклый",
+    "vtoroy": "Невыпуклый",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Прямоугольник имеет соседние стороны 9 и 4 см. Каков периметр?",
+    "otvet": "26 см",
+    "vtoroy": "26 см",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "Как правильно записать вершины фигуры M4 по границе?",
+    "otvet": "ABCDE",
+    "vtoroy": "ABCDE",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "Что измеряется в сантиметрах?",
+    "otvet": "Периметр",
+    "vtoroy": "Периметр",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "Какое утверждение верно?",
+    "otvet": "Квадрат относится к многоугольникам",
+    "vtoroy": "Квадрат относится к многоугольникам",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "На M1 стороны имеют длины 3, 4 и 5 см. Найди число вершин и периметр.",
+    "otvet": "3; 12",
+    "vtoroy": "3; 12",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "На M2 все стороны по 4 см. Найди периметр и число диагоналей.",
+    "otvet": "16; 2",
+    "vtoroy": "16; 2",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "На M3 соседние стороны 6 и 3 см. Найди периметр и число вершин.",
+    "otvet": "18; 4",
+    "vtoroy": "18; 4",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "На M4 сосчитай стороны и вершины.",
+    "otvet": "5; 5",
+    "vtoroy": "5; 5",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "На M5 сосчитай стороны и диагонали, выходящие из вершины A.",
+    "otvet": "6; 3",
+    "vtoroy": "6; 3",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "На M6 сосчитай вершины и диагонали из вершины B.",
+    "otvet": "5; 2",
+    "vtoroy": "5; 2",
+    "istochnik": "https://my-uchebnik.ru/book/geometry/5/geometry-00000034.htm"
+  },
+  {
+    "vopros": "На M7 длины AB, BC, CD, DE, EF, FA равны 6, 2, 3, 3, 3, 5 см. Найди периметр и число сторон.",
+    "otvet": "22; 6",
+    "vtoroy": "22; 6",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  },
+  {
+    "vopros": "На M8 длины AB, BC, CD, DE, EF, FA равны 5, 2, 2, 3, 7, 5 см. Найди периметр и число вершин.",
+    "otvet": "24; 6",
+    "vtoroy": "24; 6",
+    "istochnik": "https://sch2.rosguard.gov.ru/uploads/2023/05/matematika2klv2chch1moromiidr201596s.pdf#page=42"
+  }
+]
