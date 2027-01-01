@@ -1,0 +1,55 @@
+[
+  {
+    "papka": "biografiya-bazhova",
+    "konteyner": "#bazhov",
+    "nazvanie": "Бажов: биография для детей",
+    "podpis": "1, 2 и 5 минут, доклад и PDF",
+    "poisk": "бажов биография бажова кратко для детей хронологическая таблица доклад викторина",
+    "slova_listov": "биография бажова таблица викторина доклад",
+    "zaprosy": [
+      "биография бажова",
+      "бажов для детей"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Бажов: таблица жизни",
+        "год, событие и вклад",
+        "хронологическая таблица бажова"
+      ],
+      [
+        "rasskaz",
+        "Бажов: рассказы",
+        "рассказы разной длины",
+        "биография бажова кратко"
+      ]
+    ],
+    "podborka": [
+      "biografiya-bazhova-rasskaz-2-min",
+      "Бажов: биография",
+      "рассказ на 2 минуты на А4",
+      "s"
+    ],
+    "sosedi": [
+      "biografii-pisateley",
+      "biografiya-pushkina",
+      "chitatelskiy-dnevnik-4-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#bazhov",
+        "Бажов"
+      ],
+      [
+        "click",
+        "#bazhov-assemble"
+      ],
+      [
+        "zhdat",
+        "#bazhov-words",
+        "Слов:"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "papka": "biografiya-prishvina",
+    "konteyner": "#prishvin",
+    "nazvanie": "Пришвин: биография для детей",
+    "podpis": "1, 2 и 5 минут, доклад и PDF",
+    "poisk": "пришвин биография пришвина кратко для детей хронологическая таблица доклад викторина",
+    "slova_listov": "биография пришвина таблица викторина доклад",
+    "zaprosy": [
+      "биография пришвина",
+      "пришвин для детей"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Пришвин: таблица жизни",
+        "год, событие и вклад",
+        "хронологическая таблица пришвина"
+      ],
+      [
+        "rasskaz",
+        "Пришвин: рассказы",
+        "рассказы разной длины",
+        "биография пришвина кратко"
+      ]
+    ],
+    "podborka": [
+      "biografiya-prishvina-rasskaz-2-min",
+      "Пришвин: биография",
+      "рассказ на 2 минуты на А4",
+      "s"
+    ],
+    "sosedi": [
+      "biografii-pisateley",
+      "biografiya-chehova",
+      "chitatelskiy-dnevnik"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#prishvin",
+        "Пришвин"
+      ],
+      [
+        "click",
+        "#prishvin-assemble"
+      ],
+      [
+        "zhdat",
+        "#prishvin-words",
+        "Слов:"
+      ]
+    ]
+  }
+]

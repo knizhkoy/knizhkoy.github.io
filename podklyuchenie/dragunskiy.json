@@ -1,0 +1,55 @@
+[
+  {
+    "papka": "biografiya-dragunskogo",
+    "konteyner": "#dragunskiy",
+    "nazvanie": "Драгунский: биография для детей",
+    "podpis": "1, 2 и 5 минут, доклад и PDF",
+    "poisk": "драгунский биография драгунского кратко для детей хронологическая таблица доклад викторина",
+    "slova_listov": "биография драгунского таблица викторина доклад",
+    "zaprosy": [
+      "биография драгунского",
+      "драгунский для детей"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Драгунский: таблица жизни",
+        "год, событие и вклад",
+        "хронологическая таблица драгунского"
+      ],
+      [
+        "rasskaz",
+        "Драгунский: рассказы",
+        "рассказы разной длины",
+        "биография драгунского кратко"
+      ]
+    ],
+    "podborka": [
+      "biografiya-dragunskogo-rasskaz-2-min",
+      "Драгунский: биография",
+      "рассказ на 2 минуты на А4",
+      "s"
+    ],
+    "sosedi": [
+      "biografii-pisateley",
+      "chitatelskiy-dnevnik",
+      "biografiya-pushkina"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#dragunskiy",
+        "Драгунский"
+      ],
+      [
+        "click",
+        "#dragunskiy-assemble"
+      ],
+      [
+        "zhdat",
+        "#dragunskiy-words",
+        "Слов:"
+      ]
+    ]
+  }
+]
