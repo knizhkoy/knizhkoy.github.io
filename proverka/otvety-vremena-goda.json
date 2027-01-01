@@ -1,0 +1,86 @@
+[
+  {
+    "vopros": "Февраль → ___ → Апрель",
+    "otvet": "Март",
+    "vtoroy": "Март",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 1
+  },
+  {
+    "vopros": "Май → ___ → Июль",
+    "otvet": "Июнь",
+    "vtoroy": "Июнь",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 2
+  },
+  {
+    "vopros": "Август → ___ → Октябрь",
+    "otvet": "Сентябрь",
+    "vtoroy": "Сентябрь",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 3
+  },
+  {
+    "vopros": "Ноябрь → ___ → Январь",
+    "otvet": "Декабрь",
+    "vtoroy": "Декабрь",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 4
+  },
+  {
+    "vopros": "Декабрь → ___ → Февраль",
+    "otvet": "Январь",
+    "vtoroy": "Январь",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 5
+  },
+  {
+    "vopros": "Октябрь → ___ → Декабрь",
+    "otvet": "Ноябрь",
+    "vtoroy": "Ноябрь",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 6
+  },
+  {
+    "vopros": "Последний день февраля. Какое время года начнётся завтра?",
+    "otvet": "Весна",
+    "vtoroy": "Весна",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 7
+  },
+  {
+    "vopros": "31 мая. Завтра наступит новый месяц. Какое время года начнётся?",
+    "otvet": "Лето",
+    "vtoroy": "Лето",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 8
+  },
+  {
+    "vopros": "31 августа. Завтра наступит новый месяц. Какое время года начнётся?",
+    "otvet": "Осень",
+    "vtoroy": "Осень",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 9
+  },
+  {
+    "vopros": "30 ноября. Завтра наступит новый месяц. Какое время года начнётся?",
+    "otvet": "Зима",
+    "vtoroy": "Зима",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 10
+  },
+  {
+    "vopros": "31 декабря. Завтра наступит новый год. Какое время года будет завтра?",
+    "otvet": "Зима",
+    "vtoroy": "Зима",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 11
+  },
+  {
+    "vopros": "1 января. Каким месяцем закончился прошлый год? Назови месяц.",
+    "otvet": "Декабрь",
+    "vtoroy": "Декабрь",
+    "istochnik": "МГУ, «Планета Земля», https://distant.msu.ru/mod/page/view.php?id=13258; Холодов и др., «Краеведение», 2025, с. 56, https://www.vgifk.ru/sites/default/files/docs_group/kraevedenie._o.m._holodov_v.p._fedorov_i_dr._2025.pdf#page=56",
+    "nomer": 12
+  }
+]
