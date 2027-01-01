@@ -1,0 +1,64 @@
+.kosmod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.kosmod-card {
+  background: #fff;
+  border: 1px solid #d9dfe9;
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+.kosmod-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.kosmod-panel {
+  margin: 1.2rem 0;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #d9dfe9;
+  border-radius: 12px;
+}
+.kosmod-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+.kosmod-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+.kosmod-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d9dfe9;
+  border-radius: 10px;
+  background: #fff;
+}
+.kosmod-tip {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: #f4f6fc;
+  border-left: 3px solid #d9045a;
+  border-radius: 6px;
+}
+.article details.kosmod-faq {
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.9rem;
+  background: #fff;
+  border: 1px solid #d9dfe9;
+  border-radius: 8px;
+}
+.article details.kosmod-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
