@@ -169,3 +169,12 @@
 - antiteza-v-literature | 01.01.2027 | В 24 примерах разделены контраст, нейтральное сопоставление и словарные антонимы. 12 тестовых ответов совпали. | [1](https://philolog.ru/filolog/lit/enc1.pdf#page=38)
 - epitet | 01.01.2027 | Сверены образные и предметные определения, 24 примера и 12 вопросов. Одинаковая с антитезой последовательность ключей, по три на позицию в тесте. | [1](https://feb-web.ru/feb/slt/abc/lt2/lt2-b182.htm?cmd=p&istext=1) · [2](https://feb-web.ru/feb/litenc/encyclop/leb/leb-3941.htm?cmd=p)
 - giperbola-v-literature | 01.01.2027 | Проверены 24 примера и 12 ответов, различены преувеличение, точное количество и олицетворение. | [1](https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2025/ru-7-vyrazitelnost-russkoj-rechi.pdf#page=5) · [2](https://feb-web.ru/feb/litenc/encyclop/le2/le2-5372.htm?cmd=p&istext=1)
+
+## 01.01.2027 · Тропы и стихотворные размеры (dot)
+
+Частично. Все 144 задания и ответы сопоставлены с текстом листов. Скрипты на локальных пакетах дали 0 ошибок. Не все объяснения сверены по двум источникам, не все листы просмотрены визуально.
+
+- metafora | 01.01.2027 | 24 примера и 12 вопросов. Отличены метафора, метонимия, буквальное значение, учтено олицетворение как вид метафоры. | [1](https://library.bashgmu.ru/elibdoc/elib748.2.pdf#page=60) · [2](https://www.nlit.ru/m/metafora.htm)
+- olicetvorenie | 01.01.2027 | Проверены признаки человека в 24 примерах, 12 вопросов по роли и виду приёма. | [1](https://feb-web.ru/feb/kle/kle-abc/ke5/ke5-4233.htm?cmd=p&istext=1) · [2](https://edsoo.ru/wp-content/uploads/2023/09/metodicheskoe-posobie.-literatura.pdf#page=21)
+- sravnenie-v-literature | 01.01.2027 | Проверены 24 примера и 12 вопросов. Отдельно разобраны творительный сравнения и инструмента, «как» в значении «в качестве». | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_literatura_5-9.pdf#page=23) · [2](https://www.slovari.ru/default.aspx?0a0=1790&p=5315&s=0)
+- stihotvornye-razmery | 01.01.2027 | В № 4, 13, 14, 18, 19 заменены строки с «Тиха́я», «о́блака» (дважды во мн. числе), «ожи́ли», а также с вариантным «высоко». Пересчитаны слоги и стопы, сохранены ключи. Исправлены разборы, оба PDF примеров и их обложки. dot 8718c4511c30, файлы повторно сверены, просмотрены изменённые места на обоих листах и при 1280, 390, 320. | [1](https://lexicography.online/explanatory/kuznetsov/%D1%82/%D1%82%D0%B8%D1%85%D0%B8%D0%B9) · [2](https://www.lexicography.online/explanatory/ozhegov/%D0%BE/%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE)
