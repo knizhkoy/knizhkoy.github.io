@@ -48,3 +48,12 @@
 - vitus-bering | 01.01.2027 | Беринг. Разделены две экспедиции в подсказке. Убран повтор в объяснении названия гавани. 12 вопросов и 4 развёрнутых задания (dot e283ec55). | [1](https://www.lib2.urfu.ru/rus/our_resources/exhibitions/newexhibitiob/ex_travel/russian_ex/bering/) · [2](https://www.prlib.ru/history/619199)
 
 На локальных копиях 16 пакетов proverit_paket.py и listy.py выдали 0 ошибок. Рабочий spiski.json собран из карты сайта, importmap и перечня зависимостей с учётом соседей dot. Проверены ширины 1280, 390, 320 в Qt WebEngine. В 197 PDF (261 лист) проверены тексты рассказов, вопросы, варианты и ответы викторин, просмотрены миниатюры. Для изменённых PDF и WebP Шопена сверены размеры и SHA-256 после записи.
+
+## 01.01.2027 · Биографии dot
+
+На каждой странице пересчитаны три рассказа, решены 20 вопросов, сверены с HTML, таблицей ответов и PDF викторин. Сопоставлен текст рассказов в PDF и HTML. Проверка фактов по двум источникам неполная, сплошная вычитка остальных листов не завершена.
+
+- biografiya-bazhova | 01.01.2027 | Частично. Бажов, первые издания сказов. 154 слов → 154 слова (dot a6bd562). | [1](https://chelmuseum.ru/science/articles/geroi-bazhovskih-skazov-v-fondah-istoricheskogo-muzeya/) · [2](https://portal.azertag.az/ru/node/12727)
+- biografiya-bianki | 01.01.2027 | Частично. Бианки, работа в Бийске и музей. 151 слов → 151 слово (dot a6bd562). | [1](https://altlib.ru/personalii/bianki-vitaliy-valentinovich-1894-1959/) · [2](https://libmap.bashnl.ru/index.php/arkhivisty?catid=189&id=1064%3Abianki-vitalij-valentinovich-1894-1959&view=article)
+- biografiya-bloka | 01.01.2027 | Частично. Блок, университет и первый сборник. 71 слов → 71 слово, 273 слов → 273 слова (dot a6bd562). | [1](https://dates.gnpbu.ru/0-5/Block/block.html) · [2](https://www.prlib.ru/history/1927338)
+- biografiya-dostoevskogo | 01.01.2027 | Частично. Достоевский, инженерная служба и романы. 73 слов → 73 слова, 142 слов → 142 слова (dot a6bd562). | [1](https://www.prlib.ru/history/1324583) · [2](https://irkmuseum.ru/archives/16309)
