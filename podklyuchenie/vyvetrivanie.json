@@ -1,0 +1,76 @@
+[
+  {
+    "papka": "vyvetrivanie",
+    "konteyner": "#vyvetrivanie",
+    "nazvanie": "Выветривание",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "выветривание виды выветривания выветривание",
+    "slova_listov": "выветривание",
+    "zaprosy": [
+      "выветривание",
+      "виды выветривания"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Выветривание",
+        "Правило и примеры",
+        "выветривание виды выветривания"
+      ],
+      [
+        "tablica",
+        "Выветривание – таблица",
+        "Главные сведения",
+        "выветривание таблица"
+      ],
+      [
+        "vernye",
+        "Выветривание – тест",
+        "24 утверждения",
+        "выветривание тест"
+      ],
+      [
+        "listy",
+        "Выветривание – листы А4",
+        "9 PDF",
+        "выветривание листы"
+      ]
+    ],
+    "podborka": [
+      "vyvetrivanie-skhema",
+      "Выветривание",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "gornye-porody",
+      "litosfera",
+      "gidrosfera"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Что такое выветривание"
+      ],
+      [
+        "click",
+        "#vyvetrivanie-tfreset"
+      ],
+      [
+        "zhdat",
+        "#vyvetrivanie-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#vyvetrivanie-reset"
+      ],
+      [
+        "zhdat",
+        "#vyvetrivanie-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

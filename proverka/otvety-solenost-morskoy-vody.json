@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "В морской воде растворены различные соли.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/facts/whysalty.html"
+  },
+  {
+    "vopros": "Солёность 32‰ означает 32 г солей на 100 г морской воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/dyw-pass-salt.html"
+  },
+  {
+    "vopros": "Одна тысячная доля обозначается 1‰.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/dyw-pass-salt.html"
+  },
+  {
+    "vopros": "При солёности 30‰ в 2 кг морской воды содержится 60 г солей.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Солёность во всех частях Мирового океана одинакова.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "В школьных задачах среднюю солёность Мирового океана принимают около 35‰.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "При испарении воды растворённые соли всегда превращаются в водяной пар.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "Если к образцу морской воды добавить воду без солей, солёность уменьшится.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "Дождь может уменьшать солёность поверхностного слоя моря.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "35‰ и 35% обозначают одинаковую долю.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/dyw-pass-salt.html"
+  },
+  {
+    "vopros": "Устья рек могут иметь меньшую солёность, чем соседние участки моря.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "При солёности 25‰ в 4 кг воды содержится 10 г солей.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Таяние морского льда может понижать солёность окружающей воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "Вода без растворённых солей имеет солёность 100‰.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "В примере А рисунка S1 масса растворённых солей не изменилась.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "В примере Б рисунка S1 солёность стала выше после добавления воды без солей.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "При одинаковой массе образцов больше солей имеет образец с большей солёностью.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Если солёность 12‰, то из 3 кг морской воды в модели получается 4 г солей.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Масса растворённых солей в задаче входит в общую массу морской воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.teos-10.org/"
+  },
+  {
+    "vopros": "Солёность 40‰ равна 0,4%.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "При одинаковой массе солей испарение части воды повышает их долю в оставшемся растворе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "Солёность 18‰ означает, что 1 кг раствора содержит ровно 18 кг солей.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Морскую воду с большей солёностью можно получить в модели, просто добавив к ней воду без солей.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "Одна сотая доля равна 1‰.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Что показывает солёность 34‰?",
+    "otvet": "34 г солей на 1 кг морской воды",
+    "vtoroy": "34 г солей на 1 кг морской воды",
+    "istochnik": "https://oceanservice.noaa.gov/education/dyw-pass-salt.html"
+  },
+  {
+    "vopros": "Сколько граммов солей в 3 кг морской воды при солёности 28‰?",
+    "otvet": "84",
+    "vtoroy": "84",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Что означает знак ‰?",
+    "otvet": "Тысячные доли",
+    "vtoroy": "Тысячные доли",
+    "istochnik": "https://oceanservice.noaa.gov/education/dyw-pass-salt.html"
+  },
+  {
+    "vopros": "Какой процесс может повышать солёность воды у поверхности моря?",
+    "otvet": "Испарение воды",
+    "vtoroy": "Испарение воды",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "Сколько процентов составляют 22‰?",
+    "otvet": "2,2%",
+    "vtoroy": "2,2%",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Какой результат получится в модели, если 15 г солей содержится в 0,5 кг раствора?",
+    "otvet": "30‰",
+    "vtoroy": "30‰",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Что происходит с солёностью у устья реки, если речная вода менее солёная, чем морская?",
+    "otvet": "Может снижаться",
+    "vtoroy": "Может снижаться",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/sea-water"
+  },
+  {
+    "vopros": "Какая масса солей остаётся после изменения образца А на рисунке S1?",
+    "otvet": "24 г",
+    "vtoroy": "24 г",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "В 5 кг морской воды содержится 160 г солей. Чему равна солёность в школьной модели?",
+    "otvet": "32‰",
+    "vtoroy": "32‰",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Какой показатель подходит к школьной средней солёности Мирового океана?",
+    "otvet": "Около 35‰",
+    "vtoroy": "Около 35‰",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "В каком образце больше масса растворённых солей: 2 кг при 15‰ или 1 кг при 25‰?",
+    "otvet": "Первый",
+    "vtoroy": "Первый",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Чем измеряют абсолютную солёность в научных исследованиях по TEOS-10?",
+    "otvet": "Граммами на килограмм",
+    "vtoroy": "Граммами на килограмм",
+    "istochnik": "https://www.teos-10.org/"
+  },
+  {
+    "vopros": "В образце массой 6 кг солёность 31‰. Найди массу солей.",
+    "otvet": "186",
+    "vtoroy": "186",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Масса растворённых солей 76,8 г, масса морской воды 2,4 кг. Вычисли солёность.",
+    "otvet": "32",
+    "vtoroy": "32",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "В образце 98 г солей. Солёность равна 28‰. Найди общую массу морской воды.",
+    "otvet": "3,5",
+    "vtoroy": "3,5",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "Переведи солёность 19‰ в проценты.",
+    "otvet": "1,9",
+    "vtoroy": "1,9",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "На рисунке S1 найди солёность образца А после испарения.",
+    "otvet": "30",
+    "vtoroy": "30",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "На рисунке S1 найди солёность образца Б после добавления воды без солей.",
+    "otvet": "16",
+    "vtoroy": "16",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "В условной смеси объединили 2 кг морской воды солёностью 34‰ и 3 кг солёностью 24‰. Найди общую массу солей и солёность смеси.",
+    "otvet": "140; 28",
+    "vtoroy": "140; 28",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  },
+  {
+    "vopros": "В 750 г морской воды солёность 36‰. Найди массу солей.",
+    "otvet": "27",
+    "vtoroy": "27",
+    "istochnik": "https://acoustics.phys.msu.ru/sites/default/files/docs/courses/physics-of-ocean/1-2.pdf#page=2"
+  }
+]

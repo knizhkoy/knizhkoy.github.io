@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "На широте 15° ю. ш. Солнце может быть в зените.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Всюду за полярным кругом полярная ночь длится ровно полгода.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "На Z1 область Г находится севернее экватора.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "На Земле выделяют пять поясов освещённости.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "В жарком поясе Солнце летом не заходит целый месяц.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Точка 30° ю. ш. находится в южном полярном поясе.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "На широте 18° с. ш. находится северный полярный круг.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Точка 52° с. ш. находится в северном умеренном поясе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "На Z1 область Д лежит между экватором и Южным тропиком.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Экватор отделяет северный умеренный пояс от южного умеренного.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Земная ось перпендикулярна плоскости земной орбиты.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/"
+  },
+  {
+    "vopros": "В июне северное полушарие получает больше солнечного света, чем южное.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/"
+  },
+  {
+    "vopros": "Точка 0° находится в тропическом поясе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Тропический пояс расположен между двумя тропиками.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "В полярных поясах Солнце каждый год поднимается в зенит.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Тропики равноудалены от экватора по широте.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "В северном умеренном поясе летом день длиннее, чем зимой.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Границы поясов освещённости и климатических поясов точно совпадают.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000042.htm"
+  },
+  {
+    "vopros": "Два полярных круга находятся в одном полушарии.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "На Z1 область А лежит около Северного полюса.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Северный тропик проходит на широте около 66,5° с. ш.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "На Z1 буква В расположена между двумя тропиками.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "На 80° с. ш. бывают периоды, когда Солнце не заходит целые сутки.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Положение полярного круга связано с наклоном земной оси.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Сколько умеренных поясов освещённости на Земле?",
+    "otvet": "Два",
+    "vtoroy": "Два",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Какая параллель проходит внутри жаркого пояса?",
+    "otvet": "Экватор",
+    "vtoroy": "Экватор",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Какая широта указывает на северный полярный пояс?",
+    "otvet": "78° с. ш.",
+    "vtoroy": "78° с. ш.",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Что разделяет тропический и южный умеренный пояса?",
+    "otvet": "Южный тропик",
+    "vtoroy": "Южный тропик",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "В какой области Z1 находится широта 40° с. ш.?",
+    "otvet": "Б",
+    "vtoroy": "Б",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Какая буква на Z1 обозначает южный полярный пояс?",
+    "otvet": "Д",
+    "vtoroy": "Д",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Какая область Z1 включает экватор?",
+    "otvet": "В",
+    "vtoroy": "В",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Где в Z1 Солнце может быть в зените?",
+    "otvet": "В",
+    "vtoroy": "В",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Как называется период, когда Солнце не заходит не менее суток?",
+    "otvet": "Полярный день",
+    "vtoroy": "Полярный день",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Какой пояс расположен на 48° ю. ш.?",
+    "otvet": "Южный умеренный",
+    "vtoroy": "Южный умеренный",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000010.htm"
+  },
+  {
+    "vopros": "Как меняется длительность полярного дня при движении от полярного круга к полюсу?",
+    "otvet": "Становится длиннее",
+    "vtoroy": "Становится длиннее",
+    "istochnik": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice"
+  },
+  {
+    "vopros": "Почему летом день длиннее в умеренном поясе, чем зимой?",
+    "otvet": "Из-за наклона оси и движения Земли вокруг Солнца",
+    "vtoroy": "Из-за наклона оси и движения Земли вокруг Солнца",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/"
+  }
+]

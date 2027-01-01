@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Вода может участвовать и в физическом, и в химическом выветривании.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "На рисунке V1 расстояние между частями породы Б больше, чем у трещины А.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "При замерзании воды её объём уменьшается.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "На рисунке V1 показано образование целого камня из двух частей от А к Б.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "Корни растений могут расширять трещины пород.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "Рыхлые продукты выветривания участвуют в почвообразовании.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "Только ветер вызывает выветривание.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "В результате выветривания могут образоваться новые минералы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "Повторное охлаждение и нагревание могут способствовать растрескиванию породы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "На рисунке V2 в части А растение уже изображено.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "Выветривание происходит только глубоко в мантии Земли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "На рисунке V2 в части Б показаны корни растения в трещине.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "Выветривание переносит все образовавшиеся обломки в океан.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "Организмы воздействуют на породы только механически.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "При физическом выветривании обломки сохраняют состав исходных минералов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "Растворение известняка водой с углекислым газом относится к физическому выветриванию.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "Выветривание может происходить без переноса породы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "Кислород участвует в окислении некоторых минералов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "Выветривание сразу превращает любую скалу в почву.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "Влажность среды может влиять на выветривание.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "Физическое выветривание включает механическое дробление породы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "Перенос песка ветром сам по себе является изменением химического состава песчинок.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "Разные виды выветривания не могут происходить одновременно.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "Все породы выветриваются с одинаковой скоростью.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "Как называют дробление и изменение породы на месте?",
+    "otvet": "Выветривание",
+    "vtoroy": "Выветривание",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "Что происходит с водой при замерзании в трещине?",
+    "otvet": "Расширяется",
+    "vtoroy": "Расширяется",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "Какой процесс показан от А к Б на рисунке V1?",
+    "otvet": "Разделение породы на части",
+    "vtoroy": "Разделение породы на части",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "Какой организм мог повлиять на породу в части Б рисунка V2?",
+    "otvet": "Растение",
+    "vtoroy": "Растение",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "Какой процесс относится к химическому выветриванию?",
+    "otvet": "Окисление железосодержащих минералов",
+    "vtoroy": "Окисление железосодержащих минералов",
+    "istochnik": "https://portal.tpu.ru/departments/otdel/publish/izdaniya_razrabotanye_v_ramkah_IOP/Tab1/osnov_obchey_geologii_zac.pdf#page=65"
+  },
+  {
+    "vopros": "Что сохраняется при механическом дроблении одного минерала?",
+    "otvet": "Его химический состав",
+    "vtoroy": "Его химический состав",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "Какое явление лучше всего показывает перенос?",
+    "otvet": "Ручей уносит песчинки",
+    "vtoroy": "Ручей уносит песчинки",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "Что способствует химическому растворению известняка в природе?",
+    "otvet": "Вода с углекислым газом",
+    "vtoroy": "Вода с углекислым газом",
+    "istochnik": "https://kniga-figa.ru/wp-content/uploads/book/_-nachalnyj-kurs_-5-klass_-letjagin-a_-a_-2022.pdf#page=135"
+  },
+  {
+    "vopros": "Какой вид выветривания связан именно с действием живых организмов?",
+    "otvet": "Биологическое",
+    "vtoroy": "Биологическое",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "Какие условия важны для морозного выветривания?",
+    "otvet": "Вода в трещинах и замерзание",
+    "vtoroy": "Вода в трещинах и замерзание",
+    "istochnik": "https://www.nps.gov/articles/000/weathering-erosion.htm"
+  },
+  {
+    "vopros": "Что может получиться при выветривании?",
+    "otvet": "Обломки и изменённые минералы",
+    "vtoroy": "Обломки и изменённые минералы",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  },
+  {
+    "vopros": "Почему одна порода разрушается быстрее другой?",
+    "otvet": "Различаются свойства породы и условия среды",
+    "vtoroy": "Различаются свойства породы и условия среды",
+    "istochnik": "https://mf.bmstu.ru/assets/files/soil_books/uchebnik27.pdf#page=27"
+  }
+]
