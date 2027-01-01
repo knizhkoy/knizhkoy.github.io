@@ -1,6 +1,89 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 01.01.2027 11:25 – ГОТОВО К ВЫПУСКУ
+Проверено до записи 8eaccaf8200e.
+- ПРОВЕРЕНО, ошибок нет: файлов 3050, новые страницы: afanasiy-nikitin, antiteza-v-literature, biografiya-ayvazovskogo, biografiya-baha, biografiya-bazhova, biografiya-bethovena, biografiya-bianki, biografiya-bloka, biografiya-dostoevskogo, biografiya-dragunskogo, biografiya-feta, biografiya-glinki, biografiya-kuprina, biografiya-levitana, biografiya-mayakovskogo, biografiya-mocarta, biografiya-musorgskogo, biografiya-ostrovskogo, biografiya-paustovskogo, biografiya-prishvina, biografiya-prokofeva, biografiya-rahmaninova, biografiya-repina, biografiya-rimskogo-korsakova, biografiya-serova, biografiya-shishkina, biografiya-shopena, biografiya-shuberta, biografiya-sviridova, biografiya-vasnecova, chaykovskiy-dlya-detey, doli-3-klass, dymkovskaya-igrushka, epitet, fernan-magellan, filimonovskaya-igrushka, gagarin-dlya-detey, geograficheskie-koordinaty, giperbola-v-literature, gorodeckaya-rospis, grammaticheskie-zadaniya-2-klass, grammaticheskie-zadaniya-3-klass, grammaticheskie-zadaniya-4-klass, grammaticheskie-zadaniya-5-klass, gzhelskaya-rospis, harakteristika-gorodnichego, harakteristika-grineva, harakteristika-hlestakova, hohlomskaya-rospis, hristofor-kolumb, kak-opredelit-azimut, kargopolskaya-igrushka, kutuzov-dlya-detey, luna-sputnik-zemli, masshtab-karty, matematicheskaya-skazka, matematicheskiy-diktant-1-klass, matematicheskiy-diktant-2-klass, matematicheskiy-diktant-3-klass, matematicheskiy-diktant-4-klass, mendeleev-dlya-detey, metafora, mezenskaya-rospis, mnogochleny-7-klass, odnochleny-7-klass, olicetvorenie, opisanie-vesny, opisanie-zimy, perenos-slov, plan-mestnosti-5-klass, planeta-mars, planeta-merkuriy, planeta-neptun, planeta-saturn, planeta-uran, planeta-venera, planeta-yupiter, podelki-iz-bumagi-dlya-detey, podelki-iz-kartona, prirodnoe-soobshchestvo-4-klass, proekt-imena-prilagatelnye-v-zagadkah, proekt-mir-knig-4-klass, proekt-rifma-2-klass, raskrytie-skobok, razlozhenie-mnogochlena-na-mnozhiteli, scenariy-maslenicy, semyon-dezhnev, shema-predlozheniya-1-klass, sochinenie-moya-mama, sravnenie-v-literature, stihi-na-23-fevralya-dlya-detey, stihi-na-8-marta-dlya-detey, stihi-pro-zimu-dlya-detey, stihotvornye-razmery, suvorov-dlya-detey, tereshkova-dlya-detey, tverdye-i-myagkie-soglasnye, vasko-da-gama, vitus-bering, zagadki-pro-zimu, zhizn-lesa-4-klass, zhizn-luga-4-klass, zhizn-presnogo-vodoema-4-klass, zhostovskaya-rospis, zimnie-igry-dlya-detey, zimnie-podelki-v-shkolu, zvonkie-i-gluhie-soglasnye. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.
+- НЕ ПРИНЯТ cena3 (cena-kolichestvo-stoimost):
+  - site/css/cena3.css: правило «@media (max-width:480px)» затронет весь сайт, нужен свой класс
+- ЖДУТ ПРОСМОТРА правки страниц на особую тему: site/shablony/proekt-professii/index.html
+- НЕ ПРИНЯТА ПРАВКА rabochie-listy-1-klass:
+  - site/shablony/rabochie-listy-1-klass/index.html: пока ты правил, файл изменился на сайте. Возьми его из main и внеси правку заново
+- НЕ ПРИНЯТЫ при сборке: podelki-v-detskiy-sad. Остальное собрано без них.
+  - поиск по сайту испортился, сузьте слова в «poisk» и «razdely»:
+  - запрос «поделки в детский сад»: новая страница podelki-v-detskiy-sad/ не в первой тройке, впереди ../pdf/podelki-na-8-marta/medali-8-marta-uchitelyu.pdf, ../pdf/podelki-na-8-marta/medali-8-marta-uchitelyu-raskraska.pdf, ../pdf/valentinki/valentinka-vospitatelyu.pdf
+  - запрос «поделки в садик своими руками»: новая страница podelki-v-detskiy-sad/ не в первой тройке, впереди kormushka-dlya-ptic/, ../pdf/podelki-na-8-marta/medali-8-marta-uchitelyu.pdf, ../pdf/podelki-na-8-marta/medali-8-marta-uchitelyu-raskraska.pdf
+- НЕ ПРИНЯТЫ при сборке: chernoe-more, dalnevostochnyy-leopard, gora-elbrus, kalan, kaspiyskoe-more, krasnaya-kniga-leningradskoy-oblasti, krasnaya-kniga-moskovskoy-oblasti, krasnaya-kniga-rostovskoy-oblasti, krasnaya-kniga-sverdlovskoy-oblasti, krasnyy-volk, ladozhskoe-ozero, lotos-orehonosnyy, ozero-baykal, pion-tonkolistnyy, reka-amur, reka-don, reka-enisey, reka-lena, reka-ob, reka-oka, reka-volga, rododendron-shlippenbaha, rozovyy-pelikan, saygak, sterh, tis-yagodnyy, venerin-bashmachok, vyhuhol, zadachi-na-vremya-4-klass, zhenshen. Остальное собрано без них.
+  - в браузере:
+  - ОШИБКА   dalnevostochnyy-leopard: шире экрана 320 на 612 точек: IMG.leopard-animal «»
+  - ОШИБКА   dalnevostochnyy-leopard: после нажатия кнопок шире экрана 320 на 612 точек: IMG.leopard-animal «»
+  - ОШИБКА   dalnevostochnyy-leopard: шире экрана 390 на 542 точек: IMG.leopard-animal «»
+  - ОШИБКА   dalnevostochnyy-leopard: после нажатия кнопок шире экрана 390 на 542 точек: IMG.leopard-animal «»
+  - ОШИБКА   kaspiyskoe-more: шире экрана 320 на 612 точек: IMG.caspiy-animal «»
+  - ОШИБКА   kaspiyskoe-more: после нажатия кнопок шире экрана 320 на 612 точек: IMG.caspiy-animal «»
+  - ОШИБКА   kaspiyskoe-more: шире экрана 390 на 542 точек: IMG.caspiy-animal «»
+  - ОШИБКА   kaspiyskoe-more: после нажатия кнопок шире экрана 390 на 542 точек: IMG.caspiy-animal «»
+  - ОШИБКА   krasnaya-kniga-sverdlovskoy-oblasti: шире экрана 320 на 612 точек: IMG.kksverdl-animal «»
+  - ОШИБКА   krasnaya-kniga-sverdlovskoy-oblasti: после нажатия кнопок шире экрана 320 на 612 точек: IMG.kksverdl-animal «»
+  - ОШИБКА   krasnaya-kniga-sverdlovskoy-oblasti: шире экрана 390 на 542 точек: IMG.kksverdl-animal «»
+  - ОШИБКА   krasnaya-kniga-sverdlovskoy-oblasti: после нажатия кнопок шире экрана 390 на 542 точек: IMG.kksverdl-animal «»
+  - ОШИБКА   lotos-orehonosnyy: шире экрана 320 на 612 точек: IMG.lotos-animal «»
+  - ОШИБКА   lotos-orehonosnyy: после нажатия кнопок шире экрана 320 на 612 точек: IMG.lotos-animal «»
+  - ОШИБКА   lotos-orehonosnyy: шире экрана 390 на 542 точек: IMG.lotos-animal «»
+  - ОШИБКА   lotos-orehonosnyy: после нажатия кнопок шире экрана 390 на 542 точек: IMG.lotos-animal «»
+  - ОШИБКА   ozero-baykal: шире экрана 320 на 612 точек: IMG.baykal-animal «»
+  - ОШИБКА   ozero-baykal: после нажатия кнопок шире экрана 320 на 612 точек: IMG.baykal-animal «»
+  - ОШИБКА   ozero-baykal: шире экрана 390 на 542 точек: IMG.baykal-animal «»
+  - ОШИБКА   ozero-baykal: после нажатия кнопок шире экрана 390 на 542 точек: IMG.baykal-animal «»
+  - ОШИБКА   reka-don: шире экрана 320 на 612 точек: IMG.don-animal «»
+  - ОШИБКА   reka-don: после нажатия кнопок шире экрана 320 на 612 точек: IMG.don-animal «»
+  - ОШИБКА   reka-don: шире экрана 390 на 542 точек: IMG.don-animal «»
+  - ОШИБКА   reka-don: после нажатия кнопок шире экрана 390 на 542 точек: IMG.don-animal «»
+  - ОШИБКА   reka-oka: шире экрана 320 на 612 точек: IMG.oka-animal «»
+  - ОШИБКА   reka-oka: после нажатия кнопок шире экрана 320 на 612 точек: IMG.oka-animal «»
+  - ОШИБКА   reka-oka: шире экрана 390 на 542 точек: IMG.oka-animal «»
+  - ОШИБКА   reka-oka: после нажатия кнопок шире экрана 390 на 542 точек: IMG.oka-animal «»
+  - ОШИБКА   saygak: шире экрана 320 на 612 точек: IMG.saygak-animal «»
+  - ОШИБКА   saygak: после нажатия кнопок шире экрана 320 на 612 точек: IMG.saygak-animal «»
+  - ОШИБКА   saygak: шире экрана 390 на 542 точек: IMG.saygak-animal «»
+  - ОШИБКА   saygak: после нажатия кнопок шире экрана 390 на 542 точек: IMG.saygak-animal «»
+  - ОШИБКА   venerin-bashmachok: шире экрана 320 на 612 точек: IMG.bashmachok-animal «»
+  - ОШИБКА   venerin-bashmachok: после нажатия кнопок шире экрана 320 на 612 точек: IMG.bashmachok-animal «»
+  - ОШИБКА   venerin-bashmachok: шире экрана 390 на 542 точек: IMG.bashmachok-animal «»
+  - ОШИБКА   venerin-bashmachok: после нажатия кнопок шире экрана 390 на 542 точек: IMG.bashmachok-animal «»
+  - в браузере:
+  - ОШИБКА   gora-elbrus: шире экрана 320 на 612 точек: IMG.elbrus-animal «»
+  - ОШИБКА   gora-elbrus: после нажатия кнопок шире экрана 320 на 612 точек: IMG.elbrus-animal «»
+  - ОШИБКА   gora-elbrus: шире экрана 390 на 542 точек: IMG.elbrus-animal «»
+  - ОШИБКА   gora-elbrus: после нажатия кнопок шире экрана 390 на 542 точек: IMG.elbrus-animal «»
+  - ОШИБКА   krasnaya-kniga-leningradskoy-oblasti: шире экрана 320 на 612 точек: IMG.kklenobl-animal «»
+  - ОШИБКА   krasnaya-kniga-leningradskoy-oblasti: после нажатия кнопок шире экрана 320 на 612 точек: IMG.kklenobl-animal «»
+  - ОШИБКА   krasnaya-kniga-leningradskoy-oblasti: шире экрана 390 на 542 точек: IMG.kklenobl-animal «»
+  - ОШИБКА   krasnaya-kniga-leningradskoy-oblasti: после нажатия кнопок шире экрана 390 на 542 точек: IMG.kklenobl-animal «»
+  - ОШИБКА   krasnyy-volk: шире экрана 320 на 612 точек: IMG.krasnyyvolk-animal «»
+  - ОШИБКА   krasnyy-volk: после нажатия кнопок шире экрана 320 на 612 точек: IMG.krasnyyvolk-animal «»
+  - ОШИБКА   krasnyy-volk: шире экрана 390 на 542 точек: IMG.krasnyyvolk-animal «»
+  - ОШИБКА   krasnyy-volk: после нажатия кнопок шире экрана 390 на 542 точек: IMG.krasnyyvolk-animal «»
+  - ОШИБКА   reka-enisey: шире экрана 320 на 612 точек: IMG.enisey-animal «»
+  - ОШИБКА   reka-enisey: после нажатия кнопок шире экрана 320 на 612 точек: IMG.enisey-animal «»
+  - ОШИБКА   reka-enisey: шире экрана 390 на 542 точек: IMG.enisey-animal «»
+  - ОШИБКА   reka-enisey: после нажатия кнопок шире экрана 390 на 542 точек: IMG.enisey-animal «»
+  - ОШИБКА   reka-volga: шире экрана 320 на 612 точек: IMG.volga-animal «»
+  - ОШИБКА   reka-volga: после нажатия кнопок шире экрана 320 на 612 точек: IMG.volga-animal «»
+  - ОШИБКА   reka-volga: шире экрана 390 на 542 точек: IMG.volga-animal «»
+  - ОШИБКА   reka-volga: после нажатия кнопок шире экрана 390 на 542 точек: IMG.volga-animal «»
+  - ОШИБКА   tis-yagodnyy: шире экрана 320 на 612 точек: IMG.tis-animal «»
+  - ОШИБКА   tis-yagodnyy: после нажатия кнопок шире экрана 320 на 612 точек: IMG.tis-animal «»
+- ЗАМЕЧАНИЯ, выпуску не мешают. В «zaprosy» пиши только запросы, слова которых есть в карточке:
+  - antiteza-v-literature/: поиск по сайту не находит её по запросу «антитеза в литературе примеры»
+  - epitet/: поиск по сайту не находит её по запросу «эпитет примеры»
+  - giperbola-v-literature/: поиск по сайту не находит её по запросу «гипербола примеры»
+  - metafora/: поиск по сайту не находит её по запросу «метафора примеры»
+  - mnogochleny-7-klass/: поиск по сайту не находит её по запросу «многочлены примеры»
+  - sochinenie-moya-mama/: поиск по сайту не находит её по запросу «рассказ о маме»
+  - olicetvorenie/: поиск по сайту не находит её по запросу «олицетворение примеры»
+  - sravnenie-v-literature/: поиск по сайту не находит её по запросу «сравнение в литературе примеры»
+
 ## 01.01.2027 08:22 – ЕСТЬ ЧТО ИСПРАВИТЬ
 Проверено до записи 4f3bf78a7a84.
 - НЕ ПРИНЯТО при сборке, на сайт из этого захода ничего не взято:
