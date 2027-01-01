@@ -22,3 +22,12 @@
 - planeta-yupiter | 01.01.2027 | Юпитер. Проверены размеры, вращение, галилеевы спутники и кольца. Сверены 12 ответов. «для 2–4 класса» → «для 2–4 классов» (dot ed0f97e). | [1](https://science.nasa.gov/jupiter/jupiter-facts/) · [2](https://www.esa.int/articles/about-us/directorates/science/juice/facts-about-jupiter) · [источники](https://github.com/knizhkoy/knizhkoy.github.io/blob/dot/vedenie/dot/zapiski/yupiter.md)
 
 Все 16 пакетов прошли proverit_paket.py и listy.py без ошибок. На 10 изменённых страницах проверены правки при ширине 1280, 390 и 320. Для PDF дополнительно просмотрены миниатюры 220 листов, без сплошной вычитки в полном размере.
+
+## 01.01.2027 · Композиторы и путешественники (dot)
+
+Проверка частичная. Сопоставлены основные даты и имена, вопросы, варианты ответов, тексты рассказов и PDF. Не завершены сверка каждого утверждения по двум источникам и просмотр всех листов в натуральную величину.
+
+- biografiya-baha | 01.01.2027 | Бах. 149 и 385 → 150 и 387 слов с учётом XIX и Collegium musicum. Исправлен счётчик, добавлен план по местам службы. 20 вопросов (dot 5b456776). | [1](https://www.neue-bachgesellschaft.de/en/johann-sebastian-bach/timeline) · [2](https://api.pageplace.de/preview/DT0400.9781107480407_A23761352/preview-9781107480407_A23761352.pdf#page=13)
+- biografiya-bethovena | 01.01.2027 | Бетховен. 384 → 387 слов с учётом обозначений веков, исправлен счётчик. План по концертам. 20 вопросов (dot 5b456776). | [1](https://evs-musikstiftung.ch/en/donor-concert/raesonanz-donor-concerts-2018/raesonanz-donor-concert-lucerne-2018/the-composers/ludwig-van-beethoven-biography/) · [2](https://internet.beethoven.de/pdf-sonderausstellung/Von-der-Bonngasse-ins-Schwarzspanierhaus-Brief-Guide.pdf#page=1)
+- biografiya-glinki | 01.01.2027 | Глинка. Общие советы заменены планом по учёбе и двум премьерам. 20 вопросов (dot 5b456776). | [1](https://www.pravenc.ru/text/165139.html) · [2](https://www.culture.ru/persons/8279/mikhail-glinka)
+- biografiya-musorgskogo | 01.01.2027 | Мусоргский. «72 слов» → «72 слова». План по произведениям 1874 года. 20 вопросов (dot 5b456776). | [1](https://www.prlib.ru/history/1868274) · [2](https://biobib.gnpbu.ru/1375/)
