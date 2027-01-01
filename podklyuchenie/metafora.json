@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "metafora",
+    "konteyner": "#metafora",
+    "nazvanie": "Метафора",
+    "podpis": "Определение и упражнения А4",
+    "poisk": "метафора литература и русский язык",
+    "slova_listov": "метафора определение разбор упражнения",
+    "zaprosy": [
+      "метафора определение",
+      "метафора примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "метафора объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "метафора схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "10 PDF",
+        "литература и русский язык"
+      ]
+    ],
+    "podborka": [
+      "metafora-skhema",
+      "Метафора",
+      "схема разбора",
+      "s"
+    ],
+    "sosedi": [
+      "sredstva-vyrazitelnosti",
+      "tipy-teksta",
+      "trenazher-po-russkomu-yazyku"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#metafora",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#metafora-reset"
+      ],
+      [
+        "zhdat",
+        "#metafora-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

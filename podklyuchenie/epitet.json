@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "epitet",
+    "konteyner": "#epitet",
+    "nazvanie": "Эпитет",
+    "podpis": "Определение и упражнения А4",
+    "poisk": "эпитет литература и русский язык",
+    "slova_listov": "эпитет определение разбор упражнения",
+    "zaprosy": [
+      "эпитет определение",
+      "эпитет примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "эпитет объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "эпитет схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "10 PDF",
+        "литература и русский язык"
+      ]
+    ],
+    "podborka": [
+      "epitet-skhema",
+      "Эпитет",
+      "схема разбора",
+      "s"
+    ],
+    "sosedi": [
+      "sredstva-vyrazitelnosti",
+      "imya-prilagatelnoe",
+      "harakteristika-geroya"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#epitet",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#epitet-reset"
+      ],
+      [
+        "zhdat",
+        "#epitet-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

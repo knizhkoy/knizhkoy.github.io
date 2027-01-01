@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "olicetvorenie",
+    "konteyner": "#olicetvorenie",
+    "nazvanie": "Олицетворение",
+    "podpis": "Определение и упражнения А4",
+    "poisk": "олицетворение литература и русский язык",
+    "slova_listov": "олицетворение определение разбор упражнения",
+    "zaprosy": [
+      "олицетворение определение",
+      "олицетворение примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "олицетворение объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "олицетворение схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "10 PDF",
+        "литература и русский язык"
+      ]
+    ],
+    "podborka": [
+      "olicetvorenie-skhema",
+      "Олицетворение",
+      "схема разбора",
+      "s"
+    ],
+    "sosedi": [
+      "sredstva-vyrazitelnosti",
+      "sochinenie-po-kartine",
+      "testy-po-literature"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#olicetvorenie",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#olicetvorenie-reset"
+      ],
+      [
+        "zhdat",
+        "#olicetvorenie-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
