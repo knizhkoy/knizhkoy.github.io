@@ -1,0 +1,76 @@
+[
+  {
+    "papka": "dub-chereshchatyy",
+    "konteyner": "#dubcheresh",
+    "nazvanie": "Дуб черешчатый",
+    "podpis": "Сообщения, тест и листы А4",
+    "poisk": "дуб черешчатый дуб черешчатый описание дуб черешчатый",
+    "slova_listov": "дуб черешчатый",
+    "zaprosy": [
+      "дуб черешчатый",
+      "дуб черешчатый описание"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Дуб черешчатый",
+        "Сообщения",
+        "дуб черешчатый дуб черешчатый описание"
+      ],
+      [
+        "primery",
+        "Дуб черешчатый – признаки",
+        "Отличительные признаки",
+        "дуб черешчатый признаки"
+      ],
+      [
+        "vernye",
+        "Дуб черешчатый – тест",
+        "24 утверждения",
+        "дуб черешчатый тест"
+      ],
+      [
+        "listy",
+        "Дуб черешчатый – листы А4",
+        "10 PDF",
+        "дуб черешчатый листы"
+      ]
+    ],
+    "podborka": [
+      "dub-chereshchatyy-primery",
+      "Дуб черешчатый",
+      "Отличительные признаки",
+      "s"
+    ],
+    "sosedi": [
+      "derevya-kustarniki-travy",
+      "prorastanie-semyan",
+      "rasprostranenie-semyan"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Краткое сообщение о дубе черешчатом"
+      ],
+      [
+        "click",
+        "#dubcheresh-tfreset"
+      ],
+      [
+        "zhdat",
+        "#dubcheresh-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#dubcheresh-reset"
+      ],
+      [
+        "zhdat",
+        "#dubcheresh-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

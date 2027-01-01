@@ -1,0 +1,76 @@
+[
+  {
+    "papka": "bereza-povislaya",
+    "konteyner": "#berezapovislaya",
+    "nazvanie": "Берёза повислая",
+    "podpis": "Сообщения, тест и листы А4",
+    "poisk": "береза повислая береза повислая описание берёза повислая",
+    "slova_listov": "берёза повислая",
+    "zaprosy": [
+      "береза повислая",
+      "береза повислая описание"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Берёза повислая",
+        "Сообщения",
+        "береза повислая береза повислая описание"
+      ],
+      [
+        "primery",
+        "Берёза повислая – признаки",
+        "Отличительные признаки",
+        "берёза повислая признаки"
+      ],
+      [
+        "vernye",
+        "Берёза повислая – тест",
+        "24 утверждения",
+        "берёза повислая тест"
+      ],
+      [
+        "listy",
+        "Берёза повислая – листы А4",
+        "10 PDF",
+        "берёза повислая листы"
+      ]
+    ],
+    "podborka": [
+      "bereza-povislaya-primery",
+      "Берёза повислая",
+      "Отличительные признаки",
+      "s"
+    ],
+    "sosedi": [
+      "derevya-kustarniki-travy",
+      "stroenie-rasteniya",
+      "dikorastushchie-i-kulturnye-rasteniya"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Краткое сообщение о берёзе повислой"
+      ],
+      [
+        "click",
+        "#berezapovislaya-tfreset"
+      ],
+      [
+        "zhdat",
+        "#berezapovislaya-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#berezapovislaya-reset"
+      ],
+      [
+        "zhdat",
+        "#berezapovislaya-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Сосна обыкновенная – хвойное дерево.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Хвоинки сосны обыкновенной растут в пучках по пять.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://smallfarms.cornell.edu/2019/02/arent-they-all-just-pines-how-to-id-conifer-trees/"
+  },
+  {
+    "vopros": "Сосна обыкновенная зимой остаётся зелёной.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Под чешуйками женских шишек развиваются семена.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "Семенные шишки сосны – плоды, как яблоки.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "Сосна обыкновенная предпочитает глубокую тень яркому свету.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "В природе сосна обыкновенная растёт в Евразии.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Мужские шишки образуют пыльцу.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Хвоинки – это корни сосны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Из семени при подходящих условиях может вырасти молодая сосна.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "Зелёная крона зимой означает, что хвоинки никогда не опадают.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "У взрослой сосны кора внизу и выше по стволу одинакова по виду.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Ветер помогает разносить семена сосны.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Шишки сосны всегда мягкие и сочные при созревании.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Сосна может расти на песчаной почве.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "У хвои и древесины сосны одинаковое строение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Клесты достают семена из сосновых шишек.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "На одном дереве сосны обыкновенной бывают мужские и женские шишки.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Ветер переносит пыльцу только по земле.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "На схеме C1 буква А указывает на пару иголок.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://smallfarms.cornell.edu/2019/02/arent-they-all-just-pines-how-to-id-conifer-trees/"
+  },
+  {
+    "vopros": "На схеме C1 буква Б указывает на семя.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "На схеме C1 буква В обозначает крылышко семени.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Сосновую древесину нельзя использовать для изготовления бумаги.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Сосна обыкновенная относится к цветковым растениям.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "Сколько хвоинок обычно в одном пучке сосны обыкновенной?",
+    "otvet": "Две",
+    "vtoroy": "Две",
+    "istochnik": "https://smallfarms.cornell.edu/2019/02/arent-they-all-just-pines-how-to-id-conifer-trees/"
+  },
+  {
+    "vopros": "К какой группе растений относится сосна?",
+    "otvet": "Голосеменные",
+    "vtoroy": "Голосеменные",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  },
+  {
+    "vopros": "Что образуется в мужских шишках сосны?",
+    "otvet": "Пыльца",
+    "vtoroy": "Пыльца",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Какая часть сосны помогает узнавать взрослое дерево?",
+    "otvet": "Рыжеватая кора вверху ствола",
+    "vtoroy": "Рыжеватая кора вверху ствола",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Что обозначено буквой Б на схеме C1?",
+    "otvet": "Семенная шишка",
+    "vtoroy": "Семенная шишка",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Что происходит со старой хвоей?",
+    "otvet": "Сменяется постепенно",
+    "vtoroy": "Сменяется постепенно",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Чем на схеме C1 обозначен пучок хвои?",
+    "otvet": "А",
+    "vtoroy": "А",
+    "istochnik": "https://smallfarms.cornell.edu/2019/02/arent-they-all-just-pines-how-to-id-conifer-trees/"
+  },
+  {
+    "vopros": "Какой способ распространения семян сосны характерен для этого вида?",
+    "otvet": "Перенос ветром",
+    "vtoroy": "Перенос ветром",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "К какому семейству относится сосна обыкновенная?",
+    "otvet": "Сосновые",
+    "vtoroy": "Сосновые",
+    "istochnik": "https://kuzbs.ru/index.php/ru/unu/14-sample-data-articles/5034-ao-sosna-obyknovennaya"
+  },
+  {
+    "vopros": "Что обозначено буквой Г на схеме C1?",
+    "otvet": "Семя",
+    "vtoroy": "Семя",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Какая птица достаёт семена из шишек?",
+    "otvet": "Клёст",
+    "vtoroy": "Клёст",
+    "istochnik": "https://www.forestryengland.uk/tree-species/scots-pine"
+  },
+  {
+    "vopros": "Как получить новый росток сосны?",
+    "otvet": "Из зрелого семени",
+    "vtoroy": "Из зрелого семени",
+    "istochnik": "https://my-uchebnik.ru/book/biology/5/biology-00000083.htm"
+  }
+]
