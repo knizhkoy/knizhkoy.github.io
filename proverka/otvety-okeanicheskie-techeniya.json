@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Ветер способен приводить в движение поверхностные воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Различия плотности не влияют на глубинное движение воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "При подъёме глубинной воды к поверхности могут поступать питательные вещества.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/california-coastal-current-87575/"
+  },
+  {
+    "vopros": "На глубине океана вода всегда неподвижна.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Океаническое течение переносит массу воды в определённом направлении.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Гольфстрим относится к холодным течениям.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/the-gulf-stream-5432/"
+  },
+  {
+    "vopros": "Тёплое течение обязательно имеет температуру выше 25 градусов.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/47"
+  },
+  {
+    "vopros": "Куросио переносит тёплую воду в Тихом океане.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/svs/perpetual-ocean-2/"
+  },
+  {
+    "vopros": "Солёность воды влияет на её плотность.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Цвет стрелки надо понимать по легенде карты.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=67"
+  },
+  {
+    "vopros": "Течение Б на рисунке T1 тёплое относительно окружающей воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/47"
+  },
+  {
+    "vopros": "Перуанское течение идёт вдоль западного побережья Южной Америки.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.psl.noaa.gov/enso/glossary.html"
+  },
+  {
+    "vopros": "Течения могут влиять на климат суши у океана.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/circulations"
+  },
+  {
+    "vopros": "Вращение Земли влияет на направление течений.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html"
+  },
+  {
+    "vopros": "Берега материков никак не влияют на пути течений.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/47"
+  },
+  {
+    "vopros": "Лабрадорское течение направлено у Лабрадора к северу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/sea-ice-delivery-from-the-arctic-circle-152256/"
+  },
+  {
+    "vopros": "Калифорнийское течение проходит у берегов Азии.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/california-coastal-current-87575/"
+  },
+  {
+    "vopros": "Северо-Атлантическое течение связано с переносом тепла к Европе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.vos.noaa.gov/docs/marine_info_guide.pdf#page=49"
+  },
+  {
+    "vopros": "Течения возникают только в реках.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Приливы могут вызывать течения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Все течения в океане движутся с одинаковой скоростью.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Климат побережья зависит исключительно от морских течений.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.noaa.gov/jetstream/ocean/circulations"
+  },
+  {
+    "vopros": "Температура течения А на рисунке T1 выше температуры окружающей его воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/47"
+  },
+  {
+    "vopros": "Океанические течения переносят только тепло, но не саму воду.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Какое явление непосредственно приводит в движение верхние слои воды на большой площади океана?",
+    "otvet": "Постоянные ветры",
+    "vtoroy": "Постоянные ветры",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "По каким свойствам воды судят о различиях её плотности?",
+    "otvet": "Температура и солёность",
+    "vtoroy": "Температура и солёность",
+    "istochnik": "https://oceanservice.noaa.gov/facts/current.html/"
+  },
+  {
+    "vopros": "Как направлено течение А на рисунке T1?",
+    "otvet": "Слева направо",
+    "vtoroy": "Слева направо",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/47"
+  },
+  {
+    "vopros": "Какое течение показано буквой Б на рисунке T1 по температуре относительно соседней воды?",
+    "otvet": "Холодное",
+    "vtoroy": "Холодное",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/47"
+  },
+  {
+    "vopros": "У берегов какого материка проходит Перуанское течение?",
+    "otvet": "Южная Америка",
+    "vtoroy": "Южная Америка",
+    "istochnik": "https://www.psl.noaa.gov/enso/glossary.html"
+  },
+  {
+    "vopros": "Какое из этих течений переносит тёплую воду в Атлантике?",
+    "otvet": "Гольфстрим",
+    "vtoroy": "Гольфстрим",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/the-gulf-stream-5432/"
+  },
+  {
+    "vopros": "В каком океане проходит Куросио?",
+    "otvet": "Тихом",
+    "vtoroy": "Тихом",
+    "istochnik": "https://science.nasa.gov/svs/perpetual-ocean-2/"
+  },
+  {
+    "vopros": "Что можно узнать по острию стрелки, которой нанесено течение на карту?",
+    "otvet": "Направление движения",
+    "vtoroy": "Направление движения",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=67"
+  },
+  {
+    "vopros": "Какое течение несёт холодную воду к югу вдоль западного побережья Северной Америки?",
+    "otvet": "Калифорнийское",
+    "vtoroy": "Калифорнийское",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/california-coastal-current-87575/"
+  },
+  {
+    "vopros": "Что влияет на отклонение движущейся воды в океане?",
+    "otvet": "Вращение Земли",
+    "vtoroy": "Вращение Земли",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html"
+  },
+  {
+    "vopros": "Что может подняться с глубинной водой к поверхности океана?",
+    "otvet": "Растворённые питательные вещества",
+    "vtoroy": "Растворённые питательные вещества",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/california-coastal-current-87575/"
+  },
+  {
+    "vopros": "Как определить, что течение тёплое?",
+    "otvet": "Его вода теплее окружающей",
+    "vtoroy": "Его вода теплее окружающей",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/47"
+  }
+]

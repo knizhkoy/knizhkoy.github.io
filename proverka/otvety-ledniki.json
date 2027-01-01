@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Ледники образуются там, где снег от года к году накапливается.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+    "vopros": "Чтобы появился ледник, достаточно одного ночного заморозка.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+    "vopros": "Под давлением следующих слоёв снег постепенно уплотняется.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "Ледник – это тонкая корка на поверхности замёрзшей лужи.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+    "vopros": "Ледники могут медленно перемещаться под действием собственной тяжести.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+    "vopros": "Все части ледника постоянно движутся одинаково быстро.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  },
+  {
+    "vopros": "Снеговая линия во всех горах расположена на одной высоте.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://trojden.com/books/geography/kolmakova-geography-physical-geography-6-class-2016/28"
+  },
+  {
+    "vopros": "В высоких горах лёд может сохраняться даже в тёплых широтах.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://trojden.com/books/geography/kolmakova-geography-physical-geography-6-class-2016/28"
+  },
+  {
+    "vopros": "На схеме L1 область А находится выше области Б.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  },
+  {
+    "vopros": "На схеме L1 стрелка внутри льда показывает движение вверх по склону.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  },
+  {
+    "vopros": "Язык долинного ледника может спускаться ниже снеговой линии.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  },
+  {
+    "vopros": "Ледник может существовать только там, где никогда не бывает таяния.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  },
+  {
+    "vopros": "Покровные ледники покрывают большие площади суши.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "Антарктида – пример области покровного оледенения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "Вся вода, замерзающая на поверхности океана, образует покровный ледник.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/sea-ice/quick-facts-about-sea-ice"
+  },
+  {
+    "vopros": "Айсберг может образоваться, если крупный кусок ледникового льда отколется и окажется в воде.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "Каждый горный ледник обязательно образует айсберги.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "На схеме L2 лёд А возник на суше, а лёд В – при замерзании морской воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/sea-ice/quick-facts-about-sea-ice"
+  },
+  {
+    "vopros": "На схеме L2 объект Б – каменный остров.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "При движении ледник может переносить обломки горных пород.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-glacier-national-park"
+  },
+  {
+    "vopros": "Морена – название слоя свежевыпавшего снега.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-glacier-national-park"
+  },
+  {
+    "vopros": "Талая вода горного ледника никогда не поступает в ручьи.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-glacier-national-park"
+  },
+  {
+    "vopros": "Если ледник за год теряет больше льда и снега, чем получает, его масса уменьшается.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  },
+  {
+    "vopros": "Морской лёд и ледниковый лёд образуются одним и тем же способом.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice"
+  },
+  {
+    "vopros": "Как образуется ледниковый лёд?",
+    "otvet": "Снег накапливается и уплотняется",
+    "vtoroy": "Снег накапливается и уплотняется",
+    "istochnik": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+    "vopros": "Что приводит лёд в движение?",
+    "otvet": "Сила тяжести",
+    "vtoroy": "Сила тяжести",
+    "istochnik": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+    "vopros": "От каких условий зависит высота снеговой линии?",
+    "otvet": "Температуры и количества снега",
+    "vtoroy": "Температуры и количества снега",
+    "istochnik": "https://trojden.com/books/geography/kolmakova-geography-physical-geography-6-class-2016/28"
+  },
+  {
+    "vopros": "На схеме L1 где в основном накапливается снег?",
+    "otvet": "В области А",
+    "vtoroy": "В области А",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  },
+  {
+    "vopros": "Назови место крупного покровного оледенения.",
+    "otvet": "Антарктида",
+    "vtoroy": "Антарктида",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "Как называется лёд, образовавшийся при замерзании воды на поверхности океана?",
+    "otvet": "Морской лёд",
+    "vtoroy": "Морской лёд",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/sea-ice/quick-facts-about-sea-ice"
+  },
+  {
+    "vopros": "Что обозначено буквой Б на схеме L2?",
+    "otvet": "Айсберг",
+    "vtoroy": "Айсберг",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/glacier-quick-facts"
+  },
+  {
+    "vopros": "Чем горный ледник отличается от покровного?",
+    "otvet": "Его форма зависит от горного рельефа",
+    "vtoroy": "Его форма зависит от горного рельефа",
+    "istochnik": "https://trojden.com/books/geography/kolmakova-geography-physical-geography-6-class-2016/28"
+  },
+  {
+    "vopros": "Как называют нижнюю вытянутую часть долинного ледника?",
+    "otvet": "Ледниковый язык",
+    "vtoroy": "Ледниковый язык",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Что может образоваться из талой воды у конца горного ледника?",
+    "otvet": "Ручей",
+    "vtoroy": "Ручей",
+    "istochnik": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-glacier-national-park"
+  },
+  {
+    "vopros": "Что такое морена?",
+    "otvet": "Отложение обломков пород ледником",
+    "vtoroy": "Отложение обломков пород ледником",
+    "istochnik": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-glacier-national-park"
+  },
+  {
+    "vopros": "Что происходит с массой ледника, если потери за год превышают накопление?",
+    "otvet": "Уменьшается",
+    "vtoroy": "Уменьшается",
+    "istochnik": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers"
+  }
+]

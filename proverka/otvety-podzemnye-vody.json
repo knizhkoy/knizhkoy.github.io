@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Подземные воды входят в состав гидросферы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=150"
+  },
+  {
+    "vopros": "Плотная глина пропускает воду быстрее крупного песка.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "Часть дождевой и талой воды просачивается в землю.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"
+  },
+  {
+    "vopros": "Все подземные воды находятся в больших пустых пещерах.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "Водопроницаемые породы позволяют воде двигаться через связанные поры и трещины.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "На схеме W1 буквой В обозначен верхний водоносный песок.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Грунтовые воды всегда перекрыты сверху водоупорным слоем.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "На схеме W1 буква Б находится в слое грунтовых вод.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Подземная вода может выходить на поверхность в виде родника.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"
+  },
+  {
+    "vopros": "По схеме W1 буквой Д обозначена область выхода воды на поверхность.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"
+  },
+  {
+    "vopros": "Любая глубокая скважина обязательно артезианская.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/artesian-water-and-artesian-wells"
+  },
+  {
+    "vopros": "Напорные межпластовые воды в скважине способны подняться выше кровли водоносного слоя.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/artesian-water-and-artesian-wells"
+  },
+  {
+    "vopros": "Артезианская скважина всегда фонтанирует над землёй.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.bgs.ac.uk/groundwater/glossary/"
+  },
+  {
+    "vopros": "Уровень грунтовых вод может повыситься после снеготаяния.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"
+  },
+  {
+    "vopros": "Грунтовые воды не связаны с реками и озёрами.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "На схеме W1 буква Г расположена над первым водоупором.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Уровень грунтовых вод может понижаться при длительной засухе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"
+  },
+  {
+    "vopros": "Загрязняющие вещества не могут проникнуть в подземные воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.bgs.ac.uk/about-bgs/our-work/science-briefing-papers/water-security/"
+  },
+  {
+    "vopros": "На схеме W1 стрелка от осадков вниз обозначает просачивание воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"
+  },
+  {
+    "vopros": "Прозрачность родниковой воды доказывает её пригодность для питья.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://44.rospotrebnadzor.ru/osnovnye_napravlenij/sanitarnyj_nadzor/7148/"
+  },
+  {
+    "vopros": "Чрезмерный отбор подземной воды способен снизить её уровень.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"
+  },
+  {
+    "vopros": "Все подземные воды являются пресными.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"
+  },
+  {
+    "vopros": "На схеме W1 буква Е указывает на верхнюю границу насыщенного водой слоя грунтовых вод.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "Школьник может самостоятельно спускаться в колодец, чтобы посмотреть уровень воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://26.mchs.gov.ru/deyatelnost/press-centr/novosti/5735118"
+  },
+  {
+    "vopros": "Где располагаются подземные воды?",
+    "otvet": "В порах и трещинах горных пород",
+    "vtoroy": "В порах и трещинах горных пород",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "Какой материал при прочих равных лучше пропускает воду?",
+    "otvet": "Крупный песок",
+    "vtoroy": "Крупный песок",
+    "istochnik": "https://geology.utah.gov/water/groundwater/groundwater-aquifers/"
+  },
+  {
+    "vopros": "Как называют просачивание воды с поверхности в грунт?",
+    "otvet": "Инфильтрация",
+    "vtoroy": "Инфильтрация",
+    "istochnik": "https://www.bgs.ac.uk/groundwater/glossary/"
+  },
+  {
+    "vopros": "Какая буква на схеме W1 обозначает грунтовые воды?",
+    "otvet": "Б",
+    "vtoroy": "Б",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Какая буква на схеме W1 обозначает слабопроницаемую породу между двумя водоносными пластами?",
+    "otvet": "В",
+    "vtoroy": "В",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Чем грунтовые воды отличаются от межпластовых в школьной схеме?",
+    "otvet": "Над грунтовыми нет сплошного водоупора",
+    "vtoroy": "Над грунтовыми нет сплошного водоупора",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Какое свойство отличает артезианскую воду?",
+    "otvet": "Находится под напором",
+    "vtoroy": "Находится под напором",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/artesian-water-and-artesian-wells"
+  },
+  {
+    "vopros": "Что обозначено буквой Д на схеме W1?",
+    "otvet": "Родник",
+    "vtoroy": "Родник",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"
+  },
+  {
+    "vopros": "Когда уровень грунтовых вод может повыситься?",
+    "otvet": "После длительного поступления талых вод",
+    "vtoroy": "После длительного поступления талых вод",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"
+  },
+  {
+    "vopros": "Чем может быть опасна вода из непроверенного родника?",
+    "otvet": "Она может содержать загрязнения",
+    "vtoroy": "Она может содержать загрязнения",
+    "istochnik": "https://44.rospotrebnadzor.ru/osnovnye_napravlenij/sanitarnyj_nadzor/7148/"
+  },
+  {
+    "vopros": "Какая буква на схеме W1 обозначает нижний водоносный горизонт между двумя слабопроницаемыми слоями?",
+    "otvet": "Г",
+    "vtoroy": "Г",
+    "istochnik": "https://my-uchebnik.ru/book/geography/5/geography-00000017.htm"
+  },
+  {
+    "vopros": "Что помогает сохранить запасы подземных вод?",
+    "otvet": "Бережное использование и защита от загрязнения",
+    "vtoroy": "Бережное использование и защита от загрязнения",
+    "istochnik": "https://www.bgs.ac.uk/about-bgs/our-work/science-briefing-papers/water-security/"
+  }
+]

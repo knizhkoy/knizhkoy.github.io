@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Во время прилива уровень воды в море повышается.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "Луна оказывает на морские приливы более сильное воздействие, чем Солнце.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+  },
+  {
+    "vopros": "Приливы образуются только из-за ветра.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+  },
+  {
+    "vopros": "Во время отлива уровень моря повышается.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "Разные берега могут иметь разное время полной воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+  },
+  {
+    "vopros": "Приливы происходят только весной.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "vopros": "Во всех морях за сутки обязательно бывают ровно два прилива.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"
+  },
+  {
+    "vopros": "Полной водой называют наиболее высокий уровень в данном приливном цикле.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "При полусуточном режиме промежуток между соседними полными водами составляет примерно 12 ч 25 мин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+  },
+  {
+    "vopros": "Прилив и отлив всегда имеют одну и ту же высоту во всех морях.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+  },
+  {
+    "vopros": "Ветер никогда не влияет на наблюдаемый уровень моря.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+  },
+  {
+    "vopros": "Если полная вода 3 м, а малая 1 м, то размах равен 2 м.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "Около новолуния и полнолуния приливный размах обычно больше.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "vopros": "Квадратурные приливы обычно имеют меньший размах, чем сизигийные.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "vopros": "В первой четверти Луны притяжение Луны полностью исчезает.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "vopros": "В полнолуние Луна находится между Землёй и Солнцем.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "vopros": "При малой воде часть мелководья может обнажиться.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "В некоторых местах за лунные сутки бывает одна полная и одна малая вода.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"
+  },
+  {
+    "vopros": "В полусуточном режиме два соседних прилива разделяют ровно 24 часа.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+  },
+  {
+    "vopros": "Таблицу приливов одного порта можно без проверки использовать для любого другого порта.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+  },
+  {
+    "vopros": "Приливы полностью прекращаются при облачной погоде, когда Луны не видно.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+  },
+  {
+    "vopros": "При подъёме уровня вода может закрыть путь по отмели обратно на берег.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://rnli.org/water-safety/know-the-risks/tides"
+  },
+  {
+    "vopros": "Таблицы уровней воды позволяют изучать прилив и отлив, не выходя на отмели.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "Если в учебном примере полная вода 2,8 м, а малая 0,8 м, размах равен 3,6 м.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "Что происходит с уровнем моря во время отлива?",
+    "otvet": "Понижается",
+    "vtoroy": "Понижается",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "Какое небесное тело сильнее всего влияет на морские приливы?",
+    "otvet": "Луна",
+    "vtoroy": "Луна",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+  },
+  {
+    "vopros": "Какие два небесных тела в основном вызывают приливы на Земле?",
+    "otvet": "Луна и Солнце",
+    "vtoroy": "Луна и Солнце",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+  },
+  {
+    "vopros": "Как называется наиболее низкий уровень воды в данном приливном цикле?",
+    "otvet": "Малая вода",
+    "vtoroy": "Малая вода",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "Полная вода 3,4 м, малая 0,9 м. Чему равен размах?",
+    "otvet": "2,5 м",
+    "vtoroy": "2,5 м",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "В условном полусуточном режиме первая полная вода в 03:15. Когда следующая, если промежуток точно 12 ч 25 мин?",
+    "otvet": "15:40",
+    "vtoroy": "15:40",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+  },
+  {
+    "vopros": "В какие фазы Луны приливный размах обычно увеличивается?",
+    "otvet": "Новолуние и полнолуние",
+    "vtoroy": "Новолуние и полнолуние",
+    "istochnik": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "vopros": "Как расположены направления от Земли к Луне и Солнцу около квадратуры?",
+    "otvet": "Образуют близкий к прямому угол",
+    "vtoroy": "Образуют близкий к прямому угол",
+    "istochnik": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "vopros": "Какая величина в условной таблице является полной водой: верхний уровень 2,7 м, нижний 0,7 м?",
+    "otvet": "2,7 м",
+    "vtoroy": "2,7 м",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides01_intro.html"
+  },
+  {
+    "vopros": "У одного берега за лунные сутки одна полная и одна малая вода. Какой это режим?",
+    "otvet": "Суточный",
+    "vtoroy": "Суточный",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"
+  },
+  {
+    "vopros": "Почему нельзя считать точным расписание приливов соседнего порта для своего берега?",
+    "otvet": "Берег и дно меняют местный ход приливов",
+    "vtoroy": "Берег и дно меняют местный ход приливов",
+    "istochnik": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+  },
+  {
+    "vopros": "Как безопасно изучать приливы в школьном задании?",
+    "otvet": "Сравнить измерения в таблице",
+    "vtoroy": "Сравнить измерения в таблице",
+    "istochnik": "https://rnli.org/water-safety/know-the-risks/tides"
+  }
+]

@@ -1,0 +1,81 @@
+
+#prilivy .prilivy-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#prilivy .prilivy-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#prilivy button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#prilivy .prilivy-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#prilivy .prilivy-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#prilivy .prilivy-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#prilivy .prilivy-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#prilivy .prilivy-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#prilivy .prilivy-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#prilivy .prilivy-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#prilivy textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#prilivy [hidden] {display:none !important;}
+#prilivy .prilivy-question p[data-vopros] {font-weight:700;}
+#prilivy .prilivy-question details {margin-top:10px;}
+.article details.prilivy-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#prilivy .prilivy-answer:not([open]) > :not(summary) {display:none;}
+#prilivy #prilivy-reset, #prilivy #prilivy-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#prilivy .prilivy-reading .btn {min-height:44px;}
+#prilivy .sk-shirokaya {overflow:auto;max-width:100%;}
+#prilivy .sk-shirokaya table {min-width:520px;word-break:normal;}
+#prilivy ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#prilivy ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#prilivy ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#prilivy ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#prilivy .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#prilivy .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#prilivy .sk-shirokaya table td {overflow-wrap:break-word;}
+.prilivy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#prilivy ul.pics.tituly li a span, #prilivy ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#prilivy .prilivy-cards, #prilivy .prilivy-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#prilivy .prilivy-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#prilivy details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#prilivy .prilivy-diagram, #prilivy .prilivy-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#prilivy ul.pics.tituly li {flex-basis:130px;}
+#prilivy ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#prilivy .prilivy-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#prilivy .prilivy-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#prilivy-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#prilivy #prilivy-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#prilivy .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#prilivy .symbols svg {vertical-align:middle;max-width:100%;}
+#prilivy .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#prilivy .prilivy-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#prilivy .prilivy-river th, #prilivy .prilivy-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#prilivy .prilivy-river tr > :first-child {width:16%;}
+#prilivy .prilivy-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#prilivy .prilivy-river table, #prilivy .prilivy-river tbody, #prilivy .prilivy-river tr {display:block;width:100%;box-sizing:border-box;}
+#prilivy .prilivy-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#prilivy .prilivy-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#prilivy .prilivy-river th, #prilivy .prilivy-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#prilivy .prilivy-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#prilivy .prilivy-river tr > :first-child {width:100%;}
+}
+
+#prilivy .math-diagram {display:block;width:100%;max-width:540px;height:auto;margin:10px auto;}
+#prilivy .math-clock {max-width:220px;}
+#prilivy .math-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#prilivy .math-samples .math-clock {flex:1 1 190px;width:100%;max-width:220px;}
+#prilivy .prilivy-input label {display:block;font-weight:700;margin-top:12px;}
+#prilivy .prilivy-input input {display:block;min-height:44px;width:100%;max-width:310px;box-sizing:border-box;padding:8px;font:inherit;border:2px solid #273b50;background:#fff;}
+#prilivy .prilivy-input input.prilivy-right {border-color:#1c6d43;background:#e8f6ed;}
+#prilivy .prilivy-input input.prilivy-wrong {border-color:#b30062;background:#f8e4ef;}
+#prilivy .prilivy-input button {display:block;min-height:44px;margin:12px 0;max-width:100%;box-sizing:border-box;}
+#prilivy #prilivy-inputreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+
+#prilivy .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#prilivy .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#prilivy .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#prilivy .math-data {width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;}
+#prilivy .math-data th,#prilivy .math-data td {border:1px solid #273b50;padding:6px 4px;text-align:center;overflow-wrap:normal;}
+#prilivy .math-data th {background:#e7f1f6;font-size:clamp(12px,3.2vw,16px);padding:5px clamp(2px,.5vw,4px);overflow-wrap:break-word;}
+#prilivy .math-data td {font-size:clamp(14px,3.6vw,16px);padding:6px clamp(2px,.5vw,4px);overflow-wrap:break-word;}
+#prilivy .periodic-number,#prilivy-page .periodic-number {white-space:nowrap;}
+#prilivy-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}
