@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "1/4 + 2/7 = 15/28.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Общий знаменатель 18 подходит для дробей 1/6 и 2/9.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "3/8 + 1/4 = 4/12.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "2/9 + 5/12 = 23/36.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "При сложении дробей с разными знаменателями достаточно сложить их числители и знаменатели.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "2/5 + 3/20 = 1/4.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "3/10 + 1/15 = 11/30.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Число 20 – общий знаменатель для 2/5 и 3/4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "5/14 + 3/7 = 11/14.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "1/3 + 5/18 = 6/18.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чтобы привести 3/11 к знаменателю 44, нужно умножить только знаменатель на 4.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Если общий знаменатель равен 24, для дроби 5/8 дополнительный множитель равен 3.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "5/16 + 3/8 = 11/16.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "1/6 + 7/12 = 2/3.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Общий знаменатель для 3/7 и 2/21 равен только 21; число 42 не подходит.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "7/8 + 5/12 = 31/24.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "5/18 + 1/3 = 6/21.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "1/8 + 3/16 = 4/24.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Сумма двух положительных дробей может быть больше 1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "8/15 + 1/10 = 19/30.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Для 5/12 и 7/18 самый маленький общий знаменатель равен 72.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Сумма дробей 2/9 и 7/15 не изменится, если переставить слагаемые.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "6/11 + 5/22 = 11/22.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "1/14 + 5/7 = 6/21.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна сумма 2/7 + 3/14?",
+    "otvet": "1/2",
+    "vtoroy": "1/2",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какой наименьший общий знаменатель для 3/8 и 5/12?",
+    "otvet": "24",
+    "vtoroy": "24",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна сумма 5/9 + 1/6?",
+    "otvet": "13/18",
+    "vtoroy": "13/18",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какой дополнительный множитель нужен для 7/15 при общем знаменателе 45?",
+    "otvet": "3",
+    "vtoroy": "3",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна сумма 1/20 + 9/25?",
+    "otvet": "41/100",
+    "vtoroy": "41/100",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какие дроби равны слагаемым 2/3 и 1/10 при общем знаменателе 30?",
+    "otvet": "20/30 и 3/30",
+    "vtoroy": "20/30 и 3/30",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна сумма 1/12 + 5/18?",
+    "otvet": "13/36",
+    "vtoroy": "13/36",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна сумма 7/10 + 3/5?",
+    "otvet": "13/10",
+    "vtoroy": "13/10",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какую дробь нужно прибавить к 3/16, чтобы получить 11/24?",
+    "otvet": "13/48",
+    "vtoroy": "13/48",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна сумма 7/12 + 1/18?",
+    "otvet": "23/36",
+    "vtoroy": "23/36",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Лена сложила 2/9 и 4/15 и получила 6/24. Где ошибка?",
+    "otvet": "Сложила числители и знаменатели без общего знаменателя",
+    "vtoroy": "Сложила числители и знаменатели без общего знаменателя",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "По рисунку A2 найди сумму закрашенных долей двух одинаковых полосок.",
+    "otvet": "29/24",
+    "vtoroy": "29/24",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "По рисунку A1 запиши сумму закрашенных долей двух полосок в виде несократимой дроби. Каждая полоска – одно целое.",
+    "otvet": "13; 20",
+    "vtoroy": "13; 20",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "По рисунку A2 запиши сумму закрашенных долей двух полосок в виде несократимой дроби. Каждая полоска – одно целое.",
+    "otvet": "29; 24",
+    "vtoroy": "29; 24",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "По рисунку A3 запиши сумму закрашенных долей двух полосок в виде несократимой дроби. Каждая полоска – одно целое.",
+    "otvet": "3; 4",
+    "vtoroy": "3; 4",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "По рисунку A4 запиши сумму закрашенных долей двух полосок в виде несократимой дроби. Каждая полоска – одно целое.",
+    "otvet": "11; 9",
+    "vtoroy": "11; 9",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "Вычисли 3/14 + 5/21. Запиши ответ в виде несократимой дроби.",
+    "otvet": "19; 42",
+    "vtoroy": "19; 42",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "Вычисли 11/20 + 7/30. Запиши ответ в виде несократимой дроби.",
+    "otvet": "47; 60",
+    "vtoroy": "47; 60",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "Вычисли 9/16 + 5/24. Запиши ответ в виде несократимой дроби.",
+    "otvet": "37; 48",
+    "vtoroy": "37; 48",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "Вычисли 5/18 + 7/9. Запиши ответ в виде несократимой дроби.",
+    "otvet": "19; 18",
+    "vtoroy": "19; 18",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  }
+]

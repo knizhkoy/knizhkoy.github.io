@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "umnozhenie-drobey",
+    "konteyner": "#umnozheniedrobey",
+    "nazvanie": "Умножение дробей",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "умножение дробей как умножать дроби умножение дробей",
+    "slova_listov": "умножение дробей",
+    "zaprosy": [
+      "умножение дробей",
+      "как умножать дроби"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Умножение дробей",
+        "Правило и примеры",
+        "умножение дробей как умножать дроби"
+      ],
+      [
+        "vvod",
+        "Умножение дробей – задания",
+        "8 заданий с ответом",
+        "умножение дробей задания"
+      ],
+      [
+        "vernye",
+        "Умножение дробей – тест",
+        "24 утверждения",
+        "умножение дробей тест"
+      ],
+      [
+        "listy",
+        "Умножение дробей – листы А4",
+        "10 PDF",
+        "умножение дробей листы"
+      ]
+    ],
+    "podborka": [
+      "umnozhenie-drobey-skhema",
+      "Умножение дробей",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "drobi",
+      "desyatichnye-drobi",
+      "priznaki-delimosti"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как умножать дроби"
+      ],
+      [
+        "click",
+        "#umnozheniedrobey-tfreset"
+      ],
+      [
+        "zhdat",
+        "#umnozheniedrobey-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#umnozheniedrobey-reset"
+      ],
+      [
+        "zhdat",
+        "#umnozheniedrobey-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#umnozheniedrobey-inputreset"
+      ],
+      [
+        "zhdat",
+        "#umnozheniedrobey-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "delenie-drobey",
+    "konteyner": "#deleniedrobey",
+    "nazvanie": "Деление дробей",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "деление дробей как делить дроби деление дробей",
+    "slova_listov": "деление дробей",
+    "zaprosy": [
+      "деление дробей",
+      "как делить дроби"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Деление дробей",
+        "Правило и примеры",
+        "деление дробей как делить дроби"
+      ],
+      [
+        "vvod",
+        "Деление дробей – задания",
+        "8 заданий с ответом",
+        "деление дробей задания"
+      ],
+      [
+        "vernye",
+        "Деление дробей – тест",
+        "24 утверждения",
+        "деление дробей тест"
+      ],
+      [
+        "listy",
+        "Деление дробей – листы А4",
+        "10 PDF",
+        "деление дробей листы"
+      ]
+    ],
+    "podborka": [
+      "delenie-drobey-skhema",
+      "Деление дробей",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "drobi",
+      "kalkulyator-drobey",
+      "racionalnye-chisla"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как делить дроби"
+      ],
+      [
+        "click",
+        "#deleniedrobey-tfreset"
+      ],
+      [
+        "zhdat",
+        "#deleniedrobey-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#deleniedrobey-reset"
+      ],
+      [
+        "zhdat",
+        "#deleniedrobey-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#deleniedrobey-inputreset"
+      ],
+      [
+        "zhdat",
+        "#deleniedrobey-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
