@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Земля – третья планета от Солнца.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Океаны покрывают меньше половины поверхности Земли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kids.esa.int/planet_earth_-_a_water_world/"
+  },
+  {
+    "vopros": "Земля имеет форму плоского диска.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/10-remarkable-earth-facts"
+  },
+  {
+    "vopros": "Луна меньше Земли.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education.esa.int/about_teach_with_the_moon/"
+  },
+  {
+    "vopros": "Земля вращается вокруг своей оси.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kids.esa.int/lessons_day_night_and_the_seasons/"
+  },
+  {
+    "vopros": "Времена года меняются только из-за вращения Земли вокруг оси.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Вращение Земли вокруг оси вызывает смену дня и ночи.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kids.esa.int/lessons_day_night_and_the_seasons/"
+  },
+  {
+    "vopros": "Луна – звезда, которая даёт Земле собственный свет.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/moon/facts/"
+  },
+  {
+    "vopros": "Среднее расстояние Земли до Солнца составляет около 150 млн км.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://blogs.esa.int/venustransit/2012/05/31/venus-and-earth-worlds-apart/"
+  },
+  {
+    "vopros": "На Луне есть океаны жидкой воды, как на Земле.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/moon/facts/"
+  },
+  {
+    "vopros": "Атмосфера Земли – её газовая оболочка.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Глобус изображает только океаны и никогда не показывает сушу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_okruzhayushhij-mir_1-4.pdf#page=72"
+  },
+  {
+    "vopros": "На Земле обычный календарный год длится 365 дней.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Земля обходит Солнце за одну неделю.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://hackanexoplanet.esa.int/challenges-orbital-period-and-distance/"
+  },
+  {
+    "vopros": "В воздухе Земли азота больше, чем кислорода.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "У Земли нет естественного спутника.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "На схеме E1 точка А обращена к Солнцу.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://kids.esa.int/lessons_day_night_and_the_seasons/"
+  },
+  {
+    "vopros": "На схеме E1 точка Б находится на освещённой половине.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kids.esa.int/lessons_day_night_and_the_seasons/"
+  },
+  {
+    "vopros": "У земного шара есть Северный и Южный полюса.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/10-remarkable-earth-facts"
+  },
+  {
+    "vopros": "Свет и тепло Земля получает только от Луны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://kids.esa.int/planet_earth_-_a_water_world/"
+  },
+  {
+    "vopros": "Когда в Северном полушарии лето, в Южном зима.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Год – время одного оборота Луны вокруг Земли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://hackanexoplanet.esa.int/challenges-orbital-period-and-distance/"
+  },
+  {
+    "vopros": "В атмосфере Земли есть кислород.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Земля находится ближе к Солнцу, чем Венера.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://blogs.esa.int/venustransit/2012/05/31/venus-and-earth-worlds-apart/"
+  },
+  {
+    "vopros": "Какое место занимает Земля среди планет по расстоянию от Солнца?",
+    "otvet": "Третье",
+    "vtoroy": "Третье",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Что вызывает смену дня и ночи?",
+    "otvet": "Вращение Земли вокруг оси",
+    "vtoroy": "Вращение Земли вокруг оси",
+    "istochnik": "https://kids.esa.int/lessons_day_night_and_the_seasons/"
+  },
+  {
+    "vopros": "Какая часть поверхности Земли примерно занята океанами?",
+    "otvet": "Семь десятых",
+    "vtoroy": "Семь десятых",
+    "istochnik": "https://kids.esa.int/planet_earth_-_a_water_world/"
+  },
+  {
+    "vopros": "Как называется путь Земли вокруг Солнца?",
+    "otvet": "Орбита",
+    "vtoroy": "Орбита",
+    "istochnik": "https://hackanexoplanet.esa.int/challenges-orbital-period-and-distance/"
+  },
+  {
+    "vopros": "Какое небесное тело является спутником Земли?",
+    "otvet": "Луна",
+    "vtoroy": "Луна",
+    "istochnik": "https://science.nasa.gov/moon/facts/"
+  },
+  {
+    "vopros": "Как называют воздушную оболочку Земли?",
+    "otvet": "Атмосфера",
+    "vtoroy": "Атмосфера",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Что показывает рисунок E1 в точке Б?",
+    "otvet": "Ночную сторону Земли",
+    "vtoroy": "Ночную сторону Земли",
+    "istochnik": "https://kids.esa.int/lessons_day_night_and_the_seasons/"
+  },
+  {
+    "vopros": "Какая продолжительность близка ко времени оборота Земли вокруг Солнца?",
+    "otvet": "365 суток",
+    "vtoroy": "365 суток",
+    "istochnik": "https://hackanexoplanet.esa.int/challenges-orbital-period-and-distance/"
+  },
+  {
+    "vopros": "Какой газ составляет большую часть земной атмосферы?",
+    "otvet": "Азот",
+    "vtoroy": "Азот",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Почему Луна видна на небе?",
+    "otvet": "Она отражает солнечный свет",
+    "vtoroy": "Она отражает солнечный свет",
+    "istochnik": "https://science.nasa.gov/moon/facts/"
+  },
+  {
+    "vopros": "Что вместе с движением Земли вокруг Солнца вызывает смену сезонов?",
+    "otvet": "Наклон земной оси",
+    "vtoroy": "Наклон земной оси",
+    "istochnik": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "vopros": "Какое утверждение о Луне верно?",
+    "otvet": "Она обращается вокруг Земли",
+    "vtoroy": "Она обращается вокруг Земли",
+    "istochnik": "https://science.nasa.gov/moon/facts/"
+  }
+]
