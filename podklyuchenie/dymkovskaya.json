@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "dymkovskaya-igrushka",
+    "konteyner": "#dymkovskaya",
+    "nazvanie": "Дымковская игрушка – 2–4 класс",
+    "podpis": "2–4 класс: сообщения, схемы и А4",
+    "poisk": "дымковская игрушка окружающий мир 2–4 класс",
+    "slova_listov": "дымковская игрушка паспорт рисунок",
+    "zaprosy": [
+      "дымковская игрушка 4 класс",
+      "дымковская игрушка сообщение"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Сообщение",
+        "Два объёма",
+        "дымковская игрушка сообщение"
+      ],
+      [
+        "skhema",
+        "Схема и рисунок",
+        "Основные признаки",
+        "дымковская игрушка схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "11 PDF",
+        "окружающий мир 2–4 класс"
+      ]
+    ],
+    "podborka": [
+      "dymkovskaya-igrushka-skhema",
+      "Дымковская игрушка",
+      "схема промысла",
+      "s"
+    ],
+    "sosedi": [
+      "narodnye-promysly",
+      "simvoly-rossii",
+      "ramki-dlya-proekta"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#dymkovskaya",
+        "2–3 класс"
+      ],
+      [
+        "click",
+        "#dymkovskaya-reset"
+      ],
+      [
+        "zhdat",
+        "#dymkovskaya-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
