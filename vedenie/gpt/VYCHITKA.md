@@ -133,3 +133,12 @@
 - kargopolskaya-igrushka | 01.01.2027 | Гринёво, Дружинин, Бабкина, Полкан, образы и фон. Расхождений в 12 ответах не выявлено. | [1](https://rusmuseumvrm.ru/reference/classifier/author/kargopole/index.php) · [2](https://tsaritsyno-museum.ru/events/exhibitions/p/narodnoe-iskusstvo-shedevry/)
 - mezenskaya-rospis | 01.01.2027 | Палащелье, прялки XIX века, ряды орнамента, кони и олени. Ключи 12 вопросов совпали. | [1](https://rusmuseumvrm.ru/data/collections/folk_art/oni-r-3389/?lang=ru) · [2](https://cultnord.ru/memory-knots/rospisi/mezenskaya-rospis/)
 - zhostovskaya-rospis | 01.01.2027 | Вишняковы, 1825 год, металлические подносы в 1830-е. № 12 «Что нужно…» → «Чем воспользуешься…» по форме четырёх ответов. | [1](https://rusmuseumvrm.ru/data/collections/folk_art/oni-r-3794/index.php) · [2](https://zhostovo.ru/page/jostovo?lang=en)
+
+## 01.01.2027 · Алгебра (dot)
+
+Частично. По 24 утверждения, 12 тестовых и 8 открытых заданий решены заново на каждой странице. Все 176 ответов совпали. В 48 PDF найдены тексты вопросов и ответов после нормализации. Оба скрипта на локальных пакетах дали 0 ошибок. Не завершены визуальная сверка всех листов и проверка каждого пояснения по двум источникам.
+
+- mnogochleny-7-klass | 01.01.2027 | Пересчитаны степени после сокращения, произведения и тройки коэффициентов. | [1](https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=118) · [2](https://djvu.online/file/CcfVAO8oGD3BM)
+- odnochleny-7-klass | 01.01.2027 | Проверены знаки, степени произведений, коэффициенты и показатели x и y. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf) · [2](https://my-uchebnik.ru/book/algebra/5/algebra-00000016.htm)
+- raskrytie-skobok | 01.01.2027 | Раскрыты вложенные скобки, проверены коэффициенты и свободные члены, включая нули. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=19) · [2](https://openstax.org/books/prealgebra-2e/pages/7-3-distributive-property)
+- razlozhenie-mnogochlena-na-mnozhiteli | 01.01.2027 | Проверка обратным умножением, группировкой и подстановкой пропусков. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=45) · [2](https://my-uchebnik.ru/book/algebra/5/algebra-00000016.htm)
