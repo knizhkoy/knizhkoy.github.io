@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Коля распахнул [деревянную] калитку. Выделено согласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "[Её] пенал упал с парты. Выделено согласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Крышка [кастрюли] потерялась. Выделено несогласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Наступил [пятый] день похода. Выделено согласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Лена подняла [выпавший] лист. Выделено несогласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Кольцо [из серебра] блестело. Выделено несогласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "На площадке ждала [наша] команда. Выделено несогласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Миша выбрал ботинки [побольше]. Выделено согласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "[Пушистый] снег укрыл скамейки. Выделено согласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Мечта [путешествовать] не покидала Петю. Выделено согласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Крылья [стрекозы] мерцали. Выделено несогласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Оля нашла [эту] пуговицу. Выделено согласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Игорь осмотрел [треснувшую] чашку. Выделено несогласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Дом [напротив] перекрасили. Выделено несогласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "[Их] фонарь погас. Выделено согласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Катя дописала [седьмое] упражнение. Выделено несогласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Света надела шарф [из шерсти]. Выделено несогласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "На ветке сидел [серый] воробей. Выделено несогласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "На [этом] берегу росли камыши. Выделено согласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Петя услышал [его] голос. Выделено несогласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Звон [колокольчика] разбудил щенка. Выделено согласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "[Нарисованный] корабль понравился ребятам. Выделено согласованное определение.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Гость выбрал стул [пониже]. Выделено согласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "[Лесная] тишина удивила путников. Выделено несогласованное определение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/01_frp_russkij-yazyk_5-9-klassy_18062025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Что обозначает определение в предложении?",
+    "otvet": "Признак предмета",
+    "vtoroy": "Признак предмета",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Какое слово является определением: «Катя закрыла плотные шторы»?",
+    "otvet": "Плотные",
+    "vtoroy": "Плотные",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Как подчёркивают определение в школьном разборе?",
+    "otvet": "Волнистой линией",
+    "vtoroy": "Волнистой линией",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "В каком сочетании определение согласованное?",
+    "otvet": "Льняная скатерть",
+    "vtoroy": "Льняная скатерть",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "В каком сочетании определение несогласованное?",
+    "otvet": "Ветка рябины",
+    "vtoroy": "Ветка рябины",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Какой член предложения – слово «весёлой» в «Оля была весёлой»?",
+    "otvet": "Часть сказуемого",
+    "vtoroy": "Часть сказуемого",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Чем выражено определение в «Второй вагон остановился»?",
+    "otvet": "Порядковым числительным",
+    "vtoroy": "Порядковым числительным",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Какое выделенное слово не меняет формы при склонении существительного?",
+    "otvet": "[Их] рюкзак",
+    "vtoroy": "[Их] рюкзак",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Какой член предложения – слово «брата» в «Петя позвал брата»?",
+    "otvet": "Дополнение",
+    "vtoroy": "Дополнение",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "В каком сочетании несогласованное определение выражено инфинитивом?",
+    "otvet": "Желание выступить",
+    "vtoroy": "Желание выступить",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Где есть согласованное определение, выраженное причастием?",
+    "otvet": "Распустившийся цветок",
+    "vtoroy": "Распустившийся цветок",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  },
+  {
+    "vopros": "Какой член предложения – слово «ночью» в «Лена проснулась ночью»?",
+    "otvet": "Обстоятельство",
+    "vtoroy": "Обстоятельство",
+    "istochnik": "https://sveden.ncfu.ru/sveden/files/eix/12_Metod_LingRT_2025%283%29.pdf#page=132"
+  }
+]
