@@ -1,0 +1,68 @@
+
+#kruzhevnica .kruzhevnica-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#kruzhevnica .kruzhevnica-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#kruzhevnica button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#kruzhevnica .kruzhevnica-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#kruzhevnica .kruzhevnica-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#kruzhevnica .kruzhevnica-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#kruzhevnica .kruzhevnica-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#kruzhevnica .kruzhevnica-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#kruzhevnica .kruzhevnica-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#kruzhevnica .kruzhevnica-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#kruzhevnica textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#kruzhevnica [hidden] {display:none !important;}
+#kruzhevnica .kruzhevnica-question p[data-vopros] {font-weight:700;}
+#kruzhevnica .kruzhevnica-question details {margin-top:10px;}
+.article details.kruzhevnica-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#kruzhevnica .kruzhevnica-answer:not([open]) > :not(summary) {display:none;}
+#kruzhevnica #kruzhevnica-reset, #kruzhevnica #kruzhevnica-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#kruzhevnica .kruzhevnica-reading .btn {min-height:44px;}
+#kruzhevnica .sk-shirokaya {overflow:auto;max-width:100%;}
+#kruzhevnica .sk-shirokaya table {min-width:520px;word-break:normal;}
+#kruzhevnica ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#kruzhevnica ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#kruzhevnica ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#kruzhevnica ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#kruzhevnica .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#kruzhevnica .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#kruzhevnica .sk-shirokaya table td {overflow-wrap:break-word;}
+.kruzhevnica-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#kruzhevnica ul.pics.tituly li a span, #kruzhevnica ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#kruzhevnica .kruzhevnica-cards, #kruzhevnica .kruzhevnica-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#kruzhevnica .kruzhevnica-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#kruzhevnica details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#kruzhevnica .kruzhevnica-diagram, #kruzhevnica .kruzhevnica-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#kruzhevnica ul.pics.tituly li {flex-basis:130px;}
+#kruzhevnica ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#kruzhevnica .kruzhevnica-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#kruzhevnica .kruzhevnica-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#kruzhevnica-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#kruzhevnica #kruzhevnica-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#kruzhevnica .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#kruzhevnica .symbols svg {vertical-align:middle;max-width:100%;}
+#kruzhevnica .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#kruzhevnica .kruzhevnica-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#kruzhevnica .kruzhevnica-river th, #kruzhevnica .kruzhevnica-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#kruzhevnica .kruzhevnica-river tr > :first-child {width:16%;}
+#kruzhevnica .kruzhevnica-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#kruzhevnica .kruzhevnica-river table, #kruzhevnica .kruzhevnica-river tbody, #kruzhevnica .kruzhevnica-river tr {display:block;width:100%;box-sizing:border-box;}
+#kruzhevnica .kruzhevnica-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#kruzhevnica .kruzhevnica-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#kruzhevnica .kruzhevnica-river th, #kruzhevnica .kruzhevnica-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#kruzhevnica .kruzhevnica-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#kruzhevnica .kruzhevnica-river tr > :first-child {width:100%;}
+}
+
+#kruzhevnica .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#kruzhevnica .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#kruzhevnica .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#kruzhevnica .educ-samples p {overflow-wrap:break-word;}
+#kruzhevnica .math-data {width:100%;table-layout:fixed;border-collapse:collapse;}
+#kruzhevnica .math-data th,#kruzhevnica .math-data td {padding:8px;border:1px solid #b6c6d1;overflow-wrap:break-word;}
+#kruzhevnica .math-data th,#kruzhevnica .math-data td {font-size:clamp(13px,3.2vw,16px);padding:clamp(4px,1vw,8px);}
