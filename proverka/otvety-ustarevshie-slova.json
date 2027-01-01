@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Чело человека – старое название лба.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D1%87%D0%B5%D0%BB%D0%BE"
+  },
+  {
+    "vopros": "Бурлак – старое название ткача.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B1%D1%83%D1%80%D0%BB%D0%B0%D0%BA"
+  },
+  {
+    "vopros": "Ланиты в описании лица – это щёки.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BB%D0%B0%D0%BD%D0%B8%D1%82%D1%8B"
+  },
+  {
+    "vopros": "Перст в старом стихотворении обозначает ступню.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BF%D0%B5%D1%80%D1%81%D1%82"
+  },
+  {
+    "vopros": "Аршин как старинная мера длины – историзм.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B0%D1%80%D1%88%D0%B8%D0%BD"
+  },
+  {
+    "vopros": "Историзмы и архаизмы отличаются причиной устаревания.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://uchebniksonline.ru/upload/pdf/Russkij-yazyk.-6-kl.-V-2ch.-CH.-1._Buneev-R.N-Buneeva-E.V.-i-dr_2015-224s.pdf#page=26"
+  },
+  {
+    "vopros": "Слово «выя» означает бровь.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B2%D1%8B%D1%8F"
+  },
+  {
+    "vopros": "Старинная монета алтын – архаизм.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B0%D0%BB%D1%82%D1%8B%D0%BD"
+  },
+  {
+    "vopros": "Десница может означать правую руку.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B4%D0%B5%D1%81%D0%BD%D0%B8%D1%86%D0%B0"
+  },
+  {
+    "vopros": "Ямщик мог перевозить почту на лошадях.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D1%8F%D0%BC%D1%89%D0%B8%D0%BA"
+  },
+  {
+    "vopros": "Историзм обязательно снабжён в словаре пометой «устар.».",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://uchebniksonline.ru/upload/pdf/Russkij-yazyk.-6-kl.-V-2ch.-CH.-1._Buneev-R.N-Buneeva-E.V.-i-dr_2015-224s.pdf#page=26"
+  },
+  {
+    "vopros": "Полушка была единицей длины.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BF%D0%BE%D0%BB%D1%83%D1%88%D0%BA%D0%B0"
+  },
+  {
+    "vopros": "Верста в описании старой дороги может быть мерой расстояния.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B2%D0%B5%D1%80%D1%81%D1%82%D0%B0"
+  },
+  {
+    "vopros": "Устаревшие слова нельзя употреблять в современных книгах.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://uchebniksonline.ru/upload/pdf/Russkij-yazyk.-6-kl.-V-2ch.-CH.-1._Buneev-R.N-Buneeva-E.V.-i-dr_2015-224s.pdf#page=26"
+  },
+  {
+    "vopros": "Длань может означать ладонь.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lexicography.online/explanatory/mas/%D0%B4/%D0%B4%D0%BB%D0%B0%D0%BD%D1%8C"
+  },
+  {
+    "vopros": "Ланиты – историзм, потому что щёки исчезли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BB%D0%B0%D0%BD%D0%B8%D1%82%D1%8B"
+  },
+  {
+    "vopros": "Слово «перст» может встретиться в поэзии.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BF%D0%B5%D1%80%D1%81%D1%82"
+  },
+  {
+    "vopros": "Ямщик означает рабочего на речном судне.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D1%8F%D0%BC%D1%89%D0%B8%D0%BA"
+  },
+  {
+    "vopros": "В значении старой монеты полушка – историзм.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BF%D0%BE%D0%BB%D1%83%D1%88%D0%BA%D0%B0"
+  },
+  {
+    "vopros": "Слово «чело» в значении «лоб» обозначает исчезнувшую часть тела.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D1%87%D0%B5%D0%BB%D0%BE"
+  },
+  {
+    "vopros": "Метр и аршин – два равноценных названия одной и той же единицы длины.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B0%D1%80%D1%88%D0%B8%D0%BD"
+  },
+  {
+    "vopros": "Смысл незнакомого устаревшего слова можно выяснить по толковому словарю.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://uchebniksonline.ru/upload/pdf/Russkij-yazyk.-6-kl.-V-2ch.-CH.-1._Buneev-R.N-Buneeva-E.V.-i-dr_2015-224s.pdf#page=26"
+  },
+  {
+    "vopros": "Современное слово «шея» – историзм.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B2%D1%8B%D1%8F"
+  },
+  {
+    "vopros": "Если на выставке показывают старинный алтын, название монеты остаётся историзмом.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B0%D0%BB%D1%82%D1%8B%D0%BD"
+  },
+  {
+    "vopros": "Какое слово в старом описании лица означает лоб?",
+    "otvet": "чело",
+    "vtoroy": "чело",
+    "istochnik": "https://gufo.me/dict/mas/%D1%87%D0%B5%D0%BB%D0%BE"
+  },
+  {
+    "vopros": "Как называли работника, который в составе группы тянул суда по реке бечевой?",
+    "otvet": "бурлак",
+    "vtoroy": "бурлак",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B1%D1%83%D1%80%D0%BB%D0%B0%D0%BA"
+  },
+  {
+    "vopros": "Какое слово – историзм в значении старой денежной единицы?",
+    "otvet": "полушка",
+    "vtoroy": "полушка",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BF%D0%BE%D0%BB%D1%83%D1%88%D0%BA%D0%B0"
+  },
+  {
+    "vopros": "Что означает «выя» в описании человека?",
+    "otvet": "шея",
+    "vtoroy": "шея",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B2%D1%8B%D1%8F"
+  },
+  {
+    "vopros": "Почему слово «перст» в значении «палец руки» относится к архаизмам?",
+    "otvet": "Понятие осталось, а привычное название изменилось.",
+    "vtoroy": "Понятие осталось, а привычное название изменилось.",
+    "istochnik": "https://gufo.me/dict/mas/%D0%BF%D0%B5%D1%80%D1%81%D1%82"
+  },
+  {
+    "vopros": "Какую пару составляют два историзма в указанных значениях?",
+    "otvet": "аршин и верста как старые меры",
+    "vtoroy": "аршин и верста как старые меры",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B0%D1%80%D1%88%D0%B8%D0%BD"
+  },
+  {
+    "vopros": "Что обозначает «десница» в своём основном старинном значении?",
+    "otvet": "правая рука",
+    "vtoroy": "правая рука",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B4%D0%B5%D1%81%D0%BD%D0%B8%D1%86%D0%B0"
+  },
+  {
+    "vopros": "Какое слово в рассказе о денежном обращении прошлого обозначает монету в три копейки?",
+    "otvet": "алтын",
+    "vtoroy": "алтын",
+    "istochnik": "https://gufo.me/dict/mas/%D0%B0%D0%BB%D1%82%D1%8B%D0%BD"
+  },
+  {
+    "vopros": "Как называют устаревшее имя понятия, которое сохранилось в современной жизни?",
+    "otvet": "архаизм",
+    "vtoroy": "архаизм",
+    "istochnik": "https://uchebniksonline.ru/upload/pdf/Russkij-yazyk.-6-kl.-V-2ch.-CH.-1._Buneev-R.N-Buneeva-E.V.-i-dr_2015-224s.pdf#page=26"
+  },
+  {
+    "vopros": "Что обозначает слово «длань» в предложении «На длань упала снежинка»?",
+    "otvet": "ладонь",
+    "vtoroy": "ладонь",
+    "istochnik": "https://lexicography.online/explanatory/mas/%D0%B4/%D0%B4%D0%BB%D0%B0%D0%BD%D1%8C"
+  },
+  {
+    "vopros": "Почему названия вышедших из обращения денежных единиц относят к историзмам?",
+    "otvet": "Потому что соответствующие единицы вышли из обращения.",
+    "vtoroy": "Потому что соответствующие единицы вышли из обращения.",
+    "istochnik": "https://uchebniksonline.ru/upload/pdf/Russkij-yazyk.-6-kl.-V-2ch.-CH.-1._Buneev-R.N-Buneeva-E.V.-i-dr_2015-224s.pdf#page=26"
+  },
+  {
+    "vopros": "Как лучше узнать значение незнакомого слова из старой книги?",
+    "otvet": "Прочитать словарную статью и проверить значение по контексту.",
+    "vtoroy": "Прочитать словарную статью и проверить значение по контексту.",
+    "istochnik": "https://uchebniksonline.ru/upload/pdf/Russkij-yazyk.-6-kl.-V-2ch.-CH.-1._Buneev-R.N-Buneeva-E.V.-i-dr_2015-224s.pdf#page=26"
+  }
+]
