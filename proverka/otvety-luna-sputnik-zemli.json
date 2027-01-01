@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Какое небесное тело – Луна?",
+    "otvet": "Естественный спутник Земли",
+    "vtoroy": "Естественный спутник Земли",
+    "istochnik": "NASA Science; ESA"
+  },
+  {
+    "vopros": "Откуда берётся видимый свет Луны?",
+    "otvet": "От отражённых солнечных лучей",
+    "vtoroy": "От отражённых солнечных лучей",
+    "istochnik": "NASA Top Moon Questions; ESA Kids"
+  },
+  {
+    "vopros": "Каков средний диаметр Луны?",
+    "otvet": "Около 3 475 км",
+    "vtoroy": "Около 3 475 км",
+    "istochnik": "JPL Physical Parameters; ESA"
+  },
+  {
+    "vopros": "Каково среднее расстояние между Землёй и Луной?",
+    "otvet": "Около 384 400 км",
+    "vtoroy": "Около 384 400 км",
+    "istochnik": "NASA NSSDC; ESA NEO"
+  },
+  {
+    "vopros": "За сколько земных суток Луна примерно облетает Землю?",
+    "otvet": "27,3",
+    "vtoroy": "27,3",
+    "istochnik": "NASA Top Moon Questions; NSSDC"
+  },
+  {
+    "vopros": "Сколько земных суток примерно длится оборот Луны вокруг своей оси?",
+    "otvet": "27,3",
+    "vtoroy": "27,3",
+    "istochnik": "NASA Top Moon Questions; ESA Kids"
+  },
+  {
+    "vopros": "Как называется фаза, при которой видимый лунный диск полностью освещён?",
+    "otvet": "Полнолуние",
+    "vtoroy": "Полнолуние",
+    "istochnik": "NASA Moon Phases; ESA Kids"
+  },
+  {
+    "vopros": "Почему с Земли видна в основном одна сторона Луны?",
+    "otvet": "Периоды обращения и вращения Луны равны",
+    "vtoroy": "Периоды обращения и вращения Луны равны",
+    "istochnik": "NASA Top Moon Questions; ESA Kids"
+  },
+  {
+    "vopros": "Сколько земных суток примерно проходит от новолуния до новолуния?",
+    "otvet": "29,5",
+    "vtoroy": "29,5",
+    "istochnik": "NASA NSSDC; NASA Moon Phases; ESA Kids"
+  },
+  {
+    "vopros": "Что представляет собой лунное море?",
+    "otvet": "Тёмная равнина из застывшей лавы",
+    "vtoroy": "Тёмная равнина из застывшей лавы",
+    "istochnik": "NASA Moon Facts; ESA SMART-1"
+  },
+  {
+    "vopros": "Что происходит во время лунного затмения?",
+    "otvet": "Луна проходит через тень или полутень Земли",
+    "vtoroy": "Луна проходит через тень или полутень Земли",
+    "istochnik": "NASA Eclipses; ESA How we predict eclipses"
+  },
+  {
+    "vopros": "Как расположены небесные тела при солнечном затмении?",
+    "otvet": "Луна между Солнцем и Землёй",
+    "vtoroy": "Луна между Солнцем и Землёй",
+    "istochnik": "NASA Eclipses; ESA How we predict eclipses"
+  }
+]

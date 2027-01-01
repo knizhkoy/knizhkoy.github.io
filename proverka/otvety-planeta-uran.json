@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Какое место занимает Уран по порядку планет от Солнца?",
+    "otvet": "Седьмое",
+    "vtoroy": "Седьмое",
+    "istochnik": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "vopros": "К какой группе планет относится Уран?",
+    "otvet": "Ледяные гиганты",
+    "vtoroy": "Ледяные гиганты",
+    "istochnik": "https://cnes.fr/en/folders/planet-uranus"
+  },
+  {
+    "vopros": "Какой газ придаёт Урану голубовато-зелёный цвет?",
+    "otvet": "Метан",
+    "vtoroy": "Метан",
+    "istochnik": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "vopros": "Какая планета расположена непосредственно перед Ураном по порядку орбит от Солнца?",
+    "otvet": "Сатурн",
+    "vtoroy": "Сатурн",
+    "istochnik": "https://spaceplace.nasa.gov/all-about-uranus/en/"
+  },
+  {
+    "vopros": "Чему примерно равен средний диаметр Урана?",
+    "otvet": "50 700 км",
+    "vtoroy": "50 700 км",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+  },
+  {
+    "vopros": "Сколько времени занимает оборот Урана вокруг своей оси?",
+    "otvet": "Около 17 ч 15 мин",
+    "vtoroy": "Около 17 ч 15 мин",
+    "istochnik": "https://science.nasa.gov/missions/hubble/hubble-helps-determine-uranus-rotation-rate-with-unprecedented-precision/"
+  },
+  {
+    "vopros": "Чем ось вращения Урана отличается от земной?",
+    "otvet": "Она почти лежит в плоскости орбиты",
+    "vtoroy": "Она почти лежит в плоскости орбиты",
+    "istochnik": "https://www.ssec.wisc.edu/planetary/uranus/science/"
+  },
+  {
+    "vopros": "Где приблизительно по 42 земных года длятся непрерывный день и ночь?",
+    "otvet": "На полюсах Урана",
+    "vtoroy": "На полюсах Урана",
+    "istochnik": "https://www.asc-csa.gc.ca/eng/astronomy/solar-system/uranus.asp"
+  },
+  {
+    "vopros": "Сколько земных лет приблизительно длится один год на Уране?",
+    "otvet": "84",
+    "vtoroy": "84",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+  },
+  {
+    "vopros": "Какое утверждение о кольцах Урана верно?",
+    "otvet": "Они есть, многие из них узкие и тёмные",
+    "vtoroy": "Они есть, многие из них узкие и тёмные",
+    "istochnik": "https://www.asc-csa.gc.ca/eng/astronomy/solar-system/uranus.asp"
+  },
+  {
+    "vopros": "Кто открыл Уран при помощи телескопа в 1781 году?",
+    "otvet": "Уильям Гершель",
+    "vtoroy": "Уильям Гершель",
+    "istochnik": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "vopros": "Какой космический аппарат изучал Уран вблизи в 1986 году?",
+    "otvet": "«Вояджер-2»",
+    "vtoroy": "«Вояджер-2»",
+    "istochnik": "https://science.nasa.gov/mission/voyager/fact-sheet/"
+  }
+]

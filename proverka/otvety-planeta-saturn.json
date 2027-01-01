@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Какой по счёту от Солнца идёт Сатурн?",
+    "otvet": "Шестой",
+    "vtoroy": "Шестой",
+    "istochnik": "https://science.nasa.gov/saturn/facts/"
+  },
+  {
+    "vopros": "Что образует кольца Сатурна?",
+    "otvet": "В основном льдинки, а также каменные частицы и пыль",
+    "vtoroy": "В основном льдинки, а также каменные частицы и пыль",
+    "istochnik": "https://science.nasa.gov/mission/cassini/faq/"
+  },
+  {
+    "vopros": "Какой средний диаметр у Сатурна?",
+    "otvet": "Около 116 500 км",
+    "vtoroy": "Около 116 500 км",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+  },
+  {
+    "vopros": "Из каких веществ состоит большая часть Сатурна?",
+    "otvet": "Из водорода и гелия",
+    "vtoroy": "Из водорода и гелия",
+    "istochnik": "https://science.nasa.gov/saturn/facts/"
+  },
+  {
+    "vopros": "Какой планете Сатурн уступает по размеру?",
+    "otvet": "Юпитеру",
+    "vtoroy": "Юпитеру",
+    "istochnik": "https://www.esa.int/cs/articles/about-us/directorates/science/cassini-huygens/facts-about-saturn"
+  },
+  {
+    "vopros": "Сколько времени приблизительно занимает один оборот Сатурна вокруг оси?",
+    "otvet": "10–11 часов",
+    "vtoroy": "10–11 часов",
+    "istochnik": "https://www.jpl.nasa.gov/news/scientists-finally-know-what-time-it-is-on-saturn/"
+  },
+  {
+    "vopros": "Какое утверждение о средней плотности Сатурна верно?",
+    "otvet": "Она ниже плотности воды",
+    "vtoroy": "Она ниже плотности воды",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+  },
+  {
+    "vopros": "Что происходит, когда мы смотрим на кольца почти с ребра?",
+    "otvet": "Кольца выглядят очень тонкими",
+    "vtoroy": "Кольца выглядят очень тонкими",
+    "istochnik": "https://science.nasa.gov/photojournal/edge-on-view-of-saturns-rings-2/"
+  },
+  {
+    "vopros": "Как называется крупнейший спутник Сатурна?",
+    "otvet": "Титан",
+    "vtoroy": "Титан",
+    "istochnik": "https://science.nasa.gov/saturn/moons/titan/facts/"
+  },
+  {
+    "vopros": "Какие вещества в жидком виде есть в озёрах на поверхности Титана?",
+    "otvet": "Метан и этан",
+    "vtoroy": "Метан и этан",
+    "istochnik": "https://science.nasa.gov/saturn/moons/titan/facts/"
+  },
+  {
+    "vopros": "Куда в 2005 году спустился зонд «Гюйгенс»?",
+    "otvet": "На Титан",
+    "vtoroy": "На Титан",
+    "istochnik": "https://www.esa.int/ga/articles/about-us/directorates/science/cassini-huygens/cassini-huygens-factsheet"
+  },
+  {
+    "vopros": "Сколько земных лет примерно длится год на Сатурне?",
+    "otvet": "29,4 года",
+    "vtoroy": "29,4 года",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+  }
+]
