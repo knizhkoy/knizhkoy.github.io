@@ -284,3 +284,12 @@
 Повторный запуск с локальными зависимостями завершён. Прошёл 121 тест из 14 файлов, включая печатный набор биографий. Отдельно проверены все 435 пар писателей. Для 11 новых страниц dot оба скрипта proverit_paket.py и listy.py дали 0 ошибок. Для правок старых страниц использованы proverit_pravku и listy.py, ошибок нет.
 
 Статус остаётся частичным. Из 369 ссылок на PDF по страницам доступны 48 файлов dot и 21 в основном дереве. Ещё 300 ссылок сверены только с реестром pdf-otdelno.txt. Просмотрены ширины 1280, 390 и 320, в Qt WebEngine часть интерактивных модулей не загрузилась. Сверка всех утверждений по двум источникам не завершена.
+
+## 01.01.2027 · biografiya-chehova – biografiya-nekrasova
+
+Частичная проверка. Полная сверка каждого утверждения по двум источникам и всех печатных файлов не завершена.
+
+- biografiya-chehova | 01.01.2027 | Даты жизни, гимназия, медицина, Сахалин, Мелихово, 20 ответов. Без правок. | [virtualchekhovmuseum.ru](https://virtualchekhovmuseum.ru/chrono.php) [www.prlib.ru](https://www.prlib.ru/node/618987) [yalta-museum.ru](https://yalta-museum.ru/ru/biografija-ap-chehova.html)
+- biografiya-esenina | 01.01.2027 | Неясный вопрос о подписи заменён вопросом о псевдониме. Вместо места создания всего цикла уточнено место начала работы над «Персидскими мотивами». Исправлены текст, викторина и данные листов. Проверены 20 ответов. | [museum-esenin.ru](https://museum-esenin.ru/esenin/biografiya) [ar.culture.ru](https://ar.culture.ru/ru/person/esenin-sa) [esenin.ru](https://esenin.ru/o-esenine/stati/belousov-v-g-persidskie-motivy/snova-v-stolitce) [www.museum-esenin.ru](https://www.museum-esenin.ru/specialistam/izdaniya/publikacii-sotrudnikov-gmz-s.a.-esenina-2013-god/4)
+- biografiya-lermontova | 01.01.2027 | Даты жизни, Тарханы, ссылки, дуэль, 20 ответов. Без правок. | [rsh.inion.ru](https://rsh.inion.ru/persons/details/184/) [www.prlib.ru](https://www.prlib.ru/node/619629)
+- biografiya-nekrasova | 01.01.2027 | Сверены даты по двум стилям, гимназия, годы вольнослушателя, журналы и 20 ответов. Без правок. | [www.culture.ru](https://www.culture.ru/persons/8160/nikolai-nekrasov) [www.mmsk.ru](https://www.mmsk.ru/people/unit/index.html%40id%3D38511.html)
