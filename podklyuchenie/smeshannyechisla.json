@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "smeshannye-chisla",
+    "konteyner": "#smeshannyechisla",
+    "nazvanie": "Смешанные числа",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "смешанные числа смешанные числа в неправильную дробь смешанные числа",
+    "slova_listov": "смешанные числа",
+    "zaprosy": [
+      "смешанные числа",
+      "смешанные числа в неправильную дробь"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Смешанные числа",
+        "Правило и примеры",
+        "смешанные числа смешанные числа в неправильную дробь"
+      ],
+      [
+        "vvod",
+        "Смешанные числа – задания",
+        "8 заданий с ответом",
+        "смешанные числа задания"
+      ],
+      [
+        "vernye",
+        "Смешанные числа – тест",
+        "24 утверждения",
+        "смешанные числа тест"
+      ],
+      [
+        "listy",
+        "Смешанные числа – листы А4",
+        "10 PDF",
+        "смешанные числа листы"
+      ]
+    ],
+    "podborka": [
+      "smeshannye-chisla-skhema",
+      "Смешанные числа",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "drobi",
+      "desyatichnye-drobi",
+      "chislovoy-luch"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Что такое смешанные числа"
+      ],
+      [
+        "click",
+        "#smeshannyechisla-tfreset"
+      ],
+      [
+        "zhdat",
+        "#smeshannyechisla-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#smeshannyechisla-reset"
+      ],
+      [
+        "zhdat",
+        "#smeshannyechisla-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#smeshannyechisla-inputreset"
+      ],
+      [
+        "zhdat",
+        "#smeshannyechisla-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

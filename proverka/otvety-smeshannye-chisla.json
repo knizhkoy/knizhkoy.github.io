@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "9 6/10 = 9 3/5.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "41/9 = 4 4/9.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "После выделения целой части из 65/12 без сокращения дроби знаменатель равен 12.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "5 3/8 больше 5, но меньше 6.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "На S2 закрашены три целые полоски.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "7 2/11 = 79/11.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "3 4/9 = 16/9.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "У числа 4 5/12 целая часть равна 5.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Точка A на S3 соответствует числу 2 3/4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чтобы из 23/5 выделить целую часть, нужно делить 5 на 23.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "25/12 = 2 1/12.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "56/14 = 4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "2 7/8 больше 3 1/8.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "При делении 34 на 7 остаток равен 7.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "31/6 = 5 1/6.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чтобы перейти от 11 3/10 к неправильной дроби со знаменателем 10, вычисляют 11 · 10 + 3.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Дробная часть смешанного числа должна быть правильной дробью.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "4 2/6 = 2 1/3.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "45/8 = 6 3/8.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Смешанное число 6 2/9 равно сумме 6 + 2/9.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Запись 8 9/9 является смешанным числом.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Дробь 6/13 больше единицы.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "На S1 закрашены 13/5 единицы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Точка A на S4 соответствует числу 5 1/6.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна запись 4 3/10?",
+    "otvet": "4 + 3/10",
+    "vtoroy": "4 + 3/10",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Выдели целую часть из 58/9.",
+    "otvet": "6 4/9",
+    "vtoroy": "6 4/9",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Переведи 5 7/12 в неправильную дробь.",
+    "otvet": "67/12",
+    "vtoroy": "67/12",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Чему равна дробь 96/16?",
+    "otvet": "6",
+    "vtoroy": "6",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какую часть нельзя записать дробной частью смешанного числа?",
+    "otvet": "6/6",
+    "vtoroy": "6/6",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Сколько целых полосок закрашено на S1?",
+    "otvet": "2",
+    "vtoroy": "2",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какая дробь обозначает закрашенное на S2?",
+    "otvet": "17/7",
+    "vtoroy": "17/7",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какое число показывает A на S3?",
+    "otvet": "2 3/4",
+    "vtoroy": "2 3/4",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какой остаток получается при делении 87 на 13?",
+    "otvet": "9",
+    "vtoroy": "9",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Сократи дробную часть числа 7 8/20.",
+    "otvet": "7 2/5",
+    "vtoroy": "7 2/5",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какое число больше 6, но меньше 7?",
+    "otvet": "6 4/15",
+    "vtoroy": "6 4/15",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Как записать число A на S4 неправильной дробью?",
+    "otvet": "35/6",
+    "vtoroy": "35/6",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Выдели целую часть из 83/11, знаменатель оставь 11.",
+    "otvet": "7; 6",
+    "vtoroy": "7; 6",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Запиши 12 4/15 неправильной дробью со знаменателем 15.",
+    "otvet": "184",
+    "vtoroy": "184",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Вычисли 156/12.",
+    "otvet": "13",
+    "vtoroy": "13",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Выдели целую часть из 118/9 без сокращения.",
+    "otvet": "13; 1; 9",
+    "vtoroy": "13; 1; 9",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Сократи дробную часть 8 12/18 до несократимой дроби.",
+    "otvet": "2; 3",
+    "vtoroy": "2; 3",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "На S1 запиши закрашенное неправильной дробью со знаменателем 5.",
+    "otvet": "13",
+    "vtoroy": "13",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "На S2 запиши закрашенное смешанным числом со знаменателем 7.",
+    "otvet": "2; 3",
+    "vtoroy": "2; 3",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Запиши число A на S4 в смешанной записи со знаменателем 6.",
+    "otvet": "5; 5",
+    "vtoroy": "5; 5",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  }
+]

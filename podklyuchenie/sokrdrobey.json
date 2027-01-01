@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "sokrashchenie-drobey",
+    "konteyner": "#sokrdrobey",
+    "nazvanie": "Сокращение дробей",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "сокращение дробей как сокращать дроби сокращение дробей",
+    "slova_listov": "сокращение дробей",
+    "zaprosy": [
+      "сокращение дробей",
+      "как сокращать дроби"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Сокращение дробей",
+        "Правило и примеры",
+        "сокращение дробей как сокращать дроби"
+      ],
+      [
+        "vvod",
+        "Сокращение дробей – задания",
+        "8 заданий с ответом",
+        "сокращение дробей задания"
+      ],
+      [
+        "vernye",
+        "Сокращение дробей – тест",
+        "24 утверждения",
+        "сокращение дробей тест"
+      ],
+      [
+        "listy",
+        "Сокращение дробей – листы А4",
+        "10 PDF",
+        "сокращение дробей листы"
+      ]
+    ],
+    "podborka": [
+      "sokrashchenie-drobey-skhema",
+      "Сокращение дробей",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "drobi",
+      "priznaki-delimosti",
+      "kalkulyator-drobey"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как сокращать дроби"
+      ],
+      [
+        "click",
+        "#sokrdrobey-tfreset"
+      ],
+      [
+        "zhdat",
+        "#sokrdrobey-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#sokrdrobey-reset"
+      ],
+      [
+        "zhdat",
+        "#sokrdrobey-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#sokrdrobey-inputreset"
+      ],
+      [
+        "zhdat",
+        "#sokrdrobey-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

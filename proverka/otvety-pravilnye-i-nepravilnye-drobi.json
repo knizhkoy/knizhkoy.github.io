@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Дробь 5/12 – правильная.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 9/9 – правильная.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 11/15 больше 1.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 17/8 больше 1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 14/14 равна 1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 7/3 меньше дроби 3/7.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "У дроби 4/13 числитель равен 4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 2/5 – неправильная.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "На числовом луче дробь 10/6 находится правее числа 1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Дробь 12/12 находится левее числа 1.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Неправильная дробь означает, что при записи была ошибка.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Знаменатель в записи 3/16 равен 16.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 21/4 – неправильная.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Из двух одинаковых целых, разделённых на 3 равные части каждое, взяли 5 частей. Получили 5/6 одного целого.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "У правильной дроби 8/n наименьший натуральный знаменатель равен 8.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 20/20 – неправильная.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Из двух дробей 13/18 и 22/19 меньшая – 13/18.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Если в дроби 6/10 поменять числитель и знаменатель местами, новая дробь останется правильной.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "При натуральном числителе дробь со знаменателем 1 всегда неправильная.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "В записи 15/9 знаменатель равен 15.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Любая неправильная дробь обязательно больше 1.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Дробь 16/7 больше дроби 6/7.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Среди дробей 3/9, 11/10 и 7/7 ровно две правильные.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Из дробей 2/9, 12/12 и 13/6 две неправильные.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какая дробь правильная?",
+    "otvet": "6/17",
+    "vtoroy": "6/17",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какая дробь неправильная?",
+    "otvet": "16/16",
+    "vtoroy": "16/16",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какая дробь равна 1?",
+    "otvet": "23/23",
+    "vtoroy": "23/23",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Что верно для дроби 15/8?",
+    "otvet": "Больше 1",
+    "vtoroy": "Больше 1",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какая дробь меньше любой неправильной дроби?",
+    "otvet": "7/11",
+    "vtoroy": "7/11",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000105.htm"
+  },
+  {
+    "vopros": "Какое натуральное число можно поставить вместо n, чтобы 12/n была правильной?",
+    "otvet": "18",
+    "vtoroy": "18",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какое значение m делает дробь m/13 неправильной?",
+    "otvet": "13",
+    "vtoroy": "13",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какой дробью выражена закрашенная часть на D2, если один прямоугольник – целое?",
+    "otvet": "5/4",
+    "vtoroy": "5/4",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "В какой паре обе дроби правильные?",
+    "otvet": "3/8 и 5/6",
+    "vtoroy": "3/8 и 5/6",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какое наименьшее натуральное число n подходит, чтобы дробь n/28 была неправильной?",
+    "otvet": "28",
+    "vtoroy": "28",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "Какая дробь соответствует координате точки A на рисунке D5?",
+    "otvet": "7/5",
+    "vtoroy": "7/5",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "В каком порядке расположены дроби от меньшей к большей?",
+    "otvet": "4/6, 9/9, 13/8",
+    "vtoroy": "4/6, 9/9, 13/8",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000097.htm"
+  },
+  {
+    "vopros": "По рисунку D1 запиши дробь: числитель – число всех закрашенных долей, знаменатель – число долей в одном целом.",
+    "otvet": "4; 6",
+    "vtoroy": "4; 6",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "По рисунку D2 запиши дробь: числитель – число всех закрашенных долей, знаменатель – число долей в одном целом.",
+    "otvet": "5; 4",
+    "vtoroy": "5; 4",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "По рисунку D3 запиши дробь: числитель – число всех закрашенных долей, знаменатель – число долей в одном целом.",
+    "otvet": "3; 4",
+    "vtoroy": "3; 4",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "По рисунку D4 запиши дробь: числитель – число всех закрашенных долей, знаменатель – число долей в одном целом.",
+    "otvet": "3; 2",
+    "vtoroy": "3; 2",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "На рисунке D5 запиши координату A в виде дроби со знаменателем, равным числу равных частей, на которые разделён единичный отрезок.",
+    "otvet": "7; 5",
+    "vtoroy": "7; 5",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "На рисунке D6 запиши координату A в виде дроби со знаменателем, равным числу равных частей, на которые разделён единичный отрезок.",
+    "otvet": "3; 4",
+    "vtoroy": "3; 4",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "На рисунке D7 запиши координату A в виде дроби со знаменателем, равным числу равных частей, на которые разделён единичный отрезок.",
+    "otvet": "6; 6",
+    "vtoroy": "6; 6",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  },
+  {
+    "vopros": "По рисунку D8 запиши дробь: числитель – число всех закрашенных долей, знаменатель – число долей в одном целом.",
+    "otvet": "17; 9",
+    "vtoroy": "17; 9",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=14"
+  }
+]
