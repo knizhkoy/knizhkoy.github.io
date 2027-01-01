@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "stolbchataya-diagramma",
+    "konteyner": "#stolbdiagramma",
+    "nazvanie": "Столбчатая диаграмма",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "столбчатая диаграмма столбчатая диаграмма задачи столбчатая диаграмма математика правило таблица тест",
+    "slova_listov": "столбчатая диаграмма правило задания",
+    "zaprosy": [
+      "столбчатая диаграмма",
+      "столбчатая диаграмма задачи"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Столбчатая диаграмма",
+        "Правило и примеры",
+        "столбчатая диаграмма столбчатая диаграмма задачи"
+      ],
+      [
+        "vvod",
+        "Столбчатая диаграмма – задания",
+        "8 заданий с ответом",
+        "столбчатая диаграмма задания"
+      ],
+      [
+        "vernye",
+        "Столбчатая диаграмма – тест",
+        "24 утверждения",
+        "столбчатая диаграмма тест"
+      ],
+      [
+        "listy",
+        "Столбчатая диаграмма – листы А4",
+        "10 PDF",
+        "столбчатая диаграмма листы"
+      ]
+    ],
+    "podborka": [
+      "stolbchataya-diagramma-skhema",
+      "Столбчатая диаграмма",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "sravnenie-chisel",
+      "srednee-arifmeticheskoe",
+      "chislovoy-luch"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как читать столбчатую диаграмму"
+      ],
+      [
+        "click",
+        "#stolbdiagramma-tfreset"
+      ],
+      [
+        "zhdat",
+        "#stolbdiagramma-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#stolbdiagramma-reset"
+      ],
+      [
+        "zhdat",
+        "#stolbdiagramma-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#stolbdiagramma-inputreset"
+      ],
+      [
+        "zhdat",
+        "#stolbdiagramma-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

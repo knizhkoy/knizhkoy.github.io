@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Абсолютная частота показывает число повторов значения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В ряду 3, 5, 3, 8, 3 частота числа 3 равна 2.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Относительную частоту получают делением частоты на число всех наблюдений.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Если всего 20 наблюдений, частота одного значения может быть 25.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Частота отсутствующего значения равна 0.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В наборе 16 значений, одно встречается 4 раза. Его относительная частота 1/4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Частота 6 из 30 соответствует 6%.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Если частота равна 5 из 25, доля равна 0,2.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В полной таблице для 12 наблюдений сумма абсолютных частот равна 1.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В полной таблице точные относительные частоты в сумме дают 1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Доли 0,4 и 0,7 могут быть двумя единственными строками полной таблицы точных долей.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "20% и 0,2 обозначают одну долю.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Число 7 входит в интервал 0 ≤ x < 5.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Число 10 одновременно входит в 0 ≤ x < 10 и 10 ≤ x < 20.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Если все 8 значений одинаковы, относительная частота этого значения равна 1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Частоту можно найти, не учитывая повторяющиеся наблюдения.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В таблице трёх значений с частотами 8, 6 и 4 всего 18 наблюдений.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В наборе из 50 карточек частота 10 составляет 50%.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Для двух наборов разного размера относительные частоты помогают сравнить доли.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Относительная частота, равная 5/20, составляет 20%.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "После округления трёх долей по 1/3 до сотых их сумма равна 0,99.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Частота исхода гарантирует такой же исход в следующем случайном испытании.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Если 40% наблюдений составляют 12 записей, то всего записей 30.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Если 12 наблюдений распределены по четырём непересекающимся группам, каждая группа обязательно содержит 3.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Частота какого значения больше в ряду 4, 9, 4, 2, 9, 4, 2, 4?",
+    "otvet": "4",
+    "vtoroy": "4",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Чему равна относительная частота 9 из 36?",
+    "otvet": "1/4",
+    "vtoroy": "1/4",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Сколько наблюдений, если частоты равны 4, 7, 3 и 6?",
+    "otvet": "20",
+    "vtoroy": "20",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Какая частота пропущена, если N = 32, а остальные частоты 6, 9, 8?",
+    "otvet": "9",
+    "vtoroy": "9",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Какой процент соответствует частоте 21 из 60?",
+    "otvet": "35%",
+    "vtoroy": "35%",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В каком интервале находится число 15?",
+    "otvet": "15 ≤ x < 20",
+    "vtoroy": "15 ≤ x < 20",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Частоты трёх значений 3, 5, 2. Какова доля второго?",
+    "otvet": "0,5",
+    "vtoroy": "0,5",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В наборе из 80 карточек номер 6 встречается в 25% случаев. Сколько таких карточек?",
+    "otvet": "20",
+    "vtoroy": "20",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Какой признак показывает ошибку в полной таблице точных относительных частот?",
+    "otvet": "Сумма всех долей 0,9",
+    "vtoroy": "Сумма всех долей 0,9",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В двух наборах значение встречается 12 раз из 40 и 18 раз из 90. Где относительная частота выше?",
+    "otvet": "В первом",
+    "vtoroy": "В первом",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Сколько процентов составляет 1/8?",
+    "otvet": "12,5%",
+    "vtoroy": "12,5%",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "Доли трёх групп равны 1/2, 1/5 и неизвестной доле. Какова неизвестная доля?",
+    "otvet": "3/10",
+    "vtoroy": "3/10",
+    "istochnik": "https://textbooks.nis.edu.kz/wp-content/uploads/pdf_2020/7cl/G7_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_LB_P1_RU_NIS_%D1%81.pdf#page=134"
+  },
+  {
+    "vopros": "В учебном ряду 7, 4, 7, 2, 4, 7, 9, 2, 7, 4 найди частоту числа 7 и число наблюдений.",
+    "otvet": "4; 10",
+    "vtoroy": "4; 10",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  },
+  {
+    "vopros": "В наборе из 40 записей значение 3 встречается 14 раз. Найди его относительную частоту в процентах.",
+    "otvet": "35",
+    "vtoroy": "35",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  },
+  {
+    "vopros": "Всего 48 записей. Частоты четырёх значений: 12, 9, 11 и неизвестная. Найди неизвестную частоту.",
+    "otvet": "16",
+    "vtoroy": "16",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  },
+  {
+    "vopros": "Из 75 карточек 28% имеют номер 8. Сколько таких карточек?",
+    "otvet": "21",
+    "vtoroy": "21",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  },
+  {
+    "vopros": "Числа 2, 4, 5, 7, 9, 10, 10, 12, 14, 15 разбиты на интервалы 0 ≤ x < 5, 5 ≤ x < 10, 10 ≤ x < 15, 15 ≤ x < 20. Найди частоты второго и третьего интервалов.",
+    "otvet": "3; 4",
+    "vtoroy": "3; 4",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  },
+  {
+    "vopros": "Частоты трёх значений 8, 15, 17. Найди долю первого значения в процентах.",
+    "otvet": "20",
+    "vtoroy": "20",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  },
+  {
+    "vopros": "В первом учебном наборе значение встречается 15 раз из 60, во втором 9 раз из 20. На сколько процентных пунктов доля во втором больше?",
+    "otvet": "20",
+    "vtoroy": "20",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  },
+  {
+    "vopros": "В наборе 30 наблюдений: значения 1, 2 и 3 встречаются с частотами 10, 10, 10. Округли каждый процент до целого числа и найди сумму этих трёх округлённых процентов.",
+    "otvet": "99",
+    "vtoroy": "99",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=97"
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Весь круг на круговой диаграмме соответствует 100%.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "Половине круга соответствует угол 90°.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D1 доля рассказов больше доли стихов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Если часть составляет 20%, её угол равен 72°.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D2 спорт выбрали чаще, чем рисование.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "На D3 секторы зелёных и жёлтых карандашей равны.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "На D4 наибольший сектор соответствует овалам.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Четверть круга составляет 25%.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D1 всего 36 книг.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Угол сектора в 10% равен 10°.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D5 белых и зелёных бусин поровну.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "На D6 доля стекла составляет 10%.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Все точные углы секторов одной диаграммы в сумме равны 180°.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D7 больше всего квадратов.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "На D8 всего 120 плиток.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Угол сектора 144° составляет 40% полного угла.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D2 доля музыки составляет половину круга.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Угол сектора 180° равен 25% полного угла.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D4 круги составляют 18% карточек.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "На D3 угол красного сектора меньше угла зелёного.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Секторы равных долей имеют равные углы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "На D8 доля плиток вида 4 больше доли плиток вида 1.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "На D7 угол треугольного сектора равен трети полного угла.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "При вычислении угла сектора общее значение не нужно знать, если дано только значение части.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "Сколько градусов составляет полный круг?",
+    "otvet": "360°",
+    "vtoroy": "360°",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "Какой части круга соответствует 90°?",
+    "otvet": "1/4",
+    "vtoroy": "1/4",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "Какой группе книг на D1 соответствует наименьший сектор?",
+    "otvet": "Загадки",
+    "vtoroy": "Загадки",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Какой процент соответствует углу 108°?",
+    "otvet": "30%",
+    "vtoroy": "30%",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "Какова сумма углов секторов на D3?",
+    "otvet": "360°",
+    "vtoroy": "360°",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Какую долю полного круга занимают овалы на D4?",
+    "otvet": "24%",
+    "vtoroy": "24%",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Какими данными обозначены секторы на D5?",
+    "otvet": "Количеством бусин",
+    "vtoroy": "Количеством бусин",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Какой вид вторсырья на D6 составляет ровно четверть?",
+    "otvet": "Пластик",
+    "vtoroy": "Пластик",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Для чего удобна круговая диаграмма?",
+    "otvet": "Показать части одного целого",
+    "vtoroy": "Показать части одного целого",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "Какой угол соответствует наибольшему сектору D7?",
+    "otvet": "150°",
+    "vtoroy": "150°",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Сколько плиток вида 2 и вида 3 вместе на D8?",
+    "otvet": "54",
+    "vtoroy": "54",
+    "istochnik": "Собственные условные данные"
+  },
+  {
+    "vopros": "Если доля сектора 1/10, каков его угол?",
+    "otvet": "36°",
+    "vtoroy": "36°",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000108.htm"
+  },
+  {
+    "vopros": "По D1 найди общее количество книг и процент стихов от всех книг.",
+    "otvet": "40; 20",
+    "vtoroy": "40; 20",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  },
+  {
+    "vopros": "На D2 каждый из 60 участников выбрал один кружок. Сколько человек выбрали музыку и шахматы?",
+    "otvet": "18; 6",
+    "vtoroy": "18; 6",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  },
+  {
+    "vopros": "На D3 всего 72 карандаша. Сколько синих и зелёных карандашей?",
+    "otvet": "30; 12",
+    "vtoroy": "30; 12",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  },
+  {
+    "vopros": "На D4 всего 50 карточек. Сколько карточек с кругами? Сколько с овалами?",
+    "otvet": "9; 12",
+    "vtoroy": "9; 12",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  },
+  {
+    "vopros": "По D5 найди угол сектора синих бусин.",
+    "otvet": "135",
+    "vtoroy": "135",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  },
+  {
+    "vopros": "На D6 доля стекла не указана числом. Найди её и угол соответствующего сектора.",
+    "otvet": "10; 36",
+    "vtoroy": "10; 36",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  },
+  {
+    "vopros": "В D7 всего 36 деталей. Сколько квадратных и шестиугольных деталей?",
+    "otvet": "9; 15",
+    "vtoroy": "9; 15",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  },
+  {
+    "vopros": "На сколько градусов угол сектора плиток вида 1 превосходит угол сектора вида 4 на D8?",
+    "otvet": "90",
+    "vtoroy": "90",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf#page=120"
+  }
+]

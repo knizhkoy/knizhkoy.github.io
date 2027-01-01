@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мода, медиана и размах чисел: как найти, примеры и задачи | Книжкой</title>
+<meta name="description" content="Мода, медиана и размах: как найти показатели ряда данных, отсортировать числа и проверить вычисления. Правила, задачи с ответами и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="stylesheet" href="../../css/modamediana.css">
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/moda-mediana-razmah/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/moda-mediana-razmah/">
+<meta property="og:title" content="Мода, медиана и размах чисел: как найти, примеры и задачи">
+<meta property="og:description" content="Мода, медиана и размах: как найти показатели ряда данных, отсортировать числа и проверить вычисления. Правила, задачи с ответами и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-moda-mediana-razmah.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Мода, медиана, размах","item":"https://xn--f1adebcpk.xn--p1ai/shablony/moda-mediana-razmah/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main id="modamediana-page" class="wrap article wide"><p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p><h1>Мода, медиана, размах</h1><p>Мода, медиана и размах числового ряда помогают описать набор данных. Мода – самое частое значение. Медиана – среднее по положению число в упорядоченном ряду, а при чётном количестве чисел – полусумма двух средних чисел. Размах – разность наибольшего и наименьшего значений.</p><p>Математика, 7–9 классы.</p>
+<p>Сразу к нужному: <a href="#pravilo">правило</a> · <a href="#tablica">таблица</a> · <a href="#skhema">схема</a> · <a href="#vernye">верно ли утверждение</a> · <a href="#viktorina">викторина</a> · <a href="#vvod">впиши ответ</a> · <a href="#listy">листы А4</a></p>
+<div id="modamediana"><h2 id="pravilo">Как найти моду, медиану и размах</h2><div class="sostav modamediana-reading"><div class="modamediana-tabs">
+<button class="btn" type="button" data-grade="0" aria-pressed="false">Кратко</button>
+<button class="btn" type="button" data-grade="1" aria-pressed="false">Подробно</button>
+</div>
+<section data-story="0"><h3>Кратко</h3><div class="modamediana-story"><p>Чтобы найти моду, подсчитайте, сколько раз встречается каждое число. Если несколько значений встречаются одинаково часто и чаще остальных, мод несколько. Если все числа разные, моды нет. Для медианы сначала расположите числа по возрастанию. При нечётном количестве выберите число посередине. При чётном сложите два средних числа и разделите сумму на два. Для размаха вычтите наименьшее число из наибольшего. Например, в ряду 2; 2; 7; 9; 12 мода равна 2, медиана – 7, размах – 10.</p></div></section>
+<section data-story="1"><h3>Подробно</h3><div class="modamediana-story"><p>Три статистические характеристики отвечают на разные вопросы. Мода показывает, какое значение повторяется чаще остальных. Если два значения встречаются одинаково часто и чаще всех остальных, оба являются модами. Если все числа различны, в школьных задачах говорят, что моды нет. Для медианы важно не исходное расположение чисел, а их порядок после сортировки. В наборе 13; 4; 8; 5 получается ряд 4; 5; 8; 13. Медиана равна (5 + 8) / 2 = 6,5, хотя такого числа среди исходных данных нет. Размах равен 13 − 4 = 9.</p><p>Если к ряду добавить число, большее всех остальных, размах возрастёт. Медиана при этом может измениться, но это не обязательно. Среднее арифметическое считают иначе: складывают все числа и делят сумму на их количество. Поэтому не следует путать среднее арифметическое с медианой или модой. Ниже все числовые данные придуманы для тренировки.</p></div></section>
+<p><a class="btn primary" href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-pravilo.pdf" download>Скачать правило PDF</a></p>
+</div>
+<h2 id="tablica">Главные сведения</h2><div class="modamediana-cards"><article class="sostav modamediana-card"><h3>Мода</h3><p>Значение с наибольшей частотой повторения</p></article>
+<article class="sostav modamediana-card"><h3>Если все числа разные</h3><p>Моды нет</p></article>
+<article class="sostav modamediana-card"><h3>Медиана при нечётном количестве</h3><p>Среднее по счёту число</p></article>
+<article class="sostav modamediana-card"><h3>Медиана при чётном количестве</h3><p>Полусумма двух средних чисел</p></article>
+<article class="sostav modamediana-card"><h3>Размах</h3><p>Максимум минус минимум</p></article>
+<article class="sostav modamediana-card"><h3>Среднее арифметическое</h3><p>Сумма чисел, делённая на их количество</p></article>
+<article class="sostav modamediana-card"><h3>Порядок действий</h3><p>Упорядочить, посчитать частоты, найти крайние значения</p></article></div>
+<h2 id="skhema">Схема и таблица</h2><div class="modamediana-cards"><article class="sostav modamediana-card"><h3>1</h3><p>Запишите все данные</p></article>
+<article class="sostav modamediana-card"><h3>2</h3><p>Расположите числа по возрастанию</p></article>
+<article class="sostav modamediana-card"><h3>3</h3><p>Найдите среднюю позицию или две средние</p></article>
+<article class="sostav modamediana-card"><h3>4</h3><p>Посчитайте частоты всех значений</p></article>
+<article class="sostav modamediana-card"><h3>5</h3><p>Вычтите минимум из максимума</p></article></div>
+<h2 id="primery">Примеры с разбором</h2><div class="modamediana-cards"><article class="sostav modamediana-card"><h3>5; 5; 9; 13; 18</h3><p>Мода 5; медиана 9; размах 13</p></article>
+<article class="sostav modamediana-card"><h3>7; 1; 4; 10</h3><p>Моды нет; медиана 5,5; размах 9</p></article>
+<article class="sostav modamediana-card"><h3>−4; −4; 0; 8; 8; 12</h3><p>Моды −4 и 8; медиана 4; размах 16</p></article>
+<article class="sostav modamediana-card"><h3>6; 6; 6; 6</h3><p>Мода и медиана 6; размах 0</p></article>
+<article class="sostav modamediana-card"><h3>2; 4; 6; 8; 30</h3><p>Медиана 6; среднее арифметическое 10</p></article></div>
+<h2 id="podrobno">Разбор темы</h2>
+<h3>Как найти моду</h3><p>Подсчитайте повторения каждого значения. В наборе 6; 1; 6; 4; 9 число 6 встречается дважды, остальные по одному разу. Мода – 6. Если два значения встречаются одинаково часто и чаще остальных, мод две.</p>
+<h3>Как найти медиану</h3><p>Сохраните все числа, включая повторяющиеся. В упорядоченном ряду из пяти чисел медиана занимает третье место. В ряду из шести чисел возьмите третье и четвёртое значения и найдите их среднее арифметическое.</p>
+<h3>Как найти размах</h3><p>Из максимального числа вычтите минимальное. Если значения −6 и 5 являются крайними, размах равен 5 − (−6) = 11. Если все числа равны, размах равен нулю.</p>
+<h3>Когда мода не единственная</h3><p>В наборе 3; 11; 5; 3; 11; 17 встречаются две тройки и два числа 11. Другие числа встречаются один раз. Моды – 3 и 11. Их не нужно усреднять.</p>
+<h3>Чем медиана отличается от среднего</h3><p>В ряду 1; 2; 3; 4; 40 медиана равна 3, а среднее арифметическое равно 10. Медиана определяется по месту в упорядоченном ряду. Среднее зависит от каждого значения.</p>
+<h3>Как работать с частотами</h3><p>Если в таблице значение 4 встречается трижды, при поиске медианы его нужно учесть три раза. При выборе моды ищут значение с наибольшей частотой, при вычислении размаха – крайние значения.</p>
+<h2 id="fakty">Что важно запомнить</h2><ul><li>Мода – само значение, а не число его повторений.</li><li>Мода может быть не единственной.</li><li>Для медианы обязательно упорядочить данные.</li><li>Повторяющиеся числа не вычёркивают.</li><li>Медиана может отсутствовать в исходном наборе.</li><li>Размах никогда не бывает отрицательным.</li><li>Перестановка чисел не меняет статистические характеристики.</li><li>Среднее арифметическое и медиана могут различаться.</li></ul>
+<h2 id="vernye">Верно ли утверждение?</h2><p>Выберите «да» или «нет» и проверьте ответ.</p><p id="modamediana-tfscore" role="status" aria-live="polite">Выберите ответ.</p><p><button id="modamediana-tfreset" class="btn" type="button">Начать заново</button></p>
+<div class="sostav modamediana-question" data-tf="1" data-correct="0"><p class="mr-fraza" data-vopros>Мода ряда 3; 7; 3; 8; 2 равна 3.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Тройка встречается два раза.</p></details></div>
+<div class="sostav modamediana-question" data-tf="2" data-correct="1"><p class="mr-fraza" data-vopros>Медиана ряда 9; 1; 4 равна 1.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> После сортировки 1; 4; 9 в середине число 4.</p></details></div>
+<div class="sostav modamediana-question" data-tf="3" data-correct="0"><p class="mr-fraza" data-vopros>Размах ряда −6; 0; 4 равен 10.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 4 − (−6) = 10.</p></details></div>
+<div class="sostav modamediana-question" data-tf="4" data-correct="1"><p class="mr-fraza" data-vopros>У ряда 5; 7; 9; 11 есть мода 11.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Все значения различны, моды нет.</p></details></div>
+<div class="sostav modamediana-question" data-tf="5" data-correct="1"><p class="mr-fraza" data-vopros>Медиана ряда из шести чисел всегда равна третьему числу после сортировки.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Нужно найти полусумму третьего и четвёртого чисел.</p></details></div>
+<div class="sostav modamediana-question" data-tf="6" data-correct="0"><p class="mr-fraza" data-vopros>Если все числа ряда равны 12, его размах равен нулю.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 12 − 12 = 0.</p></details></div>
+<div class="sostav modamediana-question" data-tf="7" data-correct="0"><p class="mr-fraza" data-vopros>Моды ряда 2; 8; 2; 5; 8 равны 2 и 8.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Оба числа встречаются дважды, пять – один раз.</p></details></div>
+<div class="sostav modamediana-question" data-tf="8" data-correct="1"><p class="mr-fraza" data-vopros>Размах ряда −9; −5; −2 равен −7.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> −2 − (−9) = 7.</p></details></div>
+<div class="sostav modamediana-question" data-tf="9" data-correct="1"><p class="mr-fraza" data-vopros>При поиске медианы одинаковые числа нужно вычеркнуть.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Повторения входят в исходные данные.</p></details></div>
+<div class="sostav modamediana-question" data-tf="10" data-correct="0"><p class="mr-fraza" data-vopros>Медиана ряда 10; 4; 2; 6 равна 5.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> В ряду 2; 4; 6; 10 полусумма 4 и 6 равна 5.</p></details></div>
+<div class="sostav modamediana-question" data-tf="11" data-correct="0"><p class="mr-fraza" data-vopros>Размах не меняется при перестановке чисел ряда.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Минимум и максимум остаются прежними.</p></details></div>
+<div class="sostav modamediana-question" data-tf="12" data-correct="1"><p class="mr-fraza" data-vopros>Мода ряда 9; 3; 9; 9; 5 равна числу 3, потому что девяток три.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Мода – 9; три – её частота.</p></details></div>
+<div class="sostav modamediana-question" data-tf="13" data-correct="1"><p class="mr-fraza" data-vopros>Медиана ряда 2; 3; 7; 15 обязательно совпадает с одним из исходных чисел.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Медиана 5; такого числа в ряду нет.</p></details></div>
+<div class="sostav modamediana-question" data-tf="14" data-correct="0"><p class="mr-fraza" data-vopros>Медиана ряда 4; 12; 4; 7; 9 равна 7.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> После сортировки 4; 4; 7; 9; 12 среднее по положению число 7.</p></details></div>
+<div class="sostav modamediana-question" data-tf="15" data-correct="1"><p class="mr-fraza" data-vopros>Размах пяти чисел равен сумме максимума и минимума.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Из максимума вычитают минимум.</p></details></div>
+<div class="sostav modamediana-question" data-tf="16" data-correct="0"><p class="mr-fraza" data-vopros>Увеличение всех чисел ряда на 3 сохраняет его размах.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Оба крайних числа увеличиваются на 3, их разность прежняя.</p></details></div>
+<div class="sostav modamediana-question" data-tf="17" data-correct="0"><p class="mr-fraza" data-vopros>Мода ряда 1; 1; 1; 6; 8 равна 1.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Единица встречается три раза.</p></details></div>
+<div class="sostav modamediana-question" data-tf="18" data-correct="1"><p class="mr-fraza" data-vopros>Среднее арифметическое и медиана любого ряда всегда равны.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> В ряду 1; 2; 12 среднее 5, медиана 2.</p></details></div>
+<div class="sostav modamediana-question" data-tf="19" data-correct="0"><p class="mr-fraza" data-vopros>Для нахождения размаха достаточно знать крайние значения.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Остальные числа не меняют разность максимума и минимума.</p></details></div>
+<div class="sostav modamediana-question" data-tf="20" data-correct="1"><p class="mr-fraza" data-vopros>Медиана ряда 6; 8; 8; 11 равна 9,5.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Два средних числа равны 8, их полусумма 8.</p></details></div>
+<div class="sostav modamediana-question" data-tf="21" data-correct="0"><p class="mr-fraza" data-vopros>Медиана ряда −4; −1; 3 равна −1.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Число −1 стоит посередине.</p></details></div>
+<div class="sostav modamediana-question" data-tf="22" data-correct="1"><p class="mr-fraza" data-vopros>При добавлении числа 20 к ряду 2; 4; 6 его размах уменьшится.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Размах увеличится с 4 до 18.</p></details></div>
+<div class="sostav modamediana-question" data-tf="23" data-correct="0"><p class="mr-fraza" data-vopros>У ряда 7; 7; 7 мода и медиана совпадают.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Обе характеристики равны 7.</p></details></div>
+<div class="sostav modamediana-question" data-tf="24" data-correct="1"><p class="mr-fraza" data-vopros>У ряда 2; 2; 10 медиана равна 10.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Среднее по счёту число 2.</p></details></div>
+<h2 id="viktorina">Викторина: 12 вопросов с пояснениями</h2><p id="modamediana-score" role="status" aria-live="polite">Выберите вариант ответа или откройте пояснение.</p><p><button class="btn" type="button" id="modamediana-reset">Начать заново</button></p>
+<div class="sostav modamediana-question" data-question="1" data-correct="1"><p class="mr-fraza" data-vopros>Что нужно сделать первым для поиска медианы?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Найти сумму чисел</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Упорядочить числа</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Найти размах</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Вычеркнуть повторения</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Упорядочить числа.</b> Сначала расположите числа по возрастанию.</p></details></div>
+<div class="sostav modamediana-question" data-question="2" data-correct="0"><p class="mr-fraza" data-vopros>Найди моду ряда 4; 2; 7; 2; 9.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 2</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 4</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 7</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 9</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>2.</b> Двойка встречается два раза.</p></details></div>
+<div class="sostav modamediana-question" data-question="3" data-correct="3"><p class="mr-fraza" data-vopros>Найди размах ряда −8; −3; 5; 1.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 3</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 8</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 5</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 13</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>13.</b> 5 − (−8) = 13.</p></details></div>
+<div class="sostav modamediana-question" data-question="4" data-correct="2"><p class="mr-fraza" data-vopros>Найди медиану ряда 11; 3; 9; 5; 1.</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 3</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 9</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 5</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 6</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>5.</b> После сортировки 1; 3; 5; 9; 11 третье число равно 5.</p></details></div>
+<div class="sostav modamediana-question" data-question="5" data-correct="2"><p class="mr-fraza" data-vopros>Сколько мод у ряда 6; 15; 6; 10; 15; 21?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 0</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 1</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 2</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 3</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>2.</b> Моды 6 и 15 встречаются по два раза.</p></details></div>
+<div class="sostav modamediana-question" data-question="6" data-correct="0"><p class="mr-fraza" data-vopros>Какова медиана ряда 2; 7; 11; 18?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 9</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 7</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 11</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 10</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>9.</b> (7 + 11) / 2 = 9.</p></details></div>
+<div class="sostav modamediana-question" data-question="7" data-correct="3"><p class="mr-fraza" data-vopros>У каких числовых данных размах равен нулю?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) −3; 0; 3</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 8; 8; 9</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 6; 7; 8</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) −2; −2; −2</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>−2; −2; −2.</b> В последнем наборе максимум равен минимуму.</p></details></div>
+<div class="sostav modamediana-question" data-question="8" data-correct="1"><p class="mr-fraza" data-vopros>Чем размах отличается от медианы?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Показывает самую высокую частоту</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Показывает разность крайних чисел</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Показывает сумму крайних чисел</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Показывает среднее по положению число</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Показывает разность крайних чисел.</b> Размах измеряет разницу максимума и минимума.</p></details></div>
+<div class="sostav modamediana-question" data-question="9" data-correct="0"><p class="mr-fraza" data-vopros>Как изменится размах ряда 5; 9; 13 после добавления числа 1?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Увеличится на 4</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Уменьшится на 4</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Увеличится на 1</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Не изменится</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Увеличится на 4.</b> Размах был 8, стал 12.</p></details></div>
+<div class="sostav modamediana-question" data-question="10" data-correct="3"><p class="mr-fraza" data-vopros>Какое значение имеет наибольшую частоту в ряду 8; 8; 11; 11; 11; 15?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 3</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 8</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 15</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 11</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>11.</b> Число 11 встречается трижды.</p></details></div>
+<div class="sostav modamediana-question" data-question="11" data-correct="1"><p class="mr-fraza" data-vopros>Медиана ряда 0; 5; 6; 27 равна:</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 6</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 5,5</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 9,5</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 5</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>5,5.</b> (5 + 6) / 2 = 5,5.</p></details></div>
+<div class="sostav modamediana-question" data-question="12" data-correct="2"><p class="mr-fraza" data-vopros>Какую характеристику находят, складывая все значения и деля на число значений?</p><div class="modamediana-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Моду</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Размах</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Среднее арифметическое</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Медиану</button>
+</div><p class="modamediana-feedback" role="status" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>Среднее арифметическое.</b> Так считают среднее арифметическое.</p></details></div>
+<h2 id="vvod">Впиши ответ: 8 заданий</h2><p>Введите ответ и нажмите «Проверить».</p><p id="modamediana-inputscore" role="status" aria-live="polite">Введите ответ.</p><p><button class="btn" id="modamediana-inputreset" type="button">Начать заново</button></p>
+<div class="sostav modamediana-input" data-input="1"><p class="mr-fraza" data-vopros>Найди медиану, размах и моду ряда 14; 3; 8; 8; 17.</p>
+<label for="modamediana-input-1-0">Медиана</label><input id="modamediana-input-1-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="8">
+<label for="modamediana-input-1-1">Размах</label><input id="modamediana-input-1-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="14">
+<label for="modamediana-input-1-2">Мода</label><input id="modamediana-input-1-2" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="8">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>8; 14; 8.</b> Ряд 3; 8; 8; 14; 17. Среднее по положению число 8, размах 17 − 3 = 14, мода 8.</p></details></div>
+<div class="sostav modamediana-input" data-input="2"><p class="mr-fraza" data-vopros>Найди медиану и размах ряда −7; 5; −1; 2.</p>
+<label for="modamediana-input-2-0">Медиана</label><input id="modamediana-input-2-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="0,5">
+<label for="modamediana-input-2-1">Размах</label><input id="modamediana-input-2-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="12">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>0,5; 12.</b> Ряд −7; −1; 2; 5. Медиана (−1 + 2) / 2 = 0,5, размах 12.</p></details></div>
+<div class="sostav modamediana-input" data-input="3"><p class="mr-fraza" data-vopros>Найди моду и медиану ряда 2,4; 0,8; 1,6; 1,6; 3,2; 2,4; 0,8; 1,6.</p>
+<label for="modamediana-input-3-0">Мода</label><input id="modamediana-input-3-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="1,6">
+<label for="modamediana-input-3-1">Медиана</label><input id="modamediana-input-3-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="1,6">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>1,6; 1,6.</b> Число 1,6 встречается три раза; четвёртое и пятое числа упорядоченного ряда равны 1,6.</p></details></div>
+<div class="sostav modamediana-input" data-input="4"><p class="mr-fraza" data-vopros>Найди обе моды ряда 11; 6; 11; 4; 6; 9. Запиши их в порядке возрастания.</p>
+<label for="modamediana-input-4-0">Меньшая мода</label><input id="modamediana-input-4-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="6">
+<label for="modamediana-input-4-1">Большая мода</label><input id="modamediana-input-4-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="11">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>6; 11.</b> Числа 6 и 11 встречаются по два раза, остальные по одному.</p></details></div>
+<div class="sostav modamediana-input" data-input="5"><p class="mr-fraza" data-vopros>Наименьшее число ряда −4, размах 19. Найди наибольшее число.</p>
+<label for="modamediana-input-5-0">Максимум</label><input id="modamediana-input-5-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="15">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>15.</b> −4 + 19 = 15.</p></details></div>
+<div class="sostav modamediana-input" data-input="6"><p class="mr-fraza" data-vopros>Упорядоченный ряд состоит из пяти чисел: 2; 5; x; 12; 20. Медиана равна 9. Найди x.</p>
+<label for="modamediana-input-6-0">x</label><input id="modamediana-input-6-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="9">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>9.</b> В ряду из пяти чисел медиана на третьем месте, поэтому x = 9.</p></details></div>
+<div class="sostav modamediana-input" data-input="7"><p class="mr-fraza" data-vopros>В условном наборе число 2 встречается 3 раза, число 5 – 2 раза, число 8 – 4 раза. Найди медиану, размах и моду.</p>
+<label for="modamediana-input-7-0">Медиана</label><input id="modamediana-input-7-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="5">
+<label for="modamediana-input-7-1">Размах</label><input id="modamediana-input-7-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="6">
+<label for="modamediana-input-7-2">Мода</label><input id="modamediana-input-7-2" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="8">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>5; 6; 8.</b> Девять значений; пятое число 5. Размах 8 − 2 = 6. Чаще всего встречается 8.</p></details></div>
+<div class="sostav modamediana-input" data-input="8"><p class="mr-fraza" data-vopros>К ряду 3; 6; 8; 11; 14; 21 добавили число 24. На сколько увеличилась медиана? На сколько увеличился размах?</p>
+<label for="modamediana-input-8-0">Прирост медианы</label><input id="modamediana-input-8-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="1,5">
+<label for="modamediana-input-8-1">Прирост размаха</label><input id="modamediana-input-8-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="3">
+<button type="button" class="btn" data-check>Проверить</button><p class="modamediana-feedback" role="status" aria-live="polite" hidden></p><details class="modamediana-answer"><summary>Ответ с пояснением</summary><p><b>1,5; 3.</b> Медиана была 9,5, стала 11. Размах был 18, стал 21. Приросты 1,5 и 3.</p></details></div>
+<h2 id="otkrytye">Задания для рассуждения</h2><p>Ответьте своими словами и сравните ответ с образцом.</p>
+<div class="sostav"><p class="mr-fraza"><b>Придумай набор из пяти чисел с медианой 6 и размахом 10. Объясни свой выбор.</b></p><details class="modamediana-answer"><summary>Образец ответа</summary><p>Например, 1; 4; 6; 8; 11. Третье число 6, разность 11 − 1 = 10.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>Объясни, почему при поиске медианы нельзя вычеркнуть одинаковые числа. Приведи пример.</b></p><details class="modamediana-answer"><summary>Образец ответа</summary><p>В ряду 2; 2; 9 медиана 2. Если вычеркнуть вторую двойку, останутся 2 и 9, их медиана 5,5. Это уже другой набор.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>К ряду 1; 3; 5; 7; 9 добавили число 30. Найди старый и новый размах. Объясни, что произошло с медианой.</b></p><details class="modamediana-answer"><summary>Образец ответа</summary><p>Размах был 8, стал 29. Медиана была 5, стала (5 + 7) / 2 = 6.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>Придумай ряд из шести чисел с двумя модами 4 и 10. Покажи, почему только эти числа являются модами.</b></p><details class="modamediana-answer"><summary>Образец ответа</summary><p>4; 4; 7; 10; 10; 12. Числа 4 и 10 встречаются дважды, остальные по одному разу.</p></details></div>
+<h2 id="listy">Листы для печати А4</h2><p>Выберите правило, справочный лист или задания. Ответы в отдельном PDF.</p><!-- kletki:listy --><ul class="pics tituly">
+<li id="moda-mediana-razmah-pravilo"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-pravilo.pdf" download><img src="moda-mediana-razmah-pravilo.webp" width="480" height="679" alt="Правило и примеры: лист А4" loading="lazy"><span>Правило и примеры</span></a></li>
+<li id="moda-mediana-razmah-pamyatka"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-pamyatka.pdf" download><img src="moda-mediana-razmah-pamyatka.webp" width="480" height="679" alt="Главные сведения: лист А4" loading="lazy"><span>Главные сведения</span></a></li>
+<li id="moda-mediana-razmah-skhema"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-skhema.pdf" download><img src="moda-mediana-razmah-skhema.webp" width="480" height="679" alt="Схема и таблица: лист А4" loading="lazy"><span>Схема и таблица</span></a></li>
+<li id="moda-mediana-razmah-primery"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-primery.pdf" download><img src="moda-mediana-razmah-primery.webp" width="480" height="679" alt="Примеры и разбор: лист А4" loading="lazy"><span>Примеры и разбор</span></a></li>
+<li id="moda-mediana-razmah-vernye"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-vernye.pdf" download><img src="moda-mediana-razmah-vernye.webp" width="480" height="679" alt="Верно ли утверждение?: лист А4" loading="lazy"><span>Верно ли утверждение?</span></a></li>
+<li id="moda-mediana-razmah-viktorina"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-viktorina.pdf" download><img src="moda-mediana-razmah-viktorina.webp" width="480" height="679" alt="Викторина: 12 вопросов: лист А4" loading="lazy"><span>Викторина: 12 вопросов</span></a></li>
+<li id="moda-mediana-razmah-vvod"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-vvod.pdf" download><img src="moda-mediana-razmah-vvod.webp" width="480" height="679" alt="Впиши ответ: лист А4" loading="lazy"><span>Впиши ответ</span></a></li>
+<li id="moda-mediana-razmah-zadaniya"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-zadaniya.pdf" download><img src="moda-mediana-razmah-zadaniya.webp" width="480" height="679" alt="Задания для рассуждения: лист А4" loading="lazy"><span>Задания для рассуждения</span></a></li>
+<li id="moda-mediana-razmah-otvety"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-otvety.pdf" download><img src="moda-mediana-razmah-otvety.webp" width="480" height="679" alt="Ответы и пояснения: лист А4" loading="lazy"><span>Ответы и пояснения</span></a></li>
+<li id="moda-mediana-razmah-povtorenie"><a href="../../pdf/moda-mediana-razmah/moda-mediana-razmah-povtorenie.pdf" download><img src="moda-mediana-razmah-povtorenie.webp" width="480" height="679" alt="Памятка для повторения: лист А4" loading="lazy"><span>Памятка для повторения</span></a></li>
+</ul><!-- /kletki:listy --></div><h2 id="voprosy">Частые вопросы</h2>
+<h3>Как найти моду ряда?</h3><p>Найдите значение, которое встречается чаще остальных.</p>
+<h3>Что делать, если все числа различны?</h3><p>В школьной трактовке моды нет.</p>
+<h3>Как найти медиану четырёх чисел?</h3><p>Упорядочите их, сложите второе и третье числа и разделите на два.</p>
+<h3>Может ли медиана быть дробной?</h3><p>Да, при чётном числе данных полусумма средних чисел может быть дробной.</p>
+<h3>Может ли размах равняться нулю?</h3><p>Да, если все значения одинаковы.</p>
+<h3>Мода и медиана могут совпадать?</h3><p>Да. Например, у ряда 1; 4; 4; 4; 7 обе равны 4.</p>
+<h2>Источники для сообщения</h2><ul><li>ФРП математика 5–9, 2025</li><li>Макарычев Ю. Н., Миндюк Н. Г., Нешков К. И. и др., Алгебра 7 класс, углублённый уровень, 2018</li><li>NIST, Dictionary of Algorithms and Data Structures: Median</li><li>NIST, Dictionary of Algorithms and Data Structures: Mode</li></ul>
+<p>Рядом: <a href="../srednee-arifmeticheskoe/">Среднее арифметическое</a> · <a href="../teoriya-veroyatnosti/">Теория вероятностей</a></p><div class="cta"><p>Выберите листы и подготовьтесь к занятию.</p><p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/modamediana-stranica.js"></script>
+</body>
+</html>

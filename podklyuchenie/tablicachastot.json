@@ -1,0 +1,84 @@
+[
+  {
+    "papka": "tablica-chastot",
+    "konteyner": "#tablicachastot",
+    "nazvanie": "Таблица частот",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "таблица частот таблица абсолютных и относительных частот таблица частот математика правило таблица тест",
+    "slova_listov": "таблица частот правило задания",
+    "zaprosy": [
+      "таблица частот",
+      "таблица абсолютных и относительных частот"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Таблица частот",
+        "Правило и примеры",
+        "таблица частот таблица абсолютных и относительных частот"
+      ],
+      [
+        "vvod",
+        "Таблица частот – задания",
+        "8 заданий с ответом",
+        "таблица частот задания"
+      ],
+      [
+        "vernye",
+        "Таблица частот – тест",
+        "24 утверждения",
+        "таблица частот тест"
+      ],
+      [
+        "listy",
+        "Таблица частот – листы А4",
+        "10 PDF",
+        "таблица частот листы"
+      ]
+    ],
+    "podborka": [
+      "tablica-chastot-skhema",
+      "Таблица частот",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "srednee-arifmeticheskoe",
+      "teoriya-veroyatnosti"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как составить таблицу частот"
+      ],
+      [
+        "click",
+        "#tablicachastot-tfreset"
+      ],
+      [
+        "zhdat",
+        "#tablicachastot-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#tablicachastot-reset"
+      ],
+      [
+        "zhdat",
+        "#tablicachastot-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#tablicachastot-inputreset"
+      ],
+      [
+        "zhdat",
+        "#tablicachastot-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+
+#modamediana .modamediana-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#modamediana .modamediana-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#modamediana button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#modamediana .modamediana-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#modamediana .modamediana-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#modamediana .modamediana-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#modamediana .modamediana-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#modamediana .modamediana-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#modamediana .modamediana-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#modamediana .modamediana-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#modamediana textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#modamediana [hidden] {display:none !important;}
+#modamediana .modamediana-question p[data-vopros] {font-weight:700;}
+#modamediana .modamediana-question details {margin-top:10px;}
+.article details.modamediana-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#modamediana .modamediana-answer:not([open]) > :not(summary) {display:none;}
+#modamediana #modamediana-reset, #modamediana #modamediana-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#modamediana .modamediana-reading .btn {min-height:44px;}
+#modamediana .sk-shirokaya {overflow:auto;max-width:100%;}
+#modamediana .sk-shirokaya table {min-width:520px;word-break:normal;}
+#modamediana ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#modamediana ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#modamediana ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#modamediana ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#modamediana .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#modamediana .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#modamediana .sk-shirokaya table td {overflow-wrap:break-word;}
+.modamediana-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#modamediana ul.pics.tituly li a span, #modamediana ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#modamediana .modamediana-cards, #modamediana .modamediana-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#modamediana .modamediana-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#modamediana details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#modamediana .modamediana-diagram, #modamediana .modamediana-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#modamediana ul.pics.tituly li {flex-basis:130px;}
+#modamediana ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#modamediana .modamediana-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#modamediana .modamediana-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#modamediana-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#modamediana #modamediana-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#modamediana .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#modamediana .symbols svg {vertical-align:middle;max-width:100%;}
+#modamediana .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#modamediana .modamediana-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#modamediana .modamediana-river th, #modamediana .modamediana-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#modamediana .modamediana-river tr > :first-child {width:16%;}
+#modamediana .modamediana-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#modamediana .modamediana-river table, #modamediana .modamediana-river tbody, #modamediana .modamediana-river tr {display:block;width:100%;box-sizing:border-box;}
+#modamediana .modamediana-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#modamediana .modamediana-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#modamediana .modamediana-river th, #modamediana .modamediana-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#modamediana .modamediana-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#modamediana .modamediana-river tr > :first-child {width:100%;}
+}
+
+#modamediana .math-diagram {display:block;width:100%;max-width:540px;height:auto;margin:10px auto;}
+#modamediana .math-clock {max-width:220px;}
+#modamediana .math-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#modamediana .math-samples .math-clock {flex:1 1 190px;width:100%;max-width:220px;}
+#modamediana .modamediana-input label {display:block;font-weight:700;margin-top:12px;}
+#modamediana .modamediana-input input {display:block;min-height:44px;width:100%;max-width:310px;box-sizing:border-box;padding:8px;font:inherit;border:2px solid #273b50;background:#fff;}
+#modamediana .modamediana-input input.modamediana-right {border-color:#1c6d43;background:#e8f6ed;}
+#modamediana .modamediana-input input.modamediana-wrong {border-color:#b30062;background:#f8e4ef;}
+#modamediana .modamediana-input button {display:block;min-height:44px;margin:12px 0;max-width:100%;box-sizing:border-box;}
+#modamediana #modamediana-inputreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+
+#modamediana .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#modamediana .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#modamediana .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#modamediana .math-data {width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;}
+#modamediana .math-data th,#modamediana .math-data td {border:1px solid #273b50;padding:6px 4px;text-align:center;overflow-wrap:normal;}
+#modamediana .math-data th {background:#e7f1f6;}
+#modamediana .periodic-number,#modamediana-page .periodic-number {white-space:nowrap;}
+#modamediana-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}
