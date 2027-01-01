@@ -3,4 +3,4 @@ const NERAZR = /(\d) (?=\d{3}(?!\d)|(?:м|см|мм|км|дм|кг|г|т|Н|кН
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Буквенные индексы: ρ_в → ρ с подстрочной «в». */
-export const fizHtml = (t) => esc(t).replace(/(?<=[A-Za-zА-Яа-яρηλ])_([а-яё]+)/g, '<sub>$1</sub>').replace(NERAZR, '$1\u00a0');
+export const fizHtml = (t) => esc(t).replace(/_([а-яё]+)/g, (m, ind, i, str) => (/[A-Za-zА-Яа-яρηλ]/.test(str[i - 1] ?? '') ? `<sub>${ind}</sub>` : m)).replace(NERAZR, '$1\u00a0');

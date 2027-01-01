@@ -47,7 +47,7 @@ const PO_OST = new Map(OSTATKI.map((o) => [o.f, o]));
 const PORYADOK = ['B', 'Si', 'C', 'P', 'N', 'H', 'S', 'I', 'Br', 'Cl', 'O', 'F'];
 /** Валентность неметалла в паре с металлом или водородом. */
 export const NIZSHAYA = { F: 1, Cl: 1, Br: 1, I: 1, O: 2, S: 2, N: 3, P: 3, C: 4, Si: 4 };
-export const indeks = (f) => f.replace(/(?<=[A-Za-z)])\d+/g, (d) => [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
+export const indeks = (f) => f.replace(/([A-Za-z)])(\d+)/g, (_, pre, d) => pre + [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
 const nod = (a, b) => (b ? nod(b, a % b) : a); export const nok = (a, b) => (a / nod(a, b)) * b;
 const sklad = (f, n) => (n === 1 ? f : /^[A-Z][a-z]?$/.test(f) ? `${f}${n}` : `(${f})${n}`);
 /** Составить формулу: a – элемент с валентностью va, b – элемент или остаток с валентностью vb. */

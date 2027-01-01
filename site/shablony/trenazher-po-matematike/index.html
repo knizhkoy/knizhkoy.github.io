@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр по математике онлайн: 1–6 класс | Книжкой</title>
+<meta name="description" content="Онлайн-тренажёр по математике для 1–6 классов: счёт, таблица умножения, дроби, порядок действий и проценты. 55 тем с решениями и листами для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/trenazher-po-matematike/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/trenazher-po-matematike/">
+<meta property="og:title" content="Тренажёр по математике онлайн: 1–6 класс">
+<meta property="og:description" content="Онлайн-тренажёр по математике для 1–6 классов: счёт, таблица умножения, дроби, порядок действий и проценты. 55 тем с решениями и листами для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-trenazher-po-matematike.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Онлайн-тренажёр по математике: 1–6 класс","item":"https://xn--f1adebcpk.xn--p1ai/shablony/trenazher-po-matematike/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article wide">
+  <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
+<h1>Онлайн-тренажёр по математике: 1–6 класс</h1>
+
+  <p>Выберите класс и тему. Тренажёр создаёт новые примеры, проверяет ответы и показывает решение. После раунда ошибки можно пройти ещё раз.</p>
+
+  <p>Сразу к нужному: <a href="#trenazher">тренажёр</a>, <a href="#napechatat">напечатать</a>, <a href="#klass">темы по классам</a>, <a href="#ustnyy">устный счёт</a>, <a href="#listy">листы</a>.</p>
+
+<div id="tranmat" class="ym-hide-content ym-disable-keys">
+
+  <h2 id="trenazher">Тренажёр по математике онлайн</h2>
+<div class="sostav tranmat-panel"><div class="tranmat-fields"><label>Класс <select id="tm-klass"><option value="1" selected>1 класс</option><option value="2">2 класс</option><option value="3">3 класс</option><option value="4">4 класс</option><option value="5">5 класс</option><option value="6">6 класс</option></select></label><label>Тема <select id="tm-topic"><option value="add10" selected>Сложение до 10</option><option value="sub10">Вычитание до 10</option><option value="add20">Сложение до 20</option><option value="sub20">Вычитание до 20</option><option value="carry20">Сложение с переходом через десяток</option><option value="borrow20">Вычитание с переходом через десяток</option><option value="cmp20">Сравнение чисел до 20</option><option value="missing10">Найди слагаемое до 10</option></select></label></div><div class="tranmat-fields"><label>Режим <select id="tm-mode"><option value="ten" selected>10 примеров</option><option value="time">Две минуты</option><option value="clean">Без ошибок</option><option value="weak">Слабые места</option></select></label><button type="button" class="btn primary" id="tm-start" >Начать</button></div><p id="tm-progress" aria-live="polite">Пример 1 из 10</p><p id="tm-timer" class="tranmat-timer" hidden></p><p class="tranmat-prompt" id="tm-prompt">1 + 2 = ?</p><div id="tm-entry" class="tranmat-entry" aria-label="Ответ"></div><div id="tm-keypad" class="tranmat-keypad" role="group" aria-label="Цифровая клавиатура"><div id="tm-digits" class="tranmat-digits"><button type="button" class="btn tranmat-key" id="tm-key-7" >7</button><button type="button" class="btn tranmat-key" id="tm-key-8" >8</button><button type="button" class="btn tranmat-key" id="tm-key-9" >9</button><button type="button" class="btn tranmat-key" id="tm-key-4" >4</button><button type="button" class="btn tranmat-key" id="tm-key-5" >5</button><button type="button" class="btn tranmat-key" id="tm-key-6" >6</button><button type="button" class="btn tranmat-key" id="tm-key-1" >1</button><button type="button" class="btn tranmat-key" id="tm-key-2" >2</button><button type="button" class="btn tranmat-key" id="tm-key-3" >3</button><button type="button" class="btn tranmat-key" id="tm-minus" aria-label="Изменить знак">−</button><button type="button" class="btn tranmat-key" id="tm-key-0" >0</button><button type="button" class="btn tranmat-key" id="tm-comma" aria-label="Запятая">,</button></div><div id="tm-signs" class="tranmat-signs" hidden><button type="button" class="btn tranmat-key" id="tm-lt" aria-label="Меньше">&lt;</button><button type="button" class="btn tranmat-key" id="tm-eq" aria-label="Равно">=</button><button type="button" class="btn tranmat-key" id="tm-gt" aria-label="Больше">&gt;</button></div><div class="tranmat-actions"><button type="button" class="btn" id="tm-back" >Стереть знак</button><button type="button" class="btn" id="tm-clear" >Очистить</button><button type="button" class="btn" id="tm-switch" hidden>Другая клетка</button></div></div><p class="hint">Для дроби заполните числитель и знаменатель. Если ответ больше единицы, запишите неправильную дробь; если получилось целое число, знаменатель можно не писать.</p><div class="tranmat-actions"><button type="button" class="btn primary" id="tm-check" >Проверить</button><button type="button" class="btn primary" id="tm-next" hidden>Следующий пример</button><button type="button" class="btn primary" id="tm-mistakes" hidden>Ещё раз ошибки</button></div><p id="tm-status" role="status"></p><div id="tm-steps"></div><p id="tm-topic-progress"></p><details><summary>Прогресс по темам</summary><div id="tm-all-progress"></div></details></div>
+
+  <h2 id="napechatat">Напечатать примеры по математике</h2>
+<div class="sostav tranmat-panel"><div class="tranmat-fields"><label>Класс <select id="tm-print-class"><option value="1" selected>1 класс</option><option value="2">2 класс</option><option value="3">3 класс</option><option value="4">4 класс</option><option value="5">5 класс</option><option value="6">6 класс</option></select></label><label>Тема <select id="tm-print-topic"><option value="add10" selected>Сложение до 10</option><option value="sub10">Вычитание до 10</option><option value="add20">Сложение до 20</option><option value="sub20">Вычитание до 20</option><option value="carry20">Сложение с переходом через десяток</option><option value="borrow20">Вычитание с переходом через десяток</option><option value="cmp20">Сравнение чисел до 20</option><option value="missing10">Найди слагаемое до 10</option></select></label></div><div class="tranmat-fields"><label>Примеров на листе <select id="tm-print-count"><option value="20" selected>20</option><option value="40">40</option><option value="60">60</option></select></label><label>Вариантов <select id="tm-print-variants"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label></div><button type="button" class="btn primary" id="tm-pdf" >Скачать PDF</button>  <p>На каждом листе – примеры одной темы. Ответы на отдельных листах. В небольшой таблице умножения примеры повторяются после исчерпания разных сочетаний.</p><p id="tm-pdf-status" role="status"></p></div>
+
+</div>
+
+  <h2 id="klass">Что умеют по математике к концу каждого класса</h2>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets tranmat-table">
+    <thead><tr><th>Класс</th><th>Что повторить</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Считать до 20, складывать и вычитать, сравнивать числа.</td></tr>
+      <tr><td>2</td><td>Считать до 100, умножать и делить по таблице, определять время.</td></tr>
+      <tr><td>3</td><td>Знать всю таблицу, делить с остатком, умножать и делить вне таблицы.</td></tr>
+      <tr><td>4</td><td>Считать с многозначными числами, решать задачи на движение, находить доли числа и переводить единицы.</td></tr>
+      <tr><td>5</td><td>Решать уравнения, считать с обыкновенными и десятичными дробями, находить проценты.</td></tr>
+      <tr><td>6</td><td>Считать с дробями разных знаменателей и числами со знаками, решать пропорции, работать с координатами.</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>В тренажёре 55 тем. Начните с того, что уже изучили в школе.</p>
+
+  <h2 id="vremya">Сколько заниматься по возрасту</h2>
+  <p>Для домашней тренировки достаточно небольших подходов. Это примерный план, а не обязательная норма.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets tranmat-table">
+    <thead><tr><th>Класс</th><th>Один подход</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>5–7 минут</td></tr>
+      <tr><td>3–4</td><td>7–10 минут</td></tr>
+      <tr><td>5–6</td><td>10–15 минут</td></tr>
+    </tbody>
+  </table></div>
+  <p>Если ребёнок устал или начал угадывать, сделайте перерыв. Скорость важна только после того, как он научился считать без ошибок.</p>
+
+  <h2 id="ustnyy">Пять приёмов быстрого устного счёта</h2>
+  <ol>
+    <li>Дополните до десятка: 8 + 7 = 8 + 2 + 5 = 15.</li>
+    <li>Сложите десятки и единицы отдельно: 38 + 27 = 30 + 20 + 8 + 7 = 65.</li>
+    <li>Умножьте на 10 и разделите пополам: 14 · 5 = 140 : 2 = 70.</li>
+    <li>При умножении на 9 вычтите один множитель из произведения на 10: 8 · 9 = 80 − 8 = 72.</li>
+    <li>Вычтите круглое число и верните лишнее: 64 − 19 = 64 − 20 + 1 = 45.</li>
+  </ol>
+
+  <h2 id="tablica">Как выучить таблицу умножения за две недели</h2>
+  <p>Повторяйте по 5–10 минут в день. Начните с простых закономерностей, затем перемешивайте примеры.</p>
+  <div class="sk-shirokaya" tabindex="0" role="region" aria-label="Таблица"><table class="sheets tranmat-table">
+    <thead><tr><th>Дни</th><th>Что делать</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Таблица на 2 и 3. Проверьте, что умножение – повторение одинаковых слагаемых.</td></tr>
+      <tr><td>3–4</td><td>На 4 и 5. Повторите таблицу на 2 и 3.</td></tr>
+      <tr><td>5–6</td><td>На 6 и 7. Разбирайте каждый неверный ответ.</td></tr>
+      <tr><td>7</td><td>Повторите таблицы на 2–7.</td></tr>
+      <tr><td>8–9</td><td>На 8 и 9. Ищите знакомые произведения, меняя множители местами.</td></tr>
+      <tr><td>10</td><td>Умножение на 1 и 10.</td></tr>
+      <tr><td>11–12</td><td>Перемешайте всю таблицу, решайте обратные примеры на деление.</td></tr>
+      <tr><td>13</td><td>Повторите слабые места.</td></tr>
+      <tr><td>14</td><td>Решите 20 смешанных примеров. Если ошибок много, повторите трудные таблицы.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="poryadok">Пример на порядок действий с решением</h2>
+  <p>(2 + 3) · 7 − 4 = ?</p>
+  <ol>
+    <li>Сначала скобки: 2 + 3 = 5.</li>
+    <li>Потом умножение: 5 · 7 = 35.</li>
+    <li>Вычти 4: 35 − 4 = 31.</li>
+    <li>Ответ: 31.</li>
+  </ol>
+
+  <h2 id="oshibki">Частые ошибки в математике</h2>
+  <ul>
+    <li>При сложении с переходом забывают прибавить десяток. Разложите число на удобные слагаемые.</li>
+    <li>При вычитании с переходом забывают занять десяток.</li>
+    <li>Путают деление и умножение: проверьте частное обратным действием.</li>
+    <li>При делении с остатком остаток должен быть меньше делителя.</li>
+    <li>Выполняют сложение раньше умножения. Сначала решают скобки, затем умножение и деление.</li>
+    <li>При сложении дробей с одинаковым знаменателем складывают знаменатели. Знаменатель оставляют прежним.</li>
+    <li>При сложении десятичных дробей не выравнивают разряды. Запятую пишут под запятой.</li>
+    <li>При вычитании отрицательного числа забывают заменить его сложением с противоположным числом.</li>
+  </ul>
+
+  <h2 id="listy">Листы по математике для печати: 1–6 класс</h2>
+  <p>Двенадцать наборов А4, по два варианта на класс. В каждом 20 примеров разных тем и отдельный лист ответов.</p>
+  <!-- kletki:listy -->
+  <ul class="pics tituly">
+    <li id="trenazher-po-matematike-1-klass"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-1-klass.pdf" download><img src="trenazher-po-matematike-1-klass.webp" width="480" height="679" alt="Тренажёр по математике 1 класс: Счёт и сравнение: 20 примеров для 1 класса и лист ответов: Счёт и сравнение" loading="lazy"><span>1 класс: Счёт и сравнение</span></a></li>
+    <li id="trenazher-po-matematike-1-klass-2"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-1-klass-2.pdf" download><img src="trenazher-po-matematike-1-klass-2.webp" width="480" height="679" alt="Тренажёр по математике 1 класс: Счёт и сравнение, вариант 2: 20 примеров для 1 класса и лист ответов: Счёт и сравнение, вариант 2" loading="lazy"><span>1 класс: Счёт и сравнение, вариант 2</span></a></li>
+    <li id="trenazher-po-matematike-2-klass"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-2-klass.pdf" download><img src="trenazher-po-matematike-2-klass.webp" width="480" height="679" alt="Тренажёр по математике 2 класс: Счёт, умножение и время: 20 примеров для 2 класса и лист ответов: Счёт, умножение и время" loading="lazy"><span>2 класс: Счёт, умножение и время</span></a></li>
+    <li id="trenazher-po-matematike-2-klass-2"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-2-klass-2.pdf" download><img src="trenazher-po-matematike-2-klass-2.webp" width="480" height="679" alt="Тренажёр по математике 2 класс: Счёт, умножение и время, вариант 2: 20 примеров для 2 класса и лист ответов: Счёт, умножение и время, вариант 2" loading="lazy"><span>2 класс: Счёт, умножение и время, вариант 2</span></a></li>
+    <li id="trenazher-po-matematike-3-klass"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-3-klass.pdf" download><img src="trenazher-po-matematike-3-klass.webp" width="480" height="679" alt="Тренажёр по математике 3 класс: Умножение, деление и порядок действий: 20 примеров для 3 класса и лист ответов: Умножение, деление и порядок действий" loading="lazy"><span>3 класс: Умножение, деление и порядок действий</span></a></li>
+    <li id="trenazher-po-matematike-3-klass-2"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-3-klass-2.pdf" download><img src="trenazher-po-matematike-3-klass-2.webp" width="480" height="679" alt="Тренажёр по математике 3 класс: Умножение, деление и порядок действий, вариант 2: 20 примеров для 3 класса и лист ответов: Умножение, деление и порядок действий, вариант 2" loading="lazy"><span>3 класс: Умножение, деление и порядок действий, вариант 2</span></a></li>
+    <li id="trenazher-po-matematike-4-klass"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-4-klass.pdf" download><img src="trenazher-po-matematike-4-klass.webp" width="480" height="679" alt="Тренажёр по математике 4 класс: Многозначные числа и задачи: 20 примеров для 4 класса и лист ответов: Многозначные числа и задачи" loading="lazy"><span>4 класс: Многозначные числа и задачи</span></a></li>
+    <li id="trenazher-po-matematike-4-klass-2"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-4-klass-2.pdf" download><img src="trenazher-po-matematike-4-klass-2.webp" width="480" height="679" alt="Тренажёр по математике 4 класс: Многозначные числа и задачи, вариант 2: 20 примеров для 4 класса и лист ответов: Многозначные числа и задачи, вариант 2" loading="lazy"><span>4 класс: Многозначные числа и задачи, вариант 2</span></a></li>
+    <li id="trenazher-po-matematike-5-klass"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-5-klass.pdf" download><img src="trenazher-po-matematike-5-klass.webp" width="480" height="679" alt="Тренажёр по математике 5 класс: Дроби, проценты и уравнения: 20 примеров для 5 класса и лист ответов: Дроби, проценты и уравнения" loading="lazy"><span>5 класс: Дроби, проценты и уравнения</span></a></li>
+    <li id="trenazher-po-matematike-5-klass-2"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-5-klass-2.pdf" download><img src="trenazher-po-matematike-5-klass-2.webp" width="480" height="679" alt="Тренажёр по математике 5 класс: Дроби, проценты и уравнения, вариант 2: 20 примеров для 5 класса и лист ответов: Дроби, проценты и уравнения, вариант 2" loading="lazy"><span>5 класс: Дроби, проценты и уравнения, вариант 2</span></a></li>
+    <li id="trenazher-po-matematike-6-klass"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-6-klass.pdf" download><img src="trenazher-po-matematike-6-klass.webp" width="480" height="679" alt="Тренажёр по математике 6 класс: Дроби, пропорции и координаты: 20 примеров для 6 класса и лист ответов: Дроби, пропорции и координаты" loading="lazy"><span>6 класс: Дроби, пропорции и координаты</span></a></li>
+    <li id="trenazher-po-matematike-6-klass-2"><a href="../../pdf/trenazher-po-matematike/trenazher-po-matematike-6-klass-2.pdf" download><img src="trenazher-po-matematike-6-klass-2.webp" width="480" height="679" alt="Тренажёр по математике 6 класс: Дроби, пропорции и координаты, вариант 2: 20 примеров для 6 класса и лист ответов: Дроби, пропорции и координаты, вариант 2" loading="lazy"><span>6 класс: Дроби, пропорции и координаты, вариант 2</span></a></li>
+  </ul>
+  <!-- /kletki:listy -->
+
+  <h2 id="voprosy">Частые вопросы</h2>
+  <h3>Сколько тем в тренажёре?</h3>
+  <p>55 тем для 1–6 классов. Выберите класс, потом тему.</p>
+  <h3>Повторяются ли примеры?</h3>
+  <p>Новые числа создаются автоматически. В небольших таблицах неизбежны повторы.</p>
+  <h3>Как ввести дробь?</h3>
+  <p>В верхнюю клетку впишите числитель, в нижнюю – знаменатель. Несокращённая дробь тоже принимается.</p>
+  <h3>Можно ли тренироваться без таймера?</h3>
+  <p>Да. Выберите 10 примеров, режим без ошибок или слабые места.</p>
+  <h3>Что происходит после неправильного ответа?</h3>
+  <p>Появляется решение именно этого примера. Ошибка сохраняется для повтора.</p>
+  <h3>Как напечатать много примеров?</h3>
+  <p>Выберите 20, 40 или 60 примеров и до 10 вариантов. Нажмите «Скачать PDF».</p>
+  <h3>Где сохраняются результаты?</h3>
+  <p>В браузере на этом устройстве. Сохраняются только счётчики и номера примеров с ошибками.</p>
+  <h3>Как понять, что тема усвоена?</h3>
+  <p>Решите несколько серий без ошибок и без подсказок. Затем проверьте себя на смешанных примерах.</p>
+
+  <p>Рядом: <a href="../zadaniya-na-leto-posle-3-klassa/">задания на лето после 3 класса</a>, <a href="../tablica-umnozheniya/">таблица умножения</a>, <a href="../testy-po-matematike/">тесты по математике</a>, <a href="../poryadok-deystviy/">порядок действий</a>, <a href="../delenie-s-ostatkom/">деление с остатком</a>.</p>
+
+  <div class="cta">
+    <p>Сохраните страницу, чтобы возвращаться к тренировкам.</p>
+    <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/tranmat-stranica.js"></script>
+</body>
+</html>

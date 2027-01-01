@@ -87,15 +87,23 @@ export function izvechSlova(tekst) {
 /** Точный подсчёт слов в тексте. */
 export const schitatSlova = (tekst) => izvechSlova(tekst).length;
 
-/** Разбивка текста на токены «слово + знак препинания после него» для проверки орфографии и пунктуации. */
+/** Разбивка текста на токены «слово + знаки после него». Тире тоже знак: оно приписывается к предыдущему слову. */
 export function razbitTokeny(tekst) {
   if (!tekst) return [];
-  const clean = String(tekst).replace(/—/g, '–').replace(/[„“"]/g, '').trim();
+  const clean = String(tekst)
+    .replace(/[„“”"]/g, '')
+    .replace(/\s*[–—]+\s*/g, ' – ') // тире, набранное без пробелов
+    .replace(/\s-+|-+\s/g, ' – ') // дефис вместо тире
+    .trim();
   if (!clean) return [];
   const raw = clean.split(/\s+/).filter(Boolean);
   const out = [];
   for (const part of raw) {
-    if (/^[–\-]+$/.test(part)) continue;
+    if (part === '–') {
+      const pred = out[out.length - 1];
+      if (pred && !pred.znak.endsWith('–')) pred.znak += ' –';
+      continue;
+    }
     const m = part.match(/^([«(]*)([^».,!?:;)]*)([».,!?:;)]*)$/);
     if (!m) {
       out.push({ slovo: part, znak: '' });
@@ -108,13 +116,23 @@ export function razbitTokeny(tekst) {
   return out;
 }
 
-/** Разбивка текста на предложения для чтения вслух. */
+/** Разбивка текста на предложения для чтения вслух. Прямая речь со словами автора («…?» – спросил он) не рвётся. */
 export function razbitPredlozheniya(tekst) {
   const t = String(tekst || '').trim();
   if (!t) return [];
-  const kuski = t.match(/[^.!?]+[.!?]*»?/g);
-  return kuski ? kuski.map((s) => s.trim()).filter(Boolean) : [t];
+  const out = [];
+  const granica = /[.!?]+»?\.?\s+(?=[«А-ЯЁ])/g;
+  let nachalo = 0;
+  for (let m = granica.exec(t); m; m = granica.exec(t)) {
+    out.push(t.slice(nachalo, m.index + m[0].length).trim());
+    nachalo = m.index + m[0].length;
+  }
+  if (nachalo < t.length) out.push(t.slice(nachalo).trim());
+  return out;
 }
+
+/** Пауза после прочитанной фразы: около трёх секунд на слово, но не меньше пяти секунд. */
+export const pauzaMs = (fraza, temp = 1) => Math.round(Math.max(5000, schitatSlova(fraza) * 3000) / (Number(temp) || 1));
 
 export function podpisChetvert(c) {
   const hit = CHETVERTI.find(([k]) => k === String(c));
@@ -230,7 +248,7 @@ export function proveritDiktant(etalon, vvod) {
 
   let itog;
   if (oshibokSlov === 0 && oshibokZnakov === 0) {
-    itog = `Отлично! Все ${slovaSkl(vsegoSlov)} и знаки препинания совпали с эталоном.`;
+    itog = `Отлично! ${slovaSkl(vsegoSlov)}: всё совпало с образцом, знаки препинания тоже. Кавычки сверьте сами.`;
   } else {
     itog = `Верно ${slovaSkl(vernoSlov)} из ${vsegoSlov}. По словам: ${oshibokSkl(oshibokSlov)}, по знакам: ${znakovSkl(oshibokZnakov)}.`;
   }
@@ -259,8 +277,9 @@ const POVELENIYA = {
   проверь: 'проверьте', просклоняй: 'просклоняйте', разбери: 'разберите', раздели: 'разделите', сделай: 'сделайте',
   смотри: 'смотрите', сравни: 'сравните', укажи: 'укажите',
 };
-const RE_POVELENIY = new RegExp(`(?<![а-яё-])(${Object.keys(POVELENIYA).join('|')})(?![а-яё-])`, 'gi');
-export const naVy = (s) => String(s).replace(RE_POVELENIY, (w) => {
+const RE_POVELENIY = new RegExp(`(${Object.keys(POVELENIYA).join('|')})(?![а-яё-])`, 'gi');
+export const naVy = (s) => String(s).replace(RE_POVELENIY, (w, _g, offset, str) => {
+  if (/[а-яё-]/i.test(str[offset - 1] ?? '')) return w;
   const vy = POVELENIYA[w.toLowerCase()];
   return w[0] === w[0].toLowerCase() ? vy : vy[0].toUpperCase() + vy.slice(1);
 });

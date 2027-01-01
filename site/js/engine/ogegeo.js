@@ -57,6 +57,9 @@ export function proveritOtvet(task, raw) {
   // «6:30» и «06:30», «северо-восток» и «на северо-востоке»
   if (!verno && /^\d{1,2}:\d\d$/.test(wCompact)) verno = uCompact.replace(/^0(?=\d:)/, '') === wCompact.replace(/^0(?=\d:)/, '');
   if (!verno && /^(север|юг|запад|восток|(северо|юго)-(запад|восток))$/.test(w)) verno = u.replace(/^(на|в|к) /, '').replace(/ направлении$/, '').replace(/ /g, '-').replace(/(ном|е|у)$/, '') === w;
+  // другие верные формы ответа: «Лена» и «река Лена»
+  const bezDefisa = (s) => s.replace(/-/g, ' ');
+  if (!verno && task.ili) verno = [task.answer, ...task.ili].some((x) => bezDefisa(normOtvet(x)) === bezDefisa(u));
   return { verno, pustoy: false };
 }
 
@@ -104,6 +107,7 @@ function makeRng(seed) {
 export function sobratVariant(seed = 1) {
   const rng = makeRng(seed);
   let plan = -1; // № 9–11 – к одному и тому же плану местности
+  const tekst = Math.floor(makeRng(seed + 7919)() * zadaniyaPoTipu('30').length); // № 28–30 – к одному тексту
   return TYPE_ORDER.map((tp) => {
     const pool = zadaniyaPoTipu(tp);
     let k = Math.floor(rng() * pool.length);
@@ -111,9 +115,15 @@ export function sobratVariant(seed = 1) {
       if (plan < 0) plan = k;
       k = plan;
     }
+    if (['28', '29', '30'].includes(tp)) k = tekst;
     return pool[k];
   });
 }
+
+// № 28–30 – к одному тексту: в варианте он напечатан один раз, в № 28
+export const uslovieVVariante = (t) => (['29', '30'].includes(t.type)
+  ? `По тексту из задания 28. ${t.prompt.slice(t.prompt.indexOf('» ') + 2)}`
+  : t.prompt);
 
 export function podgotovkaPoTemam(weakTypes = [], targetDateStr = '') {
   const today = new Date();
@@ -125,7 +135,7 @@ export function podgotovkaPoTemam(weakTypes = [], targetDateStr = '') {
     }
   }
   const uniq = [...new Set(weakTypes.map(String))];
-  const baseList = uniq.length ? uniq : ['9', '10', '11', '12', '13', '18', '19', '23'];
+  const baseList = uniq.length ? uniq : ['9', '10', '11', '12', '13', '18', '24', '26'];
   const topics = baseList
     .map((tp) => STRUCTURE.find((r) => r[0] === tp))
     .filter(Boolean)

@@ -72,7 +72,7 @@ export function razbor(slovo, u) {
   if (tsya) { const i = tsya.index; for (let j = i + 1; j < n - 1; j++) { nemye.add(j); slito.set(j, -1); } osobo.set(i, 'ц:'); osobo.set(n - 1, 'а'); }
   for (const m of s.matchAll(/(сч|зч|жч)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'щ’:'); }
   for (const m of s.matchAll(/(тч|дч)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ч’:'); }
-  for (const m of s.matchAll(/(?<=[аеёиоуыэюя])(тц|дц)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ц:'); }
+  for (const m of s.matchAll(/(тц|дц)/g)) if (/[аеёиоуыэюя]/.test(s[m.index - 1] ?? '')) { nemye.add(m.index); osobo.set(m.index + 1, 'ц:'); }
   for (const m of s.matchAll(/[тд]с(?=к|тв)/g)) if (!nemye.has(m.index)) { nemye.add(m.index); osobo.set(m.index + 1, 'ц'); }
   for (const m of s.matchAll(/(сш|зш)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ш:'); }
   for (const m of s.matchAll(/(сж|зж)/g)) { nemye.add(m.index); osobo.set(m.index + 1, 'ж:'); }

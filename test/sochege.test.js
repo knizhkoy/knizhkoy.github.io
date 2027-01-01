@@ -31,7 +31,7 @@ const VSYO = { opora: true, k1: true, p1: true, p2: true, svyaz: true, k3: '2', 
 const KODY = Array.from({ length: 10 }, (_, i) => `K${i + 1}`);
 const FAYLY = ['sochege', 'sochege-dannye', 'sochege-klishe', 'sochege-problemy', 'sochege-teksty-1', 'sochege-teksty-2', 'sochege-trenazher'].map((f) => `site/js/engine/${f}.js`).concat('site/js/sochege-stranica.js', 'scripts/lib/sochege-nabor.mjs');
 
-test('счёт слов по сноскам проекта демоверсии 2027', () => {
+test('счёт слов по сноскам утверждённой демоверсии 2027', () => {
   for (const [t, n] of [
     ['', 0],
     ['всё-таки', 1],

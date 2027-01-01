@@ -73,7 +73,7 @@ if (root) {
         return;
       }
       const sentences = String(d.tekst)
-        .split(/(?<=[.!?])\s+/)
+        .replace(/([.!?])\s+/g, '$1\u0000').split('\u0000')
         .map((s) => s.trim())
         .filter(Boolean);
       if (statusEl) {

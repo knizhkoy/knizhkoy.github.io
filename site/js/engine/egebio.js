@@ -56,7 +56,7 @@ export function proveritOtvet(task, userRaw) {
 
   if (task.checkMode === 'exact') {
     // дефис внутри слова не важен; accept: равноправные термины
-    const bezDefisa = (s) => s.replace(/(?<=[а-я])-(?=[а-я])/g, '');
+    const bezDefisa = (s) => s.replace(/-(?=[а-я])/g, (m, i, str) => (/[а-я]/.test(str[i - 1] ?? '') ? '' : m));
     const ok = [a, ...(task.accept ?? []).map(normOtvet)].some((x) => bezDefisa(x) === bezDefisa(u));
     return { points: ok ? maxPoints : 0, maxPoints, ok, status: ok ? 'full' : 'zero' };
   }

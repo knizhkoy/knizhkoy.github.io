@@ -4,7 +4,7 @@ import { META, STRUCTURE, TASKS, TYPE_ORDER, VARIANTS } from '../site/js/engine/
 import { PLANY } from '../site/js/engine/ogegeo-plan.js';
 import {
   calcScaleDistance, calcZoneTime, gotovyyVariant, itogVariantBally,
-  normOtvet, ocenkaPoBallam, proveritOtvet, sobratVariant, summaBallov, svgZadaniya,
+  normOtvet, ocenkaPoBallam, proveritOtvet, sobratVariant, summaBallov, svgZadaniya, uslovieVVariante, zadaniyaPoTipu,
 } from '../site/js/engine/ogegeo.js';
 
 test('структура работы: 30 заданий, 31 балл, 150 минут, порог 12 и 23', () => {
@@ -17,12 +17,44 @@ test('структура работы: 30 заданий, 31 балл, 150 ми�
   assert.equal(STRUCTURE.reduce((s, r) => s + r[3], 0), 31);
 });
 
-test('достаточное количество заданий на каждый номер (14 кратких, 4 развёрнутых)', () => {
+test('достаточное количество заданий на каждый номер (14 кратких, 4 для № 12, 8 для № 29 и 30)', () => {
   for (const tp of TYPE_ORDER) {
     const cnt = TASKS.filter((t) => t.type === tp).length;
-    const need = ['12', '28', '29'].includes(tp) ? 4 : 14;
+    const need = { 12: 4, 29: 8, 30: 8 }[tp] ?? 14;
     assert.ok(cnt >= need, `Номер ${tp}: ожидалось >= ${need}, получено ${cnt}`);
   }
+});
+
+test('развёрнутые – № 12, 29, 30, уровни и баллы по спецификации 2027', () => {
+  const nomera = (l) => l.map((r) => r[0]).join();
+  assert.equal(nomera(STRUCTURE.filter((r) => !r[4])), '12,29,30');
+  assert.equal(nomera(STRUCTURE.filter((r) => r[2] === 'П')), '3,7,12,15,16,17,18,21,22,24,27');
+  assert.equal(nomera(STRUCTURE.filter((r) => r[2] === 'В')), '11,30');
+  for (const t of TASKS) {
+    const r = STRUCTURE[Number(t.type) - 1];
+    assert.equal(t.auto, r[4], t.id); assert.equal(t.points, r[3], t.id);
+    assert.ok(t.id.startsWith(`g${t.type}-`), t.id);
+    assert.ok(t.auto || t.criteria, t.id);
+  }
+  assert.equal(new Set(TASKS.map((t) => t.id)).size, TASKS.length);
+  // порядок № 19–27 – как в демоверсии
+  const nach = { 19: 'Расположите города в порядке', 21: 'Определите субъект', 26: 'Жители городов встречают Новый год' };
+  for (const [tp, s] of Object.entries(nach)) assert.ok(zadaniyaPoTipu(tp)[0].prompt.startsWith(s), tp);
+});
+
+test('№ 28–30 – три вопроса к одному тексту, у каждого варианта свой текст', () => {
+  const tekst = (t) => t.prompt.slice(0, t.prompt.indexOf('» ') + 1);
+  const vse = [...VARIANTS.map((_, i) => gotovyyVariant(i)), ...Array.from({ length: 60 }, (_, i) => sobratVariant(i + 1))];
+  for (const v of vse) {
+    const [a, b, c] = v.slice(27);
+    assert.ok(tekst(a).length > 150 && tekst(a) === tekst(b) && tekst(b) === tekst(c), a.id);
+    assert.equal(uslovieVVariante(a), a.prompt);
+    for (const t of [b, c]) assert.match(uslovieVVariante(t), /^По тексту из задания 28\. [А-Я].+[?.]$/);
+  }
+  assert.equal(new Set(VARIANTS.map((_, i) => tekst(gotovyyVariant(i)[27]))).size, 8);
+  for (const t of zadaniyaPoTipu('28').filter((x) => x.ili)) for (const o of [t.answer, ...t.ili]) assert.ok(proveritOtvet(t, o).verno, `${t.id}: ${o}`);
+  const [kbr, , , , lena] = zadaniyaPoTipu('28');
+  assert.ok(proveritOtvet(kbr, 'кабардино балкария').verno && proveritOtvet(lena, 'Лена.').verno && !proveritOtvet(lena, 'Енисей').verno && !proveritOtvet(lena, '').verno);
 });
 
 test('нет длинного тире, все поля заполнены, нет мусорных хвостов', () => {

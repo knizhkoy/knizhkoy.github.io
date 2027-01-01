@@ -8,7 +8,7 @@ import {
   testovyyBall, TYPE_ORDER, VARIANTS, zadaniyaPoTipu,
 } from '../site/js/engine/egehim.js';
 
-test('структура и метаданные соответствуют проекту спецификации ФИПИ 2027 (34 задания, 56 баллов, 210 мин)', () => {
+test('структура и метаданные соответствуют утверждённой спецификации ФИПИ 2027 (34 задания, 56 баллов, 210 мин)', () => {
   assert.equal(META.taskCount, 34);
   assert.equal(META.part1Count, 28);
   assert.equal(META.part2Count, 6);

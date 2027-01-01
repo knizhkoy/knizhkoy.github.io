@@ -119,7 +119,7 @@ export function formatFizHtml(text) {
 }
 
 // Условие по строкам: «А) …», «1) …» и служебные фразы – каждая с новой строки
-export const strokiUsloviya = (t) => String(t).split(/(?<!±)\s+(?=(?:[А-Г]|[1-6])\) )|\s+(?=(?:Формулы|Перечень значений|Примеры|Слова|Варианты|Запишите|В ответ запишите|Для каждой величины)[ :])/);
+export const strokiUsloviya = (t) => String(t).replace(/\s+(?=(?:[А-Г]|[1-6])\) |(?:Формулы|Перечень значений|Примеры|Слова|Варианты|Запишите|В ответ запишите|Для каждой величины)[ :])/g, (w, i, str) => (str[i - 1] !== '±' || !/^(?:[А-Г]|[1-6])\) /.test(str.slice(i + w.length)) ? '\u0000' : w.length > 1 ? `${w[0]}\u0000` : w)).split('\u0000');
 const punkt = (s) => /^(?:[А-Г]|[1-6])\) /.test(s);
 export const uslovieHtml = (t) => strokiUsloviya(t).map((s) => `<span class="ogefz-str${punkt(s) ? ' ogefz-punkt' : ''}">${formatFizHtml(s)}</span>`).join(' ');
 /** То же для листа: короткие варианты ответа – в одну строку. */

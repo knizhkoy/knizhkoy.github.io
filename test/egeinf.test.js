@@ -53,8 +53,9 @@ test('проверка ответа: разделители, русские бу
   assert.equal(proveritOtvet(T('ei-26-1'), `${q} ${p}`).bally, 1);
   assert.equal(proveritOtvet(T('ei-26-1'), '1 2').bally, 0);
   const w = T('ei-27-1').answer.split(' ');
-  assert.equal(proveritOtvet(T('ei-27-1'), `${w[0]} ${w[1]} 0 0`).bally, 1);
-  assert.equal(proveritOtvet(T('ei-27-1'), w.join('\n')).bally, 2);
+  const b27 = (s) => proveritOtvet(T('ei-27-1'), s).bally;
+  assert.equal(w.length, 2);
+  assert.deepEqual([w.join('\n'), `${w[0]} 0`, `0 ${w[1]}`, w[0], `${w[1]} ${w[0]}`, `${w[1]} 0`, '1 2', `${w.join(' ')} 0 0`].map(b27), [2, 1, 1, 1, 1, 0, 0, 0]);
   assert.ok(proveritOtvet(T('ei-1-1'), ' ').pusto);
 });
 
@@ -69,6 +70,41 @@ test('файлы: у каждого номера с данными строят�
   assert.equal(`${l.length} ${Math.max(...l)}`, t.answer);
   const r = T('ei-10-1'); assert.equal(String(soderzhimoe(r, faylyZadachi(r)[0]).split('след').length - 1), r.answer);
   assert.ok(nachaloFayla(t, faylyZadachi(t)[0]).includes('z17-1'));
+});
+
+test('№ 27 по демоверсии 2027: один файл, два числа, ответ пересчитан по самому файлу', () => {
+  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const poKlyuchu = (f) => (p) => Object.values(p.reduce((o, t) => { (o[f(t)] ??= []).push(t); return o; }, {}));
+  const poCepi = (r) => (p) => {
+    const ost = new Set(p); const gr = [];
+    while (ost.size) {
+      const [s] = ost; ost.delete(s); const g = [s];
+      for (const a of g) for (const b of [...ost]) if (d(a, b) <= r) { ost.delete(b); g.push(b); }
+      gr.push(g);
+    }
+    return gr.filter((g) => g.length > 1);
+  };
+  const polosy = (f, ...gr) => poKlyuchu((t) => gr.filter((x) => f(t) >= x).length);
+  const opory = [[-55000, 24000], [1000, -40000], [58000, 45000]];
+  const GRUPPY = [polosy((t) => t[0], 0, 50000), polosy((t) => t[1], 0, 40000), poKlyuchu((t) => `${t[0] > 0}${t[1] > 0}`), polosy((t) => t[0] + t[1], 0, 50000), poCepi(7000), poCepi(7500), polosy((t) => Math.hypot(...t), 25000, 55000), poKlyuchu((t) => opory.map((o) => d(o, t)).reduce((m, x, i, l) => (x < l[m] ? i : m), 0))];
+  const centr = (g) => g.map((a) => [g.reduce((s, b) => s + d(a, b), 0), a]).sort((x, y) => x[0] - y[0] || x[1][0] - y[1][0] || x[1][1] - y[1][1])[0][1];
+  const srednie = (c) => [0, 1].map((i) => c.reduce((s, t) => s + t[i], 0) / 3);
+  const samyy = (i) => (c) => c.sort((a, b) => b[i] - a[i])[0];
+  const radiusy = (c) => { const r = c.map((t) => Math.hypot(...t)); return [Math.min(...r), Math.max(...r)]; };
+  const ITOG = [srednie, samyy(1), srednie, srednie, srednie, samyy(0), radiusy, null];
+  zadaniyaPoTipu('27').forEach((t, i) => {
+    const f = faylyZadachi(t);
+    assert.equal(f.length, 1, t.id); assert.equal(f[0].name, `z27-${i + 1}.txt`);
+    assert.ok(t.prompt.includes(f[0].name) && t.python.includes(f[0].name) && /Q1.+Q2/.test(t.prompt), t.id);
+    assert.ok(t.steps.at(-1).includes(t.displayAnswer), t.id);
+    assert.ok(!/два файла|четыре числа|z27-\d[AB]/.test(JSON.stringify(t)), t.id);
+    const tochki = soderzhimoe(t, f[0]).trim().split('\n').map((s) => s.split(' ').map((x) => Math.round(Number(x) * 10000)));
+    assert.ok(tochki.length <= 10000);
+    const g = GRUPPY[i](tochki);
+    assert.equal(g.length, 3, t.id);
+    const q = i === 7 ? centr(g.sort((a, b) => b.length - a.length)[0]) : ITOG[i](g.map(centr));
+    assert.equal(q.map((x) => Math.trunc(x)).join(' '), t.answer, t.id);
+  });
 });
 
 test('рисунки и таблицы: граф, матрица, поле Робота с лучшим маршрутом', () => {

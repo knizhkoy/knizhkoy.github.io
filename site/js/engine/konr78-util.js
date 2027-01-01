@@ -194,7 +194,7 @@ function vyrazhenie(raw, z) {
     for (const c of u) { if (c === '(') g += 1; else if (c === ')') g -= 1; else if (!g && /[+-]/.test(c) && verh) return false; if (!g && c.trim() && c !== '-') verh += 1; }
     if (!/\(/.test(u)) return false;
     for (const vn of u.match(/\([^()]*\)/g) || []) {
-      const k = (vn.replace(/\^\s*\d+/g, '').split(/(?<=.)[+-]/)).map((t) => Number((t.match(/\d+/) || ['1'])[0]));
+      const k = (vn.replace(/\^\s*\d+/g, '').replace(/[+-]/g, (c, i, str) => (/./.test(str[i - 1] ?? '') ? '\u0000' : c)).split('\u0000')).map((t) => Number((t.match(/\d+/) || ['1'])[0]));
       if (k.length > 1 && k.reduce((a, b) => nod(a, b)) > 1) return false;
     }
   }

@@ -93,7 +93,7 @@ export function sobratVariant(seed) {
 
 // Дробь настоящей чертой (только для экрана)
 export function formatDrobHtml(text) {
-  return esc(text).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(?<!\d\u00a0)(?<![√\d,])(^|[^\d/,√a-zа-яё])(?<!\d\u00a0)(\d{1,4})\/(\d{1,4})(?![\d/a-zа-яё]|,\d)/gi, (_, pre, a, b) => (
+  return esc(text).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(^|[^\d/,√a-zа-яё])(\d{1,4})\/(\d{1,4})(?![\d/a-zа-яё]|,\d)/gi, (m, pre, a, b, i, str) => (/\d\u00a0$/.test(str.slice(0, i)) || /[√\d,]/.test(str[i - 1] ?? '') || /\d\u00a0$/.test(str.slice(0, i + pre.length)) ? m :
     `${pre}<span class="egepf-drob"><span class="egepf-ch">${a}</span><span class="egepf-zn">${b}</span></span>`
   ));
 }

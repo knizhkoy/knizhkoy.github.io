@@ -5,7 +5,9 @@ import {DATA,TAGS,HEAD,SUMS,QUIZ,CATEGORIES,select,month,category,date,byId,head
 import {mainSheet,calendarSheet,checklistSheet,personalSheets} from '../site/js/engine/izm27-list.js';
 import {shirina} from '../site/js/engine/shirina.js';
 const tags=TAGS.map(x=>x[0]);
-const domains=['consultant.ru','garant.ru','nalog.gov.ru','sfr.gov.ru','cbr.ru','government.ru','mintrud.gov.ru','publication.pravo.gov.ru'];
+const domains=['consultant.ru','garant.ru','nalog.gov.ru','sfr.gov.ru','cbr.ru','government.ru','mintrud.gov.ru','publication.pravo.gov.ru','kremlin.ru'];
+// эти два официальных сайта по https не отвечают
+const poHttp=['publication.pravo.gov.ru','kremlin.ru'];
 test('каждая принятая норма: дата, акт, поля, два источника',()=>{
  assert(DATA.length>=20);assert.equal(new Set(DATA.map(r=>r.id)).size,DATA.length);assert.equal(new Set(DATA.map(r=>r.title)).size,DATA.length);
  for(const r of DATA){
@@ -13,7 +15,7 @@ test('каждая принятая норма: дата, акт, поля, дв
   assert.match(r.date,/^2027-\d\d-\d\d$/);assert(r.date>='2026-12-01');assert.equal(new Date(r.date).toISOString().slice(0,10),r.date);
   assert.match(r.act,/\d+.*\d{2}\.\d{2}\.\d{4}/);
   assert(r.sources.length>=2);assert.equal(new Set(r.sources).size,r.sources.length);
-  r.sources.forEach(url=>{const u=new URL(url);assert.equal(u.protocol,'https:');assert(domains.some(x=>u.hostname===x||u.hostname.endsWith('.'+x)),url);});
+  r.sources.forEach(url=>{const u=new URL(url);assert(u.protocol==='https:'||poHttp.includes(u.hostname),url);assert(domains.some(x=>u.hostname===x||u.hostname.endsWith('.'+x)),url);});
   assert(r.tags.every(t=>tags.includes(t)));
  }
 });

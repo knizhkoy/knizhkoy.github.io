@@ -115,8 +115,8 @@ export const proveritZadanie = (task, userValue) => {
 };
 
 /** Форматирование текста с настоящей дробной чертой на экране. */
-export const formatTextHtml = (text) => esc(text).replace(/(?<!\d)(\d{1,3})\/(\d{1,3})(?!\d)/g,
-  '<span class="vprma5-drob"><span>$1</span><span>$2</span></span>');
+export const formatTextHtml = (text) => esc(text).replace(/(^|\D)(\d{1,3})\/(\d{1,3})(?!\d)/g,
+  '$1<span class="vprma5-drob"><span>$2</span><span>$3</span></span>');
 
 /** Точный SVG-чертёж для заданий №5, 6, 8, 15. */
 export function risovatFiguruSvg(fig) {

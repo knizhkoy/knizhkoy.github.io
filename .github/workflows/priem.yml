@@ -1,0 +1,142 @@
+# Приёмка работы авторов: несколько раз в день проверяет новое в их линиях и отвечает, ночью собирает выпуск; сервер ставит его в 6 утра.
+# Кто автор – scripts/priem/linii.json.
+# Запуск только по расписанию или вручную: тогда этот файл и scripts/priem берутся из main, а не из линий.
+name: Приёмка
+
+on:
+  schedule:
+    # Время всемирное: по Москве 03:13 и 04:33 (выпуск), дальше 07:23, 10:23, 13:23, 16:23, 19:23, 22:23
+    - cron: '13 0 * * *'
+    - cron: '33 1 * * *'
+    - cron: '23 4,7,10,13,16,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: priemka
+  cancel-in-progress: false
+
+env:
+  TZ: MSK-3
+  GIT_AUTHOR_NAME: Приёмка
+  GIT_COMMITTER_NAME: Приёмка
+  GIT_AUTHOR_EMAIL: priem@users.noreply.github.com
+  GIT_COMMITTER_EMAIL: priem@users.noreply.github.com
+
+jobs:
+  sobrat:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    outputs:
+      sobrano: ${{ steps.s.outputs.sobrano }}
+      kommit: ${{ steps.s.outputs.kommit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: knizhkoy
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/checkout@v7
+        with:
+          repository: knizhkoy/pdf
+          path: knizhkoy-pdf
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: |
+          git config --global --add safe.directory '*'
+          apt-get update -q && apt-get install -yq python3-venv
+          python3 -m venv /opt/py && /opt/py/bin/pip install -q pymupdf==2.2
+          cd knizhkoy && npm ci
+      - id: s
+        working-directory: knizhkoy
+        env:
+          ZHDAT_IMENI: '1'
+          HOME: /root
+        run: /opt/py/bin/python -X utf8 scripts/priem/priem_linii.py sobrat
+      - if: always() && steps.s.outputs.sobrano == 'da'
+        uses: actions/upload-artifact@v7
+        with:
+          name: otvet
+          path: /tmp/priem/otvet.json
+          retention-days: 3
+
+  test:
+    needs: sobrat
+    if: needs.sobrat.outputs.sobrano == 'da'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.sobrat.outputs.kommit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  e2e:
+    needs: sobrat
+    if: needs.sobrat.outputs.sobrano == 'da'
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        brauzer: [chromium, webkit, iphone]
+        chast: [1/2, 2/2]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.sobrat.outputs.kommit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run e2e -- --project=${{ matrix.brauzer }} --shard=${{ matrix.chast }}
+
+  itog:
+    needs: [sobrat, test, e2e]
+    if: always() && needs.sobrat.outputs.sobrano == 'da'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      checks: read
+      statuses: write
+    env:
+      KOMMIT: ${{ needs.sobrat.outputs.kommit }}
+      GITHUB_TOKEN: ${{ github.token }}
+      PROSHLO: ${{ needs.test.result == 'success' && needs.e2e.result == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: scripts/priem
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: otvet
+          path: /tmp/priem
+      - if: env.PROSHLO == 'true'
+        run: |
+          python3 -X utf8 scripts/priem/priem_linii.py vypustit
+          # По этой отметке сервер узнаёт, что выпуск прошёл все проверки
+          curl -fsS -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/statuses/$KOMMIT" -d '{"state":"success","context":"priemka"}' > /dev/null
+      - if: env.PROSHLO != 'true'
+        run: python3 -X utf8 scripts/priem/priem_linii.py otkaz

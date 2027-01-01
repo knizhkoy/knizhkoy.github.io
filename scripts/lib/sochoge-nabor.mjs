@@ -73,7 +73,7 @@ const kriteriiSheet = () => {
   const nazv = 'Критерии сочинения ОГЭ 2027';
   const M = { size: 4.6, shag: 5.7 };
   const kr = ([k, n, m, u]) => blok([[`${k}. ${n} – до ${m} ${m === 1 ? 'балла' : 'баллов'}`, { zhirno: true, size: 4.8, posle: 0.3 }], ...u.map(([b, t]) => [`${b} – ${t}`, { ...M, dx: 5 }])]);
-  return [...zag(nazv, 'по проекту демоверсии ФИПИ'), ...rovno(nazv, [
+  return [...zag(nazv, 'по демоверсии ФИПИ от 13.11.2026'), ...rovno(nazv, [
     blok([['Содержание сочинения: до 8 баллов', Z]]),
     ...KRITERII_SK.map(kr),
     vRamke([['За СК1–СК4 ставят 0 баллов, если:', { ...Z, size: 4.8 }], ...ZA_CHTO_NOL.map((t) => [`– ${t}`, M]), ['Работу без опоры на прочитанный текст не оценивают.', M]], '#fff3c9'),

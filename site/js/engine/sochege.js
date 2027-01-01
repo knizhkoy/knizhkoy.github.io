@@ -1,5 +1,5 @@
 // Движок страницы «Сочинение ЕГЭ 2027 по русскому языку»:
-// счёт слов по проекту демоверсии ФИПИ 2027, баллы К1–К10 (максимум 22), разбор черновика и страницы PDF.
+// счёт слов по утверждённой демоверсии ФИПИ 2027, баллы К1–К10 (максимум 22), разбор черновика и страницы PDF.
 import { shirina } from './shirina.js';
 import { FAQ, KRITERII, MAX_BALLOV, MIN_SLOV, PLAN_VREMYA, PRAVILA_SLOV, STRUKTURA, TRETYA_PROVERKA, ZA_CHTO_NOL } from './sochege-dannye.js';
 import { KLISHE, KLISHE_RAZDELY } from './sochege-klishe.js';

@@ -179,7 +179,7 @@ export function svgGeom(geom) {
 }
 
 /** Обращение на «ты»: задачи из общего движка написаны на «вы». */
-const naTy = (s) => String(s ?? '').replace(/найдёте/g, 'найдёшь').replace(/(?<![\p{L}])(\p{L}+[ийь])те(?![\p{L}])/gu, '$1');
+const naTy = (s) => String(s ?? '').replace(/найдёте/g, 'найдёшь').replace(/(^|[^\p{L}])(\p{L}+[ийь])те(?![\p{L}])/gu, '$1$2');
 
 /** Все действия из шагов решения: [знак, a, b, результат]. */
 function deystviya(shagi) {

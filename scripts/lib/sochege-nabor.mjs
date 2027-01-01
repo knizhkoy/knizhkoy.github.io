@@ -78,7 +78,7 @@ const kriteriiSheet = () => {
     [`${k.kod}. ${k.nazv} – до ${k.max} ${k.max === 1 ? 'балла' : 'баллов'}`, { zhirno: true, size: 4.7, shag: 5.7 }],
     ...(k.max === 3 && k.kod !== 'К2' ? [] : k.shkala.map(([b, t]) => [`${b} – ${t}`, { size: 4.4, shag: 5.2, dx: 4 }])),
   ]);
-  return [...zag(nazv, `по проекту демоверсии ФИПИ, всего до ${MAX_BALLOV} баллов`), ...rovno(nazv, [
+  return [...zag(nazv, `по демоверсии ФИПИ от 13.11.2026, всего до ${MAX_BALLOV} баллов`), ...rovno(nazv, [
     ...KRITERII.slice(0, 6).map(kr),
     blok([
       ...KRITERII.slice(6).map((k) => [`${k.kod}. ${k.nazv} – до ${k.max} баллов`, { zhirno: true, size: 4.7, shag: 5.7 }]),

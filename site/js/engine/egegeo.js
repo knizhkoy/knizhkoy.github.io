@@ -193,9 +193,9 @@ const PUNKT = /^(?:[1-6]|[А-В])\) /;
 export function strokiUsloviya(s) {
   const t = String(s ?? '');
   const znak = /шкалой 1\)/.test(t) ? 'А-В' : '1-6А-В';
-  const r = t.replace(new RegExp(`(?<=[:.;,] )(?=[${znak}]\\) )`, 'g'), '\n');
+  const r = t.replace(new RegExp(`([:.;,] )(?=[${znak}]\\) )`, 'g'), '$1\n');
   if (r === t) return t.split('\n').map((x) => x.trim()).filter(Boolean);
-  return r.replace(/(?<=\. )(?=(?:Данные|В ответе|Запиши(?:те)?|Условные данные|Список)[ :])/g, '\n').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => (PUNKT.test(x) ? x.replace(/[;,.]$/, '') : x));
+  return r.replace(/(\. )(?=(?:Данные|В ответе|Запиши(?:те)?|Условные данные|Список)[ :])/g, '$1\n').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => (PUNKT.test(x) ? x.replace(/[;,.]$/, '') : x));
 }
 /** Условие на экране; если данные уже есть в таблице под условием, пункты не повторяем. */
 export const uslovieHtml = (t) => strokiUsloviya(t.prompt).filter((x) => !(t.table && PUNKT.test(x))).map((x) => `<span class="eggeo-str${PUNKT.test(x) ? ' eggeo-punkt' : ''}">${esc(x)}</span>`).join(' ');

@@ -57,7 +57,17 @@ const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'mate
   'samostoyatelnye-raboty-6-klass', 'kartochki-po-matematike-2-klass', 'kartochki-po-matematike-3-klass', 'kartochki-po-matematike-4-klass', 'rabochie-listy-po-angliyskomu-2-klass', 'rabochie-listy-po-angliyskomu-3-klass', 'rabochie-listy-po-angliyskomu-4-klass', 'ege-po-fizike', 'skazki-na-noch', 'sochinenie-oge',
   'kratkoe-soderzhanie-alenkiy-cvetochek', 'kratkoe-soderzhanie-chernaya-kurica', 'kratkoe-soderzhanie-gorodok-v-tabakerke', 'kratkoe-soderzhanie-kashtanka', 'kratkoe-soderzhanie-serebryanoe-kopytce', 'kratkoe-soderzhanie-geroy-nashego-vremeni', 'kratkoe-soderzhanie-gore-ot-uma', 'kratkoe-soderzhanie-groza', 'kratkoe-soderzhanie-mertvye-dushi', 'kratkoe-soderzhanie-levsha',
   'kratkoe-soderzhanie-noch-pered-rozhdestvom', 'kratkoe-soderzhanie-stancionnyy-smotritel', 'kratkoe-soderzhanie-vishnevyy-sad', 'kratkoe-soderzhanie-yushka', 'logicheskie-zadachi', 'samostoyatelnye-raboty-7-klass', 'samostoyatelnye-raboty-8-klass', 'zadachi-po-fizike-7-klass', 'zadachi-po-fizike-8-klass', 'zadachi-po-geometrii',
-  'zadachi-po-geometrii-7-klass', 'zadachi-po-geometrii-8-klass', 'zadachi-po-geometrii-9-klass', 'testy-po-fizike', 'testy-po-himii'];
+  'zadachi-po-geometrii-7-klass', 'zadachi-po-geometrii-8-klass', 'zadachi-po-geometrii-9-klass', 'testy-po-fizike', 'testy-po-himii',
+  'sochineniya-8-klass', 'sochineniya-9-klass', 'testy-9-klass', 'testy-po-literature', 'testy-po-istorii-5-klass', 'testy-po-istorii-6-klass', 'testy-po-istorii-7-klass', 'testy-po-istorii-8-klass', 'testy-po-istorii-9-klass', 'testy-po-biologii-5-klass',
+  'testy-po-biologii-6-klass', 'testy-po-biologii-7-klass', 'trenazher-po-angliyskomu', 'trenazher-po-matematike', 'trenazher-po-russkomu-yazyku', 'soobshcheniya-7-klass', 'soobshcheniya-8-klass', 'klassnyy-chas', 'rasskaz-na-angliyskom',
+  'testy-po-geografii-5-klass', 'testy-po-geografii-6-klass', 'testy-po-geografii-7-klass', 'testy-po-geografii-8-klass', 'testy-po-geografii-9-klass', 'testy-po-biologii-8-klass', 'testy-po-biologii-9-klass', 'testy-po-obshchestvoznaniyu-8-klass', 'testy-po-obshchestvoznaniyu-9-klass', 'kontrolnye-raboty-po-russkomu-7-klass',
+  'kontrolnye-raboty-po-russkomu-8-klass', 'kontrolnye-raboty-po-russkomu-9-klass', 'diktanty-8-klass', 'diktanty-9-klass',
+  'slovarnye-slova-5-klass', 'slovarnye-slova-6-klass', 'izlozheniya-5-klass', 'izlozheniya-6-klass', 'izlozheniya-7-klass', 'izlozheniya-8-klass', 'szhatoe-izlozhenie-oge',
+  'sochinenie-po-kartine', 'scenariy-dnya-rozhdeniya', 'igry-na-den-rozhdeniya', 'biografii-pisateley', 'biografiya-pushkina', 'biografiya-lermontova',
+  'zadaniya-na-leto', 'zadaniya-na-leto-posle-1-klassa', 'zadaniya-na-leto-posle-2-klassa', 'zadaniya-na-leto-posle-3-klassa', 'zadaniya-na-leto-posle-4-klassa',
+  'zadaniya-po-russkomu-yazyku-1-klass', 'zadaniya-po-russkomu-yazyku-2-klass', 'zadaniya-po-russkomu-yazyku-3-klass', 'zadaniya-po-russkomu-yazyku-4-klass',
+  'scenariy-23-fevralya', 'konkursy-na-23-fevralya', 'scenariy-8-marta', 'konkursy-na-8-marta', 'amurskiy-tigr', 'snezhnyy-bars', 'belyy-medved', 'zubr', 'manul', 'biografiya-tolstogo',
+  'biografiya-chehova', 'biografiya-nekrasova', 'biografiya-esenina'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

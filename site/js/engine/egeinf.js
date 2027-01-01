@@ -57,8 +57,8 @@ export function proveritOtvet(task, raw) {
   const tp = String(task.type);
   const verno = tp === '2' ? bukvy(u.join('')) === w.join('') : u.join(' ') === w.join(' ');
   let bally = verno ? maxBally : 0;
-  if (!verno && tp === '26' && u.length <= 2) bally = u.some((s, i) => s === w[i]) || (u.length === 2 && u[0] === w[1] && u[1] === w[0]) ? 1 : 0;
-  if (!verno && tp === '27' && u.length === 4) bally = [0, 2].some((i) => u[i] === w[i] && u[i + 1] === w[i + 1]) ? 1 : 0;
+  // № 26 и 27: одно верное число на своём месте или числа перепутаны местами – 1 балл
+  if (!verno && (tp === '26' || tp === '27') && u.length <= 2) bally = u.some((s, i) => s === w[i]) || (u.length === 2 && u[0] === w[1] && u[1] === w[0]) ? 1 : 0;
   return { verno, bally, pusto: false, maxBally };
 }
 

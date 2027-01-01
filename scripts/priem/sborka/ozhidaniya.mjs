@@ -1,0 +1,30 @@
+// Прежние запросы из test/katalog.test.js: node ozhidaniya.mjs <новая папка> …
+// Первой вышла новая страница – ожидание поправить (не больше десяти). Выпала прежняя по другой причине – ошибка.
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const K = process.env.KN, novye = process.argv.slice(2);
+const { find } = await import(pathToFileURL(`${K}site/js/katalog-poisk.js`).href);
+const list = JSON.parse(fs.readFileSync(`${K}site/shablony/katalog.json`, 'utf8'));
+let t = fs.readFileSync(`${K}test/katalog.test.js`, 'utf8');
+const [a, b] = [...t.slice(t.indexOf("test('поиск находит по обычным словам'")).matchAll(/for \(const \[q, (?:word|u)\] of (\[[\s\S]*?\n {2}\])\)/g)].map((m) => eval(m[1]));
+const beda = [];
+let n = 0;
+for (const [q, w] of a) if (!find(list, q).slice(0, 6).some((x) => x.t.includes(w))) beda.push(`запрос «${q}»: пропал лист со словом «${w}»`);
+for (const [q, u] of b) {
+  const r = find(list, q);
+  if (r.slice(0, 3).some((x) => x.u === u)) continue;
+  if (novye.some((p) => u.startsWith(`${p}/`))) { // своя страница: годится и её раздел или лист
+    const p = u.split('/')[0], svoya = r.slice(0, 3).find((x) => x.u.startsWith(`${p}/`) || x.u.startsWith(`../pdf/${p}/`));
+    if (svoya) { t = t.replace(`['${q}', '${u}']`, () => `['${q}', '${svoya.u}']`); continue; }
+  }
+  const nov = r.slice(0, 3).find((x) => novye.some((p) => x.u.startsWith(`${p}/`) || x.u.startsWith(`../pdf/${p}/`)))?.u;
+  if (novye.some((p) => u.startsWith(`${p}/`))) { beda.push(`запрос «${q}»: новая страница ${u} не в первой тройке, впереди ${r.slice(0, 3).map((x) => x.u).join(', ')}`); continue; }
+  const s = `['${q}', '${u}']`;
+  if (!nov || t.split(s).length !== 2) { beda.push(`запрос «${q}»: пропала страница ${u}`); continue; }
+  t = t.replace(s, () => `['${q}', '${nov}']`); n++;
+  console.log(`${q}: ${u} → ${nov}`);
+}
+if (n > 10) beda.push(`новые страницы вытеснили прежние в ${n} запросах`);
+if (!beda.length) fs.writeFileSync(`${K}test/katalog.test.js`, t);
+console.log(beda.join('\n') || `поиск цел, ожиданий поправлено ${n}`);
+process.exit(beda.length ? 1 : 0);

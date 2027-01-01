@@ -8,7 +8,7 @@ export const predlozheniya = (t) => (t.replace(/\s+/g, ' ').trim().match(/[^.!?�
 /** Части предложения для диктовки: по знакам и не длиннее пяти слов, предлог не остаётся в конце. */
 export function chasti(p, naibolshe = 5) {
   const out = [];
-  for (const kusok of p.split(/(?<=[,;:—–])\s+/)) {
+  for (const kusok of p.replace(/([,;:—–])\s+/g, '$1\u0000').split('\u0000')) {
     let teper = [];
     for (const s of kusok.split(/\s+/).filter(Boolean)) {
       if (teper.length >= naibolshe - 1 && !/^[а-яё]{1,3}$/i.test(teper.at(-1))) { out.push(teper.join(' ')); teper = []; }

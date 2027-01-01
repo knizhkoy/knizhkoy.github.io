@@ -49,7 +49,7 @@ function build(list, block, first, count, meta) {
       const mark = num === undefined ? '' : `${num++} ______`;
       return block === 'lex' ? mark : `${mark} (${part[0]})`;
     });
-    const sentences = whole.split(/(?<=[.!?]"?)\s+/);
+    const sentences = whole.replace(/([.!?]"?)\s+/g, '$1\u0000').split('\u0000');
     return gaps.map((part, i) => {
       const n = first + i;
       const sentence = sentences.find((s) => s.includes(`${n} ______`));

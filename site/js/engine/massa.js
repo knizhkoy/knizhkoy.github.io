@@ -112,8 +112,8 @@ const nizh = (t) => String(t).trim().toLowerCase().replace(/ё/g, 'е');
 const PO_F = new Map(VESHESTVA.map((v) => [v.f, v])); const PO_NIZH = new Map(VESHESTVA.map((v) => [v.f.toLowerCase(), v]));
 export const GRUPPY = { p: 'Простые вещества', o: 'Оксиды', k: 'Кислоты', h: 'Основания', s: 'Соли', r: 'Органические вещества', x: 'Другие вещества' };
 
-export const indeks = (f) => f.replace(/(?<=[A-Za-z)\]])\d+/g, (d) => [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
-export const indeksHtml = (f) => f.replace(/(?<=[A-Za-z)\]])\d+/g, '<sub>$&</sub>');
+export const indeks = (f) => f.replace(/([A-Za-z)\]])(\d+)/g, (_, pre, d) => pre + [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
+export const indeksHtml = (f) => f.replace(/([A-Za-z)\]])(\d+)/g, '$1<sub>$2</sub>');
 /** Число для ответа: четыре значащие цифры, запятая, большие и маленькие – через степень десяти. */
 export function chislo(x) {
   if (!Number.isFinite(x)) throw new Error('Проверьте число.'); if (x === 0) return '0'; const n = Number(x.toPrecision(4)); const a = Math.abs(n);

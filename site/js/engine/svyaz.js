@@ -4,7 +4,7 @@ import { formula } from './mendeleev.js';
 import { chistit } from './oksidy.js';
 
 const PO = new Map(ELEMENTS.map((e) => [e.symbol, e])); export const metall = (z) => [0, 1, 2, 3, 8, 9].includes(PO.get(z).tip); const inert = (z) => PO.get(z).tip === 7; const imya = (z) => PO.get(z).name.toLowerCase();
-export const eo = (z) => { const v = PO.get(z)?.eo; return v && /\d/.test(v) ? Number(String(v).replace(',', '.')) : null; }; export const ch = (n) => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−'); export const ind = (f) => f.replace(/(?<=[A-Za-z)\]])\d+/g, '_{$&}');
+export const eo = (z) => { const v = PO.get(z)?.eo; return v && /\d/.test(v) ? Number(String(v).replace(',', '.')) : null; }; export const ch = (n) => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−'); export const ind = (f) => f.replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}');
 export const VIDY = { i: 'ионная', p: 'ковалентная полярная', n: 'ковалентная неполярная', m: 'металлическая' }; export const RESH = { mol: 'молекулярная', at: 'атомная', ion: 'ионная', met: 'металлическая' };
 /** Вещества с проверенными ответами: формула, название, связи (d – донорно-акцепторный механизм, v – водородная между молекулами), решётка. */
 export const VESHCH = `H2|водород|n|mol

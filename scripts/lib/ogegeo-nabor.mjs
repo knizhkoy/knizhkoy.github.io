@@ -1,6 +1,6 @@
 // Листы А4 для страницы «ОГЭ по географии 2027»: 5 наборов, строго через listy / dva / nabor / vpr-potok.
 import { META, STRUCTURE, WEEKLY_PLAN } from '../../site/js/engine/ogegeo-dannye.js';
-import { ballySlovo, gotovyyVariant, svgZadaniya } from '../../site/js/engine/ogegeo.js';
+import { ballySlovo, gotovyyVariant, svgZadaniya, uslovieVVariante } from '../../site/js/engine/ogegeo.js';
 import { abzac, levo, listy, OTV, pamyatka, pole, T, tablica, zagolovok } from './chasti-lista.mjs';
 import { nabor } from './shkola-listy.mjs';
 import { abzacD, mestoOtveta, prostorno, shapkaVarianta, stranicy, svgNaList } from './vpr-potok.mjs';
@@ -17,7 +17,7 @@ const pechText = (s) => String(s ?? '')
 function listyVarianta(vi, strok) {
   const bloki = gotovyyVariant(vi).map((t) => (y0) => {
     const out = [];
-    const stroki = (['10', '11'].includes(t.type) ? `${t.prompt} План – в задании 9.` : t.prompt).split('\n');
+    const stroki = (['10', '11'].includes(t.type) ? `${t.prompt} План – в задании 9.` : uslovieVVariante(t)).split('\n');
     let y = y0;
     stroki.forEach((st, i) => {
       const a = abzacD(pechText(`${i ? '' : `${t.type}. `}${st.trim()}${i ? '' : ` (${ballySlovo(t.points)})`}`), i ? 18 : 14, y + (i ? 3 : 3.4), i ? SHIR - 4 : SHIR, i ? 4.2 : 4.4);

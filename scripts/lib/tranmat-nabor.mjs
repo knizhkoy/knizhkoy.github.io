@@ -1,0 +1,5 @@
+import {nabor} from './shkola-listy.mjs';
+import {listy} from './chasti-lista.mjs';
+import {gradePages} from '../../site/js/engine/tranmat-print.js';
+const grades=['Счёт и сравнение','Счёт, умножение и время','Умножение, деление и порядок действий','Многозначные числа и задачи','Дроби, проценты и уравнения','Дроби, пропорции и координаты'];
+export const NABORY={tranmat:nabor('trenazher-po-matematike',grades.flatMap((title,i)=>[1,2].map(v=>{const k=i+1,tail=v===1?'':', вариант 2';return {id:k+'-klass'+(v===1?'':'-2'),n:'Тренажёр по математике '+k+' класс: '+title+tail,alt:'20 примеров для '+k+' класса и лист ответов: '+title+tail,t:k+' класс: '+title+tail,listy:listy(...gradePages(k,v).map(p=>()=>p))}})),[2,1,0,'#234c71'],['Тренажёр по математике','1–6 класс','<rect x="24" y="18" width="72" height="64" rx="3" stroke="#222" fill="#e5efff"/><g fill="#234c71" font-size="14" font-weight="bold"><text x="34" y="45">7 + 8</text><text x="34" y="68">4 · 6</text></g><path d="M28 50h64" stroke="#444" stroke-width="1"/>'])};

@@ -3,7 +3,7 @@ import { META, STRUCTURE, TIME_ZONES, TYPE_ORDER, VARIANTS } from './engine/ogeg
 import {
   ballySlovo, calcScaleDistance, calcZoneTime, esc, gotovyyVariant,
   itogVariantBally, ocenkaPoBallam, podgotovkaPoTemam, proveritOtvet,
-  sklonenie, sobratVariant, svgZadaniya, zadaniyaPoTipu,
+  sklonenie, sobratVariant, svgZadaniya, uslovieVVariante, zadaniyaPoTipu,
 } from './engine/ogegeo.js';
 import { gotovo, schitaem } from './engine/zadachka.js';
 
@@ -175,7 +175,7 @@ if (root) {
 
       return `<article class="oggev-card" id="og-card-${idx}">
         <div class="oggev-head"><h3>Задание ${esc(t.type)} <span class="oggev-badge">${ballySlovo(t.points)}</span></h3><span class="oggev-part">${typeLabel}</span></div>
-        <p class="oggev-prompt">${esc(t.prompt).replace(/\n/g, '<br>')}</p>
+        <p class="oggev-prompt">${esc(uslovieVVariante(t)).replace(/\n/g, '<br>')}</p>
         ${svg}
         ${optsHtml}
         <details class="oggev-hint"><summary>Подсказка</summary><p>${esc(t.hint)}</p></details>

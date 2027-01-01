@@ -58,7 +58,7 @@ export function skazkaNaSegodnya(date = new Date(), uslovie = {}) {
 /** Абзацы → предложения для чтения вслух. Слова автора после реплики («– Где? – спросил ёжик») не отрываем. */
 export function razbitPredlozheniya(paragraphs) {
   return paragraphs.flatMap((t) => String(t).replace(/\u00a0/g, ' ')
-    .split(/(?<=[.!?…][»)]?)\s+(?=(?:–\s+)?[«(]?[\p{Lu}\d])/u)
+    .replace(/([.!?…][»)]?)\s+(?=(?:–\s+)?[«(]?[\p{Lu}\d])/gu, '$1\u0000').split('\u0000')
     .map((s) => s.replace(/^–\s+/, '').trim()).filter(Boolean));
 }
 

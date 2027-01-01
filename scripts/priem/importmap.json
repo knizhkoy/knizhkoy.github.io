@@ -1,0 +1,1 @@
+"{ \"imports\": { \"pdf-lib\": \"../../vendor/pdf-lib.esm.min.js\", \"pako\": \"../../vendor/pako-shim.js\", \"@pdf-lib/fontkit\": \"../../vendor/fontkit.es.min.js\" } }"

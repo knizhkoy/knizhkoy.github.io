@@ -54,7 +54,7 @@ export const REAKCII = `1|Fe + Cl2 = FeCl3
 3|KClO3 + HCl = KCl + Cl2 + H2O`.split('\n').map((s) => ({ u: Number(s[0]), t: s.slice(2) }));
 
 /** Разделить сторону уравнения на вещества; коэффициенты впереди отбрасываем. */
-const storona = (s) => (/[\^⁺⁻]|[+-]\s*\+/.test(s) ? s.split(/\s\+\s|(?<=[⁺⁻])\+/) : s.split('+')).map((x) => x.trim().replace(/[↑↓]/g, '').replace(/^\d+\s*(?=[A-ZА-Я([])/, '').trim()).filter(Boolean);
+const storona = (s) => (/[\^⁺⁻]|[+-]\s*\+/.test(s) ? s.replace(/\s\+\s|\+/g, (m, i, str) => (m.length > 1 || /[⁺⁻]/.test(str[i - 1] ?? '') ? '\u0000' : m)).split('\u0000') : s.split('+')).map((x) => x.trim().replace(/[↑↓]/g, '').replace(/^\d+\s*(?=[A-ZА-Я([])/, '').trim()).filter(Boolean);
 const veshchestvo = (f) => { try { const r = okislenie(f); return { r, f: indeks(r.f), n: ionTekst(r), q: r.q, A: r.T.filter((x) => x.s).map((x) => ({ s: x.s, k: x.k, so: x.so })) }; } catch (e) { throw new Error(`${f}: ${e.message}`); } };
 const klyuch = (v) => v.join('/'); const skolko = (v, s, st) => v.A.reduce((a, x) => a + (x.s === s && (!st || klyuch(x.so) === st) ? x.k : 0), 0);
 

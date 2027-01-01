@@ -5,6 +5,7 @@ import {
   esc,
   naVy,
   naytiDiktant,
+  pauzaMs,
   podpisChetvert,
   podpisTemy,
   proveritDiktant,
@@ -34,6 +35,7 @@ if (root) {
   const txtGolosNet = el('golos-net');
   const btnChitat = el('chitat');
   const btnPovtor = el('povtor');
+  const btnDalshe = el('dalshe');
   const btnStop = el('stop');
   const poleVvod = el('vvod');
   const btnProverit = el('proverit');
@@ -46,7 +48,7 @@ if (root) {
   let tekushchiy = null;
   let predlSpisok = [];
   let tekPredl = 0;
-  let dictating = false;
+  let zapusk = 0; // номер прочтения: ответ отменённой фразы не двигает диктовку
   let pauseTimer = null;
   const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
   let ruVoice = null;
@@ -74,8 +76,8 @@ if (root) {
     obnovitGolosUI();
   }
 
-  const ostanovitOzvuchku = () => {
-    dictating = false;
+  const zamolchat = () => {
+    zapusk += 1;
     if (pauseTimer) {
       clearTimeout(pauseTimer);
       pauseTimer = null;
@@ -83,41 +85,38 @@ if (root) {
     if (synth) {
       try { synth.cancel(); } catch { /* ignore */ }
     }
-    if (btnPovtor) btnPovtor.hidden = true;
-    if (btnStop) btnStop.hidden = true;
   };
 
-  const skazatPredlozhenie = (fraza, onDone) => {
-    if (!synth || !ruVoice) return;
-    const utt = new SpeechSynthesisUtterance(fraza);
+  // Кнопки может не быть в странице, сохранённой в телефоне раньше.
+  const pokazatKnopku = (b, vidna) => { if (b) b.hidden = !vidna; };
+
+  const ostanovitOzvuchku = () => {
+    zamolchat();
+    for (const b of [btnPovtor, btnDalshe, btnStop]) pokazatKnopku(b, false);
+  };
+
+  // Читает фразу i, ждёт, пока её запишут (около трёх секунд на слово), и переходит к следующей.
+  const chitatFrazu = (i) => {
+    if (!synth || !ruVoice || i >= predlSpisok.length) return;
+    zamolchat();
+    const nomer = zapusk;
+    tekPredl = i;
+    const posledn = i === predlSpisok.length - 1;
+    pokazatKnopku(btnPovtor, true);
+    pokazatKnopku(btnDalshe, !posledn);
+    pokazatKnopku(btnStop, true);
+    const utt = new SpeechSynthesisUtterance(predlSpisok[i]);
     utt.voice = ruVoice;
     utt.lang = 'ru-RU';
     utt.rate = Number(selTemp.value) || 0.9;
-    utt.onend = () => { if (onDone) onDone(); };
-    utt.onerror = () => { if (onDone) onDone(); };
+    const gotova = () => {
+      if (nomer !== zapusk) return;
+      if (posledn) { pokazatKnopku(btnStop, false); return; }
+      pauseTimer = setTimeout(() => chitatFrazu(i + 1), pauzaMs(predlSpisok[i], utt.rate));
+    };
+    utt.onend = gotova;
+    utt.onerror = gotova;
     synth.speak(utt);
-  };
-
-  const diktovatDalshe = () => {
-    if (!dictating || tekPredl >= predlSpisok.length) {
-      dictating = false;
-      if (btnStop) btnStop.hidden = true;
-      return;
-    }
-    const fraza = predlSpisok[tekPredl];
-    if (btnPovtor) btnPovtor.hidden = false;
-    if (btnStop) btnStop.hidden = false;
-    skazatPredlozhenie(fraza, () => {
-      if (!dictating) return;
-      tekPredl += 1;
-      if (tekPredl < predlSpisok.length) {
-        const pauza = Math.round(3500 / (Number(selTemp.value) || 0.9));
-        pauseTimer = setTimeout(diktovatDalshe, pauza);
-      } else {
-        dictating = false;
-        if (btnStop) btnStop.hidden = true;
-      }
-    });
   };
 
   const pokazatInfo = () => {
@@ -161,6 +160,7 @@ if (root) {
       tip: selTip ? selTip.value : 'vse',
     });
     if (!spisok.length) {
+      ostanovitOzvuchku();
       selSpisok.innerHTML = '<option value="">Нет диктантов по выбору</option>';
       boxInfo.innerHTML = '<p class="dktv-meta">По выбранному фильтру нет диктантов. Выберите «Все темы» или другую четверть.</p>';
       boxTekst.hidden = true;
@@ -222,17 +222,17 @@ if (root) {
   btnChitat.addEventListener('click', () => {
     if (!tekushchiy) return;
     schitaem('dikt57');
-    ostanovitOzvuchku();
-    tekPredl = 0;
-    dictating = true;
-    diktovatDalshe();
+    chitatFrazu(0);
   });
 
   btnPovtor.addEventListener('click', () => {
-    if (!predlSpisok.length) return;
     schitaem('dikt57');
-    const idx = Math.max(0, Math.min(tekPredl, predlSpisok.length - 1));
-    skazatPredlozhenie(predlSpisok[idx]);
+    chitatFrazu(tekPredl);
+  });
+
+  if (btnDalshe) btnDalshe.addEventListener('click', () => {
+    schitaem('dikt57');
+    chitatFrazu(tekPredl + 1);
   });
 
   btnStop.addEventListener('click', ostanovitOzvuchku);

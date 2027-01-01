@@ -12,6 +12,7 @@ import {
   naVy,
   naytiDiktant,
   oshibokSkl,
+  pauzaMs,
   proveritDiktant,
   razbitPredlozheniya,
   schitatSlova,
@@ -115,6 +116,37 @@ test('проверка диктанта находит ошибки по сло�
 
   const pusto = proveritDiktant('Тихий лес.', '   ');
   assert.equal(pusto.pusto, true);
+});
+
+test('тире проверяется как знак препинания', () => {
+  const etalon = 'Музей – старый дом. «Можно?» – спросил Петя.';
+  const znakov = (vvod) => proveritDiktant(etalon, vvod).oshibokZnakov;
+  assert.equal(znakov(etalon), 0);
+  assert.equal(znakov('Музей старый дом. «Можно?» – спросил Петя.'), 1);
+  assert.equal(znakov('Музей старый дом. «Можно?» спросил Петя.'), 2);
+  assert.equal(znakov('Музей - старый дом. "Можно?" - спросил Петя.'), 0, 'дефис вместо тире принимается');
+  assert.equal(znakov('Музей– старый дом. «Можно?»–спросил Петя.'), 0, 'пробелы у тире не важны');
+  assert.equal(proveritDiktant('Верёвка не игрушка.', 'Верёвка – не игрушка.').oshibokZnakov, 1, 'лишнее тире – ошибка');
+  assert.ok(proveritDiktant('Кто-то пришёл.', 'Кто то пришёл.').oshibokSlov > 0, 'дефис в слове не путается с тире');
+  for (const k of KLASSY) for (const d of tekstyKlassa(k)) {
+    const sam = proveritDiktant(d.tekst, d.tekst);
+    assert.deepEqual([sam.oshibokSlov, sam.oshibokZnakov], [0, 0], d.id);
+    const bezTire = proveritDiktant(d.tekst, d.tekst.replace(/ – /g, ' '));
+    assert.equal(bezTire.oshibokZnakov, d.tekst.split(' – ').length - 1, `${d.id}: тире`);
+  }
+});
+
+test('диктовка: фразы собираются в исходный текст, прямая речь не рвётся, пауза по длине', () => {
+  assert.deepEqual(razbitPredlozheniya('«Где он?» – спросил Коля. Все молчали. «Вот. – Он показал. – Там». Да!'),
+    ['«Где он?» – спросил Коля.', 'Все молчали.', '«Вот. – Он показал. – Там».', 'Да!']);
+  for (const k of KLASSY) for (const d of tekstyKlassa(k)) {
+    const f = razbitPredlozheniya(d.tekst);
+    assert.equal(f.join(' '), d.tekst, d.id);
+    for (const x of f) assert.ok(/^[«А-ЯЁ]/.test(x) && /[.!?]»?\.?$/.test(x), `${d.id}: «${x}»`);
+  }
+  assert.equal(pauzaMs('Один два три четыре.', 1), 12000);
+  assert.equal(pauzaMs('Да.', 1), 5000);
+  assert.ok(pauzaMs('Один два три четыре.', 0.75) > pauzaMs('Один два три четыре.', 1));
 });
 
 test('окончания для слов, ошибок, знаков и секунд', () => {
