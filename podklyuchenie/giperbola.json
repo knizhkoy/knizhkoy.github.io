@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "giperbola-v-literature",
+    "konteyner": "#giperbola",
+    "nazvanie": "Гипербола",
+    "podpis": "Определение и упражнения А4",
+    "poisk": "гипербола литература и русский язык",
+    "slova_listov": "гипербола определение разбор упражнения",
+    "zaprosy": [
+      "гипербола определение",
+      "гипербола примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "гипербола объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "гипербола схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "10 PDF",
+        "литература и русский язык"
+      ]
+    ],
+    "podborka": [
+      "giperbola-v-literature-skhema",
+      "Гипербола",
+      "схема разбора",
+      "s"
+    ],
+    "sosedi": [
+      "sredstva-vyrazitelnosti",
+      "tipy-teksta",
+      "trenazher-po-russkomu-yazyku"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#giperbola",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#giperbola-reset"
+      ],
+      [
+        "zhdat",
+        "#giperbola-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
