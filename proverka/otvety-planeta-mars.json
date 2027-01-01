@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Какой по счёту от Солнца идёт Марс?",
+    "otvet": "Четвёртый",
+    "vtoroy": "Четвёртый",
+    "istochnik": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+    "vopros": "Чем объясняется красноватый цвет Марса?",
+    "otvet": "Оксиды железа в пыли",
+    "vtoroy": "Оксиды железа в пыли",
+    "istochnik": "https://www.planetarium-moscow.ru/blog/articles/pochemu-mars-krasnyiy"
+  },
+  {
+    "vopros": "Какой средний диаметр у Марса?",
+    "otvet": "Около 6780 км",
+    "vtoroy": "Около 6780 км",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+  },
+  {
+    "vopros": "Что называют марсианским солом?",
+    "otvet": "Солнечные сутки",
+    "vtoroy": "Солнечные сутки",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+  },
+  {
+    "vopros": "Сколько земных суток приблизительно длится марсианский год?",
+    "otvet": "687",
+    "vtoroy": "687",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+  },
+  {
+    "vopros": "Какие два спутника движутся вокруг Марса?",
+    "otvet": "Фобос и Деймос",
+    "vtoroy": "Фобос и Деймос",
+    "istochnik": "https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/mars-at-a-glance/"
+  },
+  {
+    "vopros": "Какого газа больше всего в атмосфере Марса?",
+    "otvet": "Углекислого газа",
+    "vtoroy": "Углекислого газа",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+  },
+  {
+    "vopros": "Как называется огромный вулкан на Марсе?",
+    "otvet": "Олимп",
+    "vtoroy": "Олимп",
+    "istochnik": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+    "vopros": "Что учёные достоверно обнаружили в грунте Марса?",
+    "otvet": "Водяной лёд",
+    "vtoroy": "Водяной лёд",
+    "istochnik": "https://iki.cosmos.ru/research/missions/hend"
+  },
+  {
+    "vopros": "Что марсоходы делают на поверхности Марса?",
+    "otvet": "Изучают камни и делают снимки",
+    "vtoroy": "Изучают камни и делают снимки",
+    "istochnik": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+    "vopros": "Какой вывод верен о жизни на Марсе?",
+    "otvet": "Существование жизни пока не доказано",
+    "vtoroy": "Существование жизни пока не доказано",
+    "istochnik": "https://www.jpl.nasa.gov/news/nasa-says-mars-rover-discovered-potential-biosignature-last-year/"
+  },
+  {
+    "vopros": "Почему во время марсианских бурь на снимках из космоса трудно различить детали поверхности?",
+    "otvet": "Ветер поднимает мелкую пыль",
+    "vtoroy": "Ветер поднимает мелкую пыль",
+    "istochnik": "https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/mars-at-a-glance/"
+  }
+]

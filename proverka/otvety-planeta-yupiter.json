@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Какая по счёту от Солнца планета Юпитер?",
+    "otvet": "Пятая",
+    "vtoroy": "Пятая",
+    "istochnik": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "vopros": "Какого типа планета Юпитер?",
+    "otvet": "Газовый гигант",
+    "vtoroy": "Газовый гигант",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/juice/facts-about-jupiter"
+  },
+  {
+    "vopros": "Чему примерно равен средний диаметр Юпитера?",
+    "otvet": "140 000 км",
+    "vtoroy": "140 000 км",
+    "istochnik": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+  },
+  {
+    "vopros": "Какая планета находится между Землёй и Юпитером по порядку орбит?",
+    "otvet": "Марс",
+    "vtoroy": "Марс",
+    "istochnik": "https://spaceplace.nasa.gov/all-about-jupiter/en/"
+  },
+  {
+    "vopros": "Какое утверждение об обращении Юпитера вокруг Солнца верно?",
+    "otvet": "Один оборот занимает почти 12 земных лет",
+    "vtoroy": "Один оборот занимает почти 12 земных лет",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/juice/facts-about-jupiter"
+  },
+  {
+    "vopros": "Из каких веществ главным образом состоит Юпитер?",
+    "otvet": "Водород и гелий",
+    "vtoroy": "Водород и гелий",
+    "istochnik": "https://cnes.fr/en/folders/planet-jupiter"
+  },
+  {
+    "vopros": "Что представляет собой Большое красное пятно?",
+    "otvet": "Атмосферный вихрь",
+    "vtoroy": "Атмосферный вихрь",
+    "istochnik": "https://www.esa.int/articles/about-us/directorates/science/juice/facts-about-jupiter"
+  },
+  {
+    "vopros": "Что называют галилеевыми спутниками Юпитера?",
+    "otvet": "Четыре крупнейших спутника Юпитера",
+    "vtoroy": "Четыре крупнейших спутника Юпитера",
+    "istochnik": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "vopros": "Какой спутник Юпитера известен многочисленными действующими вулканами?",
+    "otvet": "Ио",
+    "vtoroy": "Ио",
+    "istochnik": "https://www.asc-csa.gc.ca/eng/astronomy/solar-system/jupiter.asp"
+  },
+  {
+    "vopros": "Что верно о Ганимеде?",
+    "otvet": "Он крупнейший спутник Солнечной системы",
+    "vtoroy": "Он крупнейший спутник Солнечной системы",
+    "istochnik": "https://www.asc-csa.gc.ca/eng/astronomy/solar-system/jupiter.asp"
+  },
+  {
+    "vopros": "Из чего состоят кольца Юпитера?",
+    "otvet": "Из мелких частиц",
+    "vtoroy": "Из мелких частиц",
+    "istochnik": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "vopros": "Почему Юпитер не похож на идеальный шар?",
+    "otvet": "Из-за быстрого вращения он сплюснут у полюсов",
+    "vtoroy": "Из-за быстрого вращения он сплюснут у полюсов",
+    "istochnik": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/juice/jupiter-gas-giant-and-ringed-planet"
+  }
+]

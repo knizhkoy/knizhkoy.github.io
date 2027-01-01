@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Какой по счёту от Солнца является Венера?",
+    "otvet": "Второй",
+    "vtoroy": "Второй",
+    "istochnik": "NASA Science; ESA Kids"
+  },
+  {
+    "vopros": "К какому типу планет относится Венера?",
+    "otvet": "Каменистая планета",
+    "vtoroy": "Каменистая планета",
+    "istochnik": "NASA Science; ESA, Venusian geography"
+  },
+  {
+    "vopros": "Как соотносятся средние диаметры Венеры и Земли?",
+    "otvet": "Венера немного меньше Земли",
+    "vtoroy": "Венера немного меньше Земли",
+    "istochnik": "NASA NSSDCA, сравнительная таблица; JPL"
+  },
+  {
+    "vopros": "Сколько примерно земных суток занимает год на Венере?",
+    "otvet": "225",
+    "vtoroy": "225",
+    "istochnik": "NASA NSSDCA; ESA VeRa"
+  },
+  {
+    "vopros": "Сколько примерно земных суток длится один оборот Венеры вокруг оси?",
+    "otvet": "243",
+    "vtoroy": "243",
+    "istochnik": "NASA NSSDCA; ESA VeRa; JPL"
+  },
+  {
+    "vopros": "Сколько примерно земных суток проходит на Венере от солнечного полудня до следующего полудня?",
+    "otvet": "117",
+    "vtoroy": "117",
+    "istochnik": "ESA, Venus and Earth; NASA NSSDCA"
+  },
+  {
+    "vopros": "Какой газ составляет основную часть атмосферы Венеры?",
+    "otvet": "Углекислый газ",
+    "vtoroy": "Углекислый газ",
+    "istochnik": "NASA NSSDCA; ESA VeRa"
+  },
+  {
+    "vopros": "Какова средняя температура поверхности Венеры по таблице NASA NSSDCA?",
+    "otvet": "Около +464 °C",
+    "vtoroy": "Около +464 °C",
+    "istochnik": "NASA NSSDCA; ESA, Venus's surface"
+  },
+  {
+    "vopros": "Почему Венера в среднем горячее Меркурия?",
+    "otvet": "Плотная атмосфера Венеры затрудняет уход тепла",
+    "vtoroy": "Плотная атмосфера Венеры затрудняет уход тепла",
+    "istochnik": "NASA Science, Solar System Temperatures; ESA, Venus and Earth"
+  },
+  {
+    "vopros": "Сколько у Венеры естественных спутников?",
+    "otvet": "Ни одного",
+    "vtoroy": "Ни одного",
+    "istochnik": "NASA Science; ESA, Venus compared to Earth"
+  },
+  {
+    "vopros": "Что помогает построить карту рельефа Венеры сквозь её облака?",
+    "otvet": "Радиолокация",
+    "vtoroy": "Радиолокация",
+    "istochnik": "NASA Science, Venus Facts; ESA Kids"
+  },
+  {
+    "vopros": "Почему Венера кажется яркой на земном небе?",
+    "otvet": "Она отражает солнечный свет",
+    "vtoroy": "Она отражает солнечный свет",
+    "istochnik": "NASA Science; ESA Kids"
+  }
+]

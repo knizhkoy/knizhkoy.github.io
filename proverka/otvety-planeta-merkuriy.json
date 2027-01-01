@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Какое место среди планет по близости к Солнцу занимает Меркурий?",
+    "otvet": "Первое",
+    "vtoroy": "Первое",
+    "istochnik": "NASA Science, Mercury Facts"
+  },
+  {
+    "vopros": "Какая из восьми планет самая маленькая?",
+    "otvet": "Меркурий",
+    "vtoroy": "Меркурий",
+    "istochnik": "NASA Science, Mercury Facts"
+  },
+  {
+    "vopros": "На поверхность какого небесного тела похожа поверхность Меркурия?",
+    "otvet": "Луны",
+    "vtoroy": "Луны",
+    "istochnik": "NASA Science, Mercury Facts"
+  },
+  {
+    "vopros": "Каково среднее расстояние от Меркурия до Солнца?",
+    "otvet": "Около 58 млн км",
+    "vtoroy": "Около 58 млн км",
+    "istochnik": "NASA, Mercury Fact Sheet"
+  },
+  {
+    "vopros": "Сколько земных суток примерно длится год на Меркурии?",
+    "otvet": "88",
+    "vtoroy": "88",
+    "istochnik": "NASA, Mercury Fact Sheet"
+  },
+  {
+    "vopros": "За сколько земных суток Меркурий примерно совершает оборот вокруг своей оси?",
+    "otvet": "59",
+    "vtoroy": "59",
+    "istochnik": "NASA JPL, Planetary Physical Parameters"
+  },
+  {
+    "vopros": "Сколько земных суток примерно проходит от одного местного полудня до следующего на Меркурии?",
+    "otvet": "176",
+    "vtoroy": "176",
+    "istochnik": "NASA Science, Mercury Facts; ESA, Meet Mercury"
+  },
+  {
+    "vopros": "Как называют крайне разреженную газовую оболочку Меркурия?",
+    "otvet": "Экзосфера",
+    "vtoroy": "Экзосфера",
+    "istochnik": "NASA, Mercury Fact Sheet"
+  },
+  {
+    "vopros": "Где на Меркурии обнаружен водяной лёд?",
+    "otvet": "В постоянно затенённых полярных кратерах",
+    "vtoroy": "В постоянно затенённых полярных кратерах",
+    "istochnik": "NASA JPL, Mercury Water Ice Evidence"
+  },
+  {
+    "vopros": "Сколько естественных спутников у Меркурия?",
+    "otvet": "Ни одного",
+    "vtoroy": "Ни одного",
+    "istochnik": "NASA Science, Mercury Facts; ESA, Meet Mercury"
+  },
+  {
+    "vopros": "Что находится под каменными слоями в центре Меркурия?",
+    "otvet": "Большое металлическое ядро",
+    "vtoroy": "Большое металлическое ядро",
+    "istochnik": "NASA Science, Mercury Facts"
+  },
+  {
+    "vopros": "Какая планета в среднем горячее Меркурия благодаря плотной атмосфере?",
+    "otvet": "Венера",
+    "vtoroy": "Венера",
+    "istochnik": "NASA Science, Temperatures Across Our Solar System"
+  }
+]

@@ -1,0 +1,43 @@
+
+#venera .venera-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#venera .venera-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#venera button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#venera .venera-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#venera .venera-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#venera .venera-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#venera .venera-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#venera .venera-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#venera .venera-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#venera .venera-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#venera textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#venera [hidden] {display:none !important;}
+#venera .venera-question p[data-vopros] {font-weight:700;}
+#venera .venera-question details {margin-top:10px;}
+.article details.venera-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#venera .venera-answer:not([open]) > :not(summary) {display:none;}
+#venera #venera-reset, #venera #venera-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#venera .venera-reading .btn {min-height:44px;}
+#venera .sk-shirokaya {overflow:auto;max-width:100%;}
+#venera .sk-shirokaya table {min-width:520px;word-break:normal;}
+#venera ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#venera ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#venera ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#venera ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#venera .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#venera .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#venera .sk-shirokaya table td {overflow-wrap:break-word;}
+#venera .venera-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#venera ul.pics.tituly li a span, #venera ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#venera .venera-cards, #venera .venera-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#venera .venera-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#venera details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#venera .venera-diagram, #venera .venera-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#venera ul.pics.tituly li {flex-basis:130px;}
+#venera ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#venera .venera-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#venera .venera-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#venera-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
