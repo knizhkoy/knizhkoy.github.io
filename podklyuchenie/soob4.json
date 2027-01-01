@@ -1,0 +1,62 @@
+[
+  {
+    "papka": "prirodnoe-soobshchestvo-4-klass",
+    "konteyner": "#soob4",
+    "nazvanie": "Природное сообщество, 4 класс",
+    "podpis": "4 класс: сообщения, схемы и А4",
+    "poisk": "природное сообщество окружающий мир 4 класс",
+    "slova_listov": "природное сообщество схема цепи питания",
+    "zaprosy": [
+      "природное сообщество 4 класс",
+      "природное сообщество сообщение"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Сообщение",
+        "Два объёма",
+        "природное сообщество сообщение"
+      ],
+      [
+        "skhema",
+        "Схема и цепи питания",
+        "Места и связи",
+        "природное сообщество схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "9 PDF",
+        "окружающий мир 4 класс"
+      ]
+    ],
+    "podborka": [
+      "prirodnoe-soobshchestvo-4-klass-skhema",
+      "Природное сообщество",
+      "схема природного сообщества",
+      "s"
+    ],
+    "sosedi": [
+      "cepi-pitaniya",
+      "prirodnye-zony",
+      "proekt-raznoobrazie-prirody",
+      "vodnye-bogatstva-2-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#soob4",
+        "Коротко"
+      ],
+      [
+        "click",
+        "#soob4-reset"
+      ],
+      [
+        "zhdat",
+        "#soob4-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
