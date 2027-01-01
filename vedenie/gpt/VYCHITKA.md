@@ -391,3 +391,7 @@
 ### 02.01.2027 · Длина описаний дневника и заголовка рисунков
 
 Сокращены описания chitatelskiy-dnevnik-1-klass, chitatelskiy-dnevnik-2-klass, chitatelskiy-dnevnik-3-klass и заголовок chto-narisovat. Сверены ограничения длины по scripts/priem/proverit_paket.py.
+
+### 02.01.2027 · Задачи о давлении и оформление трёх страниц поделок
+
+На davlenie сверены 64 вопроса и пересчитаны 24 задачи для листов. Исправлены подписи к площадям, рисунки брусков и сосудов, условия про ящики, пловца, книгу и высоту столбов. Шар Паскаля приводится в действие поршнем. По 300 проверок для каждого из трёх расчётов. Источники [edsoo.ru](https://edsoo.ru/wp-content/uploads/2025/01/fizika_mk_gidrostaticheskoe_davlenie.pdf#page=5), [www.phscs.ru](https://www.phscs.ru/physics7g/communicating-vessels), [fizika.tomsk.ru](https://fizika.tomsk.ru/sites/default/files/docs/Uchebniki/peryshkin_7.2006.pdf#page=90), [www.bukrek.net](https://www.bukrek.net/images/pdf/physics7ru.pdf#page=129). В cilindr-iz-bumagi, cvety-iz-bumagi и ded-moroz-iz-bumagi исправлены тире по ПРАВИЛА.md, в примерах плотности бумаги число и единица теперь на одной строке.
