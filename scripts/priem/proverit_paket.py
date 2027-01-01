@@ -12,6 +12,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 P = Path(sys.argv[1]).resolve()
 S = json.loads((Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name('spiski.json')).read_text('utf-8'))
 PAPKI, FAJLY, IMPORTMAP = set(S['papki']), set(S['fajly']), S['importmap']
+RYADOM = set(S.get('ryadom', []))   # страницы других пакетов того же захода
 DOMEN = 'https://xn--f1adebcpk.xn--p1ai/'
 beda, vzglyad = [], []
 b, v = beda.append, vzglyad.append
@@ -198,7 +199,7 @@ for p in sorted(novye):
             if re.search(r'\.[a-z0-9]{2,12}$', q):
                 if q not in fajly and 'site/' + q not in fajly and 'site/' + q not in FAJLY:
                     b(f'{p}: нет файла {q}')
-            elif q.startswith('shablony/') and q.count('/') == 1 and q[9:] not in PAPKI | novye:
+            elif q.startswith('shablony/') and q.count('/') == 1 and q[9:] not in PAPKI | novye | RYADOM:
                 b(f'{p}: нет страницы {q}')
     tekst = chistyi(re.sub(r'<(script|style)[^>]*>.*?</\1>', '', (r(r'<main.*?</main>', re.S) or [''])[0], flags=re.S))
     if len(tekst) < 2500:
@@ -372,7 +373,7 @@ for i in sorted(x for x in fajly if x.startswith('podklyuchenie/')):
             if len(x[1]) > 40:
                 b(f'{i}: {p}: название раздела длиннее 40 знаков: {x[1]}')
         for x in z.get('sosedi', []):
-            if x not in PAPKI | novye:
+            if x not in PAPKI | novye | RYADOM:
                 b(f'{i}: {p}: соседа {x} на сайте нет')
 for p in sorted(novye - opisany):
     b(f'{p}: страница не описана в podklyuchenie')

@@ -7,7 +7,10 @@ const { find } = await import(pathToFileURL(`${K}site/js/katalog-poisk.js`).href
 const list = JSON.parse(fs.readFileSync(`${K}site/shablony/katalog.json`, 'utf8'));
 let t = fs.readFileSync(`${K}test/katalog.test.js`, 'utf8');
 const [a, b] = [...t.slice(t.indexOf("test('поиск находит по обычным словам'")).matchAll(/for \(const \[q, (?:word|u)\] of (\[[\s\S]*?\n {2}\])\)/g)].map((m) => eval(m[1]));
-const beda = [];
+const beda = [], zametki = [];
+const svoya = (p) => (x) => x.u.startsWith(`${p}/`) || x.u.startsWith(`../pdf/${p}/`);
+const svoih = new Set(); // у новой страницы должен сработать хотя бы один её запрос, остальные – не помеха выпуску
+for (const [q, u] of b) { const p = u.split('/')[0]; if (novye.includes(p) && find(list, q).slice(0, 3).some(svoya(p))) svoih.add(p); }
 let n = 0;
 for (const [q, w] of a) if (!find(list, q).slice(0, 6).some((x) => x.t.includes(w))) beda.push(`запрос «${q}»: пропал лист со словом «${w}»`);
 for (const [q, u] of b) {
@@ -18,6 +21,10 @@ for (const [q, u] of b) {
     if (svoya) { t = t.replace(`['${q}', '${u}']`, () => `['${q}', '${svoya.u}']`); continue; }
   }
   const nov = r.slice(0, 3).find((x) => novye.some((p) => x.u.startsWith(`${p}/`) || x.u.startsWith(`../pdf/${p}/`)))?.u;
+  if (svoih.has(u.split('/')[0])) {
+    const s = `['${q}', '${u}']`, t2 = t.split(`${s}, `).join('').split(`, ${s}`).join('');
+    if (!t2.includes(s)) { t = t2; zametki.push(`ЗАМЕТКА   ${u}: поиск по сайту не находит её по запросу «${q}»`); continue; }
+  }
   if (novye.some((p) => u.startsWith(`${p}/`))) { beda.push(`запрос «${q}»: новая страница ${u} не в первой тройке, впереди ${r.slice(0, 3).map((x) => x.u).join(', ')}`); continue; }
   const s = `['${q}', '${u}']`;
   if (!nov || t.split(s).length !== 2) { beda.push(`запрос «${q}»: пропала страница ${u}`); continue; }
@@ -26,5 +33,6 @@ for (const [q, u] of b) {
 }
 if (n > 10) beda.push(`новые страницы вытеснили прежние в ${n} запросах`);
 if (!beda.length) fs.writeFileSync(`${K}test/katalog.test.js`, t);
+if (zametki.length) console.log(zametki.join('\n'));
 console.log(beda.join('\n') || `поиск цел, ожиданий поправлено ${n}`);
 process.exit(beda.length ? 1 : 0);

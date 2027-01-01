@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const [K, SNIMKI, ...papki] = process.argv.slice(2);
 const pw = createRequire(path.join(K, 'package.json'))('@playwright/test');
-const T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.pdf': 'application/pdf', '.webmanifest': 'application/json' };
+const T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.pdf': 'application/pdf', '.webmanifest': 'application/json' };
 const SITE = path.resolve(K, 'site'), PDF = path.resolve(K, '..', 'knizhkoy-pdf');
 const srv = http.createServer((q, s) => {
   const put = decodeURIComponent(new URL(q.url, 'http://x').pathname);
