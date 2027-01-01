@@ -1,0 +1,68 @@
+
+#zemletryasenie .zemletryasenie-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#zemletryasenie .zemletryasenie-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#zemletryasenie button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#zemletryasenie .zemletryasenie-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#zemletryasenie .zemletryasenie-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#zemletryasenie .zemletryasenie-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#zemletryasenie .zemletryasenie-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#zemletryasenie .zemletryasenie-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#zemletryasenie .zemletryasenie-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#zemletryasenie .zemletryasenie-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#zemletryasenie textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#zemletryasenie [hidden] {display:none !important;}
+#zemletryasenie .zemletryasenie-question p[data-vopros] {font-weight:700;}
+#zemletryasenie .zemletryasenie-question details {margin-top:10px;}
+.article details.zemletryasenie-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#zemletryasenie .zemletryasenie-answer:not([open]) > :not(summary) {display:none;}
+#zemletryasenie #zemletryasenie-reset, #zemletryasenie #zemletryasenie-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#zemletryasenie .zemletryasenie-reading .btn {min-height:44px;}
+#zemletryasenie .sk-shirokaya {overflow:auto;max-width:100%;}
+#zemletryasenie .sk-shirokaya table {min-width:520px;word-break:normal;}
+#zemletryasenie ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#zemletryasenie ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#zemletryasenie ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#zemletryasenie ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#zemletryasenie .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#zemletryasenie .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#zemletryasenie .sk-shirokaya table td {overflow-wrap:break-word;}
+.zemletryasenie-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#zemletryasenie ul.pics.tituly li a span, #zemletryasenie ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#zemletryasenie .zemletryasenie-cards, #zemletryasenie .zemletryasenie-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#zemletryasenie .zemletryasenie-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#zemletryasenie details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#zemletryasenie .zemletryasenie-diagram, #zemletryasenie .zemletryasenie-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#zemletryasenie ul.pics.tituly li {flex-basis:130px;}
+#zemletryasenie ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#zemletryasenie .zemletryasenie-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#zemletryasenie .zemletryasenie-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#zemletryasenie-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#zemletryasenie #zemletryasenie-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#zemletryasenie .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#zemletryasenie .symbols svg {vertical-align:middle;max-width:100%;}
+#zemletryasenie .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#zemletryasenie .zemletryasenie-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#zemletryasenie .zemletryasenie-river th, #zemletryasenie .zemletryasenie-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#zemletryasenie .zemletryasenie-river tr > :first-child {width:16%;}
+#zemletryasenie .zemletryasenie-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#zemletryasenie .zemletryasenie-river table, #zemletryasenie .zemletryasenie-river tbody, #zemletryasenie .zemletryasenie-river tr {display:block;width:100%;box-sizing:border-box;}
+#zemletryasenie .zemletryasenie-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#zemletryasenie .zemletryasenie-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#zemletryasenie .zemletryasenie-river th, #zemletryasenie .zemletryasenie-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#zemletryasenie .zemletryasenie-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#zemletryasenie .zemletryasenie-river tr > :first-child {width:100%;}
+}
+
+#zemletryasenie .weather-data {width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;}
+#zemletryasenie .weather-data th,#zemletryasenie .weather-data td {border:1px solid #273b50;padding:6px 4px;text-align:center;overflow-wrap:anywhere;}
+#zemletryasenie .weather-data th {background:#e7f1f6;}
+#zemletryasenie .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#zemletryasenie .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#zemletryasenie .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#zemletryasenie .educ-samples p {overflow-wrap:break-word;}

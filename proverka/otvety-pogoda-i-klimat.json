@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Сегодня в городе +6 °C и идёт дождь. Это сведения о погоде.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Погода может измениться в течение одного дня.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Климат территории можно описать за один дождливый день.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Температура воздуха входит в описание погоды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Климат и погода – разные названия одного наблюдения.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Наличие дневника погоды за пять дней доказывает, что климат изменился.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Атмосферные осадки и ветер помогают описать погоду.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Ветер может измениться за несколько часов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Стандартную климатическую норму ВМО находят по одному году наблюдений.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals"
+  },
+  {
+    "vopros": "Для стандартных климатических норм применяют 30-летние периоды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals"
+  },
+  {
+    "vopros": "Климат никогда не меняется.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Если утром выпал снег, то на всей Земле сейчас снежная погода.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Годовое распределение осадков можно изучать по многолетним данным.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "При сравнении температур из учебного дневника важно учитывать единицы измерения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Прогноз на завтра – это описание климата.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "По одной температуре всегда можно узнать, был ли дождь.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Климатические характеристики помогают оценить типичные условия территории.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "При наблюдении погоды достаточно записывать число месяца без места и времени.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Среднее значение температур +2 °C и +4 °C равно +6 °C.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Если за понедельник выпало 0 мм, а за вторник – 3 мм осадков, за эти два дня выпало 3 мм.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Во время грозы для дневника нужно идти на открытое место и смотреть на небо.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/safety/thunderstorm-during"
+  },
+  {
+    "vopros": "Наблюдения за облачностью можно записывать в виде слов «ясно» или «пасмурно».",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Из пяти учебных среднесуточных температур +2, +4, +1, −2, +5 °C наименьшая равна −2 °C.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Разность температур +5 °C и −2 °C равна 3 °C.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Что называют погодой?",
+    "otvet": "Состояние атмосферы в данном месте и времени",
+    "vtoroy": "Состояние атмосферы в данном месте и времени",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Какой пример относится к климату?",
+    "otvet": "Средняя температура января за несколько десятилетий",
+    "vtoroy": "Средняя температура января за несколько десятилетий",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Какой период используется для стандартных климатических норм ВМО?",
+    "otvet": "30 лет",
+    "vtoroy": "30 лет",
+    "istochnik": "https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals"
+  },
+  {
+    "vopros": "Что означает сообщение «завтра возможен снег»?",
+    "otvet": "Дали прогноз погоды",
+    "vtoroy": "Дали прогноз погоды",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "Что показывает число 5 мм осадков за сутки?",
+    "otvet": "Количество осадков за сутки",
+    "vtoroy": "Количество осадков за сутки",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Какой прибор измеряет температуру воздуха?",
+    "otvet": "Термометр",
+    "vtoroy": "Термометр",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "В учебной записи температуры двух дней +4 и −2 °C. На сколько градусов первая выше второй?",
+    "otvet": "6 °C",
+    "vtoroy": "6 °C",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Учебные среднесуточные температуры трёх дней +1, +4 и +7 °C. Чему равно среднее за три дня?",
+    "otvet": "+4 °C",
+    "vtoroy": "+4 °C",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Какой вывод можно сделать из пяти дней с дождём?",
+    "otvet": "В эти пять дней наблюдался дождь",
+    "vtoroy": "В эти пять дней наблюдался дождь",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  },
+  {
+    "vopros": "В учебной записи за три дня выпало 2, 0 и 6 мм осадков. Сколько осадков выпало за весь срок?",
+    "otvet": "8 мм",
+    "vtoroy": "8 мм",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=29"
+  },
+  {
+    "vopros": "Какое действие подходит для безопасного дневника погоды в день сильной грозы?",
+    "otvet": "Остаться в помещении вдали от окон и записать данные метеослужбы после грозы",
+    "vtoroy": "Остаться в помещении вдали от окон и записать данные метеослужбы после грозы",
+    "istochnik": "https://www.weather.gov/safety/thunderstorm-during"
+  },
+  {
+    "vopros": "Зачем в климатологии рассматривают данные об осадках за разные сезоны многих лет?",
+    "otvet": "Чтобы сравнить типичное сезонное распределение осадков",
+    "vtoroy": "Чтобы сравнить типичное сезонное распределение осадков",
+    "istochnik": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+  }
+]

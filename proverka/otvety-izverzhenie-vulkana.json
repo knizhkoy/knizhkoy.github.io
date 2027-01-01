@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "При извержении расплав может выходить на поверхность Земли.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/programs/vhp/about-volcanoes"
+  },
+  {
+    "vopros": "Магма и лёд – названия одного вещества.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/programs/vhp/about-volcanoes"
+  },
+  {
+    "vopros": "На рисунке V1 буква Б указывает на область скопления магмы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "На рисунке V1 буква В указывает на облако пепла.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "В жарком лавовом потоке течёт обычная вода.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/havo/learn/nature/lava.htm"
+  },
+  {
+    "vopros": "Пепел вулкана может содержать частицы вулканического стекла.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/articles/000/volcanic-ash-tephra-fall-and-fallout-deposits.htm"
+  },
+  {
+    "vopros": "В магме могут содержаться растворённые газы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/programs/vhp/about-volcanoes"
+  },
+  {
+    "vopros": "Вулканический пепел образуется только при горении леса.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/articles/000/volcanic-ash-tephra-fall-and-fallout-deposits.htm"
+  },
+  {
+    "vopros": "Лава после охлаждения превращается в твёрдую горную породу.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/havo/learn/nature/lava.htm"
+  },
+  {
+    "vopros": "На рисунке V1 кратер находится под магматическим очагом.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "Все вулканы имеют форму высокого конуса.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/programs/vhp/about-volcanoes"
+  },
+  {
+    "vopros": "Ветер способен разносить вулканический пепел.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/articles/000/volcanic-ash-tephra-fall-and-fallout-deposits.htm"
+  },
+  {
+    "vopros": "Извержения вулканов происходят исключительно на суше.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.amnh.org/explore/ology/earth/power-of-plate-tectonics/volcanoes"
+  },
+  {
+    "vopros": "Жерло – канал, по которому магма может подняться к поверхности.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "Газ из более текучей магмы может выходить легче, чем из вязкой.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm"
+  },
+  {
+    "vopros": "Вязкая магма всегда обеспечивает только спокойное извержение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm"
+  },
+  {
+    "vopros": "Вулканолог изучает вулканы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/articles/volcano-monitoring.htm"
+  },
+  {
+    "vopros": "Во время любого извержения обязательно образуется лавовый поток.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/eruption-classifications.htm"
+  },
+  {
+    "vopros": "На рисунке V1 буква Г указывает на поток на склоне.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "Кратер – название слоя облаков высоко над Землёй.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "Подземные толчки относятся к явлениям, за которыми следят вулканологи.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nps.gov/articles/volcano-monitoring.htm"
+  },
+  {
+    "vopros": "Весь пепел обязательно падает прямо в кратер.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nps.gov/articles/000/volcanic-ash-tephra-fall-and-fallout-deposits.htm"
+  },
+  {
+    "vopros": "При извержениях могут выделяться водяной пар и другие газы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.amnh.org/explore/ology/earth/power-of-plate-tectonics/volcanoes"
+  },
+  {
+    "vopros": "Застывшая лава не относится к горным породам.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.amnh.org/explore/ology/earth/power-of-plate-tectonics/volcanoes"
+  },
+  {
+    "vopros": "Как называется часть вулкана, обозначенная буквой В на рисунке V1?",
+    "otvet": "Жерло",
+    "vtoroy": "Жерло",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "Что называют лавой?",
+    "otvet": "Расплав на поверхности",
+    "vtoroy": "Расплав на поверхности",
+    "istochnik": "https://www.usgs.gov/programs/vhp/about-volcanoes"
+  },
+  {
+    "vopros": "Что обозначает буква Д на рисунке V1?",
+    "otvet": "Облако выброшенных частиц и газов",
+    "vtoroy": "Облако выброшенных частиц и газов",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "Что часто происходит с растворёнными в магме газами при уменьшении давления?",
+    "otvet": "Образуют пузырьки и расширяются",
+    "vtoroy": "Образуют пузырьки и расширяются",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm"
+  },
+  {
+    "vopros": "Из чего образуется вулканический пепел?",
+    "otvet": "Из мелких частиц пород",
+    "vtoroy": "Из мелких частиц пород",
+    "istochnik": "https://www.nps.gov/articles/000/volcanic-ash-tephra-fall-and-fallout-deposits.htm"
+  },
+  {
+    "vopros": "Какой процесс помогает пеплу удаляться от вулкана?",
+    "otvet": "Движение воздушных потоков",
+    "vtoroy": "Движение воздушных потоков",
+    "istochnik": "https://www.nps.gov/articles/000/volcanic-ash-tephra-fall-and-fallout-deposits.htm"
+  },
+  {
+    "vopros": "Что происходит с жидкой лавой по мере охлаждения до твёрдого состояния?",
+    "otvet": "Она образует горную породу",
+    "vtoroy": "Она образует горную породу",
+    "istochnik": "https://www.nps.gov/havo/learn/nature/lava.htm"
+  },
+  {
+    "vopros": "Какой набор свойств магмы может способствовать взрывному извержению?",
+    "otvet": "Высокая вязкость, затруднённый выход газов",
+    "vtoroy": "Высокая вязкость, затруднённый выход газов",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm"
+  },
+  {
+    "vopros": "Что обозначено буквой А на рисунке V1?",
+    "otvet": "Кратер",
+    "vtoroy": "Кратер",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  },
+  {
+    "vopros": "Какие изменения изучают вулканологи при наблюдении за вулканом?",
+    "otvet": "Подземные толчки и движение грунта",
+    "vtoroy": "Подземные толчки и движение грунта",
+    "istochnik": "https://www.nps.gov/articles/volcano-monitoring.htm"
+  },
+  {
+    "vopros": "Где, кроме суши, происходят извержения вулканов?",
+    "otvet": "На дне океана",
+    "vtoroy": "На дне океана",
+    "istochnik": "https://www.amnh.org/explore/ology/earth/power-of-plate-tectonics/volcanoes"
+  },
+  {
+    "vopros": "Что на рисунке V1 находится глубже всего?",
+    "otvet": "Магматический очаг",
+    "vtoroy": "Магматический очаг",
+    "istochnik": "https://www.nps.gov/subjects/volcanoes/anatomy-of-a-volcano.htm"
+  }
+]

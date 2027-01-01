@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "При тектоническом землетрясении происходит внезапное смещение пород вдоль разлома.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "Гипоцентр землетрясения находится на земной поверхности.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Сейсмограф регистрирует колебания грунта.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Литосферные плиты всегда стоят неподвижно.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "Магнитуда одного установленного события меняется от города к городу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "Эпицентр расположен над гипоцентром.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Напряжение в породах может накапливаться, когда разлом сцеплен трением.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "Сейсмические волны возникают только в воздушной оболочке.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Грунт в двух местах может сотрясаться неодинаково во время одного землетрясения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "На рисунке E1 точка А глубже точки Б.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Все землетрясения происходят точно на границе плит.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Сейсмограмма представляет собой запись движения грунта.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Очаг землетрясения расположен высоко над поверхностью Земли.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "После смещения пород часть высвобожденной энергии распространяется волнами.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "Интенсивность сотрясения одинакова везде при любом землетрясении.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "Точка Б на E1 находится на разломе в глубине.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Изучение сейсмограмм помогает определить место события.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Одно лишь движение ветра над почвой объясняет тектонические землетрясения.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "Эпицентр обозначает место максимального сотрясения при любом землетрясении.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "Волны могут достигать удалённых от источника мест.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Гипоцентр и эпицентр на рисунке E1 имеют одну глубину.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Магнитуда и интенсивность имеют разный смысл.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "Сейсмологи уже умеют заблаговременно точно назвать время каждого будущего землетрясения.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/faqs/can-you-predict-earthquakes?qt-news_science_products=7"
+  },
+  {
+    "vopros": "Начало внезапного смещения при обычном тектоническом землетрясении можно условно показать точкой на разломе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Как называется точка на земной поверхности прямо над местом начала разрыва?",
+    "otvet": "Эпицентр",
+    "vtoroy": "Эпицентр",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Что на рисунке E1 отмечено буквой Б?",
+    "otvet": "Точка начала разрыва",
+    "vtoroy": "Точка начала разрыва",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Что переносит энергию от источника землетрясения к другим участкам Земли?",
+    "otvet": "Сейсмические волны",
+    "vtoroy": "Сейсмические волны",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Что мешает породам свободно скользить, пока на разломе накапливается напряжение?",
+    "otvet": "Трение",
+    "vtoroy": "Трение",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "Какую характеристику землетрясения сравнивают в двух местах, если одно сотрясалось сильнее другого?",
+    "otvet": "Интенсивность",
+    "vtoroy": "Интенсивность",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "Где на E1 находится эпицентр?",
+    "otvet": "В точке А",
+    "vtoroy": "В точке А",
+    "istochnik": "https://www.iris.edu/hq/inclass/video/epicenter_and_focus_hypocenter_of_an_earthquake"
+  },
+  {
+    "vopros": "Как называется запись колебаний грунта, полученная сейсмографом?",
+    "otvet": "Сейсмограмма",
+    "vtoroy": "Сейсмограмма",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  },
+  {
+    "vopros": "Что чаще всего служит причиной тектонического землетрясения?",
+    "otvet": "Быстрое относительное смещение пород вдоль разлома",
+    "vtoroy": "Быстрое относительное смещение пород вдоль разлома",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "Почему у одного события сотрясение разных участков бывает неодинаковым?",
+    "otvet": "Различаются расстояния до источника и свойства грунта",
+    "vtoroy": "Различаются расстояния до источника и свойства грунта",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "Какую характеристику используют для оценки общего размера землетрясения?",
+    "otvet": "Магнитуду",
+    "vtoroy": "Магнитуду",
+    "istochnik": "https://www.iris.edu/hq/inclass/sequences/earthquake_magnitude_and_intensity"
+  },
+  {
+    "vopros": "Какой процесс часто предшествует внезапному смещению пород?",
+    "otvet": "Накопление напряжения в породах",
+    "vtoroy": "Накопление напряжения в породах",
+    "istochnik": "https://www.usgs.gov/faqs/what-earthquake-and-what-causes-them-happen"
+  },
+  {
+    "vopros": "На схеме E1 окружности показывают распространение волн. Откуда и куда они идут?",
+    "otvet": "От Б в разные стороны",
+    "vtoroy": "От Б в разные стороны",
+    "istochnik": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"
+  }
+]
