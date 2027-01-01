@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "vopros": "1 + □ = 3",
+    "otvet": "2",
+    "vtoroy": "2",
+    "schet": "3-1",
+    "diagram": {
+      "left_circles": 1,
+      "right_circles": 2
+    }
+  },
+  {
+    "id": 2,
+    "vopros": "□ + 2 = 4",
+    "otvet": "2",
+    "vtoroy": "2",
+    "schet": "4-2",
+    "diagram": {
+      "left_circles": 2,
+      "right_circles": 2
+    }
+  },
+  {
+    "id": 3,
+    "vopros": "1 + □ = 4",
+    "otvet": "3",
+    "vtoroy": "3",
+    "schet": "4-1",
+    "diagram": {
+      "left_circles": 1,
+      "right_circles": 3
+    }
+  },
+  {
+    "id": 4,
+    "vopros": "□ + 2 = 5",
+    "otvet": "3",
+    "vtoroy": "3",
+    "schet": "5-2",
+    "diagram": {
+      "left_circles": 3,
+      "right_circles": 2
+    }
+  },
+  {
+    "id": 5,
+    "vopros": "4 + □ = 5",
+    "otvet": "1",
+    "vtoroy": "1",
+    "schet": "5-4",
+    "diagram": {
+      "left_circles": 4,
+      "right_circles": 1
+    }
+  },
+  {
+    "id": 6,
+    "vopros": "5 + □ = 5",
+    "otvet": "0",
+    "vtoroy": "0",
+    "schet": "5-5",
+    "diagram": {
+      "left_circles": 5,
+      "right_circles": 0
+    }
+  },
+  {
+    "id": 7,
+    "vopros": "2 + □ = 6",
+    "otvet": "4",
+    "vtoroy": "4",
+    "schet": "6-2",
+    "diagram": {
+      "left_circles": 2,
+      "right_circles": 4
+    }
+  },
+  {
+    "id": 8,
+    "vopros": "□ + 2 = 7",
+    "otvet": "5",
+    "vtoroy": "5",
+    "schet": "7-2",
+    "diagram": {
+      "left_circles": 5,
+      "right_circles": 2
+    }
+  },
+  {
+    "id": 9,
+    "vopros": "3 + □ = 8",
+    "otvet": "5",
+    "vtoroy": "5",
+    "schet": "8-3",
+    "diagram": {
+      "left_circles": 3,
+      "right_circles": 5
+    }
+  },
+  {
+    "id": 10,
+    "vopros": "□ + 5 = 9",
+    "otvet": "4",
+    "vtoroy": "4",
+    "schet": "9-5",
+    "diagram": {
+      "left_circles": 4,
+      "right_circles": 5
+    }
+  },
+  {
+    "id": 11,
+    "vopros": "6 + □ = 10",
+    "otvet": "4",
+    "vtoroy": "4",
+    "schet": "10-6",
+    "diagram": {
+      "left_circles": 6,
+      "right_circles": 4
+    }
+  },
+  {
+    "id": 12,
+    "vopros": "□ + 2 = 10",
+    "otvet": "8",
+    "vtoroy": "8",
+    "schet": "10-2",
+    "diagram": {
+      "left_circles": 8,
+      "right_circles": 2
+    }
+  },
+  {
+    "id": 13,
+    "vopros": "2 + 3 = 3 + □",
+    "otvet": "2",
+    "vtoroy": "2",
+    "schet": "2+3-3",
+    "diagram": {
+      "left_circles": 2,
+      "right_circles": 3
+    }
+  },
+  {
+    "id": 14,
+    "vopros": "1 + 5 = □ + 1",
+    "otvet": "5",
+    "vtoroy": "5",
+    "schet": "1+5-1",
+    "diagram": {
+      "left_circles": 1,
+      "right_circles": 5
+    }
+  },
+  {
+    "id": 15,
+    "vopros": "3 + 4 = 4 + □",
+    "otvet": "3",
+    "vtoroy": "3",
+    "schet": "3+4-4",
+    "diagram": {
+      "left_circles": 3,
+      "right_circles": 4
+    }
+  },
+  {
+    "id": 16,
+    "vopros": "2 + 6 = □ + 2",
+    "otvet": "6",
+    "vtoroy": "6",
+    "schet": "2+6-2",
+    "diagram": {
+      "left_circles": 2,
+      "right_circles": 6
+    }
+  },
+  {
+    "id": 17,
+    "vopros": "5 + 4 = 4 + □",
+    "otvet": "5",
+    "vtoroy": "5",
+    "schet": "5+4-4",
+    "diagram": {
+      "left_circles": 5,
+      "right_circles": 4
+    }
+  },
+  {
+    "id": 18,
+    "vopros": "7 + 3 = □ + 7",
+    "otvet": "3",
+    "vtoroy": "3",
+    "schet": "7+3-7",
+    "diagram": {
+      "left_circles": 7,
+      "right_circles": 3
+    }
+  }
+]

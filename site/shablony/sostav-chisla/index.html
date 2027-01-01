@@ -31,6 +31,26 @@
 <script type="module" src="../../js/stats.js"></script>
 <script type="module" src="../../js/pwa.js"></script>
 <!-- /head-extras -->
+<style id="sostav025-style">
+#sostav025 .sc025-grid{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 20px}
+#sostav025 .sc025-card{flex:1 1 245px;min-width:0;max-width:420px;box-sizing:border-box;border:2px solid #212121;border-radius:5px;background:#fff;padding:12px}
+#sostav025 .sc025-num{margin:0 0 8px;font-size:15px;font-weight:bold}
+#sostav025 .sc025-dots{display:flex;gap:8px;align-items:stretch;margin:8px 0}
+#sostav025 .sc025-group{flex:1 1 0;min-width:0;box-sizing:border-box;border:1px solid #777;border-radius:5px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;padding:7px;min-height:58px}
+#sostav025 .sc025-group--solid{background:#edf6fb}
+#sostav025 .sc025-group--outline{background:#fff}
+#sostav025 .sc025-dot{display:block;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid #175f83;flex:0 0 18px}
+#sostav025 .sc025-group--solid .sc025-dot{background:#175f83}
+#sostav025 .sc025-group--outline .sc025-dot{background:#fff}
+#sostav025 .sc025-empty{font-size:12px;line-height:1.3;color:#353535}
+#sostav025 .sc025-eq{font-size:clamp(20px,5vw,28px);font-weight:bold;line-height:1.35;margin:10px 0;overflow-wrap:normal}
+#sostav025 details{margin:0;padding:4px 8px;background:#f3f7f9;border:1px solid #738895;border-radius:4px;box-sizing:border-box}
+#sostav025 details summary{cursor:pointer;display:block;min-height:44px;box-sizing:border-box;padding:11px 4px;line-height:22px;font-weight:bold}
+#sostav025 details summary::before{content:"+";display:inline-block;margin-right:8px}
+#sostav025 details[open] summary::before{content:"−"}
+#sostav025 details:not([open])>p{display:none}
+#sostav025 details p{margin:6px 4px 10px;font-size:18px;color:#174b63}
+</style>
 </head>
 <body>
 <header class="top">
@@ -54,6 +74,8 @@
   <p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p>
   <h1>Состав числа: домики и карточки, распечатать</h1>
   <p>Состав числа — это из каких двух чисел оно складывается: 5 — это 1 и 4, 2 и 3. Листы для 5–7 лет и 1 класса. Нажмите на картинку, и лист скачается. Бесплатно и без регистрации.</p>
+
+  <p><a href="#sostav025">Проверь себя на экране: 18 заданий</a>.</p>
 
   <!-- kletki:sostav -->
   <ul class="pics">
@@ -82,6 +104,34 @@
   <!-- /kletki:chisla -->
   <p><a class="btn" href="../../pdf/sostav-chisla/sostav-chisla-vse.pdf" download>Скачать все 8 одним файлом</a></p>
   <p>Для числа 2 отдельный лист не нужен: 2 — это 1 и 1.</p>
+
+  <!-- sostav025:begin -->
+  <section id="sostav025"><h2>Проверь себя на экране</h2><p>Состав числа в 1 классе: считайте кружки в двух группах, называйте пропущенное число и открывайте ответ. Начните с чисел 3–5, затем переходите к 6–10. Все карточки можно решать без спешки.</p>
+  <h3>Числа от 3 до 5</h3><p>Назови число в пустом окошке.</p><div class="sc025-grid">
+  <div class="sc025-card" data-sc025="1"><p class="sc025-num">Задание 1</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">1 + □ = 3</p><details><summary>Показать ответ</summary><p>Ответ: <strong>2</strong>. 1 + 2 = 3.</p></details></div>
+  <div class="sc025-card" data-sc025="2"><p class="sc025-num">Задание 2</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">□ + 2 = 4</p><details><summary>Показать ответ</summary><p>Ответ: <strong>2</strong>. 2 + 2 = 4.</p></details></div>
+  <div class="sc025-card" data-sc025="3"><p class="sc025-num">Задание 3</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">1 + □ = 4</p><details><summary>Показать ответ</summary><p>Ответ: <strong>3</strong>. 1 + 3 = 4.</p></details></div>
+  <div class="sc025-card" data-sc025="4"><p class="sc025-num">Задание 4</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">□ + 2 = 5</p><details><summary>Показать ответ</summary><p>Ответ: <strong>3</strong>. 3 + 2 = 5.</p></details></div>
+  <div class="sc025-card" data-sc025="5"><p class="sc025-num">Задание 5</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span></div></div><p class="sc025-eq">4 + □ = 5</p><details><summary>Показать ответ</summary><p>Ответ: <strong>1</strong>. 4 + 1 = 5.</p></details></div>
+  <div class="sc025-card" data-sc025="6"><p class="sc025-num">Задание 6</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-empty">Нет кружков</span></div></div><p class="sc025-eq">5 + □ = 5</p><details><summary>Показать ответ</summary><p>Ответ: <strong>0</strong>. 5 + 0 = 5.</p></details></div>
+  </div>
+  <h3>Числа от 6 до 10</h3><p>Назови число в пустом окошке.</p><div class="sc025-grid">
+  <div class="sc025-card" data-sc025="7"><p class="sc025-num">Задание 7</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">2 + □ = 6</p><details><summary>Показать ответ</summary><p>Ответ: <strong>4</strong>. 2 + 4 = 6.</p></details></div>
+  <div class="sc025-card" data-sc025="8"><p class="sc025-num">Задание 8</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">□ + 2 = 7</p><details><summary>Показать ответ</summary><p>Ответ: <strong>5</strong>. 5 + 2 = 7.</p></details></div>
+  <div class="sc025-card" data-sc025="9"><p class="sc025-num">Задание 9</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">3 + □ = 8</p><details><summary>Показать ответ</summary><p>Ответ: <strong>5</strong>. 3 + 5 = 8.</p></details></div>
+  <div class="sc025-card" data-sc025="10"><p class="sc025-num">Задание 10</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">□ + 5 = 9</p><details><summary>Показать ответ</summary><p>Ответ: <strong>4</strong>. 4 + 5 = 9.</p></details></div>
+  <div class="sc025-card" data-sc025="11"><p class="sc025-num">Задание 11</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">6 + □ = 10</p><details><summary>Показать ответ</summary><p>Ответ: <strong>4</strong>. 6 + 4 = 10.</p></details></div>
+  <div class="sc025-card" data-sc025="12"><p class="sc025-num">Задание 12</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">□ + 2 = 10</p><details><summary>Показать ответ</summary><p>Ответ: <strong>8</strong>. 8 + 2 = 10.</p></details></div>
+  </div>
+  <h3>Меняем группы местами</h3><p>Мысленно поменяй группы местами. Назови пропущенное число.</p><div class="sc025-grid">
+  <div class="sc025-card" data-sc025="13"><p class="sc025-num">Задание 13</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">2 + 3 = 3 + □</p><details><summary>Показать ответ</summary><p>Ответ: <strong>2</strong>. 2 + 3 = 3 + 2.</p></details></div>
+  <div class="sc025-card" data-sc025="14"><p class="sc025-num">Задание 14</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">1 + 5 = □ + 1</p><details><summary>Показать ответ</summary><p>Ответ: <strong>5</strong>. 1 + 5 = 5 + 1.</p></details></div>
+  <div class="sc025-card" data-sc025="15"><p class="sc025-num">Задание 15</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">3 + 4 = 4 + □</p><details><summary>Показать ответ</summary><p>Ответ: <strong>3</strong>. 3 + 4 = 4 + 3.</p></details></div>
+  <div class="sc025-card" data-sc025="16"><p class="sc025-num">Задание 16</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">2 + 6 = □ + 2</p><details><summary>Показать ответ</summary><p>Ответ: <strong>6</strong>. 2 + 6 = 6 + 2.</p></details></div>
+  <div class="sc025-card" data-sc025="17"><p class="sc025-num">Задание 17</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">5 + 4 = 4 + □</p><details><summary>Показать ответ</summary><p>Ответ: <strong>5</strong>. 5 + 4 = 4 + 5.</p></details></div>
+  <div class="sc025-card" data-sc025="18"><p class="sc025-num">Задание 18</p><div class="sc025-dots" aria-hidden="true"><div class="sc025-group sc025-group--solid"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div><div class="sc025-group sc025-group--outline"><span class="sc025-dot"></span><span class="sc025-dot"></span><span class="sc025-dot"></span></div></div><p class="sc025-eq">7 + 3 = □ + 7</p><details><summary>Показать ответ</summary><p>Ответ: <strong>3</strong>. 7 + 3 = 3 + 7.</p></details></div>
+  </div>
+  </section><!-- sostav025:end -->
 
   <h2>Как выучить состав числа</h2>
   <ol>
