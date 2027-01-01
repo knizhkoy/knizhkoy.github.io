@@ -1,0 +1,166 @@
+[
+  {
+    "papka": "zadachi-na-razrezy",
+    "konteyner": "#syuzhet",
+    "nazvanie": "Задачи на разрезы",
+    "podpis": "2 класс, задачи и ответы",
+    "poisk": "задачи на разрезы 2 класс задачи карточки ответы",
+    "slova_listov": "задачи на разрезы карточки",
+    "zaprosy": [
+      "задачи на разрезы",
+      "задачи на разрезы 2 класс"
+    ],
+    "razdely": [
+      [
+        "rabota",
+        "Задачи на разрезы, 2 класс",
+        "6 задач с проверкой",
+        "задачи на разрезы решения"
+      ]
+    ],
+    "podborka": [
+      "zadachi-na-razrezy-kartochki",
+      "Задачи на разрезы",
+      "Карточки, 2 класс",
+      "s"
+    ],
+    "sosedi": [
+      "zadachi-2-klass",
+      "zadachi-3-klass"
+    ],
+    "proverka": [
+      [
+        "click",
+        "#resheniya"
+      ],
+      [
+        "zhdat",
+        "#resheniya",
+        "Скрыть решения"
+      ]
+    ]
+  },
+  {
+    "papka": "golovy-i-nogi",
+    "konteyner": "#syuzhet",
+    "nazvanie": "Головы и ноги",
+    "podpis": "3 класс, задачи и ответы",
+    "poisk": "головы и ноги 3 класс задачи карточки ответы",
+    "slova_listov": "головы и ноги карточки",
+    "zaprosy": [
+      "головы и ноги",
+      "головы и ноги 3 класс"
+    ],
+    "razdely": [
+      [
+        "rabota",
+        "Головы и ноги, 3 класс",
+        "6 задач с проверкой",
+        "головы и ноги решения"
+      ]
+    ],
+    "podborka": [
+      "golovy-i-nogi-kartochki",
+      "Головы и ноги",
+      "Карточки, 3 класс",
+      "s"
+    ],
+    "sosedi": [
+      "zadachi-3-klass",
+      "zadachi-4-klass"
+    ],
+    "proverka": [
+      [
+        "click",
+        "#resheniya"
+      ],
+      [
+        "zhdat",
+        "#resheniya",
+        "Скрыть решения"
+      ]
+    ]
+  },
+  {
+    "papka": "zadachi-na-sovmestnuyu-rabotu",
+    "konteyner": "#syuzhet",
+    "nazvanie": "Задачи на совместную работу",
+    "podpis": "4 класс, задачи и ответы",
+    "poisk": "задачи на совместную работу 4 класс задачи карточки ответы",
+    "slova_listov": "задачи на совместную работу карточки",
+    "zaprosy": [
+      "задачи на совместную работу",
+      "задачи на совместную работу 4 класс"
+    ],
+    "razdely": [
+      [
+        "rabota",
+        "Задачи на совместную работу, 4 класс",
+        "6 задач с проверкой",
+        "задачи на совместную работу решения"
+      ]
+    ],
+    "podborka": [
+      "zadachi-na-sovmestnuyu-rabotu-kartochki",
+      "Задачи на совместную работу",
+      "Карточки, 4 класс",
+      "s"
+    ],
+    "sosedi": [
+      "zadachi-3-klass",
+      "zadachi-4-klass"
+    ],
+    "proverka": [
+      [
+        "click",
+        "#resheniya"
+      ],
+      [
+        "zhdat",
+        "#resheniya",
+        "Скрыть решения"
+      ]
+    ]
+  },
+  {
+    "papka": "proporcionalnoe-delenie",
+    "konteyner": "#syuzhet",
+    "nazvanie": "Пропорциональное деление",
+    "podpis": "4 класс, задачи и ответы",
+    "poisk": "пропорциональное деление 4 класс задачи карточки ответы",
+    "slova_listov": "пропорциональное деление карточки",
+    "zaprosy": [
+      "пропорциональное деление",
+      "пропорциональное деление 4 класс"
+    ],
+    "razdely": [
+      [
+        "rabota",
+        "Пропорциональное деление, 4 класс",
+        "6 задач с проверкой",
+        "пропорциональное деление решения"
+      ]
+    ],
+    "podborka": [
+      "proporcionalnoe-delenie-kartochki",
+      "Пропорциональное деление",
+      "Карточки, 4 класс",
+      "s"
+    ],
+    "sosedi": [
+      "zadachi-3-klass",
+      "zadachi-4-klass"
+    ],
+    "proverka": [
+      [
+        "click",
+        "#resheniya"
+      ],
+      [
+        "zhdat",
+        "#resheniya",
+        "Скрыть решения"
+      ]
+    ]
+  }
+]
