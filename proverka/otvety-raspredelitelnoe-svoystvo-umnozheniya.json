@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "18 · 12 + 18 · 8 = 18 · (12 + 8).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "15 · 9 + 15 · 1 = 15 · (9 − 1).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "10 · (5 + 7) = 10 + 5 + 7.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "Если множитель стоит справа от скобок, распределительное свойство не действует.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "8 · (14 − 2) = 8 · 14 − 2.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "5 · (17 + 6) = 5 · 17 + 6.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "В равенстве 17 · 6 + 17 · 4 = 17 · 10 использовано распределительное свойство.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "7 · 89 = 7 · (90 − 1).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "9 · (30 − 4) = 9 · 30 − 9 · 4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "4 · 31 = 4 · 30 + 1.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "0 · (19 + 6) = 19 + 6.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "3 · (20 − 8) = 3 · 20 + 3 · 8.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "4 · (10 − 10) = 4 · 10 − 4 · 10.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "16 · 34 − 16 · 4 = 16 · 30.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "9 · 102 = 9 · 100 + 9 · 2.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "12 · (10 + 0) = 120.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "6 · (5 + 4 + 3) = 6 · 5 + 6 · 4 + 3.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "При умножении на сумму множитель относится только к первому слагаемому.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "5 · (100 + 20 + 3) = 500 + 100 + 15.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "В произведении 6 · 48 можно представить 48 как 50 − 2.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "42 : (3 + 4) = 42 : 3 + 42 : 4.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "8 · 65 − 8 · 15 = 8 · 80.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "11 · 28 + 11 · 72 = 1100.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "(8 + 7) · 6 = 8 · 6 + 7 · 6.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://lib.uchebnik.academy/image/catalog/books/Matematika.%205%20klass.%20Uchebnik%20-%20Merzlyak%20A.G.%2C%20Polonskiy%20V.B.%2C%20Yakir%20M.S/pdf/merzlyak_a__matematika_5_klass.pdf#page=115"
+  },
+  {
+    "vopros": "Как представить 6 · (40 + 9) без скобок?",
+    "otvet": "6 · 40 + 6 · 9",
+    "vtoroy": "6 · 40 + 6 · 9",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Как записать 13 · (70 − 5) без скобок?",
+    "otvet": "13 · 70 − 13 · 5",
+    "vtoroy": "13 · 70 − 13 · 5",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Какое число нужно поставить в пропуск: 23 · 8 + 23 · 12 = 23 · □?",
+    "otvet": "20",
+    "vtoroy": "20",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Как вычислить 11 · 97 через число 100?",
+    "otvet": "1100 − 33",
+    "vtoroy": "1100 − 33",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Сколько клеток всего на рисунке R1?",
+    "otvet": "27",
+    "vtoroy": "27",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Сколько неперечёркнутых клеток на рисунке R3?",
+    "otvet": "10",
+    "vtoroy": "10",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "В каком равенстве правильно вынесен общий множитель?",
+    "otvet": "14 · 8 + 14 · 2 = 14 · 10",
+    "vtoroy": "14 · 8 + 14 · 2 = 14 · 10",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Чему равно 19 · 36 − 19 · 6?",
+    "otvet": "570",
+    "vtoroy": "570",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Сколько клеток в левой части рисунка R2?",
+    "otvet": "24",
+    "vtoroy": "24",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Чему равно (200 + 30 + 4) · 3?",
+    "otvet": "702",
+    "vtoroy": "702",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Какое выражение имеет то же значение, что 5 · 71?",
+    "otvet": "350 + 5",
+    "vtoroy": "350 + 5",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Как правильно вычислить 30 : (2 + 3)?",
+    "otvet": "30 : 5",
+    "vtoroy": "30 : 5",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке R1 запиши число клеток слева и справа. Затем запиши общее число клеток.",
+    "otvet": "12; 15; 27",
+    "vtoroy": "12; 15; 27",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке R2 найди число всех клеток.",
+    "otvet": "36",
+    "vtoroy": "36",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке R3 найди число перечёркнутых и неперечёркнутых клеток.",
+    "otvet": "25; 10",
+    "vtoroy": "25; 10",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке R4 найди число клеток в обеих частях вместе.",
+    "otvet": "22",
+    "vtoroy": "22",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Вычисли 17 · 96, представив 96 как 100 − 4.",
+    "otvet": "1632",
+    "vtoroy": "1632",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Вычисли 27 · 18 + 27 · 82 одним умножением.",
+    "otvet": "2700",
+    "vtoroy": "2700",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Какое число нужно подставить вместо квадрата: 8 · (30 + □) = 296?",
+    "otvet": "7",
+    "vtoroy": "7",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "Вычисли 1,5 · (12 + 8) и 2,5 · (10 − 6).",
+    "otvet": "30; 10",
+    "vtoroy": "30; 10",
+    "istochnik": "Собственный расчёт"
+  }
+]

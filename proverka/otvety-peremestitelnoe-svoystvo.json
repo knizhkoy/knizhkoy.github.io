@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "43 + 8 = 8 + 43.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "При перестановке множителей произведение обязательно увеличивается.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Число точек на рисунке M2 можно найти произведением 5 · 4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "4 + 12 = 12 · 4.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "0 + 37 = 37 + 0.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "9 · 6 = 6 · 9.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "29 + 17 = 17 + 28.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Переместительное свойство разрешает при делении всегда менять делимое и делитель местами.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "В равенстве 24 · 3 = 3 · 24 использовали переместительное свойство умножения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Число точек на рисунке M3 равно 2 + 7.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "В сумме 16 + 52 числа 16 и 52 называют множителями.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Когда меняются местами два слагаемых, знак сложения остаётся прежним.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "8 · 0 = 0 · 8.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Если переставить 6 и 19 в сумме 6 + 19, получится 19 + 6.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "7 · 4 = 4 · 8.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Сочетательное свойство меняет порядок двух чисел без изменения группировки.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "На рисунке M4 всего 15 точек, их можно сосчитать по столбцам.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "При вычитании всегда можно переставлять числа, не меняя результата.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "1 · 46 = 46 · 1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "При перестановке слагаемых нужно поменять плюс на минус.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "В равенстве 57 + 13 = 13 + 57 переместили множители.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Число точек на рисунке M1 равно 3 · 6 и 6 · 3.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Если 17 + 34 = 51, то и 34 + 17 = 51.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "10 · 4 = 4 + 10 по переместительному свойству.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Какое выражение получается из 73 + 18 перестановкой слагаемых?",
+    "otvet": "18 + 73",
+    "vtoroy": "18 + 73",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Какое действие допускает перестановку чисел по переместительному свойству?",
+    "otvet": "Умножение",
+    "vtoroy": "Умножение",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Чему равно 8 · 7, если 7 · 8 = 56?",
+    "otvet": "56",
+    "vtoroy": "56",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Что можно записать для числа точек на рисунке M4?",
+    "otvet": "3 · 5",
+    "vtoroy": "3 · 5",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Какая запись выражает переместительное свойство сложения?",
+    "otvet": "a + b = b + a",
+    "vtoroy": "a + b = b + a",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Как называются числа 14 и 23 в выражении 14 · 23?",
+    "otvet": "Множители",
+    "vtoroy": "Множители",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Какой пример показывает, что у вычитания нет переместительного свойства?",
+    "otvet": "9 − 2 и 2 − 9",
+    "vtoroy": "9 − 2 и 2 − 9",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Чему равно число точек на рисунке M2?",
+    "otvet": "20",
+    "vtoroy": "20",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Как изменить 3 · 29, используя переместительное свойство?",
+    "otvet": "29 · 3",
+    "vtoroy": "29 · 3",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Какая запись верна для любых натуральных a и b?",
+    "otvet": "a · b = b · a",
+    "vtoroy": "a · b = b · a",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Что обязательно остаётся неизменным при перестановке двух слагаемых?",
+    "otvet": "Значение суммы",
+    "vtoroy": "Значение суммы",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Как удобнее записать 5 + 87, чтобы начать счёт с большего числа?",
+    "otvet": "87 + 5",
+    "vtoroy": "87 + 5",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000120.htm"
+  },
+  {
+    "vopros": "Впиши пропущенное число: 48 + 17 = 17 + … .",
+    "otvet": "48",
+    "vtoroy": "48",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Известно, что 9 · 7 = 63. Найди 7 · 9.",
+    "otvet": "63",
+    "vtoroy": "63",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "На рисунке M3 запиши число точек в ряду, число рядов и общее количество точек.",
+    "otvet": "7; 2; 14",
+    "vtoroy": "7; 2; 14",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Впиши пропуски: 32 · 4 = … · 32 = … .",
+    "otvet": "4; 128",
+    "vtoroy": "4; 128",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Впиши пропуски: 0 + 68 = … + 0 = … .",
+    "otvet": "68; 68",
+    "vtoroy": "68; 68",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Сложи 9 и 76, начав счёт с большего числа. Запиши первое слагаемое новой записи и сумму.",
+    "otvet": "76; 85",
+    "vtoroy": "76; 85",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "На рисунке M1 запиши число столбцов, число точек в каждом столбце и общее количество точек.",
+    "otvet": "6; 3; 18",
+    "vtoroy": "6; 3; 18",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Найди значение произведения 25 · 6, поменяв множители местами. Запиши первый множитель новой записи и результат.",
+    "otvet": "6; 150",
+    "vtoroy": "6; 150",
+    "istochnik": "Собственный точный расчёт"
+  }
+]

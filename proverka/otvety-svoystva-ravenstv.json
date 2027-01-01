@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Запись 24 : 3 = 5 + 3 – верное равенство.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "В равенстве 8 + 4 = 13 обе части имеют одно значение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Если 17 = 9 + 8, то 9 + 8 = 17.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Из a = b и b = c следует a = c.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Из 21 = 7 · 3 можно получить 21 + 2 = 7 · 3 + 4.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из 12 = 18 − 6 следует 12 − 7 = 18 − 6 − 7.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Если a = b, то a − 4 = b + 4.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из 4 · 9 = 36 можно получить (4 · 9) · 2 = 36 · 3.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Если a = b, то −3a = −3b.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Из 15 = 3 · 5 следует 15 : 3 = 3 · 5.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из −42 = −6 · 7 следует (−42) : (−7) = (−6 · 7) : (−7).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Верное равенство можно разделить с обеих сторон на 0.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Если a = b, то 0 · a = 0 · b.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из 0 · 4 = 0 · 9 можно заключить, что 4 = 9.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Прибавив 6 к обеим частям x − 6 = 10, получим x = 16.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из уравнения x + 5 = 12 получится равносильное уравнение x = 12 + 5.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из 6x = 18 получится x = 3 при делении обеих частей на 6.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Уравнения x = 4 и 0 · x = 0 · 4 имеют одни и те же корни.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Если обе части уравнения умножить на 0, новые корни могут появиться.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Если x = 5, то x + 8 = 12.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Числовое равенство 2,4 + 0,6 = 3 остаётся верным после умножения обеих частей на 5.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Если к обеим частям −7 = −10 + 3 прибавить −2, значения станут разными.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Если 1/2 = 2/4, то после деления обеих частей на 2 получим 1/4 = 1/4.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "При перестановке частей верного равенства знак «=» нужно заменить на другой.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Какое числовое равенство верно?",
+    "otvet": "14 : 2 = 3 + 4",
+    "vtoroy": "14 : 2 = 3 + 4",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Как называется выражение 9 − 5 в записи 3 + 1 = 9 − 5?",
+    "otvet": "Правая часть",
+    "vtoroy": "Правая часть",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Если a = b, какой вывод верен?",
+    "otvet": "b = a",
+    "vtoroy": "b = a",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "Из 25 − 8 = 17 получили (25 − 8) + 6 = 17 + 6. Какое свойство применили?",
+    "otvet": "Прибавили 6 к обеим частям",
+    "vtoroy": "Прибавили 6 к обеим частям",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из 8 = 2 · 4 нужно получить равенство с обеими частями, уменьшенными на 3. Какая запись подходит?",
+    "otvet": "8 − 3 = 2 · 4 − 3",
+    "vtoroy": "8 − 3 = 2 · 4 − 3",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Какое действие с обеими частями верного равенства не определено?",
+    "otvet": "Разделить на 0",
+    "vtoroy": "Разделить на 0",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Каким числом надо умножить правую часть 9 = 18 : 2, если левую умножили на −4?",
+    "otvet": "−4",
+    "vtoroy": "−4",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Что получится при делении обеих частей 56 = 7 · 8 на 7?",
+    "otvet": "8 = 8",
+    "vtoroy": "8 = 8",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Что можно заключить из 0 · a = 0 · b?",
+    "otvet": "Связь a и b не установлена",
+    "vtoroy": "Связь a и b не установлена",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Что надо вычесть из обеих частей x + 9 = 22, чтобы слева осталось x?",
+    "otvet": "9",
+    "vtoroy": "9",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Какое уравнение получится из 4x = −28 после деления обеих частей на 4?",
+    "otvet": "x = −7",
+    "vtoroy": "x = −7",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Даны равенства a = 13 и b = 13. Какой вывод обязательно верен?",
+    "otvet": "a = b",
+    "vtoroy": "a = b",
+    "istochnik": "https://www.tstu.ru/book/elib/pdf/2015/stepan-t.pdf#page=44"
+  },
+  {
+    "vopros": "К обеим частям 19 − 7 = 12 прибавь 8. Запиши новые значения частей.",
+    "otvet": "20; 20",
+    "vtoroy": "20; 20",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Из обеих частей 35 = 5 · 7 вычти 13. Запиши новые значения.",
+    "otvet": "22; 22",
+    "vtoroy": "22; 22",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Умножь обе части равенства −6 = 2 − 8 на −5. Запиши значения.",
+    "otvet": "30; 30",
+    "vtoroy": "30; 30",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Обе части 18 = 3 · 6 раздели на −4. Запиши новые значения.",
+    "otvet": "-9/2; -9/2",
+    "vtoroy": "-9/2; -9/2",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Заполни пропуск в верном равенстве 7/8 + □ = 7/8 + 3/5.",
+    "otvet": "3/5",
+    "vtoroy": "3/5",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Заполни пропуск в равенстве 3,6 · □ = 3,6 · (−2,5).",
+    "otvet": "-5/2",
+    "vtoroy": "-5/2",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Реши x − 14 = −6: прибавь к обеим частям одно и то же число. Запиши это число и корень.",
+    "otvet": "14; 8",
+    "vtoroy": "14; 8",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  },
+  {
+    "vopros": "Реши −8x = 28 делением обеих частей на одно и то же число. Запиши делитель и корень.",
+    "otvet": "-8; -7/2",
+    "vtoroy": "-8; -7/2",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000107.htm"
+  }
+]

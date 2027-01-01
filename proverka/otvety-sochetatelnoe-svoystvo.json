@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Сочетательное свойство позволяет по-разному группировать три слагаемых.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://files.lbz.ru/authors/matematika/6/peterson-mat-2-2-s3-24.pdf#page=21"
+  },
+  {
+    "vopros": "(28 + 7) + 13 = 28 + (7 + 13).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(36 − 12) − 6 = 36 − (12 − 6).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Сочетательное свойство само по себе означает перестановку двух чисел.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "(9 · 4) · 25 = 9 · (4 · 25).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Для вычитания можно всегда переносить скобки, как при сложении.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(57 + 6) + 4 = 57 + (6 + 4).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(72 : 6) : 2 = 72 : (6 : 2).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "13 · (5 · 2) = (13 · 5) · 2.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "При сложении трёх чисел перенос скобок обязательно меняет сумму.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://files.lbz.ru/authors/matematika/6/peterson-mat-2-2-s3-24.pdf#page=21"
+  },
+  {
+    "vopros": "(8 · 25) · 0 = 8 · (25 · 0).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(29 + 11) + 8 = 29 + (11 + 9).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "В выражении 16 + (9 + 1) удобно сначала получить 10.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://files.lbz.ru/authors/matematika/6/peterson-mat-2-2-s3-24.pdf#page=21"
+  },
+  {
+    "vopros": "Сложение, как и умножение, обладает сочетательным свойством.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Равенство 7 + 3 = 3 + 7 показывает только сочетательное свойство.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "(120 : 10) : 2 = 120 : (10 : 2).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(125 · 2) · 4 = 125 · (2 · 4).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(44 + 19) + 1 = 44 + (19 + 1).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(31 + 8) + 2 = 31 + (8 + 3).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Чтобы проверить, что деление не всегда сочетательное, достаточно привести пример с разными результатами.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(14 · 3) · 5 = 14 · (3 · 6).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "(20 − 4) − 2 = 20 − (4 − 2).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "В примере 25 · (4 · 7) удобно сначала умножить 25 на 4, если изменить только группировку.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "В выражении 7 + (2 · 3) можно сразу заменить скобки на (7 + 2) · 3 по сочетательному свойству.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Где применено только сочетательное свойство сложения?",
+    "otvet": "(12 + 8) + 6 = 12 + (8 + 6)",
+    "vtoroy": "(12 + 8) + 6 = 12 + (8 + 6)",
+    "istochnik": "https://files.lbz.ru/authors/matematika/6/peterson-mat-2-2-s3-24.pdf#page=21"
+  },
+  {
+    "vopros": "Как сгруппировать 52 + 8 + 17, не меняя мест чисел, чтобы первым получить круглое число?",
+    "otvet": "(52 + 8) + 17",
+    "vtoroy": "(52 + 8) + 17",
+    "istochnik": "https://files.lbz.ru/authors/matematika/6/peterson-mat-2-2-s3-24.pdf#page=21"
+  },
+  {
+    "vopros": "Как записать сочетательное свойство умножения?",
+    "otvet": "(a · b) · c = a · (b · c)",
+    "vtoroy": "(a · b) · c = a · (b · c)",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Какое действие НЕ обладает сочетательным свойством?",
+    "otvet": "Вычитание натуральных чисел",
+    "vtoroy": "Вычитание натуральных чисел",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Какой результат у 16 · (5 · 2)?",
+    "otvet": "160",
+    "vtoroy": "160",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Какое свойство нужно для перехода от 26 + 14 к 14 + 26?",
+    "otvet": "Переместительное сложения",
+    "vtoroy": "Переместительное сложения",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Сколько равно 73 + (8 + 2)?",
+    "otvet": "83",
+    "vtoroy": "83",
+    "istochnik": "https://files.lbz.ru/authors/matematika/6/peterson-mat-2-2-s3-24.pdf#page=21"
+  },
+  {
+    "vopros": "Какими числами удобно начать вычисление 6 · 25 · 4, не переставляя их?",
+    "otvet": "25 и 4",
+    "vtoroy": "25 и 4",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Какой результат у (84 : 7) : 2?",
+    "otvet": "6",
+    "vtoroy": "6",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Какое выражение равно (18 + 3) + 7 по сочетательному свойству без перестановки?",
+    "otvet": "18 + (3 + 7)",
+    "vtoroy": "18 + (3 + 7)",
+    "istochnik": "https://files.lbz.ru/authors/matematika/6/peterson-mat-2-2-s3-24.pdf#page=21"
+  },
+  {
+    "vopros": "Где перенос скобок не изменит результат для любых натуральных a, b, c?",
+    "otvet": "(a + b) + c",
+    "vtoroy": "(a + b) + c",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Какое равенство неверно?",
+    "otvet": "(48 : 8) : 2 = 48 : (8 : 2)",
+    "vtoroy": "(48 : 8) : 2 = 48 : (8 : 2)",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Вычисли 68 + (9 + 1). Запиши сумму в скобках и общий результат.",
+    "otvet": "10; 78",
+    "vtoroy": "10; 78",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Вычисли (37 + 63) + 29. Запиши сумму в скобках и общий результат.",
+    "otvet": "100; 129",
+    "vtoroy": "100; 129",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Сгруппируй два последних множителя в 17 · 5 · 2. Запиши их произведение и общий результат.",
+    "otvet": "10; 170",
+    "vtoroy": "10; 170",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Сгруппируй два первых множителя в 25 · 4 · 17. Запиши их произведение и общий результат.",
+    "otvet": "100; 1700",
+    "vtoroy": "100; 1700",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Перенеси скобки в (148 + 12) + 38, чтобы сначала сложить два последних числа. Запиши их сумму и общий результат.",
+    "otvet": "50; 198",
+    "vtoroy": "50; 198",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Перенеси скобки в 125 · (8 · 3), чтобы сначала умножить два первых числа. Запиши их произведение и общий результат.",
+    "otvet": "1000; 3000",
+    "vtoroy": "1000; 3000",
+    "istochnik": "https://files.sch2000.ru/pdf/for-teachers/Metodichka_matem_3kl.pdf#page=175"
+  },
+  {
+    "vopros": "Сравни (56 − 21) − 7 и 56 − (21 − 7). Запиши оба результата слева направо.",
+    "otvet": "28; 42",
+    "vtoroy": "28; 42",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  },
+  {
+    "vopros": "Сравни (96 : 12) : 2 и 96 : (12 : 2). Запиши оба результата слева направо.",
+    "otvet": "4; 16",
+    "vtoroy": "4; 16",
+    "istochnik": "https://ru.djvu.online/file/EHvA91kwJbuaW"
+  }
+]
