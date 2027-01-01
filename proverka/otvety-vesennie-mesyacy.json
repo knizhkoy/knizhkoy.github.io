@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Весенние месяцы по порядку – март, апрель, май.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "31 марта – последний день марта.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Апрель имеет 31 день.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Май – второй месяц весны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "Перед мартом идёт февраль.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "После апреля наступает июнь.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Сумма дней марта и апреля равна 60.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "В марте столько же дней, сколько в мае.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Апрель – четвёртый месяц календарного года.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "После 30 апреля наступает 1 мая.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "В високосном году в мае бывает 32 дня.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "В мае на два дня больше, чем в апреле.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Календарная весна в России заканчивается 31 мая.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "Март и май вместе содержат 62 дня.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Дату первого дня мая можно изменить, если стало холодно.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/seasonal-specifics-spring"
+  },
+  {
+    "vopros": "Календарная весна в России начинается 20 марта.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "В обычном и високосном году календарная весна имеет одинаковую длину.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "В апреле есть 31 апреля.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Весной идут четыре полных календарных месяца.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "В марте, апреле и мае вместе ровно 92 дня.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Если в марте лежит снег, по календарю в России ещё зима.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/seasonal-specifics-spring"
+  },
+  {
+    "vopros": "1 июня – день после 31 мая.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Вторая половина мая тоже относится к календарной весне в России.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "Одинаковая дата начала календарной весны означает одинаковую погоду во всех краях России.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/seasonal-specifics-spring"
+  },
+  {
+    "vopros": "Как назвать весенние месяцы по порядку?",
+    "otvet": "Март, апрель, май",
+    "vtoroy": "Март, апрель, май",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "Сколько дней в апреле?",
+    "otvet": "30",
+    "vtoroy": "30",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Какой месяц идёт между февралем и апрелем?",
+    "otvet": "Март",
+    "vtoroy": "Март",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Что наступает после 31 мая?",
+    "otvet": "1 июня",
+    "vtoroy": "1 июня",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Какие два весенних месяца имеют по 31 дню?",
+    "otvet": "Март и май",
+    "vtoroy": "Март и май",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Сколько дней в марте и апреле вместе?",
+    "otvet": "61",
+    "vtoroy": "61",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Сколько дней в календарной весне?",
+    "otvet": "92",
+    "vtoroy": "92",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Какой номер у мая в календарном году?",
+    "otvet": "5",
+    "vtoroy": "5",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Чему равна разница между числом дней в марте и апреле?",
+    "otvet": "1 день",
+    "vtoroy": "1 день",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "С какого события начинается астрономическая весна в Северном полушарии?",
+    "otvet": "Весеннее равноденствие",
+    "vtoroy": "Весеннее равноденствие",
+    "istochnik": "https://www.weather.gov/phi/nwrfaq"
+  },
+  {
+    "vopros": "Какой месяц получает дополнительный день в високосном году?",
+    "otvet": "Февраль",
+    "vtoroy": "Февраль",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=13"
+  },
+  {
+    "vopros": "Какой вывод верен, если 1 марта на земле снег?",
+    "otvet": "Календарная весна уже началась",
+    "vtoroy": "Календарная весна уже началась",
+    "istochnik": "https://meteoinfo.ru/seasonal-specifics-spring"
+  }
+]

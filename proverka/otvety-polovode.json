@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Кратковременный подъём после неожиданного ливня может быть паводком.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Половодье на некоторых горных реках связано с летним таянием снега и ледников.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Наводнение всегда бывает только весной.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "По графику P1 в октябре уровень равен 4 м.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "На графике P1 по вертикали указана температура воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Высокая вода может выйти за границы русла и затопить пойму.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/49"
+  },
+  {
+    "vopros": "Из года в год высота половодья может меняться.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "График уровня реки показывает, как меняется её уровень со временем.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Половодье бывает только зимой.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Паводок может повториться несколько раз за год.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://35.mchs.gov.ru/deyatelnost/press-centr/novosti/4430928"
+  },
+  {
+    "vopros": "Вся вода от тающего снега обязательно поступает прямо в реку.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Чтобы изучить половодье, школьник должен самостоятельно измерить глубину разлившейся реки.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://24.mchs.gov.ru/deyatelnost/press-centr/novosti/4407003"
+  },
+  {
+    "vopros": "Во время разлива ребёнку безопасно идти одному к краю воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://24.mchs.gov.ru/deyatelnost/press-centr/novosti/4407003"
+  },
+  {
+    "vopros": "Меженью называют период высокой воды при половодье.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "На условном графике P1 самый высокий уровень показан весной.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Без ущерба обычный разлив реки не обязательно является наводнением.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Половодье – ежегодно повторяющийся сезонный подъём воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Половодье и межень обозначают один и тот же период.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Сильный ливень может вызвать паводок.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Во время снеготаяния часть воды может попасть в реку.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Все реки России имеют половодье в одном и том же месяце.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "По графику P1 в апреле и мае уровень одинаковый.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Наводнение обязательно происходит при каждом половодье.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://35.mchs.gov.ru/deyatelnost/press-centr/novosti/4430928"
+  },
+  {
+    "vopros": "Половодье всегда длится ровно один день.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Как называется высокий подъём воды в реке, который повторяется из года в год в определённый сезон?",
+    "otvet": "Половодье",
+    "vtoroy": "Половодье",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Почему на многих равнинных реках России весной повышается уровень?",
+    "otvet": "От таяния снега",
+    "vtoroy": "От таяния снега",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "На реке после сильного дождя вода быстро поднялась, а затем убыла. Как называется такой нерегулярный подъём?",
+    "otvet": "Паводок",
+    "vtoroy": "Паводок",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Как называется значительное затопление местности, причинившее ущерб?",
+    "otvet": "Наводнение",
+    "vtoroy": "Наводнение",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Как называется низкая часть речной долины, которую заливает при разливе?",
+    "otvet": "Пойма",
+    "vtoroy": "Пойма",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/49"
+  },
+  {
+    "vopros": "Что может вызвать летнее половодье некоторых горных рек?",
+    "otvet": "Таяние снега и ледников",
+    "vtoroy": "Таяние снега и ледников",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Как называется устойчивый период низкого уровня воды?",
+    "otvet": "Межень",
+    "vtoroy": "Межень",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "В каком месяце по графику P1 уровень поднялся до 3 м?",
+    "otvet": "Октябрь",
+    "vtoroy": "Октябрь",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Какой промежуток графика P1 показывает два подряд месяца с самым высоким уровнем?",
+    "otvet": "Апрель и май",
+    "vtoroy": "Апрель и май",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Если широкий весенний подъём на графике P1 повторяется ежегодно, как его называют?",
+    "otvet": "Половодье",
+    "vtoroy": "Половодье",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  },
+  {
+    "vopros": "Как безопаснее изучить реку во время половодья?",
+    "otvet": "Рассмотреть учебную схему",
+    "vtoroy": "Рассмотреть учебную схему",
+    "istochnik": "https://24.mchs.gov.ru/deyatelnost/press-centr/novosti/4407003"
+  },
+  {
+    "vopros": "Как изменяется уровень воды после окончания большого притока талых вод, если нового притока нет?",
+    "otvet": "Постепенно снижается",
+    "vtoroy": "Постепенно снижается",
+    "istochnik": "https://gis.krasn.ru/blog/freshet/terms"
+  }
+]
