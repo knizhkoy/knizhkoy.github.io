@@ -1,0 +1,32 @@
+
+#kksverdl .kksverdl-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#kksverdl .kksverdl-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#kksverdl button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#kksverdl .kksverdl-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#kksverdl .kksverdl-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#kksverdl .kksverdl-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#kksverdl .kksverdl-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#kksverdl .kksverdl-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#kksverdl .kksverdl-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#kksverdl .kksverdl-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#kksverdl textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#kksverdl [hidden] {display:none !important;}
+#kksverdl .kksverdl-question p[data-vopros] {font-weight:700;}
+#kksverdl .kksverdl-question details {margin-top:10px;}
+.article details.kksverdl-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#kksverdl .kksverdl-answer:not([open]) > :not(summary) {display:none;}
+#kksverdl #kksverdl-reset, #kksverdl #kksverdl-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#kksverdl .kksverdl-reading .btn {min-height:44px;}
+#kksverdl .sk-shirokaya {overflow:auto;max-width:100%;}
+#kksverdl .sk-shirokaya table {min-width:520px;word-break:normal;}
+#kksverdl ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#kksverdl ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#kksverdl ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#kksverdl ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#kksverdl .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#kksverdl .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#kksverdl .sk-shirokaya table td {overflow-wrap:break-word;}
+#kksverdl .kksverdl-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#kksverdl ul.pics.tituly li a span, #kksverdl ul.pics.tituly li a::after {display:block;margin-top:5px;}
