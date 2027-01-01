@@ -1,0 +1,40 @@
+[
+  {
+    "papka": "raskraski-lesnye-zveri",
+    "konteyner": "#raskrleszveri",
+    "nazvanie": "Раскраски лесные звери",
+    "podpis": "4 сценки на А4",
+    "poisk": "раскраски лесные звери заяц лиса медведь ежик а4 pdf",
+    "slova_listov": "лесные звери заяц лиса медведь ёжик поляна раскраска",
+    "zaprosy": [
+      "раскраски лесные звери",
+      "раскраски животные леса"
+    ],
+    "razdely": [
+      [
+        "listy",
+        "Раскраски лесные звери",
+        "4 листа А4 для печати",
+        "раскраски лесные звери"
+      ]
+    ],
+    "podborka": [
+      "raskraski-lesnye-zveri-zayac",
+      "Зайчик на поляне",
+      "готовый лист А4 для печати",
+      "s"
+    ],
+    "sosedi": [
+      "raskraski",
+      "legkie-risunki",
+      "vyrezalki"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#raskrleszveri",
+        "Зайчик на поляне"
+      ]
+    ]
+  }
+]

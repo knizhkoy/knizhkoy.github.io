@@ -1,0 +1,40 @@
+[
+  {
+    "papka": "raskraski-transport",
+    "konteyner": "#raskrtransport",
+    "nazvanie": "Раскраски транспорт",
+    "podpis": "4 сценки на А4",
+    "poisk": "раскраски транспорт машина поезд корабль самолет а4 pdf",
+    "slova_listov": "транспорт машина поезд корабль самолёт колёса раскраска",
+    "zaprosy": [
+      "раскраски транспорт",
+      "раскраски машины а4"
+    ],
+    "razdely": [
+      [
+        "listy",
+        "Раскраски транспорт",
+        "4 листа А4 для печати",
+        "раскраски транспорт"
+      ]
+    ],
+    "podborka": [
+      "raskraski-transport-mashina",
+      "Легковая машина",
+      "готовый лист А4 для печати",
+      "s"
+    ],
+    "sosedi": [
+      "raskraski",
+      "legkie-risunki",
+      "vyrezalki"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#raskrtransport",
+        "Легковая машина"
+      ]
+    ]
+  }
+]
