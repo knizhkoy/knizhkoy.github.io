@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Если y = 5x при x > 0, отношение y : x равно 5.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Если xy = 18 при положительных x и y, величины обратно пропорциональны.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При прямой пропорциональности увеличение x в 3 раза уменьшает y в 3 раза.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Площадь квадрата прямо пропорциональна длине его стороны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При неизменной цене за килограмм стоимость покупки прямо пропорциональна её массе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000090.htm"
+  },
+  {
+    "vopros": "Если x > 0, y > 0 и y = x + 4, величины прямо пропорциональны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Для одного маршрута без остановок время в пути обратно пропорционально постоянной скорости движения.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000090.htm"
+  },
+  {
+    "vopros": "Если x = 2, 4, 8 и y = 12, 6, 3, произведения равны 24.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Если произведение xy постоянно и положительно, обе положительные величины всегда увеличиваются одновременно.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "В таблице x = 1, 2, 3 и y = 7, 14, 21 постоянное отношение y : x равно 7.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При фиксированном периметре прямоугольника его длина и ширина обратно пропорциональны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Любые две величины, которые растут вместе, прямо пропорциональны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Если y = 30 : x при x > 0, то при x = 5 получим y = 6.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При постоянной площади прямоугольника положительные длина и ширина обратно пропорциональны.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Если при x = 3 значение y = 9, а при x = 6 значение y = 14, пары подходят для прямой пропорциональности.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При y = 1,5x для x = 4 значение y равно 6.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Если xy = 45, при x = 9 получим y = 5.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При x = 0 можно вычислить значение 12 : x.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При увеличении положительной величины x в 4 раза значение 32 : x уменьшается в 4 раза.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Стоимость доставки, равная 100 руб. плюс 20 руб. за каждый километр, прямо пропорциональна расстоянию.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Для прямой пропорциональности y = 6x значение y при x = 3 равно 2.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Таблица x = 1, 2, 4 и y = 8, 4, 2 согласуется с обратной пропорциональностью.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "В прямой пропорциональности y = 2,5x при x = 2 значение y равно 6.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Если y = 24 : x, то при переходе x от 3 к 6 значение y тоже удваивается.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Какой формулой задана прямая пропорциональность при x > 0?",
+    "otvet": "y = 6x",
+    "vtoroy": "y = 6x",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Какой формулой задана обратная пропорциональность при x > 0?",
+    "otvet": "y = 35 : x",
+    "vtoroy": "y = 35 : x",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Известно, что y прямо пропорционально x и при x = 4 значение y = 10. Найди y при x = 8.",
+    "otvet": "20",
+    "vtoroy": "20",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "В обратной пропорциональности при x = 3 значение y = 16. Чему равно y при x = 6?",
+    "otvet": "8",
+    "vtoroy": "8",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Какую величину сохраняет равномерно движущийся велосипедист на одном и том же маршруте без остановок при разных скоростях?",
+    "otvet": "Расстояние",
+    "vtoroy": "Расстояние",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000090.htm"
+  },
+  {
+    "vopros": "Какая пара величин прямо пропорциональна?",
+    "otvet": "Число одинаковых изделий и их общая масса",
+    "vtoroy": "Число одинаковых изделий и их общая масса",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Какое постоянное отношение y : x у пар (2; 7), (4; 14), (6; 21)?",
+    "otvet": "3,5",
+    "vtoroy": "3,5",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "В таблице x = 4, 5, 10 и y = 15, 12, 6. Чему равно произведение xy?",
+    "otvet": "60",
+    "vtoroy": "60",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Какая пара величин не является ни прямо, ни обратно пропорциональной?",
+    "otvet": "Длина стороны квадрата и его площадь",
+    "vtoroy": "Длина стороны квадрата и его площадь",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Чему равно y при x = 8 в формуле y = 2,25x?",
+    "otvet": "18",
+    "vtoroy": "18",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Какой признак позволяет опровергнуть прямую пропорциональность двух положительных величин?",
+    "otvet": "Отношения y : x двух пар различны",
+    "vtoroy": "Отношения y : x двух пар различны",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Как изменится время на работу при втрое большем числе одинаково производительных работников, если объём работы и производительность каждого неизменны?",
+    "otvet": "Уменьшится в 3 раза",
+    "vtoroy": "Уменьшится в 3 раза",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При прямой пропорциональности x = 4 соответствует y = 14. Найди y при x = 6 и x = 10.",
+    "otvet": "21; 35",
+    "vtoroy": "21; 35",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При обратной пропорциональности x = 8 соответствует y = 9. Найди y при x = 6 и x = 18.",
+    "otvet": "12; 4",
+    "vtoroy": "12; 4",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Масса 6 одинаковых плиток – 4,5 кг. Какова масса одной плитки и масса 10 плиток?",
+    "otvet": "0,75; 7,5",
+    "vtoroy": "0,75; 7,5",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Прямоугольник площадью 84 см². Найди ширину при длине 7 см и при длине 12 см.",
+    "otvet": "12; 7",
+    "vtoroy": "12; 7",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Формула y = 0,8x. Найди y при x = 15 и x при y = 18.",
+    "otvet": "12; 22,5",
+    "vtoroy": "12; 22,5",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "Формула y = 63 : x, x > 0. Найди y при x = 14 и x при y = 3,5.",
+    "otvet": "4,5; 18",
+    "vtoroy": "4,5; 18",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "При постоянной скорости 12 км/ч велосипедист ехал 2,5 ч без остановок. Найди длину пути и время поездки по тому же пути со скоростью 15 км/ч.",
+    "otvet": "30; 2",
+    "vtoroy": "30; 2",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  },
+  {
+    "vopros": "В таблице прямой пропорциональности x = 2,5 соответствует y = 15. Найди коэффициент k и y при x = 1,75.",
+    "otvet": "6; 10,5",
+    "vtoroy": "6; 10,5",
+    "istochnik": "https://education320.com/files/math/6-klass-matematika-merzlyak-2014-rus.pdf#page=176"
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Средняя линия соединяет середины двух сторон треугольника.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Средняя линия треугольника всегда выходит из вершины.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Если BC = 28 см, а MN – параллельная ей средняя линия, то MN = 14 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "В любом треугольнике ровно две средние линии.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "В T1 точка M – середина AB.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Если средняя линия равна 6 см, параллельная сторона равна 3 см.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Средняя линия параллельна третьей стороне.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Любой отрезок, параллельный стороне треугольника, является средней линией.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Периметр треугольника из трёх средних линий вдвое меньше исходного.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Вычисляя среднюю линию по параллельной стороне, нужно умножить длину стороны на 2.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "На T3 MN соединяет вершину и середину стороны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Если MN = 9,5 см – средняя линия, то параллельная ей сторона 19 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Средняя линия, соединяющая середины AB и AC, параллельна стороне BC.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Площадь треугольника из трёх средних линий равна половине исходной площади.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Три средние линии образуют треугольник, подобный исходному.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "На T4 средние линии MN и MP параллельны друг другу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Если через середину AB провести прямую параллельно BC, то она проходит через середину AC.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Если средняя линия соединяет середины AB и AC, она лежит на стороне AB.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Если BC = 2x и MN – параллельная ей средняя линия, то MN = x.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Средняя линия треугольника всегда равна длине третьей стороны.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Если исходная площадь равна 72 см², отсекаемый средней линией треугольник имеет площадь 18 см².",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "На T4 точки A, B и C являются серединами сторон исходного треугольника.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "При исходном периметре 52 см периметр треугольника из трёх средних линий равен 26 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Средние линии треугольника со сторонами 10, 12, 16 см имеют длины 5, 6, 7 см.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Что соединяет средняя линия треугольника?",
+    "otvet": "Середины двух сторон",
+    "vtoroy": "Середины двух сторон",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "AB = 30 см. Чему равна средняя линия, параллельная AB?",
+    "otvet": "15 см",
+    "vtoroy": "15 см",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Какую сторону не пересекает средняя линия MN на T1?",
+    "otvet": "BC",
+    "vtoroy": "BC",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Средняя линия равна 12 см. Какова длина параллельной ей стороны?",
+    "otvet": "24 см",
+    "vtoroy": "24 см",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Сколько средних линий можно провести в разностороннем треугольнике?",
+    "otvet": "Три",
+    "vtoroy": "Три",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "У исходного треугольника периметр 38 см. Найди периметр треугольника из его средних линий.",
+    "otvet": "19 см",
+    "vtoroy": "19 см",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Чем средняя линия отличается от медианы?",
+    "otvet": "Она соединяет две середины",
+    "vtoroy": "Она соединяет две середины",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Сторона, параллельная средней линии, равна 7,4 см. Чему равна средняя линия?",
+    "otvet": "3,7 см",
+    "vtoroy": "3,7 см",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Площадь треугольника 60 см². Чему равна площадь треугольника, образованного тремя средними линиями?",
+    "otvet": "15 см²",
+    "vtoroy": "15 см²",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "На T4 какая средняя линия параллельна стороне AC?",
+    "otvet": "MP",
+    "vtoroy": "MP",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Через середину AB проведена прямая параллельно AC. В какой точке она пересекает BC?",
+    "otvet": "В середине BC",
+    "vtoroy": "В середине BC",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "Каково отношение длины средней линии к длине параллельной ей стороны?",
+    "otvet": "1 : 2",
+    "vtoroy": "1 : 2",
+    "istochnik": "https://djvu.online/file/d8fj2RT2dnEaH"
+  },
+  {
+    "vopros": "На T1 M и N – середины AB и AC. BC = 14 см. Найди MN.",
+    "otvet": "7",
+    "vtoroy": "7",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  },
+  {
+    "vopros": "На T2 M и N – середины AB и AC. MN = 13 см. Найди BC.",
+    "otvet": "26",
+    "vtoroy": "26",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  },
+  {
+    "vopros": "На T3 угол A прямой. AB = 18 см, AC = 24 см. M и N – середины этих сторон. Найди гипотенузу BC и среднюю линию MN.",
+    "otvet": "30; 15",
+    "vtoroy": "30; 15",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  },
+  {
+    "vopros": "На T4 M, N, P – середины сторон AB, AC, BC. AB = 13 см, AC = 15 см, BC = 14 см. Найди периметр MNP.",
+    "otvet": "21",
+    "vtoroy": "21",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  },
+  {
+    "vopros": "На T5 M – середина AB, через неё проведена прямая параллельно BC; N – точка пересечения с AC. AC = 12 см, BC = 20 см. Найди AN и MN.",
+    "otvet": "6; 10",
+    "vtoroy": "6; 10",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  },
+  {
+    "vopros": "На T6 M и N – середины AB и AC, угол ABC равен 45°. Найди угол AMN.",
+    "otvet": "45",
+    "vtoroy": "45",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  },
+  {
+    "vopros": "На T7 M и N – середины AB и AC. Площадь ABC равна 120 см². Найди площадь AMN и площадь трапеции MBCN.",
+    "otvet": "30; 90",
+    "vtoroy": "30; 90",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  },
+  {
+    "vopros": "На T8 M и N – середины AB и AC. MN = (x + 4) см, BC = (3x + 1) см. Найди x, MN и BC.",
+    "otvet": "7; 11; 22",
+    "vtoroy": "7; 11; 22",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=80"
+  }
+]

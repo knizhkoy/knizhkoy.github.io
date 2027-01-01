@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Число −18 можно записать в виде дроби −18/1.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Нуль не входит в множество рациональных чисел.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число 0,27 рациональное.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Дробная запись 5/0 задаёт рациональное число.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Каждое рациональное число обязательно целое.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число −4/13 рациональное.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число 0,(7) рациональное.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Запись 0,282828… с бесконечным повторением 28 можно сократить до 0,28 без изменения числа.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Дробь 10/24 можно сократить до 5/12.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "У несократимой дроби 3/14 есть конечная десятичная запись.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число 7/40 можно записать как конечную десятичную дробь.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число −0,32 равно −8/25.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число 0,(12) равно 12/100.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Любая дробь p/q с целым p и натуральным q задаёт рациональное число.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Отрицательный знаменатель нельзя заменить положительным без изменения значения дроби.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Сумма двух рациональных чисел всегда рациональна.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Частное двух рациональных чисел всегда существует, даже если делитель равен нулю.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число 9/6 не имеет конечной десятичной записи.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "В записи 2,4(37) период состоит из двух цифр.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число 0,(45) равно 45/9.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Число √81 рациональное (8 класс).",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/algebra/5/algebra-00000027.htm"
+  },
+  {
+    "vopros": "Число √2 рациональное (8 класс).",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/algebra/5/algebra-00000027.htm"
+  },
+  {
+    "vopros": "Число 0,(6) равно 3/5.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Между 1/4 и 1/2 есть рациональное число 3/8.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Как записать число −23 в виде дроби с положительным знаменателем?",
+    "otvet": "−23/1",
+    "vtoroy": "−23/1",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Какое из перечисленных чисел рациональное, но не целое?",
+    "otvet": "−3/10",
+    "vtoroy": "−3/10",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Как записать 0,68 несократимой обыкновенной дробью?",
+    "otvet": "17/25",
+    "vtoroy": "17/25",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Какой из знаменателей несократимой дроби позволяет получить конечную десятичную запись?",
+    "otvet": "125",
+    "vtoroy": "125",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Что означает 0,5(2)?",
+    "otvet": "0,52222…",
+    "vtoroy": "0,52222…",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Какой дробью можно точно записать 0,(36)?",
+    "otvet": "4/11",
+    "vtoroy": "4/11",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Какую дробь можно сократить так, что её десятичная запись будет конечной?",
+    "otvet": "18/24",
+    "vtoroy": "18/24",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Какое из этих выражений не определено?",
+    "otvet": "8/0",
+    "vtoroy": "8/0",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Какое число равно −0,125?",
+    "otvet": "−1/8",
+    "vtoroy": "−1/8",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Какое из чисел иррациональное (8 класс)?",
+    "otvet": "√3",
+    "vtoroy": "√3",
+    "istochnik": "https://my-uchebnik.ru/book/algebra/5/algebra-00000027.htm"
+  },
+  {
+    "vopros": "Какое число является рациональным (8 класс)?",
+    "otvet": "√121",
+    "vtoroy": "√121",
+    "istochnik": "https://my-uchebnik.ru/book/algebra/5/algebra-00000027.htm"
+  },
+  {
+    "vopros": "Какое из чисел лежит между 0,2 и 0,3?",
+    "otvet": "1/4",
+    "vtoroy": "1/4",
+    "istochnik": "https://my-uchebnik.ru/book/mathematics/5/mathematics-00000111.htm"
+  },
+  {
+    "vopros": "Представь 0,375 в виде дроби со знаменателем 8. Запиши числитель.",
+    "otvet": "3",
+    "vtoroy": "3",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Представь −0,84 несократимой дробью с положительным знаменателем. Запиши числитель и знаменатель.",
+    "otvet": "−21; 25",
+    "vtoroy": "−21; 25",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Запиши 17/6 десятичной периодической дробью. Впиши только цифру на месте сотых.",
+    "otvet": "3",
+    "vtoroy": "3",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Найди длину кратчайшего периода десятичной записи 13/37. Запиши количество цифр в периоде.",
+    "otvet": "3",
+    "vtoroy": "3",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "У числа 14/11 найди пятую цифру после запятой.",
+    "otvet": "2",
+    "vtoroy": "2",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Запиши 0,(72) несократимой обыкновенной дробью. Впиши числитель и положительный знаменатель.",
+    "otvet": "8; 11",
+    "vtoroy": "8; 11",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Запиши −0,1(6) несократимой дробью. Впиши числитель и положительный знаменатель.",
+    "otvet": "−1; 6",
+    "vtoroy": "−1; 6",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Вычисли 1/8 + 0,375. Результат запиши несократимой дробью с положительным знаменателем.",
+    "otvet": "1; 2",
+    "vtoroy": "1; 2",
+    "istochnik": "Собственный точный расчёт"
+  }
+]

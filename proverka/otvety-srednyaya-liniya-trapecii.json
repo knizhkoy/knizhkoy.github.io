@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Средняя линия трапеции соединяет середины боковых сторон.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Средняя линия трапеции соединяет середины оснований.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Если основания равны 4 см и 10 см, средняя линия равна 7 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "При основаниях 8 см и 14 см средняя линия равна 22 см.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Средняя линия параллельна обоим основаниям.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Любой отрезок, соединяющий боковые стороны параллельно основаниям, обязательно средняя линия.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "При основаниях 3 см и 9 см средняя линия меньше 3 см.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Если m = 8 см, сумма оснований равна 16 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Средняя линия трапеции перпендикулярна основаниям.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Диагональ AC делит среднюю линию на отрезки, равные половинам оснований.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Если основания трапеции отличаются, средняя линия всегда равна меньшему основанию.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Если длину одного основания увеличить на 6 см, оставив длину другого прежней, средняя линия увеличится на 3 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "m = 5,5 см и a = 2 см, значит второе основание 9 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "При m = 6 см и h = 8 см площадь трапеции 14 см².",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Середина диагонали AC лежит на средней линии MN.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Длины боковых сторон сами по себе определяют длину средней линии трапеции.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "При основаниях 12 см и 20 см средняя линия равна 16 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Периметр трапеции равен только её средней линии.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "При m = 9 см и боковых сторонах 5 см и 7 см периметр равен 30 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "При основаниях 5 см и 11 см диагональ делит среднюю линию на равные отрезки.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Если диагонали пересекают среднюю линию в точках K и L, то при основаниях 6 см и 14 см KL = 4 см.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "Для вычисления средней линии по основаниям обязательно знать высоту.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "На рисунке T3 M и N являются серединами оснований.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "На рисунке T1 отрезок MN параллелен AD.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=127"
+  },
+  {
+    "vopros": "На рисунке T2 какой отрезок является средней линией?",
+    "otvet": "MN",
+    "vtoroy": "MN",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Длины оснований равны 9 см и 15 см. Найди среднюю линию.",
+    "otvet": "12 см",
+    "vtoroy": "12 см",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Средняя линия равна 13 см, одно основание 10 см. Найди другое.",
+    "otvet": "16 см",
+    "vtoroy": "16 см",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Основания 7 см и 17 см. Средняя линия равна…",
+    "otvet": "12 см",
+    "vtoroy": "12 см",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Какое условие превращает отрезок между боковыми сторонами в среднюю линию?",
+    "otvet": "Он соединяет середины боковых сторон",
+    "vtoroy": "Он соединяет середины боковых сторон",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Длина средней линии 14 см, основания относятся как 3 : 4. Найди меньшее основание.",
+    "otvet": "12 см",
+    "vtoroy": "12 см",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Средняя линия равна 8 см, высота 5 см. Найди площадь.",
+    "otvet": "40 см²",
+    "vtoroy": "40 см²",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Какое свойство средней линии верно?",
+    "otvet": "Она перпендикулярна высоте",
+    "vtoroy": "Она перпендикулярна высоте",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Длина средней линии 12 см, боковые стороны 6 см и 9 см. Чему равен периметр?",
+    "otvet": "39 см",
+    "vtoroy": "39 см",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "На рисунке T7 какая точка делит диагональ AC пополам?",
+    "otvet": "K",
+    "vtoroy": "K",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Основания 8 см и 22 см. Какова длина отрезка между точками пересечения двух диагоналей со средней линией?",
+    "otvet": "7 см",
+    "vtoroy": "7 см",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "Средняя линия 11 см, меньшее основание 6 см. На сколько сантиметров большее основание длиннее меньшего?",
+    "otvet": "10 см",
+    "vtoroy": "10 см",
+    "istochnik": "https://ege-ok.ru/wp-content/uploads/2014/01/59_2-Geometriya.-7-9-kl.-Uchebnik_Atanasyan-L.S.-i-dr_2010-384s.pdf#page=212"
+  },
+  {
+    "vopros": "На рисунке T1 MN – средняя линия. Основания AD = 13 см и BC = 7 см. Найди MN. Запиши число в сантиметрах.",
+    "otvet": "10",
+    "vtoroy": "10",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке T2 MN – средняя линия. BC = 5 см, MN = 8 см. Найди AD. Запиши число в сантиметрах.",
+    "otvet": "11",
+    "vtoroy": "11",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке T3 MN – средняя линия. Средняя линия равна 9,5 см, большее основание длиннее меньшего на 7 см. Найди меньшее основание. Запиши число в сантиметрах.",
+    "otvet": "6",
+    "vtoroy": "6",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке T4 MN – средняя линия. Средняя линия равна 12 см, основания относятся как 1 : 3 (BC : AD). Найди большее основание. Запиши число в сантиметрах.",
+    "otvet": "18",
+    "vtoroy": "18",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке T5 MN – средняя линия. Средняя линия равна 11 см, каждая боковая сторона равна 5 см. Найди периметр. Запиши число в сантиметрах.",
+    "otvet": "32",
+    "vtoroy": "32",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке T6 MN – средняя линия. Средняя линия равна 13 см, высота равна 6 см. Найди площадь. Запиши число в квадратных сантиметрах.",
+    "otvet": "78",
+    "vtoroy": "78",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке T7 MN – средняя линия. Основания BC = 10 см, AD = 18 см. Диагональ AC пересекает MN в K. Найди KN. Запиши число в сантиметрах.",
+    "otvet": "9",
+    "vtoroy": "9",
+    "istochnik": "Собственный расчёт"
+  },
+  {
+    "vopros": "На рисунке T8 MN – средняя линия. Основания BC = 8 см, AD = 20 см. Диагонали AC и BD пересекают MN в K и L. Найди KL. Запиши число в сантиметрах.",
+    "otvet": "6",
+    "vtoroy": "6",
+    "istochnik": "Собственный расчёт"
+  }
+]
