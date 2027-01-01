@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "harakteristika-grineva",
+    "konteyner": "#grinev",
+    "nazvanie": "Характеристика Гринёва",
+    "podpis": "3 сочинения, эпизоды, листы А4",
+    "poisk": "характеристика гринёва сочинение Капитанская дочка",
+    "slova_listov": "характеристика гринёва план доказательства",
+    "zaprosy": [
+      "характеристика гринёва",
+      "сочинение гринёва"
+    ],
+    "razdely": [
+      [
+        "sochinenie",
+        "Характеристика Гринёва",
+        "3 объёма сочинения",
+        "характеристика гринёва кратко"
+      ],
+      [
+        "dokazatelstva",
+        "Черты и доказательства",
+        "Черты и эпизоды",
+        "характеристика гринёва эпизоды"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "10 PDF",
+        "лист характеристика героя"
+      ]
+    ],
+    "podborka": [
+      "harakteristika-grineva-dokazatelstva-1",
+      "Характеристика Гринёва",
+      "таблица доказательств",
+      "s"
+    ],
+    "sosedi": [
+      "kratkoe-soderzhanie-kapitanskaya-dochka",
+      "harakteristika-geroya",
+      "biografiya-pushkina"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#grinev",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#grinev-reset"
+      ],
+      [
+        "zhdat",
+        "#grinev-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

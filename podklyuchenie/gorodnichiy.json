@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "harakteristika-gorodnichego",
+    "konteyner": "#gorodnichiy",
+    "nazvanie": "Характеристика городничего",
+    "podpis": "3 сочинения, эпизоды, листы А4",
+    "poisk": "характеристика городничего сочинение «Ревизор»",
+    "slova_listov": "характеристика городничего план доказательства",
+    "zaprosy": [
+      "характеристика городничего",
+      "сочинение городничего"
+    ],
+    "razdely": [
+      [
+        "sochinenie",
+        "Характеристика городничего",
+        "3 объёма сочинения",
+        "характеристика городничего кратко"
+      ],
+      [
+        "dokazatelstva",
+        "Черты и доказательства",
+        "Черты и эпизоды",
+        "характеристика городничего эпизоды"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "10 PDF",
+        "лист характеристика героя"
+      ]
+    ],
+    "podborka": [
+      "harakteristika-gorodnichego-dokazatelstva-1",
+      "Характеристика городничего",
+      "таблица доказательств",
+      "s"
+    ],
+    "sosedi": [
+      "kratkoe-soderzhanie-revizor",
+      "harakteristika-geroya",
+      "testy-po-literature"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#gorodnichiy",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#gorodnichiy-reset"
+      ],
+      [
+        "zhdat",
+        "#gorodnichiy-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

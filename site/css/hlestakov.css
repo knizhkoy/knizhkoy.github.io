@@ -1,0 +1,41 @@
+
+#hlestakov .hlestakov-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#hlestakov .hlestakov-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#hlestakov button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#hlestakov .hlestakov-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#hlestakov .hlestakov-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#hlestakov .hlestakov-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#hlestakov .hlestakov-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#hlestakov .hlestakov-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#hlestakov .hlestakov-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#hlestakov .hlestakov-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#hlestakov textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#hlestakov [hidden] {display:none !important;}
+#hlestakov .hlestakov-question p[data-vopros] {font-weight:700;}
+#hlestakov .hlestakov-question details {margin-top:10px;}
+.article details.hlestakov-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#hlestakov .hlestakov-answer:not([open]) > :not(summary) {display:none;}
+#hlestakov #hlestakov-reset, #hlestakov #hlestakov-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#hlestakov .hlestakov-reading .btn {min-height:44px;}
+#hlestakov .sk-shirokaya {overflow:auto;max-width:100%;}
+#hlestakov .sk-shirokaya table {min-width:520px;word-break:normal;}
+#hlestakov ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#hlestakov ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#hlestakov ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#hlestakov ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#hlestakov .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#hlestakov .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#hlestakov .sk-shirokaya table td {overflow-wrap:break-word;}
+#hlestakov .hlestakov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#hlestakov ul.pics.tituly li a span, #hlestakov ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#hlestakov .hlestakov-evidence {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#hlestakov .hlestakov-evidence-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#hlestakov details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+
+#hlestakov ul.pics.tituly li {flex-basis:130px;}
+#hlestakov ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#hlestakov .hlestakov-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#hlestakov .hlestakov-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
