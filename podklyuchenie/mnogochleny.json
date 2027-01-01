@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "mnogochleny-7-klass",
+    "konteyner": "#mnogochleny",
+    "nazvanie": "Многочлены",
+    "podpis": "Правила и упражнения А4",
+    "poisk": "многочлены алгебра 7 класс",
+    "slova_listov": "многочлены определение разбор упражнения",
+    "zaprosy": [
+      "многочлены определение",
+      "многочлены примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "многочлены объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "многочлены схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "12 PDF",
+        "алгебра 7 класс"
+      ]
+    ],
+    "podborka": [
+      "mnogochleny-7-klass-skhema",
+      "Многочлены",
+      "схема разбора",
+      "s"
+    ],
+    "sosedi": [
+      "uravneniya",
+      "vpr-po-matematike-7-klass",
+      "testy-7-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#mnogochleny",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#mnogochleny-reset"
+      ],
+      [
+        "zhdat",
+        "#mnogochleny-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "raskrytie-skobok",
+    "konteyner": "#skobki",
+    "nazvanie": "Раскрытие скобок",
+    "podpis": "Правила и упражнения А4",
+    "poisk": "раскрытие скобок алгебра 6–7 класс",
+    "slova_listov": "раскрытие скобок определение разбор упражнения",
+    "zaprosy": [
+      "раскрытие скобок определение",
+      "раскрытие скобок примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "раскрытие скобок объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "раскрытие скобок схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "12 PDF",
+        "алгебра 6–7 класс"
+      ]
+    ],
+    "podborka": [
+      "raskrytie-skobok-skhema",
+      "Раскрытие скобок",
+      "схема разбора",
+      "s"
+    ],
+    "sosedi": [
+      "otricatelnye-chisla",
+      "uravneniya",
+      "formuly-sokrashchennogo-umnozheniya"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#skobki",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#skobki-reset"
+      ],
+      [
+        "zhdat",
+        "#skobki-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

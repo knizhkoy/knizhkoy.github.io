@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "razlozhenie-mnogochlena-na-mnozhiteli",
+    "konteyner": "#razlozhenie",
+    "nazvanie": "Разложение многочлена на множители",
+    "podpis": "Правила и упражнения А4",
+    "poisk": "разложение многочлена на множители алгебра 7 класс",
+    "slova_listov": "разложение многочлена на множители определение разбор упражнения",
+    "zaprosy": [
+      "разложение многочлена на множители определение",
+      "разложение многочлена на множители примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "разложение многочлена на множители объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "разложение многочлена на множители схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "12 PDF",
+        "алгебра 7 класс"
+      ]
+    ],
+    "podborka": [
+      "razlozhenie-mnogochlena-na-mnozhiteli-skhema",
+      "Разложение многочлена на множители",
+      "схема разбора",
+      "s"
+    ],
+    "sosedi": [
+      "formuly-sokrashchennogo-umnozheniya",
+      "svoystva-stepeney",
+      "uravneniya"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#razlozhenie",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#razlozhenie-reset"
+      ],
+      [
+        "zhdat",
+        "#razlozhenie-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
