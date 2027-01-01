@@ -1,0 +1,17 @@
+#tverdmyag .tverdmyag-pairs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0}
+#tverdmyag .tverdmyag-pairs li{flex:1 1 120px;max-width:156px;min-width:0;box-sizing:border-box;border:1px solid #ccc;border-radius:5px;padding:7px;display:flex;gap:4px;justify-content:space-between;margin:0}
+#tverdmyag .tverdmyag-t{color:#1258a4;background:#eaf2ff;border:1px solid #1258a4;border-radius:4px;padding:3px;font-weight:700;display:inline-block}
+#tverdmyag .tverdmyag-m{color:#237541;background:#edf9ee;border:1px solid #237541;border-radius:4px;padding:3px;font-weight:700;display:inline-block}
+#tverdmyag .tverdmyag-nopairs p{margin:6px 0}
+#tverdmyag .tverdmyag-nav a{display:inline-block;padding:10px 2px;min-height:44px;box-sizing:border-box}
+#tverdmyag .tverdmyag-quiz{padding-left:26px}
+#tverdmyag .tverdmyag-quiz>li{margin-bottom:10px;border:1px solid #ddd;background:#fff;border-radius:6px;padding:9px}
+#tverdmyag .tverdmyag-quiz p{margin:4px 0}
+#tverdmyag .tverdmyag-choice,#tverdmyag .tverdmyag-boxes{display:flex;flex-wrap:wrap;gap:6px}
+#tverdmyag .tverdmyag-boxes span{display:inline-flex;align-items:center;justify-content:center;border:1px solid #777;width:36px;height:36px;border-radius:4px}
+#tverdmyag summary{min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer;font-weight:600}
+.tverdmyag-pics.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.tverdmyag-pics.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.tverdmyag-pics.pics li a[download]{display:block;height:auto}
+.tverdmyag-pics.pics li a[download]::after{display:block;margin-top:4px}
+.tverdmyag-pics.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}

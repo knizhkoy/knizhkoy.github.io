@@ -1,0 +1,362 @@
+[
+  {
+    "vopros": "лиса",
+    "otvet": "ли-са",
+    "vtoroy": "ли-са",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "зима",
+    "otvet": "зи-ма",
+    "vtoroy": "зи-ма",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "трава",
+    "otvet": "тра-ва",
+    "vtoroy": "тра-ва",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "книга",
+    "otvet": "кни-га",
+    "vtoroy": "кни-га",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "петух",
+    "otvet": "пе-тух",
+    "vtoroy": "пе-тух",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "море",
+    "otvet": "мо-ре",
+    "vtoroy": "мо-ре",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "рыба",
+    "otvet": "ры-ба",
+    "vtoroy": "ры-ба",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "шуба",
+    "otvet": "шу-ба",
+    "vtoroy": "шу-ба",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "газета",
+    "otvet": "га-зета, газе-та",
+    "vtoroy": "га-зета, газе-та",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "берёза",
+    "otvet": "бе-рёза, берё-за",
+    "vtoroy": "бе-рёза, берё-за",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "кот",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "стол",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "аист",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "осень",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "яма",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "тень",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "утюг",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "улица",
+    "otvet": "ули-ца",
+    "vtoroy": "ули-ца",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "орёл",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "юла",
+    "otvet": "нельзя",
+    "vtoroy": "нельзя",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "гайка",
+    "otvet": "гай-ка",
+    "vtoroy": "гай-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "двойка",
+    "otvet": "двой-ка",
+    "vtoroy": "двой-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "пойма",
+    "otvet": "пой-ма",
+    "vtoroy": "пой-ма",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "чайник",
+    "otvet": "чай-ник",
+    "vtoroy": "чай-ник",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "лейка",
+    "otvet": "лей-ка",
+    "vtoroy": "лей-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "мойка",
+    "otvet": "мой-ка",
+    "vtoroy": "мой-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "рейка",
+    "otvet": "рей-ка",
+    "vtoroy": "рей-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "сойка",
+    "otvet": "сой-ка",
+    "vtoroy": "сой-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "сарай",
+    "otvet": "са-рай",
+    "vtoroy": "са-рай",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "линейка",
+    "otvet": "ли-нейка, линей-ка",
+    "vtoroy": "ли-нейка, линей-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "пальто: паль-то, пал-ьто, пальт-о",
+    "otvet": "паль-то",
+    "vtoroy": "паль-то",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "коньки: кон-ьки, конь-ки, коньк-и",
+    "otvet": "конь-ки",
+    "vtoroy": "конь-ки",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "письмо: пис-ьмо, письм-о, пись-мо",
+    "otvet": "пись-мо",
+    "vtoroy": "пись-мо",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "горький: горь-кий, гор-ький, горьк-ий",
+    "otvet": "горь-кий",
+    "vtoroy": "горь-кий",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "деньги: ден-ьги, день-ги, деньг-и",
+    "otvet": "день-ги",
+    "vtoroy": "день-ги",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "платье: плат-ье, плать-е, пла-тье",
+    "otvet": "пла-тье",
+    "vtoroy": "пла-тье",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "семья: се-мья, сем-ья, семь-я",
+    "otvet": "се-мья",
+    "vtoroy": "се-мья",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "вьюга: вь-юга, вью-га, вьюг-а",
+    "otvet": "вью-га",
+    "vtoroy": "вью-га",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "объём: об-ъём, о-бъём, объ-ём",
+    "otvet": "объ-ём",
+    "vtoroy": "объ-ём",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "объезд: объ-езд, об-ъезд, объе-зд",
+    "otvet": "объ-езд",
+    "vtoroy": "объ-езд",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "ванна",
+    "otvet": "ван-на",
+    "vtoroy": "ван-на",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "касса",
+    "otvet": "кас-са",
+    "vtoroy": "кас-са",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "масса",
+    "otvet": "мас-са",
+    "vtoroy": "мас-са",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "тонна",
+    "otvet": "тон-на",
+    "vtoroy": "тон-на",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "группа",
+    "otvet": "груп-па",
+    "vtoroy": "груп-па",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "сумма",
+    "otvet": "сум-ма",
+    "vtoroy": "сум-ма",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "пицца",
+    "otvet": "пиц-ца",
+    "vtoroy": "пиц-ца",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "шоссе",
+    "otvet": "шос-се",
+    "vtoroy": "шос-се",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "суббота",
+    "otvet": "суб-бота, суббо-та",
+    "vtoroy": "суб-бота, суббо-та",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "аллея",
+    "otvet": "ал-лея",
+    "vtoroy": "ал-лея",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "сестра",
+    "otvet": "се-стра, сес-тра, сест-ра",
+    "vtoroy": "се-стра, сес-тра, сест-ра",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "игра",
+    "otvet": "иг-ра",
+    "vtoroy": "иг-ра",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "космос",
+    "otvet": "ко-смос, кос-мос",
+    "vtoroy": "ко-смос, кос-мос",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "утка",
+    "otvet": "ут-ка",
+    "vtoroy": "ут-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "весна",
+    "otvet": "ве-сна, вес-на",
+    "vtoroy": "ве-сна, вес-на",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "кресло",
+    "otvet": "кре-сло, крес-ло",
+    "vtoroy": "кре-сло, крес-ло",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "линия",
+    "otvet": "ли-ния",
+    "vtoroy": "ли-ния",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "погода",
+    "otvet": "по-года, пого-да",
+    "vtoroy": "по-года, пого-да",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "собака",
+    "otvet": "со-бака, соба-ка",
+    "vtoroy": "со-бака, соба-ка",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  },
+  {
+    "vopros": "огурец",
+    "otvet": "огу-рец",
+    "vtoroy": "огу-рец",
+    "istochnik": "https://orthographia.ru/orfografia.php?sid=97 §§211–217"
+  }
+]
