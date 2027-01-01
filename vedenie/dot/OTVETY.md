@@ -1,6 +1,27 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 01.01.2027 23:02 – ЕСТЬ ЧТО ИСПРАВИТЬ, есть непроверенное
+Проверено до записи 5f1bfe425b20.
+- НЕ ПРИНЯТО при сборке, на сайт из этого захода ничего не взято:
+  - поиск по сайту испортился, сузьте слова в «poisk» и «razdely»:
+  - планеты: solnechnaya-sistema/#planety-po-poryadku → planeta-zemlya/
+  - диктант: diktanty/ → matematicheskiy-diktant-1-klass/
+  - диктант 2 класс 2 четверть: diktanty-2-klass/#2-chetvert → matematicheskiy-diktant-2-klass/
+  - таблица согласных: foneticheskiy-razbor/fonetika-soglasnye.pdf → tverdye-i-myagkie-soglasnye/
+  - звонкие и глухие согласные: foneticheskiy-razbor/fonetika-soglasnye.pdf → zvonkie-i-gluhie-soglasnye/
+  - средняя линия трапеции: ploshchad-trapecii/ → srednyaya-liniya-trapecii/
+  - средняя линия трапеции: trapeciya/ → srednyaya-liniya-trapecii/
+  - координатная прямая: otricatelnye-chisla/ → koordinatnaya-pryamaya/
+  - сообщение о животном красной книги: proekt-krasnaya-kniga-rossii/ → krasnaya-kniga-respubliki-bashkortostan/
+  - объёмные поделки: chto-sdelat-iz-bumagi/#obyomnoe → podelki-iz-bumagi-dlya-detey/
+  - красная книга 2 класс: proekt-krasnaya-kniga/ → krasnaya-kniga-respubliki-bashkortostan/
+  - ЗАМЕТКА   sochinenie-moya-mama/: поиск по сайту не находит её по запросу «рассказ о маме»
+  - новые страницы вытеснили прежние в 11 запросах
+- ЖДУТ ПРОСМОТРА правки страниц на особую тему: site/shablony/proekt-professii/index.html
+- НЕ ПРИНЯТА ПРАВКА rabochie-listy-1-klass:
+  - site/shablony/rabochie-listy-1-klass/index.html: пока ты правил, файл изменился на сайте. Возьми его из main и внеси правку заново
+
 ## 01.01.2027 20:05 – ГОТОВО К ВЫПУСКУ, есть непроверенное
 Проверено до записи bb39c745afe8.
 - ПРОВЕРЕНО, ошибок нет: файлов 3629, новые страницы: afanasiy-nikitin, antiteza-v-literature, biografiya-ayvazovskogo, biografiya-baha, biografiya-bazhova, biografiya-bethovena, biografiya-bianki, biografiya-bloka, biografiya-dostoevskogo, biografiya-dragunskogo, biografiya-feta, biografiya-glinki, biografiya-kuprina, biografiya-levitana, biografiya-mayakovskogo, biografiya-mocarta, biografiya-musorgskogo, biografiya-ostrovskogo, biografiya-paustovskogo, biografiya-prishvina, biografiya-prokofeva, biografiya-rahmaninova, biografiya-repina, biografiya-rimskogo-korsakova, biografiya-serova, biografiya-shishkina, biografiya-shopena, biografiya-shuberta, biografiya-sviridova, biografiya-vasnecova, chaykovskiy-dlya-detey, chernoe-more, dalnevostochnyy-leopard, doli-3-klass, dymkovskaya-igrushka, epitet, fernan-magellan, filimonovskaya-igrushka, gagarin-dlya-detey, geograficheskie-koordinaty, giperbola-v-literature, gorodeckaya-rospis, grammaticheskie-zadaniya-2-klass, grammaticheskie-zadaniya-3-klass, grammaticheskie-zadaniya-4-klass, grammaticheskie-zadaniya-5-klass, gzhelskaya-rospis, harakteristika-gorodnichego, harakteristika-grineva, harakteristika-hlestakova, hohlomskaya-rospis, hristofor-kolumb, kak-opredelit-azimut, kalan, kargopolskaya-igrushka, kaspiyskoe-more, krasnaya-kniga-leningradskoy-oblasti, krasnaya-kniga-moskovskoy-oblasti, krasnaya-kniga-rostovskoy-oblasti, krasnaya-kniga-sverdlovskoy-oblasti, krasnyy-volk, kutuzov-dlya-detey, ladozhskoe-ozero, lotos-orehonosnyy, luna-sputnik-zemli, masshtab-karty, matematicheskaya-skazka, matematicheskiy-diktant-1-klass, matematicheskiy-diktant-2-klass, matematicheskiy-diktant-3-klass, matematicheskiy-diktant-4-klass, mendeleev-dlya-detey, metafora, mezenskaya-rospis, mnogochleny-7-klass, odnochleny-7-klass, olicetvorenie, opisanie-vesny, opisanie-zimy, perenos-slov, pion-tonkolistnyy, plan-mestnosti-5-klass, planeta-mars, planeta-merkuriy, planeta-neptun, planeta-saturn, planeta-uran, planeta-venera, planeta-yupiter, podelki-iz-bumagi-dlya-detey, podelki-iz-kartona, prirodnoe-soobshchestvo-4-klass, proekt-imena-prilagatelnye-v-zagadkah, proekt-mir-knig-4-klass, proekt-rifma-2-klass, raskrytie-skobok, razlozhenie-mnogochlena-na-mnozhiteli, rododendron-shlippenbaha, rozovyy-pelikan, saygak, scenariy-maslenicy, semyon-dezhnev, shema-predlozheniya-1-klass, sochinenie-moya-mama, sravnenie-v-literature, sterh, stihi-na-23-fevralya-dlya-detey, stihi-na-8-marta-dlya-detey, stihi-pro-zimu-dlya-detey, stihotvornye-razmery, suvorov-dlya-detey, tereshkova-dlya-detey, tverdye-i-myagkie-soglasnye, vasko-da-gama, venerin-bashmachok, vitus-bering, vyhuhol, zadachi-na-vremya-4-klass, zagadki-pro-zimu, zhenshen, zhizn-lesa-4-klass, zhizn-luga-4-klass, zhizn-presnogo-vodoema-4-klass, zhostovskaya-rospis, zimnie-igry-dlya-detey, zimnie-podelki-v-shkolu, zvonkie-i-gluhie-soglasnye. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.
