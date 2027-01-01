@@ -1,0 +1,40 @@
+[
+  {
+    "papka": "raskraski-zimnie-scenki",
+    "konteyner": "#raskrzimscen",
+    "nazvanie": "Раскраски зима",
+    "podpis": "4 сценки на А4",
+    "poisk": "раскраски зима снеговик елка домик коньки а4 pdf",
+    "slova_listov": "зима снеговик ёлка домик снег снежинки каток раскраска",
+    "zaprosy": [
+      "раскраски зима",
+      "зимние раскраски а4"
+    ],
+    "razdely": [
+      [
+        "listy",
+        "Раскраски зима",
+        "4 листа А4 для печати",
+        "раскраски зима"
+      ]
+    ],
+    "podborka": [
+      "raskraski-zimnie-scenki-sneg",
+      "Зимний снеговик",
+      "готовый лист А4 для печати",
+      "s"
+    ],
+    "sosedi": [
+      "raskraski",
+      "legkie-risunki",
+      "vyrezalki"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#raskrzimscen",
+        "Зимний снеговик"
+      ]
+    ]
+  }
+]
