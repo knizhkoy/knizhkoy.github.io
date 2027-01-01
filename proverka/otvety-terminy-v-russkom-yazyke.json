@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Научная статья может содержать несколько разных терминов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Сочетание «десятичная дробь» не может быть термином, потому что в нём два слова.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В предложении «Оля закрасила круг радиусом 3 см» слово «круг» обозначает геометрическую фигуру.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В неофициальной речи компьютерщиков «оперативка» может заменять термин «оперативная память».",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.vsu.ru/ru/university/structure/communicate/pdf/culture-comm/culture-comm8.pdf#page=166"
+  },
+  {
+    "vopros": "Терминология биологии состоит из одних математических терминов.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Любое длинное слово обязательно является термином.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В записи «Туристы подошли к архипелагу на судне» слово «архипелаг» обозначает группу островов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В записи «Меридианы сходятся у полюсов» слово «меридианы» – географический термин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Термин может состоять только из одного слова.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Термины нужны только для украшения речи.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Словарь помогает уточнить значение незнакомого термина.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Слово «корень» в сочетании «корень слова» употреблено в языковедческом значении.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Термин «гипотеза» употребляют в разных науках.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.gramota.net/article/phil20151128/pdf#page=3"
+  },
+  {
+    "vopros": "Точное значение термина следует угадывать только по первой букве.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Термины никогда не встречаются в художественном тексте.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В фразе «Света обула сапоги» слово «сапоги» употреблено как геометрический термин.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В разговоре «Лена читала книгу» слово «книга» является термином биологии.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Любые слова, которые произносят специалисты на работе, являются терминами.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В предложении «Диаметр окружности равен 8 см» слово «диаметр» – математический термин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Сочетание «прямой угол» – термин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В предложении «Рыбки плавали в аквариуме» слово «плавали» – термин русского синтаксиса.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Термины могут быть знакомы школьникам.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В предложении «Суффикс стоит после корня» слово «суффикс» – языковедческий термин.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Слово «корень» всегда имеет только одно значение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Что называют термином?",
+    "otvet": "Точное название специального понятия",
+    "vtoroy": "Точное название специального понятия",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "В каком предложении «луч» имеет геометрическое значение?",
+    "otvet": "Луч начинается в точке А.",
+    "vtoroy": "Луч начинается в точке А.",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Какое сочетание является термином русского языка?",
+    "otvet": "Именительный падеж",
+    "vtoroy": "Именительный падеж",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Какой термин относится к географии?",
+    "otvet": "Архипелаг",
+    "vtoroy": "Архипелаг",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Какое слово в предложении «Петя записал периметр» является математическим термином?",
+    "otvet": "периметр",
+    "vtoroy": "периметр",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Какое выражение является разговорным сокращением в рабочей речи компьютерщиков?",
+    "otvet": "Оперативка",
+    "vtoroy": "Оперативка",
+    "istochnik": "https://www.vsu.ru/ru/university/structure/communicate/pdf/culture-comm/culture-comm8.pdf#page=166"
+  },
+  {
+    "vopros": "Что обозначает «корень» в словосочетании «корень уравнения»?",
+    "otvet": "Число, при подстановке которого равенство верно",
+    "vtoroy": "Число, при подстановке которого равенство верно",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Где лучше уточнить определение незнакомого термина?",
+    "otvet": "В учебнике по нужному предмету",
+    "vtoroy": "В учебнике по нужному предмету",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Какое утверждение о терминах верно?",
+    "otvet": "Они могут быть словами и словосочетаниями.",
+    "vtoroy": "Они могут быть словами и словосочетаниями.",
+    "istochnik": "https://www.gramota.net/article/phil20151128/pdf#page=3"
+  },
+  {
+    "vopros": "В какой паре оба выражения – математические термины?",
+    "otvet": "Прямой угол, десятичная дробь",
+    "vtoroy": "Прямой угол, десятичная дробь",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  },
+  {
+    "vopros": "Как назвать совокупность терминов некоторой науки?",
+    "otvet": "Терминология",
+    "vtoroy": "Терминология",
+    "istochnik": "https://www.vsu.ru/ru/university/structure/communicate/pdf/comm-research/comm-research_2008.pdf#page=206"
+  },
+  {
+    "vopros": "Почему нельзя определять значение слова только по его внешнему виду?",
+    "otvet": "Потому что смысл зависит от контекста",
+    "vtoroy": "Потому что смысл зависит от контекста",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000205.htm"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "papka": "zhargonizmy",
+    "konteyner": "#zhargonizmy",
+    "nazvanie": "Жаргонизмы",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "жаргонизмы жаргонизмы в русском языке жаргонизмы",
+    "slova_listov": "жаргонизмы",
+    "zaprosy": [
+      "жаргонизмы",
+      "жаргонизмы в русском языке"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Жаргонизмы",
+        "Правило и примеры",
+        "жаргонизмы жаргонизмы в русском языке"
+      ],
+      [
+        "tablica",
+        "Жаргонизмы – таблица",
+        "Главные сведения",
+        "жаргонизмы таблица"
+      ],
+      [
+        "vernye",
+        "Жаргонизмы – тест",
+        "24 утверждения",
+        "жаргонизмы тест"
+      ],
+      [
+        "listy",
+        "Жаргонизмы – листы А4",
+        "9 PDF",
+        "жаргонизмы листы"
+      ]
+    ],
+    "podborka": [
+      "zhargonizmy-skhema",
+      "Жаргонизмы",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "dialektizmy",
+      "neologizmy",
+      "leksicheskoe-znachenie-slova"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Что такое жаргонизмы"
+      ],
+      [
+        "click",
+        "#zhargonizmy-tfreset"
+      ],
+      [
+        "zhdat",
+        "#zhargonizmy-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#zhargonizmy-reset"
+      ],
+      [
+        "zhdat",
+        "#zhargonizmy-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

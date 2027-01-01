@@ -1,0 +1,69 @@
+
+#obshcheupotr .obshcheupotr-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#obshcheupotr .obshcheupotr-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#obshcheupotr button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#obshcheupotr .obshcheupotr-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#obshcheupotr .obshcheupotr-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#obshcheupotr .obshcheupotr-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#obshcheupotr .obshcheupotr-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#obshcheupotr .obshcheupotr-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#obshcheupotr .obshcheupotr-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#obshcheupotr .obshcheupotr-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#obshcheupotr textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#obshcheupotr [hidden] {display:none !important;}
+#obshcheupotr .obshcheupotr-question p[data-vopros] {font-weight:700;}
+#obshcheupotr .obshcheupotr-question details {margin-top:10px;}
+.article details.obshcheupotr-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#obshcheupotr .obshcheupotr-answer:not([open]) > :not(summary) {display:none;}
+#obshcheupotr #obshcheupotr-reset, #obshcheupotr #obshcheupotr-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#obshcheupotr .obshcheupotr-reading .btn {min-height:44px;}
+#obshcheupotr .sk-shirokaya {overflow:auto;max-width:100%;}
+#obshcheupotr .sk-shirokaya table {min-width:520px;word-break:normal;}
+#obshcheupotr ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#obshcheupotr ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#obshcheupotr ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#obshcheupotr ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#obshcheupotr .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#obshcheupotr .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#obshcheupotr .sk-shirokaya table td {overflow-wrap:break-word;}
+.obshcheupotr-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#obshcheupotr ul.pics.tituly li a span, #obshcheupotr ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#obshcheupotr .obshcheupotr-cards, #obshcheupotr .obshcheupotr-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#obshcheupotr .obshcheupotr-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#obshcheupotr details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#obshcheupotr .obshcheupotr-diagram, #obshcheupotr .obshcheupotr-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#obshcheupotr ul.pics.tituly li {flex-basis:130px;}
+#obshcheupotr ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#obshcheupotr .obshcheupotr-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#obshcheupotr .obshcheupotr-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#obshcheupotr-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#obshcheupotr #obshcheupotr-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#obshcheupotr .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#obshcheupotr .symbols svg {vertical-align:middle;max-width:100%;}
+#obshcheupotr .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#obshcheupotr .obshcheupotr-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#obshcheupotr .obshcheupotr-river th, #obshcheupotr .obshcheupotr-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#obshcheupotr .obshcheupotr-river tr > :first-child {width:16%;}
+#obshcheupotr .obshcheupotr-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#obshcheupotr .obshcheupotr-river table, #obshcheupotr .obshcheupotr-river tbody, #obshcheupotr .obshcheupotr-river tr {display:block;width:100%;box-sizing:border-box;}
+#obshcheupotr .obshcheupotr-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#obshcheupotr .obshcheupotr-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#obshcheupotr .obshcheupotr-river th, #obshcheupotr .obshcheupotr-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#obshcheupotr .obshcheupotr-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#obshcheupotr .obshcheupotr-river tr > :first-child {width:100%;}
+}
+
+#obshcheupotr .obshcheupotr-card p, #obshcheupotr .obshcheupotr-answer p {white-space:pre-line;}
+#obshcheupotr .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#obshcheupotr .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#obshcheupotr .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#obshcheupotr .educ-samples p {overflow-wrap:break-word;}
+#obshcheupotr .math-data {width:100%;table-layout:fixed;border-collapse:collapse;}
+#obshcheupotr .math-data th,#obshcheupotr .math-data td {padding:clamp(4px,1vw,8px);font-size:clamp(13px,3.2vw,16px);border:1px solid #b6c6d1;overflow-wrap:break-word;}
+#obshcheupotr-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}

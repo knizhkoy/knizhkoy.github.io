@@ -1,0 +1,76 @@
+[
+  {
+    "papka": "professionalizmy",
+    "konteyner": "#professionalizmy",
+    "nazvanie": "Профессионализмы",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "профессионализмы профессионализмы в русском языке профессионализмы",
+    "slova_listov": "профессионализмы",
+    "zaprosy": [
+      "профессионализмы",
+      "профессионализмы в русском языке"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Профессионализмы",
+        "Правило и примеры",
+        "профессионализмы профессионализмы в русском языке"
+      ],
+      [
+        "tablica",
+        "Профессионализмы – таблица",
+        "Главные сведения",
+        "профессионализмы таблица"
+      ],
+      [
+        "vernye",
+        "Профессионализмы – тест",
+        "24 утверждения",
+        "профессионализмы тест"
+      ],
+      [
+        "listy",
+        "Профессионализмы – листы А4",
+        "9 PDF",
+        "профессионализмы листы"
+      ]
+    ],
+    "podborka": [
+      "professionalizmy-skhema",
+      "Профессионализмы",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "leksicheskoe-znachenie-slova",
+      "mnogoznachnye-slova",
+      "dialektizmy"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Что такое профессионализмы"
+      ],
+      [
+        "click",
+        "#professionalizmy-tfreset"
+      ],
+      [
+        "zhdat",
+        "#professionalizmy-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#professionalizmy-reset"
+      ],
+      [
+        "zhdat",
+        "#professionalizmy-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
