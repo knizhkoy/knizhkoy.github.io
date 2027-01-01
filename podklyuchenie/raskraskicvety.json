@@ -1,0 +1,40 @@
+[
+  {
+    "papka": "raskraski-cvety",
+    "konteyner": "#raskraskicvety",
+    "nazvanie": "Раскраски цветы",
+    "podpis": "4 сценки на А4",
+    "poisk": "раскраски цветы для детей а4 розы ромашки тюльпаны ваза букет печать pdf",
+    "slova_listov": "цветы раскраска розы ромашки тюльпаны ваза букет",
+    "zaprosy": [
+      "раскраски цветы",
+      "раскраски цветы а4"
+    ],
+    "razdely": [
+      [
+        "listy",
+        "Раскраски цветы",
+        "4 листа А4 для печати",
+        "раскраски цветы"
+      ]
+    ],
+    "podborka": [
+      "raskraski-cvety-rozy",
+      "Букет роз",
+      "готовый лист А4 для печати",
+      "s"
+    ],
+    "sosedi": [
+      "raskraski",
+      "legkie-risunki",
+      "vyrezalki"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#raskraskicvety",
+        "Букет роз"
+      ]
+    ]
+  }
+]
