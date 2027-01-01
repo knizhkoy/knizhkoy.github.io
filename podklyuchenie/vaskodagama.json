@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "vasko-da-gama",
+    "konteyner": "#vaskodagama",
+    "nazvanie": "Васко да Гама – 5 класс",
+    "podpis": "5 класс: сообщения, схемы и А4",
+    "poisk": "васко да гама география 5 класс",
+    "slova_listov": "васко да гама биография маршрут",
+    "zaprosy": [
+      "васко да гама 5 класс",
+      "васко да гама сообщение"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Сообщение",
+        "Два объёма",
+        "васко да гама сообщение"
+      ],
+      [
+        "skhema",
+        "Схема маршрута",
+        "Основные пункты пути",
+        "васко да гама схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "8 PDF",
+        "география 5 класс"
+      ]
+    ],
+    "podborka": [
+      "vasko-da-gama-skhema",
+      "Васко да Гама",
+      "схема маршрута",
+      "s"
+    ],
+    "sosedi": [
+      "materiki-i-okeany",
+      "testy-po-geografii-5-klass",
+      "vpr-po-geografii-5-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#vaskodagama",
+        "Краткое"
+      ],
+      [
+        "click",
+        "#vaskodagama-reset"
+      ],
+      [
+        "zhdat",
+        "#vaskodagama-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "Из какой страны был Васко да Гама?",
+    "otvet": "Португалия",
+    "vtoroy": "Португалия",
+    "istochnik": "https://exploration.marinersmuseum.org/subject/vasco-da-gama/"
+  },
+  {
+    "vopros": "Кто поручил да Гаме найти путь в Индию?",
+    "otvet": "Мануэл I",
+    "vtoroy": "Мануэл I",
+    "istochnik": "https://www.cambridge.org/core/books/abs/journal-of-the-first-voyage-of-vasco-da-gama-14971499/journal-of-the-voyage-of-vasco-da-gama-in-149799/B47DC1671D3BD096377C4ACEA8DB083D"
+  },
+  {
+    "vopros": "Из какого города вышла экспедиция Васко да Гамы в 1497 году?",
+    "otvet": "Лиссабон",
+    "vtoroy": "Лиссабон",
+    "istochnik": "https://media.unesco.org/sites/default/files/webform/mow001/portugal_first_voyage_vasco_da_gama_to_india.pdf#page=4"
+  },
+  {
+    "vopros": "Сколько судов было в начале плавания 1497 года?",
+    "otvet": "Четыре",
+    "vtoroy": "Четыре",
+    "istochnik": "https://www.cambridge.org/core/books/abs/journal-of-the-first-voyage-of-vasco-da-gama-14971499/journal-of-the-voyage-of-vasco-da-gama-in-149799/B47DC1671D3BD096377C4ACEA8DB083D"
+  },
+  {
+    "vopros": "Какой океан пересекала экспедиция да Гамы на пути к югу Африки?",
+    "otvet": "Атлантический",
+    "vtoroy": "Атлантический",
+    "istochnik": "https://exploration.marinersmuseum.org/subject/vasco-da-gama/"
+  },
+  {
+    "vopros": "Какой мыс обогнул да Гама?",
+    "otvet": "Доброй Надежды",
+    "vtoroy": "Доброй Надежды",
+    "istochnik": "https://media.unesco.org/sites/default/files/webform/mow001/portugal_first_voyage_vasco_da_gama_to_india.pdf#page=4"
+  },
+  {
+    "vopros": "Кто из португальских моряков достиг юга Африки ещё до да Гамы?",
+    "otvet": "Бартоломеу Диаш",
+    "vtoroy": "Бартоломеу Диаш",
+    "istochnik": "https://www.cambridge.org/core/books/abs/portuguese-in-india/portuguese-arrival-in-india/8521D0AEA761EE5F772ADEF77D093077"
+  },
+  {
+    "vopros": "В каком порту экспедиция да Гамы получила помощь лоцмана для пути в Индию?",
+    "otvet": "Малинди",
+    "vtoroy": "Малинди",
+    "istochnik": "https://exploration.marinersmuseum.org/subject/vasco-da-gama/"
+  },
+  {
+    "vopros": "В каком году экспедиция Васко да Гамы впервые достигла Индии?",
+    "otvet": "1498",
+    "vtoroy": "1498",
+    "istochnik": "https://www.cambridge.org/core/books/abs/portuguese-in-india/portuguese-arrival-in-india/8521D0AEA761EE5F772ADEF77D093077"
+  },
+  {
+    "vopros": "Как назывался индийский порт, к которому подошла экспедиция да Гамы в 1498 году?",
+    "otvet": "Каликут",
+    "vtoroy": "Каликут",
+    "istochnik": "https://media.unesco.org/sites/default/files/webform/mow001/portugal_first_voyage_vasco_da_gama_to_india.pdf#page=4"
+  },
+  {
+    "vopros": "В каком году да Гама вернулся из первого плавания?",
+    "otvet": "1499",
+    "vtoroy": "1499",
+    "istochnik": "https://exploration.marinersmuseum.org/subject/vasco-da-gama/"
+  },
+  {
+    "vopros": "Какое значение имело плавание да Гамы?",
+    "otvet": "Был открыт прямой морской путь из Европы в Индию вокруг Африки",
+    "vtoroy": "Был открыт прямой морской путь из Европы в Индию вокруг Африки",
+    "istochnik": "https://media.unesco.org/sites/default/files/webform/mow001/portugal_first_voyage_vasco_da_gama_to_india.pdf#page=4"
+  }
+]

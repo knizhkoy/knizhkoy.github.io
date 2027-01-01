@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "В какой стране родился Витус Беринг?",
+    "otvet": "В Дании",
+    "vtoroy": "В Дании",
+    "istochnik": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570894889"
+  },
+  {
+    "vopros": "Кто поручил Берингу Первую Камчатскую экспедицию?",
+    "otvet": "Пётр I",
+    "vtoroy": "Пётр I",
+    "istochnik": "https://rgo.ru/activity/redaction/articles/295-let-pervoy-kamchatskoy-ekspeditsii-beringa/"
+  },
+  {
+    "vopros": "В каком году началась Первая Камчатская экспедиция?",
+    "otvet": "1725",
+    "vtoroy": "1725",
+    "istochnik": "https://rgo.ru/activity/redaction/articles/295-let-pervoy-kamchatskoy-ekspeditsii-beringa/"
+  },
+  {
+    "vopros": "Как назывался бот Беринга в 1728 году?",
+    "otvet": "«Святой Гавриил»",
+    "vtoroy": "«Святой Гавриил»",
+    "istochnik": "https://rgo.ru/activity/redaction/articles/295-let-pervoy-kamchatskoy-ekspeditsii-beringa/"
+  },
+  {
+    "vopros": "Какие материки разделяет Берингов пролив?",
+    "otvet": "Евразию и Северную Америку",
+    "vtoroy": "Евразию и Северную Америку",
+    "istochnik": "https://rgo.ru/activity/redaction/articles/otkryt-ameriku-kak-vitus-bering-i-aleksey-chirkov-nashli-novyy-morskoy-put/"
+  },
+  {
+    "vopros": "Кто прошёл Берингов пролив в 1648 году?",
+    "otvet": "Семён Дежнёв",
+    "vtoroy": "Семён Дежнёв",
+    "istochnik": "https://rgo.ru/activity/redaction/news/podvig-do-vostrebovaniya-chto-otkryl-semyen-dezhnyev-i-pochemu-ego-otkrytie-ne-zamechali-pochti-90-l/"
+  },
+  {
+    "vopros": "Когда началась Великая Северная экспедиция?",
+    "otvet": "1733",
+    "vtoroy": "1733",
+    "istochnik": "https://ecology.gpntb.ru/ecolibworld/GreatNorthExpedition/ExpInf/"
+  },
+  {
+    "vopros": "Какое судно Беринг вёл к берегам Америки в 1741 году?",
+    "otvet": "«Святой Пётр»",
+    "vtoroy": "«Святой Пётр»",
+    "istochnik": "https://ecology.gpntb.ru/ecolibworld/GreatNorthExpedition/ExpInf/"
+  },
+  {
+    "vopros": "Кто командовал «Святым Павлом» в экспедиции 1741 года?",
+    "otvet": "Алексей Чириков",
+    "vtoroy": "Алексей Чириков",
+    "istochnik": "https://rgo.ru/activity/redaction/articles/otkryt-ameriku-kak-vitus-bering-i-aleksey-chirkov-nashli-novyy-morskoy-put/"
+  },
+  {
+    "vopros": "У берегов какого материка побывали Беринг и Чириков в 1741 году?",
+    "otvet": "Северная Америка",
+    "vtoroy": "Северная Америка",
+    "istochnik": "https://rgo.ru/activity/redaction/articles/otkryt-ameriku-kak-vitus-bering-i-aleksey-chirkov-nashli-novyy-morskoy-put/"
+  },
+  {
+    "vopros": "Как называется остров, на котором умер Витус Беринг?",
+    "otvet": "Беринга",
+    "vtoroy": "Беринга",
+    "istochnik": "https://ecology.gpntb.ru/ecolibworld/GreatNorthExpedition/ExpInf/"
+  },
+  {
+    "vopros": "Что случилось после смерти Беринга?",
+    "otvet": "Другие отряды продолжили Великую Северную экспедицию",
+    "vtoroy": "Другие отряды продолжили Великую Северную экспедицию",
+    "istochnik": "https://ecology.gpntb.ru/ecolibworld/GreatNorthExpedition/ExpInf/"
+  }
+]

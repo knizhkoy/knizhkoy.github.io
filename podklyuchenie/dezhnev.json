@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "semyon-dezhnev",
+    "konteyner": "#dezhnev",
+    "nazvanie": "Семён Дежнёв – 5 класс",
+    "podpis": "5 класс: сообщения, схемы и А4",
+    "poisk": "семён дежнёв география 5 класс",
+    "slova_listov": "семён дежнёв биография маршрут",
+    "zaprosy": [
+      "семён дежнёв 5 класс",
+      "семён дежнёв сообщение"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Сообщение",
+        "Два объёма",
+        "семён дежнёв сообщение"
+      ],
+      [
+        "skhema",
+        "Схема маршрута",
+        "Основные пункты пути",
+        "семён дежнёв схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "8 PDF",
+        "география 5 класс"
+      ]
+    ],
+    "podborka": [
+      "semyon-dezhnev-skhema",
+      "Семён Дежнёв",
+      "схема маршрута",
+      "s"
+    ],
+    "sosedi": [
+      "materiki-i-okeany",
+      "testy-po-geografii-5-klass",
+      "vpr-po-geografii-5-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#dezhnev",
+        "Краткое"
+      ],
+      [
+        "click",
+        "#dezhnev-reset"
+      ],
+      [
+        "zhdat",
+        "#dezhnev-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

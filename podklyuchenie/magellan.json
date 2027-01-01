@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "fernan-magellan",
+    "konteyner": "#magellan",
+    "nazvanie": "Фернан Магеллан – 5 класс",
+    "podpis": "5 класс: сообщения, схемы и А4",
+    "poisk": "фернан магеллан география 5 класс",
+    "slova_listov": "фернан магеллан биография маршрут",
+    "zaprosy": [
+      "фернан магеллан 5 класс",
+      "фернан магеллан сообщение"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Сообщение",
+        "Два объёма",
+        "фернан магеллан сообщение"
+      ],
+      [
+        "skhema",
+        "Схема маршрута",
+        "Основные пункты пути",
+        "фернан магеллан схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "8 PDF",
+        "география 5 класс"
+      ]
+    ],
+    "podborka": [
+      "fernan-magellan-skhema",
+      "Фернан Магеллан",
+      "схема маршрута",
+      "s"
+    ],
+    "sosedi": [
+      "materiki-i-okeany",
+      "testy-po-geografii-5-klass",
+      "puteshestvie-po-materikam-2-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#magellan",
+        "Краткое"
+      ],
+      [
+        "click",
+        "#magellan-reset"
+      ],
+      [
+        "zhdat",
+        "#magellan-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
