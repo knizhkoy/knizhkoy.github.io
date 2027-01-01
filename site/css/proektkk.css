@@ -1,0 +1,6 @@
+/* Только два новых листа */
+.pics.tituly.proektkk-mini {grid-template-columns:repeat(2,minmax(0,220px));}
+.proektkk-mini li {display:block;min-width:0;}
+.proektkk-mini li > a[download] {display:block;}
+.proektkk-mini img {display:block;width:100%;height:auto;max-width:100%;}
+.proektkk-mini li > a[download]::after {display:block;}
