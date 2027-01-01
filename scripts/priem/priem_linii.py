@@ -314,10 +314,16 @@ def shagi(nov, pravl, est_pakety, proshli):
         shag([T / 'sborka/podkl-paket.mjs'], 'карточка подключения не подошла')
         (VREM / 'novye.txt').write_text(' '.join(nov), 'utf-8')
         shag([T / 'sborka/vynos-spisok.mjs', VREM / 'novye.txt'], 'список листов не собрался')
-        shag(['scripts/vynesti-pdf.mjs'], 'листы не встали на место')
+    shag(['scripts/vynesti-pdf.mjs'], 'листы не встали на место')
     shag(['scripts/sync-layout.js'], 'общая шапка не собралась')
     shag(['scripts/make-katalog.mjs'], 'каталог не собрался')
     o = shag([T / 'sborka/ozhidaniya.mjs', *nov], 'поиск по сайту испортился, сузьте слова в «poisk» и «razdely»')
+    # Те же две проверки, что в конце остановили бы весь выпуск: здесь из-за них ждёт одна страница
+    kod, t = zapusk([NODE, '--test', '--test-skip-pattern=поиск находит', 'test/links.test.js', 'test/katalog.test.js'], (0, 1))
+    if kod:
+        plohie = sorted({x.strip()[:400] for x in t.split('\n') if re.search(r'нет (?:файла для|якоря) «|AssertionError.*\{"u":', x)})
+        strany = {m for x in plohie for m in re.findall(rf"shablony/({SLUG})/index\.html: нет|\"i\":\"({SLUG})/", x) for m in m if m}
+        raise Otkaz('ссылки или каталог листов:\n' + ('\n'.join(plohie) or t[-3000:]), strany & {*nov, *pravl})
     smotret = [p for p in [*nov, *[f'={p}' for p in pravl]] if p not in proshli]
     otkazy = []
     with ThreadPoolExecutor(4) as vse:

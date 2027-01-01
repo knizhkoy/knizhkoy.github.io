@@ -12,7 +12,14 @@ const svoya = (p) => (x) => x.u.startsWith(`${p}/`) || x.u.startsWith(`../pdf/${
 const svoih = new Set(); // у новой страницы должен сработать хотя бы один её запрос, остальные – не помеха выпуску
 for (const [q, u] of b) { const p = u.split('/')[0]; if (novye.includes(p) && find(list, q).slice(0, 3).some(svoya(p))) svoih.add(p); }
 let n = 0;
-for (const [q, w] of a) if (!find(list, q).slice(0, 6).some((x) => x.t.includes(w))) beda.push(`запрос «${q}»: пропал лист со словом «${w}»`);
+for (const [q, w] of a) {
+  const r = find(list, q).slice(0, 6);
+  if (r.some((x) => x.t.includes(w))) continue;
+  const nov = r.slice(0, 3).find((x) => novye.some((p) => svoya(p)(x))), s = `['${q}', '${w}']`; // новая страница ровно об этом – тоже ответ
+  if (!nov || nov.t.includes("'") || t.split(s).length !== 2) { beda.push(`запрос «${q}»: пропал лист со словом «${w}»`); continue; }
+  t = t.replace(s, () => `['${q}', '${nov.t}']`); n++;
+  console.log(`${q}: «${w}» → ${nov.u}`);
+}
 for (const [q, u] of b) {
   const r = find(list, q);
   if (r.slice(0, 3).some((x) => x.u === u)) continue;

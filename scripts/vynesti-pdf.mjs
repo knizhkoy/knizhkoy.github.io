@@ -1,7 +1,7 @@
 // Листы тяжёлых разделов лежат во втором репозитории (knizhkoy/pdf, на сайте /pdf/<раздел>/): в первом не хватает места.
 // Запускать из папки сайта после сборки такого раздела: переносит PDF, правит ссылки на страницах и список pdf-otdelno.txt.
 // Потом make-katalog.mjs. Второй репозиторий отправлять раньше сайта. Старые адреса ведёт на новые site/404.html (там тот же список разделов).
-import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 
 const PDF = '../knizhkoy-pdf/';
@@ -75,7 +75,9 @@ for (const r of RAZDELY) {
   mkdirSync(PDF + r, { recursive: true });
   for (const f of pdfy(`site/shablony/${r}`)) { renameSync(`site/shablony/${r}/${f}`, `${PDF}${r}/${f}`); faylov++; }
 }
-const spisok = RAZDELY.toSorted().flatMap((r) => pdfy(PDF + r).map((f) => `${r}/${f}`));
+// Новые листы прежних страниц приёмка кладёт в pdf/ этого хранилища: их разделов в RAZDELY нет, в список добавляем отсюда
+const novye = existsSync('pdf') ? readdirSync('pdf').filter((r) => !RAZDELY.includes(r)).flatMap((r) => pdfy(`pdf/${r}`).map((f) => `${r}/${f}`)) : [];
+const spisok = [...RAZDELY.toSorted().flatMap((r) => pdfy(PDF + r).map((f) => `${r}/${f}`)), ...novye];
 writeFileSync('scripts/pdf-otdelno.txt', spisok.map((x) => `${x}\n`).join(''));
 
 const est = new Set(spisok);

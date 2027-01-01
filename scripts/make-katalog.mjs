@@ -4836,6 +4836,7 @@ export function buildCatalog() {
     const html = readFileSync(new URL(`${dir}index.html`, ROOT), 'utf8').replace(/\.\.\/\.\.\/pdf\/([\w-]+)\//g, (v, r) => (`${r}/` === dir ? '' : `../${r}/`)); // листы второго репозитория читаем как свои, адрес вернёт adres
     const add = (u0, t, w, i, g) => {
       const u = adres(posix.normalize(dir + u0)); // «novyy-god/../detskiy-sad/x.pdf» — тот же лист, что «detskiy-sad/x.pdf»
+      if (!t) [t, w] = [w.split(', ')[0], w.split(', ').slice(1).join(', ') || 'лист А4']; // в описании нет двоеточия: название – до первой запятой
       const old = out.find((x) => x.u === u);
       if (old) old.g = [...new Set(`${old.g} ${g}`.split(' '))].join(' ');
       else out.push({ u, t, w, i: i && posix.normalize(dir + i), g });
