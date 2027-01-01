@@ -1,0 +1,9 @@
+.maslenica-stage {border:1px solid #ccc;background:#fff;padding:14px;border-radius:8px;margin:14px 0}
+.maslenica-stage h3 {margin-top:0}
+.maslenica-scenario[hidden] {display:none!important}
+#maslenica select {font:inherit;min-height:44px;max-width:100%;margin:8px 0;padding:6px}
+.maslenica-print .pics {display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.maslenica-print .pics li {display:block;flex:1 1 120px;max-width:156px;min-width:0;height:auto}
+.maslenica-print .pics a[download] {display:block;height:auto}
+.maslenica-print .pics a[download]::after {display:block;margin-top:4px}
+.maslenica-print .pics img {width:100%;height:auto;aspect-ratio:480/679}

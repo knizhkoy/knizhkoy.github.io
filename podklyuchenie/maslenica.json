@@ -1,0 +1,56 @@
+[
+  {
+    "papka": "scenariy-maslenicy",
+    "konteyner": "#maslenica",
+    "nazvanie": "Сценарий Масленицы для детей",
+    "podpis": "Детский сад и 1–4 класс",
+    "poisk": "сценарий масленицы для детей праздник детский сад начальная школа игры ведущий реплики",
+    "slova_listov": "масленица сценарий карточки",
+    "zaprosy": [
+      "сценарий масленицы",
+      "сценарий масленицы для детей"
+    ],
+    "razdely": [
+      [
+        "sad",
+        "Масленица в детском саду",
+        "25 минут",
+        "сценарий масленица детский сад"
+      ],
+      [
+        "school",
+        "Масленица, 1–4 класс",
+        "35 минут",
+        "сценарий масленица начальная школа"
+      ]
+    ],
+    "podborka": [
+      "scenariy-maslenicy-sad",
+      "Сценарий Масленицы для детсада",
+      "4 листа",
+      "s"
+    ],
+    "sosedi": [
+      "podelki-na-maslenitsu",
+      "risunok-na-maslenitsu",
+      "podvizhnye-igry"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#maslenica-status",
+        "2 сценария"
+      ],
+      [
+        "selectOption",
+        "#maslenica-choice",
+        "school"
+      ],
+      [
+        "zhdat",
+        "#maslenica-status",
+        "1 сценарий"
+      ]
+    ]
+  }
+]

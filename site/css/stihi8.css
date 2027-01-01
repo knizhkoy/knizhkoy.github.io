@@ -1,0 +1,14 @@
+#stihi8 .stihi8-choose{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;padding:12px;border:1px solid #ccc;background:#fff;border-radius:6px}
+#stihi8 .stihi8-choose label{flex:1 1 175px;min-width:0;font-weight:600}
+#stihi8 .stihi8-choose select{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;font:inherit;padding:6px}
+#stihi8 .stihi8-choose button{min-height:44px}
+#stihi8 .stihi8-poems{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:0}
+#stihi8 .stihi8-poems li{flex:1 1 300px;max-width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #ddd;background:#fff;border-radius:7px;margin:0}
+#stihi8 .stihi8-poems h3{margin:0 0 10px}
+#stihi8 .stihi8-poems .stihi8-verse{margin:0;line-height:1.55;font-size:16px;overflow-wrap:normal}
+#stihi8 .stihi8-poems [hidden],#stihi8 [hidden]{display:none!important}
+.stihi8-pics.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.stihi8-pics.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.stihi8-pics.pics li a[download]{display:block;height:auto}
+.stihi8-pics.pics li a[download]::after{display:block;margin-top:4px}
+.stihi8-pics.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}@media (max-width: 390px){#stihi8 .stihi8-poems li{padding:8px}#stihi8 .stihi8-poems .stihi8-verse{font-size:15px}}
