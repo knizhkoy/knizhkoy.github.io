@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "chislovoy-luch",
+    "konteyner": "#chislovoyluch",
+    "nazvanie": "Числовой луч",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "числовой луч числовой луч задания числовой луч правило таблица тест утверждение",
+    "slova_listov": "числовой луч правило задания",
+    "zaprosy": [
+      "числовой луч",
+      "числовой луч задания"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Числовой луч – таблица",
+        "Главные сведения",
+        "числовой луч таблица"
+      ],
+      [
+        "vernye",
+        "Числовой луч – тест",
+        "24 утверждения",
+        "числовой луч тест"
+      ],
+      [
+        "vvod",
+        "Числовой луч – задания",
+        "8 заданий с ответом",
+        "числовой луч задания"
+      ],
+      [
+        "listy",
+        "Числовой луч – листы А4",
+        "10 PDF",
+        "числовой луч листы"
+      ]
+    ],
+    "podborka": [
+      "chislovoy-luch-skhema",
+      "Числовой луч",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "tablica-slozheniya",
+      "drobi",
+      "desyatichnye-drobi"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как читать числовой луч"
+      ],
+      [
+        "click",
+        "#chislovoyluch-tfreset"
+      ],
+      [
+        "zhdat",
+        "#chislovoyluch-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#chislovoyluch-reset"
+      ],
+      [
+        "zhdat",
+        "#chislovoyluch-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#chislovoyluch-inputreset"
+      ],
+      [
+        "zhdat",
+        "#chislovoyluch-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

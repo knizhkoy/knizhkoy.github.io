@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "edinicy-vremeni",
+    "konteyner": "#edinicyvremeni",
+    "nazvanie": "Единицы времени",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "единицы времени таблица единиц времени единицы времени правило таблица тест утверждение",
+    "slova_listov": "единицы времени правило задания",
+    "zaprosy": [
+      "единицы времени",
+      "таблица единиц времени"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Единицы времени – таблица",
+        "Главные сведения",
+        "единицы времени таблица"
+      ],
+      [
+        "vernye",
+        "Единицы времени – тест",
+        "24 утверждения",
+        "единицы времени тест"
+      ],
+      [
+        "vvod",
+        "Единицы времени – задания",
+        "8 заданий с ответом",
+        "единицы времени задания"
+      ],
+      [
+        "listy",
+        "Единицы времени – листы А4",
+        "10 PDF",
+        "единицы времени листы"
+      ]
+    ],
+    "podborka": [
+      "edinicy-vremeni-skhema",
+      "Единицы времени",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "edinicy-izmereniya",
+      "kalendar-prirody",
+      "rimskie-cifry"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как переводить единицы времени"
+      ],
+      [
+        "click",
+        "#edinicyvremeni-tfreset"
+      ],
+      [
+        "zhdat",
+        "#edinicyvremeni-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#edinicyvremeni-reset"
+      ],
+      [
+        "zhdat",
+        "#edinicyvremeni-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#edinicyvremeni-inputreset"
+      ],
+      [
+        "zhdat",
+        "#edinicyvremeni-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

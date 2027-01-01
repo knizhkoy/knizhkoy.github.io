@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "vremya-po-chasam",
+    "konteyner": "#vremyapochasam",
+    "nazvanie": "Время по часам",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "время по часам как научиться определять время по часам время по часам правило таблица тест утверждение",
+    "slova_listov": "время по часам правило задания",
+    "zaprosy": [
+      "время по часам",
+      "как научиться определять время по часам"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Время по часам – таблица",
+        "Главные сведения",
+        "время по часам таблица"
+      ],
+      [
+        "vernye",
+        "Время по часам – тест",
+        "24 утверждения",
+        "время по часам тест"
+      ],
+      [
+        "vvod",
+        "Время по часам – задания",
+        "8 заданий с ответом",
+        "время по часам задания"
+      ],
+      [
+        "listy",
+        "Время по часам – листы А4",
+        "10 PDF",
+        "время по часам листы"
+      ]
+    ],
+    "podborka": [
+      "vremya-po-chasam-skhema",
+      "Время по часам",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "edinicy-izmereniya",
+      "samostoyatelnye-raboty-2-klass",
+      "zadachi-na-dvizhenie"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как определить время по часам"
+      ],
+      [
+        "click",
+        "#vremyapochasam-tfreset"
+      ],
+      [
+        "zhdat",
+        "#vremyapochasam-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#vremyapochasam-reset"
+      ],
+      [
+        "zhdat",
+        "#vremyapochasam-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#vremyapochasam-inputreset"
+      ],
+      [
+        "zhdat",
+        "#vremyapochasam-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

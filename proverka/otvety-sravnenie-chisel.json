@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "5 < 8",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "12 > 16",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "9 = 9",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "18 < 20",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "15 = 14",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "0 > 2",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "37 < 41",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "62 > 68",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "75 > 57",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "90 < 89",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "84 = 84",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "100 < 99",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "305 < 350",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "709 > 790",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "892 > 829",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "600 = 600",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "480 < 408",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "999 > 1 000",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "14 205 > 14 195",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "50 203 = 50 230",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "88 888 > 100 001",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "718 610 < 718 601",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "260 400 < 261 000",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "999 999 < 1 000 000",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число самое маленькое: 17, 12, 6 или 15?",
+    "otvet": "6",
+    "vtoroy": "6",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое неравенство верное?",
+    "otvet": "8 > 4",
+    "vtoroy": "8 > 4",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число находится между 14 и 16 при счёте?",
+    "otvet": "15",
+    "vtoroy": "15",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число больше 48?",
+    "otvet": "51",
+    "vtoroy": "51",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "В каком ряду числа идут по возрастанию?",
+    "otvet": "21, 37, 63",
+    "vtoroy": "21, 37, 63",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число меньше 93 на 8?",
+    "otvet": "85",
+    "vtoroy": "85",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число самое большое: 704, 740, 407 или 470?",
+    "otvet": "740",
+    "vtoroy": "740",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое равенство верное?",
+    "otvet": "231 = 231",
+    "vtoroy": "231 = 231",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число меньше 500?",
+    "otvet": "493",
+    "vtoroy": "493",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число больше 12 909?",
+    "otvet": "12 990",
+    "vtoroy": "12 990",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какое число лежит между 80 570 и 80 590?",
+    "otvet": "80 580",
+    "vtoroy": "80 580",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Какой ряд записан по убыванию?",
+    "otvet": "890 000, 809 000, 798 000",
+    "vtoroy": "890 000, 809 000, 798 000",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Запиши меньшее и большее из чисел 7 и 13.",
+    "otvet": "7; 13",
+    "vtoroy": "7; 13",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Запиши число, которое на 1 больше 18, и число, которое на 1 меньше 11.",
+    "otvet": "19; 10",
+    "vtoroy": "19; 10",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Расположи числа 45, 54, 49 в порядке возрастания.",
+    "otvet": "45; 49; 54",
+    "vtoroy": "45; 49; 54",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "На сколько 78 больше 56? Какое из чисел больше?",
+    "otvet": "22; 78",
+    "vtoroy": "22; 78",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Найди самое большое и самое маленькое число среди 682, 628, 826 и 286.",
+    "otvet": "826; 286",
+    "vtoroy": "826; 286",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Сравни значения выражений 700 − 80 и 590 + 60. Впиши сначала меньший результат, затем больший.",
+    "otvet": "620; 650",
+    "vtoroy": "620; 650",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Запиши наименьшее целое число, которое больше 57 999, и наибольшее целое число, которое меньше 57 999.",
+    "otvet": "58000; 57998",
+    "vtoroy": "58000; 57998",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  },
+  {
+    "vopros": "Расположи 406 250, 460 205 и 406 205 в порядке убывания.",
+    "otvet": "460205; 406250; 406205",
+    "vtoroy": "460205; 406250; 406205",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/08_frp_matematika-1-4_27052025_itog-na-sajt.pdf"
+  }
+]

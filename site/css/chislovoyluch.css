@@ -1,0 +1,71 @@
+
+#chislovoyluch .chislovoyluch-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#chislovoyluch .chislovoyluch-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#chislovoyluch button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#chislovoyluch .chislovoyluch-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#chislovoyluch .chislovoyluch-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#chislovoyluch .chislovoyluch-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#chislovoyluch .chislovoyluch-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#chislovoyluch .chislovoyluch-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#chislovoyluch .chislovoyluch-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#chislovoyluch .chislovoyluch-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#chislovoyluch textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#chislovoyluch [hidden] {display:none !important;}
+#chislovoyluch .chislovoyluch-question p[data-vopros] {font-weight:700;}
+#chislovoyluch .chislovoyluch-question details {margin-top:10px;}
+.article details.chislovoyluch-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#chislovoyluch .chislovoyluch-answer:not([open]) > :not(summary) {display:none;}
+#chislovoyluch #chislovoyluch-reset, #chislovoyluch #chislovoyluch-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#chislovoyluch .chislovoyluch-reading .btn {min-height:44px;}
+#chislovoyluch .sk-shirokaya {overflow:auto;max-width:100%;}
+#chislovoyluch .sk-shirokaya table {min-width:520px;word-break:normal;}
+#chislovoyluch ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#chislovoyluch ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#chislovoyluch ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#chislovoyluch ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#chislovoyluch .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#chislovoyluch .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#chislovoyluch .sk-shirokaya table td {overflow-wrap:break-word;}
+.chislovoyluch-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#chislovoyluch ul.pics.tituly li a span, #chislovoyluch ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#chislovoyluch .chislovoyluch-cards, #chislovoyluch .chislovoyluch-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#chislovoyluch .chislovoyluch-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#chislovoyluch details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#chislovoyluch .chislovoyluch-diagram, #chislovoyluch .chislovoyluch-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#chislovoyluch ul.pics.tituly li {flex-basis:130px;}
+#chislovoyluch ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#chislovoyluch .chislovoyluch-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#chislovoyluch .chislovoyluch-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#chislovoyluch-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#chislovoyluch #chislovoyluch-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#chislovoyluch .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#chislovoyluch .symbols svg {vertical-align:middle;max-width:100%;}
+#chislovoyluch .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#chislovoyluch .chislovoyluch-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#chislovoyluch .chislovoyluch-river th, #chislovoyluch .chislovoyluch-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#chislovoyluch .chislovoyluch-river tr > :first-child {width:16%;}
+#chislovoyluch .chislovoyluch-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#chislovoyluch .chislovoyluch-river table, #chislovoyluch .chislovoyluch-river tbody, #chislovoyluch .chislovoyluch-river tr {display:block;width:100%;box-sizing:border-box;}
+#chislovoyluch .chislovoyluch-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#chislovoyluch .chislovoyluch-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#chislovoyluch .chislovoyluch-river th, #chislovoyluch .chislovoyluch-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#chislovoyluch .chislovoyluch-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#chislovoyluch .chislovoyluch-river tr > :first-child {width:100%;}
+}
+
+#chislovoyluch .math-diagram {display:block;width:100%;max-width:540px;height:auto;margin:10px auto;}
+#chislovoyluch .math-clock {max-width:220px;}
+#chislovoyluch .math-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#chislovoyluch .math-samples .math-clock {flex:1 1 190px;width:100%;max-width:220px;}
+#chislovoyluch .chislovoyluch-input label {display:block;font-weight:700;margin-top:12px;}
+#chislovoyluch .chislovoyluch-input input {display:block;min-height:44px;width:100%;max-width:310px;box-sizing:border-box;padding:8px;font:inherit;border:2px solid #273b50;background:#fff;}
+#chislovoyluch .chislovoyluch-input input.chislovoyluch-right {border-color:#1c6d43;background:#e8f6ed;}
+#chislovoyluch .chislovoyluch-input input.chislovoyluch-wrong {border-color:#b30062;background:#f8e4ef;}
+#chislovoyluch .chislovoyluch-input button {display:block;min-height:44px;margin:12px 0;max-width:100%;box-sizing:border-box;}
+#chislovoyluch #chislovoyluch-inputreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}

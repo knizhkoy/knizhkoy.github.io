@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "sravnenie-chisel",
+    "konteyner": "#sravneniechisel",
+    "nazvanie": "Сравнение чисел",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "сравнение чисел знаки больше меньше равно сравнение чисел: знаки больше, меньше, равно правило таблица тест утверждение",
+    "slova_listov": "сравнение чисел: знаки больше, меньше, равно правило задания",
+    "zaprosy": [
+      "сравнение чисел",
+      "знаки больше меньше равно"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Сравнение чисел – таблица",
+        "Главные сведения",
+        "сравнение чисел таблица"
+      ],
+      [
+        "vernye",
+        "Сравнение чисел – тест",
+        "24 утверждения",
+        "сравнение чисел тест"
+      ],
+      [
+        "vvod",
+        "Сравнение чисел – задания",
+        "8 заданий с ответом",
+        "сравнение чисел задания"
+      ],
+      [
+        "listy",
+        "Сравнение чисел – листы А4",
+        "10 PDF",
+        "сравнение чисел листы"
+      ]
+    ],
+    "podborka": [
+      "sravnenie-chisel-skhema",
+      "Сравнение чисел",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "razryady-chisel",
+      "tablica-slozheniya",
+      "chislovoy-luch"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как сравнивать числа"
+      ],
+      [
+        "click",
+        "#sravneniechisel-tfreset"
+      ],
+      [
+        "zhdat",
+        "#sravneniechisel-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#sravneniechisel-reset"
+      ],
+      [
+        "zhdat",
+        "#sravneniechisel-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#sravneniechisel-inputreset"
+      ],
+      [
+        "zhdat",
+        "#sravneniechisel-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
