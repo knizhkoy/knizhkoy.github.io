@@ -347,3 +347,12 @@
 - chlenistonogie | 02.01.2027 | Проверены 20 строк с представителями, число ног и усиков. Убрана фраза о списывании, пояснено, где ответы. | [foxford.ru](https://foxford.ru/wiki/biologiya/tip-chlenistonogie-obschaya-harakteristika) [elar.ssmu.ru](https://elar.ssmu.ru/bitstream/20.500.12701/3222/1/tut_ssmu-2019-8.pdf#page=131)
 - chto-izmenitsya-v-2027-godu | 02.01.2027 | МРОТ в сводке, вопросе и листе совпал с текстом закона. Прочие изменения требуют отдельной проверки. Без вмешательства. | [www.rbc.ru](https://www.rbc.ru/rbcfreenews/6b22f3c14a6f65975264bf54) [storage.consultant.ru](https://storage.consultant.ru/ondb/attachments/202610/31/619-9_sFk.pdf#page=65)
 - chto-narisovat | 02.01.2027 | Убрана гарантия, что экран не погаснет. Уточнено описание. Найдено 116 рисунков и 26 432 комбинации, проверено 300 ссылок генератора. На листе «30 дней» мелкий текст. | [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/screen-wake-lock) [idei.js](https://github.com/knizhkoy/knizhkoy.github.io/blob/main/site/js/engine/idei.js)
+
+## 02.01.2027 · chto-raspechatat – chtoby-put-byl-schastlivym-3-klass
+
+Частичная проверка. Не завершена сверка всех фактов по двум источникам, всех заданий и PDF.
+
+- chto-raspechatat | 02.01.2027 | 897 карточек. Исправлены единицы плотности, убрано утверждение об обязательных полях 3–5 мм у всех принтеров, сокращено описание. | [publications.lexmark.com](https://publications.lexmark.com/publications/lexmark_hardware/Paper_and_Specialty_Media_Guide/pdf/Paper_and_Specialty_Media_Guide_ru.pdf#page=98) [www.epson.md](https://www.epson.md/ru/printers/ecotank/home-photo/ecotank-photo-l8180-c11cj21403)
+- chto-sdelat-iz-bumagi | 02.01.2027 | 109 карточек. Убраны граммы вместо плотности бумаги и обещание сделать четыре поделки за урок. | [allforchildren.ru](https://allforchildren.ru/article/paper26.php) [Epson](https://download4.epson.biz/sec_pubs/xp-4200_series/useg/ru/manual.pdf#page=178)
+- chto-takoe-dengi-3-klass | 02.01.2027 | Сверены термины «аверс» и «реверс». Тема денег, текст не изменялся. | [cbr.ru](https://cbr.ru/cash_circulation/coins/1rub/) [nzdr.ru](https://nzdr.ru/data/media/monety/cbr/oq/coins_cbr_1998_pr.pdf#page=10)
+- chtoby-put-byl-schastlivym-3-klass | 02.01.2027 | Сверено требование спешиться при пересечении дороги по пешеходному переходу. Правила дорожного движения не редактировались. | [www.consultant.ru](https://www.consultant.ru/document/cons_doc_LAW_2709/74cbe820904f4f8ce76047ddbd81d14c8b953d3e/) [base.garant.ru](https://base.garant.ru/1305770/)
