@@ -1,0 +1,55 @@
+[
+  {
+    "papka": "biografiya-sviridova",
+    "konteyner": "#sviridov",
+    "nazvanie": "Свиридов: биография для детей",
+    "podpis": "1, 2 и 5 минут, доклад и PDF",
+    "poisk": "свиридов биография свиридова кратко для детей хронологическая таблица доклад викторина",
+    "slova_listov": "биография свиридова таблица викторина доклад",
+    "zaprosy": [
+      "биография свиридова",
+      "свиридов для детей"
+    ],
+    "razdely": [
+      [
+        "tablica",
+        "Свиридов: таблица жизни",
+        "год, событие и вклад",
+        "хронологическая таблица свиридова"
+      ],
+      [
+        "rasskaz",
+        "Свиридов: рассказы",
+        "рассказы разной длины",
+        "биография свиридова кратко"
+      ]
+    ],
+    "podborka": [
+      "biografiya-sviridova-rasskaz-2-min",
+      "Свиридов: биография",
+      "рассказ на 2 минуты на А4",
+      "s"
+    ],
+    "sosedi": [
+      "biografiya-pushkina",
+      "muzykalnye-instrumenty",
+      "biografii-pisateley"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#sviridov",
+        "Свиридов"
+      ],
+      [
+        "click",
+        "#sviridov-assemble"
+      ],
+      [
+        "zhdat",
+        "#sviridov-words",
+        "Слов:"
+      ]
+    ]
+  }
+]
