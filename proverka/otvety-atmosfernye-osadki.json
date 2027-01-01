@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Из облаков могут выпадать жидкие и твёрдые осадки.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://meteoinfo.ru/glossary/6242-2012-11-21-17-32-51"
+  },
+  {
+    "vopros": "Каждое облако обязательно приносит осадки.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/precipitation-and-water-cycle"
+  },
+  {
+    "vopros": "Влажный воздух при подъёме может охлаждаться и образовывать облако.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/atmosphere/precipitation"
+  },
+  {
+    "vopros": "Морось состоит из ледяных шариков.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/drizzle.html"
+  },
+  {
+    "vopros": "Град относится к жидким осадкам.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+  },
+  {
+    "vopros": "Снежинки состоят из кристаллов льда.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/precipitation-and-water-cycle"
+  },
+  {
+    "vopros": "Падающая снежинка может растаять и превратиться в жидкую каплю.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.noaa.gov/jetstream/atmosphere/precipitation"
+  },
+  {
+    "vopros": "Роса падает на землю из облаков.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/glossary/6242-2012-11-21-17-32-51"
+  },
+  {
+    "vopros": "Осадкомером измеряют количество выпавших осадков.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=135"
+  },
+  {
+    "vopros": "Количество выпавших осадков измеряют в градусах.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/glossary/6242-2012-11-21-17-32-51"
+  },
+  {
+    "vopros": "Слой снега в 10 см всегда даёт 100 мм воды после таяния.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/rain-and-precipitation"
+  },
+  {
+    "vopros": "Дождь со снегом относится к смешанным осадкам.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://trojden.com/books/geography/dronov-geography-geoscience-5-6-class-2018/37"
+  },
+  {
+    "vopros": "На диаграмме P1 во второй день выпало 12 мм осадков.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/11_frp_geografiya-5-9-klassy_18062025_itog-na-sajt.pdf#page=29"
+  },
+  {
+    "vopros": "На диаграмме P1 больше всего осадков выпало за третий день.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/11_frp_geografiya-5-9-klassy_18062025_itog-na-sajt.pdf#page=29"
+  },
+  {
+    "vopros": "Туман – это снег, который выпадает из облаков.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/observation-of-hydrometeors.html"
+  },
+  {
+    "vopros": "Снег и град после таяния можно учитывать как слой воды.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=135"
+  },
+  {
+    "vopros": "Иней образуется на поверхности предметов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://meteoinfo.ru/glossary/6242-2012-11-21-17-32-51"
+  },
+  {
+    "vopros": "В первый день выпало 7 мм, во второй – 5 мм. За два дня выпало 2 мм.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/11_frp_geografiya-5-9-klassy_18062025_itog-na-sajt.pdf#page=29"
+  },
+  {
+    "vopros": "12 мм осадков – это слой воды толщиной 12 см.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=135"
+  },
+  {
+    "vopros": "Если за три дня выпало 3, 4 и 8 мм осадков, то сумма равна 15 мм.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/11_frp_geografiya-5-9-klassy_18062025_itog-na-sajt.pdf#page=29"
+  },
+  {
+    "vopros": "Град растёт в грозовых облаках, где сильные восходящие потоки.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+  },
+  {
+    "vopros": "Осадки не участвуют в круговороте воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/rain-and-precipitation"
+  },
+  {
+    "vopros": "Выпавшие осадки могут пополнять реки и запасы подземных вод.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/rain-and-precipitation"
+  },
+  {
+    "vopros": "Морось отличается от дождя тем, что состоит из крупных льдин.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/drizzle.html"
+  },
+  {
+    "vopros": "Что выпадает из облаков в жидком виде?",
+    "otvet": "Дождь",
+    "vtoroy": "Дождь",
+    "istochnik": "https://meteoinfo.ru/glossary/6242-2012-11-21-17-32-51"
+  },
+  {
+    "vopros": "Что образуется прямо на траве из водяного пара?",
+    "otvet": "Роса",
+    "vtoroy": "Роса",
+    "istochnik": "https://meteoinfo.ru/glossary/6242-2012-11-21-17-32-51"
+  },
+  {
+    "vopros": "Что происходит со снежинкой, если она полностью тает в тёплом воздухе?",
+    "otvet": "Становится жидкой каплей",
+    "vtoroy": "Становится жидкой каплей",
+    "istochnik": "https://www.noaa.gov/jetstream/atmosphere/precipitation"
+  },
+  {
+    "vopros": "В каком облаке образуется град?",
+    "otvet": "В мощном грозовом облаке",
+    "vtoroy": "В мощном грозовом облаке",
+    "istochnik": "https://www.nssl.noaa.gov/education/svrwx101/hail/"
+  },
+  {
+    "vopros": "Какой прибор собирает выпавшие осадки?",
+    "otvet": "Осадкомер",
+    "vtoroy": "Осадкомер",
+    "istochnik": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=135"
+  },
+  {
+    "vopros": "В чём измеряют количество выпавших осадков?",
+    "otvet": "В миллиметрах слоя воды",
+    "vtoroy": "В миллиметрах слоя воды",
+    "istochnik": "https://meteoinfo.ru/glossary/6242-2012-11-21-17-32-51"
+  },
+  {
+    "vopros": "Что отличает морось?",
+    "otvet": "Очень мелкие жидкие капли",
+    "vtoroy": "Очень мелкие жидкие капли",
+    "istochnik": "https://cloudatlas.wmo.int/en/drizzle.html"
+  },
+  {
+    "vopros": "Сколько осадков выпало за четыре дня на P1?",
+    "otvet": "24 мм",
+    "vtoroy": "24 мм",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/11_frp_geografiya-5-9-klassy_18062025_itog-na-sajt.pdf#page=29"
+  },
+  {
+    "vopros": "На сколько больше осадков было во второй день, чем в четвёртый, на P1?",
+    "otvet": "4 мм",
+    "vtoroy": "4 мм",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/11_frp_geografiya-5-9-klassy_18062025_itog-na-sajt.pdf#page=29"
+  },
+  {
+    "vopros": "Что записать как количество осадков, если после таяния снега получился слой воды 6 мм?",
+    "otvet": "6 мм",
+    "vtoroy": "6 мм",
+    "istochnik": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=135"
+  },
+  {
+    "vopros": "В понедельник выпало 5 мм, во вторник 7 мм, в среду 0 мм. Какова сумма?",
+    "otvet": "12 мм",
+    "vtoroy": "12 мм",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/11_frp_geografiya-5-9-klassy_18062025_itog-na-sajt.pdf#page=29"
+  },
+  {
+    "vopros": "Почему осадки важны для рек?",
+    "otvet": "Пополняют запас воды",
+    "vtoroy": "Пополняют запас воды",
+    "istochnik": "https://www.usgs.gov/water-science-school/science/rain-and-precipitation"
+  }
+]

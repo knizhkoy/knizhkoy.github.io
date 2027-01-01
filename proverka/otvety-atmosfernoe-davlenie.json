@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Воздух оказывает давление на находящиеся в нём тела.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "Воздух не имеет массы.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/tAC45IrLKNVgp"
+  },
+  {
+    "vopros": "Барометр служит для измерения температуры воздуха.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "В неподвижном воздухе давление в данной точке одинаково по всем направлениям.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://ru.djvu.online/file/tAC45IrLKNVgp"
+  },
+  {
+    "vopros": "Нормальное атмосферное давление равно 101 325 Па.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4"
+  },
+  {
+    "vopros": "1 гПа равен 1000 Па.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.bipm.org/en/measurement-units/si-prefixes"
+  },
+  {
+    "vopros": "Реальное давление на уровне моря всегда точно равно 101 325 Па.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "Высота точки Б на рисунке A1 составляет 1000 м.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "При подъёме в одном воздушном столбе давление растёт.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "Барометр-анероид может измерять давление без жидкости.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://forecast.weather.gov/glossary.php?word=aneroid+barometer"
+  },
+  {
+    "vopros": "В том же воздушном столбе на рисунке A1 давление в точке В меньше, чем в точке А.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "При увеличении внешнего давления коробочка анероида расширяется.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=75"
+  },
+  {
+    "vopros": "1013,25 гПа – то же давление, что 101 325 Па.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "При неизменном давлении 986 гПа запись 98 600 Па будет верной.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "100 кПа равны 10 000 Па.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "На рисунке A1 точка А выше точки Б.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Атмосферное давление действует только сверху вниз.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/tAC45IrLKNVgp"
+  },
+  {
+    "vopros": "Чем больше вес воздушного столба над единицей площади, тем больше давление этого столба.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "1 кПа равен 10 гПа.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "На рисунке A1 точка В расположена на 2000 м выше точки А.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Давление при подъёме на 100 м уменьшается на одно и то же значение на любой высоте.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://ru.djvu.online/file/tAC45IrLKNVgp"
+  },
+  {
+    "vopros": "760 мм рт. ст. – это 760 Па.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si"
+  },
+  {
+    "vopros": "Давление 1007 гПа больше 1002 гПа.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Нормальное давление 1013,25 гПа равно 1013,25 кПа.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Как называется прибор для измерения атмосферного давления?",
+    "otvet": "Барометр",
+    "vtoroy": "Барометр",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "Какую единицу давления используют в СИ?",
+    "otvet": "Паскаль",
+    "vtoroy": "Паскаль",
+    "istochnik": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si"
+  },
+  {
+    "vopros": "Что происходит с давлением в одном воздушном столбе при подъёме?",
+    "otvet": "Уменьшается",
+    "vtoroy": "Уменьшается",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "Какой точке рисунка A1 соответствует высота 2000 м?",
+    "otvet": "В",
+    "vtoroy": "В",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Чему равно нормальное атмосферное давление в гектопаскалях?",
+    "otvet": "1013,25",
+    "vtoroy": "1013,25",
+    "istochnik": "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4"
+  },
+  {
+    "vopros": "Что меняется в механическом анероиде при увеличении внешнего давления?",
+    "otvet": "Форма металлической коробочки",
+    "vtoroy": "Форма металлической коробочки",
+    "istochnik": "https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=75"
+  },
+  {
+    "vopros": "Какое значение равно 99 900 Па?",
+    "otvet": "999 гПа",
+    "vtoroy": "999 гПа",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "У поверхности давление 1010 гПа, выше 980 гПа. Какова разность?",
+    "otvet": "30 гПа",
+    "vtoroy": "30 гПа",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Какое давление меньше остальных?",
+    "otvet": "1008 гПа",
+    "vtoroy": "1008 гПа",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Как действует атмосферное давление в неподвижном воздухе на малую поверхность в одной точке?",
+    "otvet": "Одинаково для всех направлений",
+    "vtoroy": "Одинаково для всех направлений",
+    "istochnik": "https://ru.djvu.online/file/tAC45IrLKNVgp"
+  },
+  {
+    "vopros": "Какое утверждение верно о нормальном атмосферном давлении?",
+    "otvet": "Это принятое стандартное значение",
+    "vtoroy": "Это принятое стандартное значение",
+    "istochnik": "https://www.weather.gov/crp/weather_education"
+  },
+  {
+    "vopros": "Чему равно 1 кПа?",
+    "otvet": "1000 Па",
+    "vtoroy": "1000 Па",
+    "istochnik": "https://www.bipm.org/en/measurement-units/si-prefixes"
+  },
+  {
+    "vopros": "Переведи 997 гПа в паскали.",
+    "otvet": "99700",
+    "vtoroy": "99700",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Переведи 102 400 Па в гектопаскали.",
+    "otvet": "1024",
+    "vtoroy": "1024",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Вырази 98,6 кПа в паскалях.",
+    "otvet": "98600",
+    "vtoroy": "98600",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Вырази нормальное давление 101 325 Па в килопаскалях.",
+    "otvet": "101,325",
+    "vtoroy": "101,325",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Утром барометр показал 1002 гПа, вечером 1017 гПа. На сколько гектопаскалей давление выросло?",
+    "otvet": "15",
+    "vtoroy": "15",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "Два условных показания: 100 700 Па и 995 гПа. На сколько гектопаскалей первое больше второго?",
+    "otvet": "12",
+    "vtoroy": "12",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "В условной задаче давление в точке А 1012 гПа, а в точке Б на 36 гПа меньше. Найди давление в точке Б.",
+    "otvet": "976",
+    "vtoroy": "976",
+    "istochnik": "Собственный точный расчёт"
+  },
+  {
+    "vopros": "В учебной модели давление на нижнем уровне 990 гПа, а на верхнем 960 гПа. Вырази разность в паскалях.",
+    "otvet": "3000",
+    "vtoroy": "3000",
+    "istochnik": "Собственный точный расчёт"
+  }
+]

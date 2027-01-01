@@ -1,0 +1,266 @@
+[
+  {
+    "vopros": "Абсолютная влажность равна плотности водяного пара.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Относительная влажность выражается в г/м³.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Если масса пара 18 г, а объём воздуха 3 м³, абсолютная влажность равна 6 г/м³.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Для относительной влажности нужно разделить ρ₀ на ρ.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Плотности в формуле относительной влажности должны быть выражены в одинаковых единицах.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Плотность насыщенного пара растёт с повышением температуры.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "При ρ = 4 г/м³ и ρ₀ = 16 г/м³ относительная влажность равна 75%.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Точка росы измеряется в процентах.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://forecast.weather.gov/glossary.php?word=Dew+Point"
+  },
+  {
+    "vopros": "При насыщении водяного пара φ = 100%.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "В 2 м³ воздуха с абсолютной влажностью 7 г/м³ находится 14 г водяного пара.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Для определения относительной влажности надо сравнить плотности пара при разных температурах.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Гигрометр измеряет скорость ветра.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "При одинаковой абсолютной влажности и большей температуре относительная влажность ниже.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Если φ = 50%, плотность пара равна половине плотности насыщенного пара при той же температуре.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Туман состоит только из невидимого водяного пара.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://forecast.weather.gov/glossary.php?word=fog"
+  },
+  {
+    "vopros": "1 кг/м³ = 100 г/м³.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "При охлаждении до точки росы без изменения давления и влагосодержания пар становится насыщенным.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://forecast.weather.gov/glossary.php?word=Dew+Point"
+  },
+  {
+    "vopros": "При дальнейшем охлаждении насыщенного влажного воздуха при положительной температуре без изменения давления часть пара конденсируется.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://forecast.weather.gov/glossary.php?word=Dew+Point"
+  },
+  {
+    "vopros": "При φ = 60% и ρ₀ = 15 г/м³ абсолютная влажность составляет 9 г/м³.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Влажность 100% означает, что воздух состоит только из воды.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "В психрометре есть только один термометр.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rosuchebnik.ru/books/estestvo/2148740_gabr_estestv.pdf#page=140"
+  },
+  {
+    "vopros": "Абсолютную влажность рассчитывают в градусах Цельсия.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Если ρ = 8 г/м³, а ρ₀ = 20 г/м³, относительная влажность 40%.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "При измерении психрометром температуру сухого термометра можно не знать.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rosuchebnik.ru/books/estestvo/2148740_gabr_estestv.pdf#page=140"
+  },
+  {
+    "vopros": "Что показывает абсолютная влажность?",
+    "otvet": "Плотность водяного пара",
+    "vtoroy": "Плотность водяного пара",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Чему равна плотность пара, если 28 г пара находятся в 4 м³ воздуха?",
+    "otvet": "7 г/м³",
+    "vtoroy": "7 г/м³",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Что обозначает ρ₀ в формуле относительной влажности при данной температуре?",
+    "otvet": "Плотность насыщенного пара",
+    "vtoroy": "Плотность насыщенного пара",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "При ρ = 9 г/м³ и ρ₀ = 12 г/м³ относительная влажность равна:",
+    "otvet": "75%",
+    "vtoroy": "75%",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "В чём выражают относительную влажность?",
+    "otvet": "В процентах",
+    "vtoroy": "В процентах",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Что произойдёт с относительной влажностью при повышении температуры и неизменной абсолютной влажности?",
+    "otvet": "Уменьшится",
+    "vtoroy": "Уменьшится",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "При какой влажности пар насыщен в школьной модели?",
+    "otvet": "100%",
+    "vtoroy": "100%",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Какой прибор используют для определения относительной влажности?",
+    "otvet": "Психрометр",
+    "vtoroy": "Психрометр",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Как найти массу пара по абсолютной влажности и объёму?",
+    "otvet": "Умножить плотность на объём",
+    "vtoroy": "Умножить плотность на объём",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "Как называется температура, при которой пар в воздухе достигает насыщения при охлаждении без изменения давления и влагосодержания?",
+    "otvet": "Точка росы",
+    "vtoroy": "Точка росы",
+    "istochnik": "https://forecast.weather.gov/glossary.php?word=Dew+Point"
+  },
+  {
+    "vopros": "Абсолютная влажность 0,006 кг/м³. Сколько это в г/м³?",
+    "otvet": "6",
+    "vtoroy": "6",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "При положительной температуре какой процесс идёт при дальнейшем охлаждении насыщенного влажного воздуха без изменения давления?",
+    "otvet": "Конденсация",
+    "vtoroy": "Конденсация",
+    "istochnik": "https://my-uchebnik.ru/book/physics/5/physics-00000034.htm"
+  },
+  {
+    "vopros": "В 6 м³ воздуха содержится 51 г водяного пара. Найди абсолютную влажность.",
+    "otvet": "8,5",
+    "vtoroy": "8,5",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  },
+  {
+    "vopros": "Абсолютная влажность 7,2 г/м³. Какова масса пара в объёме 15 м³?",
+    "otvet": "108",
+    "vtoroy": "108",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  },
+  {
+    "vopros": "При 15 °C плотность насыщенного пара 12,8 г/м³, а абсолютная влажность 9,6 г/м³. Найди относительную влажность.",
+    "otvet": "75",
+    "vtoroy": "75",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  },
+  {
+    "vopros": "При 20 °C плотность насыщенного пара 17,3 г/м³, относительная влажность 40%. Найди абсолютную влажность.",
+    "otvet": "6,92",
+    "vtoroy": "6,92",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  },
+  {
+    "vopros": "Абсолютная влажность 5,75 г/м³, относительная 25%. Какова плотность насыщенного пара при этой температуре?",
+    "otvet": "23",
+    "vtoroy": "23",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  },
+  {
+    "vopros": "В 20 м³ воздуха при 10 °C содержится 94 г пара. Плотность насыщенного пара 9,4 г/м³. Найди абсолютную и относительную влажность.",
+    "otvet": "4,7; 50",
+    "vtoroy": "4,7; 50",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  },
+  {
+    "vopros": "При 30 °C плотность насыщенного пара 30,4 г/м³. Относительная влажность 25%. Найди массу водяного пара в 10 м³ воздуха.",
+    "otvet": "76",
+    "vtoroy": "76",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  },
+  {
+    "vopros": "Абсолютная влажность двух порций воздуха 3,4 г/м³. У первой порции температура 5 °C и ρ₀ = 6,8 г/м³, у второй 25 °C и ρ₀ = 23 г/м³. Укажи относительную влажность каждой порции; вторую округли до десятых процента.",
+    "otvet": "50; 14,8",
+    "vtoroy": "50; 14,8",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf#page=9"
+  }
+]

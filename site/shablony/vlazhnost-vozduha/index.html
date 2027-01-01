@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Влажность воздуха: абсолютная и относительная, формулы и задачи | Книжкой</title>
+<meta name="description" content="Влажность воздуха: абсолютная и относительная влажность, насыщенный водяной пар, измерение и расчёт. Задачи, ответы и листы А4 для печати дома.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<!-- head-extras -->
+<link rel="stylesheet" href="../../css/vlazhnost.css">
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/vlazhnost-vozduha/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/vlazhnost-vozduha/">
+<meta property="og:title" content="Влажность воздуха: абсолютная и относительная, формулы и задачи">
+<meta property="og:description" content="Влажность воздуха: абсолютная и относительная влажность, насыщенный водяной пар, измерение и расчёт. Задачи, ответы и листы А4 для печати дома.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-vlazhnost-vozduha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Влажность воздуха","item":"https://xn--f1adebcpk.xn--p1ai/shablony/vlazhnost-vozduha/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main id="vlazhnost-page" class="wrap article wide"><p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p><h1>Влажность воздуха</h1><p>Абсолютная влажность воздуха – плотность содержащегося в воздухе водяного пара: ρ = m/V. Относительная влажность φ показывает, насколько водяной пар близок к насыщению при данной температуре: φ = ρ/ρ₀ · 100%, где ρ₀ – плотность насыщенного пара при той же температуре.</p><p>Физика, 8–10 классы.</p>
+<p>Сразу к нужному: <a href="#pravilo">правило</a> · <a href="#tablica">таблица</a> · <a href="#skhema">схема</a> · <a href="#vernye">верно ли утверждение</a> · <a href="#viktorina">викторина</a> · <a href="#vvod">впиши ответ</a> · <a href="#listy">листы А4</a></p>
+<div id="vlazhnost"><h2 id="pravilo">Что такое влажность воздуха</h2><div class="sostav vlazhnost-reading"><div class="vlazhnost-tabs">
+<button class="btn" type="button" data-grade="0" aria-pressed="false">Кратко</button>
+<button class="btn" type="button" data-grade="1" aria-pressed="false">Подробно</button>
+</div>
+<section data-story="0"><h3>Кратко</h3><div class="vlazhnost-story"><p>В воздухе содержится водяной пар. Абсолютная влажность показывает массу пара в единице объёма. Её часто выражают в г/м³. Относительная влажность показывает отношение этой плотности к плотности насыщенного пара при той же температуре. Например, если плотности равны 6 и <span class="periodic-number">12 г/м³</span>, относительная влажность равна 50%. При неизменной температуре добавление водяного пара увеличивает относительную влажность. Когда пар достигает насыщения, относительная влажность составляет 100%. Точка росы – температура, до которой нужно охладить воздух при неизменном давлении и содержании влаги, чтобы наступило насыщение.</p></div></section>
+<section data-story="1"><h3>Подробно</h3><div class="vlazhnost-story"><p>В задачах о влажности нужно различать две величины. Абсолютная влажность равна m/V, где m – масса водяного пара, а V – объём воздуха. Если в <span class="periodic-number">4 м³</span> воздуха находится <span class="periodic-number">24 г</span> пара, его плотность равна <span class="periodic-number">6 г/м³</span>. Относительную влажность находят по формуле φ = ρ/ρ₀ · 100%. При этом ρ и ρ₀ должны быть в одинаковых единицах и относиться к одной температуре. Чем выше температура, тем больше плотность насыщенного водяного пара. Поэтому при одинаковой абсолютной влажности в более тёплом воздухе относительная влажность ниже. В насыщенном состоянии испарение воды и конденсация пара уравновешивают друг друга, если есть жидкая вода. При охлаждении воздух может достичь точки росы. При дальнейшем охлаждении при положительной температуре часть водяного пара конденсируется. Так на охлаждённых поверхностях могут возникнуть капли воды. Влажность измеряют гигрометрами. Психрометр позволяет определить относительную влажность по показаниям двух термометров и специальной таблице.</p></div></section>
+<p><a class="btn primary" href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-pravilo.pdf" download>Скачать правило PDF</a></p>
+</div>
+<h2 id="tablica">Главные сведения</h2><div class="vlazhnost-cards"><article class="sostav vlazhnost-card"><h3>Абсолютная влажность</h3><p>ρ = m/V. Единица СИ – кг/м³; в школьных задачах часто г/м³.</p></article>
+<article class="sostav vlazhnost-card"><h3>Относительная влажность</h3><p>φ = ρ/ρ₀ · 100%.</p></article>
+<article class="sostav vlazhnost-card"><h3>ρ₀</h3><p>Плотность насыщенного водяного пара при той же температуре.</p></article>
+<article class="sostav vlazhnost-card"><h3>Насыщение</h3><p>φ = 100%.</p></article>
+<article class="sostav vlazhnost-card"><h3>Точка росы</h3><p>Температура достижения насыщения при охлаждении без изменения давления и влагосодержания.</p></article>
+<article class="sostav vlazhnost-card"><h3>Масса водяного пара</h3><p>m = ρ · V.</p></article>
+<article class="sostav vlazhnost-card"><h3>Измерение</h3><p>Гигрометр; психрометр.</p></article>
+<article class="sostav vlazhnost-card"><h3>Перевод единиц</h3><p><span class="periodic-number">1 кг/м³</span> = <span class="periodic-number">1000 г/м³</span>.</p></article></div>
+<h2 id="skhema">Схема и таблица</h2><div class="vlazhnost-cards"><article class="sostav vlazhnost-card"><h3>1. Масса</h3><p>Определи массу водяного пара m в граммах.</p></article>
+<article class="sostav vlazhnost-card"><h3>2. Объём</h3><p>Узнай объём воздуха V в м³.</p></article>
+<article class="sostav vlazhnost-card"><h3>3. Абсолютная влажность</h3><p>Раздели m на V и получи ρ в г/м³.</p></article>
+<article class="sostav vlazhnost-card"><h3>4. Температура</h3><p>Найди по температуре ρ₀ в таблице.</p></article>
+<article class="sostav vlazhnost-card"><h3>5. Относительная влажность</h3><p>Раздели ρ на ρ₀ и умножь на 100%.</p></article></div>
+<h3>Плотность насыщенного водяного пара (округлённые значения)</h3><table class="math-data"><thead><tr><th scope="col">Температура, °C</th><th scope="col">Плотность, г/м³</th></tr></thead><tbody><tr><td>5</td><td>6,8</td></tr><tr><td>10</td><td>9,4</td></tr><tr><td>15</td><td>12,8</td></tr><tr><td>20</td><td>17,3</td></tr><tr><td>25</td><td>23,0</td></tr><tr><td>30</td><td>30,4</td></tr></tbody></table>
+<h2 id="primery">Примеры с разбором</h2><div class="vlazhnost-cards"><article class="sostav vlazhnost-card"><h3>Масса <span class="periodic-number">36 г</span>, объём <span class="periodic-number">8 м³</span></h3><p>ρ = 36/8 = <span class="periodic-number">4,5 г/м³</span>.</p></article>
+<article class="sostav vlazhnost-card"><h3>ρ = <span class="periodic-number">3,2 г/м³</span>, ρ₀ = <span class="periodic-number">12,8 г/м³</span></h3><p>φ = 3,2/12,8 · 100% = 25%.</p></article>
+<article class="sostav vlazhnost-card"><h3>При <span class="periodic-number">25 °C</span>: φ = 20%, ρ₀ = <span class="periodic-number">23 г/м³</span></h3><p>ρ = 23 · 0,2 = <span class="periodic-number">4,6 г/м³</span>.</p></article>
+<article class="sostav vlazhnost-card"><h3>ρ = <span class="periodic-number">4,6 г/м³</span>, объём <span class="periodic-number">10 м³</span></h3><p>m = 4,6 · 10 = <span class="periodic-number">46 г</span>.</p></article></div>
+<h2 id="podrobno">Разбор темы</h2>
+<h3>Что содержится в воздухе</h3><p>Часть молекул воды находится в газообразном состоянии. Водяной пар невидим. Туман состоит из мельчайших капелек воды или кристалликов льда.</p>
+<h3>Когда пар насыщенный</h3><p>При заданной температуре насыщенный водяной пар находится в динамическом равновесии с жидкой водой: число молекул, покидающих жидкость, в среднем равно числу возвращающихся. При повышении температуры плотность насыщенного пара растёт.</p>
+<h3>Две величины</h3><p>Для абсолютной влажности разделите массу водяного пара на объём воздуха. Для относительной сначала найдите плотность насыщенного пара при той же температуре, затем разделите действительную плотность на насыщенную и умножьте на 100%.</p>
+<h3>Как перейти от процентов к плотности</h3><p>Если известна относительная влажность, сначала разделите её числовое значение в процентах на 100. Затем умножьте результат на плотность насыщенного пара. Например, 25% от <span class="periodic-number">20 г/м³</span> равны <span class="periodic-number">5 г/м³</span>.</p>
+<h3>Почему возникает роса</h3><p>При охлаждении влажного воздуха без изменения давления и влагосодержания относительная влажность растёт. При достижении точки росы пар становится насыщенным. При дальнейшем охлаждении при положительной температуре часть пара превращается в капли воды.</p>
+<h3>Как измеряют влажность</h3><p>Гигрометр – прибор для определения влажности. Психрометр имеет сухой и смоченный термометры. Испарение охлаждает смоченный термометр; по показаниям обоих термометров и психрометрической таблице определяют относительную влажность.</p>
+<h2 id="fakty">Что важно запомнить</h2><ul><li>Абсолютная влажность равна плотности водяного пара.</li><li>В <span class="periodic-number">1 м³</span> воздуха масса пара в граммах численно равна абсолютной влажности в г/м³.</li><li>Относительная влажность измеряется в процентах.</li><li>Две плотности в формуле относительной влажности относятся к одной температуре.</li><li>Водяной пар может быть насыщенным и ненасыщенным.</li><li>При насыщении относительная влажность равна 100%.</li><li>Точка росы выражается в градусах, а не в процентах.</li><li>Плотность насыщенного водяного пара увеличивается с температурой.</li><li>Гигрометр определяет влажность, а не скорость ветра.</li></ul>
+<h2 id="vernye">Верно ли утверждение?</h2><p>Выберите «да» или «нет» и проверьте ответ.</p><p id="vlazhnost-tfscore" role="status" aria-live="polite">Выберите ответ.</p><p><button id="vlazhnost-tfreset" class="btn" type="button">Начать заново</button></p>
+<div class="sostav vlazhnost-question" data-tf="1" data-correct="0"><p class="mr-fraza" data-vopros>Абсолютная влажность равна плотности водяного пара.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Это масса пара, делённая на объём воздуха.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="2" data-correct="1"><p class="mr-fraza" data-vopros>Относительная влажность выражается в г/м³.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Её выражают в процентах.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="3" data-correct="0"><p class="mr-fraza" data-vopros>Если масса пара <span class="periodic-number">18 г</span>, а объём воздуха <span class="periodic-number">3 м³</span>, абсолютная влажность равна <span class="periodic-number">6 г/м³</span>.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 18/3 = <span class="periodic-number">6 г/м³</span>.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="4" data-correct="1"><p class="mr-fraza" data-vopros>Для относительной влажности нужно разделить ρ₀ на ρ.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Нужно разделить ρ на ρ₀.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="5" data-correct="0"><p class="mr-fraza" data-vopros>Плотности в формуле относительной влажности должны быть выражены в одинаковых единицах.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Иначе отношение числовых значений будет неверным.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="6" data-correct="0"><p class="mr-fraza" data-vopros>Плотность насыщенного пара растёт с повышением температуры.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Это видно по таблице школьного учебника.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="7" data-correct="1"><p class="mr-fraza" data-vopros>При ρ = <span class="periodic-number">4 г/м³</span> и ρ₀ = <span class="periodic-number">16 г/м³</span> относительная влажность равна 75%.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> 4/16 · 100% = 25%.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="8" data-correct="1"><p class="mr-fraza" data-vopros>Точка росы измеряется в процентах.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Это температура.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="9" data-correct="0"><p class="mr-fraza" data-vopros>При насыщении водяного пара φ = 100%.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Тогда ρ = ρ₀.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="10" data-correct="0"><p class="mr-fraza" data-vopros>В <span class="periodic-number">2 м³</span> воздуха с абсолютной влажностью <span class="periodic-number">7 г/м³</span> находится <span class="periodic-number">14 г</span> водяного пара.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> m = 7 · 2 = <span class="periodic-number">14 г</span>.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="11" data-correct="1"><p class="mr-fraza" data-vopros>Для определения относительной влажности надо сравнить плотности пара при разных температурах.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Обе плотности относятся к одной температуре.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="12" data-correct="1"><p class="mr-fraza" data-vopros>Гигрометр измеряет скорость ветра.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Он определяет влажность.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="13" data-correct="0"><p class="mr-fraza" data-vopros>При одинаковой абсолютной влажности и большей температуре относительная влажность ниже.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Плотность насыщенного пара увеличивается.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="14" data-correct="0"><p class="mr-fraza" data-vopros>Если φ = 50%, плотность пара равна половине плотности насыщенного пара при той же температуре.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 50% = 0,5.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="15" data-correct="1"><p class="mr-fraza" data-vopros>Туман состоит только из невидимого водяного пара.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Он состоит из мельчайших капелек воды или кристалликов льда.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="16" data-correct="1"><p class="mr-fraza" data-vopros><span class="periodic-number">1 кг/м³</span> = <span class="periodic-number">100 г/м³</span>.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> <span class="periodic-number">1 кг</span> = <span class="periodic-number">1000 г</span>.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="17" data-correct="0"><p class="mr-fraza" data-vopros>При охлаждении до точки росы без изменения давления и влагосодержания пар становится насыщенным.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Это определение точки росы.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="18" data-correct="0"><p class="mr-fraza" data-vopros>При дальнейшем охлаждении насыщенного влажного воздуха при положительной температуре без изменения давления часть пара конденсируется.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> При более низкой температуре давление насыщенного пара уменьшается.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="19" data-correct="0"><p class="mr-fraza" data-vopros>При φ = 60% и ρ₀ = <span class="periodic-number">15 г/м³</span> абсолютная влажность составляет <span class="periodic-number">9 г/м³</span>.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 15 · 0,6 = <span class="periodic-number">9 г/м³</span>.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="20" data-correct="1"><p class="mr-fraza" data-vopros>Влажность 100% означает, что воздух состоит только из воды.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Это выраженная в процентах близость водяного пара к насыщению.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="21" data-correct="1"><p class="mr-fraza" data-vopros>В психрометре есть только один термометр.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Один сухой, другой смоченный.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="22" data-correct="1"><p class="mr-fraza" data-vopros>Абсолютную влажность рассчитывают в градусах Цельсия.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Это плотность, например г/м³.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="23" data-correct="0"><p class="mr-fraza" data-vopros>Если ρ = <span class="periodic-number">8 г/м³</span>, а ρ₀ = <span class="periodic-number">20 г/м³</span>, относительная влажность 40%.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 8/20 · 100% = 40%.</p></details></div>
+<div class="sostav vlazhnost-question" data-tf="24" data-correct="1"><p class="mr-fraza" data-vopros>При измерении психрометром температуру сухого термометра можно не знать.</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Для таблицы нужны показания обоих термометров.</p></details></div>
+<h2 id="viktorina">Викторина: 12 вопросов с пояснениями</h2><p id="vlazhnost-score" role="status" aria-live="polite">Выберите вариант ответа или откройте пояснение.</p><p><button class="btn" type="button" id="vlazhnost-reset">Начать заново</button></p>
+<div class="sostav vlazhnost-question" data-question="1" data-correct="1"><p class="mr-fraza" data-vopros>Что показывает абсолютная влажность?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Объём всего воздуха</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Плотность водяного пара</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Температуру насыщения</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Массу сухого воздуха</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Плотность водяного пара.</b> Это масса пара в единице объёма.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="2" data-correct="0"><p class="mr-fraza" data-vopros>Чему равна плотность пара, если <span class="periodic-number">28 г</span> пара находятся в <span class="periodic-number">4 м³</span> воздуха?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) <span class="periodic-number">7 г/м³</span></button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) <span class="periodic-number">24 г/м³</span></button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) <span class="periodic-number">112 г/м³</span></button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) <span class="periodic-number">32 г/м³</span></button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b><span class="periodic-number">7 г/м³</span>.</b> 28/4 = <span class="periodic-number">7 г/м³</span>.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="3" data-correct="3"><p class="mr-fraza" data-vopros>Что обозначает ρ₀ в формуле относительной влажности при данной температуре?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Плотность жидкой воды</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Плотность сухого воздуха</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Плотность ненасыщенного пара</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Плотность насыщенного пара</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Плотность насыщенного пара.</b> Это плотность насыщенного водяного пара.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="4" data-correct="2"><p class="mr-fraza" data-vopros>При ρ = <span class="periodic-number">9 г/м³</span> и ρ₀ = <span class="periodic-number">12 г/м³</span> относительная влажность равна:</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 25%</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 50%</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 75%</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 90%</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>75%.</b> 9/12 · 100% = 75%.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="5" data-correct="0"><p class="mr-fraza" data-vopros>В чём выражают относительную влажность?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) В процентах</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) В килограммах</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) В паскалях</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) В градусах</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>В процентах.</b> Относительная влажность – отношение, выраженное в процентах.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="6" data-correct="2"><p class="mr-fraza" data-vopros>Что произойдёт с относительной влажностью при повышении температуры и неизменной абсолютной влажности?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Всегда станет 100%</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Не изменится</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Уменьшится</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Увеличится</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Уменьшится.</b> ρ₀ растёт, а ρ не меняется.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="7" data-correct="1"><p class="mr-fraza" data-vopros>При какой влажности пар насыщен в школьной модели?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 0%</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 100%</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 10%</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 50%</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>100%.</b> ρ и ρ₀ равны.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="8" data-correct="3"><p class="mr-fraza" data-vopros>Какой прибор используют для определения относительной влажности?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Барометр</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Амперметр</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Динамометр</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Психрометр</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Психрометр.</b> Психрометр используют вместе с таблицей.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="9" data-correct="0"><p class="mr-fraza" data-vopros>Как найти массу пара по абсолютной влажности и объёму?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Умножить плотность на объём</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Разделить объём на плотность</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Сложить плотность и объём</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Разделить плотность на объём</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Умножить плотность на объём.</b> m = ρ · V.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="10" data-correct="2"><p class="mr-fraza" data-vopros>Как называется температура, при которой пар в воздухе достигает насыщения при охлаждении без изменения давления и влагосодержания?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Температура кипения</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Температура плавления</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Точка росы</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Температура замерзания</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Точка росы.</b> В точке росы пар становится насыщенным.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="11" data-correct="1"><p class="mr-fraza" data-vopros>Абсолютная влажность <span class="periodic-number">0,006 кг/м³</span>. Сколько это в г/м³?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 0,6</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 6</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 60</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 600</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>6.</b> 0,006 · 1000 = <span class="periodic-number">6 г/м³</span>.</p></details></div>
+<div class="sostav vlazhnost-question" data-question="12" data-correct="3"><p class="mr-fraza" data-vopros>При положительной температуре какой процесс идёт при дальнейшем охлаждении насыщенного влажного воздуха без изменения давления?</p><div class="vlazhnost-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Плавление</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Кипение</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Сублимация</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Конденсация</button>
+</div><p class="vlazhnost-feedback" role="status" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>Конденсация.</b> Часть пара превращается в жидкость.</p></details></div>
+<h2 id="vvod">Впиши ответ: 8 заданий</h2><p>Введите ответ и нажмите «Проверить».</p><p id="vlazhnost-inputscore" role="status" aria-live="polite">Введите ответ.</p><p><button class="btn" id="vlazhnost-inputreset" type="button">Начать заново</button></p>
+<div class="sostav vlazhnost-input" data-input="1"><p class="mr-fraza" data-vopros>В <span class="periodic-number">6 м³</span> воздуха содержится <span class="periodic-number">51 г</span> водяного пара. Найди абсолютную влажность.</p>
+<label for="vlazhnost-input-1-0">Абсолютная влажность, г/м³</label><input id="vlazhnost-input-1-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="8,5">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>8,5.</b> ρ = 51/6 = <span class="periodic-number">8,5 г/м³</span>.</p></details></div>
+<div class="sostav vlazhnost-input" data-input="2"><p class="mr-fraza" data-vopros>Абсолютная влажность <span class="periodic-number">7,2 г/м³</span>. Какова масса пара в объёме <span class="periodic-number">15 м³</span>?</p>
+<label for="vlazhnost-input-2-0">Масса пара, г</label><input id="vlazhnost-input-2-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="108">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>108.</b> m = 7,2 · 15 = <span class="periodic-number">108 г</span>.</p></details></div>
+<div class="sostav vlazhnost-input" data-input="3"><p class="mr-fraza" data-vopros>При <span class="periodic-number">15 °C</span> плотность насыщенного пара <span class="periodic-number">12,8 г/м³</span>, а абсолютная влажность <span class="periodic-number">9,6 г/м³</span>. Найди относительную влажность.</p>
+<label for="vlazhnost-input-3-0">Относительная влажность, %</label><input id="vlazhnost-input-3-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="75">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>75.</b> φ = 9,6/12,8 · 100% = 75%.</p></details></div>
+<div class="sostav vlazhnost-input" data-input="4"><p class="mr-fraza" data-vopros>При <span class="periodic-number">20 °C</span> плотность насыщенного пара <span class="periodic-number">17,3 г/м³</span>, относительная влажность 40%. Найди абсолютную влажность.</p>
+<label for="vlazhnost-input-4-0">Абсолютная влажность, г/м³</label><input id="vlazhnost-input-4-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="6,92">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>6,92.</b> ρ = 17,3 · 0,4 = <span class="periodic-number">6,92 г/м³</span>.</p></details></div>
+<div class="sostav vlazhnost-input" data-input="5"><p class="mr-fraza" data-vopros>Абсолютная влажность <span class="periodic-number">5,75 г/м³</span>, относительная 25%. Какова плотность насыщенного пара при этой температуре?</p>
+<label for="vlazhnost-input-5-0">Плотность насыщенного пара, г/м³</label><input id="vlazhnost-input-5-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="23">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>23.</b> ρ₀ = 5,75/0,25 = <span class="periodic-number">23 г/м³</span>.</p></details></div>
+<div class="sostav vlazhnost-input" data-input="6"><p class="mr-fraza" data-vopros>В <span class="periodic-number">20 м³</span> воздуха при <span class="periodic-number">10 °C</span> содержится <span class="periodic-number">94 г</span> пара. Плотность насыщенного пара <span class="periodic-number">9,4 г/м³</span>. Найди абсолютную и относительную влажность.</p>
+<label for="vlazhnost-input-6-0">Абсолютная влажность, г/м³</label><input id="vlazhnost-input-6-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="4,7">
+<label for="vlazhnost-input-6-1">Относительная влажность, %</label><input id="vlazhnost-input-6-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="50">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>4,7; 50.</b> ρ = 94/20 = <span class="periodic-number">4,7 г/м³</span>. φ = 4,7/9,4 · 100% = 50%.</p></details></div>
+<div class="sostav vlazhnost-input" data-input="7"><p class="mr-fraza" data-vopros>При <span class="periodic-number">30 °C</span> плотность насыщенного пара <span class="periodic-number">30,4 г/м³</span>. Относительная влажность 25%. Найди массу водяного пара в <span class="periodic-number">10 м³</span> воздуха.</p>
+<label for="vlazhnost-input-7-0">Масса пара, г</label><input id="vlazhnost-input-7-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="76">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>76.</b> ρ = 30,4 · 0,25 = <span class="periodic-number">7,6 г/м³</span>. m = 7,6 · 10 = <span class="periodic-number">76 г</span>.</p></details></div>
+<div class="sostav vlazhnost-input" data-input="8"><p class="mr-fraza" data-vopros>Абсолютная влажность двух порций воздуха <span class="periodic-number">3,4 г/м³</span>. У первой порции температура <span class="periodic-number">5 °C</span> и ρ₀ = <span class="periodic-number">6,8 г/м³</span>, у второй <span class="periodic-number">25 °C</span> и ρ₀ = <span class="periodic-number">23 г/м³</span>. Укажи относительную влажность каждой порции; вторую округли до десятых процента.</p>
+<label for="vlazhnost-input-8-0">Первая порция, %</label><input id="vlazhnost-input-8-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="50">
+<label for="vlazhnost-input-8-1">Вторая порция, %</label><input id="vlazhnost-input-8-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="14,8">
+<button type="button" class="btn" data-check>Проверить</button><p class="vlazhnost-feedback" role="status" aria-live="polite" hidden></p><details class="vlazhnost-answer"><summary>Ответ с пояснением</summary><p><b>50; 14,8.</b> Первая: 3,4/6,8 · 100% = 50%. Вторая: 3,4/23 · 100% ≈ 14,8%.</p></details></div>
+<h2 id="otkrytye">Задания для рассуждения</h2><p>Ответьте своими словами и сравните ответ с образцом.</p>
+<div class="sostav"><p class="mr-fraza"><b>Коля говорит: «Влажность 70% означает, что 70% воздуха – вода». В чём ошибка?</b></p><details class="vlazhnost-answer"><summary>Образец ответа</summary><p>70% означает, что плотность водяного пара составляет 70% плотности насыщенного пара при той же температуре. Это не доля воды во всём воздухе.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>В двух порциях воздуха одинаковая абсолютная влажность, но одна порция теплее. Объясни, где относительная влажность выше.</b></p><details class="vlazhnost-answer"><summary>Образец ответа</summary><p>У более холодной порции. При меньшей температуре плотность насыщенного пара меньше, поэтому отношение ρ/ρ₀ больше.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>Объясни, почему при охлаждении влажного воздуха до точки росы может появиться роса при дальнейшем охлаждении.</b></p><details class="vlazhnost-answer"><summary>Образец ответа</summary><p>При постоянных давлении и влагосодержании пар достигает насыщения. При дальнейшем охлаждении при положительной температуре часть пара конденсируется в капли.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>Лена получила φ = 160% для ненасыщенного пара. Как проверить её расчёт?</b></p><details class="vlazhnost-answer"><summary>Образец ответа</summary><p>Проверить, относятся ли плотности к одной температуре, совпадают ли их единицы и не поменялись ли числитель со знаменателем. У ненасыщенного пара ρ меньше ρ₀, значит φ меньше 100%.</p></details></div>
+<h2 id="listy">Листы для печати А4</h2><p>Выберите правило, справочный лист или задания. Ответы в отдельном PDF.</p><!-- kletki:listy --><ul class="pics tituly">
+<li id="vlazhnost-vozduha-pravilo"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-pravilo.pdf" download><img src="vlazhnost-vozduha-pravilo.webp" width="480" height="679" alt="Правило и примеры: лист А4" loading="lazy"><span>Правило и примеры</span></a></li>
+<li id="vlazhnost-vozduha-pamyatka"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-pamyatka.pdf" download><img src="vlazhnost-vozduha-pamyatka.webp" width="480" height="679" alt="Главные сведения: лист А4" loading="lazy"><span>Главные сведения</span></a></li>
+<li id="vlazhnost-vozduha-skhema"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-skhema.pdf" download><img src="vlazhnost-vozduha-skhema.webp" width="480" height="679" alt="Схема и таблица: лист А4" loading="lazy"><span>Схема и таблица</span></a></li>
+<li id="vlazhnost-vozduha-primery"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-primery.pdf" download><img src="vlazhnost-vozduha-primery.webp" width="480" height="679" alt="Примеры и разбор: лист А4" loading="lazy"><span>Примеры и разбор</span></a></li>
+<li id="vlazhnost-vozduha-vernye"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-vernye.pdf" download><img src="vlazhnost-vozduha-vernye.webp" width="480" height="679" alt="Верно ли утверждение?: лист А4" loading="lazy"><span>Верно ли утверждение?</span></a></li>
+<li id="vlazhnost-vozduha-viktorina"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-viktorina.pdf" download><img src="vlazhnost-vozduha-viktorina.webp" width="480" height="679" alt="Викторина: 12 вопросов: лист А4" loading="lazy"><span>Викторина: 12 вопросов</span></a></li>
+<li id="vlazhnost-vozduha-vvod"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-vvod.pdf" download><img src="vlazhnost-vozduha-vvod.webp" width="480" height="679" alt="Впиши ответ: лист А4" loading="lazy"><span>Впиши ответ</span></a></li>
+<li id="vlazhnost-vozduha-zadaniya"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-zadaniya.pdf" download><img src="vlazhnost-vozduha-zadaniya.webp" width="480" height="679" alt="Задания для рассуждения: лист А4" loading="lazy"><span>Задания для рассуждения</span></a></li>
+<li id="vlazhnost-vozduha-otvety"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-otvety.pdf" download><img src="vlazhnost-vozduha-otvety.webp" width="480" height="679" alt="Ответы и пояснения: лист А4" loading="lazy"><span>Ответы и пояснения</span></a></li>
+<li id="vlazhnost-vozduha-povtorenie"><a href="../../pdf/vlazhnost-vozduha/vlazhnost-vozduha-povtorenie.pdf" download><img src="vlazhnost-vozduha-povtorenie.webp" width="480" height="679" alt="Памятка для повторения: лист А4" loading="lazy"><span>Памятка для повторения</span></a></li>
+</ul><!-- /kletki:listy --></div><h2 id="voprosy">Частые вопросы</h2>
+<h3>Чем отличаются абсолютная и относительная влажность?</h3><p>Абсолютная – плотность водяного пара, относительная – отношение этой плотности к плотности насыщенного пара при той же температуре.</p>
+<h3>Как найти массу пара?</h3><p>Умножить абсолютную влажность на объём воздуха.</p>
+<h3>Что означает влажность 100%?</h3><p>Пар находится в насыщенном состоянии. Это не означает, что весь воздух состоит из воды.</p>
+<h3>Почему одной абсолютной влажности недостаточно?</h3><p>Чтобы оценить близость к насыщению, нужно знать ещё и температуру.</p>
+<h3>Что такое точка росы?</h3><p>Температура, при которой при охлаждении без изменения давления и влагосодержания наступает насыщение пара.</p>
+<h3>Каким прибором измеряют влажность?</h3><p>Гигрометром или психрометром.</p>
+<h2>Источники для сообщения</h2><ul><li>ФРП «Физика», 7–9 классы, 2025</li><li>И. М. Перышкин, А. И. Иванов. Физика, 8 класс, 2022, с. 67–69, таблица 6</li><li>NOAA/NWS: Relative Humidity</li><li>NOAA/NWS: Dew Point</li></ul>
+<p>Рядом: <a href="../krugovorot-vody/">Круговорот воды</a> · <a href="../gidrosfera/">Гидросфера</a> · <a href="../pogoda-i-klimat/">Погода и климат</a></p><div class="cta"><p>Выберите листы и подготовьтесь к занятию.</p><p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/vlazhnost-stranica.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Облака состоят из мельчайших капель воды, кристалликов льда или их смеси.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/definition-of-a-cloud.html"
+  },
+  {
+    "vopros": "Видимое облако состоит только из невидимого водяного пара.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/definition-of-a-cloud.html"
+  },
+  {
+    "vopros": "Перистые облака напоминают тонкие белые волокна.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cirrus.html"
+  },
+  {
+    "vopros": "Слоистые облака всегда имеют форму отдельно стоящей башни.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-stratus.html"
+  },
+  {
+    "vopros": "Кучевые облака часто имеют выпуклые верхушки и почти ровное основание.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cumulus.html"
+  },
+  {
+    "vopros": "Облака могут образовываться при охлаждении влажного воздуха.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://scied.ucar.edu/learning-zone/clouds/how-clouds-form"
+  },
+  {
+    "vopros": "Кучево-дождевое облако никогда не растёт в высоту.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cumulonimbus.html"
+  },
+  {
+    "vopros": "У кучево-дождевого облака верхушка может иметь форму наковальни.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cumulonimbus.html"
+  },
+  {
+    "vopros": "По цвету облака всегда можно безошибочно определить его род.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://scied.ucar.edu/learning-zone/clouds/cloud-types"
+  },
+  {
+    "vopros": "Перистые облака обычно относятся к верхнему ярусу.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-definitions.html"
+  },
+  {
+    "vopros": "Основание кучево-дождевых облаков обычно относится к верхнему ярусу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-definitions.html"
+  },
+  {
+    "vopros": "Все облака при любых условиях находятся на одной и той же высоте.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-definitions.html"
+  },
+  {
+    "vopros": "Отдельное небольшое кучевое облако не обязательно приносит дождь.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://scied.ucar.edu/learning-zone/clouds/cloud-types"
+  },
+  {
+    "vopros": "Каждое облако обязательно вызывает грозу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://scied.ucar.edu/kids/clouds-raindrops/cloud-gallery"
+  },
+  {
+    "vopros": "Из слоистого облака иногда выпадает морось.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-stratus.html"
+  },
+  {
+    "vopros": "Если всё небо затянуто облаками, его называют ясным.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=9"
+  },
+  {
+    "vopros": "Кучево-дождевые облака могут приносить ливень и град.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/arx/clouds"
+  },
+  {
+    "vopros": "Из одного наблюдения обязательно можно предсказать погоду на следующий месяц.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://scied.ucar.edu/learning-zone/clouds/cloud-types"
+  },
+  {
+    "vopros": "В Международном атласе облаков ВМО выделено десять основных родов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/principles-of-cloud-classification-genera.html"
+  },
+  {
+    "vopros": "В Международном атласе облаков ВМО выделено всего четыре рода.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/principles-of-cloud-classification-genera.html"
+  },
+  {
+    "vopros": "Во время грозы следует выйти на открытую местность, чтобы рассмотреть облако.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/safety/thunderstorm-during"
+  },
+  {
+    "vopros": "Наблюдение облаков можно заменить изучением опубликованного рисунка.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf#page=9"
+  },
+  {
+    "vopros": "Кучевые и кучево-дождевые – два отдельных рода облаков в классификации ВМО.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://cloudatlas.wmo.int/en/principles-of-cloud-classification-genera.html"
+  },
+  {
+    "vopros": "Все перистые облака образуют один низкий сплошной серый слой.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cirrus.html"
+  },
+  {
+    "vopros": "Что делает облако видимым?",
+    "otvet": "Скопление капель воды или ледяных кристаллов",
+    "vtoroy": "Скопление капель воды или ледяных кристаллов",
+    "istochnik": "https://cloudatlas.wmo.int/en/definition-of-a-cloud.html"
+  },
+  {
+    "vopros": "Какой процесс может привести к образованию облачных капель при охлаждении влажного воздуха?",
+    "otvet": "Конденсация",
+    "vtoroy": "Конденсация",
+    "istochnik": "https://scied.ucar.edu/learning-zone/clouds/how-clouds-form"
+  },
+  {
+    "vopros": "Какой род облаков напоминает белые нити или перья?",
+    "otvet": "Перистые",
+    "vtoroy": "Перистые",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cirrus.html"
+  },
+  {
+    "vopros": "Как выглядит характерное слоистое облако?",
+    "otvet": "Серый слой с почти ровным основанием",
+    "vtoroy": "Серый слой с почти ровным основанием",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-stratus.html"
+  },
+  {
+    "vopros": "У какого облака обычно выпуклый верх и почти ровное основание?",
+    "otvet": "Кучевое",
+    "vtoroy": "Кучевое",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cumulus.html"
+  },
+  {
+    "vopros": "Что отличает зрелое кучево-дождевое облако?",
+    "otvet": "Высокая башня, часто с вершиной-наковальней",
+    "vtoroy": "Высокая башня, часто с вершиной-наковальней",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-genera-cumulonimbus.html"
+  },
+  {
+    "vopros": "Какие облака обычно относят к верхнему ярусу?",
+    "otvet": "Перистые",
+    "vtoroy": "Перистые",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-definitions.html"
+  },
+  {
+    "vopros": "Где обычно находится основание кучево-дождевого облака?",
+    "otvet": "В нижнем ярусе",
+    "vtoroy": "В нижнем ярусе",
+    "istochnik": "https://cloudatlas.wmo.int/en/clouds-definitions.html"
+  },
+  {
+    "vopros": "Какой вывод о небольшом кучевом облаке верен?",
+    "otvet": "Оно может быть без осадков",
+    "vtoroy": "Оно может быть без осадков",
+    "istochnik": "https://scied.ucar.edu/learning-zone/clouds/cloud-types"
+  },
+  {
+    "vopros": "С каким родом облаков связаны грозы?",
+    "otvet": "Кучево-дождевые",
+    "vtoroy": "Кучево-дождевые",
+    "istochnik": "https://www.weather.gov/arx/clouds"
+  },
+  {
+    "vopros": "Сколько основных родов выделяет Международный атлас облаков ВМО?",
+    "otvet": "10",
+    "vtoroy": "10",
+    "istochnik": "https://cloudatlas.wmo.int/en/principles-of-cloud-classification-genera.html"
+  },
+  {
+    "vopros": "Что нужно сделать, если при наблюдении погоды началась гроза?",
+    "otvet": "Уйти в безопасное помещение вдали от окон",
+    "vtoroy": "Уйти в безопасное помещение вдали от окон",
+    "istochnik": "https://www.weather.gov/safety/thunderstorm-during"
+  }
+]
