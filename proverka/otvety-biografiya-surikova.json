@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "В каком городе родился Василий Суриков?",
+    "otvet": "Красноярск",
+    "vtoroy": "Красноярск",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/surikov_vasiliy_ivanovich--/index.php?lang=ru"
+  },
+  {
+    "vopros": "В каком году родился Василий Суриков?",
+    "otvet": "1848",
+    "vtoroy": "1848",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3632089"
+  },
+  {
+    "vopros": "Кто обучал Сурикова рисованию в красноярском училище?",
+    "otvet": "Николай Гребнев",
+    "vtoroy": "Николай Гребнев",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/surikov_vasiliy_ivanovich--/index.php?lang=ru"
+  },
+  {
+    "vopros": "В каком городе Суриков учился в Академии художеств?",
+    "otvet": "В Петербурге",
+    "vtoroy": "В Петербурге",
+    "istochnik": "https://ar.culture.ru/ru/person/v-i-surikov"
+  },
+  {
+    "vopros": "В каком году Суриков окончил Академию художеств?",
+    "otvet": "1875",
+    "vtoroy": "1875",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3632089"
+  },
+  {
+    "vopros": "Какой жанр особенно прославил Сурикова?",
+    "otvet": "Историческая живопись",
+    "vtoroy": "Историческая живопись",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/surikov_vasiliy_ivanovich--/index.php?lang=ru"
+  },
+  {
+    "vopros": "Какое другое название есть у портрета дочери Сурикова 1888 года?",
+    "otvet": "«Девочка с куклой»",
+    "vtoroy": "«Девочка с куклой»",
+    "istochnik": "https://rah.ru/the_academy_today/the_members_of_the_academie/member.php?ID=53299"
+  },
+  {
+    "vopros": "На какой картине Суриков изобразил зимнюю народную игру?",
+    "otvet": "«Взятие снежного городка»",
+    "vtoroy": "«Взятие снежного городка»",
+    "istochnik": "https://www.rmgallery.rusmuseumvrm.ru/ru/668"
+  },
+  {
+    "vopros": "Как называется праздник, изображённый на картине «Взятие снежного городка»?",
+    "otvet": "Масленица",
+    "vtoroy": "Масленица",
+    "istochnik": "https://www.rmgallery.rusmuseumvrm.ru/ru/668"
+  },
+  {
+    "vopros": "Какое полотно Сурикова датировано 1883 годом?",
+    "otvet": "«Меншиков в Березове»",
+    "vtoroy": "«Меншиков в Березове»",
+    "istochnik": "https://my.tretyakov.ru/app/masterpiece/21953"
+  },
+  {
+    "vopros": "В каком году Суриков получил звание академика?",
+    "otvet": "1895",
+    "vtoroy": "1895",
+    "istochnik": "https://rah.ru/the_academy_today/the_members_of_the_academie/member.php?ID=53299"
+  },
+  {
+    "vopros": "Где хранится «Взятие снежного городка»?",
+    "otvet": "В Русском музее",
+    "vtoroy": "В Русском музее",
+    "istochnik": "https://www.rmgallery.rusmuseumvrm.ru/ru/668"
+  }
+]

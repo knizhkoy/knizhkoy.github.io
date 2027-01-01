@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "В каком городе родился Алексей Саврасов?",
+    "otvet": "Москва",
+    "vtoroy": "Москва",
+    "istochnik": "https://rah.ru/the_academy_today/the_members_of_the_academie/member.php?ID=53242"
+  },
+  {
+    "vopros": "В каком году родился художник Саврасов?",
+    "otvet": "1830",
+    "vtoroy": "1830",
+    "istochnik": "https://rah.ru/the_academy_today/the_members_of_the_academie/member.php?ID=53242"
+  },
+  {
+    "vopros": "Какой жанр прославил Алексея Саврасова?",
+    "otvet": "Пейзаж",
+    "vtoroy": "Пейзаж",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/savrasov_ak/index.php?lang=ru&page=1&ps=20&t=829"
+  },
+  {
+    "vopros": "Кто учил Саврасова в пейзажном классе?",
+    "otvet": "Карл Рабус",
+    "vtoroy": "Карл Рабус",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/savrasov_ak/index.php?lang=ru&page=1&ps=20&t=829"
+  },
+  {
+    "vopros": "В каком году Саврасов окончил училище живописи?",
+    "otvet": "1850",
+    "vtoroy": "1850",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/savrasov_ak/index.php?lang=ru&page=1&ps=20&t=829"
+  },
+  {
+    "vopros": "Когда Саврасову присвоили звание академика?",
+    "otvet": "В 1854 году",
+    "vtoroy": "В 1854 году",
+    "istochnik": "https://rah.ru/the_academy_today/the_members_of_the_academie/member.php?ID=53242"
+  },
+  {
+    "vopros": "Что Саврасов возглавил в Московском училище в 1857 году?",
+    "otvet": "Пейзажный класс",
+    "vtoroy": "Пейзажный класс",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/savrasov_ak/index.php?lang=ru&page=1&ps=20&t=829"
+  },
+  {
+    "vopros": "Кто был учеником Алексея Саврасова?",
+    "otvet": "Исаак Левитан",
+    "vtoroy": "Исаак Левитан",
+    "istochnik": "https://ar.culture.ru/kv/person/savrasov-ak"
+  },
+  {
+    "vopros": "В каком году созданы «Грачи прилетели»?",
+    "otvet": "1871",
+    "vtoroy": "1871",
+    "istochnik": "https://my.tretyakov.ru/app/masterpiece/8449?lang=en"
+  },
+  {
+    "vopros": "Какое время года изображено на картине «Грачи прилетели»?",
+    "otvet": "Весна",
+    "vtoroy": "Весна",
+    "istochnik": "https://my.tretyakov.ru/app/masterpiece/8449?lang=en"
+  },
+  {
+    "vopros": "В каком музее хранится «Радуга» Саврасова 1875 года?",
+    "otvet": "Русский музей",
+    "vtoroy": "Русский музей",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/savrasov_ak_raduga_1875_zh_4114/"
+  },
+  {
+    "vopros": "Как называлась картина Саврасова 1871 года о Волге?",
+    "otvet": "«Разлив Волги под Ярославлем»",
+    "vtoroy": "«Разлив Волги под Ярославлем»",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4113/index.php"
+  }
+]
