@@ -1,0 +1,60 @@
+[
+  {
+    "papka": "zhostovskaya-rospis",
+    "konteyner": "#zhostovskaya",
+    "nazvanie": "Жостовская роспись – 2–4 класс",
+    "podpis": "2–4 класс: сообщения, схемы и А4",
+    "poisk": "жостовская роспись окружающий мир 2–4 класс",
+    "slova_listov": "жостовская роспись паспорт рисунок",
+    "zaprosy": [
+      "жостовская роспись 4 класс",
+      "жостовская роспись сообщение"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Сообщение",
+        "Два объёма",
+        "жостовская роспись сообщение"
+      ],
+      [
+        "skhema",
+        "Схема и рисунок",
+        "Основные признаки",
+        "жостовская роспись схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "11 PDF",
+        "окружающий мир 2–4 класс"
+      ]
+    ],
+    "podborka": [
+      "zhostovskaya-rospis-skhema",
+      "Жостовская роспись",
+      "схема промысла",
+      "s"
+    ],
+    "sosedi": [
+      "narodnye-promysly",
+      "podelki-na-maslenitsu"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#zhostovskaya",
+        "2–3 класс"
+      ],
+      [
+        "click",
+        "#zhostovskaya-reset"
+      ],
+      [
+        "zhdat",
+        "#zhostovskaya-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

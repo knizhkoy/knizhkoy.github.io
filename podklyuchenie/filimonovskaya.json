@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "filimonovskaya-igrushka",
+    "konteyner": "#filimonovskaya",
+    "nazvanie": "Филимоновская игрушка – 2–4 класс",
+    "podpis": "2–4 класс: сообщения, схемы и А4",
+    "poisk": "филимоновская игрушка окружающий мир 2–4 класс",
+    "slova_listov": "филимоновская игрушка паспорт рисунок",
+    "zaprosy": [
+      "филимоновская игрушка 4 класс",
+      "филимоновская игрушка сообщение"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Сообщение",
+        "Два объёма",
+        "филимоновская игрушка сообщение"
+      ],
+      [
+        "skhema",
+        "Схема и рисунок",
+        "Основные признаки",
+        "филимоновская игрушка схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "11 PDF",
+        "окружающий мир 2–4 класс"
+      ]
+    ],
+    "podborka": [
+      "filimonovskaya-igrushka-skhema",
+      "Филимоновская игрушка",
+      "схема промысла",
+      "s"
+    ],
+    "sosedi": [
+      "narodnye-promysly",
+      "simvoly-rossii",
+      "ramki-dlya-proekta"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#filimonovskaya",
+        "2–3 класс"
+      ],
+      [
+        "click",
+        "#filimonovskaya-reset"
+      ],
+      [
+        "zhdat",
+        "#filimonovskaya-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
