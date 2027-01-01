@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Куинджи родился в Мариуполе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "Куинджи родился в семье музыкантов.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://museum.tretyakov.ru/publications/kuindzhi-bio/"
+  },
+  {
+    "vopros": "До известности Куинджи работал в фотомастерских.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "Куинджи всю жизнь писал только портреты.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "Он добивался впечатления естественного освещения природы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://museum.tretyakov.ru/publications/10-kartin-Kuindzhi/"
+  },
+  {
+    "vopros": "«Берёзовая роща» создана раньше «Лунной ночи на Днепре».",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3632033"
+  },
+  {
+    "vopros": "«Лунная ночь на Днепре» написана в 1876 году.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php"
+  },
+  {
+    "vopros": "«Украинская ночь» написана в 1876 году.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3632033"
+  },
+  {
+    "vopros": "На выставке 1880 года были показаны только скульптуры.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php"
+  },
+  {
+    "vopros": "Куинджи использовал контраст света и тени.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://museum.tretyakov.ru/publications/10-kartin-Kuindzhi/"
+  },
+  {
+    "vopros": "«Берёзовая роща» 1879 года хранится в Русском музее.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3632033"
+  },
+  {
+    "vopros": "После 1882 года художник больше не брал в руки кисть.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rah.ru/science/zhurnal-academia/downloads/5-2009.pdf#page=17"
+  },
+  {
+    "vopros": "Куинджи получил звание профессора в 1892 году.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://museum.tretyakov.ru/publications/kuindzhi-bio/"
+  },
+  {
+    "vopros": "Рерих был учеником Куинджи.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://museum.tretyakov.ru/publications/kuindzhi-bio/"
+  },
+  {
+    "vopros": "В пейзажной мастерской Куинджи учили строить здания.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "«Днепр утром» написан в 1881 году.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://museum.tretyakov.ru/publications/10-kartin-Kuindzhi/"
+  },
+  {
+    "vopros": "Картина «Днепр утром» показывает ночное освещение.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://museum.tretyakov.ru/publications/10-kartin-Kuindzhi/"
+  },
+  {
+    "vopros": "«Радуга» Куинджи датируется 1900–1905 годами.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_raduga_19001905_zh_1530/"
+  },
+  {
+    "vopros": "Все картины Куинджи находятся только в одном музее.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://museum.tretyakov.ru/publications/10-kartin-Kuindzhi/"
+  },
+  {
+    "vopros": "Куинджи помогал молодым художникам.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://museum.tretyakov.ru/publications/kuindzhi-bio/"
+  },
+  {
+    "vopros": "В 1909 году Куинджи был учеником начальной школы.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/raznoe/kuindzhi/kuindzhi._letopis/index.php"
+  },
+  {
+    "vopros": "Общество художников носило имя Куинджи.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/raznoe/kuindzhi/kuindzhi._letopis/index.php"
+  },
+  {
+    "vopros": "Куинджи умер в 1810 году.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "Точный год рождения Куинджи одинаков во всех сохранившихся паспортах.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://museum.tretyakov.ru/publications/kuindzhi-bio/"
+  },
+  {
+    "vopros": "Как звали Куинджи?",
+    "otvet": "Архип Иванович",
+    "vtoroy": "Архип Иванович",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "Какой жанр прославил художника?",
+    "otvet": "Пейзаж",
+    "vtoroy": "Пейзаж",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "В каком городе он родился?",
+    "otvet": "Мариуполь",
+    "vtoroy": "Мариуполь",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "Какой работой он занимался до известности?",
+    "otvet": "Ретушировал фотографии",
+    "vtoroy": "Ретушировал фотографии",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "Какой картине была посвящена выставка 1880 года?",
+    "otvet": "Лунная ночь на Днепре",
+    "vtoroy": "Лунная ночь на Днепре",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php"
+  },
+  {
+    "vopros": "В каком году написана «Берёзовая роща» из Третьяковской галереи?",
+    "otvet": "1879",
+    "vtoroy": "1879",
+    "istochnik": "https://museum.tretyakov.ru/publications/10-kartin-Kuindzhi/"
+  },
+  {
+    "vopros": "Как художник создавал впечатление яркого света?",
+    "otvet": "Сочетал светлые и тёмные участки",
+    "vtoroy": "Сочетал светлые и тёмные участки",
+    "istochnik": "https://museum.tretyakov.ru/publications/10-kartin-Kuindzhi/"
+  },
+  {
+    "vopros": "Что произошло после 1882 года?",
+    "otvet": "Он долго не выставлял работы публично, но писал их",
+    "vtoroy": "Он долго не выставлял работы публично, но писал их",
+    "istochnik": "https://rah.ru/science/zhurnal-academia/downloads/5-2009.pdf#page=17"
+  },
+  {
+    "vopros": "Какое звание художник получил в 1892 году?",
+    "otvet": "Профессор",
+    "vtoroy": "Профессор",
+    "istochnik": "https://museum.tretyakov.ru/publications/kuindzhi-bio/"
+  },
+  {
+    "vopros": "Кто из перечисленных был его учеником?",
+    "otvet": "Николай Рерих",
+    "vtoroy": "Николай Рерих",
+    "istochnik": "https://rusmuseumvrm.ru/reference/classifier/author/kuindzhi_ai/index.php?lang=ru&page=1&ps=100&t=0"
+  },
+  {
+    "vopros": "В каком музее находится «Лунная ночь на Днепре» 1880 года?",
+    "otvet": "Русский музей",
+    "vtoroy": "Русский музей",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_lunnaya_noch_na_dnepre_1880_zh_4191/index.php"
+  },
+  {
+    "vopros": "Какая работа датируется 1900–1905 годами?",
+    "otvet": "Радуга из Русского музея",
+    "vtoroy": "Радуга из Русского музея",
+    "istochnik": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_ai_raduga_19001905_zh_1530/"
+  }
+]
