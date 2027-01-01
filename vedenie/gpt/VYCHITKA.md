@@ -124,3 +124,12 @@
 - filimonovskaya-igrushka | 01.01.2027 | «Что отличает настоящий глиняный конь…» → «Чем отличается глиняный конь…» в HTML, JSON и двух PDF. На 320 исправлен отрыв последней буквы заголовка. 12 ответов совпали. | [1](https://filimonovo-museum.ru/toy/history/) · [2](https://pzapovednik.ru/news/otkrytie_vystavki____skazki_deda_filimona/)
 - gorodeckaya-rospis | 01.01.2027 | Донца прялок, резьба, переход к росписи в XIX веке. 12 ответов совпали. | [1](https://rusmuseumvrm.ru/reference/classifier/author/gorodec/index.php) · [2](https://artmuseumnn.ru/artonline-790/laboratoriya-iskusstva-804/gorodec-916/)
 - gzhelskaya-rospis | 01.01.2027 | Различены майолика XVIII века, полуфаянс XIX и возрождение бело-синего фарфора в XX. 12 ответов совпали. | [1](https://virtual.rusmuseumvrm.ru/rossi_wing/collection/russkoe_narodnoe_iskusstvo_xviixxi_vekov/kuvshini/index.php?lang=ru) · [2](https://ramyz.ru/item/1606188)
+
+## 01.01.2027 · Народные промыслы, часть 2 (dot)
+
+Частично. Сверены основные факты, 48 заданий и их наличие с ответами в 44 PDF. Полная двойная сверка каждого утверждения и просмотр всех листов не завершены. 6042883abd17 в dot, исправлены HTML, JSON и по два PDF, проверены байты после записи, фрагменты листов и статическая вёрстка 320, 390, 1280. Оба скрипта на локальных пакетах дали 0 ошибок.
+
+- hohlomskaya-rospis | 01.01.2027 | Заволжье, XVII век, золочение без золота. В № 11 «Что нужно… карандашами?» → «Что взять для рисунка по мотивам хохломы?» Убрана подсказка, исправлено управление. | [1](https://rusmuseumvrm.ru/data/collections/folk_art/onir-1293/index.php) · [2](https://ngounb.ru/?p=554)
+- kargopolskaya-igrushka | 01.01.2027 | Гринёво, Дружинин, Бабкина, Полкан, образы и фон. Расхождений в 12 ответах не выявлено. | [1](https://rusmuseumvrm.ru/reference/classifier/author/kargopole/index.php) · [2](https://tsaritsyno-museum.ru/events/exhibitions/p/narodnoe-iskusstvo-shedevry/)
+- mezenskaya-rospis | 01.01.2027 | Палащелье, прялки XIX века, ряды орнамента, кони и олени. Ключи 12 вопросов совпали. | [1](https://rusmuseumvrm.ru/data/collections/folk_art/oni-r-3389/?lang=ru) · [2](https://cultnord.ru/memory-knots/rospisi/mezenskaya-rospis/)
+- zhostovskaya-rospis | 01.01.2027 | Вишняковы, 1825 год, металлические подносы в 1830-е. № 12 «Что нужно…» → «Чем воспользуешься…» по форме четырёх ответов. | [1](https://rusmuseumvrm.ru/data/collections/folk_art/oni-r-3794/index.php) · [2](https://zhostovo.ru/page/jostovo?lang=en)
