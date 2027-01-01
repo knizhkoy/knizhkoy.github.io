@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Декабрь – первый месяц календарной зимы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "За ноябрём идёт январь.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Январь – первый месяц года.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "В феврале всегда 31 день.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Декабрь и январь имеют по 31 дню.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "В январе календарная зима уже началась.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Третий месяц зимы – март.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "В календарном году двенадцать месяцев.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "В зиме четыре календарных месяца.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Декабрь – последний месяц года.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "В обычном году февраль имеет 29 дней.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "После февраля сразу наступает апрель.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "В декабре 2026 года последний день – 31 декабря.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "На K2 январь 2027 года заканчивается 30-го числа.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "В феврале 2027 года ровно 28 дней.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/faq/leap_years"
+  },
+  {
+    "vopros": "В декабре 2026 года нет вторника с числом 1.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "На K2 1 января 2027 года – пятница.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "На K3 1 февраля 2027 года – воскресенье.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "В календаре после 31 декабря приходит 1 января следующего года.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Март входит в число зимних календарных месяцев.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Если зимой не выпал снег, декабрь перестаёт быть зимним месяцем.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "В високосном году в феврале есть 29-е число.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://aa.usno.navy.mil/faq/leap_years"
+  },
+  {
+    "vopros": "Январь находится между декабрём и февралём.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "В календаре дата 31 февраля существует каждый год.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Какой месяц открывает календарную зиму?",
+    "otvet": "Декабрь",
+    "vtoroy": "Декабрь",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Какой месяц идёт сразу после декабря?",
+    "otvet": "Январь",
+    "vtoroy": "Январь",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Какой месяц заканчивает календарную зиму?",
+    "otvet": "Февраль",
+    "vtoroy": "Февраль",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Сколько зимних месяцев?",
+    "otvet": "3",
+    "vtoroy": "3",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  },
+  {
+    "vopros": "Какой номер у января в календарном году?",
+    "otvet": "1",
+    "vtoroy": "1",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "В каком месяце заканчивается год?",
+    "otvet": "Декабрь",
+    "vtoroy": "Декабрь",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Сколько дней в декабре?",
+    "otvet": "31",
+    "vtoroy": "31",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Сколько дней в феврале обычного года?",
+    "otvet": "28",
+    "vtoroy": "28",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Какой день недели на K1 у числа 1?",
+    "otvet": "Вторник",
+    "vtoroy": "Вторник",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Какое число последнее на K2?",
+    "otvet": "31",
+    "vtoroy": "31",
+    "istochnik": "https://aa.usno.navy.mil/downloads/c15_usb_online.pdf#page=15"
+  },
+  {
+    "vopros": "Какое число отсутствует в феврале 2027 года на K3?",
+    "otvet": "29",
+    "vtoroy": "29",
+    "istochnik": "https://aa.usno.navy.mil/faq/leap_years"
+  },
+  {
+    "vopros": "Какой месяц следует сразу за февралём?",
+    "otvet": "Март",
+    "vtoroy": "Март",
+    "istochnik": "https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons"
+  }
+]

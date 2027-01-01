@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "Зимой в средней полосе России световой день короче летнего.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-solstice-6125/"
+  },
+  {
+    "vopros": "Если зимой нет снега на земле, значит уже наступила весна.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/novosti/20787-gde-v-rossii-bolshe-vsego-snega"
+  },
+  {
+    "vopros": "Снегопад – выпадение снега из облаков.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/iwx/sleetvsfreezingrain"
+  },
+  {
+    "vopros": "В оттепель после морозов воздух становится ещё холоднее.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/glossary/6249-2012-11-21-17-52-19"
+  },
+  {
+    "vopros": "Метель связана с переносом снега ветром.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://meteoinfo.ru/glossary/6200-2012-11-21-11-34-42"
+  },
+  {
+    "vopros": "После зимней оттепели лужи при новом морозе могут замёрзнуть.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://meteoinfo.ru/glossary/4598-2012-02-04-16-31-07"
+  },
+  {
+    "vopros": "Чтобы узнать прочность льда на водоёме, достаточно посмотреть на него.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.dnr.state.mn.us/safety/ice/index.html"
+  },
+  {
+    "vopros": "Зимой дождь не может идти ни при какой погоде.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/rus-winter"
+  },
+  {
+    "vopros": "Ель с зелёной хвоей может быть частью зимнего пейзажа.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://plants.ces.ncsu.edu/plants/picea-abies/"
+  },
+  {
+    "vopros": "Метель бывает только тогда, когда снег падает из облаков.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/glossary/6200-2012-11-21-11-34-42"
+  },
+  {
+    "vopros": "Длину светового дня можно сравнить по времени восхода и захода Солнца.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-solstice-6125/"
+  },
+  {
+    "vopros": "Скользкая ледяная дорожка – признак гололедицы.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://meteoinfo.ru/glossary/4598-2012-02-04-16-31-07"
+  },
+  {
+    "vopros": "В средних широтах России каждый зимний день длиннее летнего.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-solstice-6125/"
+  },
+  {
+    "vopros": "Вымышленная таблица погоды доказывает, что так было на самом деле.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_okruzhayushhij-mir_1-4.pdf#page=29"
+  },
+  {
+    "vopros": "В первый день учебного дневника идёт снег при морозе. Дневник: день 1 – −5 °C, снег; день 2 – +2 °C, дождь; день 3 – −3 °C, без осадков.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Учебный дневник"
+  },
+  {
+    "vopros": "Во второй день учебного дневника было холоднее, чем в первый. Дневник: день 1 – −5 °C, снег; день 2 – +2 °C, дождь; день 3 – −3 °C, без осадков.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "Учебный дневник"
+  },
+  {
+    "vopros": "После потепления в учебном дневнике снова похолодало. Дневник: день 1 – −5 °C, снег; день 2 – +2 °C, дождь; день 3 – −3 °C, без осадков.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "Учебный дневник"
+  },
+  {
+    "vopros": "Зимой на улице всегда пасмурно.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://meteoinfo.ru/rus-winter"
+  },
+  {
+    "vopros": "При сильной метели безопаснее наблюдать из дома.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/safety/winter-during"
+  },
+  {
+    "vopros": "Вода в луже не может снова стать льдом после оттепели.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.weather.gov/safety/winter-ice-frost"
+  },
+  {
+    "vopros": "Снег относится к неживой природе.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.weather.gov/iwx/sleetvsfreezingrain"
+  },
+  {
+    "vopros": "Все зимние световые дни в средней полосе России имеют одинаковую длину.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-solstice-6125/"
+  },
+  {
+    "vopros": "В разных районах России зимой может быть разный снежный покров.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://meteoinfo.ru/novosti/20787-gde-v-rossii-bolshe-vsego-snega"
+  },
+  {
+    "vopros": "Чтобы изучить погоду, нужно обязательно выйти на лёд водоёма.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.dnr.state.mn.us/safety/ice/index.html"
+  },
+  {
+    "vopros": "Как называют выпадение снега из облаков?",
+    "otvet": "Снегопад",
+    "vtoroy": "Снегопад",
+    "istochnik": "https://www.weather.gov/iwx/sleetvsfreezingrain"
+  },
+  {
+    "vopros": "Какой световой день зимой в средней полосе России по сравнению с летом?",
+    "otvet": "Короче",
+    "vtoroy": "Короче",
+    "istochnik": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-solstice-6125/"
+  },
+  {
+    "vopros": "Как называют потепление после морозов до нуля или выше?",
+    "otvet": "Оттепель",
+    "vtoroy": "Оттепель",
+    "istochnik": "https://meteoinfo.ru/glossary/6249-2012-11-21-17-52-19"
+  },
+  {
+    "vopros": "Что переносит снег при метели?",
+    "otvet": "Ветер",
+    "vtoroy": "Ветер",
+    "istochnik": "https://meteoinfo.ru/glossary/6200-2012-11-21-11-34-42"
+  },
+  {
+    "vopros": "Что может появиться на дорожке, если после таяния вода замёрзла?",
+    "otvet": "Лёд",
+    "vtoroy": "Лёд",
+    "istochnik": "https://meteoinfo.ru/glossary/4598-2012-02-04-16-31-07"
+  },
+  {
+    "vopros": "Какие осадки указаны на второй день учебного дневника? Дневник: день 1 – −5 °C, снег; день 2 – +2 °C, дождь; день 3 – −3 °C, без осадков.",
+    "otvet": "Дождь",
+    "vtoroy": "Дождь",
+    "istochnik": "Учебный дневник"
+  },
+  {
+    "vopros": "Какая запись относится к температуре воздуха?",
+    "otvet": "−5 °C",
+    "vtoroy": "−5 °C",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_okruzhayushhij-mir_1-4.pdf#page=29"
+  },
+  {
+    "vopros": "Какое явление показывает, что за окном метель?",
+    "otvet": "Перенос снега ветром",
+    "vtoroy": "Перенос снега ветром",
+    "istochnik": "https://meteoinfo.ru/glossary/6200-2012-11-21-11-34-42"
+  },
+  {
+    "vopros": "В какой день учебного дневника теплее всего? Дневник: день 1 – −5 °C, снег; день 2 – +2 °C, дождь; день 3 – −3 °C, без осадков.",
+    "otvet": "Второй",
+    "vtoroy": "Второй",
+    "istochnik": "Учебный дневник"
+  },
+  {
+    "vopros": "Как поступить при предупреждении о сильной метели?",
+    "otvet": "Остаться дома",
+    "vtoroy": "Остаться дома",
+    "istochnik": "https://www.weather.gov/safety/winter-during"
+  },
+  {
+    "vopros": "Что верно о снежном покрове в России зимой?",
+    "otvet": "В разных районах различается",
+    "vtoroy": "В разных районах различается",
+    "istochnik": "https://meteoinfo.ru/novosti/20787-gde-v-rossii-bolshe-vsego-snega"
+  },
+  {
+    "vopros": "Почему зимой в средних широтах Северного полушария световой день короче летнего?",
+    "otvet": "Ось Земли наклонена",
+    "vtoroy": "Ось Земли наклонена",
+    "istochnik": "https://spaceplace.nasa.gov/seasons/en/"
+  }
+]
