@@ -1,0 +1,67 @@
+
+#dialogimonolog .dialogimonolog-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#dialogimonolog .dialogimonolog-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#dialogimonolog button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#dialogimonolog .dialogimonolog-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#dialogimonolog .dialogimonolog-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#dialogimonolog .dialogimonolog-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#dialogimonolog .dialogimonolog-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#dialogimonolog .dialogimonolog-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#dialogimonolog .dialogimonolog-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#dialogimonolog .dialogimonolog-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#dialogimonolog textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#dialogimonolog [hidden] {display:none !important;}
+#dialogimonolog .dialogimonolog-question p[data-vopros] {font-weight:700;}
+#dialogimonolog .dialogimonolog-question details {margin-top:10px;}
+.article details.dialogimonolog-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#dialogimonolog .dialogimonolog-answer:not([open]) > :not(summary) {display:none;}
+#dialogimonolog #dialogimonolog-reset, #dialogimonolog #dialogimonolog-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#dialogimonolog .dialogimonolog-reading .btn {min-height:44px;}
+#dialogimonolog .sk-shirokaya {overflow:auto;max-width:100%;}
+#dialogimonolog .sk-shirokaya table {min-width:520px;word-break:normal;}
+#dialogimonolog ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#dialogimonolog ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#dialogimonolog ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#dialogimonolog ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#dialogimonolog .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#dialogimonolog .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#dialogimonolog .sk-shirokaya table td {overflow-wrap:break-word;}
+.dialogimonolog-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#dialogimonolog ul.pics.tituly li a span, #dialogimonolog ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#dialogimonolog .dialogimonolog-cards, #dialogimonolog .dialogimonolog-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#dialogimonolog .dialogimonolog-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#dialogimonolog details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#dialogimonolog .dialogimonolog-diagram, #dialogimonolog .dialogimonolog-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#dialogimonolog ul.pics.tituly li {flex-basis:130px;}
+#dialogimonolog ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#dialogimonolog .dialogimonolog-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#dialogimonolog .dialogimonolog-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#dialogimonolog-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#dialogimonolog #dialogimonolog-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#dialogimonolog .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#dialogimonolog .symbols svg {vertical-align:middle;max-width:100%;}
+#dialogimonolog .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#dialogimonolog .dialogimonolog-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#dialogimonolog .dialogimonolog-river th, #dialogimonolog .dialogimonolog-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#dialogimonolog .dialogimonolog-river tr > :first-child {width:16%;}
+#dialogimonolog .dialogimonolog-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#dialogimonolog .dialogimonolog-river table, #dialogimonolog .dialogimonolog-river tbody, #dialogimonolog .dialogimonolog-river tr {display:block;width:100%;box-sizing:border-box;}
+#dialogimonolog .dialogimonolog-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#dialogimonolog .dialogimonolog-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#dialogimonolog .dialogimonolog-river th, #dialogimonolog .dialogimonolog-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#dialogimonolog .dialogimonolog-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#dialogimonolog .dialogimonolog-river tr > :first-child {width:100%;}
+}
+
+#dialogimonolog .dialogimonolog-card p, #dialogimonolog .dialogimonolog-answer p {white-space:pre-line;}
+#dialogimonolog .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#dialogimonolog .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#dialogimonolog .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#dialogimonolog .educ-samples p {overflow-wrap:break-word;}
+#dialogimonolog-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}

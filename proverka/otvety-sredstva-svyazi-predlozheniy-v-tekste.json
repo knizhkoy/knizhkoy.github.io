@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "«На столе стоял глобус. Глобус вращался вокруг своей оси». Слово «глобус» повторяется.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Лена взяла книгу. Она открыла первую страницу». Слово «она» – союз.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Над лесом поднялся туман. Туман скрыл дальние деревья». Предложения не связаны по смыслу.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Петя поставил вазу на полку. В неё он положил веточки». Слово «неё» указывает на вазу.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Миша увидел стайку воробьёв. Птицы рассыпались по двору». Слово «птицы» называет тех же воробьёв более общим словом.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«Коля принёс альбом. Но страницы были пустыми». «Но» соединяет сообщения, выражая противопоставление.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«В саду созрели яблоки. Там пахло мёдом». Слово «там» обозначает время.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«Из окна видна берёза. Берёзка растёт возле дорожки». Слова «берёза» и «берёзка» не имеют общего корня.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_russkij-yazyk_5-9.pdf#page=58"
+  },
+  {
+    "vopros": "«Оля нашла листок. На листке был рисунок». «Листок» и «листке» – формы одного слова.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_russkij-yazyk_5-9.pdf#page=58"
+  },
+  {
+    "vopros": "При цепной связи каждое следующее предложение может продолжать мысль предыдущего.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "В параллельной связи каждое предложение обязательно начинается с местоимения.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "Два предложения автоматически образуют связный текст, если их глаголы стоят в прошедшем времени.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«На лугу цветут ромашки. На опушке растут колокольчики. У тропы зеленеет клевер». Предложения построены сходно.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«Катя испекла пирог. Затем она разложила салфетки». «Затем» обозначает последовательность действий.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«Петя увидел радугу. Она появилась над рекой». Местоимение «она» указывает на Петю.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "Для связи предложений допустимо использовать повтор ключевого слова.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Игорь открыл окно. Тёплый ветер наполнил комнату». Связь основана на повторе слова «окно».",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«К вечеру началась метель. Вьюга не стихала до утра». Слово «вьюга» в этом тексте обозначает ту же метель.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "Союз «а» может противопоставлять содержание двух соседних предложений.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "Местоимение, которое можно отнести сразу к двум названным людям, всегда делает текст понятнее.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Света насыпала крупу в чашку. Потом она взяла ложку». «Потом» – лексический повтор.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«На столе лежали кисти. На полке стояли краски. У окна сохли рисунки». Здесь все предложения описывают одну картину.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "В одном тексте нельзя использовать цепную и параллельную связь.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Записка была короткой. Письмо уместилось на полстраницы». Слова «записка» и «письмо» – формы одного слова.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_russkij-yazyk_5-9.pdf#page=58"
+  },
+  {
+    "vopros": "«На грядке выросла тыква. Тыква оказалась тяжёлой». Какое средство связи образуют слова «тыква» и «Тыква»?",
+    "otvet": "Лексический повтор",
+    "vtoroy": "Лексический повтор",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«Коля увидел ласточку. Она сидела на проводе». Какое слово заменяет название птицы?",
+    "otvet": "Она",
+    "vtoroy": "Она",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "«На пруду замёрзла вода. Лёд покрыл поверхность». Как соотносятся по значению слова «вода» и «лёд» в этом отрывке?",
+    "otvet": "Связаны по смыслу: лёд образуется из воды",
+    "vtoroy": "Связаны по смыслу: лёд образуется из воды",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«Петя положил карандаши на стол. Затем он открыл тетрадь». Какое слово указывает на порядок действий?",
+    "otvet": "Затем",
+    "vtoroy": "Затем",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«Снег шёл весь день. Но к вечеру небо прояснилось». Какое слово выражает противопоставление?",
+    "otvet": "Но",
+    "vtoroy": "Но",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«Оля взяла книгу. В книге оказалось несколько закладок». Чем различаются формы «книгу» и «книге»?",
+    "otvet": "Падежом",
+    "vtoroy": "Падежом",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_russkij-yazyk_5-9.pdf#page=58"
+  },
+  {
+    "vopros": "Какой отрывок построен именно как цепочка, где каждое новое предложение продолжает предыдущее?",
+    "otvet": "Лена нарисовала дом. У дома было крыльцо. На крыльце стояла кошка.",
+    "vtoroy": "Лена нарисовала дом. У дома было крыльцо. На крыльце стояла кошка.",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "В каком отрывке предложения перечисляют детали одной обстановки и построены сходно?",
+    "otvet": "В углу стоит ширма. На стуле лежит шарф. На полке блестит ваза.",
+    "vtoroy": "В углу стоит ширма. На стуле лежит шарф. На полке блестит ваза.",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "Что обозначает слово «там» в тексте «Света вошла в библиотеку. Там было тихо»?",
+    "otvet": "Библиотеку",
+    "vtoroy": "Библиотеку",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "«На дорожке сидел ёж. Зверёк не двигался». Почему слово «зверёк» связано со словом «ёж»?",
+    "otvet": "В тексте они называют одного и того же зверя",
+    "vtoroy": "В тексте они называют одного и того же зверя",
+    "istochnik": "https://iro23.ru/sites/default/files/2020/programma_chit_gramotnost_5-6_klassy_0.pdf#page=30"
+  },
+  {
+    "vopros": "Чем лучше заменить второе слово «папку» в тексте «Оля взяла папку. Оля открыла папку», чтобы не было повтора именно слова «папку»?",
+    "otvet": "Её",
+    "vtoroy": "Её",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  },
+  {
+    "vopros": "Как проверить, что два предложения связаны понятным образом?",
+    "otvet": "Найти общую мысль и выяснить, как второе связано с первым",
+    "vtoroy": "Найти общую мысль и выяснить, как второе связано с первым",
+    "istochnik": "https://my-uchebnik.ru/book/russian/5/russian-00000190.htm"
+  }
+]
