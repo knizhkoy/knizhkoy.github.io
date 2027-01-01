@@ -1,0 +1,85 @@
+[
+  {
+    "papka": "koordinatnaya-pryamaya",
+    "konteyner": "#koordinatpryam",
+    "nazvanie": "Координатная прямая",
+    "podpis": "Правило, тест и листы А4",
+    "poisk": "координатная прямая координатная прямая задания координатная прямая правило таблица тест утверждение",
+    "slova_listov": "координатная прямая правило задания",
+    "zaprosy": [
+      "координатная прямая",
+      "координатная прямая задания"
+    ],
+    "razdely": [
+      [
+        "pravilo",
+        "Координатная прямая",
+        "Правило и примеры",
+        "координатная прямая координатная прямая задания"
+      ],
+      [
+        "vernye",
+        "Координатная прямая – тест",
+        "24 утверждения",
+        "координатная прямая тест"
+      ],
+      [
+        "vvod",
+        "Координатная прямая – задания",
+        "8 заданий с ответом",
+        "координатная прямая задания"
+      ],
+      [
+        "listy",
+        "Координатная прямая – листы А4",
+        "10 PDF",
+        "координатная прямая листы"
+      ]
+    ],
+    "podborka": [
+      "koordinatnaya-pryamaya-skhema",
+      "Координатная прямая",
+      "Схема и таблица",
+      "s"
+    ],
+    "sosedi": [
+      "otricatelnye-chisla",
+      "modul-chisla",
+      "koordinatnaya-ploskost"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#pravilo",
+        "Как устроена координатная прямая"
+      ],
+      [
+        "click",
+        "#koordinatpryam-tfreset"
+      ],
+      [
+        "zhdat",
+        "#koordinatpryam-tfscore",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#koordinatpryam-reset"
+      ],
+      [
+        "zhdat",
+        "#koordinatpryam-score",
+        "Отвечено:"
+      ],
+      [
+        "click",
+        "#koordinatpryam-inputreset"
+      ],
+      [
+        "zhdat",
+        "#koordinatpryam-inputscore",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
