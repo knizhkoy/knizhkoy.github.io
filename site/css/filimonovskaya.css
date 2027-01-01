@@ -43,3 +43,4 @@
 #filimonovskaya-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
 
 #filimonovskaya .filimonovskaya-motif {display:block;width:100%;height:auto;max-width:480px;margin:6px auto;}
+.article h1.filimonovskaya-title { font-size: min(7.2vw, clamp(26px, 4vw, 38px)); }
