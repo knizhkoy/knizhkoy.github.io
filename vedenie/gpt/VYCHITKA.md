@@ -151,3 +151,12 @@
 - grammaticheskie-zadaniya-2-klass | 01.01.2027 | Проверены 40 заданий от границ предложения до предлогов. Ключи и текст в PDF согласуются. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf#page=120)
 - grammaticheskie-zadaniya-3-klass | 01.01.2027 | Сверены 40 заданий с выбором ответа, в том числе формы слов, падежи, грамматические основы. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf) · [2](https://xn--16-6kc3bfr2e.xn--80acgfbsl1azdqr.xn--p1ai/file/card?id=15055)
 - grammaticheskie-zadaniya-4-klass | 01.01.2027 | Обращение на «вы» в 40 заданиях заменено на «ты» по печатному варианту. После правки 40 формулировок совпали с PDF, ответы проверены. d351891e20c6. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf)
+
+## 01.01.2027 · Грамматика, перенос, схемы и звуки (dot)
+
+Частично. Ответы сверены с листами по тексту, в схемах и заданиях на звуки краткие подписи PDF отличаются от полных вопросов HTML. Обе проверки локальных пакетов дали 0 ошибок. Визуальная сверка всех листов и двойное подтверждение каждой детали не завершены.
+
+- grammaticheskie-zadaniya-5-klass | 01.01.2027 | 35 ответов от разбора по составу до прямой речи. Расхождений с ключом не найдено. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_russkij-yazyk_5-9.pdf#page=8) · [2](https://orthographia.ru/punctum_uk.php?rid=311)
+- perenos-slov | 01.01.2027 | 60 слов, проверены допустимые места разрыва, одна буква, й, ъ, ь и удвоения по §§ 211–217. | [1](https://orthographia.ru/orfografia.php?sid=97) · [2](https://prepod.nspu.ru/pluginfile.php/289120/mod_resource/content/1/%D0%9B%D0%BE%D0%BF%D0%B0%D1%82%D0%B8%D0%BD%20%D0%92%D0%92_%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BE%D1%80%D1%84%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%20%D0%B8%20%D0%BF%D1%83%D0%BD%D0%BA%D1%82%D1%83%D0%B0%D1%86%D0%B8%D0%B8.pdf#page=133.)
+- shema-predlozheniya-1-klass | 01.01.2027 | 48 заданий. Пересчитаны слова и линии, сопоставлены уголки и конечные знаки. По геометрии SVG получены БГАВБАГВАГВБГБВА. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf#page=47)
+- tverdye-i-myagkie-soglasnye | 01.01.2027 | 60 заданий. Проверены первые звуки, пары, последовательности и буквы после согласных. | [1](https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_russkij-yazyk_1-4.pdf) · [2](https://gramota.ru/spravka/vopros/314975)
