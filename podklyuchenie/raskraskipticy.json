@@ -1,0 +1,40 @@
+[
+  {
+    "papka": "raskraski-pticy",
+    "konteyner": "#raskraskipticy",
+    "nazvanie": "Раскраски птицы",
+    "podpis": "4 сценки на А4",
+    "poisk": "раскраски птицы для детей снегирь синица сова лебедь а4 pdf",
+    "slova_listov": "птицы снегирь синица сова лебедь раскраска",
+    "zaprosy": [
+      "раскраски птицы",
+      "раскраски птицы а4"
+    ],
+    "razdely": [
+      [
+        "listy",
+        "Раскраски птицы",
+        "4 листа А4 для печати",
+        "раскраски птицы"
+      ]
+    ],
+    "podborka": [
+      "raskraski-pticy-snegir",
+      "Снегирь на ветке",
+      "готовый лист А4 для печати",
+      "s"
+    ],
+    "sosedi": [
+      "raskraski",
+      "legkie-risunki",
+      "vyrezalki"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#raskraskipticy",
+        "Снегирь на ветке"
+      ]
+    ]
+  }
+]
