@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "geograficheskie-koordinaty",
+    "konteyner": "#geokoordinaty",
+    "nazvanie": "Географические координаты",
+    "podpis": "Определение и упражнения А4",
+    "poisk": "географические координаты география 5 класс",
+    "slova_listov": "географические координаты определение разбор упражнения",
+    "zaprosy": [
+      "географические координаты определение",
+      "географические координаты примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "географические координаты объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "географические координаты схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "13 PDF",
+        "география 5 класс"
+      ]
+    ],
+    "podborka": [
+      "geograficheskie-koordinaty-skhema",
+      "Географические координаты",
+      "схема действий",
+      "s"
+    ],
+    "sosedi": [
+      "materiki-i-okeany",
+      "testy-po-geografii-5-klass",
+      "vpr-po-geografii-5-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#geokoordinaty",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#geokoordinaty-reset"
+      ],
+      [
+        "zhdat",
+        "#geokoordinaty-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

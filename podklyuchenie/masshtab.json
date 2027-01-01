@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "masshtab-karty",
+    "konteyner": "#masshtab",
+    "nazvanie": "Масштаб карты",
+    "podpis": "Определение и упражнения А4",
+    "poisk": "масштаб карты география 5 класс",
+    "slova_listov": "масштаб карты определение разбор упражнения",
+    "zaprosy": [
+      "масштаб карты определение",
+      "масштаб карты примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "масштаб карты объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "масштаб карты схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "11 PDF",
+        "география 5 класс"
+      ]
+    ],
+    "podborka": [
+      "masshtab-karty-skhema",
+      "Масштаб карты",
+      "схема действий",
+      "s"
+    ],
+    "sosedi": [
+      "testy-po-geografii-5-klass",
+      "vpr-po-geografii-5-klass",
+      "edinicy-izmereniya"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#masshtab",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#masshtab-reset"
+      ],
+      [
+        "zhdat",
+        "#masshtab-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]

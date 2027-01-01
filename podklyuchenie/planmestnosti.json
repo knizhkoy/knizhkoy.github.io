@@ -1,0 +1,61 @@
+[
+  {
+    "papka": "plan-mestnosti-5-klass",
+    "konteyner": "#planmestnosti",
+    "nazvanie": "План местности",
+    "podpis": "Определение и упражнения А4",
+    "poisk": "план местности география 5 класс",
+    "slova_listov": "план местности определение разбор упражнения",
+    "zaprosy": [
+      "план местности определение",
+      "план местности примеры"
+    ],
+    "razdely": [
+      [
+        "soobshchenie",
+        "Объяснение",
+        "Кратко и подробно",
+        "план местности объяснение"
+      ],
+      [
+        "skhema",
+        "Схема разбора",
+        "Основные особенности",
+        "план местности схема"
+      ],
+      [
+        "listy",
+        "Листы для печати",
+        "11 PDF",
+        "география 5 класс"
+      ]
+    ],
+    "podborka": [
+      "plan-mestnosti-5-klass-skhema",
+      "План местности",
+      "схема действий",
+      "s"
+    ],
+    "sosedi": [
+      "storony-gorizonta",
+      "vpr-po-geografii-5-klass",
+      "vpr-po-geografii-6-klass"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#planmestnosti",
+        "Кратко"
+      ],
+      [
+        "click",
+        "#planmestnosti-reset"
+      ],
+      [
+        "zhdat",
+        "#planmestnosti-score",
+        "Отвечено:"
+      ]
+    ]
+  }
+]
