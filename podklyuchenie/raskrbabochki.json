@@ -1,0 +1,40 @@
+[
+  {
+    "papka": "raskraski-babochki",
+    "konteyner": "#raskrbabochki",
+    "nazvanie": "Раскраски бабочки",
+    "podpis": "4 сценки на А4",
+    "poisk": "раскраски бабочки для детей луг цветок узор а4 pdf",
+    "slova_listov": "бабочки бабочка крылья узор цветок луг раскраска",
+    "zaprosy": [
+      "раскраски бабочки",
+      "раскраски бабочки а4"
+    ],
+    "razdely": [
+      [
+        "listy",
+        "Раскраски бабочки",
+        "4 листа А4 для печати",
+        "раскраски бабочки"
+      ]
+    ],
+    "podborka": [
+      "raskraski-babochki-lug",
+      "Бабочка над лугом",
+      "готовый лист А4 для печати",
+      "s"
+    ],
+    "sosedi": [
+      "raskraski",
+      "legkie-risunki",
+      "vyrezalki"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#raskrbabochki",
+        "Бабочка над лугом"
+      ]
+    ]
+  }
+]

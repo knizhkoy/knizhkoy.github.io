@@ -1,0 +1,40 @@
+[
+  {
+    "papka": "raskraski-frukti",
+    "konteyner": "#raskraskifrukti",
+    "nazvanie": "Раскраски фрукты",
+    "podpis": "4 сценки на А4",
+    "poisk": "раскраски фрукты яблоко груша клубника ваза а4 pdf",
+    "slova_listov": "фрукты яблоко груша клубника ваза раскраска",
+    "zaprosy": [
+      "раскраски фрукты",
+      "раскраски фрукты а4"
+    ],
+    "razdely": [
+      [
+        "listy",
+        "Раскраски фрукты",
+        "4 листа А4 для печати",
+        "раскраски фрукты"
+      ]
+    ],
+    "podborka": [
+      "raskraski-frukti-yabloko",
+      "Спелое яблоко",
+      "готовый лист А4 для печати",
+      "s"
+    ],
+    "sosedi": [
+      "raskraski",
+      "legkie-risunki",
+      "vyrezalki"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#raskraskifrukti",
+        "Спелое яблоко"
+      ]
+    ]
+  }
+]
