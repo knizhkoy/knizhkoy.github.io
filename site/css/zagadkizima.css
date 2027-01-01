@@ -1,0 +1,13 @@
+#zagadkizima .zagadkizima-group{padding:12px 14px 6px;border:1px solid #d9d9d9;border-radius:8px;background:#fff;margin:16px 0;min-width:0;box-sizing:border-box}
+#zagadkizima .zagadkizima-list{padding-left:24px}
+#zagadkizima .zagadkizima-list li{padding:6px 0 12px;border-bottom:1px solid #ddd;min-width:0}
+.article #zagadkizima .zagadkizima-list li>p{margin:0 0 8px}
+.article #zagadkizima .zagadkizima-list details{padding:4px 10px;border:0;border-radius:4px;background:#f6f6f4;margin:0}
+.article #zagadkizima .zagadkizima-list details summary{min-height:44px;box-sizing:border-box;padding:10px 0;cursor:pointer;color:#86104d;font-weight:600;line-height:1.4}
+.article #zagadkizima .zagadkizima-list details p{margin:2px 0 10px}
+#zagadkizima .btn{min-height:44px;max-width:100%;white-space:normal;box-sizing:border-box}
+.zagadkizima-pics.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.zagadkizima-pics.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.zagadkizima-pics.pics li a[download]{display:block;height:auto}
+.zagadkizima-pics.pics li a[download]::after{display:block;margin-top:4px}
+.zagadkizima-pics.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}

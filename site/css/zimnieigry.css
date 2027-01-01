@@ -1,0 +1,13 @@
+.zimnieigry-panel {margin: 20px 0;padding: 12px}
+.zimnieigry-controls {display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.zimnieigry-controls label {display:flex;flex-direction:column;gap:5px;flex:1 1 190px;min-width:0}
+.zimnieigry-controls select {font:inherit;width:100%;min-width:0;min-height:44px;padding:5px 8px}
+.zimnieigry-game {border:1px solid #ccc;background:#fff;border-radius:8px;padding:14px;margin:14px 0}
+.zimnieigry-game h3 {margin-top:0}
+.zimnieigry-meta {font-weight:700;color:#314b61}
+.zimnieigry-game[hidden] {display:none!important}
+.zimnieigry-print .pics {display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.zimnieigry-print .pics li {display:block;flex:1 1 120px;max-width:156px;min-width:0;height:auto}
+.zimnieigry-print .pics a[download] {display:block;height:auto}
+.zimnieigry-print .pics a[download]::after {display:block;margin-top:4px}
+.zimnieigry-print .pics img {width:100%;height:auto;aspect-ratio:480/679}

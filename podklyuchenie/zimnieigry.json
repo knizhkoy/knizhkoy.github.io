@@ -1,0 +1,72 @@
+[
+  {
+    "papka": "zimnie-igry-dlya-detey",
+    "konteyner": "#zimnieigry",
+    "nazvanie": "Зимние игры для детей",
+    "podpis": "18 игр, улица и помещение",
+    "poisk": "зимние игры для детей улица помещение снег без снега картотека зимних игр детский сад школьники",
+    "slova_listov": "зимние игры карточки дети",
+    "zaprosy": [
+      "зимние игры для детей",
+      "зимние игры на улице для детей"
+    ],
+    "razdely": [
+      [
+        "mladshie",
+        "Зимние игры 3–5 лет",
+        "6 игр",
+        "зимние игры 3–5 лет"
+      ],
+      [
+        "srednie",
+        "Зимние игры 6–9 лет",
+        "6 игр",
+        "зимние игры 6–9 лет"
+      ],
+      [
+        "starshie",
+        "Зимние игры 10+ лет",
+        "6 игр",
+        "зимние игры 10+ лет"
+      ]
+    ],
+    "podborka": [
+      "zimnie-igry-dlya-detey-3-5",
+      "Зимние игры 3–5 лет",
+      "6 карточек, 3 листа",
+      "s"
+    ],
+    "sosedi": [
+      "zimnie-zabavy",
+      "podvizhnye-igry",
+      "risunok-zimnie-zabavy"
+    ],
+    "proverka": [
+      [
+        "zhdat",
+        "#zimnieigry",
+        "Выберите игры"
+      ],
+      [
+        "selectOption",
+        "#zimnieigry-age",
+        "0"
+      ],
+      [
+        "zhdat",
+        "#zimnieigry-status",
+        "6 игр"
+      ],
+      [
+        "selectOption",
+        "#zimnieigry-place",
+        "room"
+      ],
+      [
+        "zhdat",
+        "#zimnieigry-status",
+        "3 игры"
+      ]
+    ]
+  }
+]
