@@ -1,0 +1,218 @@
+[
+  {
+    "vopros": "При клеточном дыхании растение получает энергию для жизненных процессов.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle"
+  },
+  {
+    "vopros": "Корни растения не дышат, потому что находятся под землёй.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/16_frp_biologiya_5-9-klassy_baza_23062025_itog-na-sajt.pdf#page=9"
+  },
+  {
+    "vopros": "Для клеточного дыхания непременно нужен солнечный свет.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://extension.oregonstate.edu/catalog/em-9901-plant-growth-development"
+  },
+  {
+    "vopros": "При кислородном дыхании сахара расходуются.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "Зелёный лист может дышать и фотосинтезировать одновременно.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://onlinelibrary.wiley.com/doi/10.1111/pce.14871"
+  },
+  {
+    "vopros": "Клеточное дыхание создаёт кислород из углекислого газа.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle"
+  },
+  {
+    "vopros": "Газообмен листа с окружающей средой может идти через устьица.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "При кислородном дыхании образуются вода и углекислый газ.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://extension.oregonstate.edu/catalog/em-9901-plant-growth-development"
+  },
+  {
+    "vopros": "Фотосинтез и клеточное дыхание – один и тот же процесс.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle"
+  },
+  {
+    "vopros": "В темноте живые клетки листа продолжают дышать.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://extension.oregonstate.edu/catalog/em-9901-plant-growth-development"
+  },
+  {
+    "vopros": "Днём растение при дыхании поглощает углекислый газ, а ночью кислород.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://onlinelibrary.wiley.com/doi/10.1111/pce.14871"
+  },
+  {
+    "vopros": "Сахара, образованные при фотосинтезе, могут поступать в корни.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "Митохондрии участвуют в клеточном дыхании растений.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle"
+  },
+  {
+    "vopros": "Фотосинтез происходит во всех живых клетках корня.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis"
+  },
+  {
+    "vopros": "Вода, заполнившая поры почвы, может затруднить поступление кислорода к корням.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://nph.onlinelibrary.wiley.com/doi/10.1111/nph.16368"
+  },
+  {
+    "vopros": "Устьица – органы, которые заменяют растению лёгкие и перекачивают воздух.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "Лист полностью прекращает расходовать кислород при появлении света.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.picarro.com/sites/default/files/product_documents/Measurement%20of%20Gross%20Photosynthesis%20Respiration%20in%20the%20light%20and%20mesophyll%20conductance%20using%20h218o%20labeling.pdf#page=1"
+  },
+  {
+    "vopros": "Молодые растущие части растения нуждаются в энергии клеточного дыхания.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://extension.oregonstate.edu/catalog/em-9901-plant-growth-development"
+  },
+  {
+    "vopros": "У здорового листа на ярком свету образование кислорода может превысить его расход.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://www.picarro.com/sites/default/files/product_documents/Measurement%20of%20Gross%20Photosynthesis%20Respiration%20in%20the%20light%20and%20mesophyll%20conductance%20using%20h218o%20labeling.pdf#page=1"
+  },
+  {
+    "vopros": "Любое освещение гарантирует, что лист выделяет кислород в воздух.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://www.picarro.com/sites/default/files/product_documents/Measurement%20of%20Gross%20Photosynthesis%20Respiration%20in%20the%20light%20and%20mesophyll%20conductance%20using%20h218o%20labeling.pdf#page=1"
+  },
+  {
+    "vopros": "В живых клетках цветка тоже происходит клеточное дыхание.",
+    "otvet": "да",
+    "vtoroy": "да",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "Дыхание растений нужно только для образования минеральных солей.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/16_frp_biologiya_5-9-klassy_baza_23062025_itog-na-sajt.pdf#page=9"
+  },
+  {
+    "vopros": "В полной темноте фотосинтез продолжает запасать световую энергию.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis"
+  },
+  {
+    "vopros": "В промежутках между частицами рыхлой почвы не бывает воздуха.",
+    "otvet": "нет",
+    "vtoroy": "нет",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "Коля сравнивает клеточное дыхание и фотосинтез. Какое вещество расходуется в первом процессе?",
+    "otvet": "Кислород",
+    "vtoroy": "Кислород",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "Где в листе обычного наземного растения главным образом проходит обмен газов с воздухом?",
+    "otvet": "Через устьица",
+    "vtoroy": "Через устьица",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis"
+  },
+  {
+    "vopros": "Почему корень продолжает дышать в темноте?",
+    "otvet": "Чтобы получать энергию для клеток",
+    "vtoroy": "Чтобы получать энергию для клеток",
+    "istochnik": "https://edsoo.ru/wp-content/uploads/2025/06/16_frp_biologiya_5-9-klassy_baza_23062025_itog-na-sajt.pdf#page=9"
+  },
+  {
+    "vopros": "Какие вещества образуются при полном кислородном расщеплении сахара?",
+    "otvet": "Углекислый газ и вода",
+    "vtoroy": "Углекислый газ и вода",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle"
+  },
+  {
+    "vopros": "Какое сравнение правильно?",
+    "otvet": "Фотосинтез запасает энергию в веществах, дыхание делает её доступной клетке.",
+    "vtoroy": "Фотосинтез запасает энергию в веществах, дыхание делает её доступной клетке.",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle"
+  },
+  {
+    "vopros": "Воздух в порах почвы нужен корням прежде всего для какого процесса?",
+    "otvet": "Клеточного дыхания",
+    "vtoroy": "Клеточного дыхания",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  },
+  {
+    "vopros": "Какой процесс освещённого зелёного листа может образовывать кислород?",
+    "otvet": "Фотосинтез",
+    "vtoroy": "Фотосинтез",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis"
+  },
+  {
+    "vopros": "В учебной модели за один промежуток лист образовал 9 условных единиц кислорода при фотосинтезе и израсходовал 4 при дыхании. Другими процессами пренебрегли. Каков итоговый обмен?",
+    "otvet": "Выделено 5 единиц",
+    "vtoroy": "Выделено 5 единиц",
+    "istochnik": "https://www.picarro.com/sites/default/files/product_documents/Measurement%20of%20Gross%20Photosynthesis%20Respiration%20in%20the%20light%20and%20mesophyll%20conductance%20using%20h218o%20labeling.pdf#page=1"
+  },
+  {
+    "vopros": "Что происходит с клеточным дыханием листа после наступления темноты?",
+    "otvet": "Оно продолжается.",
+    "vtoroy": "Оно продолжается.",
+    "istochnik": "https://extension.oregonstate.edu/catalog/em-9901-plant-growth-development"
+  },
+  {
+    "vopros": "Какие структуры участвуют в основной части кислородного дыхания клеток?",
+    "otvet": "Митохондрии",
+    "vtoroy": "Митохондрии",
+    "istochnik": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle"
+  },
+  {
+    "vopros": "Какое объяснение верно, если у растения на свету кислорода выделяется больше, чем расходуется?",
+    "otvet": "Фотосинтез образует больше кислорода, чем расходуют клетки.",
+    "vtoroy": "Фотосинтез образует больше кислорода, чем расходуют клетки.",
+    "istochnik": "https://www.picarro.com/sites/default/files/product_documents/Measurement%20of%20Gross%20Photosynthesis%20Respiration%20in%20the%20light%20and%20mesophyll%20conductance%20using%20h218o%20labeling.pdf#page=1"
+  },
+  {
+    "vopros": "Зачем сахара, образованные листом, нужны другим органам?",
+    "otvet": "Чтобы служить источником энергии и материалом для построения тканей",
+    "vtoroy": "Чтобы служить источником энергии и материалом для построения тканей",
+    "istochnik": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+  }
+]
