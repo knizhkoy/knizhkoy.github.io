@@ -12,7 +12,7 @@ if (root) {
   shown(0);
   const draft = $('draft'), grade = $('class'), length = $('length');
   const count = () => {
-    const n = (draft.value.match(/[А-Яа-яЁё0-9]+(?:[-–][А-Яа-яЁё0-9]+)*/g) || []).length;
+    const n = (draft.value.match(/[А-Яа-яЁёA-Za-z0-9]+(?:[-–][А-Яа-яЁёA-Za-z0-9]+)*/g) || []).length;
     const mins = (n / 80).toFixed(1).replace('.', ',');
     $('words').textContent = 'Слов: ' + n + '. Вслух – примерно ' + mins + ' мин.';
   };
