@@ -1,0 +1,52 @@
+
+#serov .serov-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#serov .serov-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#serov button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#serov .serov-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#serov .serov-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#serov .serov-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#serov .serov-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#serov .serov-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#serov .serov-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#serov .serov-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#serov textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#serov [hidden] {display:none !important;}
+#serov .serov-question p[data-vopros] {font-weight:700;}
+#serov .serov-question details {margin-top:10px;}
+.article details.serov-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#serov .serov-answer:not([open]) > :not(summary) {display:none;}
+#serov #serov-reset, #serov #serov-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#serov .serov-reading .btn {min-height:44px;}
+#serov .sk-shirokaya {overflow:auto;max-width:100%;}
+#serov .sk-shirokaya table {min-width:520px;word-break:normal;}
+#serov ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#serov ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#serov ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#serov ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#serov .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#serov .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#serov .sk-shirokaya table td {overflow-wrap:break-word;}
+#serov .serov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#serov ul.pics.tituly li a span, #serov ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#serov .serov-cards, #serov .serov-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#serov .serov-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#serov details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#serov .serov-diagram, #serov .serov-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#serov ul.pics.tituly li {flex-basis:130px;}
+#serov ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#serov .serov-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#serov .serov-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#serov-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+#serov .serov-works {table-layout:fixed;width:100%;border-collapse:collapse;overflow-wrap:anywhere;}
+#serov .serov-works th, #serov .serov-works td {padding:8px 6px;vertical-align:top;box-sizing:border-box;border-bottom:1px solid #b9bec4;text-align:left;}
+#serov .serov-works th {width:48%;}@media (max-width:480px) {
+#serov .serov-works, #serov .serov-works tbody, #serov .serov-works tbody tr {display:block;width:100%;box-sizing:border-box;}
+#serov .serov-works thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+#serov .serov-works tbody tr {border-bottom:1px solid #b9bec4;padding:8px 0;}
+#serov .serov-works tbody th, #serov .serov-works tbody td {display:block;width:100%;padding:3px 6px;border:0;overflow-wrap:break-word;}
+}

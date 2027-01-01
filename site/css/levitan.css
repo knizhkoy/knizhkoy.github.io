@@ -1,0 +1,52 @@
+
+#levitan .levitan-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#levitan .levitan-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#levitan button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#levitan .levitan-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#levitan .levitan-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#levitan .levitan-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#levitan .levitan-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#levitan .levitan-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#levitan .levitan-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#levitan .levitan-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#levitan textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#levitan [hidden] {display:none !important;}
+#levitan .levitan-question p[data-vopros] {font-weight:700;}
+#levitan .levitan-question details {margin-top:10px;}
+.article details.levitan-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#levitan .levitan-answer:not([open]) > :not(summary) {display:none;}
+#levitan #levitan-reset, #levitan #levitan-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#levitan .levitan-reading .btn {min-height:44px;}
+#levitan .sk-shirokaya {overflow:auto;max-width:100%;}
+#levitan .sk-shirokaya table {min-width:520px;word-break:normal;}
+#levitan ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#levitan ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#levitan ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#levitan ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#levitan .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#levitan .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#levitan .sk-shirokaya table td {overflow-wrap:break-word;}
+#levitan .levitan-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#levitan ul.pics.tituly li a span, #levitan ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#levitan .levitan-cards, #levitan .levitan-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#levitan .levitan-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#levitan details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#levitan .levitan-diagram, #levitan .levitan-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#levitan ul.pics.tituly li {flex-basis:130px;}
+#levitan ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#levitan .levitan-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#levitan .levitan-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#levitan-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+#levitan .levitan-works {table-layout:fixed;width:100%;border-collapse:collapse;overflow-wrap:anywhere;}
+#levitan .levitan-works th, #levitan .levitan-works td {padding:8px 6px;vertical-align:top;box-sizing:border-box;border-bottom:1px solid #b9bec4;text-align:left;}
+#levitan .levitan-works th {width:48%;}@media (max-width:480px) {
+#levitan .levitan-works, #levitan .levitan-works tbody, #levitan .levitan-works tbody tr {display:block;width:100%;box-sizing:border-box;}
+#levitan .levitan-works thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+#levitan .levitan-works tbody tr {border-bottom:1px solid #b9bec4;padding:8px 0;}
+#levitan .levitan-works tbody th, #levitan .levitan-works tbody td {display:block;width:100%;padding:3px 6px;border:0;overflow-wrap:break-word;}
+}

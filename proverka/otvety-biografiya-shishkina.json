@@ -1,0 +1,74 @@
+[
+  {
+    "vopros": "В каком городе родился Иван Шишкин?",
+    "otvet": "В Елабуге",
+    "vtoroy": "В Елабуге",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3577887"
+  },
+  {
+    "vopros": "В каком году родился Иван Шишкин?",
+    "otvet": "1832",
+    "vtoroy": "1832",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3577887"
+  },
+  {
+    "vopros": "Какой жанр был главным в творчестве Шишкина?",
+    "otvet": "Пейзаж",
+    "vtoroy": "Пейзаж",
+    "istochnik": "https://rah.ru/the_academy_today/the_members_of_the_academie/member.php?ID=53437"
+  },
+  {
+    "vopros": "В каком городе Шишкин начал профессиональное обучение в училище живописи и ваяния?",
+    "otvet": "В Москве",
+    "vtoroy": "В Москве",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3577887"
+  },
+  {
+    "vopros": "За пейзажи какого острова Шишкин получил большую золотую медаль в 1860 году?",
+    "otvet": "Валаам",
+    "vtoroy": "Валаам",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3577887"
+  },
+  {
+    "vopros": "В каком году Иван Шишкин получил звание академика?",
+    "otvet": "1865",
+    "vtoroy": "1865",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3577887"
+  },
+  {
+    "vopros": "Как называется товарищество, одним из учредителей которого был Шишкин?",
+    "otvet": "Товарищество передвижных художественных выставок",
+    "vtoroy": "Товарищество передвижных художественных выставок",
+    "istochnik": "https://rah.ru/the_academy_today/the_members_of_the_academie/member.php?ID=53437"
+  },
+  {
+    "vopros": "Какая картина Шишкина написана в 1878 году?",
+    "otvet": "«Рожь»",
+    "vtoroy": "«Рожь»",
+    "istochnik": "https://my.tretyakov.ru/app/masterpiece/8401?lang=en"
+  },
+  {
+    "vopros": "Кто написал медведей на картине «Утро в сосновом лесу»?",
+    "otvet": "Константин Савицкий",
+    "vtoroy": "Константин Савицкий",
+    "istochnik": "https://my.tretyakov.ru/app/masterpiece/8390"
+  },
+  {
+    "vopros": "Какое произведение Шишкина создано в 1891 году?",
+    "otvet": "«Дождь в дубовом лесу»",
+    "vtoroy": "«Дождь в дубовом лесу»",
+    "istochnik": "https://my.tretyakov.ru/app/masterpiece/11071"
+  },
+  {
+    "vopros": "Какой пейзаж Шишкин создал в 1898 году по этюдам из окрестностей Елабуги?",
+    "otvet": "«Корабельная роща»",
+    "vtoroy": "«Корабельная роща»",
+    "istochnik": "https://www.rmgallery.rusmuseumvrm.ru/ru/675"
+  },
+  {
+    "vopros": "В каком году умер Иван Шишкин?",
+    "otvet": "1898",
+    "vtoroy": "1898",
+    "istochnik": "https://collection.artsacademymuseum.org/entity/PERSON/3577887"
+  }
+]
