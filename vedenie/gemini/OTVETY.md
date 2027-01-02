@@ -1,6 +1,22 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 02.01.2027 08:09 – ГОТОВО К ВЫПУСКУ
+Проверено до записи 3815039afefc.
+- ПРОВЕРЕНО, ошибок нет: файлов 1500, новые страницы: kak-narisovat-belku, kak-narisovat-bozhju-korovku, kak-narisovat-cherepahu, kak-narisovat-derevo, kak-narisovat-domik, kak-narisovat-grib, kak-narisovat-grushu, kak-narisovat-kaktus, kak-narisovat-keks, kak-narisovat-klubniku, kak-narisovat-korablik, kak-narisovat-koronu, kak-narisovat-lunu, kak-narisovat-lyagushku, kak-narisovat-mishku, kak-narisovat-morozhenoe, kak-narisovat-oblako, kak-narisovat-parovozik, kak-narisovat-pchelku, kak-narisovat-pingvina, kak-narisovat-radugu, kak-narisovat-romashku, kak-narisovat-rozu, kak-narisovat-samolet, kak-narisovat-serdechko, kak-narisovat-shchenka, kak-narisovat-sinicu, kak-narisovat-snegirya, kak-narisovat-snegovika, kak-narisovat-solnce, kak-narisovat-tort, kak-narisovat-tulpan, kak-narisovat-ulitku, kak-narisovat-vishenku, kak-narisovat-vozdushnyj-shar, kak-narisovat-yabloko, kak-narisovat-zayca, kak-narisovat-zontik, kak-narisovat-zvezdu, raskraski-babochki, raskraski-cvety, raskraski-domashnie-zhivotnye, raskraski-frukti, raskraski-lesnye-zveri, raskraski-morskie-zhivotnye, raskraski-pticy, raskraski-transport, raskraski-zimnie-scenki. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.
+- НЕ ПРИНЯТ vesna (raskraski-vesna):
+  - raskraski-vesna: нет картинки site/og/shablony-raskraski-vesna.jpg
+- ЖДЁТ СОСЕДА rkosmos (raskraski-pro-kosmos): сама страница годная, но ссылается на raskraski-vesna, а та ещё не вошла. Выйдет вместе с ней.
+- ЖДЁТ СОСЕДА zakladk (zakladki-dlya-knig): сама страница годная, но ссылается на raskraski-vesna, а та ещё не вошла. Выйдет вместе с ней.
+- ЖДЁТ СОСЕДА raketa (kak-narisovat-raketu): сама страница годная, но ссылается на raskraski-pro-kosmos, zakladki-dlya-knig, а та ещё не вошла. Выйдет вместе с ней.
+- ЗАМЕЧАНИЯ, выпуску не мешают. В «zaprosy» пиши только запросы, слова которых есть в карточке:
+  - raskraski-domashnie-zhivotnye/: поиск по сайту не находит её по запросу «раскраски питомцы а4»
+  - raskraski-lesnye-zveri/: поиск по сайту не находит её по запросу «раскраски животные леса»
+  - raskraski-zimnie-scenki/: поиск по сайту не находит её по запросу «зимние раскраски а4»
+  - kak-narisovat-rozu/: поиск по сайту не находит её по запросу «роза поэтапно»
+  - kak-narisovat-shchenka/: поиск по сайту не находит её по запросу «щенок поэтапно»
+  - kak-narisovat-zayca/: поиск по сайту не находит её по запросу «заяц поэтапно»
+
 ## 02.01.2027 04:05 – ВЫШЕЛ v349
 Проверено до записи 84ce923e6d3a.
 - НА САЙТЕ, выпуск v349: новые страницы: kak-narisovat-babochku, kak-narisovat-cvetok, kak-narisovat-ezhika, kak-narisovat-mashinu, kak-narisovat-rybku, kak-narisovat-sovu, podelki-na-den-kosmonavtiki; новые страницы: chisla-po-summe-i-raznosti, golovy-i-nogi, kratnoe-sravnenie, privedenie-k-edinice, proporcionalnoe-delenie, raznostnoe-sravnenie, zadachi-na-razrezy, zadachi-na-sovmestnuyu-rabotu
