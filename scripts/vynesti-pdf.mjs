@@ -67,7 +67,9 @@ const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'mate
   'zadaniya-na-leto', 'zadaniya-na-leto-posle-1-klassa', 'zadaniya-na-leto-posle-2-klassa', 'zadaniya-na-leto-posle-3-klassa', 'zadaniya-na-leto-posle-4-klassa',
   'zadaniya-po-russkomu-yazyku-1-klass', 'zadaniya-po-russkomu-yazyku-2-klass', 'zadaniya-po-russkomu-yazyku-3-klass', 'zadaniya-po-russkomu-yazyku-4-klass',
   'scenariy-23-fevralya', 'konkursy-na-23-fevralya', 'scenariy-8-marta', 'konkursy-na-8-marta', 'amurskiy-tigr', 'snezhnyy-bars', 'belyy-medved', 'zubr', 'manul', 'biografiya-tolstogo',
-  'biografiya-chehova', 'biografiya-nekrasova', 'biografiya-esenina'];
+  'biografiya-chehova', 'biografiya-nekrasova', 'biografiya-esenina',
+  'kak-narisovat-babochku', 'kak-narisovat-cvetok', 'kak-narisovat-ezhika', 'kak-narisovat-mashinu', 'kak-narisovat-rybku', 'kak-narisovat-sovu', 'podelki-na-den-kosmonavtiki',
+  'chisla-po-summe-i-raznosti', 'golovy-i-nogi', 'kratnoe-sravnenie', 'privedenie-k-edinice', 'proporcionalnoe-delenie', 'raznostnoe-sravnenie', 'zadachi-na-razrezy', 'zadachi-na-sovmestnuyu-rabotu'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;

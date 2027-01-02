@@ -92,11 +92,13 @@ export function razobratDatu(s) {
   return m ? { st: null, nov: [+m[1], mes(m[2]), +m[3]] } : null;
 }
 
+function polnyeGody(r, u) {
+  return u[2] - r[2] - (u[1] < r[1] || (u[1] === r[1] && u[0] < r[0]) ? 1 : 0);
+}
+
 /** Сколько полных лет прожил человек. */
 export function polnyhLet(w) {
-  const r = razobratDatu(w.dataRozhd).nov;
-  const u = razobratDatu(w.dataSmerti).nov;
-  return u[2] - r[2] - (u[1] < r[1] || (u[1] === r[1] && u[0] < r[0]) ? 1 : 0);
+  return polnyeGody(razobratDatu(w.dataRozhd).nov, razobratDatu(w.dataSmerti).nov);
 }
 
 /** Поиск и сортировка списка 30 писателей. */
@@ -116,10 +118,20 @@ export function filtrPisateley({ poisk = '', klass = 'vse', sortirovka = 'god' }
 export function sovremenniki(id) {
   const me = PISATELI.find((x) => x.id === id);
   if (!me) return [];
-  return PISATELI.filter((x) => x.id !== id)
-    .map((x) => ({ w: x, let: Math.min(me.umer, x.umer) - Math.max(me.rodilsya, x.rodilsya) }))
-    .filter((x) => x.let > 0)
-    .sort((a, b) => b.let - a.let);
+  // Даты по новому стилю учитывают и переход на следующий год.
+  const sravni = (a, b) => a[2] - b[2] || a[1] - b[1] || a[0] - b[0];
+  const r = razobratDatu(me.dataRozhd).nov;
+  const u = razobratDatu(me.dataSmerti).nov;
+  const list = [];
+  for (const w of PISATELI) {
+    if (w.id === id) continue;
+    const r2 = razobratDatu(w.dataRozhd).nov;
+    const u2 = razobratDatu(w.dataSmerti).nov;
+    const start = sravni(r, r2) > 0 ? r : r2;
+    const end = sravni(u, u2) < 0 ? u : u2;
+    if (sravni(start, end) <= 0) list.push({ w, let: polnyeGody(start, end) });
+  }
+  return list.sort((a, b) => b.let - a.let);
 }
 
 // ---------- Куски HTML: их ставит и сборщик страницы, и скрипт ----------
@@ -153,8 +165,8 @@ export function lentaHtml() {
 export function sovremHtml(id) {
   const me = PISATELI.find((x) => x.id === id);
   const list = sovremenniki(id);
-  return `<p><b>${esc(me.imya)}</b> (${me.rodilsya}–${me.umer}). ${sklonenie(list.length, 'Современник', 'Современника', 'Современников')} из этого списка: ${list.length}. Рядом – сколько лет они жили в одно время.</p>
-<ul>${list.map((x) => `<li>${esc(x.w.kratko)} (${x.w.rodilsya}–${x.w.umer}) – ${letSlovom(x.let)}</li>`).join('')}</ul>`;
+  return `<p><b>${esc(me.imya)}</b> (${me.rodilsya}–${me.umer}). ${sklonenie(list.length, 'Современник', 'Современника', 'Современников')} из этого списка: ${list.length}. Рядом указано, сколько полных лет они жили в одно время. Для подсчёта взяты даты из карточек по новому стилю.</p>
+<ul>${list.map((x) => `<li>${esc(x.w.kratko)} (${x.w.rodilsya}–${x.w.umer}) – ${x.let === 0 ? 'меньше года' : letSlovom(x.let)}</li>`).join('')}</ul>`;
 }
 
 /** Викторина без скрипта: вопрос, варианты и ответ под раскрывающейся строкой. */

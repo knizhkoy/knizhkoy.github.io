@@ -22,7 +22,7 @@ function questions(d,kind,part=0){
  const pool=d.questions.filter(q=>q.kind===kind),limit=kind==='gap'?12:10;let chosen=pool.slice(part*12,part*12+limit);
  if(chosen.length<10){chosen=pool.slice(0,12);if(part&&pool.length>=20)chosen=pool.slice(-12);}
  if(chosen.length<10)throw Error('Недостаточно заданий: '+d.id+' '+kind);
- return [false,true].map(answer=>{const label=names[kind]||'Впиши слово';
+ return [false,true].map(answer=>{const label=d.id==='artikli-v-angliyskom'&&kind==='gap'?'Впиши a, an, the или поставь прочерк':names[kind]||'Впиши слово';
  const p=title(answer?'Ответы: '+label.toLowerCase():label,displayName(d)+(kind==='gap'?' · часть '+(part+1):'')+' · '+(answer?'ответы':kind==='compare'||kind==='hint'?'обведи ответ':'запиши ответ'),true);
  const height=237/chosen.length;const rnd=rndPosev(42+part);
  chosen.forEach((q,i)=>{const top=41+i*height;const prompt=String(q.prompt);block(p,(i+1)+')',12,top+5.5,13,5.3,C,true);const rr=block(p,prompt,29,top+5.5,169,4.8,C);

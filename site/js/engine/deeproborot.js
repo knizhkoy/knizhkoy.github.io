@@ -37,7 +37,7 @@ export function pokaz(r) {
   const part=`<span class="deeproborot-line">${underline}</span>`;
   const dependents=[r.prefix,dep].filter(Boolean).map(s=>'«'+s+'»').join(' и ');
   return `<div class="deeproborot-sentence">${[marked(r.left),part,marked(r.right)].filter(Boolean).join(comma)}.</div>
-    <div>От глагола «${verb}» задаём вопрос «${question}». Деепричастие <b>${ger}</b> (${inf}, ${vid} вид). Зависимые слова – ${dependents}.</div>
+    <div>От глагола «${verb}» задаём вопрос «${question}». Деепричастие <b>${ger}</b> (${inf}, ${vid} вид). ${!r.prefix && !dep.includes(' ') ? 'Зависимое слово' : 'Зависимые слова'} – ${dependents}.</div>
     <div><b>Кто делает оба действия?</b> ${cap(who)}. Проверка двумя глаголами – «${who} ${r.action}» и «${who} ${verb}».</div>
     <div>${why}</div>`;
 }
