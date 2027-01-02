@@ -315,11 +315,15 @@ def vernut(k):
     git('clean', '-qfd', '-e', 'node_modules')
 
 
-def svoi_shagi(nov, proshli):
-    """Шаги «proverka» из карточек новых страниц – те же, что в конце остановили бы весь выпуск. Не прошёл – ждёт одна страница"""
+def svoi_shagi(nov, pravl, proshli):
+    """Шаги «proverka» новых страниц и проверки сайта, где названа правленая страница, – те же, что в конце остановили бы весь выпуск. Не прошёл – ждёт одна страница"""
     spec = (KN / 'e2e/site.spec.js').read_text('utf-8')
     imena = {m[1].replace("\\'", "'"): m[2] for m in re.finditer(rf"test\('(школьная страница: (?:[^'\\\n]|\\.)*)', async[^\n]*\n  await page\.goto\('shablony/({SLUG})/'", spec)}
-    zhdut = {n: p for n, p in imena.items() if p in nov and f'~{p}' not in proshli}
+    zhdut = {n: {p} for n, p in imena.items() if p in nov and f'~{p}' not in proshli}
+    for m in re.finditer(r"^test\('((?:[^'\\\n]|\\.)*)', async.*?^\}\);", spec, re.M | re.S):
+        if strany := {p for p in re.findall(rf'shablony/({SLUG})/', m[0]) if p in pravl}:
+            if any(f'~{p}' not in proshli for p in strany):
+                zhdut[m[1].replace("\\'", "'")] = strany
     if not zhdut:
         return
     o = zapusk([NODE, 'node_modules/@playwright/test/cli.js', 'test', '--reporter=json', '-g', '(?:' + '|'.join(map(re.escape, zhdut)) + ')$'], (0, 1), 3600, syroe=True).decode('utf-8', 'replace')
@@ -330,16 +334,19 @@ def svoi_shagi(nov, proshli):
         for x in s.get('specs', []):
             if not x['ok'] and x['title'] in zhdut:
                 e = next((r['error'].get('message', '') for z in x['tests'] for r in z['results'] if r.get('error')), 'не прошла')
-                plohie[zhdut[x['title']]] = re.sub(r'\s+', ' ', re.sub(r'\x1b\[[0-9;]*m', '', e))[:330]
+                e = re.sub(r'\s+', ' ', re.sub(r'\x1b\[[0-9;]*m', '', e))[:330]
+                vse = zhdut[x['title']]
+                for p in {p for p in vse if f'shablony/{p}/' in e} or vse:
+                    plohie[p] = (f'проверка сайта «{x["title"]}»: ' if p in pravl else '') + e
         for x in s.get('suites', []):
             obhod(x)
     for s in otchet['suites']:
         obhod(s)
     if not plohie and (otchet.get('errors') or not otchet['stats']['expected']):
         raise RuntimeError(f"проверки новых страниц не запустились: {str(otchet.get('errors'))[:800]}")
-    proshli.update(f'~{p}' for p in zhdut.values() if p not in plohie)
+    proshli.update(f'~{p}' for s in zhdut.values() for p in s if p not in plohie)
     if plohie:
-        raise Otkaz('шаги «proverka» из карточки не прошли. Текст в шаге zhdat должен дословно быть внутри указанного блока:\n' + '\n'.join(f'{p}: {e}' for p, e in sorted(plohie.items())), plohie)
+        raise Otkaz('проверки в браузере не прошли. Для шагов «proverka»: текст в шаге zhdat должен дословно быть внутри указанного блока:\n' + '\n'.join(f'{p}: {e}' for p, e in sorted(plohie.items())), plohie)
 
 
 def shagi(nov, pravl, est_pakety, proshli):
@@ -369,7 +376,7 @@ def shagi(nov, pravl, est_pakety, proshli):
     smotret = [p for p in [*nov, *[f'={p}' for p in pravl]] if p not in proshli]
     otkazy = []
     try:
-        svoi_shagi(nov, proshli)
+        svoi_shagi(nov, pravl, proshli)
     except Otkaz as e:
         otkazy.append(e)
     with ThreadPoolExecutor(4) as vse:
