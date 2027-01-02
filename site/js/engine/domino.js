@@ -32,7 +32,7 @@ export function polovina(style,n,side=0){
   if(!Number.isInteger(n)||n<0||n>6) throw new Error('Число на кости от 0 до 6.');
   const t = (value, label=value) => ({kind:'text',value:String(value),label:String(label)});
   switch(style){
-    case 'points': return {kind:'dots',value:n,label:n+' точек'};
+    case 'points': return {kind:'dots',value:n,label:n+(n===1?' точка':n>=2&&n<=4?' точки':' точек')};
     case 'digits': return t(n);
     case 'shapes': return {kind:'shape',value:n,label:['круг','квадрат','треугольник','ромб','пятиугольник','шестиугольник','овал'][n]};
     case 'colors': return {kind:'color',value:n,label:['красный','жёлтый','зелёный','синий','оранжевый','фиолетовый','коричневый'][n]};
