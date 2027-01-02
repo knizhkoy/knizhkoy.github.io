@@ -214,6 +214,21 @@ def slit(put, osnova, dot, seychas):
 
 
 # ───────── сборка
+def karta_na_mesto(put, b):
+    """importmap.json хранит карту строкой, и её вписывают в страницу прямо в кавычках. Та же самая карта – снимаем кавычки"""
+    if not put.endswith('.html') or b is None:
+        return b
+    nado = json.loads((T / 'importmap.json').read_text('utf-8'))
+
+    def snyat(m):
+        try:
+            t = json.loads(m[2])
+        except ValueError:
+            return m[0]
+        return m[1] + nado.encode() + m[3] if isinstance(t, str) and re.sub(r'\s', '', t) == re.sub(r'\s', '', nado) else m[0]
+    return re.sub(rb'(<script type="importmap">)\s*(".*?")\s*(</script>)', snyat, b, flags=re.S)
+
+
 def stil_na_mesto(put, b):
     """Всё между отметками head-extras sync-layout.js пишет заново: стиль страницы, подключённый там, пропал бы. Ставим его перед отметкой"""
     if not put.endswith('.html') or b is None:
@@ -270,7 +285,7 @@ def papka_paketa(liniya, dot, klyuch, spisok):
     shutil.rmtree(p, ignore_errors=True)
     opis = []
     for put in sorted(spisok):
-        b = fajl(dot, put)
+        b = karta_na_mesto(put, fajl(dot, put))
         f = p / put
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(b)
@@ -495,7 +510,7 @@ def vzyat_liniyu(liniya, dot, main):
                 (KN / put).unlink(missing_ok=True)
             else:
                 (KN / put).parent.mkdir(parents=True, exist_ok=True)
-                (KN / put).write_bytes(stil_na_mesto(put, b))
+                (KN / put).write_bytes(stil_na_mesto(put, karta_na_mesto(put, b)))
         pravl = sorted(g for g in godnye if g and (KN / f'site/shablony/{g}/index.html').is_file())
         # Листы страниц, вышедших через линии, лежат в main; программа сборки ждёт их рядом с остальными
         if (KN / 'pdf').is_dir():
