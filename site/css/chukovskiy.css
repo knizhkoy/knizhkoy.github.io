@@ -1,0 +1,65 @@
+
+#chukovskiy .chukovskiy-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#chukovskiy .chukovskiy-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#chukovskiy button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#chukovskiy .chukovskiy-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#chukovskiy .chukovskiy-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#chukovskiy .chukovskiy-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#chukovskiy .chukovskiy-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#chukovskiy .chukovskiy-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#chukovskiy .chukovskiy-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#chukovskiy .chukovskiy-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#chukovskiy textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#chukovskiy [hidden] {display:none !important;}
+#chukovskiy .chukovskiy-question p[data-vopros] {font-weight:700;}
+#chukovskiy .chukovskiy-question details {margin-top:10px;}
+.article details.chukovskiy-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#chukovskiy .chukovskiy-answer:not([open]) > :not(summary) {display:none;}
+#chukovskiy #chukovskiy-reset, #chukovskiy #chukovskiy-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#chukovskiy .chukovskiy-reading .btn {min-height:44px;}
+#chukovskiy .sk-shirokaya {overflow:auto;max-width:100%;}
+#chukovskiy .sk-shirokaya table {min-width:520px;word-break:normal;}
+#chukovskiy ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#chukovskiy ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#chukovskiy ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#chukovskiy ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#chukovskiy .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#chukovskiy .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#chukovskiy .sk-shirokaya table td {overflow-wrap:break-word;}
+.chukovskiy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#chukovskiy ul.pics.tituly li a span, #chukovskiy ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#chukovskiy .chukovskiy-cards, #chukovskiy .chukovskiy-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#chukovskiy .chukovskiy-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#chukovskiy details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#chukovskiy .chukovskiy-diagram, #chukovskiy .chukovskiy-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#chukovskiy ul.pics.tituly li {flex-basis:130px;}
+#chukovskiy ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#chukovskiy .chukovskiy-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#chukovskiy .chukovskiy-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#chukovskiy-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#chukovskiy #chukovskiy-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#chukovskiy .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#chukovskiy .symbols svg {vertical-align:middle;max-width:100%;}
+#chukovskiy .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#chukovskiy .chukovskiy-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#chukovskiy .chukovskiy-river th, #chukovskiy .chukovskiy-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#chukovskiy .chukovskiy-river tr > :first-child {width:16%;}
+#chukovskiy .chukovskiy-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#chukovskiy .chukovskiy-river table, #chukovskiy .chukovskiy-river tbody, #chukovskiy .chukovskiy-river tr {display:block;width:100%;box-sizing:border-box;}
+#chukovskiy .chukovskiy-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#chukovskiy .chukovskiy-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#chukovskiy .chukovskiy-river th, #chukovskiy .chukovskiy-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#chukovskiy .chukovskiy-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#chukovskiy .chukovskiy-river tr > :first-child {width:100%;}
+}
+
+#chukovskiy .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#chukovskiy .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#chukovskiy .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#chukovskiy .educ-samples p {overflow-wrap:break-word;}

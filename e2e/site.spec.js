@@ -9340,6 +9340,2350 @@ test('школьная страница: пропорциональное дел
   await expect(page.locator('#resheniya').first()).toContainText('Скрыть решения');
 });
 
+test('школьная страница: река амур – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/reka-amur/'); await expect(page.locator('#amur')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о реке Амуре: 2, 3 и 4 класс');
+  await page.locator('#amur-assemble').first().click();
+  await expect(page.locator('#amur-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: антитеза в литературе', async ({ page }) => {
+  await page.goto('shablony/antiteza-v-literature/'); await expect(page.locator('#antiteza')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#antiteza').first()).toContainText('Кратко');
+  await page.locator('#antiteza-reset').first().click();
+  await expect(page.locator('#antiteza-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: астероиды', async ({ page }) => {
+  await page.goto('shablony/asteroidy/'); await expect(page.locator('#asteroidy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое астероиды');
+  await page.locator('#asteroidy-tfreset').first().click();
+  await expect(page.locator('#asteroidy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#asteroidy-reset').first().click();
+  await expect(page.locator('#asteroidy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: атмосферное давление', async ({ page }) => {
+  await page.goto('shablony/atmosfernoe-davlenie/'); await expect(page.locator('#atmosdavlenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое атмосферное давление');
+  await page.locator('#atmosdavlenie-tfreset').first().click();
+  await expect(page.locator('#atmosdavlenie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#atmosdavlenie-reset').first().click();
+  await expect(page.locator('#atmosdavlenie-score').first()).toContainText('Отвечено:');
+  await page.locator('#atmosdavlenie-inputreset').first().click();
+  await expect(page.locator('#atmosdavlenie-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: атмосферные осадки', async ({ page }) => {
+  await page.goto('shablony/atmosfernye-osadki/'); await expect(page.locator('#atmososadki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое атмосферные осадки');
+  await page.locator('#atmososadki-tfreset').first().click();
+  await expect(page.locator('#atmososadki-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#atmososadki-reset').first().click();
+  await expect(page.locator('#atmososadki-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: иван айвазовский – 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-ayvazovskogo/'); await expect(page.locator('#ayvazovskiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#ayvazovskiy').first()).toContainText('Краткое');
+  await page.locator('#ayvazovskiy-reset').first().click();
+  await expect(page.locator('#ayvazovskiy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: как определить азимут', async ({ page }) => {
+  await page.goto('shablony/kak-opredelit-azimut/'); await expect(page.locator('#azimut')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#azimut').first()).toContainText('Кратко');
+  await page.locator('#azimut-reset').first().click();
+  await expect(page.locator('#azimut-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: бах: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-baha/'); await expect(page.locator('#bah')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bah').first()).toContainText('Бах');
+  await page.locator('#bah-assemble').first().click();
+  await expect(page.locator('#bah-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: биография барто', async ({ page }) => {
+  await page.goto('shablony/biografiya-barto/'); await expect(page.locator('#barto')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Агнии Барто');
+  await page.locator('#barto-tfreset').first().click();
+  await expect(page.locator('#barto-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#barto-reset').first().click();
+  await expect(page.locator('#barto-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: венерин башмачок – красная книга', async ({ page }) => {
+  await page.goto('shablony/venerin-bashmachok/'); await expect(page.locator('#bashmachok')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bashmachok').first()).toContainText('Венерин башмачок настоящий');
+  await page.locator('#bashmachok-assemble').first().click();
+  await expect(page.locator('#bashmachok-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: озеро байкал – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/ozero-baykal/'); await expect(page.locator('#baykal')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о Байкале: 2, 3 и 4 класс');
+  await page.locator('#baykal-assemble').first().click();
+  await expect(page.locator('#baykal-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: бажов: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-bazhova/'); await expect(page.locator('#bazhov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bazhov').first()).toContainText('Бажов');
+  await page.locator('#bazhov-assemble').first().click();
+  await expect(page.locator('#bazhov-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: берёза повислая', async ({ page }) => {
+  await page.goto('shablony/bereza-povislaya/'); await expect(page.locator('#berezapovislaya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о берёзе повислой');
+  await page.locator('#berezapovislaya-tfreset').first().click();
+  await expect(page.locator('#berezapovislaya-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#berezapovislaya-reset').first().click();
+  await expect(page.locator('#berezapovislaya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: витус беринг – 5 класс', async ({ page }) => {
+  await page.goto('shablony/vitus-bering/'); await expect(page.locator('#bering')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bering').first()).toContainText('Краткое');
+  await page.locator('#bering-reset').first().click();
+  await expect(page.locator('#bering-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: бетховен: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-bethovena/'); await expect(page.locator('#bethoven')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bethoven').first()).toContainText('Бетховен');
+  await page.locator('#bethoven-assemble').first().click();
+  await expect(page.locator('#bethoven-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: бианки: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-bianki/'); await expect(page.locator('#bianki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bianki').first()).toContainText('Бианки');
+  await page.locator('#bianki-assemble').first().click();
+  await expect(page.locator('#bianki-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: биография блока кратко', async ({ page }) => {
+  await page.goto('shablony/biografiya-bloka/'); await expect(page.locator('#blok')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#blok').first()).toContainText('Блок');
+  await page.locator('#blok-assemble').first().click();
+  await expect(page.locator('#blok-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: богородская игрушка', async ({ page }) => {
+  await page.goto('shablony/bogorodskaya-igrushka/'); await expect(page.locator('#bogorod')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сообщение о богородской игрушке');
+  await page.locator('#bogorod-tfreset').first().click();
+  await expect(page.locator('#bogorod-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#bogorod-reset').first().click();
+  await expect(page.locator('#bogorod-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография брюллова', async ({ page }) => {
+  await page.goto('shablony/biografiya-bryullova/'); await expect(page.locator('#bryullov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Карла Брюллова');
+  await page.locator('#bryullov-tfreset').first().click();
+  await expect(page.locator('#bryullov-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#bryullov-reset').first().click();
+  await expect(page.locator('#bryullov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: поделки из бумаги для детей', async ({ page }) => {
+  await page.goto('shablony/podelki-iz-bumagi-dlya-detey/'); await expect(page.locator('#bumagadeti')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#bumagadeti-status').first()).toContainText('Пять поделок из бумаги');
+});
+
+test('школьная страница: иван бунин', async ({ page }) => {
+  await page.goto('shablony/biografiya-bunina/'); await expect(page.locator('#bunin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Ивана Бунина');
+  await page.locator('#bunin-tfreset').first().click();
+  await expect(page.locator('#bunin-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#bunin-reset').first().click();
+  await expect(page.locator('#bunin-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: каспийское море – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/kaspiyskoe-more/'); await expect(page.locator('#caspiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#caspiy').first()).toContainText('Каспийское море');
+  await page.locator('#caspiy-assemble').first().click();
+  await expect(page.locator('#caspiy-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: цена, количество, стоимость', async ({ page }) => {
+  await page.goto('shablony/cena-kolichestvo-stoimost/'); await expect(page.locator('#cena3')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#cena3-seriya-1').first()).toContainText('Одна покупка');
+  await page.locator('#cena3-1-1').first().fill('64');
+  await page.locator('[data-task="1"] [data-check]').first().click();
+  await expect(page.locator('[data-task="1"] .cena3-feedback').first()).toContainText('Всё верно!');
+  await page.locator('#cena3-series').first().selectOption('5');
+  await expect(page.locator('#cena3-seriya-5').first()).toContainText('Одинаковая цена');
+});
+
+test('школьная страница: чайковский: биография для детей', async ({ page }) => {
+  await page.goto('shablony/chaykovskiy-dlya-detey/'); await expect(page.locator('#chaykovskiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#chaykovskiy').first()).toContainText('Чайковский');
+  await page.locator('#chaykovskiy-assemble').first().click();
+  await expect(page.locator('#chaykovskiy-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: чёрное море – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/chernoe-more/'); await expect(page.locator('#chernoe')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#chernoe').first()).toContainText('Чёрное море');
+  await page.locator('#chernoe-assemble').first().click();
+  await expect(page.locator('#chernoe-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: числовые и буквенные выражения', async ({ page }) => {
+  await page.goto('shablony/chislovye-i-bukvennye-vyrazheniya/'); await expect(page.locator('#chislobukv')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое числовые и буквенные выражения');
+  await page.locator('#chislobukv-tfreset').first().click();
+  await expect(page.locator('#chislobukv-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#chislobukv-reset').first().click();
+  await expect(page.locator('#chislobukv-score').first()).toContainText('Отвечено:');
+  await page.locator('#chislobukv-inputreset').first().click();
+  await expect(page.locator('#chislobukv-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: числовой луч', async ({ page }) => {
+  await page.goto('shablony/chislovoy-luch/'); await expect(page.locator('#chislovoyluch')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как читать числовой луч');
+  await page.locator('#chislovoyluch-tfreset').first().click();
+  await expect(page.locator('#chislovoyluch-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#chislovoyluch-reset').first().click();
+  await expect(page.locator('#chislovoyluch-score').first()).toContainText('Отвечено:');
+  await page.locator('#chislovoyluch-inputreset').first().click();
+  await expect(page.locator('#chislovoyluch-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография чуковского', async ({ page }) => {
+  await page.goto('shablony/biografiya-chukovskogo/'); await expect(page.locator('#chukovskiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Корнея Чуковского');
+  await page.locator('#chukovskiy-tfreset').first().click();
+  await expect(page.locator('#chukovskiy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#chukovskiy-reset').first().click();
+  await expect(page.locator('#chukovskiy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: деление дробей', async ({ page }) => {
+  await page.goto('shablony/delenie-drobey/'); await expect(page.locator('#deleniedrobey')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как делить дроби');
+  await page.locator('#deleniedrobey-tfreset').first().click();
+  await expect(page.locator('#deleniedrobey-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#deleniedrobey-reset').first().click();
+  await expect(page.locator('#deleniedrobey-score').first()).toContainText('Отвечено:');
+  await page.locator('#deleniedrobey-inputreset').first().click();
+  await expect(page.locator('#deleniedrobey-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: семён дежнёв – 5 класс', async ({ page }) => {
+  await page.goto('shablony/semyon-dezhnev/'); await expect(page.locator('#dezhnev')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#dezhnev').first()).toContainText('Краткое');
+  await page.locator('#dezhnev-reset').first().click();
+  await expect(page.locator('#dezhnev-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: диалектизмы', async ({ page }) => {
+  await page.goto('shablony/dialektizmy/'); await expect(page.locator('#dialektizmy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое диалектизмы');
+  await page.locator('#dialektizmy-tfreset').first().click();
+  await expect(page.locator('#dialektizmy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#dialektizmy-reset').first().click();
+  await expect(page.locator('#dialektizmy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: диалог и монолог', async ({ page }) => {
+  await page.goto('shablony/dialog-i-monolog/'); await expect(page.locator('#dialogimonolog')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Чем отличаются диалог и монолог');
+  await page.locator('#dialogimonolog-tfreset').first().click();
+  await expect(page.locator('#dialogimonolog-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#dialogimonolog-reset').first().click();
+  await expect(page.locator('#dialogimonolog-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: доли, 3 класс', async ({ page }) => {
+  await page.goto('shablony/doli-3-klass/'); await expect(page.locator('#doli3')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#doli3 h2').first()).toContainText('Как читать и находить доли');
+  await page.locator('#doli3-q1 button[data-option="0"]').first().click();
+  await expect(page.locator('#doli3-score').first()).toContainText('Отвечено: 1 из 60. Верно: 1.');
+  await page.locator('#doli3-reset').first().click();
+  await expect(page.locator('#doli3-score').first()).toContainText('Отвечено: 0 из 60. Верно: 0.');
+});
+
+test('школьная страница: река дон – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/reka-don/'); await expect(page.locator('#don')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о реке Доне: 2, 3 и 4 класс');
+  await page.locator('#don-assemble').first().click();
+  await expect(page.locator('#don-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: дополнение в предложении', async ({ page }) => {
+  await page.goto('shablony/dopolnenie-v-predlozhenii/'); await expect(page.locator('#dopolnenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое дополнение');
+  await page.locator('#dopolnenie-tfreset').first().click();
+  await expect(page.locator('#dopolnenie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#dopolnenie-reset').first().click();
+  await expect(page.locator('#dopolnenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография достоевского кратко', async ({ page }) => {
+  await page.goto('shablony/biografiya-dostoevskogo/'); await expect(page.locator('#dostoevsky')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#dostoevsky').first()).toContainText('Достоевский');
+  await page.locator('#dostoevsky-assemble').first().click();
+  await expect(page.locator('#dostoevsky-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: драгунский: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-dragunskogo/'); await expect(page.locator('#dragunskiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#dragunskiy').first()).toContainText('Драгунский');
+  await page.locator('#dragunskiy-assemble').first().click();
+  await expect(page.locator('#dragunskiy-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: дуб черешчатый', async ({ page }) => {
+  await page.goto('shablony/dub-chereshchatyy/'); await expect(page.locator('#dubcheresh')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о дубе черешчатом');
+  await page.locator('#dubcheresh-tfreset').first().click();
+  await expect(page.locator('#dubcheresh-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#dubcheresh-reset').first().click();
+  await expect(page.locator('#dubcheresh-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: дыхание растений', async ({ page }) => {
+  await page.goto('shablony/dyhanie-rasteniy/'); await expect(page.locator('#dyhanierasteniy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как дышат растения');
+  await page.locator('#dyhanierasteniy-tfreset').first().click();
+  await expect(page.locator('#dyhanierasteniy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#dyhanierasteniy-reset').first().click();
+  await expect(page.locator('#dyhanierasteniy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: дымковская игрушка – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/dymkovskaya-igrushka/'); await expect(page.locator('#dymkovskaya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#dymkovskaya').first()).toContainText('2–3 класс');
+  await page.locator('#dymkovskaya-reset').first().click();
+  await expect(page.locator('#dymkovskaya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: единицы времени', async ({ page }) => {
+  await page.goto('shablony/edinicy-vremeni/'); await expect(page.locator('#edinicyvremeni')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как переводить единицы времени');
+  await page.locator('#edinicyvremeni-tfreset').first().click();
+  await expect(page.locator('#edinicyvremeni-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#edinicyvremeni-reset').first().click();
+  await expect(page.locator('#edinicyvremeni-score').first()).toContainText('Отвечено:');
+  await page.locator('#edinicyvremeni-inputreset').first().click();
+  await expect(page.locator('#edinicyvremeni-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: древний египет', async ({ page }) => {
+  await page.goto('shablony/drevniy-egipet/'); await expect(page.locator('#egipet')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о Древнем Египте');
+  await page.locator('#egipet-tfreset').first().click();
+  await expect(page.locator('#egipet-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#egipet-reset').first().click();
+  await expect(page.locator('#egipet-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: гора эльбрус – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/gora-elbrus/'); await expect(page.locator('#elbrus')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о горе Эльбрус: 2, 3 и 4 класс');
+  await page.locator('#elbrus-assemble').first().click();
+  await expect(page.locator('#elbrus-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: ель обыкновенная', async ({ page }) => {
+  await page.goto('shablony/el-obyknovennaya/'); await expect(page.locator('#elobykn')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о ели обыкновенной');
+  await page.locator('#elobykn-tfreset').first().click();
+  await expect(page.locator('#elobykn-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#elobykn-reset').first().click();
+  await expect(page.locator('#elobykn-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: река енисей – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/reka-enisey/'); await expect(page.locator('#enisey')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о реке Енисее: 2, 3 и 4 класс');
+  await page.locator('#enisey-assemble').first().click();
+  await expect(page.locator('#enisey-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: эпитет', async ({ page }) => {
+  await page.goto('shablony/epitet/'); await expect(page.locator('#epitet')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#epitet').first()).toContainText('Кратко');
+  await page.locator('#epitet-reset').first().click();
+  await expect(page.locator('#epitet-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография фета кратко', async ({ page }) => {
+  await page.goto('shablony/biografiya-feta/'); await expect(page.locator('#fet')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#fet').first()).toContainText('Фет');
+  await page.locator('#fet-assemble').first().click();
+  await expect(page.locator('#fet-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: февральская лазурь', async ({ page }) => {
+  await page.goto('shablony/sochinenie-po-kartine-fevralskaya-lazur/'); await expect(page.locator('#fevrlazur')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сочинение по картине «Февральская лазурь»');
+  await page.locator('#fevrlazur-tfreset').first().click();
+  await expect(page.locator('#fevrlazur-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#fevrlazur-reset').first().click();
+  await expect(page.locator('#fevrlazur-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: филимоновская игрушка – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/filimonovskaya-igrushka/'); await expect(page.locator('#filimonovskaya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#filimonovskaya').first()).toContainText('2–3 класс');
+  await page.locator('#filimonovskaya-reset').first().click();
+  await expect(page.locator('#filimonovskaya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: гагарин: биография для детей', async ({ page }) => {
+  await page.goto('shablony/gagarin-dlya-detey/'); await expect(page.locator('#gagarin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#gagarin').first()).toContainText('Гагарин');
+  await page.locator('#gagarin-assemble').first().click();
+  await expect(page.locator('#gagarin-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: всеволод гаршин', async ({ page }) => {
+  await page.goto('shablony/biografiya-garshina/'); await expect(page.locator('#garshin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Всеволода Гаршина');
+  await page.locator('#garshin-tfreset').first().click();
+  await expect(page.locator('#garshin-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#garshin-reset').first().click();
+  await expect(page.locator('#garshin-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: географическая оболочка', async ({ page }) => {
+  await page.goto('shablony/geograficheskaya-obolochka/'); await expect(page.locator('#geogobolochka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое географическая оболочка');
+  await page.locator('#geogobolochka-tfreset').first().click();
+  await expect(page.locator('#geogobolochka-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#geogobolochka-reset').first().click();
+  await expect(page.locator('#geogobolochka-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: географические координаты', async ({ page }) => {
+  await page.goto('shablony/geograficheskie-koordinaty/'); await expect(page.locator('#geokoordinaty')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#geokoordinaty').first()).toContainText('Кратко');
+  await page.locator('#geokoordinaty-reset').first().click();
+  await expect(page.locator('#geokoordinaty-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: гипербола', async ({ page }) => {
+  await page.goto('shablony/giperbola-v-literature/'); await expect(page.locator('#giperbola')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#giperbola').first()).toContainText('Кратко');
+  await page.locator('#giperbola-reset').first().click();
+  await expect(page.locator('#giperbola-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: глинка: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-glinki/'); await expect(page.locator('#glinka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#glinka').first()).toContainText('Глинка');
+  await page.locator('#glinka-assemble').first().click();
+  await expect(page.locator('#glinka-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: максим горький', async ({ page }) => {
+  await page.goto('shablony/biografiya-gorkogo/'); await expect(page.locator('#gorkiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Максима Горького');
+  await page.locator('#gorkiy-tfreset').first().click();
+  await expect(page.locator('#gorkiy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#gorkiy-reset').first().click();
+  await expect(page.locator('#gorkiy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: городецкая роспись – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/gorodeckaya-rospis/'); await expect(page.locator('#gorodeckaya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#gorodeckaya').first()).toContainText('2–3 класс');
+  await page.locator('#gorodeckaya-reset').first().click();
+  await expect(page.locator('#gorodeckaya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: характеристика городничего', async ({ page }) => {
+  await page.goto('shablony/harakteristika-gorodnichego/'); await expect(page.locator('#gorodnichiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#gorodnichiy').first()).toContainText('Кратко');
+  await page.locator('#gorodnichiy-reset').first().click();
+  await expect(page.locator('#gorodnichiy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: параллели и меридианы', async ({ page }) => {
+  await page.goto('shablony/paralleli-i-meridiany/'); await expect(page.locator('#gradusnayaset')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое параллели и меридианы');
+  await page.locator('#gradusnayaset-tfreset').first().click();
+  await expect(page.locator('#gradusnayaset-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#gradusnayaset-reset').first().click();
+  await expect(page.locator('#gradusnayaset-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: грамматические задания 2 класс', async ({ page }) => {
+  await page.goto('shablony/grammaticheskie-zadaniya-2-klass/'); await expect(page.locator('#gramzad2')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#predlozhenie').first()).toContainText('Предложение');
+  await expect(page.locator('#listy').first()).toContainText('распечатать');
+});
+
+test('школьная страница: грамматические задания 3 класс', async ({ page }) => {
+  await page.goto('shablony/grammaticheskie-zadaniya-3-klass/'); await expect(page.locator('#gramzad3')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#gramzad3-info').first()).toContainText('40 заданий');
+  await page.locator('#gramzad3-predlozhenie-1 [data-option="0"]').first().click();
+  await expect(page.locator('#gramzad3-predlozhenie-1 .gramzad3-result').first()).toContainText('Верно!');
+  await page.locator('#predlozhenie [data-reset]').first().click();
+  await expect(page.locator('#predlozhenie .gramzad3-progress').first()).toContainText('Отвечено: 0 из 5');
+});
+
+test('школьная страница: грамматические задания 4 класс', async ({ page }) => {
+  await page.goto('shablony/grammaticheskie-zadaniya-4-klass/'); await expect(page.locator('#gramzad4')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#gramzad4-start').first()).toContainText('Выберите комплект');
+  await page.locator('#gramzad4-v-1-1').first().fill('ёж ночует');
+  await page.locator('#gramzad4-b-1-1').first().click();
+  await expect(page.locator('#gramzad4-o-1-1').first()).toContainText('Верно!');
+});
+
+test('школьная страница: грамматические задания 5 класс', async ({ page }) => {
+  await page.goto('shablony/grammaticheskie-zadaniya-5-klass/'); await expect(page.locator('#gramzad5')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#gramzad5-total').first()).toContainText('Проверено: 0 из 35');
+  await page.locator('#gramzad5-1-1').first().fill('под-');
+  await page.locator('#gramzad5 [data-task=gramzad5-1-1] summary').first().click();
+  await page.locator('#gramzad5 [data-task=gramzad5-1-1] button[data-mark=yes]').first().click();
+  await expect(page.locator('#gramzad5-total').first()).toContainText('Совпало: 1');
+});
+
+test('школьная страница: древняя греция', async ({ page }) => {
+  await page.goto('shablony/drevnyaya-greciya/'); await expect(page.locator('#greciya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о Древней Греции');
+  await page.locator('#greciya-tfreset').first().click();
+  await expect(page.locator('#greciya-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#greciya-reset').first().click();
+  await expect(page.locator('#greciya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: характеристика гринёва', async ({ page }) => {
+  await page.goto('shablony/harakteristika-grineva/'); await expect(page.locator('#grinev')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#grinev').first()).toContainText('Кратко');
+  await page.locator('#grinev-reset').first().click();
+  await expect(page.locator('#grinev-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: гжельская роспись – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/gzhelskaya-rospis/'); await expect(page.locator('#gzhel')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#gzhel').first()).toContainText('2–3 класс');
+  await page.locator('#gzhel-reset').first().click();
+  await expect(page.locator('#gzhel-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: характеристика хлестакова', async ({ page }) => {
+  await page.goto('shablony/harakteristika-hlestakova/'); await expect(page.locator('#hlestakov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#hlestakov').first()).toContainText('Кратко');
+  await page.locator('#hlestakov-reset').first().click();
+  await expect(page.locator('#hlestakov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: хохломская роспись – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/hohlomskaya-rospis/'); await expect(page.locator('#hohloma')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#hohloma').first()).toContainText('2–3 класс');
+  await page.locator('#hohloma-reset').first().click();
+  await expect(page.locator('#hohloma-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: древняя индия', async ({ page }) => {
+  await page.goto('shablony/drevnyaya-indiya/'); await expect(page.locator('#indiya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о Древней Индии');
+  await page.locator('#indiya-tfreset').first().click();
+  await expect(page.locator('#indiya-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#indiya-reset').first().click();
+  await expect(page.locator('#indiya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: извержение вулкана', async ({ page }) => {
+  await page.goto('shablony/izverzhenie-vulkana/'); await expect(page.locator('#izverzhenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Почему извергаются вулканы');
+  await page.locator('#izverzhenie-tfreset').first().click();
+  await expect(page.locator('#izverzhenie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#izverzhenie-reset').first().click();
+  await expect(page.locator('#izverzhenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: калан – красная книга', async ({ page }) => {
+  await page.goto('shablony/kalan/'); await expect(page.locator('#kalan')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kalan').first()).toContainText('Калан');
+  await page.locator('#kalan-assemble').first().click();
+  await expect(page.locator('#kalan-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: каргопольская игрушка – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/kargopolskaya-igrushka/'); await expect(page.locator('#kargopolskaya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kargopolskaya').first()).toContainText('2–3 класс');
+  await page.locator('#kargopolskaya-reset').first().click();
+  await expect(page.locator('#kargopolskaya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: поделки из картона', async ({ page }) => {
+  await page.goto('shablony/podelki-iz-kartona/'); await expect(page.locator('#kartondeti')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kartondeti').first()).toContainText('шаблоны распечатать');
+});
+
+test('школьная страница: древний китай', async ({ page }) => {
+  await page.goto('shablony/drevniy-kitay/'); await expect(page.locator('#kitay')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о Древнем Китае');
+  await page.locator('#kitay-tfreset').first().click();
+  await expect(page.locator('#kitay-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#kitay-reset').first().click();
+  await expect(page.locator('#kitay-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: красная книга ленинградской области', async ({ page }) => {
+  await page.goto('shablony/krasnaya-kniga-leningradskoy-oblasti/'); await expect(page.locator('#kklenobl')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kklenobl').first()).toContainText('Красная книга Ленинградской области');
+  await page.locator('#kklenobl-assemble').first().click();
+  await expect(page.locator('#kklenobl-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: красная книга московской области', async ({ page }) => {
+  await page.goto('shablony/krasnaya-kniga-moskovskoy-oblasti/'); await expect(page.locator('#kkmosobl')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kkmosobl').first()).toContainText('Красная книга Московской области');
+  await page.locator('#kkmosobl-assemble').first().click();
+  await expect(page.locator('#kkmosobl-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: красная книга ростовской области', async ({ page }) => {
+  await page.goto('shablony/krasnaya-kniga-rostovskoy-oblasti/'); await expect(page.locator('#kkrostov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kkrostov').first()).toContainText('Красная книга Ростовской области');
+  await page.locator('#kkrostov-assemble').first().click();
+  await expect(page.locator('#kkrostov-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: красная книга свердловской области', async ({ page }) => {
+  await page.goto('shablony/krasnaya-kniga-sverdlovskoy-oblasti/'); await expect(page.locator('#kksverdl')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kksverdl').first()).toContainText('Красная книга Свердловской области');
+  await page.locator('#kksverdl-assemble').first().click();
+  await expect(page.locator('#kksverdl-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: христофор колумб – 5 класс', async ({ page }) => {
+  await page.goto('shablony/hristofor-kolumb/'); await expect(page.locator('#kolumb')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kolumb').first()).toContainText('Краткое');
+  await page.locator('#kolumb-reset').first().click();
+  await expect(page.locator('#kolumb-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: кометы', async ({ page }) => {
+  await page.goto('shablony/komety/'); await expect(page.locator('#komety')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое кометы');
+  await page.locator('#komety-tfreset').first().click();
+  await expect(page.locator('#komety-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#komety-reset').first().click();
+  await expect(page.locator('#komety-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: задания на числовой оси', async ({ page }) => {
+  await page.goto('shablony/koordinatnaya-pryamaya/'); await expect(page.locator('#koordinatpryam')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как устроена координатная прямая');
+  await page.locator('#koordinatpryam-tfreset').first().click();
+  await expect(page.locator('#koordinatpryam-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#koordinatpryam-reset').first().click();
+  await expect(page.locator('#koordinatpryam-score').first()).toContainText('Отвечено:');
+  await page.locator('#koordinatpryam-inputreset').first().click();
+  await expect(page.locator('#koordinatpryam-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография крамского', async ({ page }) => {
+  await page.goto('shablony/biografiya-kramskogo/'); await expect(page.locator('#kramskoy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Ивана Крамского');
+  await page.locator('#kramskoy-tfreset').first().click();
+  await expect(page.locator('#kramskoy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#kramskoy-reset').first().click();
+  await expect(page.locator('#kramskoy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: красная книга башкортостана', async ({ page }) => {
+  await page.goto('shablony/krasnaya-kniga-respubliki-bashkortostan/'); await expect(page.locator('#krasnayabash')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сообщение о Красной книге');
+  await page.locator('#krasnayabash-tfreset').first().click();
+  await expect(page.locator('#krasnayabash-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#krasnayabash-reset').first().click();
+  await expect(page.locator('#krasnayabash-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: красная книга татарстана', async ({ page }) => {
+  await page.goto('shablony/krasnaya-kniga-respubliki-tatarstan/'); await expect(page.locator('#krasnayatatar')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сообщение о Красной книге');
+  await page.locator('#krasnayatatar-tfreset').first().click();
+  await expect(page.locator('#krasnayatatar-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#krasnayatatar-reset').first().click();
+  await expect(page.locator('#krasnayatatar-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: красный волк – красная книга', async ({ page }) => {
+  await page.goto('shablony/krasnyy-volk/'); await expect(page.locator('#krasnyyvolk')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#krasnyyvolk').first()).toContainText('Красный волк');
+  await page.locator('#krasnyyvolk-assemble').first().click();
+  await expect(page.locator('#krasnyyvolk-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: круговая диаграмма', async ({ page }) => {
+  await page.goto('shablony/krugovaya-diagramma/'); await expect(page.locator('#krugdiagramma')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как читать круговую диаграмму');
+  await page.locator('#krugdiagramma-tfreset').first().click();
+  await expect(page.locator('#krugdiagramma-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#krugdiagramma-reset').first().click();
+  await expect(page.locator('#krugdiagramma-score').first()).toContainText('Отвечено:');
+  await page.locator('#krugdiagramma-inputreset').first().click();
+  await expect(page.locator('#krugdiagramma-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: круг и окружность', async ({ page }) => {
+  await page.goto('shablony/krug-i-okruzhnost/'); await expect(page.locator('#krugokruzh')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Чем круг отличается от окружности');
+  await page.locator('#krugokruzh-tfreset').first().click();
+  await expect(page.locator('#krugokruzh-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#krugokruzh-reset').first().click();
+  await expect(page.locator('#krugokruzh-score').first()).toContainText('Отвечено:');
+  await page.locator('#krugokruzh-inputreset').first().click();
+  await expect(page.locator('#krugokruzh-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: кружевница', async ({ page }) => {
+  await page.goto('shablony/sochinenie-po-kartine-kruzhevnica/'); await expect(page.locator('#kruzhevnica')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сочинение по картине «Кружевница»');
+  await page.locator('#kruzhevnica-tfreset').first().click();
+  await expect(page.locator('#kruzhevnica-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#kruzhevnica-reset').first().click();
+  await expect(page.locator('#kruzhevnica-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография куинджи', async ({ page }) => {
+  await page.goto('shablony/biografiya-kuindzhi/'); await expect(page.locator('#kuindzhi')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Архипа Куинджи');
+  await page.locator('#kuindzhi-tfreset').first().click();
+  await expect(page.locator('#kuindzhi-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#kuindzhi-reset').first().click();
+  await expect(page.locator('#kuindzhi-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография куприна кратко', async ({ page }) => {
+  await page.goto('shablony/biografiya-kuprina/'); await expect(page.locator('#kuprin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kuprin').first()).toContainText('Куприн');
+  await page.locator('#kuprin-assemble').first().click();
+  await expect(page.locator('#kuprin-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: борис кустодиев – биография 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-kustodieva/'); await expect(page.locator('#kustodiev')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#soobshchenie').first()).toContainText('Сообщение о художнике');
+  await page.locator('#kustodiev-reset').first().click();
+  await expect(page.locator('#kustodiev-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: кутузов: биография для детей', async ({ page }) => {
+  await page.goto('shablony/kutuzov-dlya-detey/'); await expect(page.locator('#kutuzov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#kutuzov').first()).toContainText('Кутузов');
+  await page.locator('#kutuzov-assemble').first().click();
+  await expect(page.locator('#kutuzov-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: ладожское озеро – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/ladozhskoe-ozero/'); await expect(page.locator('#ladoga')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#ladoga').first()).toContainText('Ладожское озеро');
+  await page.locator('#ladoga-assemble').first().click();
+  await expect(page.locator('#ladoga-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: ледники', async ({ page }) => {
+  await page.goto('shablony/ledniki/'); await expect(page.locator('#ledniki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое ледники');
+  await page.locator('#ledniki-tfreset').first().click();
+  await expect(page.locator('#ledniki-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#ledniki-reset').first().click();
+  await expect(page.locator('#ledniki-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: ледоход', async ({ page }) => {
+  await page.goto('shablony/ledohod/'); await expect(page.locator('#ledohod')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое ледоход');
+  await page.locator('#ledohod-tfreset').first().click();
+  await expect(page.locator('#ledohod-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#ledohod-reset').first().click();
+  await expect(page.locator('#ledohod-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: лексическое значение слова', async ({ page }) => {
+  await page.goto('shablony/leksicheskoe-znachenie-slova/'); await expect(page.locator('#leksznach')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое лексическое значение');
+  await page.locator('#leksznach-tfreset').first().click();
+  await expect(page.locator('#leksznach-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#leksznach-reset').first().click();
+  await expect(page.locator('#leksznach-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: река лена – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/reka-lena/'); await expect(page.locator('#lena')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о реке Лене: 2, 3 и 4 класс');
+  await page.locator('#lena-assemble').first().click();
+  await expect(page.locator('#lena-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: дальневосточный леопард – красная книга', async ({ page }) => {
+  await page.goto('shablony/dalnevostochnyy-leopard/'); await expect(page.locator('#leopard')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#leopard').first()).toContainText('Дальневосточный леопард');
+  await page.locator('#leopard-assemble').first().click();
+  await expect(page.locator('#leopard-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: жизнь леса, 4 класс', async ({ page }) => {
+  await page.goto('shablony/zhizn-lesa-4-klass/'); await expect(page.locator('#les4')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#les4').first()).toContainText('Коротко');
+  await page.locator('#les4-reset').first().click();
+  await expect(page.locator('#les4-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: исаак ильич левитан – 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-levitana/'); await expect(page.locator('#levitan')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#levitan').first()).toContainText('Краткое');
+  await page.locator('#levitan-reset').first().click();
+  await expect(page.locator('#levitan-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: лотос орехоносный – красная книга', async ({ page }) => {
+  await page.goto('shablony/lotos-orehonosnyy/'); await expect(page.locator('#lotos')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#lotos').first()).toContainText('Лотос орехоносный');
+  await page.locator('#lotos-assemble').first().click();
+  await expect(page.locator('#lotos-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: жизнь луга, 4 класс', async ({ page }) => {
+  await page.goto('shablony/zhizn-luga-4-klass/'); await expect(page.locator('#lug4')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#lug4').first()).toContainText('Коротко');
+  await page.locator('#lug4-reset').first().click();
+  await expect(page.locator('#lug4-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: луна – спутник земли – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/luna-sputnik-zemli/'); await expect(page.locator('#luna')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#luna').first()).toContainText('2–3 класс');
+  await page.locator('#luna-reset').first().click();
+  await expect(page.locator('#luna-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: фернан магеллан – 5 класс', async ({ page }) => {
+  await page.goto('shablony/fernan-magellan/'); await expect(page.locator('#magellan')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#magellan').first()).toContainText('Краткое');
+  await page.locator('#magellan-reset').first().click();
+  await expect(page.locator('#magellan-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: марс – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/planeta-mars/'); await expect(page.locator('#mars')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mars').first()).toContainText('2–3 класс');
+  await page.locator('#mars-reset').first().click();
+  await expect(page.locator('#mars-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография маршака', async ({ page }) => {
+  await page.goto('shablony/biografiya-marshaka/'); await expect(page.locator('#marshak')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Самуила Маршака');
+  await page.locator('#marshak-tfreset').first().click();
+  await expect(page.locator('#marshak-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#marshak-reset').first().click();
+  await expect(page.locator('#marshak-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сценарий масленицы для детей', async ({ page }) => {
+  await page.goto('shablony/scenariy-maslenicy/'); await expect(page.locator('#maslenica')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#maslenica-status').first()).toContainText('2 сценария');
+  await page.locator('#maslenica-choice').first().selectOption('school');
+  await expect(page.locator('#maslenica-status').first()).toContainText('1 сценарий');
+});
+
+test('школьная страница: масштаб карты', async ({ page }) => {
+  await page.goto('shablony/masshtab-karty/'); await expect(page.locator('#masshtab')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#masshtab').first()).toContainText('Кратко');
+  await page.locator('#masshtab-reset').first().click();
+  await expect(page.locator('#masshtab-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: устный счёт по математике, 1 класс', async ({ page }) => {
+  await page.goto('shablony/matematicheskiy-diktant-1-klass/'); await expect(page.locator('#matdikt1')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#matdikt1 h2').first()).toContainText('Выберите математический диктант');
+  await page.locator('#seriya1 summary').first().click();
+  await expect(page.locator('#seriya1 details ol').first()).toContainText('2, 3');
+});
+
+test('школьная страница: устный счёт по математике, 2 класс', async ({ page }) => {
+  await page.goto('shablony/matematicheskiy-diktant-2-klass/'); await expect(page.locator('#matdikt2')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#diktant-1').first()).toContainText('Повторение до 20');
+  await page.locator('#matdikt2-choice').first().selectOption('3');
+  await expect(page.locator('#diktant-3').first()).toContainText('Счёт без перехода через десяток');
+});
+
+test('школьная страница: устный счёт по математике, 3 класс', async ({ page }) => {
+  await page.goto('shablony/matematicheskiy-diktant-3-klass/'); await expect(page.locator('#matdikt3')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#seriya-1').first()).toContainText('Сложение и вычитание до 100');
+  await page.locator('#matdikt3-tema').first().selectOption('5');
+  await expect(page.locator('#seriya-5').first()).toContainText('Деление с остатком');
+  await page.locator('#matdikt3-tema').first().selectOption('all');
+});
+
+test('школьная страница: устный счёт по математике, 4 класс', async ({ page }) => {
+  await page.goto('shablony/matematicheskiy-diktant-4-klass/'); await expect(page.locator('#matdikt4')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#serii').first()).toContainText('по темам');
+  await expect(page.locator('#listy').first()).toContainText('распечатать');
+});
+
+test('школьная страница: математическая сказка, 1–4 класс', async ({ page }) => {
+  await page.goto('shablony/matematicheskaya-skazka/'); await expect(page.locator('#matskazka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#skazka-1-1').first()).toContainText('Фонарики для облаков');
+  await page.locator('#matskazka-grade').first().selectOption('3');
+  await expect(page.locator('#skazka-3-2').first()).toContainText('Ковёр для лунного театра');
+});
+
+test('школьная страница: биография маяковского кратко', async ({ page }) => {
+  await page.goto('shablony/biografiya-mayakovskogo/'); await expect(page.locator('#mayakovsky')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mayakovsky').first()).toContainText('Маяковский');
+  await page.locator('#mayakovsky-assemble').first().click();
+  await expect(page.locator('#mayakovsky-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: менделеев: биография для детей', async ({ page }) => {
+  await page.goto('shablony/mendeleev-dlya-detey/'); await expect(page.locator('#mendeleevbio')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mendeleevbio').first()).toContainText('Менделеев');
+  await page.locator('#mendeleevbio-assemble').first().click();
+  await expect(page.locator('#mendeleevbio-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: меркурий – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/planeta-merkuriy/'); await expect(page.locator('#merkuriy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#merkuriy').first()).toContainText('2–3 класс');
+  await page.locator('#merkuriy-reset').first().click();
+  await expect(page.locator('#merkuriy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: метафора', async ({ page }) => {
+  await page.goto('shablony/metafora/'); await expect(page.locator('#metafora')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#metafora').first()).toContainText('Кратко');
+  await page.locator('#metafora-reset').first().click();
+  await expect(page.locator('#metafora-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: метеоры и метеориты', async ({ page }) => {
+  await page.goto('shablony/meteory-i-meteority/'); await expect(page.locator('#meteory')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Чем отличаются метеоры и метеориты');
+  await page.locator('#meteory-tfreset').first().click();
+  await expect(page.locator('#meteory-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#meteory-reset').first().click();
+  await expect(page.locator('#meteory-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: мезенская роспись – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/mezenskaya-rospis/'); await expect(page.locator('#mezenskaya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mezenskaya').first()).toContainText('2–3 класс');
+  await page.locator('#mezenskaya-reset').first().click();
+  await expect(page.locator('#mezenskaya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: микротема текста', async ({ page }) => {
+  await page.goto('shablony/mikrotema-teksta/'); await expect(page.locator('#mikrotema')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как определить микротему текста');
+  await page.locator('#mikrotema-tfreset').first().click();
+  await expect(page.locator('#mikrotema-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#mikrotema-reset').first().click();
+  await expect(page.locator('#mikrotema-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: проект «мир книг» – 4 класс', async ({ page }) => {
+  await page.goto('shablony/proekt-mir-knig-4-klass/'); await expect(page.locator('#mirknig')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#proekt-1').first()).toContainText('Мир книг: русские литературные сказки');
+  await expect(page.locator('#proekt-2').first()).toContainText('Мир книг: для чего нужны разные издания');
+});
+
+test('школьная страница: многочлены 7 класс', async ({ page }) => {
+  await page.goto('shablony/mnogochleny-7-klass/'); await expect(page.locator('#mnogochleny')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mnogochleny').first()).toContainText('Кратко');
+  await page.locator('#mnogochleny-reset').first().click();
+  await expect(page.locator('#mnogochleny-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: многоугольник', async ({ page }) => {
+  await page.goto('shablony/mnogougolnik/'); await expect(page.locator('#mnogougolnik')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое многоугольник');
+  await page.locator('#mnogougolnik-tfreset').first().click();
+  await expect(page.locator('#mnogougolnik-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#mnogougolnik-reset').first().click();
+  await expect(page.locator('#mnogougolnik-score').first()).toContainText('Отвечено:');
+  await page.locator('#mnogougolnik-inputreset').first().click();
+  await expect(page.locator('#mnogougolnik-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: многозначные слова', async ({ page }) => {
+  await page.goto('shablony/mnogoznachnye-slova/'); await expect(page.locator('#mnogoznachnye')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как понять значение многозначного слова');
+  await page.locator('#mnogoznachnye-tfreset').first().click();
+  await expect(page.locator('#mnogoznachnye-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#mnogoznachnye-reset').first().click();
+  await expect(page.locator('#mnogoznachnye-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: моцарт: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-mocarta/'); await expect(page.locator('#mocart')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mocart').first()).toContainText('Моцарт');
+  await page.locator('#mocart-assemble').first().click();
+  await expect(page.locator('#mocart-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: мода, медиана, размах', async ({ page }) => {
+  await page.goto('shablony/moda-mediana-razmah/'); await expect(page.locator('#modamediana')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как найти моду, медиану и размах');
+  await page.locator('#modamediana-tfreset').first().click();
+  await expect(page.locator('#modamediana-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#modamediana-reset').first().click();
+  await expect(page.locator('#modamediana-score').first()).toContainText('Отвечено:');
+  await page.locator('#modamediana-inputreset').first().click();
+  await expect(page.locator('#modamediana-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сочинение «моя мама», рассказ о маме', async ({ page }) => {
+  await page.goto('shablony/sochinenie-moya-mama/'); await expect(page.locator('#moyamama')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#opisanie-1').first()).toContainText('Моя мама любит рисовать');
+  await page.locator('#moyamama-grade').first().selectOption('5');
+  await expect(page.locator('#opisanie-6').first()).toContainText('Что для меня значит внимание');
+});
+
+test('школьная страница: мусоргский: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-musorgskogo/'); await expect(page.locator('#musorgsky')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#musorgsky').first()).toContainText('Мусоргский');
+  await page.locator('#musorgsky-assemble').first().click();
+  await expect(page.locator('#musorgsky-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: неологизмы', async ({ page }) => {
+  await page.goto('shablony/neologizmy/'); await expect(page.locator('#neologizmy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое неологизмы');
+  await page.locator('#neologizmy-tfreset').first().click();
+  await expect(page.locator('#neologizmy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#neologizmy-reset').first().click();
+  await expect(page.locator('#neologizmy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: нептун – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/planeta-neptun/'); await expect(page.locator('#neptun')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#neptun').first()).toContainText('2–3 класс');
+  await page.locator('#neptun-reset').first().click();
+  await expect(page.locator('#neptun-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: афанасий никитин – 5 класс', async ({ page }) => {
+  await page.goto('shablony/afanasiy-nikitin/'); await expect(page.locator('#nikitin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#nikitin').first()).toContainText('Краткое');
+  await page.locator('#nikitin-reset').first().click();
+  await expect(page.locator('#nikitin-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография носова', async ({ page }) => {
+  await page.goto('shablony/biografiya-nosova/'); await expect(page.locator('#nosov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Николая Носова');
+  await page.locator('#nosov-tfreset').first().click();
+  await expect(page.locator('#nosov-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#nosov-reset').first().click();
+  await expect(page.locator('#nosov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: приведение дробей к общему знаменателю', async ({ page }) => {
+  await page.goto('shablony/privedenie-drobey-k-obshchemu-znamenatelyu/'); await expect(page.locator('#obshchiyznam')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как привести дроби к общему знаменателю');
+  await page.locator('#obshchiyznam-tfreset').first().click();
+  await expect(page.locator('#obshchiyznam-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#obshchiyznam-reset').first().click();
+  await expect(page.locator('#obshchiyznam-score').first()).toContainText('Отвечено:');
+  await page.locator('#obshchiyznam-inputreset').first().click();
+  await expect(page.locator('#obshchiyznam-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: обстоятельство в предложении', async ({ page }) => {
+  await page.goto('shablony/obstoyatelstvo-v-predlozhenii/'); await expect(page.locator('#obstoyatelstvo')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое обстоятельство');
+  await page.locator('#obstoyatelstvo-tfreset').first().click();
+  await expect(page.locator('#obstoyatelstvo-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#obstoyatelstvo-reset').first().click();
+  await expect(page.locator('#obstoyatelstvo-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: одночлены, 7 класс', async ({ page }) => {
+  await page.goto('shablony/odnochleny-7-klass/'); await expect(page.locator('#odnochleny')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#odnochleny').first()).toContainText('Кратко');
+  await page.locator('#odnochleny-reset').first().click();
+  await expect(page.locator('#odnochleny-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: река ока – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/reka-oka/'); await expect(page.locator('#oka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о реке Оке: 2, 3 и 4 класс');
+  await page.locator('#oka-assemble').first().click();
+  await expect(page.locator('#oka-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: океанические течения', async ({ page }) => {
+  await page.goto('shablony/okeanicheskie-techeniya/'); await expect(page.locator('#okeantech')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое океанические течения');
+  await page.locator('#okeantech-tfreset').first().click();
+  await expect(page.locator('#okeantech-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#okeantech-reset').first().click();
+  await expect(page.locator('#okeantech-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: олицетворение', async ({ page }) => {
+  await page.goto('shablony/olicetvorenie/'); await expect(page.locator('#olicetvorenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#olicetvorenie').first()).toContainText('Кратко');
+  await page.locator('#olicetvorenie-reset').first().click();
+  await expect(page.locator('#olicetvorenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: описание весны для 1–5 класса', async ({ page }) => {
+  await page.goto('shablony/opisanie-vesny/'); await expect(page.locator('#opisanievesny')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#opisanie-1').first()).toContainText('Весна во дворе');
+  await page.locator('#opisanievesny-grade').first().selectOption('5');
+  await expect(page.locator('#opisanie-6').first()).toContainText('Весеннее утро у реки');
+});
+
+test('школьная страница: описание зимы для 1–5 класса', async ({ page }) => {
+  await page.goto('shablony/opisanie-zimy/'); await expect(page.locator('#opisaniezimy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#opisanie-1').first()).toContainText('Солнечный зимний день');
+  await page.locator('#opisaniezimy-grade').first().selectOption('5');
+  await expect(page.locator('#opisanie-6').first()).toContainText('Зимние сумерки в городе');
+});
+
+test('школьная страница: определение в предложении', async ({ page }) => {
+  await page.goto('shablony/opredelenie/'); await expect(page.locator('#opredelenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Правило и примеры');
+  await page.locator('#opredelenie-tfreset').first().click();
+  await expect(page.locator('#opredelenie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#opredelenie-reset').first().click();
+  await expect(page.locator('#opredelenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: опыление растений', async ({ page }) => {
+  await page.goto('shablony/opylenie-rasteniy/'); await expect(page.locator('#opylenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое опыление');
+  await page.locator('#opylenie-tfreset').first().click();
+  await expect(page.locator('#opylenie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#opylenie-reset').first().click();
+  await expect(page.locator('#opylenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография островского кратко', async ({ page }) => {
+  await page.goto('shablony/biografiya-ostrovskogo/'); await expect(page.locator('#ostrovsky')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#ostrovsky').first()).toContainText('Островский');
+  await page.locator('#ostrovsky-assemble').first().click();
+  await expect(page.locator('#ostrovsky-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: паустовский: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-paustovskogo/'); await expect(page.locator('#paustovskiy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#paustovskiy').first()).toContainText('Паустовский');
+  await page.locator('#paustovskiy-assemble').first().click();
+  await expect(page.locator('#paustovskiy-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: розовый пеликан – красная книга', async ({ page }) => {
+  await page.goto('shablony/rozovyy-pelikan/'); await expect(page.locator('#pelikan')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pelikan').first()).toContainText('Розовый пеликан');
+  await page.locator('#pelikan-assemble').first().click();
+  await expect(page.locator('#pelikan-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: переместительное свойство', async ({ page }) => {
+  await page.goto('shablony/peremestitelnoe-svoystvo/'); await expect(page.locator('#peremest')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Переместительное свойство сложения и умножения');
+  await page.locator('#peremest-tfreset').first().click();
+  await expect(page.locator('#peremest-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#peremest-reset').first().click();
+  await expect(page.locator('#peremest-score').first()).toContainText('Отвечено:');
+  await page.locator('#peremest-inputreset').first().click();
+  await expect(page.locator('#peremest-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: перенос слов, 1–2 класс', async ({ page }) => {
+  await page.goto('shablony/perenos-slov/'); await expect(page.locator('#perenos')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#perenos-1').first()).toContainText('Простые переносы');
+  await page.locator('#perenos-choice').first().selectOption('3');
+  await expect(page.locator('#perenos-3').first()).toContainText('Слова с й');
+});
+
+test('школьная страница: первый снег', async ({ page }) => {
+  await page.goto('shablony/sochinenie-po-kartine-pervyy-sneg/'); await expect(page.locator('#pervyysneg')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сочинение по картине «Первый снег»');
+  await page.locator('#pervyysneg-tfreset').first().click();
+  await expect(page.locator('#pervyysneg-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#pervyysneg-reset').first().click();
+  await expect(page.locator('#pervyysneg-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: пион тонколистный – красная книга', async ({ page }) => {
+  await page.goto('shablony/pion-tonkolistnyy/'); await expect(page.locator('#pion')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pion').first()).toContainText('Пион тонколистный');
+  await page.locator('#pion-assemble').first().click();
+  await expect(page.locator('#pion-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: земля – сообщения для школы', async ({ page }) => {
+  await page.goto('shablony/planeta-zemlya/'); await expect(page.locator('#planetazemlya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сообщение о планете Земля');
+  await page.locator('#planetazemlya-tfreset').first().click();
+  await expect(page.locator('#planetazemlya-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#planetazemlya-reset').first().click();
+  await expect(page.locator('#planetazemlya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: план местности', async ({ page }) => {
+  await page.goto('shablony/plan-mestnosti-5-klass/'); await expect(page.locator('#planmestnosti')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#planmestnosti').first()).toContainText('Кратко');
+  await page.locator('#planmestnosti-reset').first().click();
+  await expect(page.locator('#planmestnosti-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: план текста', async ({ page }) => {
+  await page.goto('shablony/plan-teksta/'); await expect(page.locator('#planteksta')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как составить план текста');
+  await page.locator('#planteksta-tfreset').first().click();
+  await expect(page.locator('#planteksta-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#planteksta-reset').first().click();
+  await expect(page.locator('#planteksta-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: почему дует ветер', async ({ page }) => {
+  await page.goto('shablony/pochemu-duet-veter/'); await expect(page.locator('#pochemuveter')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Откуда берётся ветер');
+  await page.locator('#pochemuveter-tfreset').first().click();
+  await expect(page.locator('#pochemuveter-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#pochemuveter-reset').first().click();
+  await expect(page.locator('#pochemuveter-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: поделки в детский сад своими руками', async ({ page }) => {
+  await page.goto('shablony/podelki-v-detskiy-sad/'); await expect(page.locator('#podelkisad')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#mladshie').first()).toContainText('3–4');
+  await expect(page.locator('#listy').first()).toContainText('А4');
+});
+
+test('школьная страница: приведение подобных слагаемых', async ({ page }) => {
+  await page.goto('shablony/privedenie-podobnyh-slagaemyh/'); await expect(page.locator('#podobnye')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как приводить подобные слагаемые');
+  await page.locator('#podobnye-tfreset').first().click();
+  await expect(page.locator('#podobnye-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#podobnye-reset').first().click();
+  await expect(page.locator('#podobnye-score').first()).toContainText('Отвечено:');
+  await page.locator('#podobnye-inputreset').first().click();
+  await expect(page.locator('#podobnye-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: подземные воды', async ({ page }) => {
+  await page.goto('shablony/podzemnye-vody/'); await expect(page.locator('#podzemvody')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как образуются подземные воды');
+  await page.locator('#podzemvody-tfreset').first().click();
+  await expect(page.locator('#podzemvody-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#podzemvody-reset').first().click();
+  await expect(page.locator('#podzemvody-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: погода и климат', async ({ page }) => {
+  await page.goto('shablony/pogoda-i-klimat/'); await expect(page.locator('#pogodaklimat')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Чем погода отличается от климата');
+  await page.locator('#pogodaklimat-tfreset').first().click();
+  await expect(page.locator('#pogodaklimat-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#pogodaklimat-reset').first().click();
+  await expect(page.locator('#pogodaklimat-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: василий поленов – биография 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-polenova/'); await expect(page.locator('#polenov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#soobshchenie').first()).toContainText('Сообщение о художнике');
+  await page.locator('#polenov-reset').first().click();
+  await expect(page.locator('#polenov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: половодье', async ({ page }) => {
+  await page.goto('shablony/polovode/'); await expect(page.locator('#polovode')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое половодье');
+  await page.locator('#polovode-tfreset').first().click();
+  await expect(page.locator('#polovode-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#polovode-reset').first().click();
+  await expect(page.locator('#polovode-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: пояса освещённости', async ({ page }) => {
+  await page.goto('shablony/poyasa-osveshchennosti/'); await expect(page.locator('#poyasaosvesh')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое пояса освещённости');
+  await page.locator('#poyasaosvesh-tfreset').first().click();
+  await expect(page.locator('#poyasaosvesh-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#poyasaosvesh-reset').first().click();
+  await expect(page.locator('#poyasaosvesh-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: имена прилагательные в загадках, 3 класс', async ({ page }) => {
+  await page.goto('shablony/proekt-imena-prilagatelnye-v-zagadkah/'); await expect(page.locator('#prilagzagadki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#zagadki').first()).toContainText('16 загадок');
+  await expect(page.locator('#listy').first()).toContainText('Рабочие листы');
+});
+
+test('школьная страница: приливы и отливы', async ({ page }) => {
+  await page.goto('shablony/prilivy-i-otlivy/'); await expect(page.locator('#prilivy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Почему бывают приливы и отливы');
+  await page.locator('#prilivy-tfreset').first().click();
+  await expect(page.locator('#prilivy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#prilivy-reset').first().click();
+  await expect(page.locator('#prilivy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: пришвин: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-prishvina/'); await expect(page.locator('#prishvin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#prishvin').first()).toContainText('Пришвин');
+  await page.locator('#prishvin-assemble').first().click();
+  await expect(page.locator('#prishvin-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: признаки весны', async ({ page }) => {
+  await page.goto('shablony/priznaki-vesny/'); await expect(page.locator('#priznakivesny')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Какие бывают признаки весны');
+  await page.locator('#priznakivesny-tfreset').first().click();
+  await expect(page.locator('#priznakivesny-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#priznakivesny-reset').first().click();
+  await expect(page.locator('#priznakivesny-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: признаки зимы', async ({ page }) => {
+  await page.goto('shablony/priznaki-zimy/'); await expect(page.locator('#priznakizimy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Какие бывают признаки зимы');
+  await page.locator('#priznakizimy-tfreset').first().click();
+  await expect(page.locator('#priznakizimy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#priznakizimy-reset').first().click();
+  await expect(page.locator('#priznakizimy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: профессионализмы', async ({ page }) => {
+  await page.goto('shablony/professionalizmy/'); await expect(page.locator('#professionalizmy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое профессионализмы');
+  await page.locator('#professionalizmy-tfreset').first().click();
+  await expect(page.locator('#professionalizmy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#professionalizmy-reset').first().click();
+  await expect(page.locator('#professionalizmy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: прокофьев: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-prokofeva/'); await expect(page.locator('#prokofiev')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#prokofiev').first()).toContainText('Прокофьев');
+  await page.locator('#prokofiev-assemble').first().click();
+  await expect(page.locator('#prokofiev-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: прямая и обратная пропорциональность', async ({ page }) => {
+  await page.goto('shablony/pryamaya-i-obratnaya-proporcionalnost/'); await expect(page.locator('#proporcvd')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как различать прямую и обратную пропорциональность');
+  await page.locator('#proporcvd-tfreset').first().click();
+  await expect(page.locator('#proporcvd-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#proporcvd-reset').first().click();
+  await expect(page.locator('#proporcvd-score').first()).toContainText('Отвечено:');
+  await page.locator('#proporcvd-inputreset').first().click();
+  await expect(page.locator('#proporcvd-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: прорастание семян', async ({ page }) => {
+  await page.goto('shablony/prorastanie-semyan/'); await expect(page.locator('#prorastsemyan')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Какие условия нужны для прорастания семян');
+  await page.locator('#prorastsemyan-tfreset').first().click();
+  await expect(page.locator('#prorastsemyan-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#prorastsemyan-reset').first().click();
+  await expect(page.locator('#prorastsemyan-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: прямая, луч и отрезок', async ({ page }) => {
+  await page.goto('shablony/pryamaya-luch-otrezok/'); await expect(page.locator('#pryamayaluch')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Чем отличаются прямая, луч и отрезок');
+  await page.locator('#pryamayaluch-tfreset').first().click();
+  await expect(page.locator('#pryamayaluch-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#pryamayaluch-reset').first().click();
+  await expect(page.locator('#pryamayaluch-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: прямое и переносное значение слова', async ({ page }) => {
+  await page.goto('shablony/pryamoe-i-perenosnoe-znachenie-slova/'); await expect(page.locator('#pryamoeznach')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как различать прямое и переносное значение');
+  await page.locator('#pryamoeznach-tfreset').first().click();
+  await expect(page.locator('#pryamoeznach-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#pryamoeznach-reset').first().click();
+  await expect(page.locator('#pryamoeznach-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: рациональные числа', async ({ page }) => {
+  await page.goto('shablony/racionalnye-chisla/'); await expect(page.locator('#racionalnye')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое рациональные числа');
+  await page.locator('#racionalnye-tfreset').first().click();
+  await expect(page.locator('#racionalnye-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#racionalnye-reset').first().click();
+  await expect(page.locator('#racionalnye-score').first()).toContainText('Отвечено:');
+  await page.locator('#racionalnye-inputreset').first().click();
+  await expect(page.locator('#racionalnye-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: рахманинов: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-rahmaninova/'); await expect(page.locator('#rahmaninov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rahmaninov').first()).toContainText('Рахманинов');
+  await page.locator('#rahmaninov-assemble').first().click();
+  await expect(page.locator('#rahmaninov-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: распределительное свойство умножения', async ({ page }) => {
+  await page.goto('shablony/raspredelitelnoe-svoystvo-umnozheniya/'); await expect(page.locator('#raspredel')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Распределительное свойство умножения');
+  await page.locator('#raspredel-tfreset').first().click();
+  await expect(page.locator('#raspredel-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#raspredel-reset').first().click();
+  await expect(page.locator('#raspredel-score').first()).toContainText('Отвечено:');
+  await page.locator('#raspredel-inputreset').first().click();
+  await expect(page.locator('#raspredel-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: растения зимой', async ({ page }) => {
+  await page.goto('shablony/rasteniya-zimoy/'); await expect(page.locator('#rastenzimoy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как растения зимуют');
+  await page.locator('#rastenzimoy-tfreset').first().click();
+  await expect(page.locator('#rastenzimoy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#rastenzimoy-reset').first().click();
+  await expect(page.locator('#rastenzimoy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: свойства равенств', async ({ page }) => {
+  await page.goto('shablony/svoystva-ravenstv/'); await expect(page.locator('#ravensvo')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Основные свойства равенств');
+  await page.locator('#ravensvo-tfreset').first().click();
+  await expect(page.locator('#ravensvo-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#ravensvo-reset').first().click();
+  await expect(page.locator('#ravensvo-score').first()).toContainText('Отвечено:');
+  await page.locator('#ravensvo-inputreset').first().click();
+  await expect(page.locator('#ravensvo-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: разложение многочлена на множители', async ({ page }) => {
+  await page.goto('shablony/razlozhenie-mnogochlena-na-mnozhiteli/'); await expect(page.locator('#razlozhenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#razlozhenie').first()).toContainText('Кратко');
+  await page.locator('#razlozhenie-reset').first().click();
+  await expect(page.locator('#razlozhenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: стихотворные размеры', async ({ page }) => {
+  await page.goto('shablony/stihotvornye-razmery/'); await expect(page.locator('#razmery')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#razmery').first()).toContainText('Кратко');
+  await page.locator('#razmery-reset').first().click();
+  await expect(page.locator('#razmery-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: река обь – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/reka-ob/'); await expect(page.locator('#rekaob')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о реке Оби: 2, 3 и 4 класс');
+  await page.locator('#rekaob-assemble').first().click();
+  await expect(page.locator('#rekaob-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: реки россии', async ({ page }) => {
+  await page.goto('shablony/reki-rossii/'); await expect(page.locator('#reki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое объяснение');
+  await page.locator('#reki-tfreset').first().click();
+  await expect(page.locator('#reki-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#reki-reset').first().click();
+  await expect(page.locator('#reki-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: основные формы рельефа земли', async ({ page }) => {
+  await page.goto('shablony/osnovnye-formy-relefa-zemli/'); await expect(page.locator('#relef')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое объяснение');
+  await page.locator('#relef-tfreset').first().click();
+  await expect(page.locator('#relef-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#relef-reset').first().click();
+  await expect(page.locator('#relef-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: илья ефимович репин – 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-repina/'); await expect(page.locator('#repin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#repin').first()).toContainText('Краткое');
+  await page.locator('#repin-reset').first().click();
+  await expect(page.locator('#repin-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: проект «рифма», 2 класс', async ({ page }) => {
+  await page.goto('shablony/proekt-rifma-2-klass/'); await expect(page.locator('#rifma')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rifma h2').first()).toContainText('Что такое рифма');
+  await page.locator('#rifma-q1 summary').first().click();
+  await expect(page.locator('#rifma-q1 details p').first()).toContainText('приве́т');
+});
+
+test('школьная страница: римский-корсаков: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-rimskogo-korsakova/'); await expect(page.locator('#rimsky')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rimsky').first()).toContainText('Римский-Корсаков');
+  await page.locator('#rimsky-assemble').first().click();
+  await expect(page.locator('#rimsky-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: рододендрон шлиппенбаха – красная книга', async ({ page }) => {
+  await page.goto('shablony/rododendron-shlippenbaha/'); await expect(page.locator('#rododendron')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rododendron').first()).toContainText('Рододендрон Шлиппенбаха');
+  await page.locator('#rododendron-assemble').first().click();
+  await expect(page.locator('#rododendron-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: михаил салтыков-щедрин', async ({ page }) => {
+  await page.goto('shablony/biografiya-saltykova-shchedrina/'); await expect(page.locator('#saltykov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Салтыкова-Щедрина');
+  await page.locator('#saltykov-tfreset').first().click();
+  await expect(page.locator('#saltykov-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#saltykov-reset').first().click();
+  await expect(page.locator('#saltykov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сатурн – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/planeta-saturn/'); await expect(page.locator('#saturn')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#saturn').first()).toContainText('2–3 класс');
+  await page.locator('#saturn-reset').first().click();
+  await expect(page.locator('#saturn-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: алексей саврасов – биография 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-savrasova/'); await expect(page.locator('#savrasov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#soobshchenie').first()).toContainText('Сообщение о художнике');
+  await page.locator('#savrasov-reset').first().click();
+  await expect(page.locator('#savrasov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сайгак – красная книга', async ({ page }) => {
+  await page.goto('shablony/saygak/'); await expect(page.locator('#saygak')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#saygak').first()).toContainText('Сайгак');
+  await page.locator('#saygak-assemble').first().click();
+  await expect(page.locator('#saygak-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: распространение семян', async ({ page }) => {
+  await page.goto('shablony/rasprostranenie-semyan/'); await expect(page.locator('#semenaraznos')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как распространяются семена');
+  await page.locator('#semenaraznos-tfreset').first().click();
+  await expect(page.locator('#semenaraznos-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#semenaraznos-reset').first().click();
+  await expect(page.locator('#semenaraznos-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: валентин александрович серов – 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-serova/'); await expect(page.locator('#serov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#serov').first()).toContainText('Краткое');
+  await page.locator('#serov-reset').first().click();
+  await expect(page.locator('#serov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: схема предложения, 1 класс', async ({ page }) => {
+  await page.goto('shablony/shema-predlozheniya-1-klass/'); await expect(page.locator('#shemapredl1')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vybor').first()).toContainText('Выбери схему');
+  await expect(page.locator('#listy').first()).toContainText('распечатать');
+});
+
+test('школьная страница: иван иванович шишкин – 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-shishkina/'); await expect(page.locator('#shishkin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#shishkin').first()).toContainText('Краткое');
+  await page.locator('#shishkin-reset').first().click();
+  await expect(page.locator('#shishkin-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: шопен: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-shopena/'); await expect(page.locator('#shopen')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#shopen').first()).toContainText('Шопен');
+  await page.locator('#shopen-assemble').first().click();
+  await expect(page.locator('#shopen-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: шуберт: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-shuberta/'); await expect(page.locator('#shubert')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#shubert').first()).toContainText('Шуберт');
+  await page.locator('#shubert-assemble').first().click();
+  await expect(page.locator('#shubert-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: раскрытие скобок', async ({ page }) => {
+  await page.goto('shablony/raskrytie-skobok/'); await expect(page.locator('#skobki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#skobki').first()).toContainText('Кратко');
+  await page.locator('#skobki-reset').first().click();
+  await expect(page.locator('#skobki-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сложение дробей с разными знаменателями', async ({ page }) => {
+  await page.goto('shablony/slozhenie-drobey-s-raznymi-znamenatelyami/'); await expect(page.locator('#slozheniedrobey')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как складывать дроби с разными знаменателями');
+  await page.locator('#slozheniedrobey-tfreset').first().click();
+  await expect(page.locator('#slozheniedrobey-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#slozheniedrobey-reset').first().click();
+  await expect(page.locator('#slozheniedrobey-score').first()).toContainText('Отвечено:');
+  await page.locator('#slozheniedrobey-inputreset').first().click();
+  await expect(page.locator('#slozheniedrobey-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: смешанные числа', async ({ page }) => {
+  await page.goto('shablony/smeshannye-chisla/'); await expect(page.locator('#smeshannyechisla')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое смешанные числа');
+  await page.locator('#smeshannyechisla-tfreset').first().click();
+  await expect(page.locator('#smeshannyechisla-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#smeshannyechisla-reset').first().click();
+  await expect(page.locator('#smeshannyechisla-score').first()).toContainText('Отвечено:');
+  await page.locator('#smeshannyechisla-inputreset').first().click();
+  await expect(page.locator('#smeshannyechisla-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сочетательное свойство', async ({ page }) => {
+  await page.goto('shablony/sochetatelnoe-svoystvo/'); await expect(page.locator('#sochetat')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сочетательное свойство сложения и умножения');
+  await page.locator('#sochetat-tfreset').first().click();
+  await expect(page.locator('#sochetat-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#sochetat-reset').first().click();
+  await expect(page.locator('#sochetat-score').first()).toContainText('Отвечено:');
+  await page.locator('#sochetat-inputreset').first().click();
+  await expect(page.locator('#sochetat-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сокращение дробей', async ({ page }) => {
+  await page.goto('shablony/sokrashchenie-drobey/'); await expect(page.locator('#sokrdrobey')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как сокращать дроби');
+  await page.locator('#sokrdrobey-tfreset').first().click();
+  await expect(page.locator('#sokrdrobey-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#sokrdrobey-reset').first().click();
+  await expect(page.locator('#sokrdrobey-score').first()).toContainText('Отвечено:');
+  await page.locator('#sokrdrobey-inputreset').first().click();
+  await expect(page.locator('#sokrdrobey-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: солёность морской воды', async ({ page }) => {
+  await page.goto('shablony/solenost-morskoy-vody/'); await expect(page.locator('#solenostvody')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое солёность морской воды');
+  await page.locator('#solenostvody-tfreset').first().click();
+  await expect(page.locator('#solenostvody-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#solenostvody-reset').first().click();
+  await expect(page.locator('#solenostvody-score').first()).toContainText('Отвечено:');
+  await page.locator('#solenostvody-inputreset').first().click();
+  await expect(page.locator('#solenostvody-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: солнце – звезда', async ({ page }) => {
+  await page.goto('shablony/solnce-zvezda/'); await expect(page.locator('#solncezvezda')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сообщение о Солнце');
+  await page.locator('#solncezvezda-tfreset').first().click();
+  await expect(page.locator('#solncezvezda-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#solncezvezda-reset').first().click();
+  await expect(page.locator('#solncezvezda-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: природное сообщество, 4 класс', async ({ page }) => {
+  await page.goto('shablony/prirodnoe-soobshchestvo-4-klass/'); await expect(page.locator('#soob4')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#soob4').first()).toContainText('Коротко');
+  await page.locator('#soob4-reset').first().click();
+  await expect(page.locator('#soob4-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сосна обыкновенная', async ({ page }) => {
+  await page.goto('shablony/sosna-obyknovennaya/'); await expect(page.locator('#sosnaobykn')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткое сообщение о сосне обыкновенной');
+  await page.locator('#sosnaobykn-tfreset').first().click();
+  await expect(page.locator('#sosnaobykn-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#sosnaobykn-reset').first().click();
+  await expect(page.locator('#sosnaobykn-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сравнение в литературе', async ({ page }) => {
+  await page.goto('shablony/sravnenie-v-literature/'); await expect(page.locator('#sravnenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#sravnenie').first()).toContainText('Кратко');
+  await page.locator('#sravnenie-reset').first().click();
+  await expect(page.locator('#sravnenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: сравнение чисел', async ({ page }) => {
+  await page.goto('shablony/sravnenie-chisel/'); await expect(page.locator('#sravneniechisel')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как сравнивать числа');
+  await page.locator('#sravneniechisel-tfreset').first().click();
+  await expect(page.locator('#sravneniechisel-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#sravneniechisel-reset').first().click();
+  await expect(page.locator('#sravneniechisel-score').first()).toContainText('Отвечено:');
+  await page.locator('#sravneniechisel-inputreset').first().click();
+  await expect(page.locator('#sravneniechisel-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: средняя линия треугольника', async ({ page }) => {
+  await page.goto('shablony/srednyaya-liniya-treugolnika/'); await expect(page.locator('#srednyayatreug')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Свойства средней линии треугольника');
+  await page.locator('#srednyayatreug-tfreset').first().click();
+  await expect(page.locator('#srednyayatreug-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#srednyayatreug-reset').first().click();
+  await expect(page.locator('#srednyayatreug-score').first()).toContainText('Отвечено:');
+  await page.locator('#srednyayatreug-inputreset').first().click();
+  await expect(page.locator('#srednyayatreug-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: средняя линия трапеции', async ({ page }) => {
+  await page.goto('shablony/srednyaya-liniya-trapecii/'); await expect(page.locator('#srednyaytrap')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как найти среднюю линию трапеции');
+  await page.locator('#srednyaytrap-tfreset').first().click();
+  await expect(page.locator('#srednyaytrap-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#srednyaytrap-reset').first().click();
+  await expect(page.locator('#srednyaytrap-score').first()).toContainText('Отвечено:');
+  await page.locator('#srednyaytrap-inputreset').first().click();
+  await expect(page.locator('#srednyaytrap-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: стерх – красная книга', async ({ page }) => {
+  await page.goto('shablony/sterh/'); await expect(page.locator('#sterh')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#sterh').first()).toContainText('Стерх');
+  await page.locator('#sterh-assemble').first().click();
+  await expect(page.locator('#sterh-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: стихи на 23 февраля для детей', async ({ page }) => {
+  await page.goto('shablony/stihi-na-23-fevralya-dlya-detey/'); await expect(page.locator('#stihi23')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#detsad34').first()).toContainText('Детский сад');
+  await expect(page.locator('#listy').first()).toContainText('распечатать');
+});
+
+test('школьная страница: стихи на 8 марта для детей', async ({ page }) => {
+  await page.goto('shablony/stihi-na-8-marta-dlya-detey/'); await expect(page.locator('#stihi8')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#stihi8-info').first()).toContainText('18 из 18');
+  await page.locator('#stihi8-age').first().selectOption('korotkie');
+  await expect(page.locator('#stihi8-info').first()).toContainText('6 из 18');
+  await page.locator('#stihi8-reset').first().click();
+  await expect(page.locator('#stihi8-info').first()).toContainText('18 из 18');
+});
+
+test('школьная страница: стихи про зиму для детей', async ({ page }) => {
+  await page.goto('shablony/stihi-pro-zimu-dlya-detey/'); await expect(page.locator('#stihizima')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#detsad').first()).toContainText('Детский сад');
+  await expect(page.locator('#listy').first()).toContainText('распечатать');
+});
+
+test('школьная страница: столбчатая диаграмма', async ({ page }) => {
+  await page.goto('shablony/stolbchataya-diagramma/'); await expect(page.locator('#stolbdiagramma')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как читать столбчатую диаграмму');
+  await page.locator('#stolbdiagramma-tfreset').first().click();
+  await expect(page.locator('#stolbdiagramma-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#stolbdiagramma-reset').first().click();
+  await expect(page.locator('#stolbdiagramma-score').first()).toContainText('Отвечено:');
+  await page.locator('#stolbdiagramma-inputreset').first().click();
+  await expect(page.locator('#stolbdiagramma-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: василий суриков – биография 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-surikova/'); await expect(page.locator('#surikov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#soobshchenie').first()).toContainText('Сообщение о художнике');
+  await page.locator('#surikov-reset').first().click();
+  await expect(page.locator('#surikov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: суворов: биография для детей', async ({ page }) => {
+  await page.goto('shablony/suvorov-dlya-detey/'); await expect(page.locator('#suvorov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#suvorov').first()).toContainText('Суворов');
+  await page.locator('#suvorov-assemble').first().click();
+  await expect(page.locator('#suvorov-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: свиридов: биография для детей', async ({ page }) => {
+  await page.goto('shablony/biografiya-sviridova/'); await expect(page.locator('#sviridov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#sviridov').first()).toContainText('Свиридов');
+  await page.locator('#sviridov-assemble').first().click();
+  await expect(page.locator('#sviridov-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: основное свойство дроби', async ({ page }) => {
+  await page.goto('shablony/osnovnoe-svoystvo-drobi/'); await expect(page.locator('#svoystvodrobi')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Основное свойство дроби');
+  await page.locator('#svoystvodrobi-tfreset').first().click();
+  await expect(page.locator('#svoystvodrobi-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#svoystvodrobi-reset').first().click();
+  await expect(page.locator('#svoystvodrobi-score').first()).toContainText('Отвечено:');
+  await page.locator('#svoystvodrobi-inputreset').first().click();
+  await expect(page.locator('#svoystvodrobi-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: согласование, управление, примыкание', async ({ page }) => {
+  await page.goto('shablony/soglasovanie-upravlenie-primykanie/'); await expect(page.locator('#svyazslov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как определить вид связи слов');
+  await page.locator('#svyazslov-tfreset').first().click();
+  await expect(page.locator('#svyazslov-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#svyazslov-reset').first().click();
+  await expect(page.locator('#svyazslov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: средства связи предложений в тексте', async ({ page }) => {
+  await page.goto('shablony/sredstva-svyazi-predlozheniy-v-tekste/'); await expect(page.locator('#svyazteksta')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как связаны предложения в тексте');
+  await page.locator('#svyazteksta-tfreset').first().click();
+  await expect(page.locator('#svyazteksta-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#svyazteksta-reset').first().click();
+  await expect(page.locator('#svyazteksta-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: таблица частот', async ({ page }) => {
+  await page.goto('shablony/tablica-chastot/'); await expect(page.locator('#tablicachastot')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как составить таблицу частот');
+  await page.locator('#tablicachastot-tfreset').first().click();
+  await expect(page.locator('#tablicachastot-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#tablicachastot-reset').first().click();
+  await expect(page.locator('#tablicachastot-score').first()).toContainText('Отвечено:');
+  await page.locator('#tablicachastot-inputreset').first().click();
+  await expect(page.locator('#tablicachastot-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: тема и главная мысль текста', async ({ page }) => {
+  await page.goto('shablony/tema-i-glavnaya-mysl-teksta/'); await expect(page.locator('#temaimysl')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как определить тему и главную мысль');
+  await page.locator('#temaimysl-tfreset').first().click();
+  await expect(page.locator('#temaimysl-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#temaimysl-reset').first().click();
+  await expect(page.locator('#temaimysl-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: терешкова: биография для детей', async ({ page }) => {
+  await page.goto('shablony/tereshkova-dlya-detey/'); await expect(page.locator('#tereshkova')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#tereshkova').first()).toContainText('Терешкова');
+  await page.locator('#tereshkova-assemble').first().click();
+  await expect(page.locator('#tereshkova-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: термины в русском языке', async ({ page }) => {
+  await page.goto('shablony/terminy-v-russkom-yazyke/'); await expect(page.locator('#terminyrya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое термины');
+  await page.locator('#terminyrya-tfreset').first().click();
+  await expect(page.locator('#terminyrya-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#terminyrya-reset').first().click();
+  await expect(page.locator('#terminyrya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: тис ягодный – красная книга', async ({ page }) => {
+  await page.goto('shablony/tis-yagodnyy/'); await expect(page.locator('#tis')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о тисе ягодном: 2, 3 и 4 класс');
+  await page.locator('#tis-assemble').first().click();
+  await expect(page.locator('#tis-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: твёрдые и мягкие согласные', async ({ page }) => {
+  await page.goto('shablony/tverdye-i-myagkie-soglasnye/'); await expect(page.locator('#tverdmyag')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#tverdmyag h2').first()).toContainText('Таблица твёрдых и мягких согласных');
+  await page.locator('#tverdmyag-q1 summary').first().click();
+  await expect(page.locator('#tverdmyag-q1 details p').first()).toContainText('[ж]');
+});
+
+test('школьная страница: умножение дробей', async ({ page }) => {
+  await page.goto('shablony/umnozhenie-drobey/'); await expect(page.locator('#umnozheniedrobey')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как умножать дроби');
+  await page.locator('#umnozheniedrobey-tfreset').first().click();
+  await expect(page.locator('#umnozheniedrobey-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#umnozheniedrobey-reset').first().click();
+  await expect(page.locator('#umnozheniedrobey-score').first()).toContainText('Отвечено:');
+  await page.locator('#umnozheniedrobey-inputreset').first().click();
+  await expect(page.locator('#umnozheniedrobey-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: уран – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/planeta-uran/'); await expect(page.locator('#uran')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#uran').first()).toContainText('2–3 класс');
+  await page.locator('#uran-reset').first().click();
+  await expect(page.locator('#uran-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: устаревшие слова', async ({ page }) => {
+  await page.goto('shablony/ustarevshie-slova/'); await expect(page.locator('#ustarevshie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое устаревшие слова');
+  await page.locator('#ustarevshie-tfreset').first().click();
+  await expect(page.locator('#ustarevshie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#ustarevshie-reset').first().click();
+  await expect(page.locator('#ustarevshie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: васко да гама – 5 класс', async ({ page }) => {
+  await page.goto('shablony/vasko-da-gama/'); await expect(page.locator('#vaskodagama')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vaskodagama').first()).toContainText('Краткое');
+  await page.locator('#vaskodagama-reset').first().click();
+  await expect(page.locator('#vaskodagama-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: виктор михайлович васнецов – 5 класс', async ({ page }) => {
+  await page.goto('shablony/biografiya-vasnecova/'); await expect(page.locator('#vasnecov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vasnecov').first()).toContainText('Краткое');
+  await page.locator('#vasnecov-reset').first().click();
+  await expect(page.locator('#vasnecov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: венера – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/planeta-venera/'); await expect(page.locator('#venera')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#venera').first()).toContainText('2–3 класс');
+  await page.locator('#venera-reset').first().click();
+  await expect(page.locator('#venera-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: весенние месяцы', async ({ page }) => {
+  await page.goto('shablony/vesennie-mesyacy/'); await expect(page.locator('#vesennmesyacy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Какие месяцы весенние');
+  await page.locator('#vesennmesyacy-tfreset').first().click();
+  await expect(page.locator('#vesennmesyacy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vesennmesyacy-reset').first().click();
+  await expect(page.locator('#vesennmesyacy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: правильные и неправильные дроби', async ({ page }) => {
+  await page.goto('shablony/pravilnye-i-nepravilnye-drobi/'); await expect(page.locator('#vidydrobey')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как различать правильные и неправильные дроби');
+  await page.locator('#vidydrobey-tfreset').first().click();
+  await expect(page.locator('#vidydrobey-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vidydrobey-reset').first().click();
+  await expect(page.locator('#vidydrobey-score').first()).toContainText('Отвечено:');
+  await page.locator('#vidydrobey-inputreset').first().click();
+  await expect(page.locator('#vidydrobey-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: виды облаков', async ({ page }) => {
+  await page.goto('shablony/vidy-oblakov/'); await expect(page.locator('#vidyoblakov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Какие бывают облака');
+  await page.locator('#vidyoblakov-tfreset').first().click();
+  await expect(page.locator('#vidyoblakov-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vidyoblakov-reset').first().click();
+  await expect(page.locator('#vidyoblakov-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: виды определений', async ({ page }) => {
+  await page.goto('shablony/soglasovannye-i-nesoglasovannye-opredeleniya/'); await expect(page.locator('#vidyopredeleniy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как различать виды определений');
+  await page.locator('#vidyopredeleniy-tfreset').first().click();
+  await expect(page.locator('#vidyopredeleniy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vidyopredeleniy-reset').first().click();
+  await expect(page.locator('#vidyopredeleniy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: влажность воздуха', async ({ page }) => {
+  await page.goto('shablony/vlazhnost-vozduha/'); await expect(page.locator('#vlazhnost')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое влажность воздуха');
+  await page.locator('#vlazhnost-tfreset').first().click();
+  await expect(page.locator('#vlazhnost-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vlazhnost-reset').first().click();
+  await expect(page.locator('#vlazhnost-score').first()).toContainText('Отвечено:');
+  await page.locator('#vlazhnost-inputreset').first().click();
+  await expect(page.locator('#vlazhnost-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: жизнь пресного водоёма, 4 класс', async ({ page }) => {
+  await page.goto('shablony/zhizn-presnogo-vodoema-4-klass/'); await expect(page.locator('#vodoem4')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vodoem4').first()).toContainText('Коротко');
+  await page.locator('#vodoem4-reset').first().click();
+  await expect(page.locator('#vodoem4-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: река волга – окружающий мир', async ({ page }) => {
+  await page.goto('shablony/reka-volga/'); await expect(page.locator('#volga')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#rasskaz').first()).toContainText('Сообщение о реке Волге: 2, 3 и 4 класс');
+  await page.locator('#volga-assemble').first().click();
+  await expect(page.locator('#volga-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: вратарь', async ({ page }) => {
+  await page.goto('shablony/sochinenie-po-kartine-vratar/'); await expect(page.locator('#vratar')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Сочинение по картине «Вратарь»');
+  await page.locator('#vratar-tfreset').first().click();
+  await expect(page.locator('#vratar-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vratar-reset').first().click();
+  await expect(page.locator('#vratar-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: задачи на время 4 класс', async ({ page }) => {
+  await page.goto('shablony/zadachi-na-vremya-4-klass/'); await expect(page.locator('#vremya4')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vremya4-tema-1').first()).toContainText('Начало события');
+  await page.locator('#vremya4-tema').first().selectOption('5');
+  await expect(page.locator('#vremya4-tema-5').first()).toContainText('Циферблат и шкала времени');
+  await page.locator('#vremya4-tema').first().selectOption('all');
+});
+
+test('школьная страница: время по часам', async ({ page }) => {
+  await page.goto('shablony/vremya-po-chasam/'); await expect(page.locator('#vremyapochasam')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как определить время по часам');
+  await page.locator('#vremyapochasam-tfreset').first().click();
+  await expect(page.locator('#vremyapochasam-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vremyapochasam-reset').first().click();
+  await expect(page.locator('#vremyapochasam-score').first()).toContainText('Отвечено:');
+  await page.locator('#vremyapochasam-inputreset').first().click();
+  await expect(page.locator('#vremyapochasam-inputscore').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: биография врубеля', async ({ page }) => {
+  await page.goto('shablony/biografiya-vrubelya/'); await expect(page.locator('#vrubel')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Краткая биография Михаила Врубеля');
+  await page.locator('#vrubel-tfreset').first().click();
+  await expect(page.locator('#vrubel-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vrubel-reset').first().click();
+  await expect(page.locator('#vrubel-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: второстепенные члены предложения', async ({ page }) => {
+  await page.goto('shablony/vtorostepennye-chleny-predlozheniya/'); await expect(page.locator('#vtorostep')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Правило и таблица');
+  await page.locator('#vtorostep-tfreset').first().click();
+  await expect(page.locator('#vtorostep-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vtorostep-reset').first().click();
+  await expect(page.locator('#vtorostep-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: русская выхухоль – красная книга', async ({ page }) => {
+  await page.goto('shablony/vyhuhol/'); await expect(page.locator('#vyhuhol')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#vyhuhol').first()).toContainText('Русская выхухоль');
+  await page.locator('#vyhuhol-assemble').first().click();
+  await expect(page.locator('#vyhuhol-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: выветривание', async ({ page }) => {
+  await page.goto('shablony/vyvetrivanie/'); await expect(page.locator('#vyvetrivanie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое выветривание');
+  await page.locator('#vyvetrivanie-tfreset').first().click();
+  await expect(page.locator('#vyvetrivanie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#vyvetrivanie-reset').first().click();
+  await expect(page.locator('#vyvetrivanie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: юпитер – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/planeta-yupiter/'); await expect(page.locator('#yupiter')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#yupiter').first()).toContainText('2–3 класс');
+  await page.locator('#yupiter-reset').first().click();
+  await expect(page.locator('#yupiter-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: загадки про зиму с ответами', async ({ page }) => {
+  await page.goto('shablony/zagadki-pro-zimu/'); await expect(page.locator('#zagadkizima')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#zagadkizima-info').first()).toContainText('40 загадок');
+  await page.locator('#zagadkizima-q1 summary').first().click();
+  await expect(page.locator('#zagadkizima-q1 details p').first()).toContainText('Зима');
+  await page.locator('#malyshi [data-open="none"]').first().click();
+});
+
+test('школьная страница: заимствованные слова', async ({ page }) => {
+  await page.goto('shablony/zaimstvovannye-slova/'); await expect(page.locator('#zaimstvslova')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое заимствованные слова');
+  await page.locator('#zaimstvslova-tfreset').first().click();
+  await expect(page.locator('#zaimstvslova-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#zaimstvslova-reset').first().click();
+  await expect(page.locator('#zaimstvslova-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: солнечное и лунное затмение', async ({ page }) => {
+  await page.goto('shablony/solnechnoe-i-lunnoe-zatmenie/'); await expect(page.locator('#zatmeniya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Почему происходят солнечное и лунное затмения');
+  await page.locator('#zatmeniya-tfreset').first().click();
+  await expect(page.locator('#zatmeniya-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#zatmeniya-reset').first().click();
+  await expect(page.locator('#zatmeniya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: землетрясение', async ({ page }) => {
+  await page.goto('shablony/zemletryaseniya/'); await expect(page.locator('#zemletryasenie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Почему происходят землетрясения');
+  await page.locator('#zemletryasenie-tfreset').first().click();
+  await expect(page.locator('#zemletryasenie-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#zemletryasenie-reset').first().click();
+  await expect(page.locator('#zemletryasenie-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: жаргонизмы', async ({ page }) => {
+  await page.goto('shablony/zhargonizmy/'); await expect(page.locator('#zhargonizmy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Что такое жаргонизмы');
+  await page.locator('#zhargonizmy-tfreset').first().click();
+  await expect(page.locator('#zhargonizmy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#zhargonizmy-reset').first().click();
+  await expect(page.locator('#zhargonizmy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: женьшень настоящий – красная книга', async ({ page }) => {
+  await page.goto('shablony/zhenshen/'); await expect(page.locator('#zhenshen')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#zhenshen').first()).toContainText('Женьшень настоящий');
+  await page.locator('#zhenshen-assemble').first().click();
+  await expect(page.locator('#zhenshen-words').first()).toContainText('Слов:');
+});
+
+test('школьная страница: животные зимой', async ({ page }) => {
+  await page.goto('shablony/zhivotnye-zimoy/'); await expect(page.locator('#zhivotzimoy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Как животные зимуют');
+  await page.locator('#zhivotzimoy-tfreset').first().click();
+  await expect(page.locator('#zhivotzimoy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#zhivotzimoy-reset').first().click();
+  await expect(page.locator('#zhivotzimoy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: жостовская роспись – 2–4 класс', async ({ page }) => {
+  await page.goto('shablony/zhostovskaya-rospis/'); await expect(page.locator('#zhostovskaya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#zhostovskaya').first()).toContainText('2–3 класс');
+  await page.locator('#zhostovskaya-reset').first().click();
+  await expect(page.locator('#zhostovskaya-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: зимние игры для детей', async ({ page }) => {
+  await page.goto('shablony/zimnie-igry-dlya-detey/'); await expect(page.locator('#zimnieigry')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#zimnieigry').first()).toContainText('Выберите игры');
+  await page.locator('#zimnieigry-age').first().selectOption('0');
+  await expect(page.locator('#zimnieigry-status').first()).toContainText('6 игр');
+  await page.locator('#zimnieigry-place').first().selectOption('room');
+  await expect(page.locator('#zimnieigry-status').first()).toContainText('3 игры');
+});
+
+test('школьная страница: зимние месяцы', async ({ page }) => {
+  await page.goto('shablony/zimnie-mesyacy/'); await expect(page.locator('#zimniemesyacy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pravilo').first()).toContainText('Какие месяцы зимние');
+  await page.locator('#zimniemesyacy-tfreset').first().click();
+  await expect(page.locator('#zimniemesyacy-tfscore').first()).toContainText('Отвечено:');
+  await page.locator('#zimniemesyacy-reset').first().click();
+  await expect(page.locator('#zimniemesyacy-score').first()).toContainText('Отвечено:');
+});
+
+test('школьная страница: зимние поделки в школу', async ({ page }) => {
+  await page.goto('shablony/zimnie-podelki-v-shkolu/'); await expect(page.locator('#zimniepodelki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#zimniepodelki').first()).toContainText('Выберите работу');
+});
+
+test('школьная страница: тренажёр по фонетике, 62 задания', async ({ page }) => {
+  await page.goto('shablony/zvonkie-i-gluhie-soglasnye/'); await expect(page.locator('#zvonkgluh')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#seriya-1').first()).toContainText('Первый твёрдый звук');
+  await page.locator('#zvonkgluh-select').first().selectOption('3');
+  await expect(page.locator('#seriya-3').first()).toContainText('Найди пару по звонкости');
+  await page.locator('#zvonkgluh-select').first().selectOption('all');
+});
+
+test('школьная страница: как нарисовать белку поэтапно', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-belku/'); await expect(page.locator('#belka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#belka').first()).toContainText('Белку с орехом');
+});
+
+test('школьная страница: как нарисовать пингвина поэтапно', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-pingvina/'); await expect(page.locator('#pingvin')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#pingvin').first()).toContainText('Пингвина стоя');
+});
+
+test('школьная страница: раскраски цветы', async ({ page }) => {
+  await page.goto('shablony/raskraski-cvety/'); await expect(page.locator('#raskraskicvety')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskraskicvety').first()).toContainText('Букет роз');
+});
+
+test('школьная страница: раскраски фрукты', async ({ page }) => {
+  await page.goto('shablony/raskraski-frukti/'); await expect(page.locator('#raskraskifrukti')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskraskifrukti').first()).toContainText('Спелое яблоко');
+});
+
+test('школьная страница: раскраски морские животные', async ({ page }) => {
+  await page.goto('shablony/raskraski-morskie-zhivotnye/'); await expect(page.locator('#raskraskimorskie')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskraskimorskie').first()).toContainText('Добрый кит');
+});
+
+test('школьная страница: раскраски птицы', async ({ page }) => {
+  await page.goto('shablony/raskraski-pticy/'); await expect(page.locator('#raskraskipticy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskraskipticy').first()).toContainText('Снегирь на ветке');
+});
+
+test('школьная страница: раскраски бабочки', async ({ page }) => {
+  await page.goto('shablony/raskraski-babochki/'); await expect(page.locator('#raskrbabochki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskrbabochki').first()).toContainText('Бабочка над лугом');
+});
+
+test('школьная страница: раскраски домашние животные', async ({ page }) => {
+  await page.goto('shablony/raskraski-domashnie-zhivotnye/'); await expect(page.locator('#raskrdomzhiv')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskrdomzhiv').first()).toContainText('Пушистый котёнок');
+});
+
+test('школьная страница: раскраски лесные звери', async ({ page }) => {
+  await page.goto('shablony/raskraski-lesnye-zveri/'); await expect(page.locator('#raskrleszveri')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskrleszveri').first()).toContainText('Зайчик на поляне');
+});
+
+test('школьная страница: раскраски транспорт', async ({ page }) => {
+  await page.goto('shablony/raskraski-transport/'); await expect(page.locator('#raskrtransport')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskrtransport').first()).toContainText('Легковая машина');
+});
+
+test('школьная страница: раскраски зима', async ({ page }) => {
+  await page.goto('shablony/raskraski-zimnie-scenki/'); await expect(page.locator('#raskrzimscen')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#raskrzimscen').first()).toContainText('Зимний снеговик');
+});
+
+test('школьная страница: как нарисовать черепаху', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-cherepahu/'); await expect(page.locator('#risunokcherep')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokcherep').first()).toContainText('Добрая черепаха');
+});
+
+test('школьная страница: как нарисовать дерево', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-derevo/'); await expect(page.locator('#risunokdereva')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokdereva').first()).toContainText('Пышный дуб');
+});
+
+test('школьная страница: как нарисовать домик', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-domik/'); await expect(page.locator('#risunokdomika')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokdomika').first()).toContainText('Уютный домик');
+});
+
+test('школьная страница: как нарисовать гриб', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-grib/'); await expect(page.locator('#risunokgriba')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokgriba').first()).toContainText('Крепкий боровик');
+});
+
+test('школьная страница: как нарисовать грушу', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-grushu/'); await expect(page.locator('#risunokgrushi')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokgrushi').first()).toContainText('Жёлтая груша');
+});
+
+test('школьная страница: как нарисовать кактус', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-kaktus/'); await expect(page.locator('#risunokkaktus')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokkaktus').first()).toContainText('Кактус в горшке');
+});
+
+test('школьная страница: как нарисовать кекс', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-keks/'); await expect(page.locator('#risunokkeks')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokkeks').first()).toContainText('Кекс с вишенкой');
+});
+
+test('школьная страница: как нарисовать клубнику', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-klubniku/'); await expect(page.locator('#risunokklubniki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokklubniki').first()).toContainText('Спелая клубника');
+});
+
+test('школьная страница: как нарисовать кораблик', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-korablik/'); await expect(page.locator('#risunokkorablika')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokkorablika').first()).toContainText('Парусник');
+});
+
+test('школьная страница: как нарисовать корону', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-koronu/'); await expect(page.locator('#risunokkorony')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokkorony').first()).toContainText('Золотая корона');
+});
+
+test('школьная страница: как нарисовать божью коровку', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-bozhju-korovku/'); await expect(page.locator('#risunokkorov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokkorov').first()).toContainText('Божья коровка');
+});
+
+test('школьная страница: как нарисовать луну', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-lunu/'); await expect(page.locator('#risunokluny')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokluny').first()).toContainText('Полумесяц со звёздами');
+});
+
+test('школьная страница: как нарисовать лягушку', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-lyagushku/'); await expect(page.locator('#risunoklyag')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunoklyag').first()).toContainText('Весёлая лягушка');
+});
+
+test('школьная страница: как нарисовать мишку', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-mishku/'); await expect(page.locator('#risunokmishki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokmishki').first()).toContainText('Плюшевый мишка');
+});
+
+test('школьная страница: как нарисовать мороженое', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-morozhenoe/'); await expect(page.locator('#risunokmorozh')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokmorozh').first()).toContainText('Мороженое в рожке');
+});
+
+test('школьная страница: как нарисовать облако', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-oblako/'); await expect(page.locator('#risunokoblaka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokoblaka').first()).toContainText('Облачко с улыбкой');
+});
+
+test('школьная страница: как нарисовать паровозик', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-parovozik/'); await expect(page.locator('#risunokparov')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokparov').first()).toContainText('Весёлый паровозик');
+});
+
+test('школьная страница: как нарисовать пчёлку', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-pchelku/'); await expect(page.locator('#risunokpchely')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokpchely').first()).toContainText('Весёлая пчёлка');
+});
+
+test('школьная страница: как нарисовать радугу', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-radugu/'); await expect(page.locator('#risunokradugi')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokradugi').first()).toContainText('Радуга с облаками');
+});
+
+test('школьная страница: как нарисовать ромашку', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-romashku/'); await expect(page.locator('#risunokromashki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokromashki').first()).toContainText('Полевая ромашка');
+});
+
+test('школьная страница: как нарисовать розу', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-rozu/'); await expect(page.locator('#risunokrozy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokrozy').first()).toContainText('Классическая роза');
+});
+
+test('школьная страница: как нарисовать самолёт', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-samolet/'); await expect(page.locator('#risunoksamoletya')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunoksamoletya').first()).toContainText('Пассажирский лайнер');
+});
+
+test('школьная страница: как нарисовать сердечко', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-serdechko/'); await expect(page.locator('#risunokserdechka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokserdechka').first()).toContainText('Сердечко с бликом');
+});
+
+test('школьная страница: как нарисовать воздушный шар', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-vozdushnyj-shar/'); await expect(page.locator('#risunokshara')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokshara').first()).toContainText('Классический шар');
+});
+
+test('школьная страница: как нарисовать щенка', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-shchenka/'); await expect(page.locator('#risunokshchen')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokshchen').first()).toContainText('Весёлый щенок');
+});
+
+test('школьная страница: как нарисовать синицу', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-sinicu/'); await expect(page.locator('#risunoksinicy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunoksinicy').first()).toContainText('Синица на ветке');
+});
+
+test('школьная страница: как нарисовать снеговика', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-snegovika/'); await expect(page.locator('#risunoksnegovika')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunoksnegovika').first()).toContainText('Снеговик с ведром');
+});
+
+test('школьная страница: как нарисовать солнце', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-solnce/'); await expect(page.locator('#risunoksolnca')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunoksolnca').first()).toContainText('Улыбающееся солнце');
+});
+
+test('школьная страница: как нарисовать торт', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-tort/'); await expect(page.locator('#risunoktorta')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunoktorta').first()).toContainText('Праздничный торт');
+});
+
+test('школьная страница: как нарисовать тюльпан', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-tulpan/'); await expect(page.locator('#risunoktulpana')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunoktulpana').first()).toContainText('Простой тюльпан');
+});
+
+test('школьная страница: как нарисовать улитку', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-ulitku/'); await expect(page.locator('#risunokulitki')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokulitki').first()).toContainText('Маленькая улитка');
+});
+
+test('школьная страница: как нарисовать вишенку', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-vishenku/'); await expect(page.locator('#risunokvishni')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokvishni').first()).toContainText('Пара вишенок');
+});
+
+test('школьная страница: как нарисовать яблоко', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-yabloko/'); await expect(page.locator('#risunokyabloka')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokyabloka').first()).toContainText('Красное яблоко');
+});
+
+test('школьная страница: как нарисовать зайца', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-zayca/'); await expect(page.locator('#risunokzayca')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokzayca').first()).toContainText('Сидячий зайчик');
+});
+
+test('школьная страница: как нарисовать зонтик', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-zontik/'); await expect(page.locator('#risunokzontika')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokzontika').first()).toContainText('Яркий зонтик');
+});
+
+test('школьная страница: как нарисовать звезду', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-zvezdu/'); await expect(page.locator('#risunokzvezdy')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#risunokzvezdy').first()).toContainText('Пятиконечная звезда');
+});
+
+test('школьная страница: как нарисовать снегиря поэтапно', async ({ page }) => {
+  await page.goto('shablony/kak-narisovat-snegirya/'); await expect(page.locator('#snegir')).toHaveAttribute('data-gotovo', '1');
+  await expect(page.locator('#snegir').first()).toContainText('Снегиря на ветке');
+});
+
 test('грамота с именем собирается и скачивается', async ({ page }) => {
   await page.goto('shablony/gramoty/');
   await page.selectOption('[name="frame"]', 'sport');
@@ -9596,7 +11940,7 @@ test('валентинка по ссылке: слова доходят до п�
   await expect(page.getByRole('link', { name: 'Сделать валентинку' })).toBeVisible();
 });
 
-const LICHNOE = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/', ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva', 'stolbik', 'procenty', 'desyatichnye-drobi', 'perimetr-i-ploshchad', 'edinicy-izmereniya', 'nod-i-nok', 'priznaki-delimosti', 'tablica-kvadratov', 'formuly-sokrashchennogo-umnozheniya', 'zadachi-na-dvizhenie', 'sklonenie-sushchestvitelnyh', 'spryazhenie-glagolov', 'nepravilnye-glagoly', 'tablica-rastvorimosti', 'strany-i-stolicy', 'angliyskie-slova', 'cveta-na-angliyskom', 'chisla-na-angliyskom', 'dni-nedeli-na-angliyskom', 'mesyacy-na-angliyskom', 'semya-na-angliyskom', 'zhivotnye-na-angliyskom', 'eda-na-angliyskom', 'professii-na-angliyskom', 'odezhda-na-angliyskom', 'chasti-tela-na-angliyskom', 'vremena-v-angliyskom', 'present-simple', 'present-continuous', 'past-simple', 'present-perfect', 'future-simple', 'glagol-to-be', 'mestoimeniya-v-angliyskom', 'mnozhestvennoe-chislo-v-angliyskom', 'artikli-v-angliyskom', 'vremena-goda', 'poleznye-iskopaemye', 'stroenie-rasteniya', 'krugovorot-vody', 'pereletnye-pticy', 'narodnye-promysly', 'zhivotnye-i-ih-detenyshi', 'professii-dlya-detey', 'opyty-dlya-detey', 'podvizhnye-igry', 'kartoteka-progulok', 'pravila-bezopasnosti-dlya-detey', 'dinozavry-dlya-detey', 'stroenie-cheloveka', 'griby-siedobnye-i-yadovitye', 'harakteristika-na-rebenka', 'kalkulyator-ocenok', 'srednee-arifmeticheskoe', 'sistemy-schisleniya', 'diskriminant', 'teorema-pifagora', 'tablica-istinnosti', 'ploshchad-treugolnika', 'ploshchad-trapecii', 'dlina-okruzhnosti', 'prostye-chisla', 'generator-sluchaynyh-chisel', 'dorozhnye-znaki', 'otkrytka-s-dnem-rozhdeniya', 'otkrytka-s-novym-godom', 'otkrytka-23-fevralya', 'otkrytka-8-marta', 'otkrytka-s-dnem-rozhdeniya-mame', 'otkrytka-s-dnem-rozhdeniya-prikolnaya', 'otkrytka-spokoynoy-nochi', 'otkrytka-s-yubileem', 'vpr-4-klass', 'vpr-po-matematike-4-klass', 'vpr-po-russkomu-yazyku-4-klass', 'vpr-po-okruzhayushchemu-miru-4-klass', 'vpr-po-angliyskomu-yazyku-4-klass', 'testy-po-matematike', 'testy-po-russkomu-yazyku', 'testy-po-okruzhayushchemu-miru', 'izlozheniya', 'kontrolnoe-spisyvanie', 'sochineniya', 'odnokorennye-slova', 'organy-chuvstv', 'organizm-cheloveka-3-klass', 'nashe-pitanie', 'opora-tela-i-dvizhenie', 'ogon-voda-i-gaz', 'shkola-kulinarov', 'kto-nas-zashchishchaet', 'narechie', 'sozvezdiya', 'paronimy', 'prichastnyy-oborot', 'mir-drevnosti-4-klass', 'srednie-veka-4-klass', 'esli-hochesh-byt-zdorov-2-klass', 'beregis-avtomobilya-2-klass', 'dorozhnye-znaki-3-klass', 'domashnie-opasnosti-2-klass', 'rezhim-dnya-dlya-detey', 'pozhar-2-klass', 'poleznye-iskopaemye-3-klass', 'chtoby-put-byl-schastlivym-3-klass', 'opasnye-mesta-3-klass', 'ekologicheskaya-bezopasnost-3-klass', 'priroda-i-nasha-bezopasnost-3-klass', 'na-vode-i-v-lesu-2-klass', 'drevnyaya-rus-4-klass', 'opasnye-neznakomcy-2-klass', 'rastenievodstvo-3-klass', 'zhivotnovodstvo-3-klass', 'kakaya-byvaet-promyshlennost-3-klass', 'chto-takoe-dengi-3-klass', 'semeynyy-byudzhet-3-klass', 'novoe-vremya-4-klass', 'dyhanie-i-krovoobrashchenie-3-klass', 'umey-preduprezhdat-bolezni-3-klass', 'zdorovyy-obraz-zhizni-3-klass', 'strana-gorodov-4-klass', 'dikie-i-domashnie-zhivotnye', 'gruppy-zhivotnyh', 'nasekomye', 'dikorastushchie-i-kulturnye-rasteniya', 'pervocvety', 'dvenadcat-mesyacev', 'den-kosmonavtiki', 'kulikovskaya-bitva-4-klass', 'dlya-chego-nuzhna-ekonomika-3-klass', 'noveyshee-vremya-4-klass', 'petr-velikiy-4-klass', 'lomonosov-4-klass', 'formy-zemnoy-poverhnosti-2-klass', 'vodnye-bogatstva-2-klass', 'orientirovanie-na-mestnosti-2-klass', 'moskovskiy-kreml-2-klass', 'gorod-na-neve-2-klass', 'zhizn-drevnih-slavyan-4-klass', 'otechestvennaya-voyna-1812-goda-4-klass', 'ekaterina-velikaya-4-klass', 'rossiya-na-karte-2-klass', 'nashi-blizhayshie-sosedi-3-klass', 'emocii-dlya-detey', 'goroda-rossii', 'strany-mira-proekt', 'velikaya-otechestvennaya-voyna-4-klass', 'puteshestvie-po-materikam-2-klass', 'goroda-geroi', 'ekonomika-rodnogo-kraya', 'materiki-i-okeany', 'komnatnye-rasteniya', 'simvoly-rossii', 'zolotoe-kolco-rossii', 'svoystva-vody', 'morskie-obitateli', 'derevya-kustarniki-travy', 'transport-dlya-detey', 'pochemu-raduga-raznocvetnaya-1-klass', 'narody-rossii', 'vidy-sporta', 'muzykalnye-instrumenty', 'porody-sobak-dlya-detey', 'ovoshchi-i-frukty-dlya-detey', 'vremena-glagola', 'poryadok-deystviy', 'logarifmy', 'proizvodnaya', 'kvadratnyy-koren', 'deeprichastnyy-oborot', 'slovosochetanie', 'imya-prilagatelnoe', 'n-i-nn', 'odnosostavnye-predlozheniya', 'mestoimeniya', 'velikie-polkovodcy-rossii', 'cvety-nazvaniya-dlya-detey', 'prirodnye-yavleniya-dlya-detey', 'zhivotnye-afriki-dlya-detey', 'zapovedniki-rossii-4-klass', 'tablica-sinusov', 'past-continuous', 'past-perfect', 'present-perfect-continuous', 'future-continuous', 'modalnye-glagoly-v-angliyskom', 'uslovnye-predlozheniya-v-angliyskom', 'stepeni-sravneniya-v-angliyskom', 'there-is-there-are', 'predlogi-v-angliyskom', 'gerundiy', 'passivnyy-zalog-v-angliyskom', 'prityazhatelnyy-padezh-v-angliyskom', 'kosvennaya-rech-v-angliyskom', 'vremya-na-angliyskom', 'frazovye-glagoly', 'voprosy-v-angliyskom', 'poryadok-slov-v-angliyskom', 'some-any', 'much-many', 'poryadkovye-chislitelnye-v-angliyskom', 'complex-object', 'to-be-going-to', 'used-to', 'have-got', 'infinitiv-v-angliyskom', 'narechiya-v-angliyskom', 'povelitelnoe-naklonenie-v-angliyskom', 'prichastie-v-angliyskom', 'formuly-po-fizike', 'molyarnaya-massa', 'valentnost', 'priznaki-ravenstva-treugolnikov', 'arifmeticheskaya-progressiya', 'geometricheskaya-progressiya', 'tablica-stepeney', 'svoystva-stepeney', 'sistema-uravneniy', 'neravenstva', 'grafik-funkcii', 'stepen-okisleniya', 'dostoprimechatelnosti-rossii', 'dni-voinskoy-slavy-rossii', 'pticy-nazvaniya-dlya-detey', 'ryby-nazvaniya-dlya-detey', 'padezhi-russkogo-yazyka', 'stepeni-sravneniya-prilagatelnyh', 'lesnye-zhivotnye-dlya-detey', 'parallelogramm', 'podobie-treugolnikov', 'vektory', 'teoriya-veroyatnosti', 'teorema-kosinusov', 'ovr', 'trigonometricheskie-uravneniya', 'elektronnaya-konfiguraciya', 'pryamougolnyy-treugolnik', 'romb', 'ravnobedrennyy-treugolnik', 'oksidy', 'trapeciya', 'bissektrisa', 'sredstva-vyrazitelnosti', 'deeprichastie', 'stroenie-kletki', 'vvodnye-slova', 'odnorodnye-chleny-predlozheniya', 'tipy-himicheskih-reakciy', 'fotosintez', 'slozhnopodchinennoe-predlozhenie', 'pristavki-pre-i-pri', 'stili-rechi', 'prichastie', 'imya-sushchestvitelnoe', 'glagol', 'predlogi', 'imya-chislitelnoe', 'sila-treniya', 'slozhnosochinennoe-predlozhenie', 'klimaticheskie-poyasa', 'pryamaya-rech', 'vpisannyy-ugol', 'nervnaya-sistema', 'vidy-predlozheniy', 'tipy-teksta', 'obyom-figur', 'vidy-skazuemyh', 'krovenosnaya-sistema', 'zakon-oma', 'teorema-vieta', 'otricatelnye-chisla', 'pokazatelnye-uravneniya', 'plotnost-veshchestv', 'pervoobraznaya-i-integral', 'mitoz', 'meyoz', 'soyuzy', 'zakony-nyutona', 'sila-arhimeda', 'himicheskaya-svyaz', 'kolichestvo-teploty', 'kineticheskaya-i-potencialnaya-energiya', 'pishchevaritelnaya-sistema', 'skelet-cheloveka', 'stroenie-cvetka', 'stroenie-lista', 'myshcy-cheloveka', 'bessoyuznoe-slozhnoe-predlozhenie', 'endokrinnaya-sistema', 'gornye-porody', 'sila-tyazhesti', 'stroenie-serdca', 'tkani-rasteniy', 'massovaya-dolya', 'stroenie-semeni', 'stroenie-atmosfery', 'impuls-tela', 'stroenie-glaza', 'mehanicheskaya-rabota', 'gidrosfera', 'stroenie-steblya', 'slozhnoe-predlozhenie', 'ravnouskorennoe-dvizhenie', 'parabola', 'sila-uprugosti', 'srednyaya-skorost', 'prelomlenie-sveta', 'magnitnoe-pole', 'proporciya', 'mediana-treugolnika', 'vysota-treugolnika', 'dyhatelnaya-sistema', 'stroenie-kornya', 'vydelitelnaya-sistema', 'parallelnye-pryamye', 'biosfera', 'litosfera', 'stroenie-uha', 'bakterii', 'alkany', 'zemnovodnye', 'golosemennye', 'chlenistonogie', 'presmykayushchiesya', 'stroenie-griba', 'mollyuski', 'mlekopitayushchie', 'pokrytosemennye', 'vodorosli', 'ionnye-uravneniya', 'chervi', 'korni-s-cheredovaniem', 'stroenie-atoma', 'kisloty', 'koordinatnaya-ploskost', 'mehanicheskie-kolebaniya', 'zakon-kulona', 'soedinenie-provodnikov', 'paporotniki', 'mhi', 'gazovye-zakony', 'kishechnopolostnye', 'socvetiya', 'lishayniki', 'prosteyshie', 'rakoobraznye', 'paukoobraznye', 'vegetativnoe-razmnozhenie', 'kolichestvo-veshchestva', 'iglokozhie', 'lineynaya-funkciya', 'smezhnye-ugly', 'sila-toka', 'tire-mezhdu-podlezhashchim-i-skazuemym', 'ugly-treugolnika', 'gidroliz-soley', 'glavnye-chleny-predlozheniya', 'pravopisanie-pristavok', 'kolichestvo-simvolov', 'delenie-s-ostatkom', 'kartochki-dlya-detey', 'taymer-onlayn', 'razryady-chisel', 'tablica-slozheniya', 'vidy-treugolnikov', 'storony-gorizonta', 'pryamougolnik', 'razdelitelnyy-myagkiy-znak', 'dlina-volny', 'teorema-sinusov', 'davlenie', 'vpisannaya-okruzhnost', 'modul-chisla', 'matematicheskie-rebusy', 'udareniya', 'chetyrehugolnik', 'tonkaya-linza', 'nakloneniya-glagola', 'kalendar-prirody', 'formuly-trigonometrii', 'okruglenie-chisel', 'sostav-pochvy', 'vidy-plodov', 'portfolio-uchenika', 'ne-s-glagolami', 'virusy', 'kalkulyator-dney', 'vitaminy', 'stroenie-zemli', 'obosoblennye-opredeleniya', 'chastica', 'kalkulyator-stazha', 'obrashchenie', 'znaki-zodiaka', 'grecheskiy-alfavit', 'formuly-ploshchadey', 'razmery-detskoy-odezhdy', 'postroenie-secheniy', 'tsya-i-tsya', 'kalkulyator-nds', 'azbuka-morze', 'generator-qr-koda', 'generator-paroley', 'matricy', 'morskoy-boy', 'transliteraciya', 'generator-shtrih-kodov', 'domino', 'kalkulyator-vremeni', 'skolko-let', 'skolko-gramm-v-lozhke', 'koleso-fortuny', 'kalkulyator-onlayn', 'kreditnyy-kalkulyator', 'shahmaty', 'shashki', 'raschet-oboev', 'pravila-voleybola', 'pravila-basketbola', 'kalkulyator-vkladov', 'kalkulyator-otpusknyh', 'kalkulyator-bolnichnogo', 'kalkulyator-ndfl', 'nardy', 'kalkulyator-imt', 'krestiki-noliki', 'pravila-futbola', 'loto', 'pasyans-kosynka', 'pasyans-pauk', 'madzhong', 'slova-iz-slova', 'ugaday-slovo', 'trenazher-pechati', 'igra-2048', 'raschet-peney', 'krossvordy-onlayn', 'skanvordy', 'tri-v-ryad', 'ipotechnyy-kalkulyator', 'raschet-pri-uvolnenii', 'konverter-edinic', 'kalkulyator-pensii', 'zmeyka', 'igra-durak', 'pasyans-soliter', 'kalkulyator-drobey', 'kalkulyator-edinogo-posobiya', 'kalkulyator-kaloriy', 'kalkulyator-beremennosti', 'kalkulyator-gosposhliny', 'dosrochnoe-pogashenie', 'sekundomer-onlayn', 'igry-na-dvoih', 'saper-onlayn', 'kalkulyator-rashoda-topliva', 'kalkulyator-ballov-ege', 'kalkulyator-vznosov-ip', 'kalkulyator-ploshchadi', 'igry-onlayn', 'pazly-onlayn', 'igra-shariki', 'pyatnashki', 'pianino-onlayn', 'rost-i-ves-rebenka', 'kalkulyator-osago', 'transportnyy-nalog', 'nalog-na-vklady', 'testy-5-klass', 'generator-teksta', 'kalkulyator-procentov', 'kalkulyator-skf', 'pasyansy-onlayn', 'testy-6-klass', 'testy-7-klass', 'testy-8-klass', 'testy-po-istorii', 'igry-dlya-detey-onlayn', 'kalkulyator-zarplaty', 'risovalka-onlayn', 'testy-po-angliyskomu-yazyku', 'kalkulyator-alimentov', 'kalkulyator-betona', 'testy-po-biologii', 'kalkulyator-dekretnyh', 'testy-po-geografii', 'testy-po-obshchestvoznaniyu', 'kalkulyator-plitki', 'testy-po-informatike', 'test-na-erudiciyu', 'naydi-otlichiya-onlayn', 'proekt-moya-shkola', 'kak-pomoch-pticam-zimoy', 'proekt-moya-malaya-rodina', 'proekt-raznoobrazie-prirody', 'temy-proektov', 'rasskaz-o-slove', 'proekt-krasnaya-kniga-rossii', 'kalkulyator-materinskogo-kapitala', 'temy-proektov-5-9-klass', 'zashchita-proekta', 'kak-sdelat-knizhku-malyshku', 'prozhitochnyy-minimum-2027', 'peni-po-nalogam', 'kalkulyator-usn', 'mrot-2027', 'raspisanie-zvonkov', 'indeksaciya-pensiy-2027', 'kalkulyator-nalogov', 'krasnaya-kniga-mira', 'kalkulyator-patenta', 'proekty-1-klass', 'kanikuly-2027', 'kalkulyator-voennoy-pensii', 'proekty-po-angliyskomu', 'chto-izmenitsya-v-2027-godu', 'sroki-sdachi-otchetnosti-2027', 'vpr-po-matematike-5-klass', 'vpr-po-matematike-6-klass', 'individualnyy-proekt', 'vpr-2027', 'vpr-po-matematike-8-klass', 'ege-po-matematike-baza', 'vpr-po-matematike-7-klass', 'raspisanie-oge-ege-2027', 'vpr-po-informatike-8-klass', 'oge-po-informatike', 'oge-po-matematike', 'ege-po-matematike-profil', 'oge-po-fizike', 'vpr-po-fizike-7-klass', 'ege-po-informatike', 'vpr-po-fizike-8-klass', 'oge-po-biologii', 'oge-po-obshchestvoznaniyu', 'oge-po-geografii', 'kalkulyator-ballov-oge', 'vpr-po-biologii-7-klass', 'vpr-po-biologii-6-klass', 'vpr-po-biologii-5-klass', 'vpr-po-geografii-7-klass', 'proekt-semya-slov', 'vozmem-pod-zashchitu', 'vpr-po-biologii-8-klass', 'vpr-po-istorii-7-klass', 'vpr-po-geografii-5-klass', 'tvorcheskiy-proekt-po-tehnologii', 'vpr-po-istorii-5-klass', 'vpr-5-klass', 'vpr-6-klass', 'vpr-7-klass', 'vpr-8-klass', 'vpr-po-geografii-6-klass', 'proekt-zapovedniki-rossii', 'bogatstva-otdannye-lyudyam', 'vpr-po-geografii-8-klass', 'vpr-po-istorii-6-klass', 'vpr-po-russkomu-yazyku-5-klass', 'vpr-po-russkomu-yazyku-6-klass', 'vpr-po-istorii-8-klass', 'vpr-po-russkomu-yazyku-8-klass', 'vpr-po-russkomu-yazyku-7-klass', 'itogovoe-sobesedovanie', 'oge-po-himii', 'oge-po-russkomu-yazyku', 'ege-po-biologii', 'ege-po-himii', 'ege-po-geografii', 'ege-po-angliyskomu', 'vpr-po-informatike-7-klass', 'vpr-po-himii-8-klass', 'vpr-po-literature', 'primery-2-klass', 'primery-3-klass', 'primery-4-klass', 'vpr-po-angliyskomu-yazyku', 'soobshcheniya-2-klass', 'soobshcheniya-3-klass', 'soobshcheniya-4-klass', 'ege-po-russkomu-yazyku', 'rabochie-listy-1-klass', 'rabochie-listy-2-klass', 'rabochie-listy-3-klass', 'rabochie-listy-4-klass', 'zadachi-2-klass', 'zadachi-3-klass', 'zadachi-4-klass', 'proekty-2-klass', 'proekty-3-klass', 'proekty-4-klass', 'doklad-o-zhivotnom', 'diktanty-1-klass', 'rabochie-listy-po-chteniyu-2-klass', 'rabochie-listy-po-chteniyu-3-klass', 'rabochie-listy-po-chteniyu-4-klass', 'testy-po-okruzhayushchemu-miru-2-klass', 'testy-po-okruzhayushchemu-miru-3-klass', 'testy-po-okruzhayushchemu-miru-4-klass', 'kartochki-po-russkomu-2-klass', 'kartochki-po-russkomu-3-klass', 'kartochki-po-russkomu-4-klass', 'kontrolnye-raboty-2-klass', 'kontrolnye-raboty-3-klass', 'kontrolnye-raboty-4-klass', 'sochineniya-2-klass', 'sochineniya-3-klass', 'sochineniya-4-klass', 'zadachi-5-klass', 'zadachi-6-klass', 'zadachi-1-klass', 'skazki', 'skazka-kolobok', 'skazka-repka', 'skazka-teremok', 'skazka-kurochka-ryaba', 'skazka-zayushkina-izbushka', 'skazka-volk-i-semero-kozlyat', 'skazka-lisa-i-zhuravl', 'skazka-zimovye-zverey', 'skazka-gusi-lebedi', 'skazka-tri-medvedya', 'testy-po-chteniyu-2-klass', 'testy-po-chteniyu-3-klass', 'testy-po-chteniyu-4-klass', 'rabochie-listy-5-klass', 'rabochie-listy-6-klass', 'rabochie-listy-7-klass', 'kontrolnye-raboty-5-klass', 'kontrolnye-raboty-6-klass', 'sochineniya-5-klass', 'sochineniya-6-klass', 'sochineniya-7-klass', 'diktanty-5-klass', 'diktanty-6-klass', 'diktanty-7-klass', 'samostoyatelnye-raboty-2-klass', 'samostoyatelnye-raboty-3-klass', 'samostoyatelnye-raboty-4-klass', 'ege-po-obshchestvoznaniyu', 'soobshcheniya-5-klass', 'soobshcheniya-6-klass', 'primery-5-klass', 'primery-6-klass', 'slovarnye-slova-2-klass', 'slovarnye-slova-3-klass', 'slovarnye-slova-4-klass', 'oge-po-angliyskomu', 'kartochki-po-matematike-2-klass', 'kartochki-po-matematike-3-klass', 'kartochki-po-matematike-4-klass', 'kontrolnye-raboty-1-klass', 'rabochie-listy-po-angliyskomu-2-klass', 'rabochie-listy-po-angliyskomu-3-klass', 'rabochie-listy-po-angliyskomu-4-klass', 'ege-po-fizike', 'skazki-na-noch', 'samostoyatelnye-raboty-5-klass', 'samostoyatelnye-raboty-6-klass', 'kontrolnye-raboty-7-klass', 'kontrolnye-raboty-8-klass', 'skazka-lisichka-so-skalochkoy', 'skazka-petushok-i-bobovoe-zernyshko', 'skazka-morozko', 'skazka-carevna-lyagushka', 'skazka-po-shchuchemu-veleniyu', 'skazka-kasha-iz-topora', 'skazka-lisa-i-volk', 'skazka-kot-i-lisa', 'skazka-vershki-i-koreshki', 'skazka-u-straha-glaza-veliki', 'podgotovka-k-shkole', 'sochinenie-oge', 'oge-po-istorii', 'kratkoe-soderzhanie', 'kratkoe-soderzhanie-revizor', 'kratkoe-soderzhanie-shinel', 'kratkoe-soderzhanie-posle-bala', 'kratkoe-soderzhanie-kapitanskaya-dochka', 'kratkoe-soderzhanie-dubrovskiy', 'kratkoe-soderzhanie-taras-bulba', 'kratkoe-soderzhanie-mumu', 'kratkoe-soderzhanie-evgeniy-onegin', 'kratkoe-soderzhanie-prestuplenie-i-nakazanie', 'kratkoe-soderzhanie-otcy-i-deti', 'kratkoe-soderzhanie-komu-na-rusi-zhit-horosho', 'kratkoe-soderzhanie-bezhin-lug', 'kratkoe-soderzhanie-kavkazskiy-plennik', 'kratkoe-soderzhanie-mcyri', 'kratkoe-soderzhanie-mednyy-vsadnik', 'kratkoe-soderzhanie-oblomov', 'ege-po-istorii', 'analiz-stihotvoreniya', 'harakteristika-geroya', 'kontrolnye-raboty-9-klass', 'sochinenie-ege', 'detskie-posobiya-2027', 'itogovoe-sochinenie', 'kak-vyuchit-stih', 'proekt-po-matematike', 'logicheskie-zadachi', 'samostoyatelnye-raboty-7-klass', 'samostoyatelnye-raboty-8-klass', 'zadachi-po-fizike-7-klass', 'zadachi-po-fizike-8-klass', 'zadachi-po-geometrii', 'zadachi-po-geometrii-7-klass', 'zadachi-po-geometrii-8-klass', 'zadachi-po-geometrii-9-klass', 'kratkoe-soderzhanie-geroy-nashego-vremeni', 'kratkoe-soderzhanie-gore-ot-uma', 'kratkoe-soderzhanie-groza', 'kratkoe-soderzhanie-mertvye-dushi', 'kratkoe-soderzhanie-levsha', 'kratkoe-soderzhanie-noch-pered-rozhdestvom', 'kratkoe-soderzhanie-stancionnyy-smotritel', 'kratkoe-soderzhanie-vishnevyy-sad', 'kratkoe-soderzhanie-yushka', 'kratkoe-soderzhanie-alenkiy-cvetochek', 'kratkoe-soderzhanie-chernaya-kurica', 'kratkoe-soderzhanie-gorodok-v-tabakerke', 'kratkoe-soderzhanie-kashtanka', 'kratkoe-soderzhanie-serebryanoe-kopytce', 'testy-po-fizike', 'testy-po-himii', 'sochineniya-8-klass', 'sochineniya-9-klass', 'testy-9-klass', 'testy-po-literature', 'testy-po-istorii-5-klass', 'testy-po-istorii-6-klass', 'testy-po-biologii-5-klass', 'testy-po-biologii-6-klass', 'testy-po-biologii-7-klass', 'trenazher-po-angliyskomu', 'trenazher-po-matematike', 'soobshcheniya-7-klass', 'soobshcheniya-8-klass', 'klassnyy-chas', 'rasskaz-na-angliyskom', 'testy-po-istorii-7-klass', 'testy-po-istorii-8-klass', 'testy-po-istorii-9-klass', 'trenazher-po-russkomu-yazyku', 'testy-po-geografii-5-klass', 'testy-po-geografii-6-klass', 'testy-po-geografii-7-klass', 'testy-po-geografii-8-klass', 'testy-po-geografii-9-klass', 'testy-po-biologii-8-klass', 'testy-po-biologii-9-klass', 'testy-po-obshchestvoznaniyu-8-klass', 'testy-po-obshchestvoznaniyu-9-klass', 'kontrolnye-raboty-po-russkomu-7-klass', 'kontrolnye-raboty-po-russkomu-8-klass', 'kontrolnye-raboty-po-russkomu-9-klass', 'diktanty-8-klass', 'diktanty-9-klass', 'slovarnye-slova-5-klass', 'slovarnye-slova-6-klass', 'izlozheniya-5-klass', 'izlozheniya-6-klass', 'izlozheniya-7-klass', 'izlozheniya-8-klass', 'szhatoe-izlozhenie-oge', 'sochinenie-po-kartine', 'scenariy-dnya-rozhdeniya', 'igry-na-den-rozhdeniya', 'biografii-pisateley', 'biografiya-pushkina', 'biografiya-lermontova', 'zadaniya-na-leto', 'zadaniya-na-leto-posle-1-klassa', 'zadaniya-na-leto-posle-2-klassa', 'zadaniya-na-leto-posle-3-klassa', 'zadaniya-na-leto-posle-4-klassa', 'zadaniya-po-russkomu-yazyku-1-klass', 'zadaniya-po-russkomu-yazyku-2-klass', 'zadaniya-po-russkomu-yazyku-3-klass', 'zadaniya-po-russkomu-yazyku-4-klass', 'scenariy-23-fevralya', 'konkursy-na-23-fevralya', 'scenariy-8-marta', 'konkursy-na-8-marta', 'amurskiy-tigr', 'snezhnyy-bars', 'belyy-medved', 'zubr', 'manul', 'biografiya-tolstogo', 'biografiya-chehova', 'biografiya-nekrasova', 'biografiya-esenina', 'kak-narisovat-babochku', 'kak-narisovat-cvetok', 'kak-narisovat-ezhika', 'podelki-na-den-kosmonavtiki', 'kak-narisovat-mashinu', 'kak-narisovat-rybku', 'kak-narisovat-sovu', 'raznostnoe-sravnenie', 'kratnoe-sravnenie', 'privedenie-k-edinice', 'chisla-po-summe-i-raznosti', 'zadachi-na-razrezy', 'golovy-i-nogi', 'zadachi-na-sovmestnuyu-rabotu', 'proporcionalnoe-delenie'].map((x) => `shablony/${x}/`)];
+const LICHNOE = ['broshyura/', 'knizhka-iz-lista/', 'kniga-iz-tetradey/', 'kartinka-na-neskolko-listov-a4/', 'foto-v-pdf/', 'kalendar-2027/', 'valentinka/', ...['gramoty', 'propisi', 'semeynoe-drevo', 'pismo-dedu-morozu', 'pismo-ot-deda-moroza', 'bukvy-dlya-vyrezaniya', 'raskraska-iz-foto', 'foto-po-kletochkam', 'valentinka-onlayn', 'titulnyy-list', 'ramki-a4', 'ramka-po-gostu', 'proekt-krasnaya-kniga', 'foto-v-ramku', 'risunok-moya-semya', 'proekt-moya-semya', 'proekt-professii', 'proekt-tayna-imeni', 'gerb-semi', 'gerb-klassa', 'razvertka-korobki', 'semeynye-tradicii', 'pismo-soldatu', 'rebusy', 'generator-rebusov', 'krossvordy', 'sostavit-krossvord', 'solnechnaya-sistema', 'alfavit', 'angliyskiy-alfavit', 'slovarnye-slova', 'diktanty', 'diktanty-3-klass', 'tehnika-chteniya', 'tehnika-chteniya-1-klass', 'razbor-slova-po-sostavu', 'foneticheskiy-razbor', 'proverochnoe-slovo', 'orfogrammy', 'chitatelskiy-dnevnik', 'chitatelskiy-dnevnik-2-klass', 'chasti-rechi', 'morfologicheskiy-razbor', 'razbor-predlozheniya', 'sinonimy', 'antonimy', 'omonimy', 'cepi-pitaniya', 'frazeologizmy', 'zagadki', 'poslovicy', 'skorogovorki', 'fizminutki', 'palchikovaya-gimnastika', 'artikulyacionnaya-gimnastika', 'viktoriny', 'konsultacii-dlya-roditeley', 'drobi', 'uravneniya', 'sudoku', 'filvordy', 'yaponskie-krossvordy', 'rimskie-cifry', 'chislo-propisyu', 'proizvodstvennyy-kalendar-2027', 'vostochnyy-kalendar', 'tablica-mendeleeva', 'stolbik', 'procenty', 'desyatichnye-drobi', 'perimetr-i-ploshchad', 'edinicy-izmereniya', 'nod-i-nok', 'priznaki-delimosti', 'tablica-kvadratov', 'formuly-sokrashchennogo-umnozheniya', 'zadachi-na-dvizhenie', 'sklonenie-sushchestvitelnyh', 'spryazhenie-glagolov', 'nepravilnye-glagoly', 'tablica-rastvorimosti', 'strany-i-stolicy', 'angliyskie-slova', 'cveta-na-angliyskom', 'chisla-na-angliyskom', 'dni-nedeli-na-angliyskom', 'mesyacy-na-angliyskom', 'semya-na-angliyskom', 'zhivotnye-na-angliyskom', 'eda-na-angliyskom', 'professii-na-angliyskom', 'odezhda-na-angliyskom', 'chasti-tela-na-angliyskom', 'vremena-v-angliyskom', 'present-simple', 'present-continuous', 'past-simple', 'present-perfect', 'future-simple', 'glagol-to-be', 'mestoimeniya-v-angliyskom', 'mnozhestvennoe-chislo-v-angliyskom', 'artikli-v-angliyskom', 'vremena-goda', 'poleznye-iskopaemye', 'stroenie-rasteniya', 'krugovorot-vody', 'pereletnye-pticy', 'narodnye-promysly', 'zhivotnye-i-ih-detenyshi', 'professii-dlya-detey', 'opyty-dlya-detey', 'podvizhnye-igry', 'kartoteka-progulok', 'pravila-bezopasnosti-dlya-detey', 'dinozavry-dlya-detey', 'stroenie-cheloveka', 'griby-siedobnye-i-yadovitye', 'harakteristika-na-rebenka', 'kalkulyator-ocenok', 'srednee-arifmeticheskoe', 'sistemy-schisleniya', 'diskriminant', 'teorema-pifagora', 'tablica-istinnosti', 'ploshchad-treugolnika', 'ploshchad-trapecii', 'dlina-okruzhnosti', 'prostye-chisla', 'generator-sluchaynyh-chisel', 'dorozhnye-znaki', 'otkrytka-s-dnem-rozhdeniya', 'otkrytka-s-novym-godom', 'otkrytka-23-fevralya', 'otkrytka-8-marta', 'otkrytka-s-dnem-rozhdeniya-mame', 'otkrytka-s-dnem-rozhdeniya-prikolnaya', 'otkrytka-spokoynoy-nochi', 'otkrytka-s-yubileem', 'vpr-4-klass', 'vpr-po-matematike-4-klass', 'vpr-po-russkomu-yazyku-4-klass', 'vpr-po-okruzhayushchemu-miru-4-klass', 'vpr-po-angliyskomu-yazyku-4-klass', 'testy-po-matematike', 'testy-po-russkomu-yazyku', 'testy-po-okruzhayushchemu-miru', 'izlozheniya', 'kontrolnoe-spisyvanie', 'sochineniya', 'odnokorennye-slova', 'organy-chuvstv', 'organizm-cheloveka-3-klass', 'nashe-pitanie', 'opora-tela-i-dvizhenie', 'ogon-voda-i-gaz', 'shkola-kulinarov', 'kto-nas-zashchishchaet', 'narechie', 'sozvezdiya', 'paronimy', 'prichastnyy-oborot', 'mir-drevnosti-4-klass', 'srednie-veka-4-klass', 'esli-hochesh-byt-zdorov-2-klass', 'beregis-avtomobilya-2-klass', 'dorozhnye-znaki-3-klass', 'domashnie-opasnosti-2-klass', 'rezhim-dnya-dlya-detey', 'pozhar-2-klass', 'poleznye-iskopaemye-3-klass', 'chtoby-put-byl-schastlivym-3-klass', 'opasnye-mesta-3-klass', 'ekologicheskaya-bezopasnost-3-klass', 'priroda-i-nasha-bezopasnost-3-klass', 'na-vode-i-v-lesu-2-klass', 'drevnyaya-rus-4-klass', 'opasnye-neznakomcy-2-klass', 'rastenievodstvo-3-klass', 'zhivotnovodstvo-3-klass', 'kakaya-byvaet-promyshlennost-3-klass', 'chto-takoe-dengi-3-klass', 'semeynyy-byudzhet-3-klass', 'novoe-vremya-4-klass', 'dyhanie-i-krovoobrashchenie-3-klass', 'umey-preduprezhdat-bolezni-3-klass', 'zdorovyy-obraz-zhizni-3-klass', 'strana-gorodov-4-klass', 'dikie-i-domashnie-zhivotnye', 'gruppy-zhivotnyh', 'nasekomye', 'dikorastushchie-i-kulturnye-rasteniya', 'pervocvety', 'dvenadcat-mesyacev', 'den-kosmonavtiki', 'kulikovskaya-bitva-4-klass', 'dlya-chego-nuzhna-ekonomika-3-klass', 'noveyshee-vremya-4-klass', 'petr-velikiy-4-klass', 'lomonosov-4-klass', 'formy-zemnoy-poverhnosti-2-klass', 'vodnye-bogatstva-2-klass', 'orientirovanie-na-mestnosti-2-klass', 'moskovskiy-kreml-2-klass', 'gorod-na-neve-2-klass', 'zhizn-drevnih-slavyan-4-klass', 'otechestvennaya-voyna-1812-goda-4-klass', 'ekaterina-velikaya-4-klass', 'rossiya-na-karte-2-klass', 'nashi-blizhayshie-sosedi-3-klass', 'emocii-dlya-detey', 'goroda-rossii', 'strany-mira-proekt', 'velikaya-otechestvennaya-voyna-4-klass', 'puteshestvie-po-materikam-2-klass', 'goroda-geroi', 'ekonomika-rodnogo-kraya', 'materiki-i-okeany', 'komnatnye-rasteniya', 'simvoly-rossii', 'zolotoe-kolco-rossii', 'svoystva-vody', 'morskie-obitateli', 'derevya-kustarniki-travy', 'transport-dlya-detey', 'pochemu-raduga-raznocvetnaya-1-klass', 'narody-rossii', 'vidy-sporta', 'muzykalnye-instrumenty', 'porody-sobak-dlya-detey', 'ovoshchi-i-frukty-dlya-detey', 'vremena-glagola', 'poryadok-deystviy', 'logarifmy', 'proizvodnaya', 'kvadratnyy-koren', 'deeprichastnyy-oborot', 'slovosochetanie', 'imya-prilagatelnoe', 'n-i-nn', 'odnosostavnye-predlozheniya', 'mestoimeniya', 'velikie-polkovodcy-rossii', 'cvety-nazvaniya-dlya-detey', 'prirodnye-yavleniya-dlya-detey', 'zhivotnye-afriki-dlya-detey', 'zapovedniki-rossii-4-klass', 'tablica-sinusov', 'past-continuous', 'past-perfect', 'present-perfect-continuous', 'future-continuous', 'modalnye-glagoly-v-angliyskom', 'uslovnye-predlozheniya-v-angliyskom', 'stepeni-sravneniya-v-angliyskom', 'there-is-there-are', 'predlogi-v-angliyskom', 'gerundiy', 'passivnyy-zalog-v-angliyskom', 'prityazhatelnyy-padezh-v-angliyskom', 'kosvennaya-rech-v-angliyskom', 'vremya-na-angliyskom', 'frazovye-glagoly', 'voprosy-v-angliyskom', 'poryadok-slov-v-angliyskom', 'some-any', 'much-many', 'poryadkovye-chislitelnye-v-angliyskom', 'complex-object', 'to-be-going-to', 'used-to', 'have-got', 'infinitiv-v-angliyskom', 'narechiya-v-angliyskom', 'povelitelnoe-naklonenie-v-angliyskom', 'prichastie-v-angliyskom', 'formuly-po-fizike', 'molyarnaya-massa', 'valentnost', 'priznaki-ravenstva-treugolnikov', 'arifmeticheskaya-progressiya', 'geometricheskaya-progressiya', 'tablica-stepeney', 'svoystva-stepeney', 'sistema-uravneniy', 'neravenstva', 'grafik-funkcii', 'stepen-okisleniya', 'dostoprimechatelnosti-rossii', 'dni-voinskoy-slavy-rossii', 'pticy-nazvaniya-dlya-detey', 'ryby-nazvaniya-dlya-detey', 'padezhi-russkogo-yazyka', 'stepeni-sravneniya-prilagatelnyh', 'lesnye-zhivotnye-dlya-detey', 'parallelogramm', 'podobie-treugolnikov', 'vektory', 'teoriya-veroyatnosti', 'teorema-kosinusov', 'ovr', 'trigonometricheskie-uravneniya', 'elektronnaya-konfiguraciya', 'pryamougolnyy-treugolnik', 'romb', 'ravnobedrennyy-treugolnik', 'oksidy', 'trapeciya', 'bissektrisa', 'sredstva-vyrazitelnosti', 'deeprichastie', 'stroenie-kletki', 'vvodnye-slova', 'odnorodnye-chleny-predlozheniya', 'tipy-himicheskih-reakciy', 'fotosintez', 'slozhnopodchinennoe-predlozhenie', 'pristavki-pre-i-pri', 'stili-rechi', 'prichastie', 'imya-sushchestvitelnoe', 'glagol', 'predlogi', 'imya-chislitelnoe', 'sila-treniya', 'slozhnosochinennoe-predlozhenie', 'klimaticheskie-poyasa', 'pryamaya-rech', 'vpisannyy-ugol', 'nervnaya-sistema', 'vidy-predlozheniy', 'tipy-teksta', 'obyom-figur', 'vidy-skazuemyh', 'krovenosnaya-sistema', 'zakon-oma', 'teorema-vieta', 'otricatelnye-chisla', 'pokazatelnye-uravneniya', 'plotnost-veshchestv', 'pervoobraznaya-i-integral', 'mitoz', 'meyoz', 'soyuzy', 'zakony-nyutona', 'sila-arhimeda', 'himicheskaya-svyaz', 'kolichestvo-teploty', 'kineticheskaya-i-potencialnaya-energiya', 'pishchevaritelnaya-sistema', 'skelet-cheloveka', 'stroenie-cvetka', 'stroenie-lista', 'myshcy-cheloveka', 'bessoyuznoe-slozhnoe-predlozhenie', 'endokrinnaya-sistema', 'gornye-porody', 'sila-tyazhesti', 'stroenie-serdca', 'tkani-rasteniy', 'massovaya-dolya', 'stroenie-semeni', 'stroenie-atmosfery', 'impuls-tela', 'stroenie-glaza', 'mehanicheskaya-rabota', 'gidrosfera', 'stroenie-steblya', 'slozhnoe-predlozhenie', 'ravnouskorennoe-dvizhenie', 'parabola', 'sila-uprugosti', 'srednyaya-skorost', 'prelomlenie-sveta', 'magnitnoe-pole', 'proporciya', 'mediana-treugolnika', 'vysota-treugolnika', 'dyhatelnaya-sistema', 'stroenie-kornya', 'vydelitelnaya-sistema', 'parallelnye-pryamye', 'biosfera', 'litosfera', 'stroenie-uha', 'bakterii', 'alkany', 'zemnovodnye', 'golosemennye', 'chlenistonogie', 'presmykayushchiesya', 'stroenie-griba', 'mollyuski', 'mlekopitayushchie', 'pokrytosemennye', 'vodorosli', 'ionnye-uravneniya', 'chervi', 'korni-s-cheredovaniem', 'stroenie-atoma', 'kisloty', 'koordinatnaya-ploskost', 'mehanicheskie-kolebaniya', 'zakon-kulona', 'soedinenie-provodnikov', 'paporotniki', 'mhi', 'gazovye-zakony', 'kishechnopolostnye', 'socvetiya', 'lishayniki', 'prosteyshie', 'rakoobraznye', 'paukoobraznye', 'vegetativnoe-razmnozhenie', 'kolichestvo-veshchestva', 'iglokozhie', 'lineynaya-funkciya', 'smezhnye-ugly', 'sila-toka', 'tire-mezhdu-podlezhashchim-i-skazuemym', 'ugly-treugolnika', 'gidroliz-soley', 'glavnye-chleny-predlozheniya', 'pravopisanie-pristavok', 'kolichestvo-simvolov', 'delenie-s-ostatkom', 'kartochki-dlya-detey', 'taymer-onlayn', 'razryady-chisel', 'tablica-slozheniya', 'vidy-treugolnikov', 'storony-gorizonta', 'pryamougolnik', 'razdelitelnyy-myagkiy-znak', 'dlina-volny', 'teorema-sinusov', 'davlenie', 'vpisannaya-okruzhnost', 'modul-chisla', 'matematicheskie-rebusy', 'udareniya', 'chetyrehugolnik', 'tonkaya-linza', 'nakloneniya-glagola', 'kalendar-prirody', 'formuly-trigonometrii', 'okruglenie-chisel', 'sostav-pochvy', 'vidy-plodov', 'portfolio-uchenika', 'ne-s-glagolami', 'virusy', 'kalkulyator-dney', 'vitaminy', 'stroenie-zemli', 'obosoblennye-opredeleniya', 'chastica', 'kalkulyator-stazha', 'obrashchenie', 'znaki-zodiaka', 'grecheskiy-alfavit', 'formuly-ploshchadey', 'razmery-detskoy-odezhdy', 'postroenie-secheniy', 'tsya-i-tsya', 'kalkulyator-nds', 'azbuka-morze', 'generator-qr-koda', 'generator-paroley', 'matricy', 'morskoy-boy', 'transliteraciya', 'generator-shtrih-kodov', 'domino', 'kalkulyator-vremeni', 'skolko-let', 'skolko-gramm-v-lozhke', 'koleso-fortuny', 'kalkulyator-onlayn', 'kreditnyy-kalkulyator', 'shahmaty', 'shashki', 'raschet-oboev', 'pravila-voleybola', 'pravila-basketbola', 'kalkulyator-vkladov', 'kalkulyator-otpusknyh', 'kalkulyator-bolnichnogo', 'kalkulyator-ndfl', 'nardy', 'kalkulyator-imt', 'krestiki-noliki', 'pravila-futbola', 'loto', 'pasyans-kosynka', 'pasyans-pauk', 'madzhong', 'slova-iz-slova', 'ugaday-slovo', 'trenazher-pechati', 'igra-2048', 'raschet-peney', 'krossvordy-onlayn', 'skanvordy', 'tri-v-ryad', 'ipotechnyy-kalkulyator', 'raschet-pri-uvolnenii', 'konverter-edinic', 'kalkulyator-pensii', 'zmeyka', 'igra-durak', 'pasyans-soliter', 'kalkulyator-drobey', 'kalkulyator-edinogo-posobiya', 'kalkulyator-kaloriy', 'kalkulyator-beremennosti', 'kalkulyator-gosposhliny', 'dosrochnoe-pogashenie', 'sekundomer-onlayn', 'igry-na-dvoih', 'saper-onlayn', 'kalkulyator-rashoda-topliva', 'kalkulyator-ballov-ege', 'kalkulyator-vznosov-ip', 'kalkulyator-ploshchadi', 'igry-onlayn', 'pazly-onlayn', 'igra-shariki', 'pyatnashki', 'pianino-onlayn', 'rost-i-ves-rebenka', 'kalkulyator-osago', 'transportnyy-nalog', 'nalog-na-vklady', 'testy-5-klass', 'generator-teksta', 'kalkulyator-procentov', 'kalkulyator-skf', 'pasyansy-onlayn', 'testy-6-klass', 'testy-7-klass', 'testy-8-klass', 'testy-po-istorii', 'igry-dlya-detey-onlayn', 'kalkulyator-zarplaty', 'risovalka-onlayn', 'testy-po-angliyskomu-yazyku', 'kalkulyator-alimentov', 'kalkulyator-betona', 'testy-po-biologii', 'kalkulyator-dekretnyh', 'testy-po-geografii', 'testy-po-obshchestvoznaniyu', 'kalkulyator-plitki', 'testy-po-informatike', 'test-na-erudiciyu', 'naydi-otlichiya-onlayn', 'proekt-moya-shkola', 'kak-pomoch-pticam-zimoy', 'proekt-moya-malaya-rodina', 'proekt-raznoobrazie-prirody', 'temy-proektov', 'rasskaz-o-slove', 'proekt-krasnaya-kniga-rossii', 'kalkulyator-materinskogo-kapitala', 'temy-proektov-5-9-klass', 'zashchita-proekta', 'kak-sdelat-knizhku-malyshku', 'prozhitochnyy-minimum-2027', 'peni-po-nalogam', 'kalkulyator-usn', 'mrot-2027', 'raspisanie-zvonkov', 'indeksaciya-pensiy-2027', 'kalkulyator-nalogov', 'krasnaya-kniga-mira', 'kalkulyator-patenta', 'proekty-1-klass', 'kanikuly-2027', 'kalkulyator-voennoy-pensii', 'proekty-po-angliyskomu', 'chto-izmenitsya-v-2027-godu', 'sroki-sdachi-otchetnosti-2027', 'vpr-po-matematike-5-klass', 'vpr-po-matematike-6-klass', 'individualnyy-proekt', 'vpr-2027', 'vpr-po-matematike-8-klass', 'ege-po-matematike-baza', 'vpr-po-matematike-7-klass', 'raspisanie-oge-ege-2027', 'vpr-po-informatike-8-klass', 'oge-po-informatike', 'oge-po-matematike', 'ege-po-matematike-profil', 'oge-po-fizike', 'vpr-po-fizike-7-klass', 'ege-po-informatike', 'vpr-po-fizike-8-klass', 'oge-po-biologii', 'oge-po-obshchestvoznaniyu', 'oge-po-geografii', 'kalkulyator-ballov-oge', 'vpr-po-biologii-7-klass', 'vpr-po-biologii-6-klass', 'vpr-po-biologii-5-klass', 'vpr-po-geografii-7-klass', 'proekt-semya-slov', 'vozmem-pod-zashchitu', 'vpr-po-biologii-8-klass', 'vpr-po-istorii-7-klass', 'vpr-po-geografii-5-klass', 'tvorcheskiy-proekt-po-tehnologii', 'vpr-po-istorii-5-klass', 'vpr-5-klass', 'vpr-6-klass', 'vpr-7-klass', 'vpr-8-klass', 'vpr-po-geografii-6-klass', 'proekt-zapovedniki-rossii', 'bogatstva-otdannye-lyudyam', 'vpr-po-geografii-8-klass', 'vpr-po-istorii-6-klass', 'vpr-po-russkomu-yazyku-5-klass', 'vpr-po-russkomu-yazyku-6-klass', 'vpr-po-istorii-8-klass', 'vpr-po-russkomu-yazyku-8-klass', 'vpr-po-russkomu-yazyku-7-klass', 'itogovoe-sobesedovanie', 'oge-po-himii', 'oge-po-russkomu-yazyku', 'ege-po-biologii', 'ege-po-himii', 'ege-po-geografii', 'ege-po-angliyskomu', 'vpr-po-informatike-7-klass', 'vpr-po-himii-8-klass', 'vpr-po-literature', 'primery-2-klass', 'primery-3-klass', 'primery-4-klass', 'vpr-po-angliyskomu-yazyku', 'soobshcheniya-2-klass', 'soobshcheniya-3-klass', 'soobshcheniya-4-klass', 'ege-po-russkomu-yazyku', 'rabochie-listy-1-klass', 'rabochie-listy-2-klass', 'rabochie-listy-3-klass', 'rabochie-listy-4-klass', 'zadachi-2-klass', 'zadachi-3-klass', 'zadachi-4-klass', 'proekty-2-klass', 'proekty-3-klass', 'proekty-4-klass', 'doklad-o-zhivotnom', 'diktanty-1-klass', 'rabochie-listy-po-chteniyu-2-klass', 'rabochie-listy-po-chteniyu-3-klass', 'rabochie-listy-po-chteniyu-4-klass', 'testy-po-okruzhayushchemu-miru-2-klass', 'testy-po-okruzhayushchemu-miru-3-klass', 'testy-po-okruzhayushchemu-miru-4-klass', 'kartochki-po-russkomu-2-klass', 'kartochki-po-russkomu-3-klass', 'kartochki-po-russkomu-4-klass', 'kontrolnye-raboty-2-klass', 'kontrolnye-raboty-3-klass', 'kontrolnye-raboty-4-klass', 'sochineniya-2-klass', 'sochineniya-3-klass', 'sochineniya-4-klass', 'zadachi-5-klass', 'zadachi-6-klass', 'zadachi-1-klass', 'skazki', 'skazka-kolobok', 'skazka-repka', 'skazka-teremok', 'skazka-kurochka-ryaba', 'skazka-zayushkina-izbushka', 'skazka-volk-i-semero-kozlyat', 'skazka-lisa-i-zhuravl', 'skazka-zimovye-zverey', 'skazka-gusi-lebedi', 'skazka-tri-medvedya', 'testy-po-chteniyu-2-klass', 'testy-po-chteniyu-3-klass', 'testy-po-chteniyu-4-klass', 'rabochie-listy-5-klass', 'rabochie-listy-6-klass', 'rabochie-listy-7-klass', 'kontrolnye-raboty-5-klass', 'kontrolnye-raboty-6-klass', 'sochineniya-5-klass', 'sochineniya-6-klass', 'sochineniya-7-klass', 'diktanty-5-klass', 'diktanty-6-klass', 'diktanty-7-klass', 'samostoyatelnye-raboty-2-klass', 'samostoyatelnye-raboty-3-klass', 'samostoyatelnye-raboty-4-klass', 'ege-po-obshchestvoznaniyu', 'soobshcheniya-5-klass', 'soobshcheniya-6-klass', 'primery-5-klass', 'primery-6-klass', 'slovarnye-slova-2-klass', 'slovarnye-slova-3-klass', 'slovarnye-slova-4-klass', 'oge-po-angliyskomu', 'kartochki-po-matematike-2-klass', 'kartochki-po-matematike-3-klass', 'kartochki-po-matematike-4-klass', 'kontrolnye-raboty-1-klass', 'rabochie-listy-po-angliyskomu-2-klass', 'rabochie-listy-po-angliyskomu-3-klass', 'rabochie-listy-po-angliyskomu-4-klass', 'ege-po-fizike', 'skazki-na-noch', 'samostoyatelnye-raboty-5-klass', 'samostoyatelnye-raboty-6-klass', 'kontrolnye-raboty-7-klass', 'kontrolnye-raboty-8-klass', 'skazka-lisichka-so-skalochkoy', 'skazka-petushok-i-bobovoe-zernyshko', 'skazka-morozko', 'skazka-carevna-lyagushka', 'skazka-po-shchuchemu-veleniyu', 'skazka-kasha-iz-topora', 'skazka-lisa-i-volk', 'skazka-kot-i-lisa', 'skazka-vershki-i-koreshki', 'skazka-u-straha-glaza-veliki', 'podgotovka-k-shkole', 'sochinenie-oge', 'oge-po-istorii', 'kratkoe-soderzhanie', 'kratkoe-soderzhanie-revizor', 'kratkoe-soderzhanie-shinel', 'kratkoe-soderzhanie-posle-bala', 'kratkoe-soderzhanie-kapitanskaya-dochka', 'kratkoe-soderzhanie-dubrovskiy', 'kratkoe-soderzhanie-taras-bulba', 'kratkoe-soderzhanie-mumu', 'kratkoe-soderzhanie-evgeniy-onegin', 'kratkoe-soderzhanie-prestuplenie-i-nakazanie', 'kratkoe-soderzhanie-otcy-i-deti', 'kratkoe-soderzhanie-komu-na-rusi-zhit-horosho', 'kratkoe-soderzhanie-bezhin-lug', 'kratkoe-soderzhanie-kavkazskiy-plennik', 'kratkoe-soderzhanie-mcyri', 'kratkoe-soderzhanie-mednyy-vsadnik', 'kratkoe-soderzhanie-oblomov', 'ege-po-istorii', 'analiz-stihotvoreniya', 'harakteristika-geroya', 'kontrolnye-raboty-9-klass', 'sochinenie-ege', 'detskie-posobiya-2027', 'itogovoe-sochinenie', 'kak-vyuchit-stih', 'proekt-po-matematike', 'logicheskie-zadachi', 'samostoyatelnye-raboty-7-klass', 'samostoyatelnye-raboty-8-klass', 'zadachi-po-fizike-7-klass', 'zadachi-po-fizike-8-klass', 'zadachi-po-geometrii', 'zadachi-po-geometrii-7-klass', 'zadachi-po-geometrii-8-klass', 'zadachi-po-geometrii-9-klass', 'kratkoe-soderzhanie-geroy-nashego-vremeni', 'kratkoe-soderzhanie-gore-ot-uma', 'kratkoe-soderzhanie-groza', 'kratkoe-soderzhanie-mertvye-dushi', 'kratkoe-soderzhanie-levsha', 'kratkoe-soderzhanie-noch-pered-rozhdestvom', 'kratkoe-soderzhanie-stancionnyy-smotritel', 'kratkoe-soderzhanie-vishnevyy-sad', 'kratkoe-soderzhanie-yushka', 'kratkoe-soderzhanie-alenkiy-cvetochek', 'kratkoe-soderzhanie-chernaya-kurica', 'kratkoe-soderzhanie-gorodok-v-tabakerke', 'kratkoe-soderzhanie-kashtanka', 'kratkoe-soderzhanie-serebryanoe-kopytce', 'testy-po-fizike', 'testy-po-himii', 'sochineniya-8-klass', 'sochineniya-9-klass', 'testy-9-klass', 'testy-po-literature', 'testy-po-istorii-5-klass', 'testy-po-istorii-6-klass', 'testy-po-biologii-5-klass', 'testy-po-biologii-6-klass', 'testy-po-biologii-7-klass', 'trenazher-po-angliyskomu', 'trenazher-po-matematike', 'soobshcheniya-7-klass', 'soobshcheniya-8-klass', 'klassnyy-chas', 'rasskaz-na-angliyskom', 'testy-po-istorii-7-klass', 'testy-po-istorii-8-klass', 'testy-po-istorii-9-klass', 'trenazher-po-russkomu-yazyku', 'testy-po-geografii-5-klass', 'testy-po-geografii-6-klass', 'testy-po-geografii-7-klass', 'testy-po-geografii-8-klass', 'testy-po-geografii-9-klass', 'testy-po-biologii-8-klass', 'testy-po-biologii-9-klass', 'testy-po-obshchestvoznaniyu-8-klass', 'testy-po-obshchestvoznaniyu-9-klass', 'kontrolnye-raboty-po-russkomu-7-klass', 'kontrolnye-raboty-po-russkomu-8-klass', 'kontrolnye-raboty-po-russkomu-9-klass', 'diktanty-8-klass', 'diktanty-9-klass', 'slovarnye-slova-5-klass', 'slovarnye-slova-6-klass', 'izlozheniya-5-klass', 'izlozheniya-6-klass', 'izlozheniya-7-klass', 'izlozheniya-8-klass', 'szhatoe-izlozhenie-oge', 'sochinenie-po-kartine', 'scenariy-dnya-rozhdeniya', 'igry-na-den-rozhdeniya', 'biografii-pisateley', 'biografiya-pushkina', 'biografiya-lermontova', 'zadaniya-na-leto', 'zadaniya-na-leto-posle-1-klassa', 'zadaniya-na-leto-posle-2-klassa', 'zadaniya-na-leto-posle-3-klassa', 'zadaniya-na-leto-posle-4-klassa', 'zadaniya-po-russkomu-yazyku-1-klass', 'zadaniya-po-russkomu-yazyku-2-klass', 'zadaniya-po-russkomu-yazyku-3-klass', 'zadaniya-po-russkomu-yazyku-4-klass', 'scenariy-23-fevralya', 'konkursy-na-23-fevralya', 'scenariy-8-marta', 'konkursy-na-8-marta', 'amurskiy-tigr', 'snezhnyy-bars', 'belyy-medved', 'zubr', 'manul', 'biografiya-tolstogo', 'biografiya-chehova', 'biografiya-nekrasova', 'biografiya-esenina', 'kak-narisovat-babochku', 'kak-narisovat-cvetok', 'kak-narisovat-ezhika', 'podelki-na-den-kosmonavtiki', 'kak-narisovat-mashinu', 'kak-narisovat-rybku', 'kak-narisovat-sovu', 'raznostnoe-sravnenie', 'kratnoe-sravnenie', 'privedenie-k-edinice', 'chisla-po-summe-i-raznosti', 'zadachi-na-razrezy', 'golovy-i-nogi', 'zadachi-na-sovmestnuyu-rabotu', 'proporcionalnoe-delenie', 'reka-amur', 'antiteza-v-literature', 'asteroidy', 'atmosfernoe-davlenie', 'atmosfernye-osadki', 'biografiya-ayvazovskogo', 'kak-opredelit-azimut', 'biografiya-baha', 'biografiya-barto', 'venerin-bashmachok', 'ozero-baykal', 'biografiya-bazhova', 'bereza-povislaya', 'vitus-bering', 'biografiya-bethovena', 'biografiya-bianki', 'biografiya-bloka', 'bogorodskaya-igrushka', 'biografiya-bryullova', 'podelki-iz-bumagi-dlya-detey', 'biografiya-bunina', 'kaspiyskoe-more', 'cena-kolichestvo-stoimost', 'chaykovskiy-dlya-detey', 'chernoe-more', 'chislovye-i-bukvennye-vyrazheniya', 'chislovoy-luch', 'biografiya-chukovskogo', 'delenie-drobey', 'semyon-dezhnev', 'dialektizmy', 'dialog-i-monolog', 'doli-3-klass', 'reka-don', 'dopolnenie-v-predlozhenii', 'biografiya-dostoevskogo', 'biografiya-dragunskogo', 'dub-chereshchatyy', 'dyhanie-rasteniy', 'dymkovskaya-igrushka', 'edinicy-vremeni', 'drevniy-egipet', 'gora-elbrus', 'el-obyknovennaya', 'reka-enisey', 'epitet', 'biografiya-feta', 'sochinenie-po-kartine-fevralskaya-lazur', 'filimonovskaya-igrushka', 'gagarin-dlya-detey', 'biografiya-garshina', 'geograficheskaya-obolochka', 'geograficheskie-koordinaty', 'giperbola-v-literature', 'biografiya-glinki', 'biografiya-gorkogo', 'gorodeckaya-rospis', 'harakteristika-gorodnichego', 'paralleli-i-meridiany', 'grammaticheskie-zadaniya-2-klass', 'grammaticheskie-zadaniya-3-klass', 'grammaticheskie-zadaniya-4-klass', 'grammaticheskie-zadaniya-5-klass', 'drevnyaya-greciya', 'harakteristika-grineva', 'gzhelskaya-rospis', 'harakteristika-hlestakova', 'hohlomskaya-rospis', 'drevnyaya-indiya', 'izverzhenie-vulkana', 'kalan', 'kargopolskaya-igrushka', 'podelki-iz-kartona', 'drevniy-kitay', 'krasnaya-kniga-leningradskoy-oblasti', 'krasnaya-kniga-moskovskoy-oblasti', 'krasnaya-kniga-rostovskoy-oblasti', 'krasnaya-kniga-sverdlovskoy-oblasti', 'hristofor-kolumb', 'komety', 'koordinatnaya-pryamaya', 'biografiya-kramskogo', 'krasnaya-kniga-respubliki-bashkortostan', 'krasnaya-kniga-respubliki-tatarstan', 'krasnyy-volk', 'krugovaya-diagramma', 'krug-i-okruzhnost', 'sochinenie-po-kartine-kruzhevnica', 'biografiya-kuindzhi', 'biografiya-kuprina', 'biografiya-kustodieva', 'kutuzov-dlya-detey', 'ladozhskoe-ozero', 'ledniki', 'ledohod', 'leksicheskoe-znachenie-slova', 'reka-lena', 'dalnevostochnyy-leopard', 'zhizn-lesa-4-klass', 'biografiya-levitana', 'lotos-orehonosnyy', 'zhizn-luga-4-klass', 'luna-sputnik-zemli', 'fernan-magellan', 'planeta-mars', 'biografiya-marshaka', 'scenariy-maslenicy', 'masshtab-karty', 'matematicheskiy-diktant-1-klass', 'matematicheskiy-diktant-2-klass', 'matematicheskiy-diktant-3-klass', 'matematicheskiy-diktant-4-klass', 'matematicheskaya-skazka', 'biografiya-mayakovskogo', 'mendeleev-dlya-detey', 'planeta-merkuriy', 'metafora', 'meteory-i-meteority', 'mezenskaya-rospis', 'mikrotema-teksta', 'proekt-mir-knig-4-klass', 'mnogochleny-7-klass', 'mnogougolnik', 'mnogoznachnye-slova', 'biografiya-mocarta', 'moda-mediana-razmah', 'sochinenie-moya-mama', 'biografiya-musorgskogo', 'neologizmy', 'planeta-neptun', 'afanasiy-nikitin', 'biografiya-nosova', 'privedenie-drobey-k-obshchemu-znamenatelyu', 'obstoyatelstvo-v-predlozhenii', 'odnochleny-7-klass', 'reka-oka', 'okeanicheskie-techeniya', 'olicetvorenie', 'opisanie-vesny', 'opisanie-zimy', 'opredelenie', 'opylenie-rasteniy', 'biografiya-ostrovskogo', 'biografiya-paustovskogo', 'rozovyy-pelikan', 'peremestitelnoe-svoystvo', 'perenos-slov', 'sochinenie-po-kartine-pervyy-sneg', 'pion-tonkolistnyy', 'planeta-zemlya', 'plan-mestnosti-5-klass', 'plan-teksta', 'pochemu-duet-veter', 'podelki-v-detskiy-sad', 'privedenie-podobnyh-slagaemyh', 'podzemnye-vody', 'pogoda-i-klimat', 'biografiya-polenova', 'polovode', 'poyasa-osveshchennosti', 'proekt-imena-prilagatelnye-v-zagadkah', 'prilivy-i-otlivy', 'biografiya-prishvina', 'priznaki-vesny', 'priznaki-zimy', 'professionalizmy', 'biografiya-prokofeva', 'pryamaya-i-obratnaya-proporcionalnost', 'prorastanie-semyan', 'pryamaya-luch-otrezok', 'pryamoe-i-perenosnoe-znachenie-slova', 'racionalnye-chisla', 'biografiya-rahmaninova', 'raspredelitelnoe-svoystvo-umnozheniya', 'rasteniya-zimoy', 'svoystva-ravenstv', 'razlozhenie-mnogochlena-na-mnozhiteli', 'stihotvornye-razmery', 'reka-ob', 'reki-rossii', 'osnovnye-formy-relefa-zemli', 'biografiya-repina', 'proekt-rifma-2-klass', 'biografiya-rimskogo-korsakova', 'rododendron-shlippenbaha', 'biografiya-saltykova-shchedrina', 'planeta-saturn', 'biografiya-savrasova', 'saygak', 'rasprostranenie-semyan', 'biografiya-serova', 'shema-predlozheniya-1-klass', 'biografiya-shishkina', 'biografiya-shopena', 'biografiya-shuberta', 'raskrytie-skobok', 'slozhenie-drobey-s-raznymi-znamenatelyami', 'smeshannye-chisla', 'sochetatelnoe-svoystvo', 'sokrashchenie-drobey', 'solenost-morskoy-vody', 'solnce-zvezda', 'prirodnoe-soobshchestvo-4-klass', 'sosna-obyknovennaya', 'sravnenie-v-literature', 'sravnenie-chisel', 'srednyaya-liniya-treugolnika', 'srednyaya-liniya-trapecii', 'sterh', 'stihi-na-23-fevralya-dlya-detey', 'stihi-na-8-marta-dlya-detey', 'stihi-pro-zimu-dlya-detey', 'stolbchataya-diagramma', 'biografiya-surikova', 'suvorov-dlya-detey', 'biografiya-sviridova', 'osnovnoe-svoystvo-drobi', 'soglasovanie-upravlenie-primykanie', 'sredstva-svyazi-predlozheniy-v-tekste', 'tablica-chastot', 'tema-i-glavnaya-mysl-teksta', 'tereshkova-dlya-detey', 'terminy-v-russkom-yazyke', 'tis-yagodnyy', 'tverdye-i-myagkie-soglasnye', 'umnozhenie-drobey', 'planeta-uran', 'ustarevshie-slova', 'vasko-da-gama', 'biografiya-vasnecova', 'planeta-venera', 'vesennie-mesyacy', 'pravilnye-i-nepravilnye-drobi', 'vidy-oblakov', 'soglasovannye-i-nesoglasovannye-opredeleniya', 'vlazhnost-vozduha', 'zhizn-presnogo-vodoema-4-klass', 'reka-volga', 'sochinenie-po-kartine-vratar', 'zadachi-na-vremya-4-klass', 'vremya-po-chasam', 'biografiya-vrubelya', 'vtorostepennye-chleny-predlozheniya', 'vyhuhol', 'vyvetrivanie', 'planeta-yupiter', 'zagadki-pro-zimu', 'zaimstvovannye-slova', 'solnechnoe-i-lunnoe-zatmenie', 'zemletryaseniya', 'zhargonizmy', 'zhenshen', 'zhivotnye-zimoy', 'zhostovskaya-rospis', 'zimnie-igry-dlya-detey', 'zimnie-mesyacy', 'zimnie-podelki-v-shkolu', 'zvonkie-i-gluhie-soglasnye', 'kak-narisovat-belku', 'kak-narisovat-pingvina', 'raskraski-cvety', 'raskraski-frukti', 'raskraski-morskie-zhivotnye', 'raskraski-pticy', 'raskraski-babochki', 'raskraski-domashnie-zhivotnye', 'raskraski-lesnye-zveri', 'raskraski-transport', 'raskraski-zimnie-scenki', 'kak-narisovat-cherepahu', 'kak-narisovat-derevo', 'kak-narisovat-domik', 'kak-narisovat-grib', 'kak-narisovat-grushu', 'kak-narisovat-kaktus', 'kak-narisovat-keks', 'kak-narisovat-klubniku', 'kak-narisovat-korablik', 'kak-narisovat-koronu', 'kak-narisovat-bozhju-korovku', 'kak-narisovat-lunu', 'kak-narisovat-lyagushku', 'kak-narisovat-mishku', 'kak-narisovat-morozhenoe', 'kak-narisovat-oblako', 'kak-narisovat-parovozik', 'kak-narisovat-pchelku', 'kak-narisovat-radugu', 'kak-narisovat-romashku', 'kak-narisovat-rozu', 'kak-narisovat-samolet', 'kak-narisovat-serdechko', 'kak-narisovat-vozdushnyj-shar', 'kak-narisovat-shchenka', 'kak-narisovat-sinicu', 'kak-narisovat-snegovika', 'kak-narisovat-solnce', 'kak-narisovat-tort', 'kak-narisovat-tulpan', 'kak-narisovat-ulitku', 'kak-narisovat-vishenku', 'kak-narisovat-yabloko', 'kak-narisovat-zayca', 'kak-narisovat-zontik', 'kak-narisovat-zvezdu', 'kak-narisovat-snegirya'].map((x) => `shablony/${x}/`)];
 // По 40 страниц на тест: все сразу не успевают за отведённые 90 секунд
 for (let n = 0; n < LICHNOE.length; n += 40) test(`счётчик не видит личного: имён файлов, вписанных слов, снимков (с ${n + 1}-й страницы)`, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('knizhkoy-cookie', 'ok'));

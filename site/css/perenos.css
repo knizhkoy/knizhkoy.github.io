@@ -1,0 +1,15 @@
+#perenos-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+#perenos-choice{font:inherit;min-height:44px;padding:6px;box-sizing:border-box;max-width:100%}
+#perenos [hidden]{display:none!important}
+#perenos .perenos-set{margin:12px 0;min-width:0}
+#perenos .perenos-set li{margin-bottom:10px}
+#perenos .perenos-entry input,#perenos .perenos-entry select{box-sizing:border-box;width:100%;max-width:400px;font:inherit;min-height:44px;padding:6px}
+#perenos .perenos-msg{margin:4px 0;font-weight:bold}
+#perenos .btn{min-height:44px;max-width:100%;white-space:normal;margin:4px}
+#perenos .perenos-check{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.perenos-diagram{display:block;max-width:100%;height:auto}
+.perenos-pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.perenos-pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0}
+.perenos-pics a[download]{display:block;overflow-wrap:anywhere}
+.perenos-pics a[download]::after{display:block;margin-top:4px}
+.perenos-pics img{display:block;width:100%;height:auto;aspect-ratio:480/679}

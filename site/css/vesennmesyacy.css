@@ -1,0 +1,68 @@
+
+#vesennmesyacy .vesennmesyacy-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#vesennmesyacy .vesennmesyacy-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#vesennmesyacy button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#vesennmesyacy .vesennmesyacy-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#vesennmesyacy .vesennmesyacy-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#vesennmesyacy .vesennmesyacy-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#vesennmesyacy .vesennmesyacy-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#vesennmesyacy .vesennmesyacy-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#vesennmesyacy .vesennmesyacy-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#vesennmesyacy .vesennmesyacy-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#vesennmesyacy textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#vesennmesyacy [hidden] {display:none !important;}
+#vesennmesyacy .vesennmesyacy-question p[data-vopros] {font-weight:700;}
+#vesennmesyacy .vesennmesyacy-question details {margin-top:10px;}
+.article details.vesennmesyacy-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#vesennmesyacy .vesennmesyacy-answer:not([open]) > :not(summary) {display:none;}
+#vesennmesyacy #vesennmesyacy-reset, #vesennmesyacy #vesennmesyacy-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#vesennmesyacy .vesennmesyacy-reading .btn {min-height:44px;}
+#vesennmesyacy .sk-shirokaya {overflow:auto;max-width:100%;}
+#vesennmesyacy .sk-shirokaya table {min-width:520px;word-break:normal;}
+#vesennmesyacy ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#vesennmesyacy ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#vesennmesyacy ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#vesennmesyacy ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#vesennmesyacy .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#vesennmesyacy .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#vesennmesyacy .sk-shirokaya table td {overflow-wrap:break-word;}
+.vesennmesyacy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#vesennmesyacy ul.pics.tituly li a span, #vesennmesyacy ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#vesennmesyacy .vesennmesyacy-cards, #vesennmesyacy .vesennmesyacy-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#vesennmesyacy .vesennmesyacy-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#vesennmesyacy details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#vesennmesyacy .vesennmesyacy-diagram, #vesennmesyacy .vesennmesyacy-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#vesennmesyacy ul.pics.tituly li {flex-basis:130px;}
+#vesennmesyacy ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#vesennmesyacy .vesennmesyacy-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#vesennmesyacy .vesennmesyacy-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#vesennmesyacy-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#vesennmesyacy #vesennmesyacy-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#vesennmesyacy .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#vesennmesyacy .symbols svg {vertical-align:middle;max-width:100%;}
+#vesennmesyacy .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#vesennmesyacy .vesennmesyacy-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#vesennmesyacy .vesennmesyacy-river th, #vesennmesyacy .vesennmesyacy-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#vesennmesyacy .vesennmesyacy-river tr > :first-child {width:16%;}
+#vesennmesyacy .vesennmesyacy-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#vesennmesyacy .vesennmesyacy-river table, #vesennmesyacy .vesennmesyacy-river tbody, #vesennmesyacy .vesennmesyacy-river tr {display:block;width:100%;box-sizing:border-box;}
+#vesennmesyacy .vesennmesyacy-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#vesennmesyacy .vesennmesyacy-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#vesennmesyacy .vesennmesyacy-river th, #vesennmesyacy .vesennmesyacy-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#vesennmesyacy .vesennmesyacy-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#vesennmesyacy .vesennmesyacy-river tr > :first-child {width:100%;}
+}
+
+#vesennmesyacy .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#vesennmesyacy .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#vesennmesyacy .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#vesennmesyacy .educ-samples p {overflow-wrap:break-word;}
+#vesennmesyacy .math-data {width:100%;table-layout:fixed;border-collapse:collapse;}
+#vesennmesyacy .math-data th,#vesennmesyacy .math-data td {padding:8px;border:1px solid #b6c6d1;overflow-wrap:break-word;}
+#vesennmesyacy .math-data th,#vesennmesyacy .math-data td {font-size:clamp(13px,3.2vw,16px);padding:clamp(4px,1vw,8px);}

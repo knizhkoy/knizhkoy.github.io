@@ -1,0 +1,13 @@
+#bumagadeti .bumagadeti-model{border:1px solid #ddd;border-radius:12px;padding:14px;margin:18px 0;min-width:0;box-sizing:border-box}
+#bumagadeti .bumagadeti-result{max-width:360px;margin:0 auto}
+#bumagadeti svg{display:block;width:100%;height:auto;max-width:100%}
+#bumagadeti .bumagadeti-steps{display:flex;flex-wrap:wrap;gap:12px;padding-left:25px}
+#bumagadeti .bumagadeti-steps li{flex:1 1 190px;min-width:0;max-width:100%;box-sizing:border-box;padding:5px}
+#bumagadeti .bumagadeti-steps p{margin:5px 0 0}
+#bumagadeti .btn{max-width:100%;white-space:normal;min-height:44px;box-sizing:border-box}
+
+.bumagadeti-listy.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.bumagadeti-listy.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.bumagadeti-listy.pics li a[download]{display:block;height:auto}
+.bumagadeti-listy.pics li a[download]::after{display:block;margin-top:4px}
+.bumagadeti-listy.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}

@@ -1,0 +1,32 @@
+
+#bashmachok .bashmachok-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#bashmachok .bashmachok-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#bashmachok button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#bashmachok .bashmachok-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#bashmachok .bashmachok-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#bashmachok .bashmachok-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#bashmachok .bashmachok-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#bashmachok .bashmachok-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#bashmachok .bashmachok-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#bashmachok .bashmachok-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#bashmachok textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#bashmachok [hidden] {display:none !important;}
+#bashmachok .bashmachok-question p[data-vopros] {font-weight:700;}
+#bashmachok .bashmachok-question details {margin-top:10px;}
+.article details.bashmachok-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#bashmachok .bashmachok-answer:not([open]) > :not(summary) {display:none;}
+#bashmachok #bashmachok-reset, #bashmachok #bashmachok-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#bashmachok .bashmachok-reading .btn {min-height:44px;}
+#bashmachok .sk-shirokaya {overflow:auto;max-width:100%;}
+#bashmachok .sk-shirokaya table {min-width:520px;word-break:normal;}
+#bashmachok ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#bashmachok ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#bashmachok ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#bashmachok ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#bashmachok .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#bashmachok .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#bashmachok .sk-shirokaya table td {overflow-wrap:break-word;}
+.bashmachok-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#bashmachok ul.pics.tituly li a span, #bashmachok ul.pics.tituly li a::after {display:block;margin-top:5px;}

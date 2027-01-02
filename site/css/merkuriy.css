@@ -1,0 +1,43 @@
+
+#merkuriy .merkuriy-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#merkuriy .merkuriy-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#merkuriy button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#merkuriy .merkuriy-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#merkuriy .merkuriy-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#merkuriy .merkuriy-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#merkuriy .merkuriy-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#merkuriy .merkuriy-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#merkuriy .merkuriy-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#merkuriy .merkuriy-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#merkuriy textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#merkuriy [hidden] {display:none !important;}
+#merkuriy .merkuriy-question p[data-vopros] {font-weight:700;}
+#merkuriy .merkuriy-question details {margin-top:10px;}
+.article details.merkuriy-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#merkuriy .merkuriy-answer:not([open]) > :not(summary) {display:none;}
+#merkuriy #merkuriy-reset, #merkuriy #merkuriy-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#merkuriy .merkuriy-reading .btn {min-height:44px;}
+#merkuriy .sk-shirokaya {overflow:auto;max-width:100%;}
+#merkuriy .sk-shirokaya table {min-width:520px;word-break:normal;}
+#merkuriy ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#merkuriy ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#merkuriy ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#merkuriy ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#merkuriy .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#merkuriy .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#merkuriy .sk-shirokaya table td {overflow-wrap:break-word;}
+.merkuriy-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#merkuriy ul.pics.tituly li a span, #merkuriy ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#merkuriy .merkuriy-cards, #merkuriy .merkuriy-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#merkuriy .merkuriy-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#merkuriy details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#merkuriy .merkuriy-diagram, #merkuriy .merkuriy-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#merkuriy ul.pics.tituly li {flex-basis:130px;}
+#merkuriy ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#merkuriy .merkuriy-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#merkuriy .merkuriy-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#merkuriy-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}

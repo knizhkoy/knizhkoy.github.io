@@ -1,0 +1,80 @@
+
+#stolbdiagramma .stolbdiagramma-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#stolbdiagramma .stolbdiagramma-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#stolbdiagramma button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#stolbdiagramma .stolbdiagramma-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#stolbdiagramma .stolbdiagramma-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#stolbdiagramma .stolbdiagramma-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#stolbdiagramma .stolbdiagramma-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#stolbdiagramma .stolbdiagramma-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#stolbdiagramma .stolbdiagramma-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#stolbdiagramma .stolbdiagramma-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#stolbdiagramma textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#stolbdiagramma [hidden] {display:none !important;}
+#stolbdiagramma .stolbdiagramma-question p[data-vopros] {font-weight:700;}
+#stolbdiagramma .stolbdiagramma-question details {margin-top:10px;}
+.article details.stolbdiagramma-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#stolbdiagramma .stolbdiagramma-answer:not([open]) > :not(summary) {display:none;}
+#stolbdiagramma #stolbdiagramma-reset, #stolbdiagramma #stolbdiagramma-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#stolbdiagramma .stolbdiagramma-reading .btn {min-height:44px;}
+#stolbdiagramma .sk-shirokaya {overflow:auto;max-width:100%;}
+#stolbdiagramma .sk-shirokaya table {min-width:520px;word-break:normal;}
+#stolbdiagramma ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#stolbdiagramma ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#stolbdiagramma ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#stolbdiagramma ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#stolbdiagramma .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#stolbdiagramma .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#stolbdiagramma .sk-shirokaya table td {overflow-wrap:break-word;}
+.stolbdiagramma-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#stolbdiagramma ul.pics.tituly li a span, #stolbdiagramma ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#stolbdiagramma .stolbdiagramma-cards, #stolbdiagramma .stolbdiagramma-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#stolbdiagramma .stolbdiagramma-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#stolbdiagramma details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#stolbdiagramma .stolbdiagramma-diagram, #stolbdiagramma .stolbdiagramma-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#stolbdiagramma ul.pics.tituly li {flex-basis:130px;}
+#stolbdiagramma ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#stolbdiagramma .stolbdiagramma-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#stolbdiagramma .stolbdiagramma-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#stolbdiagramma-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#stolbdiagramma #stolbdiagramma-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#stolbdiagramma .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#stolbdiagramma .symbols svg {vertical-align:middle;max-width:100%;}
+#stolbdiagramma .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#stolbdiagramma .stolbdiagramma-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#stolbdiagramma .stolbdiagramma-river th, #stolbdiagramma .stolbdiagramma-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#stolbdiagramma .stolbdiagramma-river tr > :first-child {width:16%;}
+#stolbdiagramma .stolbdiagramma-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#stolbdiagramma .stolbdiagramma-river table, #stolbdiagramma .stolbdiagramma-river tbody, #stolbdiagramma .stolbdiagramma-river tr {display:block;width:100%;box-sizing:border-box;}
+#stolbdiagramma .stolbdiagramma-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#stolbdiagramma .stolbdiagramma-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#stolbdiagramma .stolbdiagramma-river th, #stolbdiagramma .stolbdiagramma-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#stolbdiagramma .stolbdiagramma-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#stolbdiagramma .stolbdiagramma-river tr > :first-child {width:100%;}
+}
+
+#stolbdiagramma .math-diagram {display:block;width:100%;max-width:540px;height:auto;margin:10px auto;}
+#stolbdiagramma .math-clock {max-width:220px;}
+#stolbdiagramma .math-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#stolbdiagramma .math-samples .math-clock {flex:1 1 190px;width:100%;max-width:220px;}
+#stolbdiagramma .stolbdiagramma-input label {display:block;font-weight:700;margin-top:12px;}
+#stolbdiagramma .stolbdiagramma-input input {display:block;min-height:44px;width:100%;max-width:310px;box-sizing:border-box;padding:8px;font:inherit;border:2px solid #273b50;background:#fff;}
+#stolbdiagramma .stolbdiagramma-input input.stolbdiagramma-right {border-color:#1c6d43;background:#e8f6ed;}
+#stolbdiagramma .stolbdiagramma-input input.stolbdiagramma-wrong {border-color:#b30062;background:#f8e4ef;}
+#stolbdiagramma .stolbdiagramma-input button {display:block;min-height:44px;margin:12px 0;max-width:100%;box-sizing:border-box;}
+#stolbdiagramma #stolbdiagramma-inputreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+
+#stolbdiagramma .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#stolbdiagramma .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#stolbdiagramma .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#stolbdiagramma .math-data {width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;}
+#stolbdiagramma .math-data th,#stolbdiagramma .math-data td {border:1px solid #273b50;padding:6px 4px;text-align:center;overflow-wrap:normal;}
+#stolbdiagramma .math-data th {background:#e7f1f6;}
+#stolbdiagramma .periodic-number,#stolbdiagramma-page .periodic-number {white-space:nowrap;}
+#stolbdiagramma-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}

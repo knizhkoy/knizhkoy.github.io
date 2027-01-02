@@ -1,0 +1,67 @@
+
+#mikrotema .mikrotema-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#mikrotema .mikrotema-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#mikrotema button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#mikrotema .mikrotema-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#mikrotema .mikrotema-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#mikrotema .mikrotema-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#mikrotema .mikrotema-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#mikrotema .mikrotema-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#mikrotema .mikrotema-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#mikrotema .mikrotema-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#mikrotema textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#mikrotema [hidden] {display:none !important;}
+#mikrotema .mikrotema-question p[data-vopros] {font-weight:700;}
+#mikrotema .mikrotema-question details {margin-top:10px;}
+.article details.mikrotema-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#mikrotema .mikrotema-answer:not([open]) > :not(summary) {display:none;}
+#mikrotema #mikrotema-reset, #mikrotema #mikrotema-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#mikrotema .mikrotema-reading .btn {min-height:44px;}
+#mikrotema .sk-shirokaya {overflow:auto;max-width:100%;}
+#mikrotema .sk-shirokaya table {min-width:520px;word-break:normal;}
+#mikrotema ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#mikrotema ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#mikrotema ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#mikrotema ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#mikrotema .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#mikrotema .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#mikrotema .sk-shirokaya table td {overflow-wrap:break-word;}
+.mikrotema-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#mikrotema ul.pics.tituly li a span, #mikrotema ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#mikrotema .mikrotema-cards, #mikrotema .mikrotema-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#mikrotema .mikrotema-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#mikrotema details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#mikrotema .mikrotema-diagram, #mikrotema .mikrotema-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#mikrotema ul.pics.tituly li {flex-basis:130px;}
+#mikrotema ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#mikrotema .mikrotema-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#mikrotema .mikrotema-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#mikrotema-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#mikrotema #mikrotema-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#mikrotema .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#mikrotema .symbols svg {vertical-align:middle;max-width:100%;}
+#mikrotema .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#mikrotema .mikrotema-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#mikrotema .mikrotema-river th, #mikrotema .mikrotema-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#mikrotema .mikrotema-river tr > :first-child {width:16%;}
+#mikrotema .mikrotema-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#mikrotema .mikrotema-river table, #mikrotema .mikrotema-river tbody, #mikrotema .mikrotema-river tr {display:block;width:100%;box-sizing:border-box;}
+#mikrotema .mikrotema-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#mikrotema .mikrotema-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#mikrotema .mikrotema-river th, #mikrotema .mikrotema-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#mikrotema .mikrotema-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#mikrotema .mikrotema-river tr > :first-child {width:100%;}
+}
+
+#mikrotema .mikrotema-card p, #mikrotema .mikrotema-answer p {white-space:pre-line;}
+#mikrotema .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#mikrotema .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#mikrotema .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#mikrotema .educ-samples p {overflow-wrap:break-word;}
+#mikrotema-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}

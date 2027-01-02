@@ -1,0 +1,5 @@
+.risunokkk-new .pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.risunokkk-new .pics li{display:block;flex:0 1 156px;max-width:156px;min-width:0}
+.risunokkk-new .pics a[download]{display:block}
+.risunokkk-new .pics a[download]::after{display:block;margin-top:4px}
+.risunokkk-new .pics img{width:100%;height:auto;aspect-ratio:480/679}

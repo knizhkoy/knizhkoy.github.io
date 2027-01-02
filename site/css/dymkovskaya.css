@@ -1,0 +1,45 @@
+
+#dymkovskaya .dymkovskaya-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#dymkovskaya .dymkovskaya-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#dymkovskaya button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#dymkovskaya .dymkovskaya-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#dymkovskaya .dymkovskaya-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#dymkovskaya .dymkovskaya-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#dymkovskaya .dymkovskaya-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#dymkovskaya .dymkovskaya-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#dymkovskaya .dymkovskaya-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#dymkovskaya .dymkovskaya-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#dymkovskaya textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#dymkovskaya [hidden] {display:none !important;}
+#dymkovskaya .dymkovskaya-question p[data-vopros] {font-weight:700;}
+#dymkovskaya .dymkovskaya-question details {margin-top:10px;}
+.article details.dymkovskaya-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#dymkovskaya .dymkovskaya-answer:not([open]) > :not(summary) {display:none;}
+#dymkovskaya #dymkovskaya-reset, #dymkovskaya #dymkovskaya-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#dymkovskaya .dymkovskaya-reading .btn {min-height:44px;}
+#dymkovskaya .sk-shirokaya {overflow:auto;max-width:100%;}
+#dymkovskaya .sk-shirokaya table {min-width:520px;word-break:normal;}
+#dymkovskaya ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#dymkovskaya ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#dymkovskaya ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#dymkovskaya ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#dymkovskaya .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#dymkovskaya .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#dymkovskaya .sk-shirokaya table td {overflow-wrap:break-word;}
+.dymkovskaya-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#dymkovskaya ul.pics.tituly li a span, #dymkovskaya ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#dymkovskaya .dymkovskaya-cards, #dymkovskaya .dymkovskaya-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#dymkovskaya .dymkovskaya-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#dymkovskaya details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#dymkovskaya .dymkovskaya-diagram, #dymkovskaya .dymkovskaya-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#dymkovskaya ul.pics.tituly li {flex-basis:130px;}
+#dymkovskaya ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#dymkovskaya .dymkovskaya-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#dymkovskaya .dymkovskaya-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#dymkovskaya-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+#dymkovskaya .dymkovskaya-motif {display:block;width:100%;height:auto;max-width:480px;margin:6px auto;}

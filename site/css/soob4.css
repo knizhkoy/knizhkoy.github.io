@@ -1,0 +1,41 @@
+
+#soob4 .soob4-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#soob4 .soob4-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#soob4 button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#soob4 .soob4-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#soob4 .soob4-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#soob4 .soob4-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#soob4 .soob4-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#soob4 .soob4-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#soob4 .soob4-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#soob4 .soob4-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#soob4 textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#soob4 [hidden] {display:none !important;}
+#soob4 .soob4-question p[data-vopros] {font-weight:700;}
+#soob4 .soob4-question details {margin-top:10px;}
+.article details.soob4-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#soob4 .soob4-answer:not([open]) > :not(summary) {display:none;}
+#soob4 #soob4-reset, #soob4 #soob4-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#soob4 .soob4-reading .btn {min-height:44px;}
+#soob4 .sk-shirokaya {overflow:auto;max-width:100%;}
+#soob4 .sk-shirokaya table {min-width:520px;word-break:normal;}
+#soob4 ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#soob4 ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#soob4 ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#soob4 ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#soob4 .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#soob4 .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#soob4 .sk-shirokaya table td {overflow-wrap:break-word;}
+.soob4-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#soob4 ul.pics.tituly li a span, #soob4 ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#soob4 .soob4-cards, #soob4 .soob4-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#soob4 .soob4-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#soob4 details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#soob4 .soob4-diagram, #soob4 .soob4-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#soob4 ul.pics.tituly li {flex-basis:130px;}
+#soob4 ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#soob4 .soob4-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#soob4 .soob4-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}

@@ -13,6 +13,13 @@
 <script type="importmap">
 { "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
 </script>
+<style>
+.krma-samoproverka-gallery{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.krma-samoproverka-gallery li{display:block;flex:1 1 120px;max-width:156px;min-width:0}
+.krma-samoproverka-gallery a[download]{display:block;overflow-wrap:anywhere}
+.krma-samoproverka-gallery a[download]::after{display:block;margin-top:4px}
+.krma-samoproverka-gallery img{display:block;width:100%;height:auto;aspect-ratio:480/679}
+</style>
 <!-- head-extras -->
 <link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/kartochki-po-matematike-3-klass/">
 <meta property="og:type" content="website">
@@ -58,7 +65,7 @@
   <h1>Карточки по математике для 3 класса с ответами</h1>
   <p>Карточки для 3 класса помогают закрепить таблицу умножения и освоить то, что идёт следом: внетабличные вычисления, деление с остатком, числа до 1000, площадь и доли. Соберите свой набор или возьмите готовые листы.</p>
   <p class="sk-formula">13 тем · таблица, остаток, доли, площадь · разрезные карточки «вопрос – ответ»</p>
-  <p>Сразу к нужному: <a href="#podbor">подобрать и скачать</a>, <a href="#trenazher">решать на экране</a>, <a href="#gotovye">три карточки с ответами</a>, <a href="#listy">18 готовых листов</a>, <a href="#temy">правила тем</a>, <a href="#voprosy">частые вопросы</a>.</p>
+  <p>Сразу к нужному: <a href="#podbor">подобрать и скачать</a>, <a href="#trenazher">решать на экране</a>, <a href="#gotovye">три карточки с ответами</a>, <a href="#samoproverka">карточки для самопроверки</a>, <a href="#listy">19 готовых листов</a>, <a href="#temy">правила тем</a>, <a href="#voprosy">частые вопросы</a>.</p>
 <div id="karmat" data-klass="3">
   <h2 id="podbor">Подобрать и скачать карточки</h2>
   <div class="sostav">
@@ -101,10 +108,27 @@
       <details class="krma-otv"><summary>Ответы и решения</summary><ol><li><b>32 см</b> <span class="krma-resh">(11 + 5) · 2 = 32 см</span></li><li><b>&lt;</b> <span class="krma-resh">35 см² и 36 см². Знак: &lt;</span></li><li><b>64</b> <span class="krma-resh">32 : 4 = 8; 8 · 8 = 64</span></li><li><b>24 см²</b> <span class="krma-resh">8 · 3 = 24 см²</span></li><li><b>40 м²</b> <span class="krma-resh">8 · 5 = 40 м²</span></li><li><b>60 см²</b> <span class="krma-resh">10 · 6 = 60 см²</span></li></ol></details>
     </article>
   </div>
-  <h2 id="listy">18 готовых листов для печати, 3 класс</h2>
-  <p>13 листов по темам (по две карточки и ответы), памятка, лист из 4 смешанных карточек и 3 набора разрезных карточек «вопрос – ответ» по 24 штуки для двусторонней печати.</p>
+  <h2 id="samoproverka">Карточки для самопроверки, 3 класс</h2>
+  <p>Иногда мало пересчитать пример тем же способом. Проверьте результат обратным действием, сравните с приблизительным ответом и посмотрите, подходит ли он к условию задачи.</p>
+  <p>Например, разность 527 − 231 можно проверить сложением: 296 + 231 = 527. При делении с остатком проверьте и произведение с остатком, и то, что остаток меньше делителя.</p>
+  <p><a class="btn primary" href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-samoproverka.pdf" download>Скачать две карточки с ключом А4</a></p>
+  <div class="krma-setka">
+    <article class="krma-karta">
+      <header class="krma-karta-gl"><h3>Проверка обратным действием</h3><span>3 класс</span></header>
+      <ol class="krma-spisok"><li data-vopros>Петя записал: 438 + 267 = 605. Вычти 267 из 605. Верна ли сумма? Если нет, исправь её.</li><li data-vopros>Оля записала: 804 − 356 = 448. Прибавь 356 к 448. Верна ли разность?</li><li data-vopros>Лена получила: 96 : 4 = 22. Умножь 22 на 4. Верен ли ответ? Если нет, исправь частное.</li><li data-vopros>Коля записал: 67 : 8 = 7 (ост. 11). Чему равно 7 · 8 + 11? Сравни остаток с делителем. Исправь запись.</li></ol>
+      <details class="krma-otv"><summary>Ответы и решения</summary><ol><li><b>338; нет; 705</b> <span class="krma-resh">605 − 267 = 338, а не 438. Верно: 438 + 267 = 705; 705 − 267 = 438.</span></li><li><b>804; да</b> <span class="krma-resh">448 + 356 = 804. Разность верна.</span></li><li><b>88; нет; 24</b> <span class="krma-resh">22 · 4 = 88, а не 96. Верно: 96 : 4 = 24; 24 · 4 = 96.</span></li><li><b>67; 11 &gt; 8; 8 (ост. 3)</b> <span class="krma-resh">7 · 8 + 11 = 67, но 11 &gt; 8. Верно: 67 : 8 = 8 (ост. 3). Проверка: 8 · 8 + 3 = 67; 3 &lt; 8.</span></li></ol></details>
+    </article>
+    <article class="krma-karta">
+      <header class="krma-karta-gl"><h3>Прикидка и проверка задачи</h3><span>3 класс</span></header>
+      <ol class="krma-spisok"><li data-vopros>Для 398 + 205 замени числа близкими круглыми: 400 и 200. Чему равна прикидка? Вычисли точную сумму.</li><li data-vopros>Уменьшаемое 612 больше 600, вычитаемое 187 меньше 200. Сравни 612 − 187 с 400 без точного вычисления, затем вычисли разность.</li><li data-vopros>У Миши 2 м 4 дм ленты. Он отрезал 70 см и получил остаток 170 см. Вырази исходную длину в сантиметрах, проверь остаток сложением. Верен ли он?</li><li data-vopros>В пяти коробках по 18 карандашей. Коля взял 25 карандашей и ответил, что осталось 115. Может ли остаток быть больше исходного количества? Найди правильный остаток.</li></ol>
+      <details class="krma-otv"><summary>Ответы и решения</summary><ol><li><b>600; 603</b> <span class="krma-resh">400 + 200 = 600. Точно: 398 + 205 = 603. Результат близок к 600.</span></li><li><b>&gt;; 425</b> <span class="krma-resh">600 − 200 = 400. Если уменьшаемое больше, а вычитаемое меньше, разность больше 400. Точно: 612 − 187 = 425.</span></li><li><b>240 см; 240 см; да</b> <span class="krma-resh">2 м 4 дм = 240 см. Проверка: 170 + 70 = 240 см. Остаток верен.</span></li><li><b>нет; 65</b> <span class="krma-resh">5 · 18 = 90. После того как часть карандашей взяли, их стало меньше. 90 − 25 = 65.</span></li></ol></details>
+    </article>
+
+  </div>
+  <h2 id="listy">19 готовых листов для печати, 3 класс</h2>
+  <p>13 листов по темам (по две карточки и ответы), памятка, лист из 4 смешанных карточек, лист для самопроверки и 3 набора разрезных карточек «вопрос – ответ» по 24 штуки для двусторонней печати.</p>
   <!-- kletki:listy -->
-  <ul class="pics tituly">
+  <ul class="pics tituly krma-samoproverka-gallery">
     <li id="kartochki-po-matematike-3-klass-m3-tab-umn-del"><a href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-m3-tab-umn-del.pdf" download><img src="kartochki-po-matematike-3-klass-m3-tab-umn-del.webp" width="480" height="679" alt="Карточки 3 класс: Таблица умножения и деления: лист из двух карточек и лист ответов по теме «Таблица умножения и деления» для 3 класса" loading="lazy"><span>Таблица умножения и деления</span></a></li>
     <li id="kartochki-po-matematike-3-klass-m3-vnetab-3"><a href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-m3-vnetab-3.pdf" download><img src="kartochki-po-matematike-3-klass-m3-vnetab-3.webp" width="480" height="679" alt="Карточки 3 класс: Внетабличное умножение и деление: лист из двух карточек и лист ответов по теме «Внетабличное умножение и деление» для 3 класса" loading="lazy"><span>Внетабличное умножение и деление</span></a></li>
     <li id="kartochki-po-matematike-3-klass-m3-ostatok-3"><a href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-m3-ostatok-3.pdf" download><img src="kartochki-po-matematike-3-klass-m3-ostatok-3.webp" width="480" height="679" alt="Карточки 3 класс: Деление с остатком: лист из двух карточек и лист ответов по теме «Деление с остатком» для 3 класса" loading="lazy"><span>Деление с остатком</span></a></li>
@@ -123,6 +147,7 @@
     <li id="kartochki-po-matematike-3-klass-m3-vopr-tablica"><a href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-m3-vopr-tablica.pdf" download><img src="kartochki-po-matematike-3-klass-m3-vopr-tablica.webp" width="480" height="679" alt="Разрезные: таблица умножения, 3 класс: 24 двусторонние карточки вопрос – ответ по таблице умножения на 6–9" loading="lazy"><span>24 карточки: умножение</span></a></li>
     <li id="kartochki-po-matematike-3-klass-m3-vopr-edinicy"><a href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-m3-vopr-edinicy.pdf" download><img src="kartochki-po-matematike-3-klass-m3-vopr-edinicy.webp" width="480" height="679" alt="Разрезные: единицы измерения, 3 класс: 24 двусторонние карточки вопрос – ответ по единицам измерения" loading="lazy"><span>24 карточки: единицы</span></a></li>
     <li id="kartochki-po-matematike-3-klass-m3-vopr-doli"><a href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-m3-vopr-doli.pdf" download><img src="kartochki-po-matematike-3-klass-m3-vopr-doli.webp" width="480" height="679" alt="Разрезные: доли числа, 3 класс: 24 двусторонние карточки вопрос – ответ по долям числа" loading="lazy"><span>24 карточки: доли</span></a></li>
+    <li id="kartochki-po-matematike-3-klass-samoproverka"><a href="../../pdf/kartochki-po-matematike-3-klass/kartochki-po-matematike-3-klass-samoproverka.pdf" download><img src="kartochki-po-matematike-3-klass-samoproverka.webp" width="480" height="679" alt="Две карточки для проверки решения – обратное действие и прикидка, ключ на втором листе" loading="lazy"><span>Самопроверка: 2 карточки</span></a></li>
   </ul>
   <!-- /kletki:listy -->
   <h2 id="kak">Как заниматься по карточкам</h2>
@@ -188,7 +213,7 @@
   <p>Число можно писать без единицы измерения, остаток – в виде 4 ост. 5, дробь – в виде 3/5, для сравнения – один из знаков больше, меньше или равно.</p>
   <h3>Можно ли заниматься без принтера?</h3>
   <p>Да. В блоке «Решать на экране» идут 8 заданий выбранной темы с подсказкой и ходом решения после ответа.</p>
-  <p>Рядом: <a href="../tablica-umnozheniya/">Таблица умножения</a>, <a href="../delenie-s-ostatkom/">Деление с остатком</a>, <a href="../zadachi-3-klass/">Задачи, 3 класс</a>, <a href="../kartochki-po-russkomu-3-klass/">Карточки по русскому, 3 класс</a>.</p>
+  <p>Рядом: <a href="../matematicheskiy-diktant-3-klass/">устный счёт по математике, 3 класс</a>, <a href="../doli-3-klass/">доли, 3 класс</a>, <a href="../tablica-umnozheniya/">Таблица умножения</a>, <a href="../delenie-s-ostatkom/">Деление с остатком</a>, <a href="../zadachi-3-klass/">Задачи, 3 класс</a>, <a href="../kartochki-po-russkomu-3-klass/">Карточки по русскому, 3 класс</a>.</p>
   <div class="cta">
     <p>Отправьте страницу тому, кто помогает ребёнку с математикой: учителю, бабушке или другим родителям.</p>
     <p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p>

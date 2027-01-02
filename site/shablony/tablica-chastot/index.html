@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблица частот: абсолютная и относительная частота, примеры | Книжкой</title>
+<meta name="description" content="Таблица частот: как посчитать абсолютную и относительную частоту, заполнить таблицу, проверить её сумму. Правило, задачи с ответами и листы А4 для печати.">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/sostav.css">
+<link rel="stylesheet" href="../../css/chasti.css">
+<link rel="stylesheet" href="../../css/schet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z' fill='%23121212'/%3E%3Cpath d='M32 14v40' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "pdf-lib": "../../vendor/pdf-lib.esm.min.js", "pako": "../../vendor/pako-shim.js", "@pdf-lib/fontkit": "../../vendor/fontkit.es.min.js" } }
+</script>
+<link rel="stylesheet" href="../../css/tablicachastot.css">
+<!-- head-extras -->
+<link rel="canonical" href="https://xn--f1adebcpk.xn--p1ai/shablony/tablica-chastot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Книжкой">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--f1adebcpk.xn--p1ai/shablony/tablica-chastot/">
+<meta property="og:title" content="Таблица частот: абсолютная и относительная частота, примеры">
+<meta property="og:description" content="Таблица частот: как посчитать абсолютную и относительную частоту, заполнить таблицу, проверить её сумму. Правило, задачи с ответами и листы А4 для печати.">
+<meta property="og:image" content="https://xn--f1adebcpk.xn--p1ai/og/shablony-tablica-chastot.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../../fonts/web/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/web/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Книжкой","item":"https://xn--f1adebcpk.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Шаблоны для печати: скачать и распечатать","item":"https://xn--f1adebcpk.xn--p1ai/shablony/"},{"@type":"ListItem","position":3,"name":"Таблица частот","item":"https://xn--f1adebcpk.xn--p1ai/shablony/tablica-chastot/"}]}</script>
+<script type="module" src="../../js/stats.js"></script>
+<script type="module" src="../../js/pwa.js"></script>
+<!-- /head-extras -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Книжкой — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14C24 9 13 9 6 11v40c7-2 18-2 26 3 8-5 19-5 26-3V11c-7-2-18-2-26 3z" fill="#121212"/><path d="M32 14v40" stroke="#e5007d" stroke-width="4"/></svg>
+      Книжкой
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../../knizhka-iz-lista/">Книжка из листа</a>
+      <a href="../../broshyura/">Брошюра</a>
+      <a href="../../kniga-iz-tetradey/">Книга из тетрадей</a>
+      <a href="../../shablony/" aria-current="page">Шаблоны</a>
+      <a href="../../stati/">Статьи</a>
+      <a href="../../kak-sobrat/">Как собрать</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tablicachastot-page" class="wrap article wide"><p class="crumbs"><a href="../../">Главная</a> › <a href="../">Шаблоны</a></p><h1>Таблица частот</h1><p>Таблица частот показывает, сколько раз каждое значение встречается в наборе данных. Абсолютная частота – число повторов. Относительная частота – доля этих повторов среди всех наблюдений: частоту делят на число наблюдений. Для записи в процентах долю умножают на 100%.</p><p>Математика, 7–9 классы.</p>
+<p>Сразу к нужному: <a href="#pravilo">правило</a> · <a href="#tablica">таблица</a> · <a href="#skhema">схема</a> · <a href="#vernye">верно ли утверждение</a> · <a href="#viktorina">викторина</a> · <a href="#vvod">впиши ответ</a> · <a href="#listy">листы А4</a></p>
+<div id="tablicachastot"><h2 id="pravilo">Как составить таблицу частот</h2><div class="sostav tablicachastot-reading"><div class="tablicachastot-tabs">
+<button class="btn" type="button" data-grade="0" aria-pressed="false">Кратко</button>
+<button class="btn" type="button" data-grade="1" aria-pressed="false">Подробно</button>
+</div>
+<section data-story="0"><h3>Кратко</h3><div class="tablicachastot-story"><p>Чтобы составить таблицу частот, выпишите все разные значения набора. Затем посчитайте, сколько раз каждое из них встречается. Например, в ряду 4, 6, 4, 7, 6, 4 число 4 встретилось три раза, число 6 – два, а число 7 – один. Всего шесть наблюдений. Абсолютная частота числа 4 равна 3, относительная – 3/6 = 1/2, то есть 50%. Сумма абсолютных частот равна 6, а сумма точных относительных частот равна 1.</p></div></section>
+<section data-story="1"><h3>Подробно</h3><div class="tablicachastot-story"><p>В длинном наборе данных значения часто повторяются. Чтобы увидеть общую картину, удобно составить таблицу. Сначала запишите каждое различное значение только один раз. Рядом поставьте число его появлений. Это абсолютная частота. Если значений всего N, а частота выбранного значения равна m, то относительная частота равна m/N. Например, если в учебном наборе из 20 карточек семь имеют номер 5, частота этого номера равна 7, а доля – 7/20 = 0,35 = 35%. Проверьте таблицу: сумма частот должна совпадать с общим числом карточек. Сумма точных долей должна быть равна единице, а в процентах – ста процентам. После округления долей их сумма может немного отличаться от единицы. Если числовых значений очень много, их можно объединить в интервалы, например 0 ≤ x &lt; 5 и 5 ≤ x &lt; 10. Число на границе входит только в один интервал. Все наблюдения должны быть учтены ровно по одному разу.</p></div></section>
+<p><a class="btn primary" href="../../pdf/tablica-chastot/tablica-chastot-pravilo.pdf" download>Скачать правило PDF</a></p>
+</div>
+<h2 id="tablica">Главные сведения</h2><div class="tablicachastot-cards"><article class="sostav tablicachastot-card"><h3>N</h3><p>Число всех наблюдений</p></article>
+<article class="sostav tablicachastot-card"><h3>m</h3><p>Абсолютная частота одного значения</p></article>
+<article class="sostav tablicachastot-card"><h3>Относительная частота</h3><p>m/N</p></article>
+<article class="sostav tablicachastot-card"><h3>Процент</h3><p>(m/N) · 100%</p></article>
+<article class="sostav tablicachastot-card"><h3>Проверка частот</h3><p>Сумма равна N</p></article>
+<article class="sostav tablicachastot-card"><h3>Проверка долей</h3><p>Сумма точных долей равна 1</p></article>
+<article class="sostav tablicachastot-card"><h3>Полная таблица</h3><p>Все наблюдения учтены по одному разу</p></article>
+<article class="sostav tablicachastot-card"><h3>Интервал</h3><p>Например, 5 ≤ x &lt; 10</p></article></div>
+<h2 id="skhema">Схема и таблица</h2><div class="tablicachastot-cards"><article class="sostav tablicachastot-card"><h3>1</h3><p>Выписать разные значения</p></article>
+<article class="sostav tablicachastot-card"><h3>2</h3><p>Подсчитать повторы каждого значения</p></article>
+<article class="sostav tablicachastot-card"><h3>3</h3><p>Найти общее число наблюдений N</p></article>
+<article class="sostav tablicachastot-card"><h3>4</h3><p>Разделить каждую частоту на N</p></article>
+<article class="sostav tablicachastot-card"><h3>5</h3><p>Для процентов умножить долю на 100%</p></article>
+<article class="sostav tablicachastot-card"><h3>6</h3><p>Проверить суммы</p></article></div>
+<h3>Таблица 1. Учебные результаты (числа 0, 1, 2, 3)</h3><table class="math-data"><thead><tr><th scope="col">Значение</th><th scope="col">Частота</th><th scope="col">Доля</th><th scope="col">Процент</th></tr></thead><tbody><tr><td>0</td><td>2</td><td>1/5</td><td>20%</td></tr><tr><td>1</td><td>3</td><td>3/10</td><td>30%</td></tr><tr><td>2</td><td>4</td><td>2/5</td><td>40%</td></tr><tr><td>3</td><td>1</td><td>1/10</td><td>10%</td></tr><tr><td>Всего</td><td>10</td><td>1</td><td>100%</td></tr></tbody></table><h3>Таблица 2. Учебная группировка 12 чисел</h3><table class="math-data"><thead><tr><th scope="col">Интервал</th><th scope="col">Частота</th></tr></thead><tbody><tr><td>0 ≤ x &lt; 5</td><td>3</td></tr><tr><td>5 ≤ x &lt; 10</td><td>4</td></tr><tr><td>10 ≤ x &lt; 15</td><td>4</td></tr><tr><td>15 ≤ x &lt; 20</td><td>1</td></tr><tr><td>Всего</td><td>12</td></tr></tbody></table>
+<h2 id="primery">Примеры с разбором</h2><div class="tablicachastot-cards"><article class="sostav tablicachastot-card"><h3>5, 5, 8, 5, 8</h3><p>Частоты: 5 – 3; 8 – 2. Всего 5.</p></article>
+<article class="sostav tablicachastot-card"><h3>6 из 15</h3><p>Доля 6/15 = 2/5; процент 40%.</p></article>
+<article class="sostav tablicachastot-card"><h3>9 из 36</h3><p>Доля 9/36 = 1/4; процент 25%.</p></article>
+<article class="sostav tablicachastot-card"><h3>Всего 24, частоты 10, 7, ?</h3><p>24 − 10 − 7 = 7.</p></article>
+<article class="sostav tablicachastot-card"><h3>30% от 40</h3><p>0,3 · 40 = 12.</p></article>
+<article class="sostav tablicachastot-card"><h3>Интервал 10 ≤ x &lt; 15</h3><p>Число 10 входит, число 15 не входит.</p></article></div>
+<h2 id="podrobno">Разбор темы</h2>
+<h3>Абсолютная частота</h3><p>Для ряда 2, 0, 3, 2, 1, 2, 0, 1, 2, 1 число 0 встречается дважды, число 1 – трижды, число 2 – четырежды, число 3 – один раз. Эти частоты приведены в таблице 1.</p>
+<h3>Относительная частота</h3><p>В таблице 1 всего 10 наблюдений. Для числа 2 доля равна 4/10 = 2/5 = 0,4. Это 40%.</p>
+<h3>Как заполнять пропуск</h3><p>В наборе из 18 наблюдений три частоты равны 6, 4 и неизвестному числу. Неизвестная частота равна 18 − 6 − 4 = 8.</p>
+<h3>Как проверить таблицу</h3><p>Сложите абсолютные частоты. Сумма должна равняться числу наблюдений. Если все значения учтены один раз, сумма точных относительных частот равна 1 или 100%.</p>
+<h3>Как группировать данные</h3><p>В наборе 1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15 можно использовать интервалы от 0 до 5, от 5 до 10, от 10 до 15, от 15 до 20. Левые границы включаем, правые не включаем: 5 попадает только в группу 5 ≤ x &lt; 10. Итог в таблице 2.</p>
+<h3>Частота и вероятность</h3><p>Частоту получают по уже имеющимся данным. Она не означает, что следующий результат обязательно будет таким же. Например, семь пятёрок из двадцати испытаний дают относительную частоту 35%, но не гарантируют пятёрку в следующем испытании.</p>
+<h2 id="fakty">Что важно запомнить</h2><ul><li>Абсолютная частота – целое число от 0 до N.</li><li>Относительная частота – число от 0 до 1.</li><li>В процентах доля находится от 0% до 100%.</li><li>Частота может быть нулевой, если выбранное значение не встретилось.</li><li>Одно значение можно записать в таблице один раз.</li><li>Все наблюдения учитываются, даже если значения повторяются.</li><li>Для сравнения наборов разного размера удобны относительные частоты.</li><li>Сумма точных долей равна 1.</li><li>Округление может немного изменить итог суммы.</li><li>Интервалы не должны перекрываться.</li></ul>
+<h2 id="vernye">Верно ли утверждение?</h2><p>Выберите «да» или «нет» и проверьте ответ.</p><p id="tablicachastot-tfscore" role="status" aria-live="polite">Выберите ответ.</p><p><button id="tablicachastot-tfreset" class="btn" type="button">Начать заново</button></p>
+<div class="sostav tablicachastot-question" data-tf="1" data-correct="0"><p class="mr-fraza" data-vopros>Абсолютная частота показывает число повторов значения.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Это количество появлений в наборе.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="2" data-correct="1"><p class="mr-fraza" data-vopros>В ряду 3, 5, 3, 8, 3 частота числа 3 равна 2.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Троек три.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="3" data-correct="0"><p class="mr-fraza" data-vopros>Относительную частоту получают делением частоты на число всех наблюдений.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Вычисляют долю m/N.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="4" data-correct="1"><p class="mr-fraza" data-vopros>Если всего 20 наблюдений, частота одного значения может быть 25.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Частота не превышает общего числа.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="5" data-correct="0"><p class="mr-fraza" data-vopros>Частота отсутствующего значения равна 0.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Оно ни разу не встретилось.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="6" data-correct="0"><p class="mr-fraza" data-vopros>В наборе 16 значений, одно встречается 4 раза. Его относительная частота 1/4.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 4/16 = 1/4.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="7" data-correct="1"><p class="mr-fraza" data-vopros>Частота 6 из 30 соответствует 6%.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> 6/30 · 100% = 20%.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="8" data-correct="0"><p class="mr-fraza" data-vopros>Если частота равна 5 из 25, доля равна 0,2.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 5/25 = 0,2.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="9" data-correct="1"><p class="mr-fraza" data-vopros>В полной таблице для 12 наблюдений сумма абсолютных частот равна 1.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Она равна числу наблюдений, то есть 12.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="10" data-correct="0"><p class="mr-fraza" data-vopros>В полной таблице точные относительные частоты в сумме дают 1.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Каждое наблюдение учтено один раз.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="11" data-correct="1"><p class="mr-fraza" data-vopros>Доли 0,4 и 0,7 могут быть двумя единственными строками полной таблицы точных долей.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> 0,4 + 0,7 = 1,1, а сумма должна быть 1.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="12" data-correct="0"><p class="mr-fraza" data-vopros>20% и 0,2 обозначают одну долю.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 20/100 = 0,2.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="13" data-correct="1"><p class="mr-fraza" data-vopros>Число 7 входит в интервал 0 ≤ x &lt; 5.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> 7 больше 5, поэтому в этот интервал не входит.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="14" data-correct="1"><p class="mr-fraza" data-vopros>Число 10 одновременно входит в 0 ≤ x &lt; 10 и 10 ≤ x &lt; 20.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Первая правая граница исключена.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="15" data-correct="0"><p class="mr-fraza" data-vopros>Если все 8 значений одинаковы, относительная частота этого значения равна 1.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 8/8 = 1.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="16" data-correct="1"><p class="mr-fraza" data-vopros>Частоту можно найти, не учитывая повторяющиеся наблюдения.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Именно повторы нужно посчитать.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="17" data-correct="0"><p class="mr-fraza" data-vopros>В таблице трёх значений с частотами 8, 6 и 4 всего 18 наблюдений.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 8 + 6 + 4 = 18.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="18" data-correct="1"><p class="mr-fraza" data-vopros>В наборе из 50 карточек частота 10 составляет 50%.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> 10/50 · 100% = 20%.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="19" data-correct="0"><p class="mr-fraza" data-vopros>Для двух наборов разного размера относительные частоты помогают сравнить доли.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> Сравнивают долю, а не только число повторов.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="20" data-correct="1"><p class="mr-fraza" data-vopros>Относительная частота, равная 5/20, составляет 20%.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> 5/20 = 0,25 = 25%.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="21" data-correct="0"><p class="mr-fraza" data-vopros>После округления трёх долей по 1/3 до сотых их сумма равна 0,99.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 0,33 + 0,33 + 0,33 = 0,99.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="22" data-correct="1"><p class="mr-fraza" data-vopros>Частота исхода гарантирует такой же исход в следующем случайном испытании.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Статистика описывает уже полученные результаты.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="23" data-correct="0"><p class="mr-fraza" data-vopros>Если 40% наблюдений составляют 12 записей, то всего записей 30.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Да.</b> 12 : 0,4 = 30.</p></details></div>
+<div class="sostav tablicachastot-question" data-tf="24" data-correct="1"><p class="mr-fraza" data-vopros>Если 12 наблюдений распределены по четырём непересекающимся группам, каждая группа обязательно содержит 3.</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">Да</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Нет</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Нет.</b> Группы могут иметь разную частоту.</p></details></div>
+<h2 id="viktorina">Викторина: 12 вопросов с пояснениями</h2><p id="tablicachastot-score" role="status" aria-live="polite">Выберите вариант ответа или откройте пояснение.</p><p><button class="btn" type="button" id="tablicachastot-reset">Начать заново</button></p>
+<div class="sostav tablicachastot-question" data-question="1" data-correct="2"><p class="mr-fraza" data-vopros>Частота какого значения больше в ряду 4, 9, 4, 2, 9, 4, 2, 4?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 2</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 9</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 4</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 0</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>4.</b> Число 4 встречается четыре раза.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="2" data-correct="0"><p class="mr-fraza" data-vopros>Чему равна относительная частота 9 из 36?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 1/4</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 1/3</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 3/4</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 1/9</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>1/4.</b> 9/36 = 1/4.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="3" data-correct="3"><p class="mr-fraza" data-vopros>Сколько наблюдений, если частоты равны 4, 7, 3 и 6?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 14</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 16</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 17</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 20</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>20.</b> 4 + 7 + 3 + 6 = 20.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="4" data-correct="1"><p class="mr-fraza" data-vopros>Какая частота пропущена, если N = 32, а остальные частоты 6, 9, 8?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 7</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 9</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 11</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 13</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>9.</b> 32 − 6 − 9 − 8 = 9.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="5" data-correct="2"><p class="mr-fraza" data-vopros>Какой процент соответствует частоте 21 из 60?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 21%</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 60%</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 35%</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 45%</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>35%.</b> 21/60 · 100% = 35%.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="6" data-correct="3"><p class="mr-fraza" data-vopros>В каком интервале находится число 15?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 0 ≤ x &lt; 5</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 5 ≤ x &lt; 10</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 10 ≤ x &lt; 15</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 15 ≤ x &lt; 20</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>15 ≤ x &lt; 20.</b> Левая граница 15 включена.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="7" data-correct="0"><p class="mr-fraza" data-vopros>Частоты трёх значений 3, 5, 2. Какова доля второго?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 0,5</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 0,3</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 0,2</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 0,8</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>0,5.</b> 5/(3 + 5 + 2) = 0,5.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="8" data-correct="1"><p class="mr-fraza" data-vopros>В наборе из 80 карточек номер 6 встречается в 25% случаев. Сколько таких карточек?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 15</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 20</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 25</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 30</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>20.</b> 80 · 0,25 = 20.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="9" data-correct="3"><p class="mr-fraza" data-vopros>Какой признак показывает ошибку в полной таблице точных относительных частот?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) Две доли одинаковы</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Есть нулевая доля</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Есть дробь 1/2</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Сумма всех долей 0,9</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>Сумма всех долей 0,9.</b> Сумма точных долей должна быть 1.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="10" data-correct="0"><p class="mr-fraza" data-vopros>В двух наборах значение встречается 12 раз из 40 и 18 раз из 90. Где относительная частота выше?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) В первом</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) Во втором</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) Одинакова</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) Сравнить невозможно</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>В первом.</b> 12/40 = 0,3; 18/90 = 0,2.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="11" data-correct="1"><p class="mr-fraza" data-vopros>Сколько процентов составляет 1/8?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 8%</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 12,5%</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 25%</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 80%</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>12,5%.</b> 100/8 = 12,5.</p></details></div>
+<div class="sostav tablicachastot-question" data-question="12" data-correct="2"><p class="mr-fraza" data-vopros>Доли трёх групп равны 1/2, 1/5 и неизвестной доле. Какова неизвестная доля?</p><div class="tablicachastot-options">
+<button class="btn" type="button" data-option="0" aria-pressed="false">А) 1/10</button>
+<button class="btn" type="button" data-option="1" aria-pressed="false">Б) 1/5</button>
+<button class="btn" type="button" data-option="2" aria-pressed="false">В) 3/10</button>
+<button class="btn" type="button" data-option="3" aria-pressed="false">Г) 7/10</button>
+</div><p class="tablicachastot-feedback" role="status" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>3/10.</b> 1 − 1/2 − 1/5 = 3/10.</p></details></div>
+<h2 id="vvod">Впиши ответ: 8 заданий</h2><p>Введите ответ и нажмите «Проверить».</p><p id="tablicachastot-inputscore" role="status" aria-live="polite">Введите ответ.</p><p><button class="btn" id="tablicachastot-inputreset" type="button">Начать заново</button></p>
+<div class="sostav tablicachastot-input" data-input="1"><p class="mr-fraza" data-vopros>В учебном ряду 7, 4, 7, 2, 4, 7, 9, 2, 7, 4 найди частоту числа 7 и число наблюдений.</p>
+<label for="tablicachastot-input-1-0">Частота 7</label><input id="tablicachastot-input-1-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="4">
+<label for="tablicachastot-input-1-1">Число наблюдений</label><input id="tablicachastot-input-1-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="10">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>4; 10.</b> Семёрка встречается 4 раза; всего 10 чисел.</p></details></div>
+<div class="sostav tablicachastot-input" data-input="2"><p class="mr-fraza" data-vopros>В наборе из 40 записей значение 3 встречается 14 раз. Найди его относительную частоту в процентах.</p>
+<label for="tablicachastot-input-2-0">Процент, без знака %</label><input id="tablicachastot-input-2-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="35">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>35.</b> 14/40 · 100% = 35%.</p></details></div>
+<div class="sostav tablicachastot-input" data-input="3"><p class="mr-fraza" data-vopros>Всего 48 записей. Частоты четырёх значений: 12, 9, 11 и неизвестная. Найди неизвестную частоту.</p>
+<label for="tablicachastot-input-3-0">Частота</label><input id="tablicachastot-input-3-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="16">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>16.</b> 48 − 12 − 9 − 11 = 16.</p></details></div>
+<div class="sostav tablicachastot-input" data-input="4"><p class="mr-fraza" data-vopros>Из 75 карточек 28% имеют номер 8. Сколько таких карточек?</p>
+<label for="tablicachastot-input-4-0">Частота</label><input id="tablicachastot-input-4-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="21">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>21.</b> 75 · 0,28 = 21.</p></details></div>
+<div class="sostav tablicachastot-input" data-input="5"><p class="mr-fraza" data-vopros>Числа 2, 4, 5, 7, 9, 10, 10, 12, 14, 15 разбиты на интервалы 0 ≤ x &lt; 5, 5 ≤ x &lt; 10, 10 ≤ x &lt; 15, 15 ≤ x &lt; 20. Найди частоты второго и третьего интервалов.</p>
+<label for="tablicachastot-input-5-0">Второй интервал</label><input id="tablicachastot-input-5-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="3">
+<label for="tablicachastot-input-5-1">Третий интервал</label><input id="tablicachastot-input-5-1" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="4">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>3; 4.</b> Во втором 5, 7, 9; в третьем 10, 10, 12, 14.</p></details></div>
+<div class="sostav tablicachastot-input" data-input="6"><p class="mr-fraza" data-vopros>Частоты трёх значений 8, 15, 17. Найди долю первого значения в процентах.</p>
+<label for="tablicachastot-input-6-0">Процент, без знака %</label><input id="tablicachastot-input-6-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="20">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>20.</b> 8/(8 + 15 + 17) · 100% = 20%.</p></details></div>
+<div class="sostav tablicachastot-input" data-input="7"><p class="mr-fraza" data-vopros>В первом учебном наборе значение встречается 15 раз из 60, во втором 9 раз из 20. На сколько процентных пунктов доля во втором больше?</p>
+<label for="tablicachastot-input-7-0">Разница, п. п.</label><input id="tablicachastot-input-7-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="20">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>20.</b> 15/60 = 25%; 9/20 = 45%; 45 − 25 = 20 процентных пунктов.</p></details></div>
+<div class="sostav tablicachastot-input" data-input="8"><p class="mr-fraza" data-vopros>В наборе 30 наблюдений: значения 1, 2 и 3 встречаются с частотами 10, 10, 10. Округли каждый процент до целого числа и найди сумму этих трёх округлённых процентов.</p>
+<label for="tablicachastot-input-8-0">Сумма, без знака %</label><input id="tablicachastot-input-8-0" type="text" inputmode="decimal" autocomplete="off" maxlength="48" data-rule="number" data-expected="99">
+<button type="button" class="btn" data-check>Проверить</button><p class="tablicachastot-feedback" role="status" aria-live="polite" hidden></p><details class="tablicachastot-answer"><summary>Ответ с пояснением</summary><p><b>99.</b> 100/3 = 33,333...%; каждый округляется до 33%; сумма 99%.</p></details></div>
+<h2 id="otkrytye">Задания для рассуждения</h2><p>Ответьте своими словами и сравните ответ с образцом.</p>
+<div class="sostav"><p class="mr-fraza"><b>Составь таблицу частот для ряда 6, 8, 6, 5, 8, 6, 5, 9, 6, 8. Запиши все различные значения и частоты.</b></p><details class="tablicachastot-answer"><summary>Образец ответа</summary><p>5 – 2; 6 – 4; 8 – 3; 9 – 1. Проверка: 2 + 4 + 3 + 1 = 10.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>В одном наборе значение встречается 12 раз из 30, в другом 18 раз из 60. В каком выше доля и на сколько процентных пунктов?</b></p><details class="tablicachastot-answer"><summary>Образец ответа</summary><p>12/30 = 40%; 18/60 = 30%. В первом больше на 40 − 30 = 10 процентных пунктов.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>Объясни, почему при группировке по интервалам 0 ≤ x &lt; 5 и 5 ≤ x &lt; 10 число 5 нельзя записать дважды.</b></p><details class="tablicachastot-answer"><summary>Образец ответа</summary><p>В первом интервале правая граница 5 исключена. Во втором левая граница 5 включена. Число 5 входит только во второй интервал.</p></details></div>
+<div class="sostav"><p class="mr-fraza"><b>Придумай набор из 8 чисел с тремя разными значениями, частоты которых равны 4, 3 и 1. Запиши относительные частоты.</b></p><details class="tablicachastot-answer"><summary>Образец ответа</summary><p>Например, 2, 2, 2, 2, 5, 5, 5, 7. Частоты 4, 3, 1. Относительные частоты 1/2, 3/8, 1/8. Их сумма 1.</p></details></div>
+<h2 id="listy">Листы для печати А4</h2><p>Выберите правило, справочный лист или задания. Ответы в отдельном PDF.</p><!-- kletki:listy --><ul class="pics tituly">
+<li id="tablica-chastot-pravilo"><a href="../../pdf/tablica-chastot/tablica-chastot-pravilo.pdf" download><img src="tablica-chastot-pravilo.webp" width="480" height="679" alt="Правило и примеры: лист А4" loading="lazy"><span>Правило и примеры</span></a></li>
+<li id="tablica-chastot-pamyatka"><a href="../../pdf/tablica-chastot/tablica-chastot-pamyatka.pdf" download><img src="tablica-chastot-pamyatka.webp" width="480" height="679" alt="Главные сведения: лист А4" loading="lazy"><span>Главные сведения</span></a></li>
+<li id="tablica-chastot-skhema"><a href="../../pdf/tablica-chastot/tablica-chastot-skhema.pdf" download><img src="tablica-chastot-skhema.webp" width="480" height="679" alt="Схема и таблица: лист А4" loading="lazy"><span>Схема и таблица</span></a></li>
+<li id="tablica-chastot-primery"><a href="../../pdf/tablica-chastot/tablica-chastot-primery.pdf" download><img src="tablica-chastot-primery.webp" width="480" height="679" alt="Примеры и разбор: лист А4" loading="lazy"><span>Примеры и разбор</span></a></li>
+<li id="tablica-chastot-vernye"><a href="../../pdf/tablica-chastot/tablica-chastot-vernye.pdf" download><img src="tablica-chastot-vernye.webp" width="480" height="679" alt="Верно ли утверждение?: лист А4" loading="lazy"><span>Верно ли утверждение?</span></a></li>
+<li id="tablica-chastot-viktorina"><a href="../../pdf/tablica-chastot/tablica-chastot-viktorina.pdf" download><img src="tablica-chastot-viktorina.webp" width="480" height="679" alt="Викторина: 12 вопросов: лист А4" loading="lazy"><span>Викторина: 12 вопросов</span></a></li>
+<li id="tablica-chastot-vvod"><a href="../../pdf/tablica-chastot/tablica-chastot-vvod.pdf" download><img src="tablica-chastot-vvod.webp" width="480" height="679" alt="Впиши ответ: лист А4" loading="lazy"><span>Впиши ответ</span></a></li>
+<li id="tablica-chastot-zadaniya"><a href="../../pdf/tablica-chastot/tablica-chastot-zadaniya.pdf" download><img src="tablica-chastot-zadaniya.webp" width="480" height="679" alt="Задания для рассуждения: лист А4" loading="lazy"><span>Задания для рассуждения</span></a></li>
+<li id="tablica-chastot-otvety"><a href="../../pdf/tablica-chastot/tablica-chastot-otvety.pdf" download><img src="tablica-chastot-otvety.webp" width="480" height="679" alt="Ответы и пояснения: лист А4" loading="lazy"><span>Ответы и пояснения</span></a></li>
+<li id="tablica-chastot-povtorenie"><a href="../../pdf/tablica-chastot/tablica-chastot-povtorenie.pdf" download><img src="tablica-chastot-povtorenie.webp" width="480" height="679" alt="Памятка для повторения: лист А4" loading="lazy"><span>Памятка для повторения</span></a></li>
+</ul><!-- /kletki:listy --></div><h2 id="voprosy">Частые вопросы</h2>
+<h3>Что такое абсолютная частота?</h3><p>Сколько раз рассматриваемое значение появилось в наборе данных.</p>
+<h3>Как вычислить относительную частоту?</h3><p>Разделить абсолютную частоту на общее число наблюдений.</p>
+<h3>Как получить проценты?</h3><p>Умножить относительную частоту на 100%.</p>
+<h3>Чему равна сумма частот?</h3><p>Числу всех наблюдений, если каждое учтено ровно один раз.</p>
+<h3>Почему сумма округлённых процентов иногда не равна 100%?</h3><p>Из-за округления отдельных значений. Точные проценты в сумме дают 100%.</p>
+<h3>Можно ли учитывать число на границе в двух интервалах?</h3><p>Нет. Например, для интервалов 0 ≤ x &lt; 5 и 5 ≤ x &lt; 10 число 5 входит только во второй.</p>
+<h2>Источники для сообщения</h2><ul><li>ФРП математики 5–9, базовый уровень, с.97</li><li>НИС – учебник математики 7 класса, §6.3</li><li>Единое содержание общего образования – методические задания</li><li>Statistics Canada – Statistics: Power from Data!</li></ul>
+<p>Рядом: <a href="../srednee-arifmeticheskoe/">Среднее арифметическое</a> · <a href="../teoriya-veroyatnosti/">Теория вероятностей</a></p><div class="cta"><p>Выберите листы и подготовьтесь к занятию.</p><p><button class="btn primary" type="button" data-share>Отправить страницу</button> <a class="btn" href="../">Все шаблоны</a></p></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Книжкой» — бесплатно. Ваши файлы не покидают ваш компьютер.</span>
+    <span><a href="../../voprosy/">Вопросы</a> · <a href="../../stati/">Статьи</a> · <a href="../../shablony/">Шаблоны</a> · <a href="../../shablony/raskraski/">Раскраски</a> · <a href="../../shablony/detskiy-sad/">Детский сад</a> · <a href="../../kartinka-na-neskolko-listov-a4/">Плакат из листов А4</a> · <a href="../../foto-v-pdf/">Фото в PDF</a> · <a href="../../kalendar-2027/">Календарь 2027</a> · <a href="../../konfidencialnost/">Конфиденциальность</a> · <a href="https://t.me/knizhkoy_bot" rel="noopener">Написать в Telegram</a></span>
+  </div>
+</footer>
+<script type="module" src="../../js/share-page.js"></script>
+<script type="module" src="../../js/tablicachastot-stranica.js"></script>
+</body>
+</html>

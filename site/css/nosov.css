@@ -1,0 +1,65 @@
+
+#nosov .nosov-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#nosov .nosov-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#nosov button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#nosov .nosov-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#nosov .nosov-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#nosov .nosov-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#nosov .nosov-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#nosov .nosov-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#nosov .nosov-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#nosov .nosov-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#nosov textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#nosov [hidden] {display:none !important;}
+#nosov .nosov-question p[data-vopros] {font-weight:700;}
+#nosov .nosov-question details {margin-top:10px;}
+.article details.nosov-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#nosov .nosov-answer:not([open]) > :not(summary) {display:none;}
+#nosov #nosov-reset, #nosov #nosov-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#nosov .nosov-reading .btn {min-height:44px;}
+#nosov .sk-shirokaya {overflow:auto;max-width:100%;}
+#nosov .sk-shirokaya table {min-width:520px;word-break:normal;}
+#nosov ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#nosov ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#nosov ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#nosov ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#nosov .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#nosov .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#nosov .sk-shirokaya table td {overflow-wrap:break-word;}
+.nosov-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#nosov ul.pics.tituly li a span, #nosov ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#nosov .nosov-cards, #nosov .nosov-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#nosov .nosov-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#nosov details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#nosov .nosov-diagram, #nosov .nosov-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#nosov ul.pics.tituly li {flex-basis:130px;}
+#nosov ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#nosov .nosov-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#nosov .nosov-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#nosov-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#nosov #nosov-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#nosov .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#nosov .symbols svg {vertical-align:middle;max-width:100%;}
+#nosov .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#nosov .nosov-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#nosov .nosov-river th, #nosov .nosov-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#nosov .nosov-river tr > :first-child {width:16%;}
+#nosov .nosov-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#nosov .nosov-river table, #nosov .nosov-river tbody, #nosov .nosov-river tr {display:block;width:100%;box-sizing:border-box;}
+#nosov .nosov-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#nosov .nosov-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#nosov .nosov-river th, #nosov .nosov-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#nosov .nosov-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#nosov .nosov-river tr > :first-child {width:100%;}
+}
+
+#nosov .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#nosov .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#nosov .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#nosov .educ-samples p {overflow-wrap:break-word;}

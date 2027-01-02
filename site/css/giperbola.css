@@ -1,0 +1,49 @@
+
+#giperbola .giperbola-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#giperbola .giperbola-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#giperbola button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#giperbola .giperbola-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#giperbola .giperbola-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#giperbola .giperbola-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#giperbola .giperbola-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#giperbola .giperbola-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#giperbola .giperbola-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#giperbola .giperbola-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#giperbola textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#giperbola [hidden] {display:none !important;}
+#giperbola .giperbola-question p[data-vopros] {font-weight:700;}
+#giperbola .giperbola-question details {margin-top:10px;}
+.article details.giperbola-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#giperbola .giperbola-answer:not([open]) > :not(summary) {display:none;}
+#giperbola #giperbola-reset, #giperbola #giperbola-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#giperbola .giperbola-reading .btn {min-height:44px;}
+#giperbola .sk-shirokaya {overflow:auto;max-width:100%;}
+#giperbola .sk-shirokaya table {min-width:520px;word-break:normal;}
+#giperbola ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#giperbola ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#giperbola ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#giperbola ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#giperbola .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#giperbola .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#giperbola .sk-shirokaya table td {overflow-wrap:break-word;}
+.giperbola-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#giperbola ul.pics.tituly li a span, #giperbola ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#giperbola .giperbola-cards, #giperbola .giperbola-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#giperbola .giperbola-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#giperbola details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#giperbola .giperbola-diagram, #giperbola .giperbola-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#giperbola ul.pics.tituly li {flex-basis:130px;}
+#giperbola ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#giperbola .giperbola-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#giperbola .giperbola-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#giperbola-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+#giperbola .giperbola-examples {display:flex;flex-direction:column;gap:8px;padding-left:28px;}
+#giperbola .giperbola-example {box-sizing:border-box;min-width:0;overflow-wrap:anywhere;margin:0;padding:8px 4px;border-bottom:1px solid #b9bec4;}
+#giperbola .giperbola-example p[data-vopros] {font-weight:700;margin-top:0;}
+
+#giperbola .giperbola-example p[data-vopros], #giperbola .giperbola-analysis, #giperbola .giperbola-question p[data-vopros], #giperbola .giperbola-question button[data-option], #giperbola .giperbola-answer p {white-space:pre-line;overflow-wrap:anywhere;}

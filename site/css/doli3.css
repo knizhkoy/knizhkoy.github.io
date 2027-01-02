@@ -1,0 +1,19 @@
+#doli3-page button[data-share],#doli3 #doli3-reset{display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top}
+#doli3 .doli3-explain{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+#doli3 .doli3-explain li{flex:1 1 130px;max-width:170px;min-width:0;border:1px solid #777;border-radius:6px;padding:6px;box-sizing:border-box}
+#doli3 .doli3-mini{display:block;width:100%;height:auto}
+#doli3 .doli3-nav a{display:inline-block;min-height:44px;padding:8px;box-sizing:border-box}
+#doli3 .doli3-task{border:1px solid #777;border-radius:7px;background:white;margin:12px 0;padding:10px;max-width:560px;box-sizing:border-box}
+#doli3 .doli3-task p{margin:5px 0}
+#doli3 .doli3-diagram{display:block;width:100%;max-width:400px;height:auto;margin:8px auto}
+#doli3 .doli3-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#doli3 .doli3-options button{font:inherit;min-height:44px;flex:1 1 118px;max-width:100%;min-width:0;padding:8px;cursor:pointer;border:2px solid #343434;background:white;border-radius:4px;overflow-wrap:anywhere}
+#doli3 .doli3-options button.doli3-right{border-color:#246c36;background:#e5f5e7}
+#doli3 .doli3-options button.doli3-wrong{border-color:#a31d32;background:#fae6e9}
+#doli3 .doli3-options button:disabled{opacity:1;color:#222;cursor:default}
+#doli3 summary{min-height:44px;padding:10px 0;box-sizing:border-box;font-weight:600;cursor:pointer}
+.doli3-pics.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.doli3-pics.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.doli3-pics.pics li a[download]{display:block;height:auto}
+.doli3-pics.pics li a[download]::after{display:block;margin-top:4px}
+.doli3-pics.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}

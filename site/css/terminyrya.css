@@ -1,0 +1,69 @@
+
+#terminyrya .terminyrya-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#terminyrya .terminyrya-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#terminyrya button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#terminyrya .terminyrya-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#terminyrya .terminyrya-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#terminyrya .terminyrya-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#terminyrya .terminyrya-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#terminyrya .terminyrya-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#terminyrya .terminyrya-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#terminyrya .terminyrya-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#terminyrya textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#terminyrya [hidden] {display:none !important;}
+#terminyrya .terminyrya-question p[data-vopros] {font-weight:700;}
+#terminyrya .terminyrya-question details {margin-top:10px;}
+.article details.terminyrya-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#terminyrya .terminyrya-answer:not([open]) > :not(summary) {display:none;}
+#terminyrya #terminyrya-reset, #terminyrya #terminyrya-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#terminyrya .terminyrya-reading .btn {min-height:44px;}
+#terminyrya .sk-shirokaya {overflow:auto;max-width:100%;}
+#terminyrya .sk-shirokaya table {min-width:520px;word-break:normal;}
+#terminyrya ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#terminyrya ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#terminyrya ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#terminyrya ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#terminyrya .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#terminyrya .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#terminyrya .sk-shirokaya table td {overflow-wrap:break-word;}
+.terminyrya-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#terminyrya ul.pics.tituly li a span, #terminyrya ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#terminyrya .terminyrya-cards, #terminyrya .terminyrya-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#terminyrya .terminyrya-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#terminyrya details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#terminyrya .terminyrya-diagram, #terminyrya .terminyrya-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#terminyrya ul.pics.tituly li {flex-basis:130px;}
+#terminyrya ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#terminyrya .terminyrya-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#terminyrya .terminyrya-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#terminyrya-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#terminyrya #terminyrya-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#terminyrya .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#terminyrya .symbols svg {vertical-align:middle;max-width:100%;}
+#terminyrya .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#terminyrya .terminyrya-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#terminyrya .terminyrya-river th, #terminyrya .terminyrya-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#terminyrya .terminyrya-river tr > :first-child {width:16%;}
+#terminyrya .terminyrya-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#terminyrya .terminyrya-river table, #terminyrya .terminyrya-river tbody, #terminyrya .terminyrya-river tr {display:block;width:100%;box-sizing:border-box;}
+#terminyrya .terminyrya-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#terminyrya .terminyrya-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#terminyrya .terminyrya-river th, #terminyrya .terminyrya-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#terminyrya .terminyrya-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#terminyrya .terminyrya-river tr > :first-child {width:100%;}
+}
+
+#terminyrya .terminyrya-card p, #terminyrya .terminyrya-answer p {white-space:pre-line;}
+#terminyrya .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#terminyrya .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#terminyrya .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#terminyrya .educ-samples p {overflow-wrap:break-word;}
+#terminyrya .math-data {width:100%;table-layout:fixed;border-collapse:collapse;}
+#terminyrya .math-data th,#terminyrya .math-data td {padding:clamp(4px,1vw,8px);font-size:clamp(13px,3.2vw,16px);border:1px solid #b6c6d1;overflow-wrap:break-word;}
+#terminyrya-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}

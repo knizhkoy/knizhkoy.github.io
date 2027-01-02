@@ -1,0 +1,14 @@
+#gramzad3 .gramzad3-set{padding:14px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;margin:18px 0;min-width:0}
+#gramzad3 .gramzad3-list{padding-left:23px}
+#gramzad3 .gramzad3-list li{min-width:0;padding:8px 0}
+#gramzad3 .gramzad3-options{display:flex;flex-wrap:wrap;gap:8px}
+#gramzad3 .gramzad3-options .btn{flex:1 1 190px;min-width:0;box-sizing:border-box;min-height:44px;max-width:100%;white-space:normal;text-align:left}
+#gramzad3 .gramzad3-options .gramzad3-right{border:2px solid #236b3a;background:#d9f3df;opacity:1;color:#173a22}
+#gramzad3 .gramzad3-options .gramzad3-wrong{border:2px solid #a1163a;background:#ffeff1;opacity:1;color:#6b1129}
+#gramzad3 .gramzad3-progress{font-weight:bold}
+#gramzad3 .btn{max-width:100%;white-space:normal;min-height:44px;box-sizing:border-box}
+.gramzad3-pics.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.gramzad3-pics.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.gramzad3-pics.pics li a[download]{display:block;height:auto}
+.gramzad3-pics.pics li a[download]::after{display:block;margin-top:4px}
+.gramzad3-pics.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}

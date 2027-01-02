@@ -1,0 +1,13 @@
+#matskazka-filter {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+#matskazka-grade {font:inherit;min-height:44px;padding:6px;box-sizing:border-box;max-width:100%}
+#matskazka [hidden]{display:none!important}
+#matskazka .matskazka-story{margin:12px 0;min-width:0}
+#matskazka .matskazka-story details{margin-bottom:12px}
+.matskazka-links .btn{min-height:44px;margin:3px 0;max-width:100%;white-space:normal}
+.matskazka-pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.matskazka-pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0}
+.matskazka-pics a[download]{display:block;overflow-wrap:anywhere}
+.matskazka-pics a[download]::after{display:block;margin-top:4px}
+.matskazka-pics a.matskazka-key{border-top:1px solid #aaa;color:#b30062;font-weight:600;font-size:15px;min-height:44px}
+.matskazka-pics a.matskazka-key::after{content:none}
+.matskazka-pics img{display:block;width:100%;height:auto;aspect-ratio:480/679}

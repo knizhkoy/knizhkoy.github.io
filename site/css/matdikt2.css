@@ -1,0 +1,14 @@
+#matdikt2-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+#matdikt2-choice{font:inherit;min-height:44px;padding:6px;box-sizing:border-box;max-width:100%}
+#matdikt2 [hidden]{display:none!important}
+#matdikt2 .matdikt2-series{margin:12px 0;min-width:0}
+#matdikt2 .matdikt2-series li{margin-bottom:10px}
+#matdikt2 .btn{min-height:44px;max-width:100%;white-space:normal}
+#matdikt2-fields{display:flex;flex-wrap:wrap;gap:10px}
+#matdikt2-fields label{flex:1 1 108px;max-width:144px;min-width:0}
+#matdikt2-fields input{box-sizing:border-box;width:100%;font:inherit;min-height:44px;padding:6px}
+.matdikt2-pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.matdikt2-pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0}
+.matdikt2-pics a[download]{display:block;overflow-wrap:anywhere}
+.matdikt2-pics a[download]::after{display:block;margin-top:4px}
+.matdikt2-pics img{display:block;width:100%;height:auto;aspect-ratio:480/679}

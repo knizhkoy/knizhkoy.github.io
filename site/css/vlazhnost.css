@@ -1,0 +1,80 @@
+
+#vlazhnost .vlazhnost-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#vlazhnost .vlazhnost-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#vlazhnost button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#vlazhnost .vlazhnost-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#vlazhnost .vlazhnost-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#vlazhnost .vlazhnost-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#vlazhnost .vlazhnost-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#vlazhnost .vlazhnost-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#vlazhnost .vlazhnost-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#vlazhnost .vlazhnost-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#vlazhnost textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#vlazhnost [hidden] {display:none !important;}
+#vlazhnost .vlazhnost-question p[data-vopros] {font-weight:700;}
+#vlazhnost .vlazhnost-question details {margin-top:10px;}
+.article details.vlazhnost-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#vlazhnost .vlazhnost-answer:not([open]) > :not(summary) {display:none;}
+#vlazhnost #vlazhnost-reset, #vlazhnost #vlazhnost-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#vlazhnost .vlazhnost-reading .btn {min-height:44px;}
+#vlazhnost .sk-shirokaya {overflow:auto;max-width:100%;}
+#vlazhnost .sk-shirokaya table {min-width:520px;word-break:normal;}
+#vlazhnost ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#vlazhnost ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#vlazhnost ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#vlazhnost ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#vlazhnost .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#vlazhnost .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#vlazhnost .sk-shirokaya table td {overflow-wrap:break-word;}
+.vlazhnost-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#vlazhnost ul.pics.tituly li a span, #vlazhnost ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#vlazhnost .vlazhnost-cards, #vlazhnost .vlazhnost-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#vlazhnost .vlazhnost-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#vlazhnost details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#vlazhnost .vlazhnost-diagram, #vlazhnost .vlazhnost-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#vlazhnost ul.pics.tituly li {flex-basis:130px;}
+#vlazhnost ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#vlazhnost .vlazhnost-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#vlazhnost .vlazhnost-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#vlazhnost-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+
+#vlazhnost #vlazhnost-tfreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+#vlazhnost .mr-fraza {display:block;white-space:normal;overflow-wrap:break-word;}
+#vlazhnost .symbols svg {vertical-align:middle;max-width:100%;}
+#vlazhnost .rel-profile {display:block;width:100%;max-width:680px;height:auto;margin:12px auto;}
+#vlazhnost .vlazhnost-river table {border-collapse:collapse;width:100%;table-layout:fixed;}
+#vlazhnost .vlazhnost-river th, #vlazhnost .vlazhnost-river td {border:1px solid #b9bec4;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+#vlazhnost .vlazhnost-river tr > :first-child {width:16%;}
+#vlazhnost .vlazhnost-river thead th:not(:first-child) {width:28%;}@media (max-width:600px) {
+#vlazhnost .vlazhnost-river table, #vlazhnost .vlazhnost-river tbody, #vlazhnost .vlazhnost-river tr {display:block;width:100%;box-sizing:border-box;}
+#vlazhnost .vlazhnost-river thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+#vlazhnost .vlazhnost-river tr {border:1px solid #b9bec4;margin:8px 0;}
+#vlazhnost .vlazhnost-river th, #vlazhnost .vlazhnost-river td {display:block;width:100%;box-sizing:border-box;border:0;}
+#vlazhnost .vlazhnost-river td::before {content:attr(data-label) ': ';font-weight:700;}
+#vlazhnost .vlazhnost-river tr > :first-child {width:100%;}
+}
+
+#vlazhnost .math-diagram {display:block;width:100%;max-width:540px;height:auto;margin:10px auto;}
+#vlazhnost .math-clock {max-width:220px;}
+#vlazhnost .math-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#vlazhnost .math-samples .math-clock {flex:1 1 190px;width:100%;max-width:220px;}
+#vlazhnost .vlazhnost-input label {display:block;font-weight:700;margin-top:12px;}
+#vlazhnost .vlazhnost-input input {display:block;min-height:44px;width:100%;max-width:310px;box-sizing:border-box;padding:8px;font:inherit;border:2px solid #273b50;background:#fff;}
+#vlazhnost .vlazhnost-input input.vlazhnost-right {border-color:#1c6d43;background:#e8f6ed;}
+#vlazhnost .vlazhnost-input input.vlazhnost-wrong {border-color:#b30062;background:#f8e4ef;}
+#vlazhnost .vlazhnost-input button {display:block;min-height:44px;margin:12px 0;max-width:100%;box-sizing:border-box;}
+#vlazhnost #vlazhnost-inputreset {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;white-space:normal;line-height:1.35;}
+
+#vlazhnost .educ-figure {display:block;width:100%;max-width:610px;height:auto;margin:12px auto;}
+#vlazhnost .educ-samples {display:flex;flex-wrap:wrap;gap:12px;}
+#vlazhnost .educ-samples > div {flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;}
+#vlazhnost .math-data {width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;}
+#vlazhnost .math-data th,#vlazhnost .math-data td {border:1px solid #273b50;padding:6px 4px;text-align:center;overflow-wrap:normal;}
+#vlazhnost .math-data th {background:#e7f1f6;}
+#vlazhnost .periodic-number,#vlazhnost-page .periodic-number {white-space:nowrap;}
+#vlazhnost-page h1 {font-size:clamp(21px,6vw,34px);line-height:1.25;overflow-wrap:normal;}

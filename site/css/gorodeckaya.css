@@ -1,0 +1,45 @@
+
+#gorodeckaya .gorodeckaya-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#gorodeckaya .gorodeckaya-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#gorodeckaya button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#gorodeckaya .gorodeckaya-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#gorodeckaya .gorodeckaya-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#gorodeckaya .gorodeckaya-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#gorodeckaya .gorodeckaya-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#gorodeckaya .gorodeckaya-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#gorodeckaya .gorodeckaya-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#gorodeckaya .gorodeckaya-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#gorodeckaya textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#gorodeckaya [hidden] {display:none !important;}
+#gorodeckaya .gorodeckaya-question p[data-vopros] {font-weight:700;}
+#gorodeckaya .gorodeckaya-question details {margin-top:10px;}
+.article details.gorodeckaya-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#gorodeckaya .gorodeckaya-answer:not([open]) > :not(summary) {display:none;}
+#gorodeckaya #gorodeckaya-reset, #gorodeckaya #gorodeckaya-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#gorodeckaya .gorodeckaya-reading .btn {min-height:44px;}
+#gorodeckaya .sk-shirokaya {overflow:auto;max-width:100%;}
+#gorodeckaya .sk-shirokaya table {min-width:520px;word-break:normal;}
+#gorodeckaya ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#gorodeckaya ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#gorodeckaya ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#gorodeckaya ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#gorodeckaya .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#gorodeckaya .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#gorodeckaya .sk-shirokaya table td {overflow-wrap:break-word;}
+.gorodeckaya-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#gorodeckaya ul.pics.tituly li a span, #gorodeckaya ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#gorodeckaya .gorodeckaya-cards, #gorodeckaya .gorodeckaya-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#gorodeckaya .gorodeckaya-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#gorodeckaya details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#gorodeckaya .gorodeckaya-diagram, #gorodeckaya .gorodeckaya-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#gorodeckaya ul.pics.tituly li {flex-basis:130px;}
+#gorodeckaya ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#gorodeckaya .gorodeckaya-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#gorodeckaya .gorodeckaya-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#gorodeckaya-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+#gorodeckaya .gorodeckaya-motif {display:block;width:100%;height:auto;max-width:480px;margin:6px auto;}

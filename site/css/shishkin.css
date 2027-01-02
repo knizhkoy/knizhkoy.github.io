@@ -1,0 +1,52 @@
+
+#shishkin .shishkin-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+#shishkin .shishkin-tabs button {font-size:inherit;min-width:0;padding:8px 4px;white-space:normal;min-height:44px;width:100%;}
+#shishkin button[aria-pressed="true"] {border-color:#b30062;box-shadow:inset 0 0 0 1px #b30062;}
+#shishkin .shishkin-options {display:flex;flex-wrap:wrap;gap:.5rem;}
+#shishkin .shishkin-options button {flex:1 1 240px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;height:auto;line-height:1.4;padding:10px 12px;white-space:normal;text-align:left;min-height:44px;overflow-wrap:break-word;}
+#shishkin .shishkin-right {border-color:#1c6d43;background:#e8f6ed;color:#174d30;opacity:1;}
+#shishkin .shishkin-wrong {border-color:#b30062;background:#f8e4ef;color:#8a0048;opacity:1;}
+#shishkin .shishkin-settings {display:flex;flex-wrap:wrap;gap:1rem;}
+#shishkin .shishkin-settings label {display:block;flex:0 1 300px;width:300px;min-width:0;max-width:100%;box-sizing:border-box;}
+#shishkin .shishkin-settings select {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;}
+#shishkin textarea {width:100%;box-sizing:border-box;min-height:180px;resize:vertical;font:inherit;}
+#shishkin [hidden] {display:none !important;}
+#shishkin .shishkin-question p[data-vopros] {font-weight:700;}
+#shishkin .shishkin-question details {margin-top:10px;}
+.article details.shishkin-answer {box-shadow:none;border:0;padding:0;background:transparent;}
+#shishkin .shishkin-answer:not([open]) > :not(summary) {display:none;}
+#shishkin #shishkin-reset, #shishkin #shishkin-assemble {min-height:44px;box-sizing:border-box;display:block;width:100%;max-width:100%;text-align:center;padding:10px 16px;}
+#shishkin .shishkin-reading .btn {min-height:44px;}
+#shishkin .sk-shirokaya {overflow:auto;max-width:100%;}
+#shishkin .sk-shirokaya table {min-width:520px;word-break:normal;}
+#shishkin ul.pics.tituly {display:flex;flex-wrap:wrap;gap:12px;padding:0;align-items:flex-start;}
+#shishkin ul.pics.tituly li {display:block;flex:1 1 130px;max-width:220px;min-width:0;height:auto;box-sizing:border-box;list-style:none;}
+#shishkin ul.pics.tituly li a {display:block;height:auto;min-width:0;box-sizing:border-box;}
+#shishkin ul.pics.tituly li img {display:block;width:100%;height:auto;max-width:100%;}
+
+#shishkin .sk-shirokaya table {min-width:0;width:100%;table-layout:fixed;font-size:14px;}
+#shishkin .sk-shirokaya table th {width:36%;overflow-wrap:break-word;}
+#shishkin .sk-shirokaya table td {overflow-wrap:break-word;}
+.shishkin-animal {display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;}
+
+#shishkin ul.pics.tituly li a span, #shishkin ul.pics.tituly li a::after {display:block;margin-top:5px;}
+
+#shishkin .shishkin-cards, #shishkin .shishkin-chains {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;}
+#shishkin .shishkin-card {min-width:0;overflow-wrap:anywhere;box-sizing:border-box;}
+#shishkin details summary {min-height:44px;cursor:pointer;box-sizing:border-box;}
+#shishkin .shishkin-diagram, #shishkin .shishkin-chain {display:block;width:100%;max-width:480px;height:auto;margin:0 auto;}
+#shishkin ul.pics.tituly li {flex-basis:130px;}
+#shishkin ul.pics.tituly li a span {overflow-wrap:anywhere;hyphens:auto;}
+#shishkin .shishkin-tabs {display:flex;flex-wrap:wrap;gap:6px;}
+#shishkin .shishkin-tabs button {flex:1 1 0;min-width:0;box-sizing:border-box;font-size:14px;padding:8px 3px;overflow-wrap:anywhere;}
+
+#shishkin-page button[data-share] {display:inline-block;height:auto;min-height:44px;line-height:1.35;padding:10px 14px;max-width:100%;box-sizing:border-box;white-space:normal;vertical-align:top;}
+
+#shishkin .shishkin-works {table-layout:fixed;width:100%;border-collapse:collapse;overflow-wrap:anywhere;}
+#shishkin .shishkin-works th, #shishkin .shishkin-works td {padding:8px 6px;vertical-align:top;box-sizing:border-box;border-bottom:1px solid #b9bec4;text-align:left;}
+#shishkin .shishkin-works th {width:48%;}@media (max-width:480px) {
+#shishkin .shishkin-works, #shishkin .shishkin-works tbody, #shishkin .shishkin-works tbody tr {display:block;width:100%;box-sizing:border-box;}
+#shishkin .shishkin-works thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+#shishkin .shishkin-works tbody tr {border-bottom:1px solid #b9bec4;padding:8px 0;}
+#shishkin .shishkin-works tbody th, #shishkin .shishkin-works tbody td {display:block;width:100%;padding:3px 6px;border:0;overflow-wrap:break-word;}
+}

@@ -1,0 +1,17 @@
+#matdikt1 .matdikt1-links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+#matdikt1 .matdikt1-links li{flex:1 1 225px;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:6px;background:#fff;margin:0}
+#matdikt1 .matdikt1-links a{display:block;font-weight:600;min-height:44px}
+#matdikt1 .matdikt1-links small{display:block;white-space:normal}
+#matdikt1 .matdikt1-fast .btn{margin:3px 0;white-space:normal;box-sizing:border-box;max-width:100%}
+#matdikt1 .matdikt1-series{margin:20px 0;padding:12px;border:1px solid #ccc;border-radius:6px;background:#fff;box-sizing:border-box}
+#matdikt1 .matdikt1-series h3{margin:0}
+#matdikt1 .matdikt1-questions{padding-left:26px}
+#matdikt1 .matdikt1-questions p{margin:4px 0 8px}
+#matdikt1 summary{min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer;font-weight:600}
+#matdikt1 .matdikt1-keys{padding-left:26px}
+#matdikt1 .matdikt1-keys span{margin-left:6px}
+.matdikt1-pics.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.matdikt1-pics.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.matdikt1-pics.pics li a[download]{display:block;height:auto}
+.matdikt1-pics.pics li a[download]::after{display:block;margin-top:4px}
+.matdikt1-pics.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}

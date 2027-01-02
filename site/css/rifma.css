@@ -1,0 +1,18 @@
+#rifma .rifma-pairs,#rifma .rifma-verses{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:12px 0}
+#rifma .rifma-pairs li,#rifma .rifma-verses li{flex:1 1 230px;min-width:0;border:1px solid #ccc;border-radius:6px;padding:12px;background:#fff;margin:0;box-sizing:border-box}
+#rifma .rifma-pairs span{display:block;margin-top:4px}
+#rifma .rifma-verse,#rifma .rifma-question{white-space:pre-line}
+#rifma .rifma-verses h3{margin-top:0}
+#rifma .rifma-quiz{padding-left:25px}
+#rifma .rifma-quiz>li{border:1px solid #ddd;border-radius:6px;padding:8px;background:#fff;margin-bottom:12px}
+#rifma .rifma-question{font-weight:600;margin:4px 0 8px}
+#rifma .rifma-options{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+#rifma .rifma-options li{flex:1 1 115px;padding:5px 8px;margin:0;border:1px solid #ddd;border-radius:4px;min-width:0}
+#rifma details{margin-top:8px}
+#rifma summary{min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer;font-weight:600}
+#rifma .rifma-defence{margin:10px 0;padding:12px;background:#fff;border-left:4px solid #aaa}
+.rifma-pics.pics{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;padding-left:0}
+.rifma-pics.pics li{display:block;flex:1 1 120px;max-width:156px;min-width:0;margin:0;box-sizing:border-box}
+.rifma-pics.pics li a[download]{display:block;height:auto}
+.rifma-pics.pics li a[download]::after{display:block;margin-top:4px}
+.rifma-pics.pics li img{display:block;width:100%;height:auto;aspect-ratio:480/679;object-fit:contain}

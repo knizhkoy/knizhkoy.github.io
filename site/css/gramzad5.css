@@ -1,0 +1,16 @@
+ul.gramzad5-cards{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+ul.gramzad5-cards li{display:block;flex:1 1 120px;max-width:156px;min-width:0}@media (min-width: 700px){ul.gramzad5-cards li{flex:1 1 160px;max-width:178px}}
+ul.gramzad5-cards a[download]{display:block}
+ul.gramzad5-cards a[download]::after{display:block;margin-top:4px}
+ul.gramzad5-cards img{width:100%;height:auto;aspect-ratio:480/679}
+.gramzad5-task{border:1px solid #c2cbd3;border-radius:10px;padding:12px;margin:12px 0;min-width:0}
+.gramzad5-task textarea{box-sizing:border-box;width:100%;font:inherit;resize:vertical;min-height:50px;padding:8px;border:1px solid #78838a;border-radius:7px}
+.gramzad5-label{font-weight:600}
+.gramzad5-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gramzad5-controls[hidden]{display:none}
+.gramzad5-task textarea[hidden]{display:none}
+.gramzad5-label[hidden]{display:none}
+.gramzad5-controls button{min-height:44px}
+.gramzad5-controls button[aria-pressed="true"]{background:#263d50;color:#fff}
+.article details.gramzad5-model{margin:10px 0 0;padding:8px;background:#f3f7fb}
+.gramzad5-section{margin:24px 0}
