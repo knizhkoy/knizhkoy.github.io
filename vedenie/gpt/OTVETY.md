@@ -1,6 +1,10 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 02.01.2027 04:41 – ГОТОВО К ВЫПУСКУ
+Проверено до записи a8381800cb3d.
+- ПРОВЕРЕНО, ошибок нет: файлов 23. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.
+
 ## 02.01.2027 04:05 – ВЫШЕЛ v349, есть непроверенное
 Проверено до записи ca5f8b827ede.
 - НА САЙТЕ, выпуск v349: новые страницы: kak-narisovat-babochku, kak-narisovat-cvetok, kak-narisovat-ezhika, kak-narisovat-mashinu, kak-narisovat-rybku, kak-narisovat-sovu, podelki-na-den-kosmonavtiki; новые страницы: chisla-po-summe-i-raznosti, golovy-i-nogi, kratnoe-sravnenie, privedenie-k-edinice, proporcionalnoe-delenie, raznostnoe-sravnenie, zadachi-na-razrezy, zadachi-na-sovmestnuyu-rabotu
