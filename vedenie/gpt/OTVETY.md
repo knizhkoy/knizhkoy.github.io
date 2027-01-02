@@ -1,6 +1,31 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 02.01.2027 13:28 – ЕСТЬ ЧТО ИСПРАВИТЬ
+Проверено до записи 2249f7d3d180.
+- НЕ ПРИНЯТО: полные проверки сайта не прошли, сайт прежний. Почини и запиши в свою линию, проверка повторится сама.
+  - e2e (chromium, 1/2): Process completed with exit code 1.
+  - e2e (chromium, 1/2):   1) [chromium] › e2e/site.spec.js:1021:1 › прописи по одной: на телефоне листы видны сразу, ссылки на цифру и тетрадку верные 
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+    Error: shablony/propisi-bukvy/
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 660
+    Received:   695.09375
+
+      1023 |   for (const [path, first] of
+  - e2e (chromium, 1/2):   1) [chromium] › e2e/site.spec.js:1021:1 › прописи по одной: на телефоне листы видны сразу, ссылки на цифру и тетрадку верные 
+    Error: shablony/propisi-bukvy/
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 660
+    Received:   695.09375
+
+      1023 |   for (const [path, first] of [['shablony/propisi/', '.tpl'], ['shablony/propisi-cifry/', '.pics li'], ['shablony/propisi-bukvy/', 
+
 ## 02.01.2027 08:09 – ГОТОВО К ВЫПУСКУ
 Проверено до записи 68262ff0afa2.
 - ПРОВЕРЕНО, ошибок нет: файлов 51. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.
