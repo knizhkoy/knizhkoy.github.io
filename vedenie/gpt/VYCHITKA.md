@@ -414,4 +414,11 @@
 - detskiy-sad | 02.01.2027 | Убрано неподтверждённое обещание 12 листов в каждой серии. Источник – перечень разнородных материалов в начале страницы. PDF не сверены. | 
 - dikie-i-domashnie-zhivotnye | 02.01.2027 | Уточнено различие между одомашниванием и содержанием питомца. Встреча с ежом обозначена как пример. В таблице 36 строк. | [www.kgau.ru](https://www.kgau.ru/new/student/43/content/09.pdf#page=199) [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8083978/)
 - dikorastushchie-i-kulturnye-rasteniya | 02.01.2027 | Убрано шаблонное начало с именем вне списка. Сверены группы культурных растений, в таблице 36 строк. | [foxford.ru](https://foxford.ru/wiki/nachalnaya-shkola/kulturnye-i-dikorastushchie-rasteniya) [files.knihi.com](https://files.knihi.com/Knihi/skola/zvycajnyja/calaviek_i_sviet/calaviek_i_sviet.02kl.2024.rus.pdf.zip/calaviek_i_sviet.02kl.2024.rus.pdf#page=55)
-- diktanty | 02.01.2027 | Сокращено описание. В engine/diktanty-teksty.js пересчитаны слова всех 39 диктантов и проверено наличие 117 заданий с ключами. В старых текстах встречаются имена вне списка. | 
+- diktanty | 02.01.2027 | Сокращено описание. В engine/diktanty-teksty.js пересчитаны слова всех 39 диктантов и проверено наличие 117 заданий с ключами. В старых текстах встречаются имена вне списка. |
+
+## 02.01.2027 · diktanty-1-klass – diktanty-4-klass · частичная проверка
+
+- diktanty-1-klass | 02.01.2027 | В dikt1-slova.js и dikt1-teksty.js по 40 записей трёх типов, всего 120 разных идентификаторов. Сверено число зрительных наборов. Без изменений. | 
+- diktanty-2-klass | 02.01.2027 | В первой четверти обещано 4–5 слов в предложении, фактически 3–6. Уточнён и диапазон длин текстов. Сверены 36 ответов с текстами в diktanty-teksty.js. Внешние листы недоступны. | 
+- diktanty-3-klass | 02.01.2027 | Сокращено описание. Пересчёт по diktanty-teksty.js подтвердил 41–57 слов в 12 диктантах. Внешние листы недоступны. | 
+- diktanty-4-klass | 02.01.2027 | Исправлено обозначение -тся и -ться, сокращено описание. Подтверждён диапазон 60–75 слов в 12 текстах. Внешние листы недоступны. | [gram.cerm.ru](https://gram.cerm.ru/rules/pravopisanie-tsya-tsya-v-glagolah-1) [foxford.ru](https://foxford.ru/wiki/nachalnaya-shkola/pravopisanie-tsya-i-tsya-v-glagolah)
