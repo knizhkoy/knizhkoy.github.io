@@ -563,6 +563,10 @@ def sobrat():
     byl = git('log', '-1', '--grep=^v[0-9]', '--format=%cd', '--date=format-local:%Y-%m-%d', main)
     vypuskat = int(os.environ.get('VYPUSK_S', '2')) <= SEYCHAS.hour < int(os.environ.get('VYPUSK_DO', '12')) and byl != f'{SEYCHAS:%Y-%m-%d}'
     git('checkout', '-q', '-B', 'priem', main, '--force')
+    # Ещё один выпуск сегодня по слову владельца: в файле номер уже вышедшей версии. Вышла следующая – разрешение само кончилось
+    eshche = fajl(main, 'scripts/priem/eshche_vypusk.txt')
+    if eshche and f"'knizhkoy-{eshche.decode('utf-8').strip()}'" in (KN / 'site/sw.js').read_text('utf-8'):
+        vypuskat = True
     slova, metki, gotovo = [], [], []
     otvety = {}
     for liniya in LINII:
