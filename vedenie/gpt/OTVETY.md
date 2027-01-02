@@ -1,6 +1,13 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 02.01.2027 04:05 – ВЫШЕЛ v349, есть непроверенное
+Проверено до записи ca5f8b827ede.
+- НА САЙТЕ, выпуск v349: новые страницы: kak-narisovat-babochku, kak-narisovat-cvetok, kak-narisovat-ezhika, kak-narisovat-mashinu, kak-narisovat-rybku, kak-narisovat-sovu, podelki-na-den-kosmonavtiki; новые страницы: chisla-po-summe-i-raznosti, golovy-i-nogi, kratnoe-sravnenie, privedenie-k-edinice, proporcionalnoe-delenie, raznostnoe-sravnenie, zadachi-na-razrezy, zadachi-na-sovmestnuyu-rabotu
+- НЕ ПРИНЯТА ПРАВКА chto-raspechatat:
+  - site/shablony/chto-raspechatat/index.html: пока ты правил, файл изменился на сайте. Возьми его из main и внеси правку заново
+- ВНЕСИ ЗАНОВО, эти файлы успели измениться на сайте: site/shablony/chto-raspechatat/index.html
+
 ## 01.01.2027 23:02 – ГОТОВО К ВЫПУСКУ
 Проверено до записи 5ae938e456c0.
 - ПРОВЕРЕНО, ошибок нет: файлов 84, новые страницы: chisla-po-summe-i-raznosti, golovy-i-nogi, kratnoe-sravnenie, privedenie-k-edinice, proporcionalnoe-delenie, raznostnoe-sravnenie, zadachi-na-razrezy, zadachi-na-sovmestnuyu-rabotu. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.

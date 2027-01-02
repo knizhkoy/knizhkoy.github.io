@@ -1,7 +1,7 @@
 // Листы тяжёлых разделов лежат во втором репозитории (knizhkoy/pdf, на сайте /pdf/<раздел>/): в первом не хватает места.
 // Запускать из папки сайта после сборки такого раздела: переносит PDF, правит ссылки на страницах и список pdf-otdelno.txt.
 // Потом make-katalog.mjs. Второй репозиторий отправлять раньше сайта. Старые адреса ведёт на новые site/404.html (там тот же список разделов).
-import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 
 const PDF = '../knizhkoy-pdf/';
@@ -67,7 +67,9 @@ const RAZDELY = ['raskraski', 'naydi-otlichiya', 'valentinki', 'nakleyki', 'mate
   'zadaniya-na-leto', 'zadaniya-na-leto-posle-1-klassa', 'zadaniya-na-leto-posle-2-klassa', 'zadaniya-na-leto-posle-3-klassa', 'zadaniya-na-leto-posle-4-klassa',
   'zadaniya-po-russkomu-yazyku-1-klass', 'zadaniya-po-russkomu-yazyku-2-klass', 'zadaniya-po-russkomu-yazyku-3-klass', 'zadaniya-po-russkomu-yazyku-4-klass',
   'scenariy-23-fevralya', 'konkursy-na-23-fevralya', 'scenariy-8-marta', 'konkursy-na-8-marta', 'amurskiy-tigr', 'snezhnyy-bars', 'belyy-medved', 'zubr', 'manul', 'biografiya-tolstogo',
-  'biografiya-chehova', 'biografiya-nekrasova', 'biografiya-esenina'];
+  'biografiya-chehova', 'biografiya-nekrasova', 'biografiya-esenina',
+  'kak-narisovat-babochku', 'kak-narisovat-cvetok', 'kak-narisovat-ezhika', 'kak-narisovat-mashinu', 'kak-narisovat-rybku', 'kak-narisovat-sovu', 'podelki-na-den-kosmonavtiki',
+  'chisla-po-summe-i-raznosti', 'golovy-i-nogi', 'kratnoe-sravnenie', 'privedenie-k-edinice', 'proporcionalnoe-delenie', 'raznostnoe-sravnenie', 'zadachi-na-razrezy', 'zadachi-na-sovmestnuyu-rabotu'];
 const pdfy = (dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).sort();
 
 let faylov = 0;
@@ -75,7 +77,9 @@ for (const r of RAZDELY) {
   mkdirSync(PDF + r, { recursive: true });
   for (const f of pdfy(`site/shablony/${r}`)) { renameSync(`site/shablony/${r}/${f}`, `${PDF}${r}/${f}`); faylov++; }
 }
-const spisok = RAZDELY.toSorted().flatMap((r) => pdfy(PDF + r).map((f) => `${r}/${f}`));
+// Новые листы прежних страниц приёмка кладёт в pdf/ этого хранилища: их разделов в RAZDELY нет, в список добавляем отсюда
+const novye = existsSync('pdf') ? readdirSync('pdf').filter((r) => !RAZDELY.includes(r)).flatMap((r) => pdfy(`pdf/${r}`).map((f) => `${r}/${f}`)) : [];
+const spisok = [...RAZDELY.toSorted().flatMap((r) => pdfy(PDF + r).map((f) => `${r}/${f}`)), ...novye];
 writeFileSync('scripts/pdf-otdelno.txt', spisok.map((x) => `${x}\n`).join(''));
 
 const est = new Set(spisok);

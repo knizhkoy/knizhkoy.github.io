@@ -24,7 +24,7 @@ NODE = shutil.which('node')
 LINII = json.loads((T / 'linii.json').read_text('utf-8'))
 ZANYATO = 'vedenie/ZANYATO.md'
 OTVETY = lambda liniya: f'vedenie/{liniya}/OTVETY.md'
-SREDA = {**os.environ, 'KN': KN.as_posix() + '/', 'SBORKA': (T / 'sborka').as_posix() + '/', 'PYTHONIOENCODING': 'utf-8', 'NODE_NO_WARNINGS': '1'}
+SREDA = {**os.environ, 'KN': KN.as_posix() + '/', 'SBORKA': (T / 'sborka').as_posix() + '/', 'PYTHONIOENCODING': 'utf-8', 'NODE_NO_WARNINGS': '1', 'PORT': '8917'}
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 # Эти файлы собирает сама программа, или от них зависит адрес и доступ к сайту
 NELZYA = re.compile(r'site/(?:sw\.js|robots\.txt|sitemap\.xml|CNAME|\.nojekyll|yandex_\w+\.html|[0-9a-f]{32}\.txt|manifest\.webmanifest|shablony/katalog\.json|vendor/.*|fonts/.*)')
@@ -73,7 +73,7 @@ def vyhod(**k):
 
 # ───────── ответ автору
 def v_liniyu(liniya, derevo, soobshchenie, *roditeli):
-    """Новый коммит в линии из готового дерева. Автор успел записать своё – отправка откажет, повторит следующий запуск"""
+    """Новый коммит в линии из готового дерева. Автор успел записать своё – отправка откажет (RuntimeError), нужно взять свежее и повторить"""
     k = zapusk(['git', 'commit-tree', derevo, *[x for r in roditeli for x in ('-p', r)], '-F', '-'], vhod=soobshchenie.encode('utf-8'), syroe=True).decode().strip()
     git('push', '-q', 'origin', f'{k}:refs/heads/{liniya}')
     return k
@@ -105,6 +105,25 @@ def otvetit(liniya, dot, stroki, shapka):
     bloki = re.split(r'(?m)^(?=## )', prezhnee)[1:]
     nov = f'## {SEYCHAS:%d.%m.%Y %H:%M} – {shapka}\nПроверено до записи {dot[:12]}.\n' + '\n'.join(stroki)[:12000] + '\n\n'
     return ('# Ответы программы приёмки\nПишет программа, руками не менять. Свежее – сверху.\n\n' + nov + ''.join(bloki[:19])).encode('utf-8')
+
+
+def svezhaya(liniya):
+    """Взять линию с GitHub заново: проверка идёт долго, автор тем временем пишет"""
+    git('fetch', '-q', 'origin', f'+refs/heads/{liniya}:refs/remotes/origin/{liniya}')
+    return kommit_linii(liniya)
+
+
+def zapisat_otvet(liniya, proveren, otvet, shapka, dop=None):
+    """Ответ – поверх самой свежей записи автора. proveren – запись, которую проверяли"""
+    for _ in range(5):
+        dot = svezhaya(liniya)
+        b = otvetit(liniya, dot, otvet, shapka + (', есть непроверенное' if dot != proveren else '')).replace(f'до записи {dot[:12]}'.encode(), f'до записи {proveren[:12]}'.encode(), 1)
+        try:
+            return v_liniyu(liniya, derevo_s(dot, {OTVETY(liniya): b, **(dop or {})}), 'Приёмка: ответ', dot)
+        except RuntimeError as e:
+            print(f'{liniya}: пока писали ответ, линия ушла вперёд, повтор.', str(e).split('\n')[0])
+    print(f'::error::{liniya}: ответ записать не удалось, остальное идёт дальше')
+    return ''
 
 
 def verh(liniya, dot):
@@ -195,6 +214,20 @@ def slit(put, osnova, dot, seychas):
 
 
 # ───────── сборка
+def stil_na_mesto(put, b):
+    """Всё между отметками head-extras sync-layout.js пишет заново: стиль страницы, подключённый там, пропал бы. Ставим его перед отметкой"""
+    if not put.endswith('.html') or b is None:
+        return b
+    do, metka, posle = b.partition(b'<!-- head-extras -->')
+    shapka, konec, telo = posle.partition(b'<!-- /head-extras -->')
+    stili = re.findall(rb'<link rel="stylesheet" href="[^"]*">', shapka)
+    if not konec or not stili:
+        return b
+    for s in stili:
+        shapka = re.sub(re.escape(s) + rb'\r?\n?', b'', shapka)
+    return do + b''.join(s + b'\n' for s in stili if s not in do) + metka + shapka + konec + telo
+
+
 def razobrat(osnova, dot):
     """Что изменилось в dot: пакеты по ключам, правки, отложенное, лишнее"""
     izm = otlichiya(osnova, dot)
@@ -267,6 +300,33 @@ def vernut(k):
     git('clean', '-qfd', '-e', 'node_modules')
 
 
+def svoi_shagi(nov, proshli):
+    """Шаги «proverka» из карточек новых страниц – те же, что в конце остановили бы весь выпуск. Не прошёл – ждёт одна страница"""
+    spec = (KN / 'e2e/site.spec.js').read_text('utf-8')
+    imena = {m[1].replace("\\'", "'"): m[2] for m in re.finditer(rf"test\('(школьная страница: (?:[^'\\\n]|\\.)*)', async[^\n]*\n  await page\.goto\('shablony/({SLUG})/'", spec)}
+    zhdut = {n: p for n, p in imena.items() if p in nov and f'~{p}' not in proshli}
+    if not zhdut:
+        return
+    o = zapusk([NODE, 'node_modules/@playwright/test/cli.js', 'test', '--reporter=json', '-g', '(?:' + '|'.join(map(re.escape, zhdut)) + ')$'], (0, 1), 3600, syroe=True).decode('utf-8', 'replace')
+    otchet = json.loads(o[o.index('{'):])
+    plohie = {}
+
+    def obhod(s):
+        for x in s.get('specs', []):
+            if not x['ok'] and x['title'] in zhdut:
+                e = next((r['error'].get('message', '') for z in x['tests'] for r in z['results'] if r.get('error')), 'не прошла')
+                plohie[zhdut[x['title']]] = re.sub(r'\s+', ' ', re.sub(r'\x1b\[[0-9;]*m', '', e))[:330]
+        for x in s.get('suites', []):
+            obhod(x)
+    for s in otchet['suites']:
+        obhod(s)
+    if not plohie and (otchet.get('errors') or not otchet['stats']['expected']):
+        raise RuntimeError(f"проверки новых страниц не запустились: {str(otchet.get('errors'))[:800]}")
+    proshli.update(f'~{p}' for p in zhdut.values() if p not in plohie)
+    if plohie:
+        raise Otkaz('шаги «proverka» из карточки не прошли. Текст в шаге zhdat должен дословно быть внутри указанного блока:\n' + '\n'.join(f'{p}: {e}' for p, e in sorted(plohie.items())), plohie)
+
+
 def shagi(nov, pravl, est_pakety, proshli):
     """Сборка каталога и быстрые проверки доверенными программами. proshli – страницы, которые браузер уже посмотрел"""
     def shag(slova, chto, srok=1800):
@@ -281,12 +341,22 @@ def shagi(nov, pravl, est_pakety, proshli):
         shag([T / 'sborka/podkl-paket.mjs'], 'карточка подключения не подошла')
         (VREM / 'novye.txt').write_text(' '.join(nov), 'utf-8')
         shag([T / 'sborka/vynos-spisok.mjs', VREM / 'novye.txt'], 'список листов не собрался')
-        shag(['scripts/vynesti-pdf.mjs'], 'листы не встали на место')
+    shag(['scripts/vynesti-pdf.mjs'], 'листы не встали на место')
     shag(['scripts/sync-layout.js'], 'общая шапка не собралась')
     shag(['scripts/make-katalog.mjs'], 'каталог не собрался')
     o = shag([T / 'sborka/ozhidaniya.mjs', *nov], 'поиск по сайту испортился, сузьте слова в «poisk» и «razdely»')
+    # Те же две проверки, что в конце остановили бы весь выпуск: здесь из-за них ждёт одна страница
+    kod, t = zapusk([NODE, '--test', '--test-skip-pattern=поиск находит', 'test/links.test.js', 'test/katalog.test.js'], (0, 1))
+    if kod:
+        plohie = sorted({x.strip()[:400] for x in t.split('\n') if re.search(r'нет (?:файла для|якоря) «|AssertionError.*\{"u":', x)})
+        strany = {m for x in plohie for m in re.findall(rf"shablony/({SLUG})/index\.html: нет|\"i\":\"({SLUG})/", x) for m in m if m}
+        raise Otkaz('ссылки или каталог листов:\n' + ('\n'.join(plohie) or t[-3000:]), strany & {*nov, *pravl})
     smotret = [p for p in [*nov, *[f'={p}' for p in pravl]] if p not in proshli]
     otkazy = []
+    try:
+        svoi_shagi(nov, proshli)
+    except Otkaz as e:
+        otkazy.append(e)
     with ThreadPoolExecutor(4) as vse:
         zadachi = [(c, vse.submit(shag, [T / 'glaza.mjs', KN, VREM / 'snimki', *c], 'в браузере', 3600)) for c in (smotret[i::4] for i in range(4)) if c]
         for chast, r in zadachi:
@@ -425,7 +495,7 @@ def vzyat_liniyu(liniya, dot, main):
                 (KN / put).unlink(missing_ok=True)
             else:
                 (KN / put).parent.mkdir(parents=True, exist_ok=True)
-                (KN / put).write_bytes(b)
+                (KN / put).write_bytes(stil_na_mesto(put, b))
         pravl = sorted(g for g in godnye if g and (KN / f'site/shablony/{g}/index.html').is_file())
         # Листы страниц, вышедших через линии, лежат в main; программа сборки ждёт их рядом с остальными
         if (KN / 'pdf').is_dir():
@@ -478,13 +548,21 @@ def sobrat():
         if not dot or (uzhe_provereno(liniya, dot) and not (vypuskat and 'ГОТОВО К ВЫПУСКУ' in verh(liniya, dot))):
             print(f'{liniya}: нового нет')
             continue
-        vzyato, nov, otvet, izm = vzyat_liniyu(liniya, dot, main)
+        tochka = git('rev-parse', 'HEAD')
+        try:
+            vzyato, nov, otvet, izm = vzyat_liniyu(liniya, dot, main)
+        except (RuntimeError, OSError, subprocess.SubprocessError) as e:      # сбой самой программы на одной линии: остальные выходят без неё
+            print(f'::error::{liniya}: сбой программы приёмки, линия пропущена. {type(e).__name__}: {str(e)[:1500]}')
+            vernut(tochka)
+            git('reset', '-q', '--hard', papka=PDF)
+            git('clean', '-qfd', papka=PDF)
+            continue
         if not vzyato or not vypuskat:
             if vzyato:
                 otvet.insert(0, f'- ПРОВЕРЕНО, ошибок нет: файлов {len(vzyato)}' + (f', новые страницы: {", ".join(nov)}' if nov else '') + '. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.')
             if otvet:
                 shapka = 'ГОТОВО К ВЫПУСКУ' if vzyato else 'ЕСТЬ ЧТО ИСПРАВИТЬ' if any('НЕ ПРИНЯТ' in x for x in otvet) else 'ЖДЁТ ПРОСМОТРА'
-                v_liniyu(liniya, derevo_s(dot, {OTVETY(liniya): otvetit(liniya, dot, otvet, shapka), ZANYATO: zanyato_spisok()}), 'Приёмка: ответ', dot)
+                zapisat_otvet(liniya, dot, otvet, shapka, {ZANYATO: zanyato_spisok()})
             print(liniya, '\n'.join(otvet) or 'нового для сайта нет')
             continue
         gotovo.append(liniya)
@@ -527,7 +605,15 @@ def vypustit():
     f = VREM / 'otvet.json'
     otvety = json.loads(f.read_text('utf-8')) if f.is_file() else {}
     for liniya, vzyat_iz in linii.items():
-        svesti(liniya, vzyat_iz, k, zagolovok, {p for l, p in ostalos if l == liniya}, otvety.get(liniya, []))
+        for _ in range(5):
+            try:
+                svezhaya(liniya)
+                svesti(liniya, vzyat_iz, k, zagolovok, {p for l, p in ostalos if l == liniya}, otvety.get(liniya, []))
+                break
+            except RuntimeError as e:
+                print(f'{liniya}: линия ушла вперёд, повтор.', str(e).split('\n')[0])
+        else:
+            print(f'::error::{liniya}: линию не удалось свести с main, выпуск всё равно вышел')
 
 
 def svesti(liniya, vzyat_iz, k, zagolovok, ostalos, otvet):
@@ -576,8 +662,7 @@ def otkaz():
         itog.append(f'  - причина не читается: {type(e).__name__}')
     otvet = ['- НЕ ПРИНЯТО: полные проверки сайта не прошли, сайт прежний. Почини и запиши в свою линию, проверка повторится сама.', *itog[:30]]
     for liniya, vzyat_iz in iz_vypuska(os.environ['KOMMIT'])[1].items():
-        dot = kommit_linii(liniya)
-        v_liniyu(liniya, derevo_s(dot, {OTVETY(liniya): otvetit(liniya, dot, otvet, 'ЕСТЬ ЧТО ИСПРАВИТЬ' + (', есть непроверенное' if dot != vzyat_iz else ''))}), 'Приёмка: ответ', dot)
+        zapisat_otvet(liniya, vzyat_iz, otvet, 'ЕСТЬ ЧТО ИСПРАВИТЬ')
     print('\n'.join(otvet))
 
 
