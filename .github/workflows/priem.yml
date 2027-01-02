@@ -92,6 +92,7 @@ jobs:
     container: mcr.microsoft.com/playwright:v1.66.0-noble
     timeout-minutes: 25
     strategy:
+      fail-fast: false     # все ошибки видны за один раз
       matrix:
         brauzer: [chromium, webkit, iphone]
         chast: [1/2, 2/2]

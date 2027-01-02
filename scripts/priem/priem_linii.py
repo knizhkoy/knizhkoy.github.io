@@ -328,7 +328,7 @@ def svoi_shagi(nov, pravl, proshli):
         return
     o = zapusk([NODE, 'node_modules/@playwright/test/cli.js', 'test', '--reporter=json', '-g', '(?:' + '|'.join(map(re.escape, zhdut)) + ')$'], (0, 1), 3600, syroe=True).decode('utf-8', 'replace')
     otchet = json.loads(o[o.index('{'):])
-    plohie = {}
+    plohie, upali = {}, set()
 
     def obhod(s):
         for x in s.get('specs', []):
@@ -336,6 +336,7 @@ def svoi_shagi(nov, pravl, proshli):
                 e = next((r['error'].get('message', '') for z in x['tests'] for r in z['results'] if r.get('error')), 'не прошла')
                 e = re.sub(r'\s+', ' ', re.sub(r'\x1b\[[0-9;]*m', '', e))[:330]
                 vse = zhdut[x['title']]
+                upali.add(x['title'])
                 for p in {p for p in vse if f'shablony/{p}/' in e} or vse:
                     plohie[p] = (f'проверка сайта «{x["title"]}»: ' if p in pravl else '') + e
         for x in s.get('suites', []):
@@ -344,7 +345,8 @@ def svoi_shagi(nov, pravl, proshli):
         obhod(s)
     if not plohie and (otchet.get('errors') or not otchet['stats']['expected']):
         raise RuntimeError(f"проверки новых страниц не запустились: {str(otchet.get('errors'))[:800]}")
-    proshli.update(f'~{p}' for s in zhdut.values() for p in s if p not in plohie)
+    # Упавшая проверка до остальных своих страниц не дошла: без виноватой она пройдёт ещё раз
+    proshli.update({f'~{p}' for s in zhdut.values() for p in s} - {f'~{p}' for n in upali for p in zhdut[n]})
     if plohie:
         raise Otkaz('проверки в браузере не прошли. Для шагов «proverka»: текст в шаге zhdat должен дословно быть внутри указанного блока:\n' + '\n'.join(f'{p}: {e}' for p, e in sorted(plohie.items())), plohie)
 
