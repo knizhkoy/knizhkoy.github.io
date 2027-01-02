@@ -1,6 +1,31 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 02.01.2027 13:28 – ЕСТЬ ЧТО ИСПРАВИТЬ
+Проверено до записи d5b04b0aee06.
+- НЕ ПРИНЯТО: полные проверки сайта не прошли, сайт прежний. Почини и запиши в свою линию, проверка повторится сама.
+  - e2e (chromium, 1/2): Process completed with exit code 1.
+  - e2e (chromium, 1/2):   1) [chromium] › e2e/site.spec.js:1021:1 › прописи по одной: на телефоне листы видны сразу, ссылки на цифру и тетрадку верные 
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+    Error: shablony/propisi-bukvy/
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 660
+    Received:   695.09375
+
+      1023 |   for (const [path, first] of
+  - e2e (chromium, 1/2):   1) [chromium] › e2e/site.spec.js:1021:1 › прописи по одной: на телефоне листы видны сразу, ссылки на цифру и тетрадку верные 
+    Error: shablony/propisi-bukvy/
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 660
+    Received:   695.09375
+
+      1023 |   for (const [path, first] of [['shablony/propisi/', '.tpl'], ['shablony/propisi-cifry/', '.pics li'], ['shablony/propisi-bukvy/', 
+
 ## 02.01.2027 08:09 – ГОТОВО К ВЫПУСКУ
 Проверено до записи 3815039afefc.
 - ПРОВЕРЕНО, ошибок нет: файлов 1500, новые страницы: kak-narisovat-belku, kak-narisovat-bozhju-korovku, kak-narisovat-cherepahu, kak-narisovat-derevo, kak-narisovat-domik, kak-narisovat-grib, kak-narisovat-grushu, kak-narisovat-kaktus, kak-narisovat-keks, kak-narisovat-klubniku, kak-narisovat-korablik, kak-narisovat-koronu, kak-narisovat-lunu, kak-narisovat-lyagushku, kak-narisovat-mishku, kak-narisovat-morozhenoe, kak-narisovat-oblako, kak-narisovat-parovozik, kak-narisovat-pchelku, kak-narisovat-pingvina, kak-narisovat-radugu, kak-narisovat-romashku, kak-narisovat-rozu, kak-narisovat-samolet, kak-narisovat-serdechko, kak-narisovat-shchenka, kak-narisovat-sinicu, kak-narisovat-snegirya, kak-narisovat-snegovika, kak-narisovat-solnce, kak-narisovat-tort, kak-narisovat-tulpan, kak-narisovat-ulitku, kak-narisovat-vishenku, kak-narisovat-vozdushnyj-shar, kak-narisovat-yabloko, kak-narisovat-zayca, kak-narisovat-zontik, kak-narisovat-zvezdu, raskraski-babochki, raskraski-cvety, raskraski-domashnie-zhivotnye, raskraski-frukti, raskraski-lesnye-zveri, raskraski-morskie-zhivotnye, raskraski-pticy, raskraski-transport, raskraski-zimnie-scenki. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.
