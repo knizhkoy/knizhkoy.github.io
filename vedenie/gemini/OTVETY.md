@@ -1,6 +1,115 @@
 # Ответы программы приёмки
 Пишет программа, руками не менять. Свежее – сверху.
 
+## 02.01.2027 04:05 – ВЫШЕЛ v349
+Проверено до записи 84ce923e6d3a.
+- НА САЙТЕ, выпуск v349: новые страницы: kak-narisovat-babochku, kak-narisovat-cvetok, kak-narisovat-ezhika, kak-narisovat-mashinu, kak-narisovat-rybku, kak-narisovat-sovu, podelki-na-den-kosmonavtiki; новые страницы: chisla-po-summe-i-raznosti, golovy-i-nogi, kratnoe-sravnenie, privedenie-k-edinice, proporcionalnoe-delenie, raznostnoe-sravnenie, zadachi-na-razrezy, zadachi-na-sovmestnuyu-rabotu
+- НЕ ПРИНЯТ belka (kak-narisovat-belku):
+  - kak-narisovat-belku: importmap изменён
+- НЕ ПРИНЯТ pingvin (kak-narisovat-pingvina):
+  - kak-narisovat-pingvina: importmap изменён
+- НЕ ПРИНЯТ raketa (kak-narisovat-raketu):
+  - kak-narisovat-raketu: importmap изменён
+- НЕ ПРИНЯТ raskraskicvety (raskraski-cvety):
+  - raskraski-cvety: importmap изменён
+- НЕ ПРИНЯТ raskraskifrukti (raskraski-frukti):
+  - raskraski-frukti: importmap изменён
+- НЕ ПРИНЯТ raskraskimorskie (raskraski-morskie-zhivotnye):
+  - raskraski-morskie-zhivotnye: importmap изменён
+- НЕ ПРИНЯТ raskraskipticy (raskraski-pticy):
+  - raskraski-pticy: importmap изменён
+- НЕ ПРИНЯТ raskrbabochki (raskraski-babochki):
+  - raskraski-babochki: importmap изменён
+- НЕ ПРИНЯТ raskrdomzhiv (raskraski-domashnie-zhivotnye):
+  - raskraski-domashnie-zhivotnye: importmap изменён
+- НЕ ПРИНЯТ raskrleszveri (raskraski-lesnye-zveri):
+  - raskraski-lesnye-zveri: importmap изменён
+- НЕ ПРИНЯТ raskrtransport (raskraski-transport):
+  - raskraski-transport: importmap изменён
+- НЕ ПРИНЯТ raskrzimscen (raskraski-zimnie-scenki):
+  - raskraski-zimnie-scenki: importmap изменён
+- НЕ ПРИНЯТ risunokcherep (kak-narisovat-cherepahu):
+  - kak-narisovat-cherepahu: importmap изменён
+- НЕ ПРИНЯТ risunokdereva (kak-narisovat-derevo):
+  - kak-narisovat-derevo: importmap изменён
+- НЕ ПРИНЯТ risunokdomika (kak-narisovat-domik):
+  - kak-narisovat-domik: importmap изменён
+- НЕ ПРИНЯТ risunokgriba (kak-narisovat-grib):
+  - kak-narisovat-grib: importmap изменён
+- НЕ ПРИНЯТ risunokgrushi (kak-narisovat-grushu):
+  - kak-narisovat-grushu: importmap изменён
+- НЕ ПРИНЯТ risunokkaktus (kak-narisovat-kaktus):
+  - kak-narisovat-kaktus: importmap изменён
+- НЕ ПРИНЯТ risunokkeks (kak-narisovat-keks):
+  - kak-narisovat-keks: importmap изменён
+- НЕ ПРИНЯТ risunokklubniki (kak-narisovat-klubniku):
+  - kak-narisovat-klubniku: importmap изменён
+- НЕ ПРИНЯТ risunokkorablika (kak-narisovat-korablik):
+  - kak-narisovat-korablik: importmap изменён
+- НЕ ПРИНЯТ risunokkorony (kak-narisovat-koronu):
+  - kak-narisovat-koronu: importmap изменён
+- НЕ ПРИНЯТ risunokkorov (kak-narisovat-bozhju-korovku):
+  - kak-narisovat-bozhju-korovku: importmap изменён
+- НЕ ПРИНЯТ risunokluny (kak-narisovat-lunu):
+  - kak-narisovat-lunu: importmap изменён
+- НЕ ПРИНЯТ risunoklyag (kak-narisovat-lyagushku):
+  - kak-narisovat-lyagushku: importmap изменён
+- НЕ ПРИНЯТ risunokmishki (kak-narisovat-mishku):
+  - kak-narisovat-mishku: importmap изменён
+- НЕ ПРИНЯТ risunokmorozh (kak-narisovat-morozhenoe):
+  - kak-narisovat-morozhenoe: importmap изменён
+- НЕ ПРИНЯТ risunokoblaka (kak-narisovat-oblako):
+  - kak-narisovat-oblako: importmap изменён
+- НЕ ПРИНЯТ risunokparov (kak-narisovat-parovozik):
+  - kak-narisovat-parovozik: importmap изменён
+- НЕ ПРИНЯТ risunokpchely (kak-narisovat-pchelku):
+  - kak-narisovat-pchelku: importmap изменён
+- НЕ ПРИНЯТ risunokradugi (kak-narisovat-radugu):
+  - kak-narisovat-radugu: importmap изменён
+- НЕ ПРИНЯТ risunokromashki (kak-narisovat-romashku):
+  - kak-narisovat-romashku: importmap изменён
+- НЕ ПРИНЯТ risunokrozy (kak-narisovat-rozu):
+  - kak-narisovat-rozu: importmap изменён
+- НЕ ПРИНЯТ risunoksamoletya (kak-narisovat-samolet):
+  - kak-narisovat-samolet: importmap изменён
+- НЕ ПРИНЯТ risunokserdechka (kak-narisovat-serdechko):
+  - kak-narisovat-serdechko: importmap изменён
+- НЕ ПРИНЯТ risunokshara (kak-narisovat-vozdushnyj-shar):
+  - kak-narisovat-vozdushnyj-shar: importmap изменён
+- НЕ ПРИНЯТ risunokshchen (kak-narisovat-shchenka):
+  - kak-narisovat-shchenka: importmap изменён
+- НЕ ПРИНЯТ risunoksinicy (kak-narisovat-sinicu):
+  - kak-narisovat-sinicu: importmap изменён
+- НЕ ПРИНЯТ risunoksnegovika (kak-narisovat-snegovika):
+  - kak-narisovat-snegovika: importmap изменён
+- НЕ ПРИНЯТ risunoksolnca (kak-narisovat-solnce):
+  - kak-narisovat-solnce: importmap изменён
+- НЕ ПРИНЯТ risunoktorta (kak-narisovat-tort):
+  - kak-narisovat-tort: importmap изменён
+- НЕ ПРИНЯТ risunoktulpana (kak-narisovat-tulpan):
+  - kak-narisovat-tulpan: importmap изменён
+- НЕ ПРИНЯТ risunokulitki (kak-narisovat-ulitku):
+  - kak-narisovat-ulitku: importmap изменён
+- НЕ ПРИНЯТ risunokvishni (kak-narisovat-vishenku):
+  - kak-narisovat-vishenku: importmap изменён
+- НЕ ПРИНЯТ risunokyabloka (kak-narisovat-yabloko):
+  - kak-narisovat-yabloko: importmap изменён
+- НЕ ПРИНЯТ risunokzayca (kak-narisovat-zayca):
+  - kak-narisovat-zayca: importmap изменён
+- НЕ ПРИНЯТ risunokzontika (kak-narisovat-zontik):
+  - kak-narisovat-zontik: importmap изменён
+- НЕ ПРИНЯТ risunokzvezdy (kak-narisovat-zvezdu):
+  - kak-narisovat-zvezdu: importmap изменён
+- НЕ ПРИНЯТ rkosmos (raskraski-pro-kosmos):
+  - raskraski-pro-kosmos: importmap изменён
+- НЕ ПРИНЯТ snegir (kak-narisovat-snegirya):
+  - kak-narisovat-snegirya: importmap изменён
+- НЕ ПРИНЯТ vesna (raskraski-vesna):
+  - raskraski-vesna: importmap изменён
+  - raskraski-vesna: нет картинки site/og/shablony-raskraski-vesna.jpg
+- НЕ ПРИНЯТ zakladk (zakladki-dlya-knig):
+  - zakladki-dlya-knig: importmap изменён
+
 ## 01.01.2027 14:06 – ГОТОВО К ВЫПУСКУ
 Проверено до записи 3252ce6adac3.
 - ПРОВЕРЕНО, ошибок нет: файлов 246, новые страницы: kak-narisovat-babochku, kak-narisovat-cvetok, kak-narisovat-ezhika, kak-narisovat-mashinu, kak-narisovat-rybku, kak-narisovat-sovu, podelki-na-den-kosmonavtiki. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.

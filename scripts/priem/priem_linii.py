@@ -9,6 +9,7 @@
 Из линий ничего не запускается: файлы оттуда – только данные. Ответ автору – vedenie/<линия>/OTVETY.md в его линии."""
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -23,7 +24,7 @@ NODE = shutil.which('node')
 LINII = json.loads((T / 'linii.json').read_text('utf-8'))
 ZANYATO = 'vedenie/ZANYATO.md'
 OTVETY = lambda liniya: f'vedenie/{liniya}/OTVETY.md'
-SREDA = {**os.environ, 'KN': KN.as_posix() + '/', 'SBORKA': (T / 'sborka').as_posix() + '/', 'PYTHONIOENCODING': 'utf-8', 'NODE_NO_WARNINGS': '1'}
+SREDA = {**os.environ, 'KN': KN.as_posix() + '/', 'SBORKA': (T / 'sborka').as_posix() + '/', 'PYTHONIOENCODING': 'utf-8', 'NODE_NO_WARNINGS': '1', 'PORT': '8917'}
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 # Эти файлы собирает сама программа, или от них зависит адрес и доступ к сайту
 NELZYA = re.compile(r'site/(?:sw\.js|robots\.txt|sitemap\.xml|CNAME|\.nojekyll|yandex_\w+\.html|[0-9a-f]{32}\.txt|manifest\.webmanifest|shablony/katalog\.json|vendor/.*|fonts/.*)')
@@ -31,7 +32,10 @@ RASSHIRENIYA = {'.html': 400, '.js': 700, '.css': 300, '.webp': 300, '.jpg': 400
 
 
 class Otkaz(Exception):
-    pass
+    """strany – страницы, из-за которых отказ; остальные ни при чём"""
+    def __init__(self, slova, strany=()):
+        super().__init__(slova)
+        self.strany = set(strany)
 
 
 def zapusk(slova, mozhno=(0,), srok=1800, vhod=None, syroe=False, papka=KN):
@@ -69,7 +73,7 @@ def vyhod(**k):
 
 # ───────── ответ автору
 def v_liniyu(liniya, derevo, soobshchenie, *roditeli):
-    """Новый коммит в линии из готового дерева. Автор успел записать своё – отправка откажет, повторит следующий запуск"""
+    """Новый коммит в линии из готового дерева. Автор успел записать своё – отправка откажет (RuntimeError), нужно взять свежее и повторить"""
     k = zapusk(['git', 'commit-tree', derevo, *[x for r in roditeli for x in ('-p', r)], '-F', '-'], vhod=soobshchenie.encode('utf-8'), syroe=True).decode().strip()
     git('push', '-q', 'origin', f'{k}:refs/heads/{liniya}')
     return k
@@ -101,6 +105,25 @@ def otvetit(liniya, dot, stroki, shapka):
     bloki = re.split(r'(?m)^(?=## )', prezhnee)[1:]
     nov = f'## {SEYCHAS:%d.%m.%Y %H:%M} – {shapka}\nПроверено до записи {dot[:12]}.\n' + '\n'.join(stroki)[:12000] + '\n\n'
     return ('# Ответы программы приёмки\nПишет программа, руками не менять. Свежее – сверху.\n\n' + nov + ''.join(bloki[:19])).encode('utf-8')
+
+
+def svezhaya(liniya):
+    """Взять линию с GitHub заново: проверка идёт долго, автор тем временем пишет"""
+    git('fetch', '-q', 'origin', f'+refs/heads/{liniya}:refs/remotes/origin/{liniya}')
+    return kommit_linii(liniya)
+
+
+def zapisat_otvet(liniya, proveren, otvet, shapka, dop=None):
+    """Ответ – поверх самой свежей записи автора. proveren – запись, которую проверяли"""
+    for _ in range(5):
+        dot = svezhaya(liniya)
+        b = otvetit(liniya, dot, otvet, shapka + (', есть непроверенное' if dot != proveren else '')).replace(f'до записи {dot[:12]}'.encode(), f'до записи {proveren[:12]}'.encode(), 1)
+        try:
+            return v_liniyu(liniya, derevo_s(dot, {OTVETY(liniya): b, **(dop or {})}), 'Приёмка: ответ', dot)
+        except RuntimeError as e:
+            print(f'{liniya}: пока писали ответ, линия ушла вперёд, повтор.', str(e).split('\n')[0])
+    print(f'::error::{liniya}: ответ записать не удалось, остальное идёт дальше')
+    return ''
 
 
 def verh(liniya, dot):
@@ -191,6 +214,20 @@ def slit(put, osnova, dot, seychas):
 
 
 # ───────── сборка
+def stil_na_mesto(put, b):
+    """Всё между отметками head-extras sync-layout.js пишет заново: стиль страницы, подключённый там, пропал бы. Ставим его перед отметкой"""
+    if not put.endswith('.html') or b is None:
+        return b
+    do, metka, posle = b.partition(b'<!-- head-extras -->')
+    shapka, konec, telo = posle.partition(b'<!-- /head-extras -->')
+    stili = re.findall(rb'<link rel="stylesheet" href="[^"]*">', shapka)
+    if not konec or not stili:
+        return b
+    for s in stili:
+        shapka = re.sub(re.escape(s) + rb'\r?\n?', b'', shapka)
+    return do + b''.join(s + b'\n' for s in stili if s not in do) + metka + shapka + konec + telo
+
+
 def razobrat(osnova, dot):
     """Что изменилось в dot: пакеты по ключам, правки, отложенное, лишнее"""
     izm = otlichiya(osnova, dot)
@@ -214,6 +251,8 @@ def razobrat(osnova, dot):
             continue
         if re.fullmatch(r'(?:proverka|podklyuchenie|pdf)/.+', put) and vid == 'D' and put not in ('pdf',):
             pravki[put] = vid
+        elif re.fullmatch(rf'proverka/otvety-{SLUG}\.json', put):
+            continue                                          # ответы к правкам прежних страниц: автору на память, сайту не нужны
         elif not put.startswith(('site/', 'pdf/')):
             (otlozheno if not put.startswith(('podklyuchenie/', 'proverka/')) else beda).append(put if not put.startswith(('podklyuchenie/', 'proverka/')) else f'{put}: не относится ни к одной новой странице')
         elif NELZYA.fullmatch(put):
@@ -243,11 +282,12 @@ def papka_paketa(liniya, dot, klyuch, spisok):
     return p
 
 
-def proverit_paket(p, zanyatye):
-    S = {'papki': sorted(zanyatye), 'fajly': [f.relative_to(KN).as_posix() for d in ('js', 'css', 'vendor', 'fonts', 'icons') for f in (KN / 'site' / d).rglob('*') if f.is_file()] + ['site/manifest.webmanifest'],
+def proverit_paket(p, zanyatye, ryadom=()):
+    S = {'papki': sorted(zanyatye), 'ryadom': sorted(ryadom), 'fajly': [f.relative_to(KN).as_posix() for d in ('js', 'css', 'vendor', 'fonts', 'icons') for f in (KN / 'site' / d).rglob('*') if f.is_file()] + ['site/manifest.webmanifest'],
          'importmap': json.loads((T / 'importmap.json').read_text('utf-8'))}
-    (VREM / 'spiski.json').write_text(json.dumps(S), 'utf-8')
-    kod, o = zapusk([sys.executable, '-I', '-X', 'utf8', T / 'proverit_paket.py', p, VREM / 'spiski.json'], (0, 1, 2), papka=VREM)
+    spiski = VREM / f'spiski-{p.name}.json'
+    spiski.write_text(json.dumps(S), 'utf-8')
+    kod, o = zapusk([sys.executable, '-I', '-X', 'utf8', T / 'proverit_paket.py', p, spiski], (0, 1, 2), papka=VREM)
     kod2, o2 = zapusk([sys.executable, '-I', '-X', 'utf8', T / 'listy.py', p], (0, 1), papka=VREM)
     plohie = [x[6:].strip() for x in (o + '\n' + o2).split('\n') if x.startswith('ОШИБКА')]
     if kod == 1 or kod2 or plohie:
@@ -260,24 +300,86 @@ def vernut(k):
     git('clean', '-qfd', '-e', 'node_modules')
 
 
-def shagi(nov, pravl, est_pakety):
-    """Сборка каталога и быстрые проверки доверенными программами"""
+def svoi_shagi(nov, proshli):
+    """Шаги «proverka» из карточек новых страниц – те же, что в конце остановили бы весь выпуск. Не прошёл – ждёт одна страница"""
+    spec = (KN / 'e2e/site.spec.js').read_text('utf-8')
+    imena = {m[1].replace("\\'", "'"): m[2] for m in re.finditer(rf"test\('(школьная страница: (?:[^'\\\n]|\\.)*)', async[^\n]*\n  await page\.goto\('shablony/({SLUG})/'", spec)}
+    zhdut = {n: p for n, p in imena.items() if p in nov and f'~{p}' not in proshli}
+    if not zhdut:
+        return
+    o = zapusk([NODE, 'node_modules/@playwright/test/cli.js', 'test', '--reporter=json', '-g', '(?:' + '|'.join(map(re.escape, zhdut)) + ')$'], (0, 1), 3600, syroe=True).decode('utf-8', 'replace')
+    otchet = json.loads(o[o.index('{'):])
+    plohie = {}
+
+    def obhod(s):
+        for x in s.get('specs', []):
+            if not x['ok'] and x['title'] in zhdut:
+                e = next((r['error'].get('message', '') for z in x['tests'] for r in z['results'] if r.get('error')), 'не прошла')
+                plohie[zhdut[x['title']]] = re.sub(r'\s+', ' ', re.sub(r'\x1b\[[0-9;]*m', '', e))[:330]
+        for x in s.get('suites', []):
+            obhod(x)
+    for s in otchet['suites']:
+        obhod(s)
+    if not plohie and (otchet.get('errors') or not otchet['stats']['expected']):
+        raise RuntimeError(f"проверки новых страниц не запустились: {str(otchet.get('errors'))[:800]}")
+    proshli.update(f'~{p}' for p in zhdut.values() if p not in plohie)
+    if plohie:
+        raise Otkaz('шаги «proverka» из карточки не прошли. Текст в шаге zhdat должен дословно быть внутри указанного блока:\n' + '\n'.join(f'{p}: {e}' for p, e in sorted(plohie.items())), plohie)
+
+
+def shagi(nov, pravl, est_pakety, proshli):
+    """Сборка каталога и быстрые проверки доверенными программами. proshli – страницы, которые браузер уже посмотрел"""
     def shag(slova, chto, srok=1800):
         kod, o = zapusk([NODE, *slova], (0, 1), srok)
         if kod:
             plohie = [x for x in o.split('\n') if re.match(r'\s*(ОШИБКА|запрос «|not ok|error:|\+ |- )', x)]
-            raise Otkaz(f'{chto}:\n' + ('\n'.join(plohie) or o)[-2500:])
+            strany = [m[1] for x in plohie if (m := re.match(rf'ОШИБКА\s+({SLUG}): ', x) or re.search(rf'новая страница ({SLUG})/', x))]
+            # Хоть одна ошибка без имени страницы – виноват неизвестно кто
+            raise Otkaz(f'{chto}:\n' + ('\n'.join(plohie) or o)[:6000], strany if len(strany) == len(plohie) else ())
+        return o
     if est_pakety:
         shag([T / 'sborka/podkl-paket.mjs'], 'карточка подключения не подошла')
         (VREM / 'novye.txt').write_text(' '.join(nov), 'utf-8')
         shag([T / 'sborka/vynos-spisok.mjs', VREM / 'novye.txt'], 'список листов не собрался')
-        shag(['scripts/vynesti-pdf.mjs'], 'листы не встали на место')
+    shag(['scripts/vynesti-pdf.mjs'], 'листы не встали на место')
     shag(['scripts/sync-layout.js'], 'общая шапка не собралась')
     shag(['scripts/make-katalog.mjs'], 'каталог не собрался')
-    shag([T / 'sborka/ozhidaniya.mjs', *nov], 'поиск по сайту испортился, сузьте слова в «poisk» и «razdely»')
-    smotret = [*nov, *[f'={p}' for p in pravl[:30]]]
-    if smotret:
-        shag([T / 'glaza.mjs', KN, VREM / 'snimki', *smotret], 'в браузере', 3600)
+    o = shag([T / 'sborka/ozhidaniya.mjs', *nov], 'поиск по сайту испортился, сузьте слова в «poisk» и «razdely»')
+    # Те же две проверки, что в конце остановили бы весь выпуск: здесь из-за них ждёт одна страница
+    kod, t = zapusk([NODE, '--test', '--test-skip-pattern=поиск находит', 'test/links.test.js', 'test/katalog.test.js'], (0, 1))
+    if kod:
+        plohie = sorted({x.strip()[:400] for x in t.split('\n') if re.search(r'нет (?:файла для|якоря) «|AssertionError.*\{"u":', x)})
+        strany = {m for x in plohie for m in re.findall(rf"shablony/({SLUG})/index\.html: нет|\"i\":\"({SLUG})/", x) for m in m if m}
+        raise Otkaz('ссылки или каталог листов:\n' + ('\n'.join(plohie) or t[-3000:]), strany & {*nov, *pravl})
+    smotret = [p for p in [*nov, *[f'={p}' for p in pravl]] if p not in proshli]
+    otkazy = []
+    try:
+        svoi_shagi(nov, proshli)
+    except Otkaz as e:
+        otkazy.append(e)
+    with ThreadPoolExecutor(4) as vse:
+        zadachi = [(c, vse.submit(shag, [T / 'glaza.mjs', KN, VREM / 'snimki', *c], 'в браузере', 3600)) for c in (smotret[i::4] for i in range(4)) if c]
+        for chast, r in zadachi:
+            try:
+                r.result()
+                proshli.update(chast)
+            except Otkaz as e:
+                otkazy.append(e)
+                if e.strany:
+                    proshli.update(p for p in chast if p.lstrip('=') not in e.strany)
+    if otkazy:
+        raise Otkaz('\n'.join(map(str, otkazy)), set().union(*(e.strany for e in otkazy)) if all(e.strany for e in otkazy) else ())
+    return [x[7:].strip() for x in o.split('\n') if x.startswith('ЗАМЕТКА')]
+
+
+def ssylki(p):
+    """Страницы сайта, на которые ссылается пакет"""
+    s = set()
+    for f in p.rglob('*.html'):
+        s |= set(re.findall(rf'href="(?:\.\./|(?:https://xn--f1adebcpk\.xn--p1ai)?/shablony/)({SLUG})/', f.read_text('utf-8')))
+    for f in p.glob('podklyuchenie/*.json'):
+        s |= {str(x) for z in json.loads(f.read_text('utf-8')) for x in z.get('sosedi', [])}
+    return s
 
 
 def zanyato_spisok():
@@ -304,34 +406,54 @@ def vzyat_liniyu(liniya, dot, main):
     posmotreno = set((T / 'posmotreno.txt').read_text('utf-8').split())
     otvet, vzyato, nov, pravl = [], [], [], []
     zanyatye = {p.name for p in (KN / 'site/shablony').iterdir() if (p / 'index.html').is_file()}
-    shutil.rmtree(VREM / 'vmeste', ignore_errors=True)
-    for k, spisok in sorted(pakety.items()):
-        papki = sorted({x.split('/')[2] for x in spisok if x.startswith('site/shablony/')})
-        try:
-            p = papka_paketa(liniya, dot, k, spisok)
-            if proverit_paket(p, zanyatye) and k not in posmotreno:
-                otvet.append(f'- ЖДЁТ ПРОСМОТРА {k} ({", ".join(papki)}): ошибок нет, тема особая (здоровье, деньги, законы). Делай следующее.')
-                continue
-        except Otkaz as e:
-            otvet.append(f'- НЕ ПРИНЯТ {k} ({", ".join(papki)}):\n' + '\n'.join('  - ' + x for x in str(e).split('\n')[:60]))
-            continue
-        for put in spisok:
-            if put.startswith(('site/', 'pdf/')):
-                (KN / put).parent.mkdir(parents=True, exist_ok=True)
-                (KN / put).write_bytes(fajl(dot, put))
-        shutil.copytree(p, VREM / 'vmeste', dirs_exist_ok=True)
-        nov += papki
-        zanyatye |= set(papki)
-        vzyato += spisok
 
-    if pravki:
-        plohie, vyr, zhdut = list(beda), osoboe(), []
-        beda = []
-        udaleno = [p for p, v in pravki.items() if v == 'D' and p.endswith('.html')]
-        if len(udaleno) > 20:
-            plohie.append(f'удаляется {len(udaleno)} страниц, больше 20 за раз нельзя')
-        gotovye = {}
-        for put, vid in pravki.items():
+    # Пакеты: каждый сам по себе, несколько сразу
+    papki = {k: sorted({x.split('/')[2] for x in spisok if x.startswith('site/shablony/')}) for k, spisok in pakety.items()}
+    vse_novye = {p for L in papki.values() for p in L} - zanyatye
+    pap = {}
+
+    def odin(k):
+        try:
+            dvazhdy = [p for p in papki[k] if any(p in papki[x] for x in papki if x < k)]
+            if dvazhdy:
+                raise Otkaz(f'папка {dvazhdy[0]} есть и в другом пакете')
+            pap[k] = papka_paketa(liniya, dot, k, pakety[k])
+            return proverit_paket(pap[k], zanyatye, vse_novye - set(papki[k])) and k not in posmotreno
+        except Otkaz as e:
+            return e
+    prinyato = []
+    with ThreadPoolExecutor(4) as vse:
+        for k, r in zip(sorted(pakety), vse.map(odin, sorted(pakety))):
+            if isinstance(r, Otkaz):
+                otvet.append(f'- НЕ ПРИНЯТ {k} ({", ".join(papki[k])}):\n' + '\n'.join('  - ' + x for x in str(r).split('\n')[:60]))
+            elif r:
+                otvet.append(f'- ЖДЁТ ПРОСМОТРА {k} ({", ".join(papki[k])}): ошибок нет, тема особая (здоровье, деньги, законы). Делай следующее.')
+            else:
+                prinyato.append(k)
+
+    def bez_sosedey():
+        """Отложить пакеты, которые ссылаются на не вошедшую страницу"""
+        while True:
+            est = zanyatye | {p for k in prinyato for p in papki[k]}
+            lishnie = {k: net for k in prinyato if (net := (ssylki(pap[k]) & vse_novye) - est)}
+            if not lishnie:
+                return
+            for k, net in lishnie.items():
+                prinyato.remove(k)
+                otvet.append(f'- ЖДЁТ СОСЕДА {k} ({", ".join(papki[k])}): сама страница годная, но ссылается на {", ".join(sorted(net))}, а та ещё не вошла. Выйдет вместе с ней.')
+    bez_sosedey()
+
+    # Правки: каждая прежняя страница отдельно, общие файлы сайта – одной группой ''
+    gruppy, godnye = {}, {}
+    for put, vid in pravki.items():
+        m = re.match(rf'(?:site/shablony|pdf)/({SLUG})/|site/og/shablony-({SLUG})\.jpg$', put)
+        gruppy.setdefault((m[1] or m[2]) if m else '', {})[put] = vid
+    udaleno = [p for p, v in pravki.items() if v == 'D' and p.endswith('.html')]
+    vyr = osoboe()
+    plohie_pravki = [f'удаляется {len(udaleno)} страниц, больше 20 за раз нельзя'] if len(udaleno) > 20 else []
+    for g, spisok in sorted(gruppy.items()):
+        plohie, zhdut, gotovye = [], [], {}
+        for put, vid in spisok.items():
             if vid == 'D':
                 gotovye[put] = None
                 continue
@@ -343,43 +465,69 @@ def vzyat_liniyu(liniya, dot, main):
             if put.endswith('.html') and put not in posmotreno and osobaya(b.decode('utf-8', 'replace'), vyr):
                 zhdut.append(put)
             gotovye[put] = b
-        if plohie:
-            otvet.append('- НЕ ПРИНЯТЫ ПРАВКИ прежних страниц, все вместе:\n' + '\n'.join('  - ' + x for x in plohie[:60]))
+        if plohie and g == '':
+            plohie_pravki += plohie
+        elif plohie:
+            otvet.append(f'- НЕ ПРИНЯТА ПРАВКА {g}:\n' + '\n'.join('  - ' + x for x in plohie[:30]))
+        elif zhdut:
+            otvet.append('- ЖДУТ ПРОСМОТРА правки страниц на особую тему: ' + ', '.join(zhdut))
         else:
-            if zhdut:
-                otvet.append('- ЖДУТ ПРОСМОТРА правки страниц на особую тему: ' + ', '.join(zhdut))
-            for put, b in gotovye.items():
-                if put in zhdut:
-                    continue
-                vzyato.append(put)
-                if b is None:
-                    (KN / put).unlink(missing_ok=True)
-                else:
-                    (KN / put).parent.mkdir(parents=True, exist_ok=True)
-                    (KN / put).write_bytes(b)
-            pravl = sorted({m[1] for p in vzyato if (m := re.match(rf'site/shablony/({SLUG})/', p)) and m[1] not in nov and (KN / f'site/shablony/{m[1]}/index.html').is_file()})
+            godnye[g] = gotovye
+    if plohie_pravki:
+        godnye = {}
+        otvet.append('- НЕ ПРИНЯТЫ ПРАВКИ прежних страниц, все вместе:\n' + '\n'.join('  - ' + x for x in plohie_pravki[:60]))
     if beda:
         otvet.append('- НЕ ПРИНЯТО:\n' + '\n'.join('  - ' + x for x in beda[:60]))
     if otlozheno:
         otvet.append('- ОТЛОЖЕНО до просмотра человеком (программы и проверки сайта): ' + ', '.join(otlozheno[:30]))
-    if vzyato:
+
+    # Сборка. Виновата одна страница – она ждёт, остальные собираются без неё
+    proshli = set()
+    while prinyato or godnye:
+        vernut(tochka)
+        shutil.rmtree(VREM / 'vmeste', ignore_errors=True)
+        nov = sorted(p for k in prinyato for p in papki[k])
+        vzyato = [x for k in prinyato for x in pakety[k]] + [x for g in godnye.values() for x in g]
+        for k in prinyato:
+            shutil.copytree(pap[k], VREM / 'vmeste', dirs_exist_ok=True)
+        for put, b in [(x, fajl(dot, x)) for k in prinyato for x in pakety[k] if x.startswith(('site/', 'pdf/'))] + [x for g in godnye.values() for x in g.items()]:
+            if b is None:
+                (KN / put).unlink(missing_ok=True)
+            else:
+                (KN / put).parent.mkdir(parents=True, exist_ok=True)
+                (KN / put).write_bytes(stil_na_mesto(put, b))
+        pravl = sorted(g for g in godnye if g and (KN / f'site/shablony/{g}/index.html').is_file())
         # Листы страниц, вышедших через линии, лежат в main; программа сборки ждёт их рядом с остальными
         if (KN / 'pdf').is_dir():
             shutil.copytree(KN / 'pdf', PDF, dirs_exist_ok=True)
         SREDA['PAKET'] = (VREM / 'vmeste').as_posix()
         try:
-            shagi(nov, pravl, bool(nov))
+            zametki = shagi(nov, pravl, bool(nov), proshli)
             git('add', '-A', '--', '.')
             udal = [p for p, v in otlichiya_indeksa(tochka).items() if v == 'D' and p.endswith('.html') and p not in pravki]
             if udal:
                 raise RuntimeError(f'сборка удалила страницы: {udal[:5]}')
             git('commit', '-q', '-m', f'линия {liniya}')
+            if zametki:
+                otvet.append('- ЗАМЕЧАНИЯ, выпуску не мешают. В «zaprosy» пиши только запросы, слова которых есть в карточке:\n' + '\n'.join('  - ' + x for x in zametki[:40]))
+            break
         except Otkaz as e:
-            otvet.insert(0, '- НЕ ПРИНЯТО при сборке, на сайт из этого захода ничего не взято:\n' + '\n'.join('  - ' + x for x in str(e).split('\n')[:60]))
             vernut(tochka)
+            vinovaty = e.strany & (set(nov) | set(pravl))
             for p in nov:
                 shutil.rmtree(PDF / p, ignore_errors=True)
+            for g in godnye:
+                if g and (PDF / g).is_dir():
+                    zapusk(['git', 'checkout', '-q', '--', g], (0, 1), papka=PDF)
+            slova = '\n'.join('  - ' + x for x in str(e).split('\n')[:60])
             vzyato, nov = [], []
+            if not vinovaty:
+                otvet.insert(0, '- НЕ ПРИНЯТО при сборке, на сайт из этого захода ничего не взято:\n' + slova)
+                break
+            otvet.append(f'- НЕ ПРИНЯТЫ при сборке: {", ".join(sorted(vinovaty))}. Остальное собрано без них.\n' + slova)
+            prinyato = [k for k in prinyato if not vinovaty & set(papki[k])]
+            godnye = {g: v for g, v in godnye.items() if g not in vinovaty}
+            bez_sosedey()
     return vzyato, nov, otvet, izm
 
 
@@ -400,13 +548,21 @@ def sobrat():
         if not dot or (uzhe_provereno(liniya, dot) and not (vypuskat and 'ГОТОВО К ВЫПУСКУ' in verh(liniya, dot))):
             print(f'{liniya}: нового нет')
             continue
-        vzyato, nov, otvet, izm = vzyat_liniyu(liniya, dot, main)
+        tochka = git('rev-parse', 'HEAD')
+        try:
+            vzyato, nov, otvet, izm = vzyat_liniyu(liniya, dot, main)
+        except (RuntimeError, OSError, subprocess.SubprocessError) as e:      # сбой самой программы на одной линии: остальные выходят без неё
+            print(f'::error::{liniya}: сбой программы приёмки, линия пропущена. {type(e).__name__}: {str(e)[:1500]}')
+            vernut(tochka)
+            git('reset', '-q', '--hard', papka=PDF)
+            git('clean', '-qfd', papka=PDF)
+            continue
         if not vzyato or not vypuskat:
             if vzyato:
                 otvet.insert(0, f'- ПРОВЕРЕНО, ошибок нет: файлов {len(vzyato)}' + (f', новые страницы: {", ".join(nov)}' if nov else '') + '. Выйдет со следующим выпуском, он раз в сутки, в 6 утра. Ждать не нужно, продолжай.')
             if otvet:
                 shapka = 'ГОТОВО К ВЫПУСКУ' if vzyato else 'ЕСТЬ ЧТО ИСПРАВИТЬ' if any('НЕ ПРИНЯТ' in x for x in otvet) else 'ЖДЁТ ПРОСМОТРА'
-                v_liniyu(liniya, derevo_s(dot, {OTVETY(liniya): otvetit(liniya, dot, otvet, shapka), ZANYATO: zanyato_spisok()}), 'Приёмка: ответ', dot)
+                zapisat_otvet(liniya, dot, otvet, shapka, {ZANYATO: zanyato_spisok()})
             print(liniya, '\n'.join(otvet) or 'нового для сайта нет')
             continue
         gotovo.append(liniya)
@@ -449,7 +605,15 @@ def vypustit():
     f = VREM / 'otvet.json'
     otvety = json.loads(f.read_text('utf-8')) if f.is_file() else {}
     for liniya, vzyat_iz in linii.items():
-        svesti(liniya, vzyat_iz, k, zagolovok, {p for l, p in ostalos if l == liniya}, otvety.get(liniya, []))
+        for _ in range(5):
+            try:
+                svezhaya(liniya)
+                svesti(liniya, vzyat_iz, k, zagolovok, {p for l, p in ostalos if l == liniya}, otvety.get(liniya, []))
+                break
+            except RuntimeError as e:
+                print(f'{liniya}: линия ушла вперёд, повтор.', str(e).split('\n')[0])
+        else:
+            print(f'::error::{liniya}: линию не удалось свести с main, выпуск всё равно вышел')
 
 
 def svesti(liniya, vzyat_iz, k, zagolovok, ostalos, otvet):
@@ -498,8 +662,7 @@ def otkaz():
         itog.append(f'  - причина не читается: {type(e).__name__}')
     otvet = ['- НЕ ПРИНЯТО: полные проверки сайта не прошли, сайт прежний. Почини и запиши в свою линию, проверка повторится сама.', *itog[:30]]
     for liniya, vzyat_iz in iz_vypuska(os.environ['KOMMIT'])[1].items():
-        dot = kommit_linii(liniya)
-        v_liniyu(liniya, derevo_s(dot, {OTVETY(liniya): otvetit(liniya, dot, otvet, 'ЕСТЬ ЧТО ИСПРАВИТЬ' + (', есть непроверенное' if dot != vzyat_iz else ''))}), 'Приёмка: ответ', dot)
+        zapisat_otvet(liniya, vzyat_iz, otvet, 'ЕСТЬ ЧТО ИСПРАВИТЬ')
     print('\n'.join(otvet))
 
 
